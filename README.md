@@ -61,22 +61,7 @@ git remote add origin https://github.com/<你的用户名>/creativelearner-site.
 git push -u origin main
 ```
 
-## 二、用 Netlify 发布（两种方式任选）
-
-### 方式 A：连接 GitHub 仓库（推荐，以后推送自动更新）
-
-1. 登录 [Netlify](https://app.netlify.com/)，选择 **Add new site → Import an existing project**。
-2. 选择 **GitHub**，授权并选中上面的仓库。
-3. 部署设置保持默认：
-   - **Build command**：留空（纯静态，无需构建）
-   - **Publish directory**：`.`（站点根目录）
-4. 点击 **Deploy site**。发布完成后会得到一个 `https://<站点名>.netlify.app` 访问地址，之后每次 `git push` 都会自动重新部署。
-
-### 方式 B：直接拖拽发布（临时试用，不连仓库）
-
-在 Netlify 控制台进入 **Sites → Deploy drops**，把本 `creativelearner-site` 文件夹直接拖入即可生成临时地址。
-
-## 三、后续维护
+## 二、后续维护
 
 - 新增工具：在 `app/` 下新建目录并放入 `index.html`，再到根 `index.html` 的对应分组里补一张导航卡片，链接写 `app/<目录名>/index.html`。
 - 替换题目 / 词表 / 课文：进入对应工具页，在文件顶部“数据区”直接修改内置内容即可。
