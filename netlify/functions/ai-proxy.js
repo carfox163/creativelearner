@@ -28,9 +28,10 @@ exports.handler = async (event) => {
       Authorization: "Bearer " + key
     },
     body: JSON.stringify({
-      model: payload.model || "glm-4-flash",
+      model: payload.model || "glm-4-plus",
       messages: payload.messages || [],
-      temperature: 0.4
+      temperature: 0.4,
+      response_format: { type: "json_object" }
     })
   });
 

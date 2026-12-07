@@ -15,3 +15,9 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
+
+# 前端同源路径 /api/ai-proxy 重写到服务端函数（rewrite，状态 200，不跳转）
+[[redirects]]
+  from = "/api/ai-proxy"
+  to = "/.netlify/functions/ai-proxy"
+  status = 200

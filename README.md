@@ -46,16 +46,12 @@ creativelearner-site/
 
 - API Key **只**配置在 Netlify 环境变量 `ZHIPU_API_KEY`，不写入前端代码、不对访客展示。
 - 部署后在 Netlify 后台：Site configuration → Environment variables → 新增变量名 `ZHIPU_API_KEY`，值为完整密钥（`ID.secret`），保存后重新发布。
-- 本地 `file://` 预览时代理不可用；该 AI 功能在部署到 Netlify 在线环境后使用。
+- 本地调试：在仓库根目录运行 `node local-server.js`（零依赖 Node），它同时托管静态页面并把 `/api/ai-proxy` 转发到智谱；密钥从同目录 `local.env`（已 gitignore）或环境变量读取。直接用 `file://` 打开 HTML 时代理不可用。
 
 ## 本地预览
 
-直接用浏览器打开根目录 `index.html` 即可；或在本目录启动一个静态服务：
-
-```bash
-python3 -m http.server 8000
-# 浏览器访问 http://localhost:8000
-```
+- 仅看静态页面：浏览器直接打开根目录 `index.html`，或 `python3 -m http.server 8000` 后访问 http://localhost:8000 。
+- 要在本机跑通 AI 解析/出题：运行 `node local-server.js`，再访问 http://localhost:8000/app/12-阅读速度训练/index.html 。
 
 > 发音功能建议在 Microsoft Edge / Chrome 中体验（依赖浏览器语音合成 SpeechSynthesis）。
 
