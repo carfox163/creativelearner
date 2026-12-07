@@ -99,8 +99,8 @@
     <details style="margin-top:12px">
       <summary class="muted" style="cursor:pointer">🔧 AI 接口配置（端点 / 模型 / Key，可后填）</summary>
       <div class="cfg-grid" style="margin-top:12px">
-        <div class="cfg-field"><label>接口地址（OpenAI 兼容，如 https://.../v1）</label><input id="aiEndpoint" placeholder="https://api.example.com/v1"></div>
-        <div class="cfg-field"><label>模型名称</label><input id="aiModel" placeholder="如 gpt-4o-mini / deepseek-chat"></div>
+        <div class="cfg-field"><label>接口地址（OpenAI 兼容）</label><input id="aiEndpoint" value="https://open.bigmodel.cn/api/paas/v4"></div>
+        <div class="cfg-field"><label>模型名称</label><input id="aiModel" value="glm-4-flash"></div>
         <div class="cfg-field" style="grid-column:1/-1"><label>API Key（仅保存在本机，不明文回显）</label><input id="aiKey" type="password" placeholder="sk-..."></div>
       </div>
       <div class="toolbar">
@@ -244,8 +244,8 @@ function saveCfg(){
 }
 function fillCfg(){
   const cfg=loadCfg();
-  $("aiEndpoint").value=cfg.endpoint||"";
-  $("aiModel").value=cfg.model||"";
+  $("aiEndpoint").value=cfg.endpoint||"https://open.bigmodel.cn/api/paas/v4";
+  $("aiModel").value=cfg.model||"glm-4-flash";
   $("aiKey").value=cfg.key||"";
 }
 
