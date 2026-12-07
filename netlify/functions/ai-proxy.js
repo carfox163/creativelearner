@@ -31,7 +31,8 @@ exports.handler = async (event) => {
       model: payload.model || "glm-4-plus",
       messages: payload.messages || [],
       temperature: 0.4,
-      response_format: { type: "json_object" }
+      max_tokens: payload.maxTokens || 4000,
+      ...(payload.forceJson === false ? {} : { response_format: { type: "json_object" } })
     })
   });
 

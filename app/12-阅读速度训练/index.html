@@ -165,10 +165,16 @@ function clampN(){const v=parseInt($("quizN").value,10);return Math.min(Math.max
 
 /* ================= 流程：开始阅读 → 计时 + 自动出题 ================= */
 function countLen(t){ return String(t||"").replace(/\s+/g,"").length; }
+// 中文按字符数，英文按空格分词词数
+function wordCount(t){
+  t=String(t||"").trim();
+  if(/[\u4e00-\u9fff]/.test(t)) return t.replace(/\s+/g,"").length;
+  return t.split(/\s+/).filter(Boolean).length;
+}
 function renderPassage(article){
   const paras=article.split(/\n+/).map(s=>s.trim()).filter(Boolean);
   $("passageBox").innerHTML=paras.map(p=>`<p>${esc(p)}</p>`).join("");
-  $("passageCount").textContent="全文字数："+countLen(article);
+  $("passageCount").textContent="全文词数："+wordCount(article);
 }
 function updateWordCount(){ $("wordCount").textContent="本文字数："+countLen($("article").value)+"（建议 150–1500 字）"; }
 
@@ -193,26 +199,35 @@ async function startReading(){
   fetchAI();
 }
 
-/* 文章预处理：中文/混合转全英文；不足 150 字扩写 150–200，超 1500 字精简到 1300–1500；区间内原样使用 */
+/* 文章预处理：中文/混合转全英文；短文扩到 150–200 词，长文压到 1300–1500 词；区间内原样使用 */
 async function normalizeArticle(){
   const article=$("article").value.trim();
   const len=countLen(article);
   const needTranslate=/[\u4e00-\u9fff]/.test(article);
-  const needAdjust=len<150||len>1500;
-  if(!needTranslate&&!needAdjust) return;
+  const short=len<150, long=len>1500;
+  if(!needTranslate && !short && !long) return;
   const level=$("level").value;
   const levelText=level==="cet6"?"六级（CET-6）":"四级（CET-4）";
-  const bits=[];
-  if(needTranslate) bits.push("将原文改写为自然流畅的全英文文章");
-  if(len<150) bits.push("把文章扩写到 150–200 字");
-  if(len>1500) bits.push("把文章精简压缩到 1300–1500 字以内");
+  const target=short
+    ? "把英文成文扩写到 150–200 词，内容充实但不堆砌辞藻"
+    : "把英文成文写到 1300 词上下、最高不超过 1500 词（不要明显少于 1000 词）；只保留主干信息与关键细节，删除冗余铺陈、重复修饰和原文没有的引申，不得随意扩写或添加原文未提及的事例与观点";
   setStatus("CreativeLearner 正在按难度处理文章…","info");
   try{
-    const content=await callAI([
-      {role:"system",content:"你是大学英语教研写作编辑。按要求处理给定文章，只输出处理后的文章正文，不要任何解释、标题或 markdown 标记。"},
-      {role:"user",content:`原文：\n${article}\n\n要求：${bits.join("；")}。语言难度对齐大学英语${levelText}，恰当融入四六级核心词汇；保持原意、段落连贯、表达自然。`}
-    ]);
-    const cleaned=String(content||"").trim().replace(/```/g,"").trim();
+    let content=await callAI([
+      {role:"system",content:"你是大学英语教研写作编辑。按要求处理给定文章，只输出处理后的英文文章正文，不要任何解释、标题、序号或 markdown 标记。"},
+      {role:"user",content:`原文：\n${article}\n\n要求：${needTranslate?"将原文改写为自然流畅的全英文文章；":"保留英文原文；"}${target}。语言难度对齐大学英语${levelText}，恰当融入四六级核心词汇；保持原意、段落连贯、表达自然。`}
+    ],2200,{forceJson:false});
+    let cleaned=String(content||"").trim().replace(/```/g,"").trim();
+    // 二次兜底：英文仍超 1500 词再压缩一次
+    if(cleaned && wordCount(cleaned)>1500){
+      setStatus("CreativeLearner 正在压缩文章篇幅…","info");
+      const again=await callAI([
+        {role:"system",content:"你是大学英语教研写作编辑。只输出精简后的英文文章正文，不要解释、标题或 markdown 标记。"},
+        {role:"user",content:`下面英文过长，请压缩到 1300 词上下、最高不超过 1500 词，保留主干与关键细节，删去冗余，保持原意和段落连贯：\n${cleaned}`}
+      ],1600,{forceJson:false});
+      const c2=String(again||"").trim().replace(/```/g,"").trim();
+      if(c2) cleaned=c2;
+    }
     if(cleaned){ normalizedArticle=cleaned; renderPassage(cleaned); }
   }catch(e){
     setStatus("⚠ 文章处理失败："+e.message,"err");
@@ -227,18 +242,49 @@ async function fetchAI(){
   setStatus("CreativeLearner 正在为你出题，请稍候…","info");
   try{
     const content=await callAI([
-      {role:"system",content:AI_SYSTEM},
+      {role:"system",content:QUIZ_SYSTEM},
       {role:"user",content:`文章：\n${article}\n\n请生成 ${n} 道大学英语${levelText}阅读理解四选一单选题，难度对齐${level==="cet6"?"CET-6":"CET-4"}。`}
-    ]);
+    ],2000);
     const data=extractJson(content);
-    paragraphsData=data.paragraphs||[];
-    analysisData=data.analysis||[];
     aiQuiz=sanitizeQuiz(data.quiz||[]);
     aiAnswers=aiQuiz.map(()=>null);
     renderQuiz(aiQuiz);
     setStatus(`✅ 已生成 ${aiQuiz.length} 道阅读题；作答后点「提交答案并判分」查看解析与复盘。`,"ok");
   }catch(e){
     setStatus("⚠ AI 出题失败："+e.message,"err");
+  }
+}
+
+/* 提交判分后再懒加载复盘：对照与长难句分两次轻请求，各自容错、不阻塞判分 */
+async function fetchReview(){
+  const article=normalizedArticle||$("article").value.trim();
+  if(!article) return;
+  // ① 逐段英汉对照（AI 只回中文译文，英文段由前端按原文配对）
+  try{
+    const c1=await callAI([
+      {role:"system",content:COMPARE_SYSTEM},
+      {role:"user",content:`文章：\n${article}`}
+    ],1800);
+    const d1=extractJson(c1);
+    const zhList=d1.translations||(d1.paragraphs||[]).map(p=>p.zh||"");
+    const enParas=article.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    paragraphsData=enParas.map((en,i)=>({en,zh:(zhList[i]&&(typeof zhList[i]==="string"?zhList[i]:zhList[i].zh))||"（本段暂无译文）"}));
+    zhList.forEach((z,i)=>{ if(i>=enParas.length) paragraphsData.push({en:"",zh:typeof z==="string"?z:(z.zh||"")}); });
+    renderCompare(paragraphsData);
+  }catch(e){
+    setStatus("⚠ 英汉对照生成失败（不影响本次判分）："+e.message,"err");
+  }
+  // ② 长难句结构解析
+  try{
+    const c2=await callAI([
+      {role:"system",content:ANALYSIS_SYSTEM},
+      {role:"user",content:`文章：\n${article}`}
+    ],1500);
+    const d2=extractJson(c2);
+    analysisData=d2.analysis||[];
+    renderAnalysis(analysisData);
+  }catch(e){
+    setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err");
   }
 }
 
@@ -283,9 +329,8 @@ function gradeQuiz(){
   submitted=true;
   const acc=Math.round(right/aiQuiz.length*100);
   $("gradeResult").textContent=`答题用时 ${sec} 秒 · 正确率 ${right}/${aiQuiz.length}（${acc}%）`;
-  // 提交后才展示复盘教学内容
-  renderAnalysis(analysisData);
-  renderCompare(paragraphsData);
+  // 提交后异步生成并展示复盘教学内容（对照、长难句），不阻塞判分
+  fetchReview();
   // 记录历史
   const words=(normalizedArticle||$("article").value).trim().split(/\s+/).filter(Boolean).length;
   const mins=Math.max(sec/60,0.01);
@@ -348,17 +393,22 @@ function setStatus(msg,type){
   el.textContent=msg;
 }
 
-async function callAI(messages){
+async function callAI(messages, maxTokens, opts){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),55000);
   let resp;
   try{
     resp=await fetch("/api/ai-proxy",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:AI_MODEL,messages})
+      body:JSON.stringify({model:AI_MODEL,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
+      signal:ctrl.signal
     });
   }catch(e){
-    throw new Error("网络异常，无法连接本站 AI 代理："+e.message);
+    clearTimeout(timer);
+    throw new Error("网络异常或响应超时，无法连接本站 AI 代理："+e.message);
   }
+  clearTimeout(timer);
   if(!resp.ok){
     const tx=await resp.text().catch(()=>"");
     throw new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));
@@ -422,19 +472,35 @@ function sanitizeQuiz(list){
   }).filter(q=>q.q&&q.options.length>=2);
 }
 
-const AI_SYSTEM=`你是大学英语四六级（CET-4 / CET-6）阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+const QUIZ_SYSTEM=`你是大学英语四六级（CET-4 / CET-6）阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
 
-【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾，禁止直接输出数组；必须同时包含 paragraphs、analysis、quiz 三个键，即使某部分没有内容也输出空数组。结构：
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。结构：
 {
-  "paragraphs": [ {"en": "英文原段", "zh": "对应中文译文"} ],
-  "analysis": [ {"sentence": "长难句原文", "structure": "句子结构拆解：主干、从句、修饰成分", "translation": "译文", "note": "学习要点"} ],
   "quiz": [ {"q": "题干（英文，4–6 级阅读题）", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "中文解析"} ]
 }
 要求：
-1. paragraphs 按原文自然段落拆分并逐段翻译，英文段在前、中文段紧随其后；
-2. analysis 挑出 2–4 个值得讲的长难句，拆解主干、从句与修饰成分，给出译文和学习要点；
-3. quiz 为大学英语 4–6 级阅读理解四选一单选题，每题恰好 4 个选项，ans 为正确选项下标（0–3）；题型覆盖主旨大意、细节理解、推理判断、词义猜测、观点态度；干扰项要有合理性但不能成立；explain 用中文简要说明正确理由与排除理由；
-4. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
+1. quiz 为大学英语 4–6 级阅读理解四选一单选题，每题恰好 4 个选项，ans 为正确选项下标（0–3）；题型覆盖主旨大意、细节理解、推理判断、词义猜测、观点态度；干扰项要有合理性但不能成立；explain 用中文简要说明正确理由与排除理由；
+2. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
+
+const COMPARE_SYSTEM=`你是大学英语四六级阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 translations 一个键，是中文译文数组。结构：
+{
+  "translations": ["第一段中文译文", "第二段中文译文", "..."]
+}
+要求：
+1. 按原文自然段落顺序逐段翻译，只输出中文译文，不要复述英文原文，段数与原文段落一一对应；译文通顺准确；
+2. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
+
+const ANALYSIS_SYSTEM=`你是大学英语四六级阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 analysis 一个键。结构：
+{
+  "analysis": [ {"sentence": "长难句原文", "structure": "句子结构拆解：主干、从句、修饰成分", "translation": "译文", "note": "学习要点"} ]
+}
+要求：
+1. 挑出 2–4 个值得讲的长难句，拆解主干、从句与修饰成分，给出译文和学习要点；
+2. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
 
 /* ================= 双语点读：英文 Ryan，中文 Yunyang ================= */
 let VOICES=[];
