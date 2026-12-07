@@ -1,6 +1,6 @@
 # CreativeLearner 外语研学空间（静态站点）
 
-## <a href="https://github.com/carfox163/-Vocabulary-Challenge/blob/main/index.html" target="_blank">在线版  https://creativelearn.netlify.app
+## <a href="https://creativelearn.netlify.app" target="_blank">在线版  https://creativelearn.netlify.app
 
 ## <a href="http://2006b.ys168.com" target="_blank"> CreativeLearner 外语研学空间 http://2006b.ys168.com 登录密码： 2006b
 
