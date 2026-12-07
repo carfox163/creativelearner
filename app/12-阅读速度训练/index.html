@@ -296,7 +296,7 @@ function renderQuiz(qs){
     const letters=["A","B","C","D"];
     const d=document.createElement("div"); d.className="ai-q";
     d.innerHTML=
-      `<div class="qt"><b>${qi+1}.</b> ${esc(q.q)} ${ttsBtn(`${qi+1}. ${q.q}`,"en")}</div>`+
+      `<div class="qt"><b>${qi+1}.</b> ${esc(q.q)} <button class="a-tts" data-quiz="${qi}">🔊</button></div>`+
       q.options.map((o,oi)=>{const L=letters[oi];return `<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${L}. ${esc(o)}</span>${ttsBtn(`${L}. ${o}`,"en")}</div>`;}).join("");
     box.appendChild(d);
   });
@@ -551,6 +551,17 @@ function readOneAnalysis(ai){
   enqueueSpeak(a.note,"zh");
   startQueue();
 }
+/* 单题连读：题干喇叭 → 读完该题题干 + 全部选项 */
+function readOneQuiz(qi){
+  const q=aiQuiz[qi]; if(!q) return;
+  speakQueue=[]; speechSynthesis.cancel();
+  enqueueSpeak(`${qi+1}. ${q.q}`,"en",{pauseAfter:1000});
+  q.options.forEach((o,oi)=>{
+    const L=["A","B","C","D"][oi]||String(oi+1);
+    enqueueSpeak(`${L}. ${o}`,"en",{pauseAfter:1000});
+  });
+  startQueue();
+}
 function readAllQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
   speakQueue=[]; speechSynthesis.cancel();
@@ -591,6 +602,8 @@ function ttsBtn(text,lang){
 document.addEventListener("click",e=>{
   const ai=e.target.closest("[data-ai]");
   if(ai){ e.stopPropagation(); readOneAnalysis(+ai.dataset.ai); return; }
+  const qb=e.target.closest("[data-quiz]");
+  if(qb){ e.stopPropagation(); readOneQuiz(+qb.dataset.quiz); return; }
   const b=e.target.closest("[data-tts]");
   if(!b) return;
   e.stopPropagation();
