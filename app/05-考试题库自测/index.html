@@ -153,10 +153,12 @@ const BANK = {
 };
 
 /* ================= 状态 ================= */
+const LS_WB="cl_wrong_book_v1";
 let channel="cet4";
 let answers=[];          // 每题所选索引
 let wrongBook=[];        // 错题累计
 let graded=false;
+try{wrongBook=JSON.parse(localStorage.getItem(LS_WB))||[]}catch(e){wrongBook=[]}
 
 const $=id=>document.getElementById(id);
 
@@ -218,6 +220,7 @@ function gradeAll(){
 function addWrong(channelName, q){
   if(wrongBook.some(w=>w.q===q.q)) return;
   wrongBook.push({channel:channelName, ...q});
+  localStorage.setItem(LS_WB,JSON.stringify(wrongBook));
 }
 
 function renderWrong(){

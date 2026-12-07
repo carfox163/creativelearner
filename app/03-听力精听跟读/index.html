@@ -58,6 +58,10 @@
       </div>
     </div>
     <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；朗读由本地语音合成完成，录音仅保存在本机页面内，不上传任何服务器。</div>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px">
+      <span style="opacity:.9">🔗 听写跟读音频生成与下载已有在线版：</span>
+      <a href="https://dctx.netlify.app/" target="_blank" rel="noopener noreferrer" style="background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;white-space:nowrap">前往听写跟读工具 ↗</a>
+    </div>
   </div>
 </header>
 
@@ -128,10 +132,13 @@
 <div class="foot">CreativeLearner 外语研学空间 · 听力精听跟读训练 · 单文件离线可用</div>
 
 <script>
+const LS_L="cl_listen_drill_v1";
 let sentences=[];
 let cur=0;
 let checked=0, totalTokens=0, hitTokens=0;
 let loopTimer=null;
+function saveDrill(){localStorage.setItem(LS_L,JSON.stringify({source:document.getElementById("sourceText").value,checked,totalTokens,hitTokens}))}
+function loadDrill(){try{const c=JSON.parse(localStorage.getItem(LS_L));if(c){document.getElementById("sourceText").value=c.source||"";checked=c.checked||0;totalTokens=c.totalTokens||0;hitTokens=c.hitTokens||0;}}catch(e){}}
 
 /* ---------- TTS ---------- */
 let enVoice=null;
@@ -160,7 +167,7 @@ function loadSentences(){
   sentences=raw.split(/\n/).map(s=>s.trim()).filter(Boolean);
   cur=0;
   document.getElementById("sentCount").textContent=sentences.length?`共 ${sentences.length} 句`:"";
-  render();
+  render(); saveDrill();
 }
 function loadSample(){
   document.getElementById("sourceText").value =
@@ -213,7 +220,7 @@ function checkDictation(){
   const acc = exp.length? Math.round(ok/exp.length*100):0;
   checked++; totalTokens+=exp.length; hitTokens+=ok;
   document.getElementById("sentResult").textContent=`本句正确率 ${acc}%`;
-  renderStats();
+  renderStats(); saveDrill();
 }
 function renderStats(){
   document.getElementById("stSent").textContent=sentences.length;
@@ -256,7 +263,7 @@ function renderRecList(){
 
 /* ---------- 工具 ---------- */
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-renderStats();
+loadDrill(); renderStats();
 </script>
 </body>
 </html>

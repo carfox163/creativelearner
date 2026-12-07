@@ -69,6 +69,9 @@ function collect(){
   const peer=readLS("cl_peer_reviews_v1");
   const corpus=readLS("cl_corpus_v1");
   const review=readLS("cl_listen_drill_v1");
+  const wrong=readLS("cl_wrong_book_v1");
+  const checkin=readLS("cl_checkin_v1");
+  const clips=readLS("cl_clips_v1");
   const mastered=vocab.filter(w=>w.mastered).length;
 
   const avgWpm=reading.length?Math.round(reading.reduce((a,b)=>a+b.wpm,0)/reading.length):0;
@@ -78,7 +81,8 @@ function collect(){
     vocab:vocab.length, mastered,
     reading:reading.length, avgWpm, avgAcc,
     speaking:speaking.length, writing:writing.length,
-    peer:peer.length, corpus:corpus.length, review:review.length
+    peer:peer.length, corpus:corpus.length, review:review.length,
+    wrong:wrong.length, checkin:checkin.length, clips:clips.length
   };
 }
 
@@ -91,6 +95,8 @@ function render(){
     <div class="stat"><div class="num">${d.avgWpm}</div><div class="label">平均 WPM</div></div>
     <div class="stat"><div class="num">${d.speaking}</div><div class="label">口语练习</div></div>
     <div class="stat"><div class="num">${d.writing}</div><div class="label">写作记录</div></div>
+    <div class="stat"><div class="num">${d.checkin}</div><div class="label">学习打卡天数</div></div>
+    <div class="stat"><div class="num">${d.wrong}</div><div class="label">待巩固错题</div></div>
     <div class="stat"><div class="num">${d.peer}</div><div class="label">互评份数</div></div>
     <div class="stat"><div class="num">${d.corpus}</div><div class="label">语料条数</div></div>`;
 
@@ -99,8 +105,11 @@ function render(){
   if(d.reading)events.push(`阅读：训练 ${d.reading} 次，平均 ${d.avgWpm} WPM、理解率 ${d.avgAcc}%`);
   if(d.speaking)events.push(`口语：完成 ${d.speaking} 次情景回答`);
   if(d.writing)events.push(`写作：保存 ${d.writing} 份练习`);
+  if(d.checkin)events.push(`打卡：累计 ${d.checkin} 天学习记录`);
+  if(d.wrong)events.push(`错题：${d.wrong} 道题待回到复习曲线巩固`);
   if(d.peer)events.push(`互评：参与 ${d.peer} 份同伴评价`);
   if(d.corpus)events.push(`语料：整理 ${d.corpus} 条`);
+  if(d.clips)events.push(`影视 / 歌曲：收藏互动 ${d.clips} 段`);
   $("timelineBox").innerHTML=events.length?events.map(e=>`<div class="tl-item">· ${e}</div>`).join(""):'<div class="muted">还没有练习记录，先去各个工具开始第一项练习吧。</div>';
 
   const report=`【CreativeLearner 学习成长报告】
@@ -115,8 +124,11 @@ function render(){
 三、输出练习
 · 口语情景回答 ${d.speaking} 次；写作 / 翻译练习 ${d.writing} 份；同伴互评 ${d.peer} 份。
 
-四、积累
-· 整理语料 ${d.corpus} 条。
+四、坚持与纠错
+· 学习打卡 ${d.checkin} 天；待巩固错题 ${d.wrong} 道。
+
+五、积累
+· 整理语料 ${d.corpus} 条；影视 / 歌曲互动片段 ${d.clips} 段。
 
 五、下一步建议
 · 针对仍不熟练的生词，按复习曲线反复巩固；

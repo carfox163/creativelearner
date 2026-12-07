@@ -71,6 +71,12 @@
 <script>
 const LS="cl_peer_reviews_v1";
 const DIMS=["内容切题","结构清晰","语言准确","表达流畅"];
+const DIM_DESC={
+  "内容切题":"观点明确、紧扣主题，有具体例子或细节支撑，不跑题。",
+  "结构清晰":"段落分明、层次连贯，开头引入、主体展开、结尾收束完整。",
+  "语言准确":"词汇与语法错误少，用词搭配恰当，拼写与标点规范。",
+  "表达流畅":"语句通顺自然，口语 / 书面表达节奏好，易于理解。"
+};
 let reviews=[];
 try{reviews=JSON.parse(localStorage.getItem(LS))||[]}catch(e){reviews=[]}
 
@@ -79,6 +85,7 @@ function renderDims(){
     <div class="dim"><label>${d}</label>
       <div class="row"><select id="dim${i}">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} 分</option>`).join("")}</select>
       <span class="muted">1=待提升 · 5=优秀</span></div>
+      <div class="muted" style="margin-top:6px">评分要点：${DIM_DESC[d]}</div>
     </div>`).join("");
 }
 function submitReview(){

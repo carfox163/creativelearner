@@ -36,6 +36,10 @@
 <header class="top"><div class="top-inner">
   <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">跨文化情境分支模拟</div><div class="brand-sub">Cross-Cultural Scenario Branching · By CreativeLearner</div></div></div>
   <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；在情境中做出选择，查看不同回应带来的反馈与结果，训练得体的跨文化沟通。</div>
+  <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px">
+    <span style="opacity:.9">🔗 正式跨文化能力测评（五维报告 + 成绩证书）：</span>
+    <a href="https://icct.netlify.app/" target="_blank" rel="noopener noreferrer" style="background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;white-space:nowrap">前往 ICCT 测试 ↗</a>
+  </div>
 </div></header>
 
 <div class="wrap">
@@ -104,15 +108,49 @@ const NODES={
     scene:"分歧没有被摆到桌面，后续执行埋下隐患。",
     options:[{label:"主动找对方补充自己的看法",next:"meet_end",feedback:"✔ 及时沟通比事后抱怨更有效。"}]
   },
-  meet_end:{end:true,conclusion:"小结：面对分歧，先倾听理解，再平和表达；关注观点本身，觉察自身情绪与立场，是跨文化能力的重要体现。"}
+  meet_end:{end:true,conclusion:"小结：面对分歧，先倾听理解，再平和表达；关注观点本身，觉察自身情绪与立场，是跨文化能力的重要体现。"},
+
+  gift_start:{
+    title:"情境三：收到外国朋友的礼物",
+    scene:"生日时一位外国朋友送你一份小礼物。按当地习惯，对方通常希望你当面打开并表达感受。这时你会怎么做？",
+    options:[
+      {label:"当面打开，真诚赞美礼物并感谢对方",next:"gift_open",feedback:"✅ 得体。当面打开并给予积极反馈，是很多文化中表达领情与尊重的方式。"},
+      {label:"先收下放到一旁，说“回头再看”",next:"gift_keep",feedback:"⚠ 容易被理解为冷淡；在对方的文化里，即时反馈更被期待。"},
+      {label:"反复推辞不收，觉得欠人情不好意思",next:"gift_refuse",feedback:"⚠ 过度推辞可能让对方的好意落空；礼貌收下并感谢更稳妥。"}
+    ]
+  },
+  gift_open:{
+    title:"情境三 · 结果",
+    scene:"朋友看到你喜欢这份礼物，十分高兴。你顺势聊起各自送礼的习惯差异。",
+    options:[{label:"交流两边在送礼、收礼上的不同做法",next:"gift_end",feedback:"✅ 你既尊重了对方习惯，也乐于分享自身文化，体现了发现与互动能力。"}]
+  },
+  gift_keep:{
+    title:"情境三 · 结果",
+    scene:"朋友略显失落。你意识到自己的反应可能让对方误以为礼物不合心意。",
+    options:[{label:"补上一句真诚感谢，说明自己稍后会欣赏",next:"gift_end",feedback:"✔ 及时表达谢意是补救；下次可留意对方的文化期待。"}]
+  },
+  gift_refuse:{
+    title:"情境三 · 结果",
+    scene:"朋友坚持要你收下，场面有些僵持。你反思了自己“推辞=客气”的习惯。",
+    options:[{label:"大方收下，向对方表示这份心意很珍贵",next:"gift_end",feedback:"✔ 跨文化场合中，坦然接受好意也是一种礼貌。"}]
+  },
+  gift_end:{end:true,conclusion:"小结：礼物、问候、称赞等环节都带有文化预设；先观察对方习惯，再结合自身文化灵活回应，避免把自己的礼貌方式当成唯一标准。"}
 };
+
+const LS_SC="cl_scenario_v1";
+let prog={done:[]};
+try{prog=JSON.parse(localStorage.getItem(LS_SC))||{done:[]}}catch(e){prog={done:[]}}
+function saveProg(){localStorage.setItem(LS_SC,JSON.stringify(prog))}
 
 let current=null;
 function renderMenu(){
   $("gameCard").style.display="none";
+  const total=Object.keys(NODES).filter(k=>NODES[k].end).length;
   $("menuBox").innerHTML=`
     <div class="opt" onclick="startNode('guest_start')">🏠 做客外国家庭：如何得体回应招待</div>
-    <div class="opt" onclick="startNode('meet_start')">🤝 会议分歧：如何回应不同意见</div>`;
+    <div class="opt" onclick="startNode('meet_start')">🤝 会议分歧：如何回应不同意见</div>
+    <div class="opt" onclick="startNode('gift_start')">🎁 收到礼物：如何回应对方好意</div>
+    <div class="muted" style="margin-top:10px">已完成情境：${prog.done.length} / ${total}（选择记录保存在本机）</div>`;
 }
 function startNode(id){
   current=id; $("gameCard").style.display=""; renderStage();
@@ -120,6 +158,7 @@ function startNode(id){
 function renderStage(){
   const n=NODES[current]; const box=$("stageBox");
   if(n.end){
+    if(!prog.done.includes(current)){prog.done.push(current);saveProg()}
     box.innerHTML=`<div class="end-box"><div class="big">🎯 情境结束</div><p>${esc(n.conclusion)}</p>
       <div class="toolbar" style="justify-content:center"><button class="btn" onclick="renderMenu()">返回选择情境</button></div></div>`;
     return;

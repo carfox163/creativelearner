@@ -34,6 +34,10 @@
 <header class="top"><div class="top-inner">
   <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">离线音频批量生成</div><div class="brand-sub">Batch Audio Script &amp; Preview · By CreativeLearner</div></div></div>
   <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；粘贴词表或句子，设置遍数与停顿，生成带停顿标记的配音文案，可逐句试听、复制或下载后到配音工具合成音频。</div>
+  <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px">
+    <span style="opacity:.9">🔗 在线听写音频生成、播放与下载：</span>
+    <a href="https://dctx.netlify.app/" target="_blank" rel="noopener noreferrer" style="background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;white-space:nowrap">前往听写跟读工具 ↗</a>
+  </div>
 </div></header>
 
 <div class="wrap">
@@ -68,13 +72,17 @@
 <div class="foot">CreativeLearner 外语研学空间 · 离线音频批量生成 · 单文件离线可用</div>
 
 <script>
+const LS_A="cl_audio_script_v1";
 let items=[];
 function parseItems(){ return $("source").value.split(/\n/).map(s=>s.trim()).filter(Boolean); }
+function saveCfg(){localStorage.setItem(LS_A,JSON.stringify({source:$("source").value,repeats:$("repeats").value,gap:$("gap").value,innerGap:$("innerGap").value,rate:$("rate").value}))}
+function loadCfg(){try{const c=JSON.parse(localStorage.getItem(LS_A));if(c){$("source").value=c.source||"";$("repeats").value=c.repeats||"2";$("gap").value=c.gap||6;$("innerGap").value=c.innerGap||3;$("rate").value=c.rate||"0.85";}}catch(e){}}
 
 function generate(){
   items=parseItems();
   if(!items.length){alert("请先输入内容");return}
   const rep=+$("#repeats").value, gap=+$("#gap").value||6, inner=+$("#innerGap").value||3;
+  saveCfg();
   /* 生成带停顿标记文案 */
   let script=[];
   items.forEach((it,i)=>{
@@ -110,6 +118,7 @@ function speak(text){if(!("speechSynthesis" in window))return;speechSynthesis.ca
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+loadCfg();
 </script>
 </body>
 </html>
