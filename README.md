@@ -1,5 +1,9 @@
 # CreativeLearner 外语研学空间（静态站点）
-# <a href="https://github.com/carfox163/-Vocabulary-Challenge/blob/main/index.html" target="_blank">在线版  https://creativelearn.netlify.app
+
+## <a href="https://github.com/carfox163/-Vocabulary-Challenge/blob/main/index.html" target="_blank">在线版  https://creativelearn.netlify.app
+
+## <a href="http://2006b.ys168.com" target="_blank"> CreativeLearner 外语研学空间 http://2006b.ys168.com 登录密码： 2006b
+
 面向大学英语教学与自主学习的一组在线小工具集合，纯静态页面（HTML + 原生 JS + 内联 CSS），无后端、无数据库依赖，核心功能可离线使用，数据仅保存在访问者本机浏览器。
 
 ## 目录结构
