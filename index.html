@@ -41,6 +41,18 @@
   .stat .num{font-size:26px;font-weight:900;color:var(--brand)}
   .stat .label{font-size:13px;color:var(--sub)}
   .foot{margin-top:40px;text-align:center;color:var(--sub);font-size:12px;line-height:1.8}
+  .foot .ai-setup{color:var(--brand);cursor:pointer;text-decoration:underline;background:none;border:none;font-size:12px}
+  .ai-mask{position:fixed;inset:0;background:rgba(20,40,48,.5);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+  .ai-modal{background:#fff;border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:360px;padding:22px}
+  .ai-modal h3{font-size:16px;font-weight:800;margin-bottom:6px}
+  .ai-modal .tip{font-size:12px;color:var(--sub);margin-bottom:12px}
+  .ai-modal input[type=password],.ai-modal input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:10px}
+  .ai-modal label.opt{display:flex;align-items:center;gap:8px;padding:9px 4px;font-size:14px;cursor:pointer}
+  .ai-modal .err{color:#c0392b;font-size:12px;margin-bottom:8px;min-height:16px}
+  .ai-modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+  .ai-modal .btn{border:none;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .ai-modal .btn-primary{background:var(--brand);color:#fff}
+  .ai-modal .btn-ghost{background:#eef3f5;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -141,7 +153,82 @@
 
 <div class="foot">
   CreativeLearner 外语研学空间 · 纯静态单文件集合 · 数据存于本机浏览器<br>
-  部署：推送到 GitHub 仓库后，用 Netlify 连接该仓库即可自动发布。
+  部署：推送到 GitHub 仓库后，用 Netlify 连接该仓库即可自动发布。<br>
+  <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型设置</button>
 </div>
+
+<div class="ai-mask" id="aiMask">
+  <div class="ai-modal" role="dialog" aria-label="AI 模型设置">
+    <h3>AI 模型设置</h3>
+    <div class="tip" id="aiTip">请输入管理密码后切换默认出题模型。</div>
+    <div id="aiPwdStage">
+      <input type="password" id="aiPwd" placeholder="管理密码" autocomplete="off">
+      <div class="err" id="aiPwdErr"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="aiPwdCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="aiPwdOk">确认</button>
+      </div>
+    </div>
+    <div id="aiPickStage" style="display:none">
+      <label class="opt"><input type="radio" name="aiEngine" value="siliconflow"> 硅基流动 · GLM-4-9B（免费档）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="zhipu"> 智谱 · glm-4-plus（稳妥备选）</label>
+      <div class="err" id="aiPickErr"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="aiPickCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="aiPickSave">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var LS_ENGINE="cl_ai_engine_v1";
+  var AI_PWD="aaaaaa";
+  var NAMES={siliconflow:"硅基 GLM-4-9B",zhipu:"智谱 glm-4-plus"};
+  function getEngine(){try{var v=localStorage.getItem(LS_ENGINE);return (v==="siliconflow"||v==="zhipu")?v:"siliconflow"}catch(e){return"siliconflow"}}
+  function setEngine(v){try{localStorage.setItem(LS_ENGINE,v)}catch(e){}}
+
+  var mask=document.getElementById("aiMask");
+  var pwdStage=document.getElementById("aiPwdStage");
+  var pickStage=document.getElementById("aiPickStage");
+  var pwdInput=document.getElementById("aiPwd");
+  var pwdErr=document.getElementById("aiPwdErr");
+
+  function refreshBtn(){var b=document.getElementById("aiSetupBtn");if(b){b.textContent="⚙ AI 模型："+NAMES[getEngine()];}}
+
+  function open(){
+    pwdStage.style.display="block";
+    pickStage.style.display="none";
+    pwdInput.value="";pwdErr.textContent="";
+    mask.style.display="flex";
+    setTimeout(function(){pwdInput.focus();},50);
+  }
+  function close(){mask.style.display="none";}
+
+  document.getElementById("aiSetupBtn").addEventListener("click",open);
+  document.getElementById("aiPwdCancel").addEventListener("click",close);
+  document.getElementById("aiPickCancel").addEventListener("click",close);
+  document.getElementById("aiPwdOk").addEventListener("click",function(){
+    if(pwdInput.value===AI_PWD){
+      pwdStage.style.display="none";
+      pickStage.style.display="block";
+      var cur=getEngine();
+      var radios=document.getElementsByName("aiEngine");
+      for(var i=0;i<radios.length;i++){radios[i].checked=(radios[i].value===cur);}
+    }else{
+      pwdErr.textContent="密码不正确，请重试。";
+    }
+  });
+  document.getElementById("aiPickSave").addEventListener("click",function(){
+    var radios=document.getElementsByName("aiEngine"),val=null;
+    for(var i=0;i<radios.length;i++){if(radios[i].checked){val=radios[i].value;}}
+    if(!val){document.getElementById("aiPickErr").textContent="请先选择一个模型。";return;}
+    setEngine(val);refreshBtn();close();
+  });
+  mask.addEventListener("click",function(e){if(e.target===mask){close();}});
+  pwdInput.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("aiPwdOk").click();}});
+  refreshBtn();
+})();
+</script>
 </body>
 </html>
