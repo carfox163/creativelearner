@@ -1,0 +1,104 @@
+-- =============================================================
+-- CreativeLearner · Supabase 数据库初始化脚本
+-- 用法：Supabase 控制台 → SQL Editor → 粘贴执行一次
+--
+-- 分层约定：
+--   · 学生侧：浏览器持 anon/public key，靠 RLS 只能读写本人记录；
+--   · 管理员后台：浏览器 → Netlify 函数（持 service_role key）→ Supabase，
+--     service_role key 只放 Netlify 环境变量，绝不下发到前端；
+--   · 因此本脚本只配置“本人”策略，管理员访问不走浏览器直连 RLS。
+-- =============================================================
+
+-- 1. 档案表（关联 Supabase Auth 用户）
+create table if not exists public.profiles (
+  id            uuid primary key references auth.users(id) on delete cascade,
+  student_no    text unique not null,          -- 学号（登录标识）
+  nickname      text not null,                  -- 昵称
+  class_name    text,                           -- 班级（可选）
+  role          text not null default 'student' check (role in ('student','admin')),
+  created_at    timestamptz not null default now(),
+  last_login_at timestamptz
+);
+
+-- 2. 统一学习记录表（jsonb 宽表，原样承接各工具本地数组/对象）
+create table if not exists public.activity_records (
+  id           bigint generated always as identity primary key,
+  user_id      uuid not null references public.profiles(id) on delete cascade,
+  tool         text not null,                   -- 工具标识：reading/vocab/quiz/...
+  action       text not null default 'record',  -- 记录类型
+  score        numeric,                          -- 主指标（如正确率 / WPM），便于排序导出
+  duration_sec integer,                          -- 用时（秒）
+  payload      jsonb not null default '{}'::jsonb,
+  created_at   timestamptz not null default now()
+);
+create index if not exists idx_activity_user_tool_time
+  on public.activity_records(user_id, tool, created_at desc);
+create index if not exists idx_activity_tool_time
+  on public.activity_records(tool, created_at desc);
+
+-- 3. 浏览 / 时长埋点表
+create table if not exists public.session_stats (
+  id           bigint generated always as identity primary key,
+  user_id      uuid not null references public.profiles(id) on delete cascade,
+  tool         text not null,
+  duration_sec integer not null default 0,
+  visited_at   timestamptz not null default now()
+);
+create index if not exists idx_session_user_time
+  on public.session_stats(user_id, visited_at desc);
+
+-- ---------- 开启 RLS：仅本人可读写自己的记录 ----------
+alter table public.profiles enable row level security;
+alter table public.activity_records enable row level security;
+alter table public.session_stats enable row level security;
+
+-- profiles：本人可读、可改昵称/班级（学号、角色不允许前端自改）
+drop policy if exists "profiles_self_read" on public.profiles;
+create policy "profiles_self_read" on public.profiles for select using (auth.uid() = id);
+drop policy if exists "profiles_self_update" on public.profiles;
+create policy "profiles_self_update" on public.profiles for update using (auth.uid() = id);
+
+-- activity_records：本人增删改查
+drop policy if exists "activity_self_read" on public.activity_records;
+create policy "activity_self_read" on public.activity_records for select using (auth.uid() = user_id);
+drop policy if exists "activity_self_insert" on public.activity_records;
+create policy "activity_self_insert" on public.activity_records for insert with check (auth.uid() = user_id);
+drop policy if exists "activity_self_update" on public.activity_records;
+create policy "activity_self_update" on public.activity_records for update using (auth.uid() = user_id);
+drop policy if exists "activity_self_delete" on public.activity_records;
+create policy "activity_self_delete" on public.activity_records for delete using (auth.uid() = user_id);
+
+-- session_stats：本人增删查
+drop policy if exists "session_self_read" on public.session_stats;
+create policy "session_self_read" on public.session_stats for select using (auth.uid() = user_id);
+drop policy if exists "session_self_insert" on public.session_stats;
+create policy "session_self_insert" on public.session_stats for insert with check (auth.uid() = user_id);
+drop policy if exists "session_self_delete" on public.session_stats;
+create policy "session_self_delete" on public.session_stats for delete using (auth.uid() = user_id);
+
+-- ---------- 注册后自动建档（从 Auth 元数据取学号 / 昵称 / 班级） ----------
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer set search_path = public
+as $$
+begin
+  insert into public.profiles (id, student_no, nickname, class_name, role)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data->>'student_no', split_part(new.email, '@', 1)),
+    coalesce(nullif(new.raw_user_meta_data->>'nickname', ''), '同学'),
+    new.raw_user_meta_data->>'class_name',
+    'student'
+  );
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ---------- 提升管理员（注册成功后手动执行，学号换成你自己的） ----------
+-- update public.profiles set role = 'admin' where student_no = '你的学号';
