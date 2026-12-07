@@ -1,7 +1,8 @@
 // 本地开发服务器（零依赖 Node）：静态托管本站 + 同源 AI 代理 /api/ai-proxy
 // 用途：在本机 http://localhost 下跑通 12 阅读页的 AI 解析/对照/出题，避免 file:// 跨域与代理缺失问题。
 // 启动：node local-server.js   （默认端口 8000，可用环境变量 PORT 覆盖）
-// Key 读取顺序：环境变量 ZHIPU_API_KEY → 同目录 local.env（ZHIPU_API_KEY=...，已在 .gitignore 忽略，不入库）。
+// 厂商选择：环境变量 AI_PROVIDER = "zhipu"（默认） | "siliconflow"，与 Netlify 代理保持一致。
+// Key 读取顺序：对应环境变量 → 同目录 local.env（已在 .gitignore 忽略，不入库）。
 
 const http = require("http");
 const fs = require("fs");
@@ -9,7 +10,21 @@ const path = require("path");
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 8000;
-const ZHIPU_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions";
+
+const PROVIDERS = {
+  zhipu: {
+    url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    envKey: "ZHIPU_API_KEY",
+    defaultModel: "glm-4-plus",
+    modelPrefix: "glm-"
+  },
+  siliconflow: {
+    url: "https://api.siliconflow.cn/v1/chat/completions",
+    envKey: "SILICONFLOW_API_KEY",
+    defaultModel: "THUDM/GLM-Z1-9B-0414",
+    modelPrefix: "/"
+  }
+};
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -28,11 +43,12 @@ const MIME = {
   ".woff2": "font/woff2"
 };
 
-function loadKey() {
-  if (process.env.ZHIPU_API_KEY) return process.env.ZHIPU_API_KEY;
+function loadKey(envName) {
+  const name = envName || "ZHIPU_API_KEY";
+  if (process.env[name]) return process.env[name];
   try {
     const txt = fs.readFileSync(path.join(ROOT, "local.env"), "utf8");
-    const m = txt.match(/ZHIPU_API_KEY\s*=\s*["']?([^"'\r\n]+)["']?/);
+    const m = txt.match(new RegExp(name + "\\s*=\\s*[\"']?([^\"'\r\n]+)[\"']?"));
     return m ? m[1].trim() : "";
   } catch (e) {
     return "";
@@ -55,15 +71,21 @@ async function proxyAI(req, res) {
     } catch (e) {
       return sendJSON(res, 400, { error: "请求体不是合法 JSON" });
     }
-    const key = loadKey();
-    if (!key) return sendJSON(res, 500, { error: "本地未配置 ZHIPU_API_KEY（环境变量或 local.env）" });
+    const providerName = payload.provider || process.env.AI_PROVIDER || "zhipu";
+    const provider = PROVIDERS[providerName] || PROVIDERS.zhipu;
+    const key = loadKey(provider.envKey);
+    if (!key) return sendJSON(res, 500, { error: `本地未配置 ${provider.envKey}（环境变量或 local.env）` });
 
     try {
-      const upstream = await fetch(ZHIPU_URL, {
+      const incomingModel = payload.model || "";
+      const model = incomingModel && incomingModel.includes(provider.modelPrefix)
+        ? incomingModel
+        : provider.defaultModel;
+      const upstream = await fetch(provider.url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
         body: JSON.stringify({
-          model: payload.model || "glm-4-plus",
+          model,
           messages: payload.messages || [],
           temperature: 0.4,
           max_tokens: payload.maxTokens || 4000,
@@ -73,7 +95,7 @@ async function proxyAI(req, res) {
       const data = await upstream.json().catch(() => ({}));
       sendJSON(res, upstream.status, data);
     } catch (e) {
-      sendJSON(res, 502, { error: "转发到智谱失败：" + e.message });
+      sendJSON(res, 502, { error: "转发到上游模型失败：" + e.message });
     }
   });
 }
@@ -102,7 +124,9 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
+  const provider = PROVIDERS[process.env.AI_PROVIDER || "zhipu"] || PROVIDERS.zhipu;
   console.log("CreativeLearner 本地服务已启动： http://localhost:" + PORT + "/");
   console.log("12 阅读页： http://localhost:" + PORT + "/app/12-阅读速度训练/index.html");
-  if (!loadKey()) console.warn("⚠ 未检测到 ZHIPU_API_KEY，请在 local.env 中配置后重启。");
+  console.log("当前 AI 厂商：" + (process.env.AI_PROVIDER || "zhipu") + "（默认模型 " + provider.defaultModel + "）");
+  if (!loadKey(provider.envKey)) console.warn(`⚠ 未检测到 ${provider.envKey}，请在 local.env 中配置后重启。`);
 });

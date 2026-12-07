@@ -385,7 +385,10 @@ function resetAll(){
 }
 
 /* ================= AI 调用（经本站服务端代理，Key 不进前端） ================= */
+// 默认模型走智谱；厂商与密钥由服务端环境变量 AI_PROVIDER 决定，前端不写死、不暴露 Key。
+// AI_PROVIDER 留空 = 服务端默认（zhipu）；预留 siliconflow 接入位，实测达标后在服务端切换即可。
 const AI_MODEL="glm-4-plus";
+const AI_PROVIDER="";
 function setStatus(msg,type){
   const el=$("aiStatus");
   if(!msg){ el.className="status"; el.textContent=""; return; }
@@ -401,7 +404,7 @@ async function callAI(messages, maxTokens, opts){
     resp=await fetch("/api/ai-proxy",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:AI_MODEL,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
+      body:JSON.stringify({model:AI_MODEL,provider:AI_PROVIDER||undefined,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
       signal:ctrl.signal
     });
   }catch(e){
