@@ -297,7 +297,7 @@ function renderQuiz(qs){
     const d=document.createElement("div"); d.className="ai-q";
     d.innerHTML=
       `<div class="qt"><b>${qi+1}.</b> ${esc(q.q)} ${ttsBtn(q.q,"en")}</div>`+
-      q.options.map((o,oi)=>`<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${letters[oi]}. ${esc(o)}</span>${ttsBtn(o,"en")}</div>`).join("");
+      q.options.map((o,oi)=>{const L=letters[oi];return `<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${L}. ${esc(o)}</span>${ttsBtn(`${L}. ${o}`,"en")}</div>`;}).join("");
     box.appendChild(d);
   });
   box.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
@@ -480,7 +480,7 @@ const QUIZ_SYSTEM=`你是大学英语四六级（CET-4 / CET-6）阅读教研助
 }
 要求：
 1. quiz 为大学英语 4–6 级阅读理解四选一单选题，每题恰好 4 个选项，ans 为正确选项下标（0–3）；题型覆盖主旨大意、细节理解、推理判断、词义猜测、观点态度；干扰项要有合理性但不能成立；explain 用中文简要说明正确理由与排除理由；
-2. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
+2. 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
 
 const COMPARE_SYSTEM=`你是大学英语四六级阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
 
@@ -490,7 +490,7 @@ const COMPARE_SYSTEM=`你是大学英语四六级阅读教研助手。根据用�
 }
 要求：
 1. 按原文自然段落顺序逐段翻译，只输出中文译文，不要复述英文原文，段数与原文段落一一对应；译文通顺准确；
-2. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
+2. 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
 
 const ANALYSIS_SYSTEM=`你是大学英语四六级阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
 
@@ -500,7 +500,7 @@ const ANALYSIS_SYSTEM=`你是大学英语四六级阅读教研助手。根据用
 }
 要求：
 1. 挑出 2–4 个值得讲的长难句，拆解主干、从句与修饰成分，给出译文和学习要点；
-2. 输出必须是合法 JSON：所有字符串值内部如需引用词语，一律使用中文引号「」或单引号 '，严禁在字符串内部出现未转义的英文双引号。`;
+2. 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
 
 /* ================= 双语点读：英文 Ryan，中文 Yunyang ================= */
 let VOICES=[];
@@ -515,7 +515,7 @@ function pickVoice(lang){
   return VOICES.find(v=>/ryan/i.test(v.name)) || VOICES.find(v=>/^en/i.test(v.lang)) || null;
 }
 let speakQueue=[];
-function enqueueSpeak(text,lang){ if(text) speakQueue.push({text,lang}); }
+function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
 function speakOne(text,lang,onend){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=lang||detectLang(text);
@@ -527,7 +527,13 @@ function speakOne(text,lang,onend){
   u.onerror=()=>{ if(onend) onend(); };
   speechSynthesis.speak(u);
 }
-function startQueue(){ if(speakQueue.length===0) return; const it=speakQueue.shift(); speakOne(it.text,it.lang,()=>startQueue()); }
+function startQueue(){
+  if(speakQueue.length===0) return;
+  const it=speakQueue.shift();
+  speakOne(it.text,it.lang,()=>{
+    if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
+  });
+}
 // 单条点读：打断当前朗读并清空队列
 function speakText(text,lang){
   if(!text) return;
@@ -548,7 +554,13 @@ function readOneAnalysis(ai){
 function readAllQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
   speakQueue=[]; speechSynthesis.cancel();
-  aiQuiz.forEach(q=>{ enqueueSpeak(q.q,"en"); q.options.forEach(o=>enqueueSpeak(o,"en")); });
+  aiQuiz.forEach(q=>{
+    enqueueSpeak(q.q,"en");
+    q.options.forEach((o,oi)=>{
+      const L=["A","B","C","D"][oi]||String(oi+1);
+      enqueueSpeak(`${L}. ${o}`,"en",{pauseAfter:500});
+    });
+  });
   startQueue();
 }
 function readAllAnalysis(){
