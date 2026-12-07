@@ -78,7 +78,8 @@ exports.handler = async (event) => {
     });
 
     const data = await upstream.json().catch(() => ({}));
-    return { statusCode: upstream.status, body: JSON.stringify(data) };
+    const diag = { provider: providerName, model, keyLen: key.length, keyHead: key.slice(0, 3), keyTail: key.slice(-4) };
+    return { statusCode: upstream.status, body: JSON.stringify({ ...data, _diag: diag }) };
   } catch (e) {
     return { statusCode: 502, body: JSON.stringify({ error: "转发到上游模型失败：" + e.message }) };
   }
