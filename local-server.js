@@ -1,7 +1,7 @@
 // 本地开发服务器（零依赖 Node）：静态托管本站 + 同源 AI 代理 /api/ai-proxy
 // 用途：在本机 http://localhost 下跑通 12 阅读页的 AI 解析/对照/出题，避免 file:// 跨域与代理缺失问题。
 // 启动：node local-server.js   （默认端口 8000，可用环境变量 PORT 覆盖）
-// 厂商选择：环境变量 AI_PROVIDER = "zhipu"（默认） | "siliconflow"，与 Netlify 代理保持一致。
+// 厂商选择：环境变量 AI_PROVIDER = "siliconflow"（默认） | "zhipu"，与 Netlify 代理保持一致。
 // Key 读取顺序：对应环境变量 → 同目录 local.env（已在 .gitignore 忽略，不入库）。
 
 const http = require("http");
@@ -10,6 +10,7 @@ const path = require("path");
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 8000;
+const DEFAULT_PROVIDER = "siliconflow";
 
 const PROVIDERS = {
   zhipu: {
@@ -73,9 +74,15 @@ async function proxyAI(req, res) {
     } catch (e) {
       return sendJSON(res, 400, { error: "请求体不是合法 JSON" });
     }
-    const providerName = payload.provider || process.env.AI_PROVIDER || "zhipu";
-    const provider = PROVIDERS[providerName] || PROVIDERS.zhipu;
-    const key = loadKey(provider.envKey);
+    const explicitProvider = payload.provider || process.env.AI_PROVIDER;
+    const providerName = explicitProvider || DEFAULT_PROVIDER;
+    let provider = PROVIDERS[providerName] || PROVIDERS[DEFAULT_PROVIDER];
+    let key = loadKey(provider.envKey);
+    // 容错：未显式指定厂商时，当前厂商密钥缺失则回退智谱兜底。
+    if (!key && !explicitProvider && loadKey(PROVIDERS.zhipu.envKey)) {
+      provider = PROVIDERS.zhipu;
+      key = loadKey(PROVIDERS.zhipu.envKey);
+    }
     if (!key) return sendJSON(res, 500, { error: `本地未配置 ${provider.envKey}（环境变量或 local.env）` });
 
     try {
@@ -126,9 +133,9 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  const provider = PROVIDERS[process.env.AI_PROVIDER || "zhipu"] || PROVIDERS.zhipu;
+  const provider = PROVIDERS[process.env.AI_PROVIDER || DEFAULT_PROVIDER] || PROVIDERS[DEFAULT_PROVIDER];
   console.log("CreativeLearner 本地服务已启动： http://localhost:" + PORT + "/");
   console.log("12 阅读页： http://localhost:" + PORT + "/app/12-阅读速度训练/index.html");
-  console.log("当前 AI 厂商：" + (process.env.AI_PROVIDER || "zhipu") + "（默认模型 " + provider.defaultModel + "）");
+  console.log("当前 AI 厂商：" + (process.env.AI_PROVIDER || DEFAULT_PROVIDER) + "（默认模型 " + provider.defaultModel + "）");
   if (!loadKey(provider.envKey)) console.warn(`⚠ 未检测到 ${provider.envKey}，请在 local.env 中配置后重启。`);
 });

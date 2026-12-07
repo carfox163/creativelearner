@@ -3,11 +3,11 @@
 // API Key 只存放在 Netlify 环境变量，不进入前端代码、不暴露给访客。
 //
 // 厂商选择（一键切换，无需改前端/重新发版）：
-//   环境变量 AI_PROVIDER = "zhipu"（默认） | "siliconflow"
-//   - zhipu        智谱，Key 环境变量 ZHIPU_API_KEY，默认模型 glm-4-plus
-//   - siliconflow 硅基流动，Key 环境变量 SILICONFLOW_API_KEY，默认模型见下表
-// 硅基流动为预留接入位：默认仍走智谱；待免费候选模型实名后实测 JSON 稳定性与耗时达标，
-// 再在 Netlify 后台把 AI_PROVIDER 改为 siliconflow 并配置 SILICONFLOW_API_KEY。
+//   环境变量 AI_PROVIDER = "siliconflow"（默认） | "zhipu"
+//   - siliconflow 硅基流动，Key 环境变量 SILICONFLOW_API_KEY，默认 GLM-4-9B-0414（免费档）
+//   - zhipu      智谱，Key 环境变量 ZHIPU_API_KEY，默认 glm-4-plus（备选；后台设 AI_PROVIDER=zhipu 即切回）
+
+const DEFAULT_PROVIDER = "siliconflow";
 
 const PROVIDERS = {
   zhipu: {
@@ -42,9 +42,15 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: "请求体不是合法 JSON" }) };
   }
 
-  const providerName = payload.provider || process.env.AI_PROVIDER || "zhipu";
-  const provider = PROVIDERS[providerName] || PROVIDERS.zhipu;
-  const key = process.env[provider.envKey];
+  const explicitProvider = payload.provider || process.env.AI_PROVIDER;
+  const providerName = explicitProvider || DEFAULT_PROVIDER;
+  let provider = PROVIDERS[providerName] || PROVIDERS[DEFAULT_PROVIDER];
+  let key = process.env[provider.envKey];
+  // 容错：未显式指定厂商时，若当前厂商密钥缺失，自动回退到智谱兜底，避免部署空窗 500。
+  if (!key && !explicitProvider && process.env[PROVIDERS.zhipu.envKey]) {
+    provider = PROVIDERS.zhipu;
+    key = process.env[PROVIDERS.zhipu.envKey];
+  }
   if (!key) {
     return { statusCode: 500, body: JSON.stringify({ error: `服务端尚未配置 ${provider.envKey} 环境变量` }) };
   }
