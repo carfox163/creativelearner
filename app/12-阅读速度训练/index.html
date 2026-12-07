@@ -66,7 +66,7 @@
 <body>
 <header class="top"><div class="top-inner">
   <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">阅读速度 · 理解力训练</div><div class="brand-sub">Reading Speed &amp; Comprehension Drill · By CreativeLearner</div></div></div>
-  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；先计时通读，再做理解题，系统记录每次 WPM 与正确率。成绩保存在本机。AI 解析为可配置在线功能，接口地址与 Key 仅保存在本机浏览器。</div>
+  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；先计时通读，再做理解题，系统记录每次 WPM 与正确率。成绩保存在本机。AI 解析由本站服务端代理统一调用，访客免填 Key。</div>
 <div style="margin-top:10px"><a href="../../index.html" style="display:inline-block;background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:13px">← 返回主页</a></div>
 </div></header>
 
@@ -94,18 +94,17 @@
   <!-- ③ AI 智能解析（可配置） -->
   <div class="card">
     <h2 class="sec">③ AI 智能解析 · 英汉对照 · 自动出题</h2>
-    <p class="muted">把上方英文文章发给兼容 OpenAI 协议的在线大模型，自动生成：逐段英汉对照、长难句结构解析，以及 1–5 道大学英语六级（CET-6）阅读理解四选一单选题。接口与 Key 仅存本机浏览器，不会上传到本站服务器。</p>
+    <p class="muted">把上方英文文章发给在线大模型，自动生成：逐段英汉对照、长难句结构解析，以及 1–5 道大学英语六级（CET-6）阅读理解四选一单选题。请求经本站服务端代理转发，密钥不对访客展示。</p>
 
     <details style="margin-top:12px">
-      <summary class="muted" style="cursor:pointer">🔧 AI 接口配置（端点 / 模型 / Key，可后填）</summary>
+      <summary class="muted" style="cursor:pointer">🔧 AI 接口说明（普通访客无需填写）</summary>
       <div class="cfg-grid" style="margin-top:12px">
         <div class="cfg-field"><label>接口地址（OpenAI 兼容）</label><input id="aiEndpoint" value="https://open.bigmodel.cn/api/paas/v4"></div>
         <div class="cfg-field"><label>模型名称</label><input id="aiModel" value="glm-4-flash"></div>
-        <div class="cfg-field" style="grid-column:1/-1"><label>API Key（仅保存在本机，不明文回显）</label><input id="aiKey" type="password" placeholder="sk-..."></div>
+        <div class="cfg-field" style="grid-column:1/-1"><label>API Key（由本站服务端代理统一保管，访客无需也无法填写）</label><input id="aiKey" type="password" placeholder="留空即可" disabled></div>
       </div>
       <div class="toolbar">
-        <button class="btn" onclick="saveCfg()">💾 保存配置</button>
-        <span class="muted">未配置时可先用内置理解题；配置好可跨域访问的接口后，AI 解析即可启用。</span>
+        <span class="muted">AI 请求经本站服务端函数转发到智谱，密钥不进入网页代码、不对访客展示。</span>
       </div>
     </details>
 
@@ -255,17 +254,18 @@ function setStatus(msg,type){
   el.textContent=msg;
 }
 
-/* 通用 OpenAI 兼容 Chat Completions 调用 */
+/* 调用 AI：优先走本站服务端代理（Key 藏在后端，同源无跨域）；代理不可用时回退直连调试 */
 async function callAI(messages){
-  const cfg=loadCfg();
-  if(!cfg.endpoint||!cfg.key) throw new Error("请先展开「AI 接口配置」填写接口地址与 API Key（可稍后再填）。");
-  let url=cfg.endpoint.replace(/\/+$/,"");
-  if(!/\/chat\/completions$/.test(url)) url=url+"/chat/completions";
-  const resp=await fetch(url,{
-    method:"POST",
-    headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
-    body:JSON.stringify({model:cfg.model||"glm-4-flash",messages,temperature:0.4})
-  });
+  let resp;
+  try{
+    resp=await fetch("/api/ai-proxy",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:loadCfg().model||"glm-4-flash",messages})
+    });
+  }catch(e){
+    throw new Error("网络异常，无法连接本站 AI 代理："+e.message);
+  }
   if(!resp.ok){
     const tx=await resp.text().catch(()=>"");
     throw new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));

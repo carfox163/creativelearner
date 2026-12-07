@@ -40,6 +40,14 @@ creativelearner-site/
 
 共 22 个工具 / 模板页，分组见首页导航：词汇与复习、听力阅读精读、输出练习、题库与测评、备课教研互评、班级激励、趣味情境、资源管理与样板。
 
+## AI 解析代理（服务端函数）
+
+12 阅读页的 AI 英汉对照、长难句解析、六级阅读出题，经本站 Netlify 函数 `netlify/functions/ai-proxy.js` 转发到智谱大模型。
+
+- API Key **只**配置在 Netlify 环境变量 `ZHIPU_API_KEY`，不写入前端代码、不对访客展示。
+- 部署后在 Netlify 后台：Site configuration → Environment variables → 新增变量名 `ZHIPU_API_KEY`，值为完整密钥（`ID.secret`），保存后重新发布。
+- 本地 `file://` 预览时代理不可用；该 AI 功能在部署到 Netlify 在线环境后使用。
+
 ## 本地预览
 
 直接用浏览器打开根目录 `index.html` 即可；或在本目录启动一个静态服务：
