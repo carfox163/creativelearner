@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音标语音互动练习 | CreativeLearner</title>
+<style>
+  :root{
+    --bg:#f5f4ef; --card:#fff; --ink:#26281f; --sub:#66695c; --line:#e7e4d8;
+    --brand:#7a5a22; --brand-d:#573f16; --accent:#e8a33d; --good:#2e9e6b; --warn:#d9534f;
+    --shadow:0 2px 10px rgba(70,60,20,.08); --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}
+  .brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+  .tabs-inner{max-width:1000px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
+  .tab-btn{border:0;background:transparent;padding:10px 14px;border-radius:10px;font-size:14px;color:var(--sub);cursor:pointer;white-space:nowrap}
+  .tab-btn.active{background:var(--brand);color:#fff;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}
+  .muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .phon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .phon{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:#fff}
+  .phon:hover{border-color:var(--brand)}
+  .phon .sym{font-size:22px;font-weight:800;color:var(--brand-d)}
+  .phon .ex{font-size:12px;color:var(--sub);margin-top:4px}
+  .panel{display:none}
+  .panel.active{display:block}
+  .game-box{max-width:620px;margin:0 auto;text-align:center}
+  .big-word{font-size:34px;font-weight:900;margin:14px 0}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .opt{border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:#fff;font-size:18px}
+  .opt:hover{border-color:var(--brand)}
+  .opt.correct{background:#e7f6ef;border-color:var(--good)}
+  .opt.wrong{background:#fdecec;border-color:var(--warn)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .stat .num{font-size:26px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:13px;color:var(--sub)}
+  .feedback{margin-top:14px;font-size:15px;min-height:24px}
+  .toolbar{display:flex;gap:10px;justify-content:center;margin-top:16px}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="logo">CL</div>
+      <div>
+        <div class="brand-title">音标 · 语音互动练习</div>
+        <div class="brand-sub">Phonetics · Minimal Pairs · Listening Drill · By CreativeLearner</div>
+      </div>
+    </div>
+    <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；点音标听例词发音，通过听音辨词与音标配对小游戏巩固国际音标。发音由本地语音合成完成。</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-p="table">🔤 音标表</button>
+    <button class="tab-btn" data-p="listen">👂 听音辨词</button>
+    <button class="tab-btn" data-p="match">🎯 音标配对</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- 音标表 -->
+  <section class="panel active" id="panel-table">
+    <div class="card">
+      <h2 class="sec">元音 Vowels（点击听例词）</h2>
+      <div class="phon-grid" id="vowelGrid"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">辅音 Consonants（点击听例词）</h2>
+      <div class="phon-grid" id="consGrid"></div>
+    </div>
+  </section>
+
+  <!-- 听音辨词 -->
+  <section class="panel" id="panel-listen">
+    <div class="card game-box">
+      <h2 class="sec">听音辨词（最小对立体）</h2>
+      <p class="muted">听播放的单词，从三个选项中选出你听到的那个。</p>
+      <button class="btn primary" onclick="playListen()">🔊 播放单词</button>
+      <div class="big-word" id="listenWord">？</div>
+      <div class="options" id="listenOpts"></div>
+      <div class="feedback" id="listenFb"></div>
+      <div class="toolbar">
+        <button class="btn" onclick="nextListen()">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 音标配对 -->
+  <section class="panel" id="panel-match">
+    <div class="card game-box">
+      <h2 class="sec">听音选音标</h2>
+      <p class="muted">听例词，选出它对应的正确音标。</p>
+      <button class="btn primary" onclick="playMatch()">🔊 播放单词</button>
+      <div class="big-word" id="matchWord">？</div>
+      <div class="options" id="matchOpts"></div>
+      <div class="feedback" id="matchFb"></div>
+      <div class="toolbar">
+        <button class="btn" onclick="nextMatch()">下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="stPlayed">0</div><div class="label">已练习题数</div></div>
+    <div class="stat"><div class="num" id="stRight">0</div><div class="label">答对</div></div>
+    <div class="stat"><div class="num" id="stAcc">—</div><div class="label">正确率</div></div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 音标语音互动练习 · 单文件离线可用</div>
+
+<script>
+/* ================= 音标数据 ================= */
+const VOWELS=[
+  {sym:"/iː/", word:"sheep", mean:"羊"},{sym:"/ɪ/", word:"ship", mean:"船"},
+  {sym:"/e/", word:"bed", mean:"床"},{sym:"/æ/", word:"bad", mean:"坏的"},
+  {sym:"/ɑː/", word:"father", mean:"父亲"},{sym:"/ɒ/", word:"hot", mean:"热的"},
+  {sym:"/ɔː/", word:"door", mean:"门"},{sym:"/ʊ/", word:"full", mean:"满的"},
+  {sym:"/uː/", word:"fool", mean:"愚人"},{sym:"/ʌ/", word:"cut", mean:"切"},
+  {sym:"/ɜː/", word:"bird", mean:"鸟"},{sym:"/ə/", word:"about", mean:"关于"},
+  {sym:"/eɪ/", word:"day", mean:"白天"},{sym:"/aɪ/", word:"light", mean:"光"},
+  {sym:"/ɔɪ/", word:"boy", mean:"男孩"},{sym:"/aʊ/", word:"mouth", mean:"嘴"},
+  {sym:"/əʊ/", word:"go", mean:"去"},{sym:"/ɪə/", word:"near", mean:"近的"},
+  {sym:"/eə/", word:"hair", mean:"头发"},{sym:"/ʊə/", word:"tour", mean:"旅行"}
+];
+const CONS=[
+  {sym:"/p/", word:"pen", mean:"钢笔"},{sym:"/b/", word:"book", mean:"书"},
+  {sym:"/t/", word:"tea", mean:"茶"},{sym:"/d/", word:"dog", mean:"狗"},
+  {sym:"/k/", word:"cat", mean:"猫"},{sym:"/g/", word:"goose", mean:"鹅"},
+  {sym:"/f/", word:"fish", mean:"鱼"},{sym:"/v/", word:"van", mean:"厢式货车"},
+  {sym:"/θ/", word:"think", mean:"思考"},{sym:"/ð/", word:"this", mean:"这个"},
+  {sym:"/s/", word:"sun", mean:"太阳"},{sym:"/z/", word:"zoo", mean:"动物园"},
+  {sym:"/ʃ/", word:"ship", mean:"船"},{sym:"/ʒ/", word:"vision", mean:"视力"},
+  {sym:"/h/", word:"hat", mean:"帽子"},{sym:"/r/", word:"red", mean:"红色"},
+  {sym:"/l/", word:"leg", mean:"腿"},{sym:"/m/", word:"map", mean:"地图"},
+  {sym:"/n/", word:"nose", mean:"鼻子"},{sym:"/ŋ/", word:"sing", mean:"唱歌"},
+  {sym:"/w/", word:"wall", mean:"墙"},{sym:"/j/", word:"yes", mean:"是的"},
+  {sym:"/tʃ/", word:"chair", mean:"椅子"},{sym:"/dʒ/", word:"jump", mean:"跳"}
+];
+
+/* 听音辨词：答案词 + 干扰项 */
+const LISTEN=[
+  {word:"ship", opts:["sheep","ship","shop"]},
+  {word:"bad", opts:["bed","bad","bid"]},
+  {word:"cat", opts:["cut","cap","cat"]},
+  {word:"full", opts:["fool","full","fall"]},
+  {word:"light", opts:["night","right","light"]},
+  {word:"mouth", opts:["north","mouth","moth"]},
+  {word:"pen", opts:["pan","pin","pen"]},
+  {word:"think", opts:["sink","think","thing"]}
+];
+/* 音标配对：词 + 音标选项 */
+const MATCH=[
+  {word:"sheep", phon:"/iː/", opts:["/ɪ/","/iː/","/e/"]},
+  {word:"bed", phon:"/e/", opts:["/æ/","/ɑː/","/e/"]},
+  {word:"cat", phon:"/k/", opts:["/g/","/k/","/t/"]},
+  {word:"fish", phon:"/f/", opts:["/v/","/p/","/f/"]},
+  {word:"sun", phon:"/s/", opts:["/z/","/ʃ/","/s/"]},
+  {word:"chair", phon:"/tʃ/", opts:["/dʒ/","/tʃ/","/ʃ/"]},
+  {word:"goose", phon:"/g/", opts:["/k/","/g/","/d/"]},
+  {word:"nose", phon:"/n/", opts:["/ŋ/","/m/","/n/"]}
+];
+
+/* ================= TTS ================= */
+let enVoice=null;
+function pickVoice(){ const v=speechSynthesis.getVoices(); enVoice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/en/i.test(x.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text,rate=0.9){
+  if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=rate; u.voice=enVoice;
+  speechSynthesis.speak(u);
+}
+
+/* ================= 渲染音标表 ================= */
+function renderPhon(grid,list){
+  const box=$(grid); box.innerHTML="";
+  list.forEach(p=>{
+    const el=document.createElement("div"); el.className="phon";
+    el.innerHTML=`<div class="sym">${p.sym}</div><div class="ex">${p.word} · ${p.mean}</div>`;
+    el.onclick=()=>speak(p.word);
+    box.appendChild(el);
+  });
+}
+renderPhon("vowelGrid",VOWELS);
+renderPhon("consGrid",CONS);
+
+/* ================= tab 切换 ================= */
+document.querySelectorAll(".tab-btn").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    $("panel-"+b.dataset.p).classList.add("active");
+  };
+});
+
+/* ================= 统计 ================= */
+let played=0, right=0;
+function bump(ok){ played++; if(ok) right++; renderStats(); }
+function renderStats(){
+  $("stPlayed").textContent=played;
+  $("stRight").textContent=right;
+  $("stAcc").textContent=played?Math.round(right/played*100)+"%":"—";
+}
+
+/* ================= 听音辨词 ================= */
+let li=0;
+function playListen(){ speak(LISTEN[li].word,0.85); }
+function renderListenOpts(){
+  const box=$("listenOpts"); box.innerHTML="";
+  LISTEN[li].opts.forEach(o=>{
+    const el=document.createElement("div"); el.className="opt"; el.textContent=o;
+    el.onclick=()=>judgeListen(el,o);
+    box.appendChild(el);
+  });
+  $("listenFb").textContent="";
+}
+function judgeListen(el,chosen){
+  const ans=LISTEN[li].word;
+  [...$("listenOpts").children].forEach(c=>c.classList.remove("correct","wrong"));
+  if(chosen===ans){ el.classList.add("correct"); $("listenFb").textContent="✅ 答对了！"; bump(true); }
+  else{ el.classList.add("wrong"); [...$("listenOpts").children].find(c=>c.textContent===ans).classList.add("correct"); $("listenFb").textContent="❌ 正确答案是 "+ans; bump(false); }
+}
+function nextListen(){ li=(li+1)%LISTEN.length; $("listenWord").textContent="？"; renderListenOpts(); }
+renderListenOpts();
+
+/* ================= 音标配对 ================= */
+let mi=0;
+function playMatch(){ speak(MATCH[mi].word,0.85); }
+function renderMatchOpts(){
+  const box=$("matchOpts"); box.innerHTML="";
+  MATCH[mi].opts.forEach(o=>{
+    const el=document.createElement("div"); el.className="opt"; el.textContent=o;
+    el.onclick=()=>judgeMatch(el,o);
+    box.appendChild(el);
+  });
+  $("matchFb").textContent="";
+}
+function judgeMatch(el,chosen){
+  const ans=MATCH[mi].phon;
+  [...$("matchOpts").children].forEach(c=>c.classList.remove("correct","wrong"));
+  if(chosen===ans){ el.classList.add("correct"); $("matchFb").textContent="✅ 答对了！"; bump(true); }
+  else{ el.classList.add("wrong"); [...$("matchOpts").children].find(c=>c.textContent===ans).classList.add("correct"); $("matchFb").textContent="❌ 正确音标是 "+ans; bump(false); }
+}
+function nextMatch(){ mi=(mi+1)%MATCH.length; $("matchWord").textContent="？"; renderMatchOpts(); }
+renderMatchOpts();
+
+function $(id){ return document.getElementById(id); }
+</script>
+</body>
+</html>

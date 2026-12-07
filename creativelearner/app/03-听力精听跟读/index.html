@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>听力精听 · 跟读训练 | CreativeLearner</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --card:#fff; --ink:#1d2930; --sub:#5b6d76; --line:#e3ebef;
+    --brand:#3165a8; --brand-d:#224a7d; --accent:#e8a33d; --good:#2e9e6b; --warn:#d9534f;
+    --shadow:0 2px 10px rgba(20,50,80,.08); --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}
+  .brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}
+  .muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn.good{background:var(--good);color:#fff;border-color:var(--good)}
+  .btn.danger{background:var(--warn);color:#fff;border-color:var(--warn)}
+  textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .player{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  .sentence-box{background:#f7fafc;border:1px dashed var(--line);border-radius:14px;padding:18px;margin-top:12px}
+  .big{font-size:20px;min-height:30px}
+  .compare{margin-top:14px;line-height:2}
+  .tok{border-radius:6px;padding:1px 6px;margin:0 2px}
+  .tok.ok{background:#e7f6ef;color:var(--good)}
+  .tok.miss{background:#fdecec;color:var(--warn);text-decoration:underline}
+  .tok.extra{background:#f0f0f0;color:var(--sub)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .stat .num{font-size:26px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:13px;color:var(--sub)}
+  .rec-item{display:flex;gap:10px;align-items:center;margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px}
+  .rec-item audio{flex:1}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  .switch{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="logo">CL</div>
+      <div>
+        <div class="brand-title">听力精听 · 跟读训练</div>
+        <div class="brand-sub">Dictation · Shadowing · Review · By CreativeLearner</div>
+      </div>
+    </div>
+    <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；朗读由本地语音合成完成，录音仅保存在本机页面内，不上传任何服务器。</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 文本载入 -->
+  <div class="card">
+    <h2 class="sec">① 载入听力材料（一行一句）</h2>
+    <textarea id="sourceText" rows="4" placeholder="把要精听的英文句子粘贴到这里，一行一句。例如：&#10;Retirement is a new beginning rather than an ending.&#10;It is never too late to learn something new."></textarea>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn primary" onclick="loadSentences()">📖 载入句子</button>
+      <button class="btn" onclick="loadSample()">载入示例</button>
+      <span class="muted" id="sentCount"></span>
+    </div>
+  </div>
+
+  <!-- 播放器 + 听写 -->
+  <div class="card">
+    <h2 class="sec">② 逐句精听与听写</h2>
+    <div class="player">
+      <button class="btn" onclick="prev()">← 上一句</button>
+      <button class="btn primary" onclick="speakCurrent()">🔊 朗读本句</button>
+      <button class="btn" onclick="speakAll()">📢 朗读整段</button>
+      <button class="btn" onclick="next()">下一句 →</button>
+      <label class="switch"><input type="checkbox" id="loop"> 单句循环</label>
+      <label class="switch">语速
+        <select id="rate" style="width:auto;padding:4px 8px">
+          <option value="0.7">0.7×</option><option value="0.85" selected>0.85×</option>
+          <option value="1">1.0×</option><option value="1.15">1.15×</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="sentence-box">
+      <div class="muted">当前句 <span id="curIdx">0</span> / <span id="totalIdx">0</span></div>
+      <div class="big" id="curHidden">（点击「朗读本句」，凭听到的内容写在下方）</div>
+      <div class="compare" id="compareBox"></div>
+    </div>
+
+    <div class="toolbar" style="margin-top:12px">
+      <textarea id="userInput" rows="2" placeholder="在这里写下你听到的句子…" style="flex:1"></textarea>
+    </div>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn primary" onclick="checkDictation()">✅ 对照答案</button>
+      <button class="btn" onclick="revealSentence()">👀 直接看原文</button>
+      <span class="muted" id="sentResult"></span>
+    </div>
+  </div>
+
+  <!-- 跟读录音 -->
+  <div class="card">
+    <h2 class="sec">③ 跟读录音与回放</h2>
+    <p class="muted">听完一句后跟读并录音，回放对比发音、流利度和停顿。录音需要浏览器授权麦克风。</p>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn good" id="recBtn" onclick="toggleRecord()">● 开始录音</button>
+      <button class="btn" onclick="speakCurrent()">🔊 再听一遍示范</button>
+    </div>
+    <div id="recList"></div>
+  </div>
+
+  <!-- 统计 -->
+  <div class="stats">
+    <div class="stat"><div class="num" id="stSent">0</div><div class="label">已练句子</div></div>
+    <div class="stat"><div class="num" id="stChecked">0</div><div class="label">已对照次数</div></div>
+    <div class="stat"><div class="num" id="stAcc">—</div><div class="label">平均正确率</div></div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 听力精听跟读训练 · 单文件离线可用</div>
+
+<script>
+let sentences=[];
+let cur=0;
+let checked=0, totalTokens=0, hitTokens=0;
+let loopTimer=null;
+
+/* ---------- TTS ---------- */
+let enVoice=null;
+function pickVoice(){ const v=speechSynthesis.getVoices(); enVoice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/en/i.test(x.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text){
+  if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US"; u.rate=parseFloat(document.getElementById("rate").value); u.voice=enVoice;
+  speechSynthesis.speak(u);
+}
+function speakCurrent(){ if(sentences[cur]) speak(sentences[cur]); scheduleLoop(); }
+function speakAll(){ speechSynthesis.cancel(); sentences.forEach((s,i)=>setTimeout(()=>speak(s), i*1200)); }
+function scheduleLoop(){
+  stopLoop();
+  if(document.getElementById("loop").checked && sentences[cur]){
+    loopTimer=setTimeout(()=>{ if(document.getElementById("loop").checked) speakCurrent(); }, 3000);
+  }
+}
+function stopLoop(){ if(loopTimer){ clearTimeout(loopTimer); loopTimer=null; } }
+
+/* ---------- 句子载入 ---------- */
+function loadSentences(){
+  const raw=document.getElementById("sourceText").value;
+  sentences=raw.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  cur=0;
+  document.getElementById("sentCount").textContent=sentences.length?`共 ${sentences.length} 句`:"";
+  render();
+}
+function loadSample(){
+  document.getElementById("sourceText").value =
+`Retirement is a new beginning rather than an ending.
+It is never too late to learn something new.
+Regular exercise helps keep both body and mind active.
+Reading widely broadens our view of the world.
+Good communication comes from listening as much as speaking.`;
+  loadSentences();
+}
+function render(){
+  document.getElementById("curIdx").textContent=cur+1;
+  document.getElementById("totalIdx").textContent=sentences.length;
+  document.getElementById("compareBox").innerHTML="";
+  document.getElementById("userInput").value="";
+  document.getElementById("sentResult").textContent="";
+  const box=document.getElementById("curHidden");
+  if(!sentences.length){ box.textContent="（请先载入句子）"; return; }
+  box.textContent="（点击「朗读本句」，凭听到的内容写在下方）";
+}
+function prev(){ if(cur>0){ cur--; stopLoop(); render(); } }
+function next(){ if(cur<sentences.length-1){ cur++; stopLoop(); render(); } }
+function revealSentence(){ document.getElementById("curHidden").textContent=sentences[cur]; }
+
+/* ---------- 听写对照 ---------- */
+function normalize(t){ return t.toLowerCase().replace(/[^a-z0-9'\s]/g," ").trim().split(/\s+/).filter(Boolean); }
+function checkDictation(){
+  if(!sentences[cur]){ alert("请先载入句子"); return; }
+  const exp=normalize(sentences[cur]);
+  const got=normalize(document.getElementById("userInput").value);
+  if(!got.length){ alert("先写下你听到的内容再对照"); return; }
+
+  /* 双指针对齐 */
+  let ei=0, gi=0, html="", ok=0;
+  const extra=[];
+  while(ei<exp.length || gi<got.length){
+    if(ei<exp.length && gi<got.length && exp[ei]===got[gi]){
+      html+=`<span class="tok ok">${esc(exp[ei])}</span>`; ok++; ei++; gi++;
+    } else if(ei<exp.length){
+      html+=`<span class="tok miss">${esc(exp[ei])}</span>`; ei++;
+    } else {
+      extra.push(got[gi]); gi++;
+    }
+  }
+  if(extra.length) html+=`<div class="muted">多写的词：${extra.map(x=>`<span class="tok extra">${esc(x)}</span>`).join("")}</div>`;
+
+  document.getElementById("compareBox").innerHTML=html;
+  document.getElementById("curHidden").textContent=sentences[cur];
+
+  const acc = exp.length? Math.round(ok/exp.length*100):0;
+  checked++; totalTokens+=exp.length; hitTokens+=ok;
+  document.getElementById("sentResult").textContent=`本句正确率 ${acc}%`;
+  renderStats();
+}
+function renderStats(){
+  document.getElementById("stSent").textContent=sentences.length;
+  document.getElementById("stChecked").textContent=checked;
+  document.getElementById("stAcc").textContent= totalTokens? Math.round(hitTokens/totalTokens*100)+"%":"—";
+}
+
+/* ---------- 录音 ---------- */
+let mediaRecorder=null, chunks=[], recURLs=[];
+async function toggleRecord(){
+  if(mediaRecorder && mediaRecorder.state==="recording"){ mediaRecorder.stop(); return; }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    mediaRecorder=new MediaRecorder(stream);
+    chunks=[];
+    mediaRecorder.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+    mediaRecorder.onstop=()=>{
+      const blob=new Blob(chunks,{type:"audio/webm"});
+      const url=URL.createObjectURL(blob);
+      recURLs.unshift(url);
+      renderRecList();
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    mediaRecorder.start();
+    document.getElementById("recBtn").textContent="■ 停止录音";
+    document.getElementById("recBtn").classList.remove("good");
+  }catch(err){
+    alert("无法访问麦克风："+err.message+"（可检查浏览器权限，或仅做听写与跟读朗读）");
+  }
+}
+function renderRecList(){
+  const box=document.getElementById("recList");
+  box.innerHTML="";
+  recURLs.forEach((url,i)=>{
+    const div=document.createElement("div"); div.className="rec-item";
+    div.innerHTML=`<span class="muted">录音 ${recURLs.length-i}</span><audio controls src="${url}"></audio>`;
+    box.appendChild(div);
+  });
+}
+
+/* ---------- 工具 ---------- */
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+renderStats();
+</script>
+</body>
+</html>

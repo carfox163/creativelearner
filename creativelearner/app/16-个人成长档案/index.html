@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人学习成长档案 | CreativeLearner</title>
+<style>
+  :root{--bg:#f2f7f4;--card:#fff;--ink:#1d2b22;--sub:#5b7064;--line:#e2ece6;--brand:#2e8b6b;--brand-d:#1f614b;--accent:#e8a33d;--good:#2e9e6b;--shadow:0 2px 10px rgba(20,60,40,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .stat{background:#f8fcf9;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat .num{font-size:26px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:13px;color:var(--sub)}
+  .timeline{margin-top:10px}
+  .tl-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .tl-item:last-child{border-bottom:0}
+  .report-box{background:#f8fcf9;border:1px dashed var(--line);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:14px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">个人学习成长档案</div><div class="brand-sub">Learning Portfolio &amp; Progress Report · By CreativeLearner</div></div></div>
+  <div class="edge-note">💡 本页自动汇总同一浏览器内各工具的练习记录（词库、阅读、口语、写作、互评等），生成成长报告。数据仅保存在本机，更换浏览器或清理缓存后不可恢复。</div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats" id="statsBox"></div>
+
+  <div class="card">
+    <h2 class="sec">近期活动</h2>
+    <div class="timeline" id="timelineBox"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">成长报告</h2>
+    <div class="report-box" id="reportBox"></div>
+    <div class="toolbar">
+      <button class="btn primary" onclick="copyReport()">📋 复制报告文本</button>
+      <button class="btn" onclick="refresh()">🔄 刷新数据</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 个人成长档案 · 单文件离线可用</div>
+
+<script>
+/* 读取同源 localStorage 中各工具的记录 */
+function readLS(key){ try{ return JSON.parse(localStorage.getItem(key))||[] }catch(e){ return [] } }
+
+function collect(){
+  const vocab=readLS("cl_vocab_hub_v1");
+  const reading=readLS("cl_reading_results_v1");
+  const speaking=readLS("cl_speaking_records_v1");
+  const writing=readLS("cl_writing_records_v1");
+  const peer=readLS("cl_peer_reviews_v1");
+  const corpus=readLS("cl_corpus_v1");
+  const review=readLS("cl_listen_drill_v1");
+  const mastered=vocab.filter(w=>w.mastered).length;
+
+  const avgWpm=reading.length?Math.round(reading.reduce((a,b)=>a+b.wpm,0)/reading.length):0;
+  const avgAcc=reading.length?Math.round(reading.reduce((a,b)=>a+b.acc,0)/reading.length):0;
+
+  return {
+    vocab:vocab.length, mastered,
+    reading:reading.length, avgWpm, avgAcc,
+    speaking:speaking.length, writing:writing.length,
+    peer:peer.length, corpus:corpus.length, review:review.length
+  };
+}
+
+function render(){
+  const d=collect();
+  $("statsBox").innerHTML=`
+    <div class="stat"><div class="num">${d.vocab}</div><div class="label">收录单词</div></div>
+    <div class="stat"><div class="num">${d.mastered}</div><div class="label">已掌握</div></div>
+    <div class="stat"><div class="num">${d.reading}</div><div class="label">阅读训练次数</div></div>
+    <div class="stat"><div class="num">${d.avgWpm}</div><div class="label">平均 WPM</div></div>
+    <div class="stat"><div class="num">${d.speaking}</div><div class="label">口语练习</div></div>
+    <div class="stat"><div class="num">${d.writing}</div><div class="label">写作记录</div></div>
+    <div class="stat"><div class="num">${d.peer}</div><div class="label">互评份数</div></div>
+    <div class="stat"><div class="num">${d.corpus}</div><div class="label">语料条数</div></div>`;
+
+  const events=[];
+  if(d.vocab)events.push(`词库：收录 ${d.vocab} 词，已掌握 ${d.mastered} 词`);
+  if(d.reading)events.push(`阅读：训练 ${d.reading} 次，平均 ${d.avgWpm} WPM、理解率 ${d.avgAcc}%`);
+  if(d.speaking)events.push(`口语：完成 ${d.speaking} 次情景回答`);
+  if(d.writing)events.push(`写作：保存 ${d.writing} 份练习`);
+  if(d.peer)events.push(`互评：参与 ${d.peer} 份同伴评价`);
+  if(d.corpus)events.push(`语料：整理 ${d.corpus} 条`);
+  $("timelineBox").innerHTML=events.length?events.map(e=>`<div class="tl-item">· ${e}</div>`).join(""):'<div class="muted">还没有练习记录，先去各个工具开始第一项练习吧。</div>';
+
+  const report=`【CreativeLearner 学习成长报告】
+生成时间：${new Date().toLocaleString()}
+
+一、词汇
+· 收录单词 ${d.vocab} 个，已掌握 ${d.mastered} 个。
+
+二、阅读
+· 训练 ${d.reading} 次，平均速度 ${d.avgWpm} WPM，平均理解率 ${d.avgAcc}%。
+
+三、输出练习
+· 口语情景回答 ${d.speaking} 次；写作 / 翻译练习 ${d.writing} 份；同伴互评 ${d.peer} 份。
+
+四、积累
+· 整理语料 ${d.corpus} 条。
+
+五、下一步建议
+· 针对仍不熟练的生词，按复习曲线反复巩固；
+· 继续保持阅读量，记录 WPM 与理解率的变化；
+· 增加口语与写作输出，结合互评量规改进表达。`;
+  $("reportBox").textContent=report;
+  window._report=report;
+}
+function copyReport(){ navigator.clipboard?.writeText(window._report||""); alert("报告已复制"); }
+function refresh(){ render(); }
+function $(id){return document.getElementById(id)}
+render();
+</script>
+</body>
+</html>

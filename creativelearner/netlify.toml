@@ -1,0 +1,13 @@
+# Netlify 静态站点配置（纯静态，无构建命令）
+[build]
+  publish = "."
+
+# 友好 URL：访问 /app/01-词汇复习中心 自动指向对应 index.html
+[build.processing]
+  skip_processing = false
+
+# 404 回退到首页（可选，便于刷新子页面）
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
