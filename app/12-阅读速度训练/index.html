@@ -296,7 +296,7 @@ function renderQuiz(qs){
     const letters=["A","B","C","D"];
     const d=document.createElement("div"); d.className="ai-q";
     d.innerHTML=
-      `<div class="qt"><b>${qi+1}.</b> ${esc(q.q)} ${ttsBtn(q.q,"en")}</div>`+
+      `<div class="qt"><b>${qi+1}.</b> ${esc(q.q)} ${ttsBtn(`${qi+1}. ${q.q}`,"en")}</div>`+
       q.options.map((o,oi)=>{const L=letters[oi];return `<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${L}. ${esc(o)}</span>${ttsBtn(`${L}. ${o}`,"en")}</div>`;}).join("");
     box.appendChild(d);
   });
@@ -554,11 +554,11 @@ function readOneAnalysis(ai){
 function readAllQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
   speakQueue=[]; speechSynthesis.cancel();
-  aiQuiz.forEach(q=>{
-    enqueueSpeak(q.q,"en");
+  aiQuiz.forEach((q,qi)=>{
+    enqueueSpeak(`${qi+1}. ${q.q}`,"en",{pauseAfter:1000});
     q.options.forEach((o,oi)=>{
       const L=["A","B","C","D"][oi]||String(oi+1);
-      enqueueSpeak(`${L}. ${o}`,"en",{pauseAfter:500});
+      enqueueSpeak(`${L}. ${o}`,"en",{pauseAfter:1000});
     });
   });
   startQueue();
