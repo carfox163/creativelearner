@@ -21,7 +21,9 @@ const PROVIDERS = {
   siliconflow: {
     url: "https://api.siliconflow.cn/v1/chat/completions",
     envKey: "SILICONFLOW_API_KEY",
-    defaultModel: "THUDM/GLM-Z1-9B-0414",
+    // 实测：GLM-4-9B-0414 英文出题最对口（5/6）；备选 Qwen/Qwen2.5-7B-Instruct（6/7）。
+    // 已排除（>30s 超时）：Qwen3-8B、Qwen3.5-4B、GLM-Z1-9B-0414、Xing4.1-Preview。
+    defaultModel: "THUDM/GLM-4-9B-0414",
     modelPrefix: "/"
   }
 };

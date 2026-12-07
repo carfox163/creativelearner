@@ -20,10 +20,11 @@ const PROVIDERS = {
   siliconflow: {
     url: "https://api.siliconflow.cn/v1/chat/completions",
     envKey: "SILICONFLOW_API_KEY",
-    // 免费候选（官方价格页标注免费；实名后实测再定稿）：
-    //   THUDM/GLM-Z1-9B-0414        推理 9B，免费
-    //   XingChenAGI/Xing4.1-Preview 天翼预览版，免费（限时）
-    defaultModel: "THUDM/GLM-Z1-9B-0414",
+    // 免费候选实测（2026-12-08）：
+    //   THUDM/GLM-4-9B-0414        英文出题最对口，5/6 成功，10–13s（预留默认）
+    //   Qwen/Qwen2.5-7B-Instruct   6/7 成功，7.8–20.7s，备选
+    //   已排除（>30s 超时）：Qwen/Qwen3-8B、Qwen/Qwen3.5-4B、THUDM/GLM-Z1-9B-0414、XingChenAGI/Xing4.1-Preview
+    defaultModel: "THUDM/GLM-4-9B-0414",
     // 硅基流动模型 ID 形如 "厂商/模型名"，含斜杠
     modelPrefix: "/"
   }
