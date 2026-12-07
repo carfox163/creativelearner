@@ -93,6 +93,11 @@
         <option value="cet4" selected>CET-4</option>
         <option value="cet6">CET-6</option>
       </select>
+      <label class="muted">AI 引擎</label>
+      <select id="aiEngine" style="width:auto" onchange="saveEngine()">
+        <option value="siliconflow">硅基 GLM-4-9B（免费）</option>
+        <option value="zhipu">智谱 glm-4-plus（稳妥）</option>
+      </select>
       <button class="btn primary" onclick="startReading()">▶ 开始阅读并计时</button>
       <button class="btn" onclick="resetAll()">🔄 重置</button>
       <span class="muted" id="timer">用时 0 秒</span>
@@ -385,10 +390,20 @@ function resetAll(){
 }
 
 /* ================= AI 调用（经本站服务端代理，Key 不进前端） ================= */
-// 默认走硅基流动 GLM-4-9B-0414（免费档）；厂商与密钥由服务端环境变量 AI_PROVIDER 决定，前端不写死、不暴露 Key。
-// AI_PROVIDER 留空 = 服务端默认（siliconflow）；智谱 glm-4-plus 为备选，服务端设 AI_PROVIDER=zhipu 即切回。
-const AI_MODEL="THUDM/GLM-4-9B-0414";
-const AI_PROVIDER="";
+// 页面内可一键切换引擎；密钥只存服务端环境变量，前端只传厂商与模型名，不暴露 Key。
+// siliconflow 硅基流动 GLM-4-9B-0414（免费档，默认）；zhipu 智谱 glm-4-plus（稳妥备选）。
+const AI_ENGINES={
+  siliconflow:{provider:"siliconflow", model:"THUDM/GLM-4-9B-0414"},
+  zhipu:{provider:"zhipu", model:"glm-4-plus"}
+};
+const LS_ENGINE="cl_ai_engine_v1";
+function currentEngine(){
+  const k=$("aiEngine")?$("aiEngine").value:"siliconflow";
+  return AI_ENGINES[k]||AI_ENGINES.siliconflow;
+}
+function saveEngine(){
+  try{ localStorage.setItem(LS_ENGINE,$("aiEngine").value); }catch(e){}
+}
 function setStatus(msg,type){
   const el=$("aiStatus");
   if(!msg){ el.className="status"; el.textContent=""; return; }
@@ -397,6 +412,7 @@ function setStatus(msg,type){
 }
 
 async function callAI(messages, maxTokens, opts){
+  const eng=currentEngine();
   const ctrl=new AbortController();
   const timer=setTimeout(()=>ctrl.abort(),55000);
   let resp;
@@ -404,7 +420,7 @@ async function callAI(messages, maxTokens, opts){
     resp=await fetch("/api/ai-proxy",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:AI_MODEL,provider:AI_PROVIDER||undefined,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
+      body:JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
       signal:ctrl.signal
     });
   }catch(e){
@@ -632,6 +648,12 @@ function loadDocFile(f){
 })();
 
 /* 初始化 */
+(function initEngine(){
+  let saved="siliconflow";
+  try{ saved=localStorage.getItem(LS_ENGINE)||"siliconflow"; }catch(e){}
+  if(!AI_ENGINES[saved]) saved="siliconflow";
+  $("aiEngine").value=saved;
+})();
 $("passageTts").onclick=()=>speakText((normalizedArticle||$("article").value).trim(),"en");
 updateWordCount();
 renderHistory();
