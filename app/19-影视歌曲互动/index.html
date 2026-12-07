@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>影视歌曲 · 英语互动 | CreativeLearner</title>
+<style>
+  :root{--bg:#f6f2f7;--card:#fff;--ink:#2a202e;--sub:#6d6170;--line:#ece3ee;--brand:#7a4a8a;--brand-d:#573363;--accent:#e8a33d;--good:#2e9e6b;--shadow:0 2px 10px rgba(70,30,80,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .clip{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+  .clip h3{font-size:16px;margin-bottom:6px}
+  .clip .type{display:inline-block;background:#f1ebf5;color:var(--brand-d);border-radius:8px;padding:1px 8px;font-size:12px}
+  .line{background:#faf7fc;border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-style:italic}
+  .vote{display:flex;gap:8px;margin:10px 0}
+  .vote button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:13px}
+  .vote b{margin-left:6px}
+  .comments{margin-top:10px}
+  .comment{font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .modal-mask{position:fixed;inset:0;background:rgba(40,20,50,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal-mask.show{display:flex}
+  .modal{background:#fff;border-radius:16px;padding:20px;max-width:560px;width:100%}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">影视歌曲 · 英语互动</div><div class="brand-sub">Clips, Fill-in-blank &amp; Votes · By CreativeLearner</div></div></div>
+  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；看片段填台词 / 歌词、投票并留言。互动记录仅保存在本机。</div>
+</div></header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn primary" onclick="openAdd()">＋ 新增片段</button>
+    <span class="muted">猜台词、填歌词，喜欢就投一票。</span>
+  </div>
+  <div class="grid" id="clipBox"></div>
+</div>
+
+<div class="modal-mask" id="mask"><div class="modal">
+  <h2 class="sec">新增片段</h2>
+  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+    <div><label class="muted">标题</label><input id="fTitle"></div>
+    <div><label class="muted">类型</label><select id="fType"><option>影视</option><option>歌曲</option></select></div>
+  </div>
+  <label class="muted">台词 / 歌词（挖空处用 ___ 表示）</label>
+  <textarea id="fLine" rows="3" placeholder="Life is like a box of ___ ."></textarea>
+  <label class="muted">正确答案</label><input id="fAnswer" placeholder="chocolates">
+  <div class="toolbar" style="justify-content:flex-end;margin-top:14px">
+    <button class="btn" onclick="closeModal()">取消</button>
+    <button class="btn primary" onclick="saveClip()">保存</button>
+  </div>
+</div></div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 影视歌曲互动 · 单文件离线可用</div>
+
+<script>
+const LS="cl_clips_v1";
+let clips=[];
+function load(){try{clips=JSON.parse(localStorage.getItem(LS))||[]}catch(e){clips=[]}if(!clips.length)seed()}
+function seed(){clips=[
+  {id:uid(),title:"Forrest Gump 阿甘正传",type:"影视",line:"Life is like a box of ___ ; you never know what you're gonna get.",answer:"chocolates",likes:2,meh:0,comments:["经典开场台词，寓意人生充满未知。"]},
+  {id:uid(),title:"Lemon Tree 柠檬树",type:"歌曲",line:"I'm sitting here in a boring ___ , it's just another rainy Sunday afternoon.",answer:"room",likes:1,meh:0,comments:[]}
+];save()}
+function save(){localStorage.setItem(LS,JSON.stringify(clips))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+function render(){
+  const box=$("clipBox"); box.innerHTML="";
+  clips.forEach(c=>{
+    const div=document.createElement("div"); div.className="clip";
+    div.innerHTML=`
+      <h3>${esc(c.title)}</h3><span class="type">${esc(c.type)}</span>
+      <div class="line">${esc(c.line)}</div>
+      <div class="toolbar">
+        <input id="ans-${c.id}" placeholder="填入答案" style="max-width:160px">
+        <button class="btn" onclick="checkAns('${c.id}')">核对</button>
+        <span class="muted" id="fb-${c.id}"></span>
+      </div>
+      <div class="vote">
+        <button onclick="vote('${c.id}','like')">👍 喜欢 <b>${c.likes}</b></button>
+        <button onclick="vote('${c.id}','meh')">😐 一般 <b>${c.meh}</b></button>
+      </div>
+      <div class="comments" id="cm-${c.id}">${c.comments.map(x=>`<div class="comment">💬 ${esc(x)}</div>`).join("")}</div>
+      <div class="toolbar"><input id="cmt-${c.id}" placeholder="写下你的看法…" style="flex:1"><button class="btn" onclick="addComment('${c.id}')">留言</button></div>`;
+    box.appendChild(div);
+  });
+}
+function checkAns(id){
+  const c=clips.find(x=>x.id===id); const v=$("ans-"+id).value.trim().toLowerCase();
+  $("fb-"+id).textContent= v===c.answer.toLowerCase()? "✅ 答对了！":"❌ 再想想，答案是 "+c.answer;
+}
+function vote(id,k){const c=clips.find(x=>x.id===id);c[k]++;save();render()}
+function addComment(id){
+  const c=clips.find(x=>x.id===id); const t=$("cmt-"+id).value.trim();
+  if(!t)return; c.comments.push(t); save(); render();
+}
+function openAdd(){$("fTitle").value="";$("fType").value="影视";$("fLine").value="";$("fAnswer").value="";show()}
+function saveClip(){
+  const title=$("fTitle").value.trim(), line=$("fLine").value.trim(), ans=$("fAnswer").value.trim();
+  if(!title||!line||!ans){alert("请填写完整");return}
+  clips.push({id:uid(),title,type:$("fType").value,line,answer:ans,likes:0,meh:0,comments:[]});
+  save();closeModal();render();
+}
+function show(){$("mask").classList.add("show")} function closeModal(){$("mask").classList.remove("show")}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+load();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写作 · 翻译自评工作台 | CreativeLearner</title>
+<style>
+  :root{--bg:#f5f4f0;--card:#fff;--ink:#26281f;--sub:#66695c;--line:#e7e4d8;--brand:#6b5b23;--brand-d:#4c3f16;--accent:#e8a33d;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(70,60,20,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  textarea,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:12px 0}
+  .stat{background:#faf8f2;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .num{font-size:24px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:12px;color:var(--sub)}
+  .check-list{margin:8px 0}
+  .check-item{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .check-item:last-child{border-bottom:0}
+  .ok{color:var(--good)}.warn{color:var(--warn)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .phrase{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+  .phrase:hover{border-color:var(--brand)}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  @media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">写作 · 翻译自评工作台</div><div class="brand-sub">Self-Assessment for Writing &amp; Translation · By CreativeLearner</div></div></div>
+  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；自检为规则提示，不替代教师批改。作品与记录仅保存在本机浏览器。</div>
+</div></header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="toolbar">
+      <strong>类型：</strong>
+      <button class="btn primary" id="typeEssay" onclick="setType('essay')">英语作文</button>
+      <button class="btn" id="typeTrans" onclick="setType('trans')">翻译练习</button>
+      <span class="muted" id="typeHint"></span>
+    </div>
+    <label class="muted">题目 / 主题</label>
+    <input id="title" placeholder="如：Online Learning" style="margin-bottom:10px">
+    <label class="muted">正文（粘贴你的作文或译文）</label>
+    <textarea id="draft" rows="8" placeholder="Write or paste your draft here…"></textarea>
+    <div class="toolbar" style="margin-top:10px">
+      <button class="btn primary" onclick="selfCheck()">✅ 开始自检</button>
+      <button class="btn" onclick="saveRecord()">💾 保存本次记录</button>
+      <button class="btn" onclick="clearAll()">🗑 清空</button>
+    </div>
+  </div>
+
+  <div class="card" id="checkCard" style="display:none">
+    <h2 class="sec">自检结果</h2>
+    <div class="stats" id="statsBox"></div>
+    <div class="check-list" id="checkList"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2 class="sec">范文对照</h2>
+      <textarea id="model" rows="6" placeholder="粘贴参考范文，便于逐段对照…"></textarea>
+      <div class="muted" style="margin-top:8px">对照要点：观点是否完整、结构是否清晰、语言是否准确得体。</div>
+    </div>
+    <div class="card">
+      <h2 class="sec">高频句型库（点击复制）</h2>
+      <div id="phraseBox"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">已保存记录</h2>
+    <div id="recordBox" class="muted">暂无记录。</div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 写作翻译自评工作台 · 单文件离线可用</div>
+
+<script>
+const LS="cl_writing_records_v1";
+let type="essay";
+const CONNECTORS=["however","therefore","moreover","furthermore","in addition","for example","on the other hand","in conclusion","as a result","meanwhile"];
+const PHRASES=[
+  "It is widely acknowledged that …","There is no denying that …",
+  "From my perspective, …","What matters most is that …",
+  "A case in point is …","By contrast, …","In terms of …",
+  "Taking all these factors into consideration, …","It can be concluded that …"
+];
+let records=[];
+try{records=JSON.parse(localStorage.getItem(LS))||[]}catch(e){records=[]}
+
+function setType(t){type=t;$("typeEssay").classList.toggle("primary",t==="essay");$("typeTrans").classList.toggle("primary",t==="trans");$("typeHint").textContent=t==="essay"?"关注结构、连贯与句式多样性":"关注准确、完整与语气得体";}
+
+function selfCheck(){
+  const text=$("draft").value.trim();
+  if(!text){alert("请先输入正文");return}
+  const words=text.split(/\s+/).filter(Boolean);
+  const sents=text.split(/[.!?。！？]/).map(s=>s.trim()).filter(Boolean);
+  const chars=text.length;
+  const low=text.toLowerCase();
+  const usedC=CONNECTORS.filter(c=>low.includes(c));
+  const lens=sents.map(s=>s.split(/\s+/).filter(Boolean).length);
+  const avg=lens.length?(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1):0;
+  const long=lens.filter(n=>n>=20).length, short=lens.filter(n=>n<=8).length;
+
+  $("statsBox").innerHTML=`
+    <div class="stat"><div class="num">${chars}</div><div class="label">字符数</div></div>
+    <div class="stat"><div class="num">${words.length}</div><div class="label">单词数</div></div>
+    <div class="stat"><div class="num">${sents.length}</div><div class="label">句子数</div></div>
+    <div class="stat"><div class="num">${avg}</div><div class="label">句均词数</div></div>`;
+
+  const checks=[];
+  checks.push(text[0]===text[0].toUpperCase()?["ok","首字母已大写"]:["warn","句首建议大写"]);
+  checks.push(/[.!?。！？]$/.test(text)?["ok","结尾有标点"]:["warn","结尾缺少标点"]);
+  checks.push(usedC.length?["ok","已使用衔接词："+usedC.join("、")]:["warn","建议加入 however / therefore / for example 等衔接词"]);
+  checks.push(long>=1&&short>=1?["ok","长短句搭配较均衡"]:["warn","句子长度偏单一，可穿插短句强调"]);
+  const repeat=words.filter((w,i)=>words.indexOf(w)!==i).length;
+  checks.push(repeat<=words.length*0.2?["ok","用词重复度可控"]:["warn","部分词汇重复较多，可替换同义词"]);
+  if(type==="trans"){ checks.push(/[，。；]/.test(text)&&/[a-zA-Z]/.test(text)?["warn","译文中注意中英标点不要混用"]:["ok","标点使用正常"]); }
+
+  $("checkList").innerHTML=checks.map(c=>`<div class="check-item"><span class="${c[0]}">${c[0]==="ok"?"✔":"⚠"}</span> ${c[1]}</div>`).join("");
+  $("checkCard").style.display="";
+}
+
+function saveRecord(){
+  const text=$("draft").value.trim();
+  if(!text){alert("没有可保存的正文");return}
+  const words=text.split(/\s+/).filter(Boolean).length;
+  records.unshift({title:$("title").value.trim()||"未命名",type,words,at:new Date().toLocaleString()});
+  localStorage.setItem(LS,JSON.stringify(records));
+  renderRecords();
+  alert("已保存本次记录");
+}
+function renderRecords(){
+  const box=$("recordBox");
+  if(!records.length){box.innerHTML="暂无记录。";return}
+  box.innerHTML="<table><thead><tr><th>标题</th><th>类型</th><th>词数</th><th>时间</th></tr></thead><tbody>"+
+    records.map(r=>`<tr><td>${esc(r.title)}</td><td>${r.type==="essay"?"作文":"翻译"}</td><td>${r.words}</td><td>${r.at}</td></tr>`).join("")+"</tbody></table>";
+}
+function clearAll(){ if(confirm("清空当前正文与范文？")){$("draft").value="";$("model").value="";$("checkCard").style.display="none"} }
+
+function renderPhrases(){
+  $("phraseBox").innerHTML=PHRASES.map(p=>`<div class="phrase" onclick="copyText('${p.replace(/'/g,"\\'")}')">${esc(p)}</div>`).join("");
+}
+function copyText(t){navigator.clipboard?.writeText(t);alert("已复制："+t)}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+setType("essay");renderPhrases();renderRecords();
+</script>
+</body>
+</html>

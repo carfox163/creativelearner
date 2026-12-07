@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- ===== 移动端 / PWA 可安装性 meta（复制样板时保留这一段） ===== -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#2b5876">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CreativeLearner">
+  <meta name="description" content="CreativeLearner 外语学习工具 · 移动端适配与可安装样板">
+  <!--
+    真正打包为 PWA 时，在静态空间（如 Netlify）同目录补充：
+    1) manifest.json：name / short_name / start_url / display:standalone / theme_color / icons(192,512)
+    2) service-worker.js：预缓存核心页面与静态资源，提供离线回退
+    3) 在本页 <head> 引入：<link rel="manifest" href="./manifest.json">
+       并在页面脚本注册：navigator.serviceWorker.register("./service-worker.js")
+    单文件 HTML 本身无法内联 manifest 与 SW；本样板先把响应式布局、触摸交互与自检清单做好。
+  -->
+  <title>移动端适配 · PWA 样板 | CreativeLearner</title>
+  <style>
+    :root{
+      --bg:#f3f6f9; --card:#fff; --ink:#1c2a33; --sub:#5c707c; --line:#e2eaf0;
+      --brand:#2b5876; --brand-d:#1d3d52; --accent:#e8a33d; --good:#2e9e6b; --warn:#d9534f;
+      --shadow:0 2px 10px rgba(20,50,70,.08); --radius:14px;
+      --tabbar:64px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom))}
+    .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+    header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+    .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+    .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+    .brand-title{font-size:20px;font-weight:800}
+    .brand-sub{font-size:12px;opacity:.85}
+    .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+    h2.sec{font-size:17px;margin-bottom:12px}
+    .muted{color:var(--sub);font-size:13px}
+    .btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font-size:15px;cursor:pointer;min-height:44px}
+    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    /* 响应式栅格：桌面 3 列，平板 2 列，手机 1 列 */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .demo-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+    .demo-card h3{margin-bottom:6px;font-size:15px}
+    .demo-card p{font-size:13px;color:var(--sub)}
+    /* 自检清单 */
+    .check-group{margin:10px 0}
+    .check-group h3{font-size:14px;margin-bottom:8px;color:var(--brand-d)}
+    .check-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+    .check-item:last-child{border-bottom:0}
+    .check-item input{width:20px;height:20px;margin-top:3px;accent-color:var(--brand)}
+    .check-item .ci{font-size:14px}
+    .check-item .cd{font-size:12px;color:var(--sub)}
+    .stat-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+    .chip{background:#eef4f7;color:var(--brand-d);border-radius:10px;padding:6px 12px;font-size:13px}
+    /* 移动端底部导航演示 */
+    .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+    .tabbar button{flex:1;border:0;background:transparent;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--sub);cursor:pointer;min-height:var(--tabbar)}
+    .tabbar button.active{color:var(--brand)}
+    .tabbar .ic{font-size:20px}
+    .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+    code{background:#eef4f7;border-radius:6px;padding:1px 6px;font-size:12px}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div class="logo">CL</div>
+      <div>
+        <div class="brand-title">移动端适配 · PWA 样板</div>
+        <div class="brand-sub">Responsive Layout · Installable Skeleton · By CreativeLearner</div>
+      </div>
+    </div>
+    <div class="edge-note">💡 本页是可复制的骨架：响应式栅格、触摸友好按钮、移动端底部导航与安装自检清单。把你的工具页面套用这套结构，即可在手机上良好显示，并为后续打包 PWA 做好准备。</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="card">
+    <h2 class="sec">响应式演示卡片（自动适配屏幕宽度）</h2>
+    <div class="grid">
+      <div class="demo-card"><h3>📚 词库复习</h3><p>生词收录、遗忘曲线推送、错词本导出。</p></div>
+      <div class="demo-card"><h3>👂 听力精听</h3><p>逐句听写对照、录音跟读回放、语速调节。</p></div>
+      <div class="demo-card"><h3>🧭 测评画像</h3><p>学习风格与跨文化测评，弱项直达练习。</p></div>
+      <div class="demo-card"><h3>📖 精读课件</h3><p>生词点读、长难句拆解、读后自动判分。</p></div>
+      <div class="demo-card"><h3>🎯 题库自测</h3><p>多频道选择题刷题，即时反馈与错题本。</p></div>
+      <div class="demo-card"><h3>🔤 音标练习</h3><p>音标示范发音、最小对立体听音辨词。</p></div>
+    </div>
+    <div class="stat-row" style="margin-top:14px">
+      <span class="chip">按钮最小高度 44px，便于手指点按</span>
+      <span class="chip">viewport-fit=cover 适配刘海屏</span>
+      <span class="chip">安全区底部留白，避免遮挡</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec">📋 PWA 安装性自检清单</h2>
+    <p class="muted">勾选状态保存在本机；正式打包成可安装应用时，逐项确认。</p>
+    <div class="check-group">
+      <h3>基础配置</h3>
+      <label class="check-item"><input type="checkbox" data-k="manifest"><span><span class="ci">已提供 manifest.json</span><br><span class="cd">含 name、short_name、start_url、display:standalone、theme_color、192/512 图标</span></span></label>
+      <label class="check-item"><input type="checkbox" data-k="sw"><span><span class="ci">已注册 Service Worker</span><br><span class="cd">预缓存核心页面与静态资源，断网时有离线回退页面</span></span></label>
+      <label class="check-item"><input type="checkbox" data-k="https"><span><span class="ci">站点通过 HTTPS 访问</span><br><span class="cd">PWA 与 Service Worker 要求安全上下文（localhost 调试除外）</span></span></label>
+    </div>
+    <div class="check-group">
+      <h3>体验与离线</h3>
+      <label class="check-item"><input type="checkbox" data-k="offline"><span><span class="ci">核心功能可离线使用</span><br><span class="cd">背词、听写、测评等不依赖实时网络的功能在断网时仍可用</span></span></label>
+      <label class="check-item"><input type="checkbox" data-k="icons"><span><span class="ci">图标与启动画面就绪</span><br><span class="cd">提供 maskable 图标，避免安装后图标被裁切</span></span></label>
+      <label class="check-item"><input type="checkbox" data-k="responsive"><span><span class="ci">布局在手机 / 平板 / 桌面均正常</span><br><span class="cd">按钮可点按、文字不溢出、底部导航不遮挡内容</span></span></label>
+    </div>
+    <div class="check-group">
+      <h3>发布前</h3>
+      <label class="check-item"><input type="checkbox" data-k="test"><span><span class="ci">真机预览通过</span><br><span class="cd">用手机浏览器打开，验证发音、录音、听写与保存功能</span></span></label>
+      <label class="check-item"><input type="checkbox" data-k="share"><span><span class="ci">分享与入口已配置</span><br><span class="cd">在研学空间首页、公众号或课程页放置访问入口</span></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec">🚀 部署提示</h2>
+    <p class="muted">
+      1. 单文件 HTML 可直接放到 Netlify / 研学空间目录访问；<br>
+      2. 若要“添加到主屏幕”并离线可用，需在同目录补充 <code>manifest.json</code> 与 <code>service-worker.js</code>（方法见本页 head 注释）；<br>
+      3. 现有各工具页已做基础响应式，套用本样板的栅格与底部导航即可提升手机体验；<br>
+      4. 浏览器录音、语音合成等能力需在 HTTPS 与 Edge / Chrome 环境下使用。
+    </p>
+  </section>
+</div>
+
+<!-- 移动端底部导航演示 -->
+<nav class="tabbar">
+  <button class="active" type="button"><span class="ic">🏠</span><span>首页</span></button>
+  <button type="button"><span class="ic">📚</span><span>词库</span></button>
+  <button type="button"><span class="ic">🎯</span><span>练习</span></button>
+  <button type="button"><span class="ic">👤</span><span>我的</span></button>
+</nav>
+
+<div class="foot">CreativeLearner 外语研学空间 · 移动端适配与 PWA 样板 · 单文件离线可用</div>
+
+<script>
+/* 自检清单勾选状态本地保存 */
+const LS_KEY="cl_pwa_checklist_v1";
+let saved={};
+try{ saved=JSON.parse(localStorage.getItem(LS_KEY))||{}; }catch(e){ saved={}; }
+document.querySelectorAll(".check-item input").forEach(cb=>{
+  cb.checked=!!saved[cb.dataset.k];
+  cb.addEventListener("change",()=>{
+    saved[cb.dataset.k]=cb.checked;
+    localStorage.setItem(LS_KEY,JSON.stringify(saved));
+  });
+});
+
+/* 底部导航演示切换高亮 */
+document.querySelectorAll(".tabbar button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".tabbar button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+  });
+});
+</script>
+</body>
+</html>

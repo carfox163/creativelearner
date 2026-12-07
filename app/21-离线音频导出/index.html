@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>离线音频批量生成 | CreativeLearner</title>
+<style>
+  :root{--bg:#f3f5f8;--card:#fff;--ink:#1d2930;--sub:#5b6d76;--line:#e3ebef;--brand:#3a5f8a;--brand-d:#284563;--accent:#e8a33d;--good:#2e9e6b;--shadow:0 2px 10px rgba(20,50,80,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+  .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  .out-box{background:#f7f9fc;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:13px;white-space:pre-wrap;max-height:260px;overflow:auto}
+  .list-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .list-item:last-child{border-bottom:0}
+  .list-item .txt{flex:1}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">离线音频批量生成</div><div class="brand-sub">Batch Audio Script &amp; Preview · By CreativeLearner</div></div></div>
+  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；粘贴词表或句子，设置遍数与停顿，生成带停顿标记的配音文案，可逐句试听、复制或下载后到配音工具合成音频。</div>
+</div></header>
+
+<div class="wrap">
+  <div class="card">
+    <h2 class="sec">① 输入内容（一行一条）</h2>
+    <textarea id="source" rows="6" placeholder="retirement&#10;predict&#10;conclusion"></textarea>
+    <div class="grid2">
+      <div class="field"><label>每条朗读遍数</label><select id="repeats"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div class="field"><label>条间间隔（秒）</label><input id="gap" type="number" value="6" min="1"></div>
+      <div class="field"><label>遍间间隔（秒）</label><input id="innerGap" type="number" value="3" min="1"></div>
+      <div class="field"><label>英文语速</label><select id="rate"><option value="0.7">0.7×</option><option value="0.85" selected>0.85×</option><option value="1">1.0×</option></select></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" onclick="generate()">🎙 生成配音文案</button>
+      <button class="btn" onclick="previewAll()">▶ 试听全部</button>
+      <button class="btn" onclick="copyOut()">📋 复制文案</button>
+      <button class="btn" onclick="downloadOut()">⬇ 下载文案</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">② 条目试听</h2>
+    <div id="listBox" class="muted">生成后可在此逐句试听。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">③ 停顿标记文案（可粘贴到配音工具）</h2>
+    <div class="out-box" id="outBox">（生成后在此显示带 &lt;break time="Xs"/&gt; 标记的文案）</div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 离线音频批量生成 · 单文件离线可用</div>
+
+<script>
+let items=[];
+function parseItems(){ return $("source").value.split(/\n/).map(s=>s.trim()).filter(Boolean); }
+
+function generate(){
+  items=parseItems();
+  if(!items.length){alert("请先输入内容");return}
+  const rep=+$("#repeats").value, gap=+$("#gap").value||6, inner=+$("#innerGap").value||3;
+  /* 生成带停顿标记文案 */
+  let script=[];
+  items.forEach((it,i)=>{
+    for(let r=0;r<rep;r++){
+      script.push(it);
+      script.push(`<break time="${inner}s"/>`);
+    }
+    script.push(`<break time="${gap}s"/>`);
+  });
+  $("outBox").textContent=script.join("\n");
+  renderList();
+}
+function renderList(){
+  const box=$("listBox");
+  if(!items.length){box.textContent="生成后可在此逐句试听。";return}
+  box.innerHTML=items.map((it,i)=>`<div class="list-item"><span class="txt">${i+1}. ${esc(it)}</span><button class="btn" onclick="speakItem(${i})">🔊 试听</button></div>`).join("");
+}
+function speakItem(i){ speak(items[i]); }
+function previewAll(){
+  items.forEach((it,i)=>setTimeout(()=>speak(it),i*1500));
+}
+function copyOut(){ navigator.clipboard?.writeText($("outBox").textContent); alert("文案已复制"); }
+function downloadOut(){
+  const blob=new Blob([$("outBox").textContent],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="配音文案.txt";a.click();
+}
+
+/* TTS */
+let enVoice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();enVoice=v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=parseFloat($("rate").value);u.voice=enVoice;speechSynthesis.speak(u)}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+</script>
+</body>
+</html>

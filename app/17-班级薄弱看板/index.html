@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>班级薄弱项看板 | CreativeLearner</title>
+<style>
+  :root{--bg:#f6f4f2;--card:#fff;--ink:#29211f;--sub:#6f6259;--line:#ece3dd;--brand:#8a4b3a;--brand-d:#633327;--accent:#e8a33d;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(80,40,30,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1080px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  textarea,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+  .stat{background:#fdf8f6;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .stat .num{font-size:26px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:13px;color:var(--sub)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--sub);font-size:12px}
+  .bar-row{margin:8px 0}
+  .bar-row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .bar{height:12px;background:#f3ece9;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--brand)}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">班级薄弱项看板</div><div class="brand-sub">Class Weakness Dashboard · By CreativeLearner</div></div></div>
+  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；登记学生测验 / 练习成绩与薄弱点，统计班级平均分与高频薄弱项，辅助课堂讲评。数据仅保存在本机。</div>
+</div></header>
+
+<div class="wrap">
+  <div class="card">
+    <h2 class="sec">① 批量导入成绩（每行一条：姓名,得分,薄弱点）</h2>
+    <textarea id="bulk" rows="5" placeholder="王志轩,82,听力&#10;李雨,75,词汇&#10;陈默,90,阅读"></textarea>
+    <div class="toolbar">
+      <button class="btn primary" onclick="addBulk()">＋ 导入记录</button>
+      <button class="btn" onclick="exportCSV()">⬇ 导出 CSV</button>
+      <button class="btn" onclick="clearAll()">🗑 清空全部</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="stN">0</div><div class="label">学生记录数</div></div>
+    <div class="stat"><div class="num" id="stAvg">—</div><div class="label">班级平均分</div></div>
+    <div class="stat"><div class="num" id="stLow">0</div><div class="label">不及格人数</div></div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">② 高频薄弱项分布</h2>
+    <div id="weakBox"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">③ 成绩明细</h2>
+    <div id="tableBox"></div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 班级薄弱看板 · 单文件离线可用</div>
+
+<script>
+const LS="cl_class_dashboard_v1";
+let records=[];
+function load(){try{records=JSON.parse(localStorage.getItem(LS))||[]}catch(e){records=[]}}
+function save(){localStorage.setItem(LS,JSON.stringify(records))}
+
+function addBulk(){
+  const lines=$("bulk").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  let n=0;
+  lines.forEach(line=>{
+    const [name,score,weak]=line.split(/[,，]/).map(x=>x?x.trim():"");
+    if(!name||score==null)return;
+    records.push({name,score:+score||0,weak:weak||"未标注",at:new Date().toLocaleString()}); n++;
+  });
+  save(); $("bulk").value=""; render(); alert(`已导入 ${n} 条记录`);
+}
+function render(){
+  $("stN").textContent=records.length;
+  const avg=records.length?Math.round(records.reduce((a,b)=>a+b.score,0)/records.length*10)/10:0;
+  $("stAvg").textContent=records.length?avg:"—";
+  $("stLow").textContent=records.filter(r=>r.score<60).length;
+
+  /* 薄弱点频次 */
+  const freq={};
+  records.forEach(r=>{(r.weak||"未标注").split(/[、,，/]/).map(s=>s.trim()).filter(Boolean).forEach(w=>freq[w]=(freq[w]||0)+1)});
+  const entries=Object.entries(freq).sort((a,b)=>b[1]-a[1]);
+  const max=entries.length?entries[0][1]:1;
+  $("weakBox").innerHTML=entries.length?entries.map(([k,v])=>`
+    <div class="bar-row"><div class="lab"><span>${esc(k)}</span><span>${v} 人次</span></div><div class="bar"><i style="width:${v/max*100}%"></i></div></div>`).join(""):'<span class="muted">暂无薄弱点数据。</span>';
+
+  const box=$("tableBox");
+  if(!records.length){box.innerHTML='<span class="muted">暂无成绩记录。</span>';return}
+  box.innerHTML="<table><thead><tr><th>姓名</th><th>得分</th><th>薄弱点</th><th>时间</th></tr></thead><tbody>"+
+    records.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.score}</td><td>${esc(r.weak)}</td><td class="muted">${esc(r.at)}</td></tr>`).join("")+"</tbody></table>";
+}
+function exportCSV(){
+  const head="姓名,得分,薄弱点,时间";
+  const rows=records.map(r=>[r.name,r.score,r.weak,r.at].map(c=>`"${(c||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob(["﻿"+head+"\n"+rows],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="班级成绩薄弱看板.csv";a.click();
+}
+function clearAll(){if(confirm("清空全部成绩记录？")){records=[];save();render()}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+load();render();
+</script>
+</body>
+</html>
