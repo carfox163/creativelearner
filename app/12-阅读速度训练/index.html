@@ -94,7 +94,7 @@
   <!-- ③ AI 智能解析（可配置） -->
   <div class="card">
     <h2 class="sec">③ AI 智能解析 · 英汉对照 · 自动出题</h2>
-    <p class="muted">把上方英文文章发给兼容 OpenAI 协议的在线大模型，自动生成：逐段英汉对照、长难句结构解析，以及 N 道四选一听力理解单选题。接口与 Key 仅存本机浏览器，不会上传到本站服务器。</p>
+    <p class="muted">把上方英文文章发给兼容 OpenAI 协议的在线大模型，自动生成：逐段英汉对照、长难句结构解析，以及 1–5 道大学英语六级（CET-6）阅读理解四选一单选题。接口与 Key 仅存本机浏览器，不会上传到本站服务器。</p>
 
     <details style="margin-top:12px">
       <summary class="muted" style="cursor:pointer">🔧 AI 接口配置（端点 / 模型 / Key，可后填）</summary>
@@ -110,8 +110,8 @@
     </details>
 
     <div class="toolbar">
-      <label class="muted">出题数量 N</label>
-      <input id="quizN" type="number" min="1" max="10" value="5" style="width:90px">
+      <label class="muted">出题数量（1–5）</label>
+      <input id="quizN" type="number" min="1" max="5" value="5" style="width:90px">
       <button class="btn primary" onclick="analyzeArticle()">✨ AI 解析文章并出题</button>
     </div>
     <div id="aiStatus" class="status"></div>
@@ -129,10 +129,10 @@
     <div id="analysisBox"></div>
   </div>
 
-  <!-- AI 听力单选题 -->
+  <!-- AI 六级阅读单选题 -->
   <div class="card" id="aiQuizCard" style="display:none">
-    <h2 class="sec">🎧 AI 听力理解单选题</h2>
-    <p class="muted">点击 🔊 朗读题干或选项，听完后选择答案；提交后查看判分、正确答案与解析。</p>
+    <h2 class="sec">📝 AI 六级阅读理解单选题</h2>
+    <p class="muted">阅读文章后选择答案；提交后查看判分、正确答案与解析。点 🔊 可朗读题干或选项辅助理解。</p>
     <div id="aiQuizBox"></div>
     <div class="toolbar">
       <button class="btn primary" onclick="gradeAIQuiz()">✅ 提交答案并判分</button>
@@ -264,7 +264,7 @@ async function callAI(messages){
   const resp=await fetch(url,{
     method:"POST",
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+cfg.key},
-    body:JSON.stringify({model:cfg.model||"gpt-4o-mini",messages,temperature:0.4})
+    body:JSON.stringify({model:cfg.model||"glm-4-flash",messages,temperature:0.4})
   });
   if(!resp.ok){
     const tx=await resp.text().catch(()=>"");
@@ -282,23 +282,26 @@ function extractJson(text){
   return JSON.parse(t);
 }
 
-const AI_SYSTEM=`你是大学英语教研助手。根据用户提供的英文文章，输出严格 JSON（不要多余文字、不要 markdown 代码块），结构如下：
+const AI_SYSTEM=`你是大学英语六级（CET-6）教研助手。根据用户提供的英文文章，输出严格 JSON（不要多余文字、不要 markdown 代码块），结构如下：
 {
   "paragraphs": [ {"en": "英文原段", "zh": "对应中文译文"} ],
   "analysis": [ {"sentence": "长难句原文", "structure": "句子结构拆解：主干、从句、修饰成分", "translation": "译文", "note": "学习要点"} ],
-  "quiz": [ {"q": "题干（英文，听力理解题）", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "中文解析"} ]
+  "quiz": [ {"q": "题干（英文，六级阅读题）", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "中文解析"} ]
 }
-要求：paragraphs 按原文自然段落拆分并逐段翻译，英文在前；analysis 挑出 2–4 个值得讲的长难句；quiz 为四选一单选题，每题恰好 4 个选项，ans 为正确选项下标（0–3），覆盖细节、主旨、词义、推断等题型，explain 用中文简要说明理由。`;
+要求：
+1. paragraphs 按原文自然段落拆分并逐段翻译，英文段在前、中文段紧随其后；
+2. analysis 挑出 2–4 个值得讲的长难句，拆解主干、从句与修饰成分，给出译文和学习要点；
+3. quiz 为大学英语六级阅读理解四选一单选题，每题恰好 4 个选项，ans 为正确选项下标（0–3）；题型覆盖主旨大意、细节理解、推理判断、词义猜测、观点态度；干扰项要有合理性但不能成立；explain 用中文简要说明正确理由与排除理由。`;
 
 async function analyzeArticle(){
   const article=$("article").value.trim();
   if(!article){ alert("请先粘贴或输入英文文章"); return; }
-  const n=Math.min(Math.max(parseInt($("quizN").value,10)||5,1),10);
+  const n=Math.min(Math.max(parseInt($("quizN").value,10)||5,1),5);
   setStatus("正在调用 AI 解析文章并出题，请稍候…","info");
   try{
     const content=await callAI([
       {role:"system",content:AI_SYSTEM},
-      {role:"user",content:`文章：\n${article}\n\n请生成 ${n} 道四选一听力理解单选题。`}
+      {role:"user",content:`文章：\n${article}\n\n请生成 ${n} 道大学英语六级阅读理解四选一单选题。`}
     ]);
     const data=extractJson(content);
     renderCompare(data.paragraphs||[]);
