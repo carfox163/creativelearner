@@ -79,7 +79,7 @@
   <!-- ① 载入文章 -->
   <div class="card">
     <h2 class="sec">① 载入文章</h2>
-    <textarea id="article" rows="4" placeholder="在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型"></textarea>
+    <textarea id="article" rows="6" placeholder=""></textarea>
     <div class="toolbar">
       <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
     </div>
@@ -197,6 +197,8 @@ const LEVELS={
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
 /* ================= 状态与历史记录 ================= */
+const INTRO_NOTE="在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。\nAI 辅助阅读训练系统（AARTS）是面向阅读学习的工具，由 CreativeLearner 开发。它借助 AI 能力，给学习者提供阅读方面的辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
+const DEFAULT_ARTICLE="AI 辅助阅读训练系统（AARTS）是面向阅读学习的工具，由 CreativeLearner 开发。它借助 AI 能力，给学习者提供阅读方面的辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
 const LS="cl_reading_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let aiQuiz=[], aiAnswers=[], submitted=false;
@@ -238,8 +240,7 @@ function updateLevelTitle(){
 
 /* ================= 流程：开始阅读 → 重置状态 → 计时 → 按难度调教文章 → 出题 ================= */
 async function startReading(){
-  const article=$("article").value.trim();
-  if(!article){ alert("请先粘贴或输入文章，或拖入文档"); return; }
+  let article=$("article").value.trim() || DEFAULT_ARTICLE;
   const lv=curLevel();
   // 开始即彻底重置全部状态与复盘卡片，避免上一次残留导致「第二次刷新才正常」
   submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
@@ -263,7 +264,7 @@ async function startReading(){
 /* 文章预处理：按所选难度的语言与字数区间调教；语言不匹配则转写，短文扩写、长文压缩 */
 async function normalizeArticle(){
   const lv=curLevel();
-  let article=$("article").value.trim();
+  let article=normalizedArticle || $("article").value.trim();
   const len=wordCount(article);
   const srcLang=detectLang(article);
   const needRewriteLang=(srcLang!==lv.lang);
@@ -493,7 +494,7 @@ function renderHistory(){
 
 function resetAll(){
   clearInterval(timerInt);
-  speakQueue=[]; if("speechSynthesis" in window) speechSynthesis.cancel();
+  stopSpeech();
   submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
   normalizedArticle="";
   elapsedSec=0;
@@ -680,7 +681,20 @@ function pickVoice(lang){
   return VOICES.find(v=>/ryan/i.test(v.name)) || VOICES.find(v=>/^en/i.test(v.lang)) || null;
 }
 let speakQueue=[];
+let speaking=false, paused=false;
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
+function stopSpeech(){
+  speakQueue=[];
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  speaking=false; paused=false;
+}
+// 暂停 / 继续切换：返回 true 表示已处理暂停或继续；false 表示当前空闲，可开始新朗读
+function toggleSpeech(){
+  if(!("speechSynthesis" in window)) return false;
+  if(speaking && !paused){ speechSynthesis.pause(); paused=true; return true; }
+  if(paused){ speechSynthesis.resume(); paused=false; return true; }
+  return false;
+}
 function speakOne(text,lang,onend){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=lang||detectLang(text);
@@ -688,8 +702,9 @@ function speakOne(text,lang,onend){
   const v=pickVoice(l);
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
   u.rate=l==="zh"?0.95:0.9;
-  u.onend=()=>{ if(onend) onend(); };
-  u.onerror=()=>{ if(onend) onend(); };
+  u.onstart=()=>{ speaking=true; paused=false; };
+  u.onend=()=>{ speaking=false; paused=false; if(onend) onend(); };
+  u.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
   speechSynthesis.speak(u);
 }
 function startQueue(){
@@ -699,17 +714,17 @@ function startQueue(){
     if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
   });
 }
-// 单条点读：打断当前朗读并清空队列
+// 单条点读：打断当前朗读并清空队列后重新播放
 function speakText(text,lang){
   if(!text) return;
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   speakOne(text,lang);
 }
 /* 连续朗读：词汇 / 长难句 / 对照，按顺序逐条播放 */
 function readOneVocab(vi){
   const v=vocabData[vi]; if(!v) return;
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   enqueueSpeak(v.term,detectLang(v.term));
   enqueueSpeak(v.meaning,"zh");
   enqueueSpeak(v.note,"zh");
@@ -718,7 +733,7 @@ function readOneVocab(vi){
 }
 function readOneAnalysis(ai){
   const a=analysisData[ai]; if(!a) return;
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   enqueueSpeak(a.sentence,detectLang(a.sentence));
   enqueueSpeak(a.structure,"zh");
   enqueueSpeak(a.translation,"zh");
@@ -729,7 +744,7 @@ function readOneAnalysis(ai){
 function readOneQuiz(qi){
   const q=aiQuiz[qi]; if(!q) return;
   const lv=curLevel();
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
   q.options.forEach((o,oi)=>{
     const L=["A","B","C","D"][oi]||String(oi+1);
@@ -740,7 +755,7 @@ function readOneQuiz(qi){
 function readAllQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
   const lv=curLevel();
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   aiQuiz.forEach((q,qi)=>{
     enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
     q.options.forEach((o,oi)=>{
@@ -752,7 +767,7 @@ function readAllQuiz(){
 }
 function readAllVocab(){
   if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; }
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   vocabData.forEach(v=>{
     enqueueSpeak(v.term,detectLang(v.term));
     enqueueSpeak(v.meaning,"zh");
@@ -763,7 +778,7 @@ function readAllVocab(){
 }
 function readAllAnalysis(){
   if(!analysisData.length){ alert("暂无长难句解析。"); return; }
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   analysisData.forEach(a=>{
     enqueueSpeak(a.sentence,detectLang(a.sentence));
     enqueueSpeak(a.structure,"zh");
@@ -774,7 +789,7 @@ function readAllAnalysis(){
 }
 function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照阅读。"); return; }
-  speakQueue=[]; speechSynthesis.cancel();
+  stopSpeech();
   paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,"zh"); });
   startQueue();
 }
@@ -783,6 +798,9 @@ function ttsBtn(text,lang){
   return `<button class="a-tts" data-tts="${esc(text)}" data-lang="${lang||detectLang(text)}">🔊</button>`;
 }
 document.addEventListener("click",e=>{
+  // 朗读中再点任意喇叭：暂停；暂停中再点：继续接着读；空闲才开始播放对应内容
+  const anyBtn=e.target.closest("[data-vocab],[data-ai],[data-quiz],[data-tts]");
+  if(anyBtn && toggleSpeech()){ e.stopPropagation(); return; }
   const vi=e.target.closest("[data-vocab]");
   if(vi){ e.stopPropagation(); readOneVocab(+vi.dataset.vocab); return; }
   const ai=e.target.closest("[data-ai]");
@@ -813,7 +831,8 @@ function loadDocFile(f){
   art.addEventListener("input",updateLevelTitle);
 })();
 
-$("passageTts").onclick=()=>speakText((normalizedArticle||$("article").value).trim(),curLevel().lang);
+$("article").placeholder=INTRO_NOTE;
+$("passageTts").onclick=()=>{ if(!toggleSpeech()) speakText((normalizedArticle||$("article").value).trim(),curLevel().lang); };
 updateLevelTitle();
 renderHistory();
 </script>
