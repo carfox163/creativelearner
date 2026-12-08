@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI辅助阅读训练系统 AARTS | CreativeLearner</title>
+<style>
+  :root{--bg:#f5f3f7;--card:#fff;--ink:#281f2b;--sub:#6d6170;--line:#e9e3eb;--brand:#6a3f8a;--brand-d:#4a2a61;--accent:#e8a33d;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(60,30,70,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  a.brand-logo-link{display:inline-flex;flex:none;text-decoration:none}
+  img.logo{height:42px;width:auto;border-radius:10px;background:#fff;padding:4px;flex:none;box-shadow:var(--shadow)}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .sec-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .stat{background:#faf7fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .num{font-size:24px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:12px;color:var(--sub)}
+  .passage{background:#faf7fc;border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.9}
+  .passage p{text-indent:2em;margin:0 0 10px}
+  .passage p:last-child{margin-bottom:0}
+  .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
+  .opt:hover{border-color:var(--brand)}
+  .opt.sel{border-color:var(--brand);background:#f4eef8}
+  .opt.correct{background:#e7f6ef;border-color:var(--good)}
+  .opt.wrong{background:#fdecec;border-color:var(--warn)}
+  .bar-row{margin:8px 0}
+  .bar-row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .bar{height:10px;background:#f0ecf3;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--brand)}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
+  .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
+  .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
+  .status.info{display:block;background:#f1ecf7;color:var(--brand-d);border:1px solid #ddd0ec}
+  .pair{padding:12px 0;border-bottom:1px dashed var(--line)}
+  .pair:last-child{border-bottom:0}
+  .pair .en{font-size:16px;line-height:1.9;color:var(--ink)}
+  .pair .zh{font-size:14px;line-height:1.8;color:var(--sub);margin-top:6px}
+  .analysis-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#faf7fc}
+  .a-sent{font-weight:700;font-size:15px;margin-bottom:8px}
+  .a-row{font-size:13.5px;margin:6px 0}
+  .a-row.note{color:var(--sub)}
+  .a-tts{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;margin-left:6px}
+  .ai-q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
+  .ai-q .qt{font-weight:700;margin-bottom:6px}
+  .explain{margin-top:8px;padding:10px 12px;background:#f4eef8;border-radius:10px;font-size:13px;display:none}
+  .explain.show{display:block}
+  .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
+  .badge.good{background:#e7f6ef;color:var(--good)}
+  .badge.warn{background:#fdecec;color:var(--warn)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row">
+    <a class="brand-logo-link" href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer" aria-label="访问 CreativeLearner 外语研学空间（新窗口打开）">
+      <img class="logo" src="../../assets/creativelearner-logo.webp" alt="CreativeLearner 品牌 Logo">
+    </a>
+    <div><div class="brand-title">AI辅助阅读训练系统</div><div class="brand-sub">AI-Assisted Reading Training System（AARTS）· By CreativeLearner</div></div>
+  </div>
+  <div class="edge-note">💡 朗读功能须使用 Microsoft Edge 浏览器。选择中文 / 英语难度后载入文章，点「开始阅读并计时」，AI 会按该难度的语言、字数与题型规则调教文章并自动出题；先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。英文由 Ryan 朗读，中文由 Yunyang 朗读。成绩保存在本机。</div>
+</div></header>
+
+<div class="wrap">
+  <!-- ① 载入文章 -->
+  <div class="card">
+    <h2 class="sec">① 载入文章</h2>
+    <textarea id="article" rows="4" placeholder="在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型">Reading widely is one of the most accessible ways to broaden our view of the world. Every book opens a window into another time, another place, or another way of thinking. When we read, we do not merely collect facts; we learn to follow an argument, compare different opinions, and reflect on our own assumptions. For lifelong learners, books remain a reliable companion. They keep the mind active, introduce new vocabulary, and gently prepare us for conversations across cultures. A good reader does not stop at the first difficult sentence. Instead, he or she reads around it, guesses meaning from context, and returns to it later with a clearer understanding.</textarea>
+    <div class="toolbar">
+      <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
+    </div>
+    <div class="toolbar">
+      <span class="muted">📄 支持把 .txt 文件直接拖入加载。</span>
+    </div>
+    <div class="toolbar">
+      <label class="muted">出题数量（1–5，默认 5）</label>
+      <input id="quizN" type="number" min="1" max="5" value="5" style="width:90px">
+      <label class="muted">难度</label>
+      <select id="level" style="width:auto" onchange="updateLevelTitle()">
+        <optgroup label="中文阅读">
+          <option value="hsk4">HSK4 汉语</option>
+          <option value="zhongkao_zh">中考语文</option>
+          <option value="gaokao_zh">高考语文</option>
+          <option value="daxue_zh">大学语文</option>
+        </optgroup>
+        <optgroup label="英语阅读">
+          <option value="zhongkao_en">中考英语</option>
+          <option value="gaokao_en">高考英语</option>
+          <option value="cet4" selected>CET-4</option>
+          <option value="cet6">CET-6</option>
+          <option value="kaoyan_en">考研英语</option>
+        </optgroup>
+      </select>
+      <button class="btn primary" onclick="startReading()">▶ 开始阅读并计时</button>
+      <button class="btn" onclick="resetAll()">🔄 重置</button>
+      <span class="muted" id="timer">用时 0 秒</span>
+    </div>
+  </div>
+
+  <!-- ② 通读 + 答题（开始阅读后出现） -->
+  <div class="card" id="drillCard" style="display:none">
+    <h2 class="sec">② 通读文章并作答</h2>
+    <div class="toolbar">
+      <button class="a-tts" id="passageTts">🔊 朗读全文（英文 · Ryan）</button>
+      <span class="muted">先读文章，再选择答案；提交答案后才显示判分、解析与复盘内容。</span>
+    </div>
+    <div class="passage" id="passageBox"></div>
+    <div class="toolbar"><span class="muted" id="passageCount"></span></div>
+
+    <div class="sec-row">
+      <h2 class="sec" id="quizTitle" style="margin-bottom:0">📝 阅读理解单选题（CET-4 难度）</h2>
+      <button class="a-tts" onclick="readAllQuiz()">🔊 连续朗读全部题目</button>
+    </div>
+    <div id="quizBox"></div>
+
+    <div class="toolbar">
+      <button class="btn primary" onclick="gradeQuiz()">✅ 提交答案并判分</button>
+      <span class="muted" id="gradeResult"></span>
+    </div>
+    <div id="aiStatus" class="status"></div>
+  </div>
+
+  <!-- 复盘 ①：重点词汇讲解与辨析（提交后展示） -->
+  <div class="card" id="vocabCard" style="display:none">
+    <div class="sec-row">
+      <h2 class="sec" style="margin-bottom:0">📚 重点词汇讲解与辨析</h2>
+      <button class="a-tts" onclick="readAllVocab()">🔊 连续朗读本部分</button>
+    </div>
+    <div id="vocabBox"></div>
+  </div>
+
+  <!-- 复盘 ②：长难句解析（提交后展示） -->
+  <div class="card" id="analysisCard" style="display:none">
+    <div class="sec-row">
+      <h2 class="sec" style="margin-bottom:0">🧩 长难句 / 关键句结构解析</h2>
+      <button class="a-tts" onclick="readAllAnalysis()">🔊 连续朗读本部分</button>
+    </div>
+    <div id="analysisBox"></div>
+  </div>
+
+  <!-- 复盘 ③：逐段对照阅读（提交后展示） -->
+  <div class="card" id="compareCard" style="display:none">
+    <div class="sec-row">
+      <h2 class="sec" id="compareTitle" style="margin-bottom:0">📖 逐段英汉对照</h2>
+      <button class="a-tts" onclick="readAllCompare()">🔊 连续朗读本部分</button>
+    </div>
+    <div id="compareBox"></div>
+  </div>
+
+  <!-- 历次成绩 -->
+  <div class="card">
+    <h2 class="sec">历次成绩</h2>
+    <div id="statsHistory"></div>
+    <div id="barsBox"></div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · AI-Assisted Reading Training System（AARTS）· 单文件离线可用</div>
+
+<script>
+/* ================= 难度体系：中文 4 档 + 英语 5 档 ================= */
+const LEVELS={
+  hsk4:{id:"hsk4",lang:"zh",qLang:"zh",name:"HSK4 汉语",range:"300–600 字",min:300,max:600,unit:"字",
+    brief:"词汇严格限定在 HSK4 大纲 1200 常用词范围内；以短句为主，单篇最多仅允许 2 个基础复句；不出现生僻字与复杂文化典故；题型以细节定位、关键信息提取为主。"},
+  zhongkao_zh:{id:"zhongkao_zh",lang:"zh",qLang:"zh",name:"中考语文",range:"500–1000 字",min:500,max:1000,unit:"字",
+    brief:"优先选择中考高频短篇记叙文、基础说明文体裁；仅使用常见常用成语，不出现晦涩文学表达；题型覆盖事件梳理、人物基础情感分析、关键句理解。"},
+  gaokao_zh:{id:"gaokao_zh",lang:"zh",qLang:"zh",name:"高考语文",range:"800–1500 字",min:800,max:1500,unit:"字",
+    brief:"覆盖高考核心论述类短文、抒情散文等体裁；可适当加入少量专业术语；文本具备清晰的多层逻辑；题型考察论证思路梳理、作者观点推断、表达技巧鉴赏。"},
+  daxue_zh:{id:"daxue_zh",lang:"zh",qLang:"zh",name:"大学语文",range:"1000–2000 字",min:1000,max:2000,unit:"字",
+    brief:"选用经典散文节选、浅度人文随笔、文化评论类文本；可涉及文史哲相关思辨内容，包含合理的文化背景信息；逻辑层次丰富；题型考察主旨提炼、观点辨析、拓展解读。"},
+  zhongkao_en:{id:"zhongkao_en",lang:"en",qLang:"en",name:"中考英语",range:"200–300 词",min:200,max:300,unit:"词",
+    brief:"词汇限定在中考 1500–1600 大纲词范围内，仅允许 1–2 个标注中文释义的超纲词；以简单句、基础并列句为主；题型为细节判断类。"},
+  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",
+    brief:"以高考 3500 大纲词为核心，可适当加入熟词僻义与派生词；包含少量基础定语、状语从句；题型覆盖主旨概括、简单推理。"},
+  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"320–400 词",min:320,max:400,unit:"词",
+    brief:"多含四级核心词与常用词组；题材扩展到科普说明文、新闻报道、议论文等；长难句占比约 20%；题型考察信息定位细节题、推理题及段落主旨归纳。"},
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"380–460 词",min:380,max:460,unit:"词",
+    brief:"覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句占比约 35%；题型考察态度判断、推理题、跨段信息整合。"},
+  kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",
+    brief:"以考研核心词为主，重点考察熟词僻义；允许少量无注释的超纲派生词；大量出现从句嵌套、插入语类长难句；以科学说明文、议论文为主；配套覆盖深层逻辑推理、干扰选项辨析。"}
+};
+function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
+
+/* ================= 状态与历史记录 ================= */
+const LS="cl_reading_results_v2";
+let startTime=null, timerInt=null, elapsedSec=0, results=[];
+let aiQuiz=[], aiAnswers=[], submitted=false;
+let paragraphsData=[], analysisData=[], vocabData=[];
+let normalizedArticle="";
+try{
+  results=JSON.parse(localStorage.getItem(LS))||[];
+  if(!results.length){ const old=JSON.parse(localStorage.getItem("cl_reading_results_v1"))||[]; results=old; }
+}catch(e){results=[]}
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function clampN(){const v=parseInt($("quizN").value,10);return Math.min(Math.max(isNaN(v)?5:v,1),5)}
+
+/* ================= 字数与渲染 ================= */
+function countLen(t){ return String(t||"").replace(/\s+/g,"").length; }
+// 中文按字符数，英文按空格分词词数
+function wordCount(t){
+  t=String(t||"").trim();
+  if(/[\u4e00-\u9fff]/.test(t)) return t.replace(/\s+/g,"").length;
+  return t.split(/\s+/).filter(Boolean).length;
+}
+function detectLang(t){ return /[\u4e00-\u9fff]/.test(t)?"zh":"en"; }
+
+function renderPassage(article){
+  const lv=curLevel();
+  const paras=article.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  $("passageBox").innerHTML=paras.map(p=>`<p>${esc(p)}</p>`).join("");
+  $("passageCount").textContent="全文"+lv.unit+"数："+wordCount(article)+"（建议 "+lv.range+"）";
+}
+function updateLevelTitle(){
+  const lv=curLevel();
+  $("quizTitle").textContent=`📝 阅读理解单选题（${lv.name} 难度）`;
+  $("passageTts").textContent = lv.lang==="en"?"🔊 朗读全文（英文 · Ryan）":"🔊 朗读全文（中文 · Yunyang）";
+  $("compareTitle").textContent = lv.lang==="en"?"📖 逐段英汉对照":"📖 逐段原文与通俗释义对照";
+  $("wordCount").textContent=`本文字数：${countLen($("article").value)}（建议 ${lv.range}）`;
+}
+
+/* ================= 流程：开始阅读 → 重置状态 → 计时 → 按难度调教文章 → 出题 ================= */
+async function startReading(){
+  const article=$("article").value.trim();
+  if(!article){ alert("请先粘贴或输入文章，或拖入文档"); return; }
+  const lv=curLevel();
+  // 开始即彻底重置全部状态与复盘卡片，避免上一次残留导致「第二次刷新才正常」
+  submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
+  normalizedArticle=article;
+  clearInterval(timerInt); elapsedSec=0;
+  $("timer").textContent="用时 0 秒";
+  $("gradeResult").textContent="";
+  $("quizBox").innerHTML="";
+  $("vocabCard").style.display="none";
+  $("analysisCard").style.display="none";
+  $("compareCard").style.display="none";
+  $("drillCard").style.display="";
+  renderPassage(article);
+  updateLevelTitle();
+  startTime=Date.now();
+  timerInt=setInterval(()=>{elapsedSec=Math.floor((Date.now()-startTime)/1000);$("timer").textContent="用时 "+elapsedSec+" 秒"},1000);
+  await normalizeArticle();
+  fetchAI();
+}
+
+/* 文章预处理：按所选难度的语言与字数区间调教；语言不匹配则转写，短文扩写、长文压缩 */
+async function normalizeArticle(){
+  const lv=curLevel();
+  let article=$("article").value.trim();
+  const len=wordCount(article);
+  const srcLang=detectLang(article);
+  const needRewriteLang=(srcLang!==lv.lang);
+  const short=len<lv.min, long=len>lv.max;
+  if(!needRewriteLang && !short && !long) return;
+
+  const langAsk = lv.lang==="en"
+    ? "改写为自然流畅的全英文文章；"
+    : "改写为通顺规范的全中文文章；";
+  const sizeAsk = short
+    ? `把成文扩写到 ${lv.min}–${lv.max} ${lv.unit}，内容充实但不堆砌辞藻；`
+    : long
+      ? `把成文压缩到 ${lv.min}–${lv.max} ${lv.unit}，只保留主干信息与关键细节，删除冗余铺陈、重复修饰和原文没有的引申，不得随意添加原文未提及的事例与观点；`
+      : `成文保持在 ${lv.min}–${lv.max} ${lv.unit}；`;
+
+  setStatus("CreativeLearner 正在按 "+lv.name+" 难度处理文章…","info");
+  try{
+    let content=await callAI([
+      {role:"system",content:`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；成文须为原创，适配日常应试训练。只输出处理后的文章正文，不要任何解释、标题、序号或 markdown 标记。`},
+      {role:"user",content:`原文：\n${article}\n\n难度：${lv.name}。要求：${langAsk}${sizeAsk}难度与题材规则：${lv.brief}保持原意、段落连贯、表达自然；相邻难度之间词汇量、句子复杂度与思辨深度平滑递进，不得出现难度断层。`}
+    ],2200,{forceJson:false});
+    let cleaned=String(content||"").trim().replace(/```/g,"").trim();
+    // 二次兜底：仍超上限再压缩一次
+    if(cleaned && wordCount(cleaned)>lv.max){
+      setStatus("CreativeLearner 正在压缩文章篇幅…","info");
+      const again=await callAI([
+        {role:"system",content:`你是专业阅读理解教研写作编辑。只输出精简后的${lv.lang==="en"?"英文":"中文"}文章正文，不要解释、标题或 markdown 标记。`},
+        {role:"user",content:`下面文章过长，请压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干与关键细节，删去冗余，保持原意和段落连贯：\n${cleaned}`}
+      ],1600,{forceJson:false});
+      const c2=String(again||"").trim().replace(/```/g,"").trim();
+      if(c2) cleaned=c2;
+    }
+    if(cleaned){ normalizedArticle=cleaned; renderPassage(cleaned); }
+  }catch(e){
+    setStatus("⚠ 文章处理失败："+e.message,"err");
+  }
+}
+
+async function fetchAI(){
+  const lv=curLevel();
+  const article=normalizedArticle||$("article").value.trim();
+  const n=clampN();
+  setStatus("CreativeLearner 正在为你出题，请稍候…","info");
+  try{
+    const langRule = lv.qLang==="en"
+      ? "题干 q 与选项 options 必须使用英文；解析 explain 使用中文。"
+      : "题干 q、选项 options 与解析 explain 均使用中文。";
+    const content=await callAI([
+      {role:"system",content:QUIZ_SYSTEM},
+      {role:"user",content:`文章：\n${article}\n\n难度：${lv.name}。请生成 ${n} 道${lv.name}阅读理解四选一单选题。命题规则：${lv.brief}语言要求：${langRule}`}
+    ],2000);
+    const data=extractJson(content);
+    aiQuiz=sanitizeQuiz(data.quiz||[]);
+    aiAnswers=aiQuiz.map(()=>null);
+    renderQuiz(aiQuiz);
+    setStatus(`✅ 已生成 ${aiQuiz.length} 道阅读题；作答后点「提交答案并判分」查看解析与复盘。`,"ok");
+  }catch(e){
+    setStatus("⚠ AI 出题失败："+e.message,"err");
+  }
+}
+
+/* 提交判分后再懒加载复盘：词汇 → 长难句 → 对照，分三次轻请求，各自容错、不阻塞判分 */
+async function fetchReview(){
+  const lv=curLevel();
+  const article=normalizedArticle||$("article").value.trim();
+  if(!article) return;
+  setStatus("CreativeLearner 正在准备复盘材料...","info");
+
+  // ① 重点词汇讲解与辨析
+  try{
+    const c0=await callAI([
+      {role:"system",content:VOCAB_SYSTEM},
+      {role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief}`}
+    ],1500);
+    const d0=extractJson(c0);
+    vocabData=d0.words||[];
+    renderVocab(vocabData);
+  }catch(e){
+    setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err");
+  }
+
+  // ② 长难句 / 关键句结构解析
+  try{
+    const c2=await callAI([
+      {role:"system",content:ANALYSIS_SYSTEM},
+      {role:"user",content:`文章（${lv.name}）：\n${article}`}
+    ],1500);
+    const d2=extractJson(c2);
+    analysisData=d2.analysis||[];
+    renderAnalysis(analysisData);
+  }catch(e){
+    setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err");
+  }
+
+  // ③ 逐段对照阅读（英语：英文段+中译文；中文：原文段+通俗释义）
+  try{
+    const c1=await callAI([
+      {role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},
+      {role:"user",content:`文章：\n${article}`}
+    ],1800);
+    const d1=extractJson(c1);
+    const zhList=d1.translations||(d1.paragraphs||[]).map(p=>p.zh||"");
+    const enParas=article.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    paragraphsData=enParas.map((en,i)=>({en,zh:(zhList[i]&&(typeof zhList[i]==="string"?zhList[i]:zhList[i].zh))||"（本段暂无对照）"}));
+    zhList.forEach((z,i)=>{ if(i>=enParas.length) paragraphsData.push({en:"",zh:typeof z==="string"?z:(z.zh||"")}); });
+    renderCompare(paragraphsData);
+  }catch(e){
+    setStatus("⚠ 对照阅读生成失败（不影响本次判分）："+e.message,"err");
+  }
+}
+
+/* ================= 题目渲染（答题前不展示解析/对照/长难句） ================= */
+function renderQuiz(qs){
+  const box=$("quizBox"); box.innerHTML="";
+  if(!qs.length){ box.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; return; }
+  const lv=curLevel();
+  qs.forEach((q,qi)=>{
+    const letters=["A","B","C","D"];
+    const d=document.createElement("div"); d.className="ai-q";
+    d.innerHTML=
+      `<div class="qt"><b>${qi+1}.</b> ${esc(q.q)} <button class="a-tts" data-quiz="${qi}">🔊</button></div>`+
+      q.options.map((o,oi)=>{const L=letters[oi];return `<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${L}. ${esc(o)}</span>${ttsBtn(`${L}. ${o}`,lv.qLang)}</div>`;}).join("");
+    box.appendChild(d);
+  });
+  box.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
+    if(submitted) return;
+    const qi=+el.dataset.aq;
+    box.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
+    el.classList.add("sel"); aiAnswers[qi]=+el.dataset.ao;
+  });
+}
+
+/* ================= 提交判分 → 展示答案/解析/复盘 ================= */
+function gradeQuiz(){
+  if(submitted) return;
+  if(!aiQuiz.length){ alert("还没有题目，请先点「开始阅读并计时」让 AI 出题。"); return; }
+  clearInterval(timerInt);
+  const sec=elapsedSec;
+  let right=0;
+  aiQuiz.forEach((q,qi)=>{
+    const opts=document.querySelectorAll(`.opt[data-aq="${qi}"]`);
+    opts.forEach(o=>o.classList.remove("correct","wrong"));
+    const sel=aiAnswers[qi];
+    if(sel===q.ans) right++; else if(sel!==null) opts[sel].classList.add("wrong");
+    opts[q.ans].classList.add("correct");
+    let ex=$("explain"+qi);
+    if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; opts[0].parentNode.appendChild(ex); }
+    ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${sel===q.ans?"good":"warn"}">${sel===q.ans?"回答正确":"回答错误"}</span>`;
+    ex.classList.add("show");
+  });
+  submitted=true;
+  const acc=Math.round(right/aiQuiz.length*100);
+  $("gradeResult").textContent=`答题用时 ${sec} 秒 · 正确率 ${right}/${aiQuiz.length}（${acc}%）`;
+  // 提交后异步生成并展示复盘教学内容（词汇、长难句、对照），不阻塞判分
+  fetchReview();
+  // 记录历史
+  const lv=curLevel();
+  const article=normalizedArticle||$("article").value.trim();
+  const words=wordCount(article);
+  const mins=Math.max(sec/60,0.01);
+  const spd=Math.round(words/mins);
+  results.unshift({spd,acc,sec,lang:lv.lang,level:lv.name,at:new Date().toLocaleString()});
+  localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
+}
+
+/* ================= 复盘渲染 ================= */
+function renderVocab(list){
+  $("vocabCard").style.display=list.length?"":"none";
+  $("vocabBox").innerHTML=list.map((v,vi)=>`<div class="analysis-card vocab-card">
+    <div class="a-sent">${esc(v.term)} <span class="muted">${esc(v.pos||"")}</span> <button class="a-tts" data-vocab="${vi}">🔊</button></div>
+    <div class="a-row"><b>释义：</b>${esc(v.meaning||"")}</div>
+    <div class="a-row note"><b>讲解 / 辨析：</b>${esc(v.note||"")}</div>
+    <div class="a-row"><b>例句：</b>${esc(v.example||"")}</div>
+  </div>`).join("");
+}
+function renderAnalysis(list){
+  $("analysisCard").style.display=list.length?"":"none";
+  $("analysisBox").innerHTML=list.map((a,ai)=>`<div class="analysis-card">
+    <div class="a-sent">${esc(a.sentence)} <button class="a-tts" data-ai="${ai}">🔊</button></div>
+    <div class="a-row"><b>结构：</b>${esc(a.structure)}</div>
+    <div class="a-row"><b>译文：</b>${esc(a.translation)}</div>
+    <div class="a-row note"><b>要点：</b>${esc(a.note)}</div>
+  </div>`).join("");
+}
+function renderCompare(ps){
+  $("compareCard").style.display=ps.length?"":"none";
+  $("compareBox").innerHTML=ps.map(p=>`<div class="pair">
+    <div class="en">${esc(p.en)} ${ttsBtn(p.en,detectLang(p.en))}</div>
+    <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
+  </div>`).join("");
+}
+
+/* ================= 历史记录 ================= */
+function renderHistory(){
+  const box=$("statsHistory"), bars=$("barsBox");
+  if(!results.length){box.innerHTML='<span class="muted">暂无成绩。</span>';bars.innerHTML="";return}
+  const avgSpd=Math.round(results.reduce((a,b)=>a+(b.spd||b.wpm||0),0)/results.length);
+  const avgAcc=Math.round(results.reduce((a,b)=>a+b.acc,0)/results.length);
+  const isZh=results[0]&&results[0].lang==="zh";
+  const spdLabel=isZh?"平均阅读速度（字/分）":"平均 WPM（词/分）";
+  box.innerHTML=`<div class="stats"><div class="stat"><div class="num">${avgSpd}</div><div class="label">${spdLabel}</div></div><div class="stat"><div class="num">${avgAcc}%</div><div class="label">平均理解率</div></div><div class="stat"><div class="num">${results.length}</div><div class="label">训练次数</div></div></div>`;
+  bars.innerHTML=results.slice(0,8).reverse().map(r=>{
+    const sp=r.spd||r.wpm||0;
+    const unit=r.lang==="zh"?" 字/分":" WPM";
+    return `<div class="bar-row"><div class="lab"><span>${r.at}</span><span>${sp}${unit} · ${r.acc}%${r.sec?(" · "+r.sec+"s"):""}${r.level?(" · "+r.level):""}</span></div><div class="bar"><i style="width:${Math.min(sp,200)/2}%"></i></div></div>`;
+  }).join("");
+}
+
+function resetAll(){
+  if(!confirm("清空当前计时、作答与复盘？")) return;
+  clearInterval(timerInt);
+  speakQueue=[]; if("speechSynthesis" in window) speechSynthesis.cancel();
+  submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
+  normalizedArticle="";
+  elapsedSec=0;
+  $("timer").textContent="用时 0 秒";
+  $("gradeResult").textContent="";
+  $("quizBox").innerHTML="";
+  $("vocabCard").style.display="none";
+  $("analysisCard").style.display="none";
+  $("compareCard").style.display="none";
+  $("drillCard").style.display="none";
+  setStatus("");
+}
+
+/* ================= AI 调用（经本站服务端代理，Key 不进前端） ================= */
+// 默认引擎由主页底部加密开关统一选择并写入本地；本页读取跟随，不在页面内重复切换。
+// 密钥只存服务端环境变量，前端只传厂商与模型名，不暴露 Key。
+const AI_ENGINES={
+  siliconflow:{provider:"siliconflow", model:"THUDM/GLM-4-9B-0414"},
+  zhipu:{provider:"zhipu", model:"glm-4-plus"}
+};
+const LS_ENGINE="cl_ai_engine_v1";
+function currentEngine(){
+  let k="siliconflow";
+  try{ k=localStorage.getItem(LS_ENGINE)||"siliconflow"; }catch(e){}
+  return AI_ENGINES[k]||AI_ENGINES.siliconflow;
+}
+function setStatus(msg,type){
+  const el=$("aiStatus");
+  if(!msg){ el.className="status"; el.textContent=""; return; }
+  el.className="status "+(type||"info");
+  el.textContent=msg;
+}
+
+async function callAI(messages, maxTokens, opts){
+  const eng=currentEngine();
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),55000);
+  let resp;
+  try{
+    resp=await fetch("/api/ai-proxy",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
+      signal:ctrl.signal
+    });
+  }catch(e){
+    clearTimeout(timer);
+    throw new Error("网络异常或响应超时，无法连接本站 AI 代理："+e.message);
+  }
+  clearTimeout(timer);
+  if(!resp.ok){
+    const tx=await resp.text().catch(()=>"");
+    throw new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));
+  }
+  const data=await resp.json();
+  return (data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"";
+}
+
+function tryParse(s){ try{ return JSON.parse(s); }catch(e){ return null; } }
+
+// 启发式修复：把 JSON 字符串值内部未转义的裸双引号替换为单引号，保留结构引号
+function repairJson(s){
+  let out="", inStr=false, i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(!inStr){
+      out+=ch;
+      if(ch==='"') inStr=true;
+      i++;
+    }else{
+      if(ch==="\\"){ out+=ch+(s[i+1]||""); i+=2; continue; }
+      if(ch==='"'){
+        let j=i+1; while(j<s.length&&/\s/.test(s[j])) j++;
+        const next=s[j];
+        if(next===undefined||next===','||next==='}'||next===']'||next===':'){ out+=ch; inStr=false; }
+        else{ out+="'"; }
+        i++;
+      }else{ out+=ch; i++; }
+    }
+  }
+  return out;
+}
+
+function extractJson(text){
+  if(!text||!text.trim()) throw new Error("AI 未返回有效内容。");
+  let t=text.trim().replace(/```json\s*/gi,"").replace(/```/g,"").trim();
+  let data=tryParse(t);
+  if(!data) data=tryParse(repairJson(t));
+  if(!data){
+    const bo=t.indexOf("{"), sq=t.indexOf("[");
+    let start, close;
+    if(bo<0&&sq<0) throw new Error("AI 返回内容中未找到 JSON 数据。");
+    if(bo<0){ start=sq; close="]"; }
+    else if(sq<0){ start=bo; close="}"; }
+    else { start=Math.min(bo,sq); close=start===bo?"}":"]"; }
+    const end=t.lastIndexOf(close);
+    if(start<0||end<=start) throw new Error("AI 返回内容无法解析为 JSON。");
+    data=tryParse(t.slice(start,end+1))||tryParse(repairJson(t.slice(start,end+1)));
+  }
+  if(!data) throw new Error("AI 返回内容无法解析为 JSON。");
+  if(Array.isArray(data)) data={quiz:data};
+  return data;
+}
+
+function sanitizeQuiz(list){
+  return (list||[]).map(q=>{
+    const options=(q.options||[]).map(o=>String(o==null?"":o).trim()).filter(Boolean);
+    let ans=Number.isInteger(q.ans)?q.ans:0;
+    if(ans<0||ans>=options.length) ans=0;
+    return { q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim() };
+  }).filter(q=>q.q&&q.options.length>=2);
+}
+
+/* ================= 各模块提示词 ================= */
+const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；题目为原创，适配日常应试训练。
+
+只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。结构：
+{
+  "quiz": [ {"q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
+}
+要求：每题四选一单选，恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立；explain 简要说明正确理由与排除理由。
+【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
+
+const VOCAB_SYSTEM=`你是专业的阅读理解教研助手。根据给定文章与难度，挑出 2–5 个值得讲的重点词汇 / 词组，做简要讲解与辨析。只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 words 一个键：
+{
+  "words": [ {"term": "词条 / 词组", "pos": "词性或类别", "meaning": "核心释义", "note": "讲解、近义辨析或熟词僻义", "example": "典型例句（附中文释义）"} ]
+}
+要求：讲解简明准确；example 用文章所在语言成句并附上中文释义；贴合当前难度的词汇大纲。
+【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
+
+const ANALYSIS_SYSTEM=`你是专业的阅读理解教研助手。从给定文章中挑出 2–4 个值得讲的长难句 / 关键句，做结构拆解。只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 analysis 一个键：
+{
+  "analysis": [ {"sentence": "句子原文", "structure": "主干、从句或修辞成分拆解", "translation": "译文", "note": "学习要点"} ]
+}
+要求：拆解主干、从句与修饰成分，给出译文和学习要点；中文文章侧重关键句的句间逻辑与表达作用。
+【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
+
+const COMPARE_EN_SYSTEM=`你是大学 / 应试英语阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 translations 一个键，是中文译文数组：
+{ "translations": ["第一段中文译文", "第二段中文译文", "..."] }
+要求：按原文自然段落顺序逐段翻译，只输出中文译文，不要复述英文原文，段数与原文段落一一对应；译文通顺准确。
+【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
+
+const COMPARE_ZH_SYSTEM=`你是中文阅读理解教研助手。根据用户提供的中文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 translations 一个键，是逐段通俗释义 / 白话对照数组：
+{ "translations": ["第一段通俗释义", "第二段通俗释义", "..."] }
+要求：按原文自然段落顺序逐段给出通俗释义，用更直白的话讲明本段意思与关键信息，不要复述原文句子，段数与原文段落一一对应。
+【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」。`;
+
+/* ================= 双语点读：英文 Ryan，中文 Yunyang ================= */
+let VOICES=[];
+function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); }
+if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
+
+function pickVoice(lang){
+  if(lang==="zh"){
+    return VOICES.find(v=>/yunyang|yangyang|云扬|洋洋/i.test(v.name)) || VOICES.find(v=>/^zh/i.test(v.lang)) || null;
+  }
+  return VOICES.find(v=>/ryan/i.test(v.name)) || VOICES.find(v=>/^en/i.test(v.lang)) || null;
+}
+let speakQueue=[];
+function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
+function speakOne(text,lang,onend){
+  if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
+  const l=lang||detectLang(text);
+  const u=new SpeechSynthesisUtterance(text);
+  const v=pickVoice(l);
+  if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
+  u.rate=l==="zh"?0.95:0.9;
+  u.onend=()=>{ if(onend) onend(); };
+  u.onerror=()=>{ if(onend) onend(); };
+  speechSynthesis.speak(u);
+}
+function startQueue(){
+  if(speakQueue.length===0) return;
+  const it=speakQueue.shift();
+  speakOne(it.text,it.lang,()=>{
+    if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
+  });
+}
+// 单条点读：打断当前朗读并清空队列
+function speakText(text,lang){
+  if(!text) return;
+  if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
+  speakQueue=[]; speechSynthesis.cancel();
+  speakOne(text,lang);
+}
+/* 连续朗读：词汇 / 长难句 / 对照，按顺序逐条播放 */
+function readOneVocab(vi){
+  const v=vocabData[vi]; if(!v) return;
+  speakQueue=[]; speechSynthesis.cancel();
+  enqueueSpeak(v.term,detectLang(v.term));
+  enqueueSpeak(v.meaning,"zh");
+  enqueueSpeak(v.note,"zh");
+  enqueueSpeak(v.example,detectLang(v.example));
+  startQueue();
+}
+function readOneAnalysis(ai){
+  const a=analysisData[ai]; if(!a) return;
+  speakQueue=[]; speechSynthesis.cancel();
+  enqueueSpeak(a.sentence,detectLang(a.sentence));
+  enqueueSpeak(a.structure,"zh");
+  enqueueSpeak(a.translation,"zh");
+  enqueueSpeak(a.note,"zh");
+  startQueue();
+}
+/* 单题连读：题干喇叭 → 读完该题题干 + 全部选项 */
+function readOneQuiz(qi){
+  const q=aiQuiz[qi]; if(!q) return;
+  const lv=curLevel();
+  speakQueue=[]; speechSynthesis.cancel();
+  enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
+  q.options.forEach((o,oi)=>{
+    const L=["A","B","C","D"][oi]||String(oi+1);
+    enqueueSpeak(`${L}. ${o}`,lv.qLang,{pauseAfter:1000});
+  });
+  startQueue();
+}
+function readAllQuiz(){
+  if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
+  const lv=curLevel();
+  speakQueue=[]; speechSynthesis.cancel();
+  aiQuiz.forEach((q,qi)=>{
+    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
+    q.options.forEach((o,oi)=>{
+      const L=["A","B","C","D"][oi]||String(oi+1);
+      enqueueSpeak(`${L}. ${o}`,lv.qLang,{pauseAfter:1000});
+    });
+  });
+  startQueue();
+}
+function readAllVocab(){
+  if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; }
+  speakQueue=[]; speechSynthesis.cancel();
+  vocabData.forEach(v=>{
+    enqueueSpeak(v.term,detectLang(v.term));
+    enqueueSpeak(v.meaning,"zh");
+    enqueueSpeak(v.note,"zh");
+    enqueueSpeak(v.example,detectLang(v.example));
+  });
+  startQueue();
+}
+function readAllAnalysis(){
+  if(!analysisData.length){ alert("暂无长难句解析。"); return; }
+  speakQueue=[]; speechSynthesis.cancel();
+  analysisData.forEach(a=>{
+    enqueueSpeak(a.sentence,detectLang(a.sentence));
+    enqueueSpeak(a.structure,"zh");
+    enqueueSpeak(a.translation,"zh");
+    enqueueSpeak(a.note,"zh");
+  });
+  startQueue();
+}
+function readAllCompare(){
+  if(!paragraphsData.length){ alert("暂无对照阅读。"); return; }
+  speakQueue=[]; speechSynthesis.cancel();
+  paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,"zh"); });
+  startQueue();
+}
+function ttsBtn(text,lang){
+  if(!text) return "";
+  return `<button class="a-tts" data-tts="${esc(text)}" data-lang="${lang||detectLang(text)}">🔊</button>`;
+}
+document.addEventListener("click",e=>{
+  const vi=e.target.closest("[data-vocab]");
+  if(vi){ e.stopPropagation(); readOneVocab(+vi.dataset.vocab); return; }
+  const ai=e.target.closest("[data-ai]");
+  if(ai){ e.stopPropagation(); readOneAnalysis(+ai.dataset.ai); return; }
+  const qb=e.target.closest("[data-quiz]");
+  if(qb){ e.stopPropagation(); readOneQuiz(+qb.dataset.quiz); return; }
+  const b=e.target.closest("[data-tts]");
+  if(!b) return;
+  e.stopPropagation();
+  speakText(b.dataset.tts,b.dataset.lang);
+});
+
+/* 文档拖入加载（仅支持 .txt） */
+function loadDocFile(f){
+  const name=(f.name||"").toLowerCase();
+  if(name.endsWith(".txt")){
+    const r=new FileReader();
+    r.onload=()=>{ $("article").value=String(r.result||"").trim(); updateLevelTitle(); };
+    r.readAsText(f,"utf-8");
+  }else{
+    alert("仅支持把 .txt 文件拖入加载；其他文件请先复制正文粘贴到输入框。");
+  }
+}
+(function initDragDrop(){
+  const art=$("article");
+  ["dragover","drop"].forEach(ev=>art.addEventListener(ev,e=>e.preventDefault()));
+  art.addEventListener("drop",e=>{ const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) loadDocFile(f); });
+  art.addEventListener("input",updateLevelTitle);
+})();
+
+$("passageTts").onclick=()=>speakText((normalizedArticle||$("article").value).trim(),curLevel().lang);
+updateLevelTitle();
+renderHistory();
+</script>
+</body>
+</html>

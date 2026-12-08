@@ -25,7 +25,7 @@ creativelearner-site/
     ├── 09-移动端PWA样板/index.html
     ├── 10-写作翻译自评/index.html
     ├── 11-口语情景陪练/index.html
-    ├── 12-阅读速度训练/index.html
+    ├── AARTS/index.html（AI辅助阅读训练系统）
     ├── 13-AI备课助手/index.html
     ├── 14-同伴互评量规/index.html
     ├── 15-语料小库/index.html
@@ -51,7 +51,7 @@ creativelearner-site/
 ## 本地预览
 
 - 仅看静态页面：浏览器直接打开根目录 `index.html`，或 `python3 -m http.server 8000` 后访问 http://localhost:8000 。
-- 要在本机跑通 AI 解析/出题：运行 `node local-server.js`，再访问 http://localhost:8000/app/12-阅读速度训练/index.html 。
+- 要在本机跑通 AI 解析/出题：运行 `node local-server.js`，再访问 http://localhost:8000/app/AARTS/index.html 。
 
 > 发音功能建议在 Microsoft Edge / Chrome 中体验（依赖浏览器语音合成 SpeechSynthesis）。
 

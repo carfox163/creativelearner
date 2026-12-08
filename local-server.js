@@ -135,7 +135,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   const provider = PROVIDERS[process.env.AI_PROVIDER || DEFAULT_PROVIDER] || PROVIDERS[DEFAULT_PROVIDER];
   console.log("CreativeLearner 本地服务已启动： http://localhost:" + PORT + "/");
-  console.log("12 阅读页： http://localhost:" + PORT + "/app/12-阅读速度训练/index.html");
+  console.log("AARTS 阅读训练页： http://localhost:" + PORT + "/app/AARTS/index.html");
   console.log("当前 AI 厂商：" + (process.env.AI_PROVIDER || DEFAULT_PROVIDER) + "（默认模型 " + provider.defaultModel + "）");
   if (!loadKey(provider.envKey)) console.warn(`⚠ 未检测到 ${provider.envKey}，请在 local.env 中配置后重启。`);
 });
