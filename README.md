@@ -4,6 +4,8 @@
 ## <a href="https://creativelearn.netlify.app" target="_blank">在线版工具集  https://creativelearn.netlify.app
 研学空间在线版工具集是面向全世界语言教学与自主学习的一组在线工具集合项目，纯静态页面（HTML + 原生 JS + 内联 CSS，部分内置大模型API接口实现互交式教学项目）。无后端、无数据库依赖，核心功能可离线使用，数据仅保存在访问者本机浏览器。
 
+![CreativeLearner Logo](assets/creativelearner-logo.webp)
+
 ## AI 辅助阅读训练系统 · AI-Assisted Reading Training System（AARTS）· By CreativeLearner
 
 在线入口：https://creativelearn.netlify.app/app/AARTS/
