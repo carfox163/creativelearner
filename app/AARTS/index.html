@@ -197,8 +197,8 @@ const LEVELS={
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
 /* ================= 状态与历史记录 ================= */
-const INTRO_NOTE="在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。\nAI 辅助阅读训练系统（AARTS）是面向阅读学习的工具，由 CreativeLearner 开发。它借助 AI 能力，给学习者提供阅读方面的辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
-const DEFAULT_ARTICLE="AI 辅助阅读训练系统（AARTS）是面向阅读学习的工具，由 CreativeLearner 开发。它借助 AI 能力，给学习者提供阅读方面的辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
+const INTRO_NOTE="　　在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。\n　　AI 辅助阅读训练系统 AI-Assisted Reading Training System（AARTS）是面向全球跨文化阅读学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型的文本处理能力，给学习者提供阅读方面的智能辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
+const DEFAULT_ARTICLE="　　AI 辅助阅读训练系统 AI-Assisted Reading Training System（AARTS）是面向全球跨文化阅读学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型的文本处理能力，给学习者提供阅读方面的智能辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
 const LS="cl_reading_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let aiQuiz=[], aiAnswers=[], submitted=false;
