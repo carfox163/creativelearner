@@ -40,6 +40,8 @@
   .bar{height:10px;background:#f0ecf3;border-radius:999px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--brand)}
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  .foot a{color:var(--sub);text-decoration:underline}
+  .foot a:hover{color:var(--brand)}
   .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
@@ -70,14 +72,14 @@
     </a>
     <div><div class="brand-title">AI辅助阅读训练系统</div><div class="brand-sub">AI-Assisted Reading Training System（AARTS）· By CreativeLearner</div></div>
   </div>
-  <div class="edge-note">💡 朗读功能须使用 Microsoft Edge 浏览器。选择中文 / 英语难度后载入文章，点「开始阅读并计时」，AI 会按该难度的语言、字数与题型规则调教文章并自动出题；先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。英文由 Ryan 朗读，中文由 Yunyang 朗读。成绩保存在本机。</div>
+  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文 / 英语难度后载入文章，点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该难度的语言、字数与题型规则调教文章并自动出题；先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。英文由 Ryan 朗读，中文及混合由 Yunyang 朗读。成绩暂保存在本机，待后续部署 Supabase 后，为大家提供在线储存服务。</div>
 </div></header>
 
 <div class="wrap">
   <!-- ① 载入文章 -->
   <div class="card">
     <h2 class="sec">① 载入文章</h2>
-    <textarea id="article" rows="4" placeholder="在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型">Reading widely is one of the most accessible ways to broaden our view of the world. Every book opens a window into another time, another place, or another way of thinking. When we read, we do not merely collect facts; we learn to follow an argument, compare different opinions, and reflect on our own assumptions. For lifelong learners, books remain a reliable companion. They keep the mind active, introduce new vocabulary, and gently prepare us for conversations across cultures. A good reader does not stop at the first difficult sentence. Instead, he or she reads around it, guesses meaning from context, and returns to it later with a clearer understanding.</textarea>
+    <textarea id="article" rows="4" placeholder="在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型"></textarea>
     <div class="toolbar">
       <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
     </div>
@@ -127,6 +129,7 @@
 
     <div class="toolbar">
       <button class="btn primary" onclick="gradeQuiz()">✅ 提交答案并判分</button>
+      <button class="btn" onclick="redoQuiz()">↩ 重做</button>
       <span class="muted" id="gradeResult"></span>
     </div>
     <div id="aiStatus" class="status"></div>
@@ -167,7 +170,7 @@
   </div>
 </div>
 
-<div class="foot">CreativeLearner 外语研学空间 · AI-Assisted Reading Training System（AARTS）· 单文件离线可用</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a></div>
 
 <script>
 /* ================= 难度体系：中文 4 档 + 英语 5 档 ================= */
@@ -217,6 +220,7 @@ function wordCount(t){
   return t.split(/\s+/).filter(Boolean).length;
 }
 function detectLang(t){ return /[\u4e00-\u9fff]/.test(t)?"zh":"en"; }
+function containsHan(t){ return /[\u4e00-\u9fff]/.test(String(t||"")); }
 
 function renderPassage(article){
   const lv=curLevel();
@@ -264,11 +268,12 @@ async function normalizeArticle(){
   const srcLang=detectLang(article);
   const needRewriteLang=(srcLang!==lv.lang);
   const short=len<lv.min, long=len>lv.max;
-  if(!needRewriteLang && !short && !long) return;
+  const hanMix = lv.lang==="en" && containsHan(article);
+  if(!needRewriteLang && !short && !long && !hanMix) return;
 
   const langAsk = lv.lang==="en"
-    ? "改写为自然流畅的全英文文章；"
-    : "改写为通顺规范的全中文文章；";
+    ? "改写为自然流畅的纯英文文章；除明确标注的中文释义注释外，正文不得出现任何汉字或夹带中文词汇；"
+    : "改写为通顺规范的纯中文文章；除必要的外文专有名词外，正文不得夹杂整段英文词句；";
   const sizeAsk = short
     ? `把成文扩写到 ${lv.min}–${lv.max} ${lv.unit}，内容充实但不堆砌辞藻；`
     : long
@@ -278,7 +283,7 @@ async function normalizeArticle(){
   setStatus("CreativeLearner 正在按 "+lv.name+" 难度处理文章…","info");
   try{
     let content=await callAI([
-      {role:"system",content:`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；成文须为原创，适配日常应试训练。只输出处理后的文章正文，不要任何解释、标题、序号或 markdown 标记。`},
+      {role:"system",content:`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；成文须为原创，适配日常应试训练。成文语言必须纯净：英语难度输出纯英文，中文难度输出纯中文。只输出处理后的文章正文，不要任何解释、标题、序号或 markdown 标记。`},
       {role:"user",content:`原文：\n${article}\n\n难度：${lv.name}。要求：${langAsk}${sizeAsk}难度与题材规则：${lv.brief}保持原意、段落连贯、表达自然；相邻难度之间词汇量、句子复杂度与思辨深度平滑递进，不得出现难度断层。`}
     ],2200,{forceJson:false});
     let cleaned=String(content||"").trim().replace(/```/g,"").trim();
@@ -286,11 +291,21 @@ async function normalizeArticle(){
     if(cleaned && wordCount(cleaned)>lv.max){
       setStatus("CreativeLearner 正在压缩文章篇幅…","info");
       const again=await callAI([
-        {role:"system",content:`你是专业阅读理解教研写作编辑。只输出精简后的${lv.lang==="en"?"英文":"中文"}文章正文，不要解释、标题或 markdown 标记。`},
+        {role:"system",content:`你是专业阅读理解教研写作编辑。只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}文章正文，不得夹带另一语言的词汇，不要解释、标题或 markdown 标记。`},
         {role:"user",content:`下面文章过长，请压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干与关键细节，删去冗余，保持原意和段落连贯：\n${cleaned}`}
       ],1600,{forceJson:false});
       const c2=String(again||"").trim().replace(/```/g,"").trim();
       if(c2) cleaned=c2;
+    }
+    // 三次兜底：英文成文若仍夹带汉字，再做一次语言净化
+    if(cleaned && lv.lang==="en" && containsHan(cleaned)){
+      setStatus("CreativeLearner 正在净化文章语言…","info");
+      const pur=await callAI([
+        {role:"system",content:"你是英语教研写作编辑。把给定文章改写为纯英文，将其中夹带的中文词汇逐一译为对应英文；只输出英文正文，不要解释、标题或 markdown 标记。"},
+        {role:"user",content:`请将下面文章中所有中文词汇改为对应英文表达，输出纯英文成文，保持原意、术语准确与段落连贯：\n${cleaned}`}
+      ],1600,{forceJson:false});
+      const pc=String(pur||"").trim().replace(/```/g,"").trim();
+      if(pc && !containsHan(pc)) cleaned=pc;
     }
     if(cleaned){ normalizedArticle=cleaned; renderPassage(cleaned); }
   }catch(e){
@@ -305,7 +320,7 @@ async function fetchAI(){
   setStatus("CreativeLearner 正在为你出题，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
-      ? "题干 q 与选项 options 必须使用英文；解析 explain 使用中文。"
+      ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
       : "题干 q、选项 options 与解析 explain 均使用中文。";
     const content=await callAI([
       {role:"system",content:QUIZ_SYSTEM},
@@ -326,9 +341,11 @@ async function fetchReview(){
   const lv=curLevel();
   const article=normalizedArticle||$("article").value.trim();
   if(!article) return;
+  let reviewErr=false;
   setStatus("CreativeLearner 正在准备复盘材料...","info");
 
   // ① 重点词汇讲解与辨析
+  setStatus("CreativeLearner 正在准备复盘材料：重点词汇讲解与辨析...","info");
   try{
     const c0=await callAI([
       {role:"system",content:VOCAB_SYSTEM},
@@ -338,10 +355,12 @@ async function fetchReview(){
     vocabData=d0.words||[];
     renderVocab(vocabData);
   }catch(e){
+    reviewErr=true;
     setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err");
   }
 
   // ② 长难句 / 关键句结构解析
+  setStatus("CreativeLearner 正在准备复盘材料：长难句 / 关键句结构解析...","info");
   try{
     const c2=await callAI([
       {role:"system",content:ANALYSIS_SYSTEM},
@@ -351,10 +370,12 @@ async function fetchReview(){
     analysisData=d2.analysis||[];
     renderAnalysis(analysisData);
   }catch(e){
+    reviewErr=true;
     setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err");
   }
 
   // ③ 逐段对照阅读（英语：英文段+中译文；中文：原文段+通俗释义）
+  setStatus("CreativeLearner 正在准备复盘材料：逐段对照阅读...","info");
   try{
     const c1=await callAI([
       {role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},
@@ -367,8 +388,10 @@ async function fetchReview(){
     zhList.forEach((z,i)=>{ if(i>=enParas.length) paragraphsData.push({en:"",zh:typeof z==="string"?z:(z.zh||"")}); });
     renderCompare(paragraphsData);
   }catch(e){
+    reviewErr=true;
     setStatus("⚠ 对照阅读生成失败（不影响本次判分）："+e.message,"err");
   }
+  if(!reviewErr) setStatus("✅ 复盘材料已准备完毕。","ok");
 }
 
 /* ================= 题目渲染（答题前不展示解析/对照/长难句） ================= */
@@ -469,12 +492,12 @@ function renderHistory(){
 }
 
 function resetAll(){
-  if(!confirm("清空当前计时、作答与复盘？")) return;
   clearInterval(timerInt);
   speakQueue=[]; if("speechSynthesis" in window) speechSynthesis.cancel();
   submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
   normalizedArticle="";
   elapsedSec=0;
+  $("article").value="";
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
   $("quizBox").innerHTML="";
@@ -483,6 +506,27 @@ function resetAll(){
   $("compareCard").style.display="none";
   $("drillCard").style.display="none";
   setStatus("");
+  updateLevelTitle();
+}
+
+/* 重做：保留当前文章与题目，清空作答、对错标记、解析与已生成复盘，重新计时答题 */
+function redoQuiz(){
+  if(!aiQuiz.length){ alert("还没有题目，无法重做。"); return; }
+  clearInterval(timerInt);
+  submitted=false;
+  aiAnswers=aiQuiz.map(()=>null);
+  document.querySelectorAll(".opt").forEach(o=>o.classList.remove("correct","wrong","sel"));
+  document.querySelectorAll(".explain").forEach(e=>{ e.classList.remove("show"); e.innerHTML=""; });
+  $("gradeResult").textContent="";
+  paragraphsData=[]; analysisData=[]; vocabData=[];
+  $("vocabCard").style.display="none";
+  $("analysisCard").style.display="none";
+  $("compareCard").style.display="none";
+  elapsedSec=0;
+  $("timer").textContent="用时 0 秒";
+  startTime=Date.now();
+  timerInt=setInterval(()=>{elapsedSec=Math.floor((Date.now()-startTime)/1000);$("timer").textContent="用时 "+elapsedSec+" 秒"},1000);
+  setStatus("已重置作答，可重新选择答案后提交。","info");
 }
 
 /* ================= AI 调用（经本站服务端代理，Key 不进前端） ================= */
