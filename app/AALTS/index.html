@@ -245,7 +245,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.54</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.56</div>
 
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
@@ -290,6 +290,7 @@ const LEVELS={
       {key:"convo",label:"长对话",en:"Long Conversation",parts:2,count:8,score:1},
       {key:"passage",label:"听力篇章",en:"Passage",parts:3,count:10,score:2}
     ],
+    practice:[{key:"news",parts:0,count:0},{key:"convo",parts:0,count:0},{key:"passage",parts:2,count:5}],
     brief:"四级听力真题板块：短篇新闻 3 篇共 7 题（每题 1 分）、长对话 2 篇共 8 题（每题 1 分）、听力篇章 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 120–140 词/分钟，整套约 25 分钟。题型考察信息定位细节题、推理题与段落主旨归纳。"},
   cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,wpm:"140–160 词/分钟",duration:"约 30 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
@@ -297,6 +298,7 @@ const LEVELS={
       {key:"passage",label:"听力篇章",en:"Passage",parts:2,count:7,score:1},
       {key:"lecture",label:"讲话/报道/讲座",en:"Lecture",parts:3,count:10,score:2}
     ],
+    practice:[{key:"convo",parts:0,count:0},{key:"passage",parts:2,count:5},{key:"lecture",parts:0,count:0}],
     brief:"六级听力真题板块：长对话 2 篇共 8 题（每题 1 分）、听力篇章 2 篇共 7 题（每题 1 分）、讲话/报道/讲座 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 140–160 词/分钟，整套约 30 分钟。信息密度更高，题型考察态度判断、推理与跨段信息整合。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语 / 复试",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,qTypes:["single","tf"],defaults:{single:3,tf:1,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"对话与口述独白，兼顾复试听说场景；词汇以考研核心词为主，题型为细节理解与观点判断。"},
@@ -360,7 +362,15 @@ function typeDist(){
 function totalQ(){ return typeDist().reduce((s,x)=>s+x.count,0); }
 
 /* ---- 真题板块（CET4/CET6 新闻 / 长对话 / 篇章 / 讲座）：篇数与题量 DIY，默认对齐真题 ---- */
-function sectionDefaults(lv){ return (lv.sections||[]).map(s=>({...s})); }
+let fullSet=false; // 是否按真题整套排布；否则为零散练习默认（听力篇章 2 篇 5 题，其余板块 0）
+function sectionDefaults(lv){
+  const full=lv.sections||[];
+  if(!lv.practice||!full.length) return full.map(s=>({...s}));
+  return full.map((s,si)=>{
+    const pr=lv.practice[si]||{};
+    return {...s, parts: fullSet? s.parts : (pr.parts||0), count: fullSet? s.count : (pr.count||0)};
+  });
+}
 function sectionDist(){
   const lv=curLevel(), secs=sectionDefaults(lv);
   if(!secs.length) return [];
@@ -387,7 +397,12 @@ function renderSections(){
   if(!bar) return;
   const secs=sectionDefaults(lv);
   if(!secs.length){ bar.innerHTML=""; return; }
-  bar.innerHTML='<span class="muted">真题板块（可改篇数 / 题量）：</span>'+secs.map((s,si)=>`
+  const fullSecs=lv.sections||[];
+  const toggleHtml=lv.practice
+    ? `<label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="fullSetToggle" ${fullSet?"checked":""}> 整套</label>`
+    : "";
+  bar.innerHTML='<span class="muted">真题板块（可改篇数 / 题量）：</span>'+toggleHtml+
+    secs.map((s,si)=>`
     <label class="sec-item" title="${esc(s.label)}">
       <span class="sec-name">${esc(s.label)}</span>
       <input type="number" class="sec-parts" value="${s.parts}" min="0" max="10" data-si="${si}" title="篇数（0 表示不选该子题型）">
@@ -396,9 +411,11 @@ function renderSections(){
       <span class="sec-unit">题</span>
       <span class="sec-score">每题 ${s.score} 分</span>
     </label>`).join("");
+  const tg=bar.querySelector("#fullSetToggle");
+  if(tg) tg.addEventListener("change",()=>{ fullSet=tg.checked; renderSections(); });
   bar.querySelectorAll(".sec-parts").forEach(p=>p.addEventListener("change",()=>{
     const si=p.dataset.si; const c=bar.querySelector(`.sec-count[data-si="${si}"]`);
-    const def=sectionDefaults(lv)[si];
+    const def=fullSecs[si]||{};
     let pv=Math.min(10,Math.max(0,parseInt(p.value,10)||0)); p.value=pv;
     if(pv<=0){ c.value=0; c.disabled=true; }
     else { if((+c.value||0)<=0) c.value=def.count; c.disabled=false; }
@@ -420,7 +437,7 @@ function shuffle(arr){
   for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-function onLevelChange(){ updateLevelTitle(); renderQTypes(); renderSections(); }
+function onLevelChange(){ fullSet=false; updateLevelTitle(); renderQTypes(); renderSections(); }
 
 /* ================= 状态与历史记录 ================= */
 const INTRO_NOTE="　　在此粘贴听力素材原文，或将 .txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。\n　　AI 辅助听力训练系统 AI-Assisted Listening Training System（AALTS）是面向全球跨文化听力学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型生成贴合水平的听力材料与题目，先盲听作答，提交后再对照听力稿、译文与解析复盘，帮助循序渐进提升听力理解能力。";
@@ -1441,6 +1458,8 @@ const COMPARE_ZH_SYSTEM=`你是中文听力理解教研助手。根据用户提�
 
 /* ================= 双语点读：英男 Ryan / 英女 Sonia(备选 Jenny/Aria)，中男 Yunyang(备选 Yunxi) / 中女 Xiaoxiao
    浏览器仅能选用系统已安装语音；未装神经语音时回退本机本地语音，按口音优先、性别匹配挑选，排除印度 en-IN 口音。 */
+const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|云扬|云希|康康/i;
+const FEMALE_NAME=/woman|female|sonia|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧|晓一|晓涵|晓梦/i;
 let VOICES=[];
 let manualVoice=null; // null=按角色/语言自动匹配；否则固定为下拉选中的系统语音
 let voiceOptions=[]; // 下拉列出的语音（仅 en-US / en-GB / zh-CN / multilingual）
@@ -1459,7 +1478,7 @@ function populateVoiceSelect(){
   });
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
   voiceOptions.forEach((v,i)=>{
-    const g=/woman|female|zira|aria|sonia|jenny|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧/i.test(v.name||"")?"女":"男";
+    const g=FEMALE_NAME.test(v.name||"")?"女":"男";
     const opt=document.createElement("option");
     opt.value=String(i);
     opt.textContent=`${v.name}（${v.lang}·${g}）`;
@@ -1483,8 +1502,6 @@ const VOICE_PREFS={
     female:{ names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"], accents:["zh-CN","zh-HK","zh-TW"] }
   }
 };
-const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|kangkang/;
-const FEMALE_NAME=/sonia|jenny|aria|zira|sara|susan|michelle|ava|woman|female|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao/;
 function voiceGender(role, lg){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
 function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }

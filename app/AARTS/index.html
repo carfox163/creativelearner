@@ -207,7 +207,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.51</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.52</div>
 
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
@@ -1053,6 +1053,8 @@ const COMPARE_ZH_SYSTEM=`你是中文阅读理解教研助手。根据用户提�
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」。`;
 
 /* ================= 双语点读：英男 Ryan / 中男 Yunyang（备选 Yunxi）；口音优先、性别匹配，排除印度 en-IN 口音 ================= */
+const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|云扬|云希|康康/i;
+const FEMALE_NAME=/woman|female|sonia|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧|晓一|晓涵|晓梦/i;
 let VOICES=[];
 let manualVoice=null; // null=按角色/语言自动匹配；否则固定为下拉选中的系统语音
 let voiceOptions=[]; // 下拉列出的语音（仅 en-US / en-GB / zh-CN / multilingual）
@@ -1071,7 +1073,7 @@ function populateVoiceSelect(){
   });
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
   voiceOptions.forEach((v,i)=>{
-    const g=/woman|female|zira|aria|sonia|jenny|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧/i.test(v.name||"")?"女":"男";
+    const g=FEMALE_NAME.test(v.name||"")?"女":"男";
     const opt=document.createElement("option");
     opt.value=String(i);
     opt.textContent=`${v.name}（${v.lang}·${g}）`;
@@ -1095,8 +1097,6 @@ const VOICE_PREFS={
     female:{ names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"], accents:["zh-CN","zh-HK","zh-TW"] }
   }
 };
-const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|kangkang/;
-const FEMALE_NAME=/sonia|jenny|aria|zira|sara|susan|michelle|ava|woman|female|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao/;
 function voiceGender(role, lg){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
 function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
