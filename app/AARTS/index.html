@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI辅助阅读训练系统 AARTS | CreativeLearner</title>
 <style>
-  :root{--bg:#f5f3f7;--card:#fff;--ink:#281f2b;--sub:#6d6170;--line:#e9e3eb;--brand:#6a3f8a;--brand-d:#4a2a61;--accent:#e8a33d;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(60,30,70,.08);--radius:14px}
+  :root{--bg:#f2f8f9;--card:#fff;--ink:#1d2b2e;--sub:#5c7074;--line:#dfecef;--brand:#1f7a8c;--brand-d:#135564;--accent:#e8a33d;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(20,70,80,.08);--radius:14px}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
   .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
@@ -24,15 +24,15 @@
   textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-  .stat{background:#faf7fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat{background:#f3f9fa;border:1px solid var(--line);border-radius:12px;padding:14px}
   .stat .num{font-size:24px;font-weight:900;color:var(--brand)}
   .stat .label{font-size:12px;color:var(--sub)}
-  .passage{background:#faf7fc;border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.9}
+  .passage{background:#f3f9fa;border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.9}
   .passage p{text-indent:2em;margin:0 0 10px}
   .passage p:last-child{margin-bottom:0}
   .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
   .opt:hover{border-color:var(--brand)}
-  .opt.sel{border-color:var(--brand);background:#f4eef8}
+  .opt.sel{border-color:var(--brand);background:#e3f1f3}
   .opt.correct{background:#e7f6ef;border-color:var(--good)}
   .opt.wrong{background:#fdecec;border-color:var(--warn)}
   .bar-row{margin:8px 0}
@@ -45,24 +45,24 @@
   .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
-  .status.info{display:block;background:#f1ecf7;color:var(--brand-d);border:1px solid #ddd0ec}
+  .status.info{display:block;background:#e3f1f3;color:var(--brand-d);border:1px solid #c7e3e8}
   .pair{padding:12px 0;border-bottom:1px dashed var(--line)}
   .pair:last-child{border-bottom:0}
   .pair .en{font-size:16px;line-height:1.9;color:var(--ink)}
   .pair .zh{font-size:14px;line-height:1.8;color:var(--sub);margin-top:6px}
-  .analysis-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#faf7fc}
+  .analysis-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#f3f9fa}
   .a-sent{font-weight:700;font-size:15px;margin-bottom:8px}
   .a-row{font-size:13.5px;margin:6px 0}
   .a-row.note{color:var(--sub)}
   .a-tts{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;margin-left:6px}
   .ai-q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
   .ai-q .qt{font-weight:700;margin-bottom:6px}
-  .explain{margin-top:8px;padding:10px 12px;background:#f4eef8;border-radius:10px;font-size:13px;display:none}
+  .explain{margin-top:8px;padding:10px 12px;background:#e3f1f3;border-radius:10px;font-size:13px;display:none}
   .explain.show{display:block}
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
   .badge.good{background:#e7f6ef;color:var(--good)}
   .badge.warn{background:#fdecec;color:var(--warn)}
-  .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#faf7fc;cursor:pointer}
+  .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#f3f9fa;cursor:pointer}
   .qtype-item .qt-name{font-size:13px}
   .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item input[type=checkbox]{margin:0}
@@ -70,6 +70,8 @@
   .qtype-item .qtype-num:disabled{opacity:.45}
   .short-ans{width:100%;min-height:54px;resize:vertical}
   .subj-box{margin-top:6px}
+  .mine-answer{margin-top:8px;padding:10px 12px;background:#e3f1f3;border:1px solid var(--line);border-radius:10px;font-size:13px}
+  .mine-answer .mine-text{margin-top:4px;white-space:pre-wrap;color:var(--ink);line-height:1.7}
   .subj-grade{margin-top:8px;padding:10px 12px;background:#fff7ef;border:1px solid #f0d9b8;border-radius:10px;font-size:13px}
   .dim{display:inline-block;margin-right:12px;font-size:12px;color:var(--sub)}
 </style>
@@ -535,7 +537,8 @@ function gradeQuiz(){
     let ex=$("explain"+qi);
     if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (opts[0]?opts[0].parentNode:$("quizBox")).appendChild(ex); }
     if(SUBJECTIVE_TYPES.includes(q.type)){
-      ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
+      const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
+      ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="mine-answer"><b>我的作答：</b><div class="mine-text">${esc(mine)}</div></div><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
       subjIdx.push(qi);
     }else{
       objective++;
