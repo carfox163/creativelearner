@@ -978,14 +978,18 @@ const FEMALE_NAME=/sonia|jenny|aria|zira|sara|susan|michelle|ava|woman|female|xi
 function voiceGender(role, lg){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
 function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
+function _onlineRank(v){ return /online|natural/i.test(v.name)?0:1; }
 function voiceFor(role, lang){
   const lg=lang==="zh"?"zh":"en";
   const gender=voiceGender(role,lg);
   const pref=VOICE_PREFS[lg][gender];
   const pool=VOICES.filter(v=>(v.lang||"").toLowerCase().slice(0,2)===lg);
   if(!pool.length) return null;
-  for(const kw of pref.names){ const hit=pool.find(v=>v.name.toLowerCase().includes(kw)); if(hit) return hit; }
-  const sorted=[...pool].sort((a,b)=>_accentRank(a,pref)-_accentRank(b,pref));
+  for(const kw of pref.names){
+    const hits=pool.filter(v=>v.name.toLowerCase().includes(kw));
+    if(hits.length){ hits.sort((a,b)=>_onlineRank(a)-_onlineRank(b)); return hits[0]; }
+  }
+  const sorted=[...pool].sort((a,b)=>_accentRank(a,pref)-_accentRank(b,pref)||_onlineRank(a)-_onlineRank(b));
   const re=gender==="male"?MALE_NAME:FEMALE_NAME;
   const gHit=sorted.find(v=>re.test(v.name));
   if(gHit) return gHit;
