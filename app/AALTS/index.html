@@ -65,6 +65,7 @@
   .seg-group-title,.quiz-group-title{margin:16px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
   .quiz-section-title{margin:20px 0 6px;font-size:17px;font-weight:800;color:var(--brand-d);border-bottom:2px solid var(--brand);padding-bottom:6px}
   .quiz-dir{margin:4px 0 10px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+  .quiz-range{margin:2px 0 8px;font-size:13.5px;font-style:italic;color:var(--brand-d,#334155)}
   .speak-progress{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
   .speak-progress #speakRange{flex:1;appearance:none;-webkit-appearance:none;height:8px;background:#eee;border-radius:6px;outline:none;cursor:pointer}
   .speak-progress #speakRange::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent,#0f766e);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
@@ -168,7 +169,7 @@
     <div class="toolbar">
       <button class="btn primary" id="playMaterialBtn" onclick="playMaterial()">🔊 播放听力材料</button>
       <span class="muted" id="replayHint"></span>
-      <button class="a-tts" data-quiz="all" title="整套连读：大标题 → Directions → 材料 → 题干">🔊 连续朗读全部题目</button>
+      <button class="a-tts" data-quiz="all" title="整套连读：大标题 → Directions → 篇标题 → Questions 范围句 → 材料 → 该篇题干">🔊 连续朗读全部题目</button>
     </div>
     <div class="blind" id="blindBox">听力稿在提交答案后显示；请先听材料再作答。</div>
     <div class="passage" id="segmentsBox" style="display:none"></div>
@@ -639,6 +640,8 @@ function renderQuiz(qs){
       box.insertAdjacentHTML("beforeend",`<div class="quiz-dir">${esc(sectionDir(g.sec,n+1))}</div>`);
       g.pis.forEach((pi,gi2)=>{
         box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title">${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
+        const rng=quizRange(pi);
+        if(rng) box.insertAdjacentHTML("beforeend",`<div class="quiz-range">${esc(rangeSentence(g.sec,pi))}</div>`);
         qs.filter(q=>(q.pi||0)===pi).forEach(renderQ);
       });
     });
@@ -711,6 +714,8 @@ function startMaterialPlayback(){
       }
       g.pis.forEach((pi,gi)=>{
         enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title"});
+        const rng=quizRange(pi);
+        if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
         emitSegs(segments.filter(s=>(s.pi||0)===pi));
       });
     });
@@ -1047,8 +1052,11 @@ function exportScript(){
   L.push(`难度：${lv.name}    生成时间：${new Date().toLocaleString()}`);
   L.push("说明：[男]/[女] 为角色标签，独白不加标签；[停顿N秒] 为停顿符号，可直接导入 TTS 软件生成 MP3。");
   L.push("");
-  // 材料台词：按 Section 大标题 → Directions → 篇标题 → 台词分组；对话标 [男]/[女]，独白纯台词；每篇材料末尾停顿 3 秒
-  L.push("【听力材料】");
+  // 按真题卷面交错：Section 标题 → Directions → 篇标题 → Questions 范围句 → 材料台词 → 该篇小题；选项仅展示不朗读
+  const dumpQ=(q,qi)=>{
+    L.push(`[停顿1秒] Question ${qi+1}，${q.q} [停顿1秒] [停顿10秒]`);
+    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
+  };
   const groups=sectionsOfQuiz();
   if(groups.length){
     groups.forEach((g,n)=>{
@@ -1056,6 +1064,7 @@ function exportScript(){
       L.push(sectionDir(g.sec,n+1));
       g.pis.forEach((pi,gi)=>{
         L.push(sectionSubTitle(g.sec,gi+1));
+        L.push(rangeSentence(g.sec,pi));
         const segs=segments.filter(s=>(s.pi||0)===pi);
         segs.forEach((s,i)=>{
           const tag=roleTag(s.role);
@@ -1063,23 +1072,23 @@ function exportScript(){
           const isLast=i===segs.length-1;
           L.push(isLast?`${line} [停顿3秒]`:line);
         });
+        aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) dumpQ(q,qi); });
       });
     });
   }else{
-    segments.forEach((s,i)=>{
-      const tag=roleTag(s.role);
-      const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
-      const isLastOfPi=!(segments[i+1]&&segments[i+1].pi===s.pi);
-      L.push(isLastOfPi?`${line} [停顿3秒]`:line);
+    const order=[]; const byPi={};
+    aiQuiz.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
+    order.forEach(pi=>{
+      const segs=segments.filter(s=>(s.pi||0)===pi);
+      segs.forEach((s,i)=>{
+        const tag=roleTag(s.role);
+        const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
+        const isLast=i===segs.length-1;
+        L.push(isLast?`${line} [停顿3秒]`:line);
+      });
+      byPi[pi].forEach(idx=>dumpQ(aiQuiz[idx],idx));
     });
   }
-  L.push("");
-  // 题目朗读稿：题干以 Question 编号，前后停顿 1 秒；小题后统一停顿 10 秒；选项仅展示不朗读
-  L.push("【题目朗读】");
-  aiQuiz.forEach((q,qi)=>{
-    L.push(`[停顿1秒] Question ${qi+1}，${q.q} [停顿1秒] [停顿10秒]`);
-    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
-  });
   downloadTxt(`AALTS_${lv.name}_${stampStr()}_录音稿.txt`, L);
 }
 
@@ -1562,6 +1571,39 @@ function sectionsOfQuiz(){
   aiQuiz.forEach(q=>{ const lab=q.secLabel||""; (map[lab]=map[lab]||[]).push(q.pi||0); });
   return secs.map(sec=>({sec, pis:[...new Set(map[sec.label]||[])]}));
 }
+/* 某篇小题在全局题号中的起止：返回 {from,to,count}，无题返回 null */
+function quizRange(pi){
+  const idxs=[];
+  aiQuiz.forEach((q,i)=>{ if((q.pi||0)===pi) idxs.push(i); });
+  if(!idxs.length) return null;
+  return {from:idxs[0]+1, to:idxs[idxs.length-1]+1, count:idxs.length};
+}
+/* 范围句中出现的篇目名词（与真题 news report / conversation / passage / lecture 对齐） */
+function secNoun(sec){
+  const key=(sec.key||"").toLowerCase();
+  if(key==="news") return "news report";
+  if(key==="convo") return "conversation";
+  if(key==="passage") return "passage";
+  if(key==="lecture") return "lecture";
+  if(key==="short") return "short conversation";
+  if(key==="long") return "conversation";
+  if(key==="campus") return "conversation";
+  if(key==="academic") return "lecture";
+  return (sec.en||sec.label||"passage").toLowerCase();
+}
+/* 篇标题后的 Questions 范围句：2 题用 and，≥3 题用 to；中文考试中译 */
+function rangeSentence(sec,pi){
+  const r=quizRange(pi); if(!r) return "";
+  const lv=curLevel();
+  const noun=secNoun(sec);
+  if(lv.qLang==="zh"){
+    if(r.count===1) return `第 ${r.from} 题基于你刚听到的${sec.label}。`;
+    return `第 ${r.from} 至 ${r.to} 题基于你刚听到的${sec.label}。`;
+  }
+  if(r.count===1) return `Question ${r.from} is based on the ${noun} you have just heard.`;
+  if(r.count===2) return `Questions ${r.from} and ${r.to} are based on the ${noun} you have just heard.`;
+  return `Questions ${r.from} to ${r.to} are based on the ${noun} you have just heard.`;
+}
 /* 考试真题式读题间隔：题间统一约 10 秒 */
 function questionGap(q){ return 10000; }
 function readDirections(){
@@ -1574,7 +1616,7 @@ function readDirections(){
   enqueueSpeak(txt,lv.qLang,{pauseAfter:1000});
   scheduleStart();
 }
-/* 整套连读：板块大标题 → Directions → 逐篇小标题 → 材料稿 → 题干；题间按考试间隔；单题喇叭从该题顺序往下读 */
+/* 整套连读：板块大标题 → Directions → 逐篇小标题 → Questions 范围句 → 材料稿 → 该篇题干；题间按考试间隔；单题喇叭从该题顺序往下读 */
 function readQuizSequence(fromIdx){
   if(!aiQuiz.length){ alert("还没有题目，开始训练后再朗读。"); return; }
   const lv=curLevel();
@@ -1590,6 +1632,8 @@ function readQuizSequence(fromIdx){
         }
         g.pis.forEach((pi,gi)=>{
           enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
+          const rng=quizRange(pi);
+          if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
           const segs=segments.filter(s=>(s.pi||0)===pi);
           segs.forEach((s,si)=>{
             const last=si===segs.length-1;
