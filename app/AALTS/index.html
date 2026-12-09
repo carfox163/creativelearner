@@ -67,6 +67,7 @@
   .badge.good{background:#e7f6ef;color:var(--good)}
   .badge.warn{background:#fdecec;color:var(--warn)}
   .blind{background:#f4eef8;border:1px dashed var(--brand);border-radius:12px;padding:16px;text-align:center;color:var(--brand-d);font-size:14px}
+  .blind .peek{color:inherit;text-decoration:none;cursor:pointer}
   .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#faf7fc;cursor:pointer}
   .qtype-item .qt-name{font-size:13px}
   .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
@@ -148,7 +149,7 @@
       <span class="muted" id="replayHint"></span>
       <button class="a-tts" onclick="readAllQuiz()">🔊 连续朗读全部题目</button>
     </div>
-    <div class="blind" id="blindBox">听力稿在提交答案后显示；请先听材料再作答。</div>
+    <div class="blind" id="blindBox"><span class="peek" id="peekSeg" onclick="showSegmentsEarly()">听力稿</span>在提交答案后显示；请先听材料再作答。</div>
     <div class="passage" id="segmentsBox" style="display:none"></div>
     <div class="toolbar"><span class="muted" id="segCount"></span></div>
 
@@ -460,7 +461,7 @@ function startMaterialPlayback(){
       });
     }
   }
-  startQueue();
+  scheduleStart();
   updateReplayHint();
   if(!submitted){
     setStatus(hasDict?"听写材料已逐句朗读两遍，请作答。":"材料已播放，请作答。","info");
@@ -470,7 +471,7 @@ function replaySegment(i){
   const s=segments[i]; if(!s) return;
   stopSpeech();
   enqueueSpeak(s.text,curLevel().lang,{role:s.role});
-  startQueue();
+  scheduleStart();
 }
 
 /* ================= 提交判分 → 显示文稿/答案/解析/复盘 ================= */
@@ -565,6 +566,11 @@ function renderSegments(){
     const zh=(paragraphsData[i]&&paragraphsData[i].zh)||"（对照译文稍后生成）";
     return `<div class="seg"><span class="role">${esc(s.role)}</span>${esc(s.text)} ${ttsBtn(s.text,curLevel().lang,i)}<div class="zh">${esc(zh)}</div></div>`;
   }).join("");
+}
+/* 隐藏技能：盲听阶段点击"听力稿"强制展开文稿（不提交、不判分） */
+function showSegmentsEarly(){
+  if(!segments.length){ alert("听力材料尚未生成。"); return; }
+  renderSegments();
 }
 
 /* 提交后懒加载复盘：词汇 → 关键句 → 对照译文，分三次轻请求，各自容错、不阻塞判分 */
@@ -1055,11 +1061,18 @@ function voiceFor(role, lang){
 let speakQueue=[];
 let speaking=false, paused=false;
 let activeKey=""; // 当前正在朗读的对象标识，用于区分“同一喇叭再点暂停”与“切换到其他喇叭”
+let _startTimer=null;
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
 function stopSpeech(){
   speakQueue=[];
+  if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
   speaking=false; paused=false;
+}
+/* 切换喇叭后稍候再发声，避开 cancel 异步清空同帧新 utterance 的竞态 */
+function scheduleStart(){
+  if(_startTimer) clearTimeout(_startTimer);
+  _startTimer=setTimeout(()=>{ _startTimer=null; startQueue(); },60);
 }
 function toggleSpeech(){
   if(!("speechSynthesis" in window)) return false;
@@ -1069,7 +1082,7 @@ function toggleSpeech(){
 }
 function speakOne(text,lang,role,onend){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
-  const l=lang||detectLang(text);
+  const l=detectLang(text)||lang||"en";
   const u=new SpeechSynthesisUtterance(text);
   const v=voiceFor(role,l);
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
@@ -1077,7 +1090,17 @@ function speakOne(text,lang,role,onend){
   u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
   u.onstart=()=>{ speaking=true; paused=false; };
   u.onend=()=>{ speaking=false; paused=false; if(onend) onend(); };
-  u.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
+  u.onerror=()=>{
+    // 语音未就绪 / 匹配失败：解绑语音，用默认语言兜底重试一次
+    speechSynthesis.cancel();
+    const u2=new SpeechSynthesisUtterance(text);
+    u2.lang=l==="zh"?"zh-CN":"en-US";
+    u2.rate=u.rate; u2.pitch=u.pitch;
+    u2.onstart=u.onstart;
+    u2.onend=u.onend;
+    u2.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
+    speechSynthesis.speak(u2);
+  };
   speechSynthesis.speak(u);
 }
 function startQueue(){
@@ -1091,7 +1114,8 @@ function speakText(text,lang,role){
   if(!text) return;
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   stopSpeech();
-  speakOne(text,lang,role);
+  enqueueSpeak(text,lang,{role});
+  scheduleStart();
 }
 /* 连续朗读：词汇 / 关键句 / 对照，按顺序逐条播放 */
 function readOneVocab(vi){
@@ -1101,7 +1125,7 @@ function readOneVocab(vi){
   enqueueSpeak(v.meaning,"zh");
   enqueueSpeak(v.note,"zh");
   enqueueSpeak(v.example,detectLang(v.example));
-  startQueue();
+  scheduleStart();
 }
 function readOneAnalysis(ai){
   const a=analysisData[ai]; if(!a) return;
@@ -1110,17 +1134,17 @@ function readOneAnalysis(ai){
   enqueueSpeak(a.structure,"zh");
   enqueueSpeak(a.translation,"zh");
   enqueueSpeak(a.note,"zh");
-  startQueue();
+  scheduleStart();
 }
 function titleText(){ return `听力理解训练，${curLevel().name}难度`; }
-/* 考试真题式读题间隔：客观题约 2.8s 读题，主观题约 4s */
-function questionGap(q){ return SUBJECTIVE_TYPES.includes(q.type)?4000:2800; }
+/* 考试真题式读题间隔：客观题约 6 秒，主观题约 10 秒 */
+function questionGap(q){ return SUBJECTIVE_TYPES.includes(q.type)?10000:6000; }
 function readDirections(){
   if(!directions) return;
   stopSpeech();
   activeKey="dir";
   enqueueSpeak(directions,curLevel().qLang,{pauseAfter:1000});
-  startQueue();
+  scheduleStart();
 }
 /* 整套题目连读：大标题 → Directions → 从 fromIdx 起逐题题干，题间按考试间隔；单题喇叭从该题顺序往下读 */
 function readQuizSequence(fromIdx){
@@ -1138,7 +1162,7 @@ function readQuizSequence(fromIdx){
     const q=aiQuiz[qi];
     enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:questionGap(q)});
   }
-  startQueue();
+  scheduleStart();
 }
 function readOneQuiz(qi){ readQuizSequence(qi); }
 function readAllQuiz(){ readQuizSequence(0); }
@@ -1152,7 +1176,7 @@ function readAllVocab(){
     enqueueSpeak(v.note,"zh");
     enqueueSpeak(v.example,detectLang(v.example));
   });
-  startQueue();
+  scheduleStart();
 }
 function readAllAnalysis(){
   if(!analysisData.length){ alert("暂无关键句解析。"); return; }
@@ -1164,14 +1188,14 @@ function readAllAnalysis(){
     enqueueSpeak(a.translation,"zh");
     enqueueSpeak(a.note,"zh");
   });
-  startQueue();
+  scheduleStart();
 }
 function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照译文。"); return; }
   stopSpeech();
   activeKey="compare:all";
   paragraphsData.forEach(p=>{ enqueueSpeak(p.text,detectLang(p.text),{role:p.role}); enqueueSpeak(p.zh,"zh"); });
-  startQueue();
+  scheduleStart();
 }
 function ttsBtn(text,lang,extra){
   if(!text) return "";
@@ -1192,13 +1216,9 @@ document.addEventListener("click",e=>{
   if(!btn) return;
   e.stopPropagation();
   const key=btnKey(btn);
-  if(paused){ toggleSpeech(); return; }              // 暂停中再点 → 继续朗读
-  if(speaking){
-    if(key===activeKey){ toggleSpeech(); return; }  // 同一喇叭再点 → 暂停当前
-    stopSpeech();                                    // 切换到其他喇叭 → 停止当前
-  }else{
-    stopSpeech();
-  }
+  const same=key===activeKey;
+  if((speaking||paused)&&same){ toggleSpeech(); return; }  // 同一喇叭再点 → 暂停/继续
+  stopSpeech();                                            // 切换到其他喇叭 → 停止当前
   activeKey=key;
   if(btn.hasAttribute("data-dir")) readDirections();
   else if(btn.hasAttribute("data-vocab")) readOneVocab(+btn.dataset.vocab);

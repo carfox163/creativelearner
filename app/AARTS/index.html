@@ -998,11 +998,18 @@ function voiceFor(role, lang){
 function pickVoice(lang){ return voiceFor("男声", lang); }
 let speakQueue=[];
 let speaking=false, paused=false;
+let _startTimer=null;
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
 function stopSpeech(){
   speakQueue=[];
+  if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
   speaking=false; paused=false;
+}
+/* 切换喇叭后稍候再发声，避开 cancel 异步清空同帧新 utterance 的竞态 */
+function scheduleStart(){
+  if(_startTimer) clearTimeout(_startTimer);
+  _startTimer=setTimeout(()=>{ _startTimer=null; startQueue(); },60);
 }
 // 暂停 / 继续切换：返回 true 表示已处理暂停或继续；false 表示当前空闲，可开始新朗读
 function toggleSpeech(){
@@ -1020,7 +1027,17 @@ function speakOne(text,lang,onend){
   u.rate=l==="zh"?0.95:0.9;
   u.onstart=()=>{ speaking=true; paused=false; };
   u.onend=()=>{ speaking=false; paused=false; if(onend) onend(); };
-  u.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
+  u.onerror=()=>{
+    // 语音未就绪 / 匹配失败：解绑语音，用默认语言兜底重试一次
+    speechSynthesis.cancel();
+    const u2=new SpeechSynthesisUtterance(text);
+    u2.lang=l==="zh"?"zh-CN":"en-US";
+    u2.rate=u.rate;
+    u2.onstart=u.onstart;
+    u2.onend=u.onend;
+    u2.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
+    speechSynthesis.speak(u2);
+  };
   speechSynthesis.speak(u);
 }
 function startQueue(){
@@ -1035,7 +1052,8 @@ function speakText(text,lang){
   if(!text) return;
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   stopSpeech();
-  speakOne(text,lang);
+  enqueueSpeak(text,lang);
+  scheduleStart();
 }
 /* 连续朗读：词汇 / 长难句 / 对照，按顺序逐条播放 */
 function readOneVocab(vi){
@@ -1045,7 +1063,7 @@ function readOneVocab(vi){
   enqueueSpeak(v.meaning,"zh");
   enqueueSpeak(v.note,"zh");
   enqueueSpeak(v.example,detectLang(v.example));
-  startQueue();
+  scheduleStart();
 }
 function readOneAnalysis(ai){
   const a=analysisData[ai]; if(!a) return;
@@ -1054,7 +1072,7 @@ function readOneAnalysis(ai){
   enqueueSpeak(a.structure,"zh");
   enqueueSpeak(a.translation,"zh");
   enqueueSpeak(a.note,"zh");
-  startQueue();
+  scheduleStart();
 }
 /* 单题连读：题干喇叭 → 读完该题题干 + 全部选项 */
 function readOneQuiz(qi){
@@ -1066,7 +1084,7 @@ function readOneQuiz(qi){
     const L=["A","B","C","D"][oi]||String(oi+1);
     enqueueSpeak(`${L}. ${o}`,lv.qLang,{pauseAfter:1000});
   });
-  startQueue();
+  scheduleStart();
 }
 function readAllQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
@@ -1079,7 +1097,7 @@ function readAllQuiz(){
       enqueueSpeak(`${L}. ${o}`,lv.qLang,{pauseAfter:1000});
     });
   });
-  startQueue();
+  scheduleStart();
 }
 function readAllVocab(){
   if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; }
@@ -1090,7 +1108,7 @@ function readAllVocab(){
     enqueueSpeak(v.note,"zh");
     enqueueSpeak(v.example,detectLang(v.example));
   });
-  startQueue();
+  scheduleStart();
 }
 function readAllAnalysis(){
   if(!analysisData.length){ alert("暂无长难句解析。"); return; }
@@ -1101,13 +1119,13 @@ function readAllAnalysis(){
     enqueueSpeak(a.translation,"zh");
     enqueueSpeak(a.note,"zh");
   });
-  startQueue();
+  scheduleStart();
 }
 function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照阅读。"); return; }
   stopSpeech();
   paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,"zh"); });
-  startQueue();
+  scheduleStart();
 }
 function ttsBtn(text,lang){
   if(!text) return "";
