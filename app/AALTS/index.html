@@ -59,6 +59,7 @@
   .a-tts{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;margin-left:6px}
   .ai-q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
   .ai-q .qt{font-weight:700;margin-bottom:6px}
+  .seg-group-title,.quiz-group-title{margin:16px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
   .directions-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:14px}
   .directions-box .dir-text{flex:1;line-height:1.7}
   .explain{margin-top:8px;padding:10px 12px;background:#f4eef8;border-radius:10px;font-size:13px;display:none}
@@ -306,6 +307,7 @@ const LS="cl_listening_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let segments=[], aiQuiz=[], aiAnswers=[], submitted=false;
 let paragraphsData=[], analysisData=[], vocabData=[], directions="";
+let passages=[];
 let playCount=0;
 try{
   results=JSON.parse(localStorage.getItem(LS))||[];
@@ -323,6 +325,32 @@ function wordCount(t){
 }
 function detectLang(t){ return /[\u4e00-\u9fff]/.test(t)?"zh":"en"; }
 function containsHan(t){ return /[\u4e00-\u9fff]/.test(String(t||"")); }
+
+/* 多篇听力材料切分：按数字序号 /「文章1」「文章一」/「Passage One」「Passage 1」/ 分割线 / 连续三个以上空行 分隔 */
+function splitPassages(raw){
+  raw=String(raw||"").trim();
+  if(!raw) return [];
+  const headRe=/^\s*(?:第\s*[一二三四五六七八九十百\d]+\s*[篇部分]|文章\s*[一二三四五六七八九十百\d]+|passage\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)|\d{1,2})\s*[.、．:：-]?\s*$/i;
+  const dividerRe=/^\s*(?:[-=*_—~#•·]){3,}\s*$/;
+  const blocks=raw.split(/(?:\r?\n\s*){3,}/).map(s=>s.trim()).filter(Boolean);
+  const out=[];
+  blocks.forEach(block=>{
+    let cur=null;
+    block.split(/\r?\n/).forEach(line=>{
+      const t=line.trim();
+      if(!t) return;
+      if(dividerRe.test(t)){ cur=null; return; }
+      if(headRe.test(t)){
+        cur={title:t.replace(/[.、．:：-]\s*$/,""),text:""};
+        out.push(cur);
+        return;
+      }
+      if(!cur){ cur={title:"",text:""}; out.push(cur); }
+      cur.text+=(cur.text?"\n":"")+t;
+    });
+  });
+  return out.filter(p=>p.text.trim());
+}
 
 function updateLevelTitle(){
   const lv=curLevel();
@@ -342,7 +370,7 @@ function updateReplayHint(){
 /* ================= 流程：开始训练 → 重置 → 计时 → 生成听力稿与题目 ================= */
 async function startListening(){
   const lv=curLevel();
-  submitted=false; segments=[]; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[]; directions="";
+  submitted=false; segments=[]; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[]; directions=""; passages=[];
   playCount=0;
   $("directionsBox").style.display="none";
   clearInterval(timerInt); elapsedSec=0;
@@ -365,23 +393,46 @@ async function startListening(){
 async function generateMaterial(){
   const lv=curLevel();
   const source=$("article").value.trim();
+  passages=splitPassages(source);
   const dist=typeDist();
-  const n=totalQ();
-  if(n<=0){ setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return; }
+  const P=passages.length, per=totalQ();
+  if(per<=0){ setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return; }
+  const total=per*Math.max(P,1);
   setStatus("CreativeLearner 正在为你准备听力材料，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
       ? "听力稿台词 segment.text 与题干 q、选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
       : "听力稿台词 segment.text、题干 q、选项 options 与解析 explain 均使用中文。";
     const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
-    const content=await callAI([
-      {role:"system",content:MATERIAL_SYSTEM},
-      {role:"user",content:`参考素材：${source||"（无，请按难度原创生成）"}\n\n难度：${lv.name}。请严格按题量生成：${distAsk}，合计 ${n} 道。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
-    ],1600);
-    const data=extractJson(content);
-    segments=sanitizeSegments(data.segments||[]);
-    directions=String(data.directions||"").trim();
-    aiQuiz=sanitizeQuiz(data.quiz||[]);
+    let allSegs=[], allQuiz=[], directions="";
+
+    if(P<=1){
+      // 单篇：单次调用生成材料与题目
+      const passBlock=passages[0]?passages[0].text:"（无参考素材，请按难度原创生成）";
+      const content=await callAI([
+        {role:"system",content:MATERIAL_SYSTEM},
+        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。请严格按题量生成：${distAsk}，合计 ${per} 道。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
+      ],1600);
+      const data=extractJson(content);
+      allSegs=sanitizeSegments(data.segments||[]);
+      allQuiz=sanitizeQuiz(data.quiz||[]);
+      directions=String(data.directions||"").trim();
+    }else{
+      // 多篇：逐篇串行生成，每篇独立成套，避免模型合并成一套题
+      for(let i=0;i<P;i++){
+        setStatus(`CreativeLearner 正在准备第 ${i+1}/${P} 篇听力材料…`,"info");
+        const content=await callAI([
+          {role:"system",content:MATERIAL_SYSTEM},
+          {role:"user",content:`参考素材（第 ${i+1} 篇，pi=${i}）：\n${passages[i].text}\n\n难度：${lv.name}。请只为这一篇生成听力稿与题目：${distAsk}（每篇 ${per} 道）；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
+        ],1600);
+        const data=extractJson(content);
+        allSegs=allSegs.concat(sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))));
+        allQuiz=allQuiz.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i}))));
+        if(!directions) directions=String(data.directions||"").trim();
+      }
+    }
+    segments=allSegs;
+    aiQuiz=allQuiz;
     // 客观题在前、主观题在后，保持同类内原有顺序
     aiQuiz.sort((a,b)=>(OBJECTIVE_TYPES.indexOf(a.type)>-1?0:1)-(OBJECTIVE_TYPES.indexOf(b.type)>-1?0:1));
     aiAnswers=aiQuiz.map(()=>null);
@@ -390,9 +441,11 @@ async function generateMaterial(){
     else{ $("directionsBox").style.display="none"; }
     renderQuiz(aiQuiz);
     $("segCount").textContent="听力稿 "+segments.length+" 段 · "+lv.unit+"数约 "+wordCount(segments.map(s=>s.text).join("\n"))+"（建议 "+lv.range+"）";
-    setStatus(`✅ 已生成 ${segments.length} 段听力稿与 ${aiQuiz.length} 道听力题；先盲听作答，提交后显示文稿与复盘。`,"ok");
-    // 生成后自动播放第一遍
-    playMaterial();
+    if(P>1 && aiQuiz.length<total){
+      setStatus(`⚠ 材料已准备好，但题目未出全（应为 ${total} 道，实得 ${aiQuiz.length} 道）；可重置后重新开始训练重试。点击「播放听力材料」开始朗读，先盲听作答。`,"err");
+    }else{
+      setStatus(`✅ 已准备好 ${segments.length} 段听力稿与 ${aiQuiz.length} 道听力题；点击「播放听力材料」开始朗读，先盲听作答，提交后显示文稿与复盘。`,"ok");
+    }
   }catch(e){
     setStatus("⚠ 听力材料生成失败："+e.message,"err");
   }
@@ -404,18 +457,27 @@ function renderQuiz(qs){
   if(!qs.length){ box.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; return; }
   const lv=curLevel();
   const letters=["A","B","C","D"];
-  qs.forEach((q,qi)=>{
-    const d=document.createElement("div"); d.className="ai-q";
-    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-    let body;
-    if(isSubj){
-      body=`<div class="subj-box"><textarea class="short-ans" data-aq="${qi}" rows="3" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
-    }else{
-      body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
-    }
-    d.innerHTML=
-      `<div class="qt"><b>${qi+1}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${qi}">🔊</button></div>`+body;
-    box.appendChild(d);
+  // 按篇分组，保留现有客观/主观排序后的相对顺序
+  const order=[]; const byPi={};
+  qs.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
+  let gi=0;
+  order.forEach(pi=>{
+    const title=passages[pi]&&passages[pi].title?`<div class="quiz-group-title">${esc(passages[pi].title)}</div>`:"";
+    if(title) box.insertAdjacentHTML("beforeend",title);
+    byPi[pi].forEach(idx=>{
+      const q=qs[idx]; gi++;
+      const d=document.createElement("div"); d.className="ai-q";
+      const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+      let body;
+      if(isSubj){
+        body=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="3" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
+      }else{
+        body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
+      }
+      d.innerHTML=
+        `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+body;
+      box.appendChild(d);
+    });
   });
   box.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
     if(submitted) return;
@@ -562,9 +624,17 @@ function renderSegments(){
   $("blindBox").style.display="none";
   $("segmentsBox").style.display="";
   const box=$("segmentsBox");
-  box.innerHTML=segments.map((s,i)=>{
-    const zh=(paragraphsData[i]&&paragraphsData[i].zh)||"（对照译文稍后生成）";
-    return `<div class="seg"><span class="role">${esc(s.role)}</span>${esc(s.text)} ${ttsBtn(s.text,curLevel().lang,i)}<div class="zh">${esc(zh)}</div></div>`;
+  // 按 pi 分组，保留扁平 segments 的先后顺序；对照译文 paragraphsData 仍按扁平下标对齐
+  const order=[]; const byPi={};
+  segments.forEach((s,i)=>{ const pi=s.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
+  box.innerHTML=order.map(pi=>{
+    const title=passages[pi]&&passages[pi].title?`<div class="seg-group-title">${esc(passages[pi].title)}</div>`:"";
+    const segHtml=byPi[pi].map(i=>{
+      const s=segments[i];
+      const zh=(paragraphsData[i]&&paragraphsData[i].zh)||"（对照译文稍后生成）";
+      return `<div class="seg"><span class="role">${esc(s.role)}</span>${esc(s.text)} ${ttsBtn(s.text,curLevel().lang,i)}<div class="zh">${esc(zh)}</div></div>`;
+    }).join("");
+    return title+segHtml;
   }).join("");
 }
 /* 隐藏技能：盲听阶段点击"听力稿"强制展开文稿（不提交、不判分） */
@@ -757,7 +827,7 @@ function clearHistory(){
 function resetAll(){
   clearInterval(timerInt);
   stopSpeech();
-  submitted=false; segments=[]; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[]; directions="";
+  submitted=false; segments=[]; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[]; directions=""; passages=[];
   playCount=0; elapsedSec=0;
   $("exportBtn").disabled=true;
   $("directionsBox").style.display="none";
@@ -937,7 +1007,8 @@ function extractJson(text){
 function sanitizeSegments(list){
   return (list||[]).map(s=>({
     role:String(s.role||"独白").trim(),
-    text:String(s.text||"").trim()
+    text:String(s.text||"").trim(),
+    pi:Number.isInteger(s.pi)?s.pi:0
   })).filter(s=>s.text);
 }
 
@@ -955,7 +1026,7 @@ function sanitizeQuiz(list){
       ans=Number.isInteger(a)?a:0;
       if(options.length&&(ans<0||ans>=options.length)) ans=0;
     }
-    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim() };
+    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0 };
   }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
@@ -966,8 +1037,8 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；包含 segments、quiz、directions 三个键：
 {
   "directions": "一句简短的答题说明",
-  "segments": [ {"role": "男声|女声|独白", "text": "台词原文"} ],
-  "quiz": [ {"type":"single", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
+  "segments": [ {"role": "男声|女声|独白", "text": "台词原文", "pi": 0} ],
+  "quiz": [ {"type":"single", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析", "pi": 0} ]
 }
 【directions 规则】
 - 用一句话给出本题答题说明，按题型自适应：客观题说明听材料后选择 / 判断 / 匹配的方式；主观题说明任务（听写句子、概括要点、翻译、复述）。
@@ -976,8 +1047,10 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 - 两人对话用「男声」「女声」交替标注 role；单人独白 role 一律标「独白」。
 - 每段 text 为一句或一小段完整台词，便于逐句朗读与重听；不要在 text 里再写说话人前缀。
 - 对话贴近真实场景，独白信息点清晰；段落数量与篇幅匹配档位要求。
+- 若参考素材含多篇材料，每条 segment 用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
 【quiz 规则】
 - type 取值为 single / tf / match / dictation / summary / translation / retelling 之一。
+- 若参考素材含多篇材料，每题用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
 - single 单选题：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
 - match 匹配题：options 为打乱顺序的备选项（小标题 / 信息项），ans 为与题干匹配的【单个】备选项下标（0 起）；备选项可被多题复用。
