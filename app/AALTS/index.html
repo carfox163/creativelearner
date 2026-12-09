@@ -161,7 +161,7 @@
     <div class="toolbar">
       <button class="btn primary" id="playMaterialBtn" onclick="playMaterial()">🔊 播放听力材料</button>
       <span class="muted" id="replayHint"></span>
-      <button class="a-tts" onclick="readAllQuiz()">🔊 连续朗读全部题目</button>
+      <button class="a-tts" data-quiz="all" title="整套连读：大标题 → Directions → 材料 → 题干">🔊 连续朗读全部题目</button>
     </div>
     <div class="blind" id="blindBox"><span class="peek" id="peekSeg" onclick="showSegmentsEarly()">听力稿</span>在提交答案后显示；请先听材料再作答。</div>
     <div class="passage" id="segmentsBox" style="display:none"></div>
@@ -260,22 +260,22 @@ const LEVELS={
     brief:"慢速、清晰发音；词汇限定中考 1500–1600 大纲词，简单句与基础并列句为主，题型为细节判断。"},
   gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"200–350 词",min:200,max:350,unit:"词",pace:0.9,qTypes:["single"],defaults:{single:20,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
-      {key:"short",label:"短对话",parts:5,count:5,score:1.5},
-      {key:"long",label:"长对话/独白",parts:4,count:15,score:1.5}
+      {key:"short",label:"短对话",en:"Short Conversation",parts:5,count:5,score:1.5},
+      {key:"long",label:"长对话/独白",en:"Long Conversation / Passage",parts:4,count:15,score:1.5}
     ],
     brief:"高考听力真题板块：短对话 5 段各 1 题共 5 题、长对话/独白 4 段共 15 题（每题 1.5 分）；常规高考语速，以 3500 大纲词为核心，含少量基础从句，题型覆盖细节定位、主旨概括与简单推理。"},
   cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,wpm:"120–140 词/分钟",duration:"约 25 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
-      {key:"news",label:"短篇新闻",parts:3,count:7,score:1},
-      {key:"convo",label:"长对话",parts:2,count:8,score:1},
-      {key:"passage",label:"听力篇章",parts:3,count:10,score:2}
+      {key:"news",label:"短篇新闻",en:"News Report",parts:3,count:7,score:1},
+      {key:"convo",label:"长对话",en:"Long Conversation",parts:2,count:8,score:1},
+      {key:"passage",label:"听力篇章",en:"Passage",parts:3,count:10,score:2}
     ],
     brief:"四级听力真题板块：短篇新闻 3 篇共 7 题（每题 1 分）、长对话 2 篇共 8 题（每题 1 分）、听力篇章 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 120–140 词/分钟，整套约 25 分钟。题型考察信息定位细节题、推理题与段落主旨归纳。"},
   cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,wpm:"140–160 词/分钟",duration:"约 30 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
-      {key:"convo",label:"长对话",parts:2,count:8,score:1},
-      {key:"passage",label:"听力篇章",parts:2,count:7,score:1},
-      {key:"lecture",label:"讲话/报道/讲座",parts:3,count:10,score:2}
+      {key:"convo",label:"长对话",en:"Long Conversation",parts:2,count:8,score:1},
+      {key:"passage",label:"听力篇章",en:"Passage",parts:2,count:7,score:1},
+      {key:"lecture",label:"讲话/报道/讲座",en:"Lecture",parts:3,count:10,score:2}
     ],
     brief:"六级听力真题板块：长对话 2 篇共 8 题（每题 1 分）、听力篇章 2 篇共 7 题（每题 1 分）、讲话/报道/讲座 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 140–160 词/分钟，整套约 30 分钟。信息密度更高，题型考察态度判断、推理与跨段信息整合。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语 / 复试",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,qTypes:["single","tf"],defaults:{single:3,tf:1,match:0,dictation:0,summary:0,translation:0,retelling:0},
@@ -288,8 +288,8 @@ const LEVELS={
     brief:"海外生活与学术场景对话、独白；注重同义替换与定位，题型含选择、判断与信息匹配。"},
   toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福听力",range:"400–600 词",min:400,max:600,unit:"词",pace:1.0,qTypes:["single"],defaults:{single:28,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
-      {key:"convo",label:"校园对话",parts:2,count:10,score:1},
-      {key:"lecture",label:"学术讲座",parts:3,count:18,score:1}
+      {key:"convo",label:"校园对话",en:"Campus Conversation",parts:2,count:10,score:1},
+      {key:"lecture",label:"学术讲座",en:"Academic Lecture",parts:3,count:18,score:1}
     ],
     brief:"托福听力真题板块：校园对话 2 段各 5 题共 10 题、学术讲座 3 段各 6 题共 18 题（每题 1 分）；美式学术校园场景，含学科概念与论证结构，题型为事实信息、情景理解与整合推理。"}
 };
@@ -625,8 +625,13 @@ function playMaterial(){
 function startMaterialPlayback(){
   stopSpeech();
   const lv=curLevel();
+  // 真题式开头：大标题 → Directions（标题 / Directions 后各停 1 秒）
+  const groups=sectionsOfQuiz();
+  const head=groups.length?groups.map((g,i)=>sectionTitle(g.sec,i+1)).join(" / "):titleText();
+  enqueueSpeak(head,lv.qLang,{pauseAfter:1000});
   if($("playDirections").checked && directions){
-    enqueueSpeak(directions,lv.qLang,{pauseAfter:1000});
+    const dir=groups.length?sectionDir(groups[0].sec,1):(lv.qLang==="zh"?"第一大题：":directions);
+    enqueueSpeak(dir,lv.qLang,{pauseAfter:1000});
   }
   const hasDict=aiQuiz.some(q=>q.type==="dictation");
   if(hasDict){
@@ -639,8 +644,12 @@ function startMaterialPlayback(){
     const allow=$("allowReplay").checked;
     const rounds=allow?2:1;
     for(let r=0;r<rounds;r++){
+      const lastRound=r===rounds-1;
       segments.forEach((s,i)=>{
-        enqueueSpeak(s.text,lv.lang,{role:s.role,pauseAfter:i<segments.length-1?900:300});
+        const lastSeg=i===segments.length-1;
+        // 材料读完停 2 秒再出题干；遍内句间停 0.9 秒，非最后一遍末段不停 2 秒
+        const pauseAfter=lastSeg?(lastRound?2000:300):900;
+        enqueueSpeak(s.text,lv.lang,{role:s.role,pauseAfter});
       });
     }
   }
@@ -1397,30 +1406,82 @@ function readOneAnalysis(ai){
   scheduleStart();
 }
 function titleText(){ return `听力理解训练，${curLevel().name}难度`; }
+const CN_NUM=["一","二","三","四","五","六","七","八","九","十"];
+function cnNum(n){ return CN_NUM[n-1]||String(n); }
+/* 板块大标题：英文 Section N: 英文名；中文 第N大题：中文名 */
+function sectionTitle(sec,n){
+  const lv=curLevel();
+  if(lv.qLang==="zh") return `第${cnNum(n)}大题：${sec.label}`;
+  return `Section ${n}: ${sec.en||sec.label}`;
+}
+/* 板块 Directions 朗读：英文读真题模板正文；中文读「第N大题：」 */
+function sectionDir(sec,n){
+  const lv=curLevel();
+  if(lv.qLang==="zh") return `第${cnNum(n)}大题：`;
+  const en=sec.en||sec.label;
+  const pl=sec.parts>1?"s":"";
+  return `Directions: In this section, you will hear ${sec.parts} ${en}${pl} followed by questions. The recordings and the questions will be spoken only once. After each question, choose the best answer from the four choices marked A), B), C), and D).`;
+}
+/* 启用板块 → 各自篇目(pi)列表，按板块顺序 */
+function sectionsOfQuiz(){
+  const secs=sectionActiveList();
+  const map={};
+  aiQuiz.forEach(q=>{ const lab=q.secLabel||""; (map[lab]=map[lab]||[]).push(q.pi||0); });
+  return secs.map(sec=>({sec, pis:[...new Set(map[sec.label]||[])]}));
+}
 /* 考试真题式读题间隔：客观题约 6 秒，主观题约 10 秒 */
 function questionGap(q){ return SUBJECTIVE_TYPES.includes(q.type)?10000:6000; }
 function readDirections(){
   if(!directions) return;
   stopSpeech();
   activeKey="dir";
-  enqueueSpeak(directions,curLevel().qLang,{pauseAfter:1000});
+  const g=sectionsOfQuiz()[0];
+  const lv=curLevel();
+  const txt=g?sectionDir(g.sec,1):(lv.qLang==="zh"?"第一大题：":directions);
+  enqueueSpeak(txt,lv.qLang,{pauseAfter:1000});
   scheduleStart();
 }
-/* 整套题目连读：大标题 → Directions → 从 fromIdx 起逐题题干，题间按考试间隔；单题喇叭从该题顺序往下读 */
+/* 整套连读：板块大标题 → Directions → 逐篇小标题 → 材料稿 → 题干；题间按考试间隔；单题喇叭从该题顺序往下读 */
 function readQuizSequence(fromIdx){
   if(!aiQuiz.length){ alert("还没有题目，开始训练后再朗读。"); return; }
   const lv=curLevel();
   stopSpeech();
   activeKey="quiz:all";
   if(!fromIdx){
-    enqueueSpeak(titleText(),lv.qLang,{pauseAfter:900});
-    if($("playDirections").checked && directions){
-      enqueueSpeak(directions,lv.qLang,{pauseAfter:1000});
+    const groups=sectionsOfQuiz();
+    if(groups.length){
+      groups.forEach((g,n)=>{
+        enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000});
+        if($("playDirections").checked){
+          enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000});
+        }
+        g.pis.forEach((pi,gi)=>{
+          enqueueSpeak(`${g.sec.label} ${gi+1}`,lv.qLang,{pauseAfter:1000});
+          const segs=segments.filter(s=>(s.pi||0)===pi);
+          segs.forEach((s,si)=>{
+            const last=si===segs.length-1;
+            enqueueSpeak(s.text,lv.lang,{role:s.role,pauseAfter:last?2000:900});
+          });
+          aiQuiz.filter(q=>(q.pi||0)===pi).forEach(q=>{
+            const qi=aiQuiz.indexOf(q);
+            enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:questionGap(q)});
+          });
+        });
+      });
+    }else{
+      enqueueSpeak(titleText(),lv.qLang,{pauseAfter:1000});
+      if($("playDirections").checked && directions){
+        enqueueSpeak(lv.qLang==="zh"?"第一大题：":directions,lv.qLang,{pauseAfter:1000});
+      }
+      aiQuiz.forEach((q,qi)=>{
+        enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:questionGap(q)});
+      });
     }
-  }
-  for(let qi=fromIdx||0; qi<aiQuiz.length; qi++){
-    const q=aiQuiz[qi];
-    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:questionGap(q)});
+  }else{
+    for(let qi=fromIdx; qi<aiQuiz.length; qi++){
+      const q=aiQuiz[qi];
+      enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:questionGap(q)});
+    }
   }
   scheduleStart();
 }
@@ -1483,7 +1544,7 @@ document.addEventListener("click",e=>{
   if(btn.hasAttribute("data-dir")) readDirections();
   else if(btn.hasAttribute("data-vocab")) readOneVocab(+btn.dataset.vocab);
   else if(btn.hasAttribute("data-ai")) readOneAnalysis(+btn.dataset.ai);
-  else if(btn.hasAttribute("data-quiz")) readOneQuiz(+btn.dataset.quiz);
+  else if(btn.hasAttribute("data-quiz")){ if(btn.dataset.quiz==="all") readAllQuiz(); else readOneQuiz(+btn.dataset.quiz); }
   else if(btn.hasAttribute("data-replay")) replaySegment(+btn.dataset.replay);
   else if(btn.hasAttribute("data-tts")) speakText(btn.dataset.tts,btn.dataset.lang);
 });
