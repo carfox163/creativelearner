@@ -258,8 +258,12 @@ const LEVELS={
     brief:"社会文化、说明议论类材料，句子结构较复杂；题型覆盖信息匹配、主旨归纳与推理判断。"},
   zhongkao_en:{id:"zhongkao_en",lang:"en",qLang:"en",name:"中考英语",range:"150–250 词",min:150,max:250,unit:"词",pace:0.85,qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"慢速、清晰发音；词汇限定中考 1500–1600 大纲词，简单句与基础并列句为主，题型为细节判断。"},
-  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"200–350 词",min:200,max:350,unit:"词",pace:0.9,qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,dictation:0,summary:0,translation:0,retelling:0},
-    brief:"常规高考语速；以 3500 大纲词为核心，含少量基础从句；题型覆盖主旨概括与简单推理。"},
+  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"200–350 词",min:200,max:350,unit:"词",pace:0.9,qTypes:["single"],defaults:{single:20,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
+    sections:[
+      {key:"short",label:"短对话",parts:5,count:5,score:1.5},
+      {key:"long",label:"长对话/独白",parts:4,count:15,score:1.5}
+    ],
+    brief:"高考听力真题板块：短对话 5 段各 1 题共 5 题、长对话/独白 4 段共 15 题（每题 1.5 分）；常规高考语速，以 3500 大纲词为核心，含少量基础从句，题型覆盖细节定位、主旨概括与简单推理。"},
   cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,wpm:"120–140 词/分钟",duration:"约 25 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
       {key:"news",label:"短篇新闻",parts:3,count:7,score:1},
@@ -282,8 +286,12 @@ const LEVELS={
     brief:"讲座、采访与评论，高阶思辨；句式复杂、修辞丰富，题型为主旨推断、态度辨析与释义匹配。"},
   ielts:{id:"ielts",lang:"en",qLang:"en",name:"雅思听力",range:"300–500 词",min:300,max:500,unit:"词",pace:1.0,qTypes:["single","match"],defaults:{single:3,tf:0,match:2,dictation:0,summary:0,translation:0,retelling:0},
     brief:"海外生活与学术场景对话、独白；注重同义替换与定位，题型含选择、判断与信息匹配。"},
-  toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福听力",range:"400–600 词",min:400,max:600,unit:"词",pace:1.0,qTypes:["single","match"],defaults:{single:3,tf:0,match:2,dictation:0,summary:0,translation:0,retelling:0},
-    brief:"美式学术校园对话与讲座，含学科概念与论证结构；题型为事实信息、推理与篇章小结匹配。"}
+  toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福听力",range:"400–600 词",min:400,max:600,unit:"词",pace:1.0,qTypes:["single"],defaults:{single:28,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
+    sections:[
+      {key:"convo",label:"校园对话",parts:2,count:10,score:1},
+      {key:"lecture",label:"学术讲座",parts:3,count:18,score:1}
+    ],
+    brief:"托福听力真题板块：校园对话 2 段各 5 题共 10 题、学术讲座 3 段各 6 题共 18 题（每题 1 分）；美式学术校园场景，含学科概念与论证结构，题型为事实信息、情景理解与整合推理。"}
 };
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
@@ -374,6 +382,7 @@ function renderSections(){
     syncLockedSingle();
   }));
   bar.querySelectorAll(".sec-count").forEach(c=>c.addEventListener("change",()=>{ syncLockedSingle(); }));
+  syncLockedSingle(); // 板块重建后，刷新锁定的单选题数量为当前板块总数
 }
 // 四六级锁定的单选题数量框，随板块篇数/题量同步为板块总题数
 function syncLockedSingle(){
