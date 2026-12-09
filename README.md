@@ -99,11 +99,11 @@ creativelearner-site/
 
 ## AI 解析代理（服务端函数）
 
-AARTS 阅读与 AALTS 听力系统的材料生成、出题、重点词汇辨析、关键句解析与对照译文，均经本站 Netlify 函数 `netlify/functions/ai-proxy.js` 转发到接入的大模型（硅基流动 GLM-4-9B / 智谱 glm-4-plus，由主页加密开关选择）。
+AARTS 阅读与 AALTS 听力系统的材料生成、出题、重点词汇辨析、关键句解析与对照译文，均经本站 Netlify 函数 `netlify/functions/ai-proxy.mjs` 转发到接入的大模型（硅基流动 GLM-4-9B / 智谱 glm-4-plus，由主页加密开关选择）。代理以 SSE 流式逐 token 透传上游响应，避免缓冲等待期间边缘收不到字节而触发空闲超时。
 
-- API Key **只**配置在 Netlify 环境变量 `ZHIPU_API_KEY`，不写入前端代码、不对访客展示。
-- 部署后在 Netlify 后台：Site configuration → Environment variables → 新增变量名 `ZHIPU_API_KEY`，值为完整密钥（`ID.secret`），保存后重新发布。
-- 本地调试：在仓库根目录运行 `node local-server.js`（零依赖 Node），它同时托管静态页面并把 `/api/ai-proxy` 转发到智谱；密钥从同目录 `local.env`（已 gitignore）或环境变量读取。直接用 `file://` 打开 HTML 时代理不可用。
+- API Key **只**配置在 Netlify 环境变量（`SILICONFLOW_API_KEY` / `ZHIPU_API_KEY`），不写入前端代码、不对访客展示。
+- 部署后在 Netlify 后台：Site configuration → Environment variables → 分别新增 `SILICONFLOW_API_KEY`（硅基流动）与 `ZHIPU_API_KEY`（智谱），值为完整密钥，保存后重新发布。
+- 本地调试：在仓库根目录运行 `node local-server.js`（零依赖 Node），它同时托管静态页面并把 `/api/ai-proxy` 流式转发到上游模型；密钥从同目录 `local.env`（已 gitignore）或环境变量读取。直接用 `file://` 打开 HTML 时代理不可用。
 
 ## 本地预览
 

@@ -1,4 +1,4 @@
-// Netlify 服务端代理（serverless function）
+// Netlify 服务端代理（serverless function，ESM 流式）
 // 浏览器 → 本站 /api/ai-proxy → 大模型厂商
 // API Key 只存放在 Netlify 环境变量，不进入前端代码、不暴露给访客。
 //
@@ -6,6 +6,9 @@
 //   环境变量 AI_PROVIDER = "siliconflow"（默认） | "zhipu"
 //   - siliconflow 硅基流动，Key 环境变量 SILICONFLOW_API_KEY，默认 GLM-4-9B-0414（免费档）
 //   - zhipu      智谱，Key 环境变量 ZHIPU_API_KEY，默认 glm-4-plus（备选；后台设 AI_PROVIDER=zhipu 即切回）
+//
+// 流式说明：上游以 stream:true 返回 SSE（text/event-stream），本函数把上游 ReadableStream
+// 直接透传给浏览器，逐 token 下发，避免缓冲式等待期间边缘收不到字节而触发 Inactivity Timeout。
 
 const DEFAULT_PROVIDER = "siliconflow";
 
@@ -14,32 +17,33 @@ const PROVIDERS = {
     url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
     envKey: "ZHIPU_API_KEY",
     defaultModel: "glm-4-plus",
-    // 前端模型名属于本厂商的判定前缀（用于切厂商后自动回退默认模型）
     modelPrefix: "glm-"
   },
   siliconflow: {
     url: "https://api.siliconflow.cn/v1/chat/completions",
     envKey: "SILICONFLOW_API_KEY",
-    // 免费候选实测（2026-12-08）：
-    //   THUDM/GLM-4-9B-0414        英文出题最对口，5/6 成功，10–13s（预留默认）
-    //   Qwen/Qwen2.5-7B-Instruct   6/7 成功，7.8–20.7s，备选
-    //   已排除（>30s 超时）：Qwen/Qwen3-8B、Qwen/Qwen3.5-4B、THUDM/GLM-Z1-9B-0414、XingChenAGI/Xing4.1-Preview
     defaultModel: "THUDM/GLM-4-9B-0414",
-    // 硅基流动模型 ID 形如 "厂商/模型名"，含斜杠
     modelPrefix: "/"
   }
 };
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: JSON.stringify({ error: "仅支持 POST 请求" }) };
+function json(status, obj) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8" }
+  });
+}
+
+export default async (req) => {
+  if (req.method !== "POST") {
+    return json(405, { error: "仅支持 POST 请求" });
   }
 
   let payload = {};
   try {
-    payload = JSON.parse(event.body || "{}");
+    payload = await req.json();
   } catch (e) {
-    return { statusCode: 400, body: JSON.stringify({ error: "请求体不是合法 JSON" }) };
+    return json(400, { error: "请求体不是合法 JSON" });
   }
 
   const explicitProvider = payload.provider || process.env.AI_PROVIDER;
@@ -52,7 +56,7 @@ exports.handler = async (event) => {
     key = process.env[PROVIDERS.zhipu.envKey];
   }
   if (!key) {
-    return { statusCode: 500, body: JSON.stringify({ error: `服务端尚未配置 ${provider.envKey} 环境变量` }) };
+    return json(500, { error: `服务端尚未配置 ${provider.envKey} 环境变量` });
   }
 
   // 前端传来的 model 若不属于当前厂商（例如切到硅基后仍带智谱模型名），回退到当前厂商默认模型。
@@ -61,25 +65,48 @@ exports.handler = async (event) => {
     ? incomingModel
     : provider.defaultModel;
 
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 50000);
+
+  let upstream;
   try {
-    const upstream = await fetch(provider.url, {
+    upstream = await fetch(provider.url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: "Bearer " + key
       },
+      signal: ctrl.signal,
       body: JSON.stringify({
         model,
         messages: payload.messages || [],
         temperature: 0.4,
         max_tokens: payload.maxTokens || 4000,
+        stream: true,
         ...(payload.forceJson === false ? {} : { response_format: { type: "json_object" } })
       })
     });
-
-    const data = await upstream.json().catch(() => ({}));
-    return { statusCode: upstream.status, body: JSON.stringify(data) };
   } catch (e) {
-    return { statusCode: 502, body: JSON.stringify({ error: "转发到上游模型失败：" + e.message }) };
+    clearTimeout(timer);
+    return json(502, { error: "转发到上游模型失败：" + e.message });
   }
+
+  // 上游错误：读取错误 JSON 并透传状态码（非流式）。
+  if (!upstream.ok) {
+    const data = await upstream.json().catch(() => ({}));
+    clearTimeout(timer);
+    return new Response(JSON.stringify(data), {
+      status: upstream.status,
+      headers: { "Content-Type": "application/json; charset=utf-8" }
+    });
+  }
+
+  // 正常：逐字节流式透传上游 SSE。
+  return new Response(upstream.body, {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Accel-Buffering": "no"
+    }
+  });
 };

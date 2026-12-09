@@ -11,7 +11,7 @@
 | 站点目录 | `app/AALTS/index.html` |
 | 线上地址 | `https://creativelearn.netlify.app/app/AALTS/` |
 | 定位 | 与 AARTS（阅读）平行的听力训练工具；纯静态页面（HTML + 原生 JS + 内联 CSS），无后端、无数据库依赖，数据仅存本机浏览器 |
-| 引擎 | 复用本站 Netlify 函数 `netlify/functions/ai-proxy.js` 转发大模型；密钥不进前端 |
+| 引擎 | 复用本站 Netlify 函数 `netlify/functions/ai-proxy.mjs`（SSE 流式转发大模型）；密钥不进前端 |
 | 发音 | 仅用浏览器自带 TTS（Edge SpeechSynthesis）在线朗读，**不生成、不上传音频文件** |
 
 ## 二、首批听力档位

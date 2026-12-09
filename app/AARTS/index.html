@@ -418,7 +418,7 @@ async function fetchAI(){
     const content=await callAI([
       {role:"system",content:QUIZ_SYSTEM},
       {role:"user",content:`文章：\n${article}\n\n难度：${lv.name}。请严格按以下题量生成阅读理解题：${distAsk}，合计 ${n} 道。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
-    ],2200);
+    ],1600);
     const data=extractJson(content);
     aiQuiz=sanitizeQuiz(data.quiz||[]);
     // 客观题在前、主观题在后，保持同类内原有顺序
@@ -797,7 +797,7 @@ function setStatus(msg,type){
 async function callAI(messages, maxTokens, opts){
   const eng=currentEngine();
   const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),55000);
+  const timer=setTimeout(()=>ctrl.abort(),50000);
   let resp;
   try{
     resp=await fetch("/api/ai-proxy",{
@@ -810,13 +810,37 @@ async function callAI(messages, maxTokens, opts){
     clearTimeout(timer);
     throw new Error("网络异常或响应超时，无法连接本站 AI 代理："+e.message);
   }
-  clearTimeout(timer);
   if(!resp.ok){
+    clearTimeout(timer);
     const tx=await resp.text().catch(()=>"");
     throw new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));
   }
-  const data=await resp.json();
-  return (data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"";
+  // 读取上游 SSE 流，累积 delta.content（兼容非流式整段 JSON 兜底）
+  const reader=resp.body.getReader();
+  const dec=new TextDecoder();
+  let buf="", content="";
+  while(true){
+    const {done,value}=await reader.read();
+    if(done) break;
+    buf+=dec.decode(value,{stream:true});
+    let idx;
+    while((idx=buf.indexOf("\n"))>=0){
+      const line=buf.slice(0,idx).trim(); buf=buf.slice(idx+1);
+      if(!line) continue;
+      const s=line.startsWith("data:")?line.slice(5).trim():line;
+      if(s==="[DONE]") continue;
+      try{
+        const j=JSON.parse(s);
+        const d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+        if(d) content+=d;
+      }catch(e){}
+    }
+  }
+  clearTimeout(timer);
+  if(!content){
+    try{ const j=JSON.parse(buf||"{}"); content=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""; }catch(e){}
+  }
+  return content;
 }
 
 function tryParse(s){ try{ return JSON.parse(s); }catch(e){ return null; } }

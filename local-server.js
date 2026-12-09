@@ -7,6 +7,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const { Readable } = require("stream");
 
 const ROOT = __dirname;
 const PORT = process.env.PORT || 8000;
@@ -98,11 +99,22 @@ async function proxyAI(req, res) {
           messages: payload.messages || [],
           temperature: 0.4,
           max_tokens: payload.maxTokens || 4000,
+          stream: true,
           ...(payload.forceJson === false ? {} : { response_format: { type: "json_object" } })
         })
       });
-      const data = await upstream.json().catch(() => ({}));
-      sendJSON(res, upstream.status, data);
+      if (!upstream.ok) {
+        const data = await upstream.json().catch(() => ({}));
+        return sendJSON(res, upstream.status, data);
+      }
+      // 流式透传上游 SSE，逐块下发，避免缓冲等待触发空闲超时
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        "X-Accel-Buffering": "no",
+        "Access-Control-Allow-Origin": "*"
+      });
+      Readable.fromWeb(upstream.body).pipe(res);
     } catch (e) {
       sendJSON(res, 502, { error: "转发到上游模型失败：" + e.message });
     }

@@ -235,9 +235,9 @@ const LEVELS={
     brief:"慢速、清晰发音；词汇限定中考 1500–1600 大纲词，简单句与基础并列句为主，题型为细节判断。"},
   gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"200–350 词",min:200,max:350,unit:"词",pace:0.9,qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"常规高考语速；以 3500 大纲词为核心，含少量基础从句；题型覆盖主旨概括与简单推理。"},
-  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,qTypes:["single"],defaults:{single:25,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
+  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,qTypes:["single"],defaults:{single:8,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"长对话、篇章与新闻，四级听力节奏；题型考察信息定位细节题、推理题与段落主旨归纳。"},
-  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,qTypes:["single"],defaults:{single:25,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,qTypes:["single"],defaults:{single:8,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"长对话、篇章与讲座，信息密度更高；题型考察态度判断、推理与跨段信息整合。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语 / 复试",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,qTypes:["single","tf"],defaults:{single:3,tf:1,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"对话与口述独白，兼顾复试听说场景；词汇以考研核心词为主，题型为细节理解与观点判断。"},
@@ -366,7 +366,7 @@ async function generateMaterial(){
     const content=await callAI([
       {role:"system",content:MATERIAL_SYSTEM},
       {role:"user",content:`参考素材：${source||"（无，请按难度原创生成）"}\n\n难度：${lv.name}。请严格按题量生成：${distAsk}，合计 ${n} 道。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
-    ],2200);
+    ],1600);
     const data=extractJson(content);
     segments=sanitizeSegments(data.segments||[]);
     directions=String(data.directions||"").trim();
@@ -801,7 +801,7 @@ function setStatus(msg,type){
 async function callAI(messages, maxTokens, opts){
   const eng=currentEngine();
   const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),55000);
+  const timer=setTimeout(()=>ctrl.abort(),50000);
   let resp;
   try{
     resp=await fetch("/api/ai-proxy",{
@@ -814,13 +814,37 @@ async function callAI(messages, maxTokens, opts){
     clearTimeout(timer);
     throw new Error("网络异常或响应超时，无法连接本站 AI 代理："+e.message);
   }
-  clearTimeout(timer);
   if(!resp.ok){
+    clearTimeout(timer);
     const tx=await resp.text().catch(()=>"");
     throw new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));
   }
-  const data=await resp.json();
-  return (data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"";
+  // 读取上游 SSE 流，累积 delta.content（兼容非流式整段 JSON 兜底）
+  const reader=resp.body.getReader();
+  const dec=new TextDecoder();
+  let buf="", content="";
+  while(true){
+    const {done,value}=await reader.read();
+    if(done) break;
+    buf+=dec.decode(value,{stream:true});
+    let idx;
+    while((idx=buf.indexOf("\n"))>=0){
+      const line=buf.slice(0,idx).trim(); buf=buf.slice(idx+1);
+      if(!line) continue;
+      const s=line.startsWith("data:")?line.slice(5).trim():line;
+      if(s==="[DONE]") continue;
+      try{
+        const j=JSON.parse(s);
+        const d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+        if(d) content+=d;
+      }catch(e){}
+    }
+  }
+  clearTimeout(timer);
+  if(!content){
+    try{ const j=JSON.parse(buf||"{}"); content=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""; }catch(e){}
+  }
+  return content;
 }
 
 function tryParse(s){ try{ return JSON.parse(s); }catch(e){ return null; } }
