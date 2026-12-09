@@ -237,8 +237,8 @@ const LEVELS={
     brief:"以高考 3500 大纲词为核心，可适当加入熟词僻义与派生词；包含少量基础定语、状语从句；题型覆盖主旨概括、简单推理。"},
   cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"320–400 词",min:320,max:400,unit:"词",qTypes:["single"],defaults:{single:5,tf:0,match:0,short:0,summary:0},
     brief:"多含四级核心词与常用词组；题材扩展到科普说明文、新闻报道、议论文等；长难句占比约 20%；题型考察信息定位细节题、推理题及段落主旨归纳。"},
-  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"380–460 词",min:380,max:460,unit:"词",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
-    brief:"覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句占比约 35%；题型考察态度判断、推理题、跨段信息整合。"},
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"380–460 词",min:380,max:460,unit:"词",qTypes:["single","match"],defaults:{single:5,tf:0,match:0,short:0,summary:0},
+    brief:"覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句占比约 35%；题型考察态度判断、推理题、跨段信息整合。仔细阅读每篇 5 道单选（对齐真题）。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
     brief:"以考研核心词为主，重点考察熟词僻义；允许少量无注释的超纲派生词；大量出现从句嵌套、插入语类长难句；以科学说明文、议论文为主；配套覆盖深层逻辑推理、干扰选项辨析。"},
   tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",qTypes:["single","match","tf"],defaults:{single:3,tf:1,match:1,short:0,summary:0},
@@ -317,26 +317,29 @@ function wordCount(t){
 function detectLang(t){ return /[\u4e00-\u9fff]/.test(t)?"zh":"en"; }
 function containsHan(t){ return /[\u4e00-\u9fff]/.test(String(t||"")); }
 
-/* 多篇文章切分：按数字序号 /「文章1」「文章一」/「Passage One」「Passage 1」/ 分割线 / 连续三个以上空行 分隔 */
+/* 多篇文章切分：按强标记（第N篇/部分、文章N、Passage One/1）/ 编号短行 / 分割线 / 连续三个以上空行 分隔；
+   加固：正文列举编号、年份、纯数字行不算篇首，短块并入上一篇，避免一篇被误切成多篇。 */
 function splitPassages(raw){
   raw=String(raw||"").trim();
   if(!raw) return [];
-  const headRe=/^\s*(?:第\s*[一二三四五六七八九十百\d]+\s*[篇部分]|文章\s*[一二三四五六七八九十百\d]+|passage\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)|\d{1,2})\s*[.、．:：-]?\s*$/i;
+  const strongHead=/^\s*(?:第\s*[一二三四五六七八九十百\d]+\s*[篇部分]|文章\s*[一二三四五六七八九十百\d]+|passage\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+))\s*[.、．:：-]?\s*$/i;
+  const weakHead=/^\s*\d{1,2}\s*[.、．:：-]\s*$/; // 整行仅编号+分隔符（如 "1." "2、"），不含正文
   const dividerRe=/^\s*(?:[-=*_—~#•·]){3,}\s*$/;
   const blocks=raw.split(/(?:\r?\n\s*){3,}/).map(s=>s.trim()).filter(Boolean);
   const out=[];
+  const makeCur=(title)=>{ const cur={title:String(title||"").replace(/[.、．:：-]\s*$/,""),text:""}; out.push(cur); return cur; };
   blocks.forEach(block=>{
     let cur=null;
     block.split(/\r?\n/).forEach(line=>{
       const t=line.trim();
       if(!t) return;
       if(dividerRe.test(t)){ cur=null; return; }
-      if(headRe.test(t)){
-        cur={title:t.replace(/[.、．:：-]\s*$/,""),text:""};
-        out.push(cur);
-        return;
+      const isStrong=strongHead.test(t);
+      const isWeak=!isStrong && weakHead.test(t) && t.length<=24;
+      if(isStrong||isWeak){ cur=makeCur(t); return; }
+      if(!cur){
+        cur=makeCur("");
       }
-      if(!cur){ cur={title:"",text:""}; out.push(cur); }
       cur.text+=(cur.text?"\n":"")+t;
     });
   });
