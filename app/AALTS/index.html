@@ -63,6 +63,8 @@
   .ai-q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
   .ai-q .qt{font-weight:700;margin-bottom:6px}
   .seg-group-title,.quiz-group-title{margin:16px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
+  .quiz-section-title{margin:20px 0 6px;font-size:17px;font-weight:800;color:var(--brand-d);border-bottom:2px solid var(--brand);padding-bottom:6px}
+  .quiz-dir{margin:4px 0 10px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;line-height:1.75;color:var(--ink)}
   .directions-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:14px}
   .directions-box .dir-text{flex:1;line-height:1.7}
   .explain{margin-top:8px;padding:10px 12px;background:#f4eef8;border-radius:10px;font-size:13px;display:none}
@@ -573,34 +575,44 @@ function renderQuiz(qs){
   if(!qs.length){ box.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; return; }
   const lv=curLevel();
   const letters=["A","B","C","D"];
-  // 按篇分组，保留现有客观/主观排序后的相对顺序
-  const order=[]; const byPi={};
-  qs.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
+  const groups=sectionsOfQuiz();
   let gi=0;
-  order.forEach(pi=>{
-    const q0=qs[byPi[pi][0]];
-    const sec=q0.secLabel?`<span class="sec-chip">${esc(q0.secLabel)}</span>`:"";
-    const pTitle=passages[pi]&&passages[pi].title?esc(passages[pi].title):"";
-    const score=q0.score?` · 每题 ${q0.score} 分`:"";
-    if(sec||pTitle){
-      box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title">${sec}${pTitle?`<span class="g-title">${pTitle}</span>`:""}<span class="g-score muted">${score}</span></div>`);
+  const renderQ=(q)=>{
+    gi++;
+    const d=document.createElement("div"); d.className="ai-q";
+    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+    let body;
+    if(isSubj){
+      body=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="3" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
+    }else{
+      body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
     }
-    byPi[pi].forEach(idx=>{
-      const q=qs[idx]; gi++;
-      const d=document.createElement("div"); d.className="ai-q";
-      const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-      let body;
-      if(isSubj){
-        body=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="3" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
-      }else{
-        body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
-      }
-      const secMini=q.secLabel?`<span class="badge warn sec-mini">${esc(q.secLabel)}</span>`:"";
-      d.innerHTML=
-        `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${secMini} ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+body;
-      box.appendChild(d);
+    const secMini=q.secLabel?`<span class="badge warn sec-mini">${esc(q.secLabel)}</span>`:"";
+    d.innerHTML=
+      `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${secMini} ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+body;
+    box.appendChild(d);
+  };
+  if(groups.length){
+    groups.forEach((g,n)=>{
+      box.insertAdjacentHTML("beforeend",`<div class="quiz-section-title">${esc(sectionTitle(g.sec,n+1))}</div>`);
+      box.insertAdjacentHTML("beforeend",`<div class="quiz-dir">${esc(sectionDir(g.sec,n+1))}</div>`);
+      g.pis.forEach((pi,gi2)=>{
+        box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title">${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
+        qs.filter(q=>(q.pi||0)===pi).forEach(renderQ);
+      });
     });
-  });
+  }else{
+    // 无板块难度：按篇分组兜底
+    const order=[]; const byPi={};
+    qs.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
+    order.forEach(pi=>{
+      const q0=qs[byPi[pi][0]];
+      const pTitle=passages[pi]&&passages[pi].title?esc(passages[pi].title):"";
+      const score=q0.score?` · 每题 ${q0.score} 分`:"";
+      if(pTitle){ box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title"><span class="g-title">${pTitle}</span><span class="g-score muted">${score}</span></div>`); }
+      byPi[pi].forEach(idx=>renderQ(qs[idx]));
+    });
+  }
   box.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
     if(submitted) return;
     const qi=+el.dataset.aq;
@@ -1414,20 +1426,31 @@ function readOneAnalysis(ai){
 }
 function titleText(){ return `听力理解训练，${curLevel().name}难度`; }
 const CN_NUM=["一","二","三","四","五","六","七","八","九","十"];
+const EN_NUM=["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
 function cnNum(n){ return CN_NUM[n-1]||String(n); }
-/* 板块大标题：英文 Section N: 英文名；中文 第N大题：中文名 */
+function enNum(n){ return EN_NUM[n-1]||String(n); }
+/* 一级板块大标题：英文 Section One. 英文名；中文 第一大题：中文名 */
 function sectionTitle(sec,n){
   const lv=curLevel();
+  const en=sec.en||sec.label;
   if(lv.qLang==="zh") return `第${cnNum(n)}大题：${sec.label}`;
-  return `Section ${n}: ${sec.en||sec.label}`;
+  return `Section ${enNum(n)}. ${en}`;
 }
-/* 板块 Directions 朗读：英文读真题模板正文；中文读「第N大题：」 */
+/* 二级篇标题：英文 英文名 序号；中文 中文名 序号 */
+function sectionSubTitle(sec,idx){
+  const lv=curLevel();
+  const en=sec.en||sec.label;
+  if(lv.qLang==="zh") return `${sec.label} ${idx}`;
+  return `${en} ${idx}`;
+}
+/* 板块 Directions 朗读：英文读真题模板正文（篇数、一遍/两遍为变量）；中文读「第N大题：」 */
 function sectionDir(sec,n){
   const lv=curLevel();
   if(lv.qLang==="zh") return `第${cnNum(n)}大题：`;
   const en=sec.en||sec.label;
+  const onceTwice=$("allowReplay").checked?"twice":"once";
   const pl=sec.parts>1?"s":"";
-  return `Directions: In this section, you will hear ${sec.parts} ${en}${pl} followed by questions. The recordings and the questions will be spoken only once. After each question, choose the best answer from the four choices marked A), B), C), and D).`;
+  return `Directions: In this section, you will hear ${sec.parts} ${en}${pl} followed by questions. The recordings and the questions will be spoken only ${onceTwice}. After each question, choose the best answer from the four choices marked A), B), C), and D).`;
 }
 /* 启用板块 → 各自篇目(pi)列表，按板块顺序 */
 function sectionsOfQuiz(){
@@ -1436,8 +1459,8 @@ function sectionsOfQuiz(){
   aiQuiz.forEach(q=>{ const lab=q.secLabel||""; (map[lab]=map[lab]||[]).push(q.pi||0); });
   return secs.map(sec=>({sec, pis:[...new Set(map[sec.label]||[])]}));
 }
-/* 考试真题式读题间隔：客观题约 6 秒，主观题约 10 秒 */
-function questionGap(q){ return SUBJECTIVE_TYPES.includes(q.type)?10000:6000; }
+/* 考试真题式读题间隔：题间统一约 10 秒 */
+function questionGap(q){ return 10000; }
 function readDirections(){
   if(!directions) return;
   stopSpeech();
@@ -1463,7 +1486,7 @@ function readQuizSequence(fromIdx){
           enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000});
         }
         g.pis.forEach((pi,gi)=>{
-          enqueueSpeak(`${g.sec.label} ${gi+1}`,lv.qLang,{pauseAfter:1000});
+          enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
           const segs=segments.filter(s=>(s.pi||0)===pi);
           segs.forEach((s,si)=>{
             const last=si===segs.length-1;
