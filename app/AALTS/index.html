@@ -362,8 +362,11 @@ function sectionDist(){
     parts=Math.min(10,Math.max(0,parts)); // 单次篇数上限 10 篇
     if(parts<=0){ parts=0; count=0; } // 篇数为 0 视为不选该子题型，题数归零
     count=Math.max(0,count);
+    // 板块总题数按篇均分：前 rem 篇 base+1，其余 base（避免 ceil 每篇导致板块总量超出设定）
+    const base=parts>0?Math.floor(count/parts):0, rem=parts>0?count%parts:0;
+    const planCounts=Array.from({length:parts},(_,k)=>base+(k<rem?1:0));
     const perPart=count>0&&parts>0?Math.max(1,Math.ceil(count/parts)):0;
-    return {...s,parts,count,perPart,active:parts>0&&count>0};
+    return {...s,parts,count,perPart,planCounts,active:parts>0&&count>0};
   });
 }
 function sectionActiveList(){ return sectionDist().filter(s=>s.active); }
@@ -541,11 +544,12 @@ async function generateMaterial(){
     const paceNote=(lv.wpm||lv.duration)?`语速 ${lv.wpm||""}，整套 ${lv.duration||""}；录音只播放一遍，卷面给出题干与选项。`:"";
     let allSegs=[], allQuiz=[], directions="";
 
-    // 板块展开为篇目序列：每个启用板块重复其设定篇数，第 i 篇归属对应板块（不再轮分打乱归属）
-    const plans=[]; active.forEach(sec=>{ for(let k=0;k<sec.parts;k++) plans.push(sec); });
+    // 板块展开为篇目序列：每个启用板块按其均分篇题数重复，第 i 篇归属对应板块（不再轮分打乱归属）
+    const plans=[]; active.forEach(sec=>{ sec.planCounts.forEach(q=>plans.push({sec,targetQ:q})); });
     for(let i=0;i<P;i++){
-      const sec=hasSec?plans[i%plans.length]:null;
-      const per=sec?sec.perPart:basePer;
+      const plan=hasSec?plans[i%plans.length]:null;
+      const sec=plan?plan.sec:null;
+      const per=plan?plan.targetQ:basePer;
       const it=items[i];
       const passBlock=it.fill?"（无参考素材，请按难度原创生成）":it.text;
       const secNote=sec?`本材料按真题板块「${sec.label}」命题（每题 ${sec.score} 分）；`:"";
@@ -559,13 +563,19 @@ async function generateMaterial(){
       allQuiz=allQuiz.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0}))));
       if(!directions) directions=String(data.directions||"").trim();
     }
-    // 板块题量缺口补题：按设定 count 核对，不足则回喂该板块材料补出缺口题（不重出听力稿）
+    // 板块题量对齐：超出设定 count 的部分截断，不足的缺口回喂材料补题（不重出听力稿）
     if(hasSec){
       for(const sec of active){
+        const idxBySec=[];
+        allQuiz.forEach((q,i)=>{ if(q.secLabel===sec.label) idxBySec.push(i); });
+        if(idxBySec.length>sec.count){
+          const drop=new Set(idxBySec.slice(sec.count));
+          allQuiz=allQuiz.filter((_,i)=>!drop.has(i));
+        }
         const existing=allQuiz.filter(q=>q.secLabel===sec.label);
         const gap=sec.count-existing.length;
         if(gap<=0) continue;
-        const planIdx=plans.findIndex(p=>p.label===sec.label);
+        const planIdx=plans.findIndex(p=>p.sec.label===sec.label);
         const pi=planIdx>=0?planIdx:0;
         const ctx=allSegs.filter(s=>s.pi===pi).map(s=>s.text).join("\n");
         setStatus(`CreativeLearner 正在为板块「${sec.label}」补出缺口 ${gap} 道题…`,"info");
