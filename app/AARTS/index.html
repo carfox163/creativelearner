@@ -958,17 +958,40 @@ const COMPARE_ZH_SYSTEM=`你是中文阅读理解教研助手。根据用户提�
 要求：按原文自然段落顺序逐段给出通俗释义，用更直白的话讲明本段意思与关键信息，不要复述原文句子，段数与原文段落一一对应。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」。`;
 
-/* ================= 双语点读：英文 Ryan，中文 Yunyang ================= */
+/* ================= 双语点读：英男 Ryan / 中男 Yunyang（备选 Yunxi）；口音优先、性别匹配，排除印度 en-IN 口音 ================= */
 let VOICES=[];
 function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
 
-function pickVoice(lang){
-  if(lang==="zh"){
-    return VOICES.find(v=>/yunyang|yangyang|云扬|洋洋/i.test(v.name)) || VOICES.find(v=>/^zh/i.test(v.lang)) || null;
+const VOICE_PREFS={
+  en:{
+    male:{ names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"], accents:["en-US","en-GB","en-AU","en-CA"] },
+    female:{ names:["sonia","jenny","aria","zira","sara","susan","michelle","ava","woman","female"], accents:["en-US","en-GB","en-AU","en-CA"] }
+  },
+  zh:{
+    male:{ names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","kangkang","云扬","云希","康康"], accents:["zh-CN","zh-HK","zh-TW"] },
+    female:{ names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"], accents:["zh-CN","zh-HK","zh-TW"] }
   }
-  return VOICES.find(v=>/ryan/i.test(v.name)) || VOICES.find(v=>/^en/i.test(v.lang)) || null;
+};
+const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|kangkang/;
+const FEMALE_NAME=/sonia|jenny|aria|zira|sara|susan|michelle|ava|woman|female|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao/;
+function voiceGender(role, lg){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
+function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
+function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
+function voiceFor(role, lang){
+  const lg=lang==="zh"?"zh":"en";
+  const gender=voiceGender(role,lg);
+  const pref=VOICE_PREFS[lg][gender];
+  const pool=VOICES.filter(v=>(v.lang||"").toLowerCase().slice(0,2)===lg);
+  if(!pool.length) return null;
+  for(const kw of pref.names){ const hit=pool.find(v=>v.name.toLowerCase().includes(kw)); if(hit) return hit; }
+  const sorted=[...pool].sort((a,b)=>_accentRank(a,pref)-_accentRank(b,pref));
+  const re=gender==="male"?MALE_NAME:FEMALE_NAME;
+  const gHit=sorted.find(v=>re.test(v.name));
+  if(gHit) return gHit;
+  return sorted.find(v=>!_excludedVoice(v))||sorted[0]||null;
 }
+function pickVoice(lang){ return voiceFor("男声", lang); }
 let speakQueue=[];
 let speaking=false, paused=false;
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }

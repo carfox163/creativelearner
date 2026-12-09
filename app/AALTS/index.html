@@ -874,23 +874,45 @@ function repairJson(s){
   return out;
 }
 
+/* 截断 JSON 括号配平：按未闭合的 {/[ 补全尾部 ]/}，容忍上游超时被截断的响应 */
+function balancedJson(s){
+  let stack=[], inStr=false, esc=false, out="";
+  for(let i=0;i<s.length;i++){
+    const ch=s[i];
+    if(inStr){
+      out+=ch;
+      if(esc){ esc=false; }
+      else if(ch==="\\"){ esc=true; }
+      else if(ch==='"'){ inStr=false; }
+      continue;
+    }
+    if(ch==='"'){ inStr=true; out+=ch; continue; }
+    if(ch==="{"||ch==="["){ stack.push(ch==="{"?"}":"]"); out+=ch; continue; }
+    if(ch==="}"||ch==="]"){ if(stack.length) stack.pop(); out+=ch; continue; }
+    out+=ch;
+  }
+  while(stack.length) out+=stack.pop();
+  return out;
+}
+
 function extractJson(text){
-  if(!text||!text.trim()) throw new Error("AI 未返回有效内容。");
+  if(!text||!text.trim()) throw new Error("AI 未返回有效内容，可能响应超时被截断。");
   let t=text.trim().replace(/```json\s*/gi,"").replace(/```/g,"").trim();
   let data=tryParse(t);
   if(!data) data=tryParse(repairJson(t));
   if(!data){
     const bo=t.indexOf("{"), sq=t.indexOf("[");
     let start, close;
-    if(bo<0&&sq<0) throw new Error("AI 返回内容中未找到 JSON 数据。");
+    if(bo<0&&sq<0) throw new Error("AI 返回内容不是 JSON 格式（可能被限流或服务繁忙）。");
     if(bo<0){ start=sq; close="]"; }
     else if(sq<0){ start=bo; close="}"; }
     else { start=Math.min(bo,sq); close=start===bo?"}":"]"; }
     const end=t.lastIndexOf(close);
-    if(start<0||end<=start) throw new Error("AI 返回内容无法解析为 JSON。");
-    data=tryParse(t.slice(start,end+1))||tryParse(repairJson(t.slice(start,end+1)));
+    if(start<0||end<=start) throw new Error("AI 返回内容不完整，无法解析为 JSON（响应可能超时截断）。");
+    const frag=t.slice(start,end+1);
+    data=tryParse(frag)||tryParse(repairJson(frag))||tryParse(balancedJson(repairJson(frag)));
   }
-  if(!data) throw new Error("AI 返回内容无法解析为 JSON。");
+  if(!data) throw new Error("AI 返回内容不完整，无法解析为 JSON（响应可能超时截断）。");
   if(Array.isArray(data)) data={quiz:data};
   return data;
 }
@@ -981,18 +1003,39 @@ const COMPARE_ZH_SYSTEM=`你是中文听力理解教研助手。根据用户提�
 要求：按原文分段顺序逐段给出通俗释义，用更直白的话讲明本段意思与关键信息，不要复述原文句子，段数与听力稿分段一一对应。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」。`;
 
-/* ================= 双语点读：英文 Ryan / Sonia，中文 Yunyang / Xiaoxiao ================= */
+/* ================= 双语点读：英男 Ryan / 英女 Sonia(备选 Jenny/Aria)，中男 Yunyang(备选 Yunxi) / 中女 Xiaoxiao
+   浏览器仅能选用系统已安装语音；未装神经语音时回退本机本地语音，按口音优先、性别匹配挑选，排除印度 en-IN 口音。 */
 let VOICES=[];
 function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
 
-function voiceFor(role, lang){
-  if(lang==="zh"){
-    if(role==="女声") return VOICES.find(v=>/xiaoxiao|xiaomei|晓晓/i.test(v.name)) || VOICES.find(v=>/^zh/i.test(v.lang)) || null;
-    return VOICES.find(v=>/yunyang|yangyang|yunxi|云扬/i.test(v.name)) || VOICES.find(v=>/^zh/i.test(v.lang)) || null;
+const VOICE_PREFS={
+  en:{
+    male:{ names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"], accents:["en-US","en-GB","en-AU","en-CA"] },
+    female:{ names:["sonia","jenny","aria","zira","sara","susan","michelle","ava","woman","female"], accents:["en-US","en-GB","en-AU","en-CA"] }
+  },
+  zh:{
+    male:{ names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","kangkang","云扬","云希","康康"], accents:["zh-CN","zh-HK","zh-TW"] },
+    female:{ names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"], accents:["zh-CN","zh-HK","zh-TW"] }
   }
-  if(role==="女声") return VOICES.find(v=>/sonia|jenny|aria|female|zira/i.test(v.name)) || VOICES.find(v=>/^en/i.test(v.lang)) || null;
-  return VOICES.find(v=>/ryan/i.test(v.name)) || VOICES.find(v=>/^en/i.test(v.lang)) || null;
+};
+const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|kangkang/;
+const FEMALE_NAME=/sonia|jenny|aria|zira|sara|susan|michelle|ava|woman|female|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao/;
+function voiceGender(role, lg){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
+function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
+function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
+function voiceFor(role, lang){
+  const lg=lang==="zh"?"zh":"en";
+  const gender=voiceGender(role,lg);
+  const pref=VOICE_PREFS[lg][gender];
+  const pool=VOICES.filter(v=>(v.lang||"").toLowerCase().slice(0,2)===lg);
+  if(!pool.length) return null;
+  for(const kw of pref.names){ const hit=pool.find(v=>v.name.toLowerCase().includes(kw)); if(hit) return hit; }
+  const sorted=[...pool].sort((a,b)=>_accentRank(a,pref)-_accentRank(b,pref));
+  const re=gender==="male"?MALE_NAME:FEMALE_NAME;
+  const gHit=sorted.find(v=>re.test(v.name));
+  if(gHit) return gHit;
+  return sorted.find(v=>!_excludedVoice(v))||sorted[0]||null;
 }
 let speakQueue=[];
 let speaking=false, paused=false;
@@ -1016,6 +1059,7 @@ function speakOne(text,lang,role,onend){
   const v=voiceFor(role,l);
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
   u.rate=curLevel().pace||(l==="zh"?0.95:0.9);
+  u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
   u.onstart=()=>{ speaking=true; paused=false; };
   u.onend=()=>{ speaking=false; paused=false; if(onend) onend(); };
   u.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
