@@ -33,6 +33,32 @@ AARTS（AI-Assisted Reading Training System）是面向全球跨文化阅读学�
 3. 在线作答后提交判分，复盘依次展示：**重点词汇讲解与辨析 → 长难句 / 关键句解析 → 逐段对照阅读**；
 4. 支持双语点读（英文 Ryan，中文及混合 Yunyang），点喇叭朗读、再点暂停、再点继续；成绩暂存本机，后续计划接入 Supabase 后端提供在线储存。
 
+## AI 辅助听力训练系统 · AI-Assisted Listening Training System（AALTS）· By CreativeLearner
+
+在线入口：https://creativelearn.netlify.app/app/AALTS/
+
+AALTS（AI-Assisted Listening Training System）是与 AARTS 平行的听力训练工具：由 AI 按水平生成听力对话 / 独白与题目，先盲听作答，提交后再显示听力稿、对照译文与解析复盘；发音由浏览器自带 TTS 在线朗读，不生成、不上传音频文件。
+
+### 覆盖难度（汉语 7 档 + 英语 9 档）
+
+- **汉语**：HSK3、HSK4、HSK5、HSK6、HSK 七—九级、MHK 三级、MHK 四级
+- **英语**：中考英语、高考英语、CET-4、CET-6、考研英语 / 复试、TEM-4 专四、TEM-8 专八、雅思听力、托福听力
+
+### 题型 · 遍数 · 音色
+
+- **首批题型**：单选题为主，备选判断正误、信息匹配；填空记笔记与简答留后续迭代。
+- **盲听模式**：默认隐藏听力稿，只听作答；提交后再显文稿与对照译文。
+- **材料遍数**：默认播一遍，勾选「精听模式」可听两遍；任意单句可单独重听，不计入遍数。
+- **音色**：默认四音色——英语男声 Ryan、英语女声 Sonia、中文男声 Yunyang、中文女声 Xiaoxiao；对话按角色分配男女声，独白按语言选默认音色。
+- 客观题自动判分；复盘依次展示重点词汇、关键句解析、听力稿对照译文；可一键导出 TXT（说话人前缀 + 台词 + 停顿标记，适配 realdubbing 等配音工具）。
+
+### 使用流程
+
+1. 选择中文 / 英语难度，粘贴素材或拖入 `.txt`（留空则 AI 原创生成）；
+2. 点「开始听力训练」，AI 生成听力稿分段与题目，并自动播放第一遍；
+3. 盲听作答后提交判分，复盘依次展示：重点词汇讲解与辨析 → 关键句 / 信息点解析 → 听力稿对照译文；
+4. 支持单句重听、题目连读；成绩暂存本机，可一键清空；后续计划接入 Supabase 后端提供在线储存。
+
 ## 目录结构
 
 ```
@@ -52,7 +78,9 @@ creativelearner-site/
     ├── 09-移动端PWA样板/index.html
     ├── 10-写作翻译自评/index.html
     ├── 11-口语情景陪练/index.html
+    ├── 12-阅读速度训练/index.html
     ├── AARTS/index.html（AI辅助阅读训练系统）
+    ├── AALTS/index.html（AI辅助听力训练系统）
     ├── 13-AI备课助手/index.html
     ├── 14-同伴互评量规/index.html
     ├── 15-语料小库/index.html
@@ -65,11 +93,11 @@ creativelearner-site/
     └── 22-词汇关系图谱/index.html
 ```
 
-共 22 个工具 / 模板页，分组见首页导航：词汇与复习、听力阅读精读、输出练习、题库与测评、备课教研互评、班级激励、趣味情境、资源管理与样板。
+共 24 个工具 / 模板页，分组见首页导航：词汇与复习、听力阅读精读、输出练习、题库与测评、备课教研互评、班级激励、趣味情境、资源管理与样板。
 
 ## AI 解析代理（服务端函数）
 
-AARTS 阅读训练系统的文章调教、阅读理解出题、重点词汇辨析、长难句解析与逐段对照，均经本站 Netlify 函数 `netlify/functions/ai-proxy.js` 转发到接入的大模型（硅基流动 GLM-4-9B / 智谱 glm-4-plus，由主页加密开关选择）。
+AARTS 阅读与 AALTS 听力系统的材料生成、出题、重点词汇辨析、关键句解析与对照译文，均经本站 Netlify 函数 `netlify/functions/ai-proxy.js` 转发到接入的大模型（硅基流动 GLM-4-9B / 智谱 glm-4-plus，由主页加密开关选择）。
 
 - API Key **只**配置在 Netlify 环境变量 `ZHIPU_API_KEY`，不写入前端代码、不对访客展示。
 - 部署后在 Netlify 后台：Site configuration → Environment variables → 新增变量名 `ZHIPU_API_KEY`，值为完整密钥（`ID.secret`），保存后重新发布。
@@ -78,7 +106,7 @@ AARTS 阅读训练系统的文章调教、阅读理解出题、重点词汇辨�
 ## 本地预览
 
 - 仅看静态页面：浏览器直接打开根目录 `index.html`，或 `python3 -m http.server 8000` 后访问 http://localhost:8000 。
-- 要在本机跑通 AI 解析/出题：运行 `node local-server.js`，再访问 http://localhost:8000/app/AARTS/index.html 。
+- 要在本机跑通 AI 解析/出题：运行 `node local-server.js`，再访问 http://localhost:8000/app/AARTS/index.html 或 http://localhost:8000/app/AALTS/index.html 。
 
 > 发音功能建议在 Microsoft Edge / Chrome 中体验（依赖浏览器语音合成 SpeechSynthesis）。
 
