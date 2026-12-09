@@ -157,13 +157,13 @@
 
   <!-- ② 盲听 + 答题（开始后出现） -->
   <div class="card" id="drillCard" style="display:none">
-    <h2 class="sec">② 盲听材料并作答</h2>
+    <h2 class="sec">② <span class="peek" onclick="hideSegments()">盲听</span><span class="peek" onclick="showSegmentsEarly()">材料</span>并作答</h2>
     <div class="toolbar">
       <button class="btn primary" id="playMaterialBtn" onclick="playMaterial()">🔊 播放听力材料</button>
       <span class="muted" id="replayHint"></span>
       <button class="a-tts" data-quiz="all" title="整套连读：大标题 → Directions → 材料 → 题干">🔊 连续朗读全部题目</button>
     </div>
-    <div class="blind" id="blindBox"><span class="peek" id="peekSeg" onclick="showSegmentsEarly()">听力稿</span>在提交答案后显示；请先听材料再作答。</div>
+    <div class="blind" id="blindBox">听力稿在提交答案后显示；请先听材料再作答。</div>
     <div class="passage" id="segmentsBox" style="display:none"></div>
     <div class="toolbar"><span class="muted" id="segCount"></span></div>
 
@@ -768,10 +768,15 @@ function renderSegments(){
     return title+segHtml;
   }).join("");
 }
-/* 隐藏技能：盲听阶段点击"听力稿"强制展开文稿（不提交、不判分） */
+/* 隐藏技能：盲听阶段点标题「材料」强制展开文稿（不提交、不判分）；点「盲听」收起文稿 */
 function showSegmentsEarly(){
   if(!segments.length){ alert("听力材料尚未生成。"); return; }
   renderSegments();
+}
+function hideSegments(){
+  if(!segments.length) return;
+  $("segmentsBox").style.display="none";
+  $("blindBox").style.display="block";
 }
 
 /* 提交后懒加载复盘：词汇 → 关键句 → 对照译文，分三次轻请求，各自容错、不阻塞判分 */
