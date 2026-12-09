@@ -349,7 +349,7 @@ function splitPassages(raw){
 function renderPassage(){
   const lv=curLevel();
   const box=$("passageBox");
-  if(!passages.length){ box.innerHTML='<p>AI 正在按所选难度原创一篇阅读材料，请稍候…</p>'; return; }
+  if(!passages.length){ box.innerHTML='<p>CreativeLearner 正在按所选难度原创一篇阅读材料，请稍候…</p>'; return; }
   box.innerHTML=passages.map(p=>{
     const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
     const paras=p.text.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
@@ -724,40 +724,30 @@ function exportTxt(){
   L.push("CreativeLearner · AARTS 阅读训练记录");
   L.push(`难度：${lv.name}    生成时间：${now.toLocaleString()}`);
   L.push("");
+  // 【文章】
   L.push("【文章】");
   L.push(normalizedArticle||$("article").value.trim()||"（无文章）");
   L.push("");
+  // 【题目】
   L.push("【题目】");
   aiQuiz.forEach((q,qi)=>{
     L.push(`${qi+1}. [${QTYPE_META[q.type].label}] ${q.q}`);
     if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
   });
   L.push("");
-  L.push("【作答与答案】");
+  // 【答案】：客观题正确选项 + 主观题参考答案
+  L.push("【答案】");
   aiQuiz.forEach((q,qi)=>{
     const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-    if(isSubj){
-      const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
-      L.push(`${qi+1}. [${QTYPE_META[q.type].label}]`);
-      L.push(`   我的作答：${mine}`);
-      L.push(`   参考答案：${q.ans||"（无）"}`);
-      const g=q._grade;
-      if(g){
-        L.push(`   AI 批阅：${g.score} 分（要点 ${g.dims.point} / 语言 ${g.dims.language} / 连贯 ${g.dims.coherence}）`);
-        if(g.feedback) L.push(`   评语：${g.feedback}`);
-        if(g.missing&&g.missing.length) L.push(`   未覆盖要点：${g.missing.join("；")}`);
-      }
-    }else{
-      L.push(`${qi+1}. [${QTYPE_META[q.type].label}] 答案：${letters[q.ans]||String(q.ans+1)}`);
-    }
+    if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`); }
+    else{ L.push(`${qi+1}. 答案：${letters[q.ans]||String(q.ans+1)}`); }
   });
   L.push("");
-  L.push("【解析 / 要点】");
-  aiQuiz.forEach((q,qi)=>{
-    const ref=SUBJECTIVE_TYPES.includes(q.type)&&q.ans?`参考答案：${q.ans}　`:"";
-    L.push(`${qi+1}. ${ref}${q.explain||"（无解析）"}`);
-  });
+  // 【解析】（若有）
+  L.push("【解析】");
+  aiQuiz.forEach((q,qi)=>{ L.push(`${qi+1}. ${q.explain||"（无解析）"}`); });
   L.push("");
+  // 【重点词汇】
   L.push("【重点词汇】");
   if(vocabData.length){ vocabData.forEach((v,vi)=>{
     L.push(`${vi+1}. ${v.term}${v.pos?`（${v.pos}）`:""} 释义：${v.meaning||""}`);
@@ -765,6 +755,7 @@ function exportTxt(){
     if(v.example) L.push(`   例句：${v.example}`);
   }); } else L.push("（本次未生成）");
   L.push("");
+  // 【长难句】
   L.push("【长难句】");
   if(analysisData.length){ analysisData.forEach((a,ai)=>{
     L.push(`${ai+1}. ${a.sentence}`);
@@ -773,8 +764,25 @@ function exportTxt(){
     if(a.note) L.push(`   要点：${a.note}`);
   }); } else L.push("（本次未生成）");
   L.push("");
+  // 【对照译文】
   L.push("【对照译文】");
   if(paragraphsData.length){ paragraphsData.forEach(p=>{ L.push(`[原文] ${p.en}`); L.push(`[译文] ${p.zh}`); }); } else L.push("（本次未生成）");
+  L.push("");
+  // 【作答记录】（若有）
+  const hasRecord=aiQuiz.some((q,qi)=>String(aiAnswers[qi]||"").trim()||q._grade);
+  L.push("【作答记录】");
+  if(hasRecord){
+    aiQuiz.forEach((q,qi)=>{
+      const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
+      L.push(`${qi+1}. [${QTYPE_META[q.type].label}] 我的作答：${mine}`);
+      const g=q._grade;
+      if(g){
+        L.push(`   AI 批阅：${g.score} 分（要点 ${g.dims.point} / 语言 ${g.dims.language} / 连贯 ${g.dims.coherence}）`);
+        if(g.feedback) L.push(`   评语：${g.feedback}`);
+        if(g.missing&&g.missing.length) L.push(`   未覆盖要点：${g.missing.join("；")}`);
+      }
+    });
+  } else L.push("（本次未作答）");
   const blob=new Blob(["﻿"+L.join("\r\n")],{type:"text/plain;charset=utf-8"});
   // 注：前导 ﻿ 为 UTF-8 BOM，保证记事本正确识别中文
   const a=document.createElement("a");
