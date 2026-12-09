@@ -207,7 +207,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.50</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.51</div>
 
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
@@ -518,7 +518,7 @@ async function fetchReview(){
   setStatus("CreativeLearner 正在准备复盘材料...","info");
 
   // ① 重点词汇讲解与辨析
-  setStatus("CreativeLearner 正在准备复盘材料：重点词汇讲解与辨析...","info");
+  setStatus("CreativeLearner 正在准备复盘材料（1/3）：重点词汇讲解与辨析...","info");
   try{
     const c0=await callAI([
       {role:"system",content:VOCAB_SYSTEM},
@@ -533,7 +533,7 @@ async function fetchReview(){
   }
 
   // ② 长难句 / 关键句结构解析
-  setStatus("CreativeLearner 正在准备复盘材料：长难句 / 关键句结构解析...","info");
+  setStatus("CreativeLearner 正在准备复盘材料（2/3）：长难句 / 关键句结构解析...","info");
   try{
     const c2=await callAI([
       {role:"system",content:ANALYSIS_SYSTEM},
@@ -548,7 +548,7 @@ async function fetchReview(){
   }
 
   // ③ 逐段对照阅读（英语：英文段+中译文；中文：原文段+通俗释义）
-  setStatus("CreativeLearner 正在准备复盘材料：逐段对照阅读...","info");
+  setStatus("CreativeLearner 正在准备复盘材料（3/3）：逐段对照阅读...","info");
   try{
     const c1=await callAI([
       {role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},

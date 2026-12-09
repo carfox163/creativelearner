@@ -245,7 +245,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.53</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.54</div>
 
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
@@ -907,7 +907,7 @@ async function fetchReview(){
   let reviewErr=false;
 
   // ① 重点词汇讲解与辨析
-  setStatus("CreativeLearner 正在准备复盘材料：重点词汇讲解与辨析...","info");
+  setStatus("CreativeLearner 正在准备复盘材料（1/3）：重点词汇讲解与辨析...","info");
   try{
     const c0=await callAI([
       {role:"system",content:VOCAB_SYSTEM},
@@ -922,7 +922,7 @@ async function fetchReview(){
   }
 
   // ② 关键句 / 信息点解析
-  setStatus("CreativeLearner 正在准备复盘材料：关键句 / 信息点解析...","info");
+  setStatus("CreativeLearner 正在准备复盘材料（2/3）：关键句 / 信息点解析...","info");
   try{
     const c2=await callAI([
       {role:"system",content:ANALYSIS_SYSTEM},
@@ -937,7 +937,7 @@ async function fetchReview(){
   }
 
   // ③ 听力稿对照译文（与 segments 对齐）
-  setStatus("CreativeLearner 正在准备复盘材料：听力稿对照译文...","info");
+  setStatus("CreativeLearner 正在准备复盘材料（3/3）：听力稿对照译文...","info");
   try{
     const c1=await callAI([
       {role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},
