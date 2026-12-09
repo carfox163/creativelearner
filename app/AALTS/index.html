@@ -511,6 +511,8 @@ async function generateMaterial(){
   if(hasSec && N>0){
     if(working.length>N) working=shuffle(working).slice(0,N);
     else if(working.length<N) fillCount=N-working.length;
+  }else if(working.length===0){
+    fillCount=1; // 无板块难度且未贴素材：由 AI 原创一篇材料
   }
   const items=working.map(p=>({title:p.title,text:p.text,fill:false}));
   for(let k=0;k<fillCount;k++) items.push({title:"",text:"",fill:true});
