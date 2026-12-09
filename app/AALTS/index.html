@@ -52,6 +52,9 @@
   .pair:last-child{border-bottom:0}
   .pair .en{font-size:16px;line-height:1.9;color:var(--ink)}
   .pair .zh{font-size:14px;line-height:1.8;color:var(--sub);margin-top:6px}
+  .compare-group{margin:10px 0 16px;padding:0 4px}
+  .compare-head{font-weight:700;font-size:15px;color:var(--ink);margin:10px 0 4px;padding:6px 10px;background:#f0ebf8;border-left:3px solid var(--brand,#8b5cf6);border-radius:0 8px 8px 0}
+  .compare-group .pair{padding:10px 0}
   .analysis-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#faf7fc}
   .a-sent{font-weight:700;font-size:15px;margin-bottom:8px}
   .a-row{font-size:13.5px;margin:6px 0}
@@ -338,6 +341,7 @@ function sectionDist(){
     const cInp=document.querySelector(`.sec-count[data-si="${si}"]`);
     let parts=parseInt(pInp?pInp.value:s.parts,10); if(isNaN(parts)) parts=s.parts;
     let count=parseInt(cInp?cInp.value:s.count,10); if(isNaN(count)) count=s.count;
+    parts=Math.min(10,Math.max(0,parts)); // 单次篇数上限 10 篇
     if(parts<=0){ parts=0; count=0; } // 篇数为 0 视为不选该子题型，题数归零
     count=Math.max(0,count);
     const perPart=count>0&&parts>0?Math.max(1,Math.ceil(count/parts)):0;
@@ -364,7 +368,8 @@ function renderSections(){
   bar.querySelectorAll(".sec-parts").forEach(p=>p.addEventListener("change",()=>{
     const si=p.dataset.si; const c=bar.querySelector(`.sec-count[data-si="${si}"]`);
     const def=sectionDefaults(lv)[si];
-    if((+p.value||0)<=0){ c.value=0; c.disabled=true; }
+    let pv=Math.min(10,Math.max(0,parseInt(p.value,10)||0)); p.value=pv;
+    if(pv<=0){ c.value=0; c.disabled=true; }
     else { if((+c.value||0)<=0) c.value=def.count; c.disabled=false; }
     syncLockedSingle();
   }));
@@ -797,7 +802,8 @@ async function fetchReview(){
     ],1800);
     const d1=extractJson(c1);
     const zhList=d1.translations||(d1.paragraphs||[]).map(p=>p.zh||"");
-    paragraphsData=segments.map((s,i)=>({role:s.role,text:s.text,zh:(zhList[i]&&(typeof zhList[i]==="string"?zhList[i]:zhList[i].zh))||"（本段暂无对照）"}));
+    const piSec={}; aiQuiz.forEach(q=>{ if(q.secLabel) piSec[q.pi]=q.secLabel; });
+    paragraphsData=segments.map((s,i)=>({role:s.role,text:s.text,zh:(zhList[i]&&(typeof zhList[i]==="string"?zhList[i]:zhList[i].zh))||"（本段暂无对照）",pi:s.pi,sec:piSec[s.pi]||""}));
     renderCompare(paragraphsData);
     renderSegments(); // 回填文稿区译文
   }catch(e){
@@ -826,12 +832,26 @@ function renderAnalysis(list){
     <div class="a-row note"><b>要点：</b>${esc(a.note)}</div>
   </div>`).join("");
 }
+function compareGroups(ps){
+  const order=[], byPi={};
+  ps.forEach(p=>{ const pi=p.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(p); });
+  return order.map((pi,gi)=>({pi,gi,list:byPi[pi],head:compareHead(byPi[pi][0],gi)}));
+}
+function compareHead(p,gi){
+  const sec=p&&p.sec?String(p.sec):"";
+  const t=(passages[p&&p.pi]&&passages[p.pi].title)?String(passages[p.pi].title):"";
+  return [sec,t].filter(Boolean).join(" · ")||`第 ${gi+1} 篇`;
+}
 function renderCompare(ps){
   $("compareCard").style.display=ps.length?"":"none";
-  $("compareBox").innerHTML=ps.map(p=>`<div class="pair">
-    <div class="en">[${esc(p.role)}] ${esc(p.text)} ${ttsBtn(p.text,detectLang(p.text))}</div>
-    <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
-  </div>`).join("");
+  $("compareBox").innerHTML=compareGroups(ps).map(g=>`
+    <div class="compare-group">
+      <div class="compare-head">📑 ${esc(g.head)}</div>
+      ${g.list.map(p=>`<div class="pair">
+        <div class="en">[${esc(p.role)}] ${esc(p.text)} ${ttsBtn(p.text,detectLang(p.text))}</div>
+        <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
+      </div>`).join("")}
+    </div>`).join("");
 }
 
 /* ================= 导出：试卷复盘 + 录音文字稿 ================= */
@@ -904,7 +924,10 @@ function exportPaper(){
   L.push("");
   // 【对照译文】
   L.push("【对照译文】");
-  if(paragraphsData.length){ paragraphsData.forEach(p=>{ L.push(`[原文] ${p.text}`); L.push(`[译文] ${p.zh}`); }); } else L.push("（本次未生成）");
+  if(paragraphsData.length){ compareGroups(paragraphsData).forEach(g=>{
+    L.push(`● ${g.head}`);
+    g.list.forEach(p=>{ L.push(`[原文] ${p.text}`); L.push(`[译文] ${p.zh}`); });
+  }); } else L.push("（本次未生成）");
   L.push("");
   // 【作答记录】
   const hasRecord=aiQuiz.some((q,qi)=>String(aiAnswers[qi]||"").trim()||q._grade);
