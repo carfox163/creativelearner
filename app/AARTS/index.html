@@ -62,6 +62,16 @@
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
   .badge.good{background:#e7f6ef;color:var(--good)}
   .badge.warn{background:#fdecec;color:var(--warn)}
+  .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#faf7fc;cursor:pointer}
+  .qtype-item .qt-name{font-size:13px}
+  .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
+  .qtype-item input[type=checkbox]{margin:0}
+  .qtype-item .qtype-num{width:56px;padding:4px 8px}
+  .qtype-item .qtype-num:disabled{opacity:.45}
+  .short-ans{width:100%;min-height:54px;resize:vertical}
+  .subj-box{margin-top:6px}
+  .subj-grade{margin-top:8px;padding:10px 12px;background:#fff7ef;border:1px solid #f0d9b8;border-radius:10px;font-size:13px}
+  .dim{display:inline-block;margin-right:12px;font-size:12px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -72,7 +82,7 @@
     </a>
     <div><div class="brand-title">AI辅助阅读训练系统</div><div class="brand-sub">AI-Assisted Reading Training System（AARTS）· By CreativeLearner</div></div>
   </div>
-  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文 / 英语难度后载入文章，点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该难度的语言、字数与题型规则调教文章并自动出题；先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。英文由 Ryan 朗读，中文及混合由 Yunyang 朗读。成绩暂保存在本机，待后续部署 Supabase 后，为大家提供在线储存服务。</div>
+  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文 / 英语难度后载入文章，点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该难度的语言、字数与题型规则调教文章并自动出题；题型含客观单选 / 判断 / 匹配与主观简答 / 摘要，主观题提交后由 AI 按百分制批阅，给出要点、语言、连贯三维度得分与评语。先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。英文由 Ryan 朗读，中文及混合由 Yunyang 朗读。成绩暂保存在本机，待后续部署 Supabase 后，为大家提供在线储存服务。</div>
 </div></header>
 
 <div class="wrap">
@@ -87,8 +97,6 @@
       <span class="muted">📄 支持把 .txt 文件直接拖入加载。</span>
     </div>
     <div class="toolbar">
-      <label class="muted">出题数量（1–5，默认 5）</label>
-      <input id="quizN" type="number" min="1" max="5" value="5" style="width:90px">
       <label class="muted">难度</label>
       <select id="level" style="width:auto" onchange="onLevelChange()">
         <optgroup label="中文阅读">
@@ -189,71 +197,93 @@
 <div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a></div>
 
 <script>
-/* ================= 难度体系：中文 4 档 + 英语 5 档 ================= */
-/* 题型元数据：single 四选一单选 / tf 判断正误 / match 信息·标题匹配 / short 填空·简答 */
+/* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
+/* 题型元数据：single 单选 / tf 判断正误 / match 信息·标题匹配（客观）；short 简答 / summary 摘要（主观） */
 const QTYPE_META={
-  single:{label:"单选题",desc:"四选一客观题"},
-  tf:{label:"判断正误",desc:"正确 / 判断 二选一"},
-  match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配"},
-  short:{label:"填空简答",desc:"按要点作答，人工对照参考答案"}
+  single:{label:"单选题",desc:"四选一客观题",kind:"objective"},
+  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective"},
+  match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配",kind:"objective"},
+  short:{label:"简答",desc:"按要点作答，AI 批阅",kind:"subjective"},
+  summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅",kind:"subjective"}
 };
+const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
+const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
 const LEVELS={
-  hsk4:{id:"hsk4",lang:"zh",qLang:"zh",name:"HSK4 汉语",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],
+  hsk4:{id:"hsk4",lang:"zh",qLang:"zh",name:"HSK4 汉语",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
     brief:"词汇严格限定在 HSK4 大纲 1200 常用词范围内；以短句为主，单篇最多仅允许 2 个基础复句；不出现生僻字与复杂文化典故；题型以细节定位、关键信息提取为主。"},
-  hsk5:{id:"hsk5",lang:"zh",qLang:"zh",name:"HSK5 汉语",range:"300–800 字",min:300,max:800,unit:"字",qTypes:["single","tf","match"],
+  hsk5:{id:"hsk5",lang:"zh",qLang:"zh",name:"HSK5 汉语",range:"300–800 字",min:300,max:800,unit:"字",qTypes:["single","tf","match"],defaults:{single:3,tf:1,match:1,short:0,summary:0},
     brief:"词汇覆盖 HSK5 大纲约 2500 词，句式由短句过渡到复合句，可含少量常用连接成分；题型以细节定位、主旨概括、信息判断为主。"},
-  hsk6:{id:"hsk6",lang:"zh",qLang:"zh",name:"HSK6 汉语",range:"300–800 字",min:300,max:800,unit:"字",qTypes:["single","match","short"],
+  hsk6:{id:"hsk6",lang:"zh",qLang:"zh",name:"HSK6 汉语",range:"300–800 字",min:300,max:800,unit:"字",qTypes:["single","match","short"],defaults:{single:3,tf:0,match:1,short:1,summary:0},
     brief:"词汇覆盖 HSK6 大纲约 5000 词，含成语、惯用语与抽象表达；长句与复句增多，篇章具备多层逻辑；题型考察推理判断、作者观点、词义语境推断与段落大意匹配。"},
-  mhk3:{id:"mhk3",lang:"zh",qLang:"zh",name:"MHK 三级",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],
+  mhk3:{id:"mhk3",lang:"zh",qLang:"zh",name:"MHK 三级",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
     brief:"面向少数民族汉语水平考试三级，贴近生活、社会与学习话题，使用规范常用表达；题型为细节理解、信息判断与关键句提取。"},
-  mhk4:{id:"mhk4",lang:"zh",qLang:"zh",name:"MHK 四级",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","match","tf"],
+  mhk4:{id:"mhk4",lang:"zh",qLang:"zh",name:"MHK 四级",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","match","tf"],defaults:{single:2,tf:1,match:2,short:0,summary:0},
     brief:"MHK 四级，题材扩展到社会文化、说明议论，句子结构较复杂；题型覆盖信息匹配、主旨归纳与推理判断。"},
-  zhongkao_zh:{id:"zhongkao_zh",lang:"zh",qLang:"zh",name:"中考语文",range:"500–1000 字",min:500,max:1000,unit:"字",qTypes:["single","match"],
+  zhongkao_zh:{id:"zhongkao_zh",lang:"zh",qLang:"zh",name:"中考语文",range:"500–1000 字",min:500,max:1000,unit:"字",qTypes:["single","match"],defaults:{single:3,tf:0,match:2,short:0,summary:0},
     brief:"优先选择中考高频短篇记叙文、基础说明文体裁；仅使用常见常用成语，不出现晦涩文学表达；题型覆盖事件梳理、人物基础情感分析、关键句理解。"},
-  gaokao_zh:{id:"gaokao_zh",lang:"zh",qLang:"zh",name:"高考语文",range:"800–1500 字",min:800,max:1500,unit:"字",qTypes:["single","match","short"],
+  gaokao_zh:{id:"gaokao_zh",lang:"zh",qLang:"zh",name:"高考语文",range:"800–1500 字",min:800,max:1500,unit:"字",qTypes:["single","match","short"],defaults:{single:3,tf:0,match:1,short:1,summary:0},
     brief:"覆盖高考核心论述类短文、抒情散文等体裁；可适当加入少量专业术语；文本具备清晰的多层逻辑；题型考察论证思路梳理、作者观点推断、表达技巧鉴赏。"},
-  daxue_zh:{id:"daxue_zh",lang:"zh",qLang:"zh",name:"大学语文",range:"1000–2000 字",min:1000,max:2000,unit:"字",qTypes:["single","short"],
+  daxue_zh:{id:"daxue_zh",lang:"zh",qLang:"zh",name:"大学语文",range:"1000–2000 字",min:1000,max:2000,unit:"字",qTypes:["single","short"],defaults:{single:3,tf:0,match:0,short:1,summary:0},
     brief:"选用经典散文节选、浅度人文随笔、文化评论类文本；可涉及文史哲相关思辨内容，包含合理的文化背景信息；逻辑层次丰富；题型考察主旨提炼、观点辨析、拓展解读。"},
-  xingce_zh:{id:"xingce_zh",lang:"zh",qLang:"zh",name:"行测 · 言语理解",range:"片段150–300字/篇章800–1200字",min:150,max:1200,unit:"字",qTypes:["single","match"],
+  xingce_zh:{id:"xingce_zh",lang:"zh",qLang:"zh",name:"行测 · 言语理解",range:"片段150–300字/篇章800–1200字",min:150,max:1200,unit:"字",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
     brief:"公务员行政职业能力测验·言语理解：片段阅读单段 150–300 字，篇章阅读 800–1200 字；题型为主旨概括、意图判断、细节判断、语句衔接与顺序排列。"},
-  zhongkao_en:{id:"zhongkao_en",lang:"en",qLang:"en",name:"中考英语",range:"200–300 词",min:200,max:300,unit:"词",qTypes:["single","tf"],
+  zhongkao_en:{id:"zhongkao_en",lang:"en",qLang:"en",name:"中考英语",range:"200–300 词",min:200,max:300,unit:"词",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
     brief:"词汇限定在中考 1500–1600 大纲词范围内，仅允许 1–2 个标注中文释义的超纲词；以简单句、基础并列句为主；题型为细节判断类。"},
-  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",qTypes:["single","tf"],
+  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
     brief:"以高考 3500 大纲词为核心，可适当加入熟词僻义与派生词；包含少量基础定语、状语从句；题型覆盖主旨概括、简单推理。"},
-  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"320–400 词",min:320,max:400,unit:"词",qTypes:["single","match"],
+  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"320–400 词",min:320,max:400,unit:"词",qTypes:["single"],defaults:{single:5,tf:0,match:0,short:0,summary:0},
     brief:"多含四级核心词与常用词组；题材扩展到科普说明文、新闻报道、议论文等；长难句占比约 20%；题型考察信息定位细节题、推理题及段落主旨归纳。"},
-  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"380–460 词",min:380,max:460,unit:"词",qTypes:["single","match"],
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"380–460 词",min:380,max:460,unit:"词",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
     brief:"覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句占比约 35%；题型考察态度判断、推理题、跨段信息整合。"},
-  kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",qTypes:["single","match","short"],
+  kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
     brief:"以考研核心词为主，重点考察熟词僻义；允许少量无注释的超纲派生词；大量出现从句嵌套、插入语类长难句；以科学说明文、议论文为主；配套覆盖深层逻辑推理、干扰选项辨析。"},
-  tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",qTypes:["single","match","tf"],
+  tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",qTypes:["single","match","tf"],defaults:{single:3,tf:1,match:1,short:0,summary:0},
     brief:"英语专业四级阅读，题材涵盖社会、文化、教育、科普；词汇含专业级派生词，长难句占比偏高；题型为细节、推理、态度与信息匹配。"},
-  tem8:{id:"tem8",lang:"en",qLang:"en",name:"TEM-8 专八",range:"600–800 词",min:600,max:800,unit:"词",qTypes:["single","match","short"],
+  tem8:{id:"tem8",lang:"en",qLang:"en",name:"TEM-8 专八",range:"600–800 词",min:600,max:800,unit:"词",qTypes:["single","match"],defaults:{single:3,tf:0,match:1,short:0,summary:0},
     brief:"英语专业八级阅读，题材学术性与思辨性更强，词汇量要求高，句式复杂、修辞丰富；题型为主旨推断、态度辨析、篇章结构与释义匹配。"},
-  ielts:{id:"ielts",lang:"en",qLang:"en",name:"雅思阅读",range:"700–1000 词",min:700,max:1000,unit:"词",qTypes:["single","match"],
+  ielts:{id:"ielts",lang:"en",qLang:"en",name:"雅思阅读",range:"700–1000 词",min:700,max:1000,unit:"词",qTypes:["single","match"],defaults:{single:3,tf:0,match:2,short:0,summary:0},
     brief:"雅思阅读，三篇长文 700–1000 词，题材科普、社会、商业；题型含选择、判断、段落标题匹配与信息匹配；注重同义替换与定位。"},
-  toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福阅读",range:"700–1000 词",min:700,max:1000,unit:"词",qTypes:["single","match"],
+  toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福阅读",range:"700–1000 词",min:700,max:1000,unit:"词",qTypes:["single","match"],defaults:{single:3,tf:0,match:2,short:0,summary:0},
     brief:"托福阅读，学术科普长文 700–1000 词，含学科概念与论证结构；题型为事实信息、推理、句子简化、文本插入与篇章小结匹配。"}
 };
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
-/* ---- 题型勾选：按当前难度自动推荐，允许手动增删 ---- */
+/* ---- 题型勾选 + 各题型题量：默认按真题量表，允许手动增删与改数量 ---- */
+function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,short:0,summary:0}, lv.defaults||{}); }
 function renderQTypes(){
   const lv=curLevel(), bar=$("qTypeBar");
   if(!bar) return;
-  bar.innerHTML='<span class="muted">题型：</span>'+Object.keys(QTYPE_META).map(t=>{
-    const on=(lv.qTypes||["single"]).includes(t);
-    return `<label class="muted" style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" class="qtype-cb" value="${t}" ${on?"checked":""}> ${QTYPE_META[t].label}</label>`;
+  const d=defaultsOf(lv);
+  bar.innerHTML='<span class="muted">题型 · 题量：</span>'+Object.keys(QTYPE_META).map(t=>{
+    const on=d[t]>0, kind=QTYPE_META[t].kind;
+    return `<label class="qtype-item ${kind}" title="${QTYPE_META[t].desc}">
+      <input type="checkbox" class="qtype-cb" value="${t}" ${on?"checked":""}>
+      <span class="qt-name">${QTYPE_META[t].label}</span>
+      <input type="number" class="qtype-num" value="${d[t]}" min="0" max="10" data-t="${t}" ${on?"":"disabled"}>
+    </label>`;
   }).join("");
   bar.querySelectorAll(".qtype-cb").forEach(cb=>cb.addEventListener("change",()=>{
-    if(!selectedQTypes().length){ cb.checked=true; } // 至少保留一种题型
+    const num=bar.querySelector(`.qtype-num[data-t="${cb.value}"]`);
+    num.disabled=!cb.checked;
+    if(cb.checked && (+num.value||0)<=0){ num.value=defaultsOf(lv)[cb.value]||1; }
+    if(!selectedQTypes().length){ cb.checked=true; num.disabled=false; } // 至少保留一种题型
   }));
+}
+function countOf(t){
+  const inp=document.querySelector(`.qtype-num[data-t="${t}"]`);
+  if(!inp) return 0;
+  const v=parseInt(inp.value,10);
+  return isNaN(v)?0:Math.min(Math.max(v,0),10);
 }
 function selectedQTypes(){
   const boxes=Array.from(document.querySelectorAll(".qtype-cb"));
-  const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]);
+  const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]&&countOf(t)>0);
   return picked.length?picked:["single"];
 }
+function typeDist(){
+  return Object.keys(QTYPE_META).filter(t=>countOf(t)>0).map(t=>({type:t,count:countOf(t)}));
+}
+function totalQ(){ return typeDist().reduce((s,x)=>s+x.count,0); }
 function onLevelChange(){ updateLevelTitle(); renderQTypes(); }
 
 /* ================= 状态与历史记录 ================= */
@@ -271,7 +301,6 @@ try{
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function clampN(){const v=parseInt($("quizN").value,10);return Math.min(Math.max(isNaN(v)?5:v,1),5)}
 
 /* ================= 字数与渲染 ================= */
 function countLen(t){ return String(t||"").replace(/\s+/g,"").length; }
@@ -377,20 +406,23 @@ async function normalizeArticle(){
 async function fetchAI(){
   const lv=curLevel();
   const article=normalizedArticle||$("article").value.trim();
-  const n=clampN();
+  const dist=typeDist();
+  const n=totalQ();
+  if(n<=0){ setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return; }
   setStatus("CreativeLearner 正在为你出题，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
       ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
       : "题干 q、选项 options 与解析 explain 均使用中文。";
-    const qts=selectedQTypes();
-    const typeAsk=qts.map(t=>QTYPE_META[t].label).join("、");
+    const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
     const content=await callAI([
       {role:"system",content:QUIZ_SYSTEM},
-      {role:"user",content:`文章：\n${article}\n\n难度：${lv.name}。请生成 ${n} 道阅读理解题，题型组合：${typeAsk}（在这些题型间合理分配题量，至少覆盖其中两类）。命题规则：${lv.brief}语言要求：${langRule}`}
-    ],2000);
+      {role:"user",content:`文章：\n${article}\n\n难度：${lv.name}。请严格按以下题量生成阅读理解题：${distAsk}，合计 ${n} 道。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
+    ],2200);
     const data=extractJson(content);
     aiQuiz=sanitizeQuiz(data.quiz||[]);
+    // 客观题在前、主观题在后，保持同类内原有顺序
+    aiQuiz.sort((a,b)=>(OBJECTIVE_TYPES.indexOf(a.type)>-1?0:1)-(OBJECTIVE_TYPES.indexOf(b.type)>-1?0:1));
     aiAnswers=aiQuiz.map(()=>null);
     renderQuiz(aiQuiz);
     setStatus(`✅ 已生成 ${aiQuiz.length} 道阅读题；作答后点「提交答案并判分」查看解析与复盘。`,"ok");
@@ -465,9 +497,10 @@ function renderQuiz(qs){
   const letters=["A","B","C","D"];
   qs.forEach((q,qi)=>{
     const d=document.createElement("div"); d.className="ai-q";
+    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
     let body="";
-    if(q.type==="short"){
-      body=`<div class="opt" style="cursor:default"><textarea class="short-ans" data-aq="${qi}" rows="2" placeholder="在此作答（提交后对照参考答案与要点）"></textarea></div>`;
+    if(isSubj){
+      body=`<div class="subj-box"><textarea class="short-ans" data-aq="${qi}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
     }else{
       body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${qi}" data-ao="${oi}"><span>${L}. ${esc(o)}</span>${ttsBtn(`${L}. ${o}`,lv.qLang)}</div>`;}).join("");
     }
@@ -487,21 +520,23 @@ function renderQuiz(qs){
   }));
 }
 
-/* ================= 提交判分 → 展示答案/解析/复盘 ================= */
+/* ================= 提交判分 → 客观自动判分，主观异步 AI 批阅 ================= */
 function gradeQuiz(){
   if(submitted) return;
   if(!aiQuiz.length){ alert("还没有题目，请先点「开始阅读并计时」让 AI 出题。"); return; }
   clearInterval(timerInt);
   const sec=elapsedSec;
   let right=0, objective=0;
+  const subjIdx=[];
   aiQuiz.forEach((q,qi)=>{
     const opts=document.querySelectorAll(`.opt[data-aq="${qi}"]`);
     opts.forEach(o=>o.classList.remove("correct","wrong"));
     const sel=aiAnswers[qi];
     let ex=$("explain"+qi);
     if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (opts[0]?opts[0].parentNode:$("quizBox")).appendChild(ex); }
-    if(q.type==="short"){
-      ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">简答</span>`;
+    if(SUBJECTIVE_TYPES.includes(q.type)){
+      ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
+      subjIdx.push(qi);
     }else{
       objective++;
       if(sel===q.ans) right++; else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
@@ -513,19 +548,62 @@ function gradeQuiz(){
   submitted=true;
   $("exportBtn").disabled=false;
   const acc=objective?Math.round(right/objective*100):0;
-  $("gradeResult").textContent=objective
-    ? `答题用时 ${sec} 秒 · 客观题正确率 ${right}/${objective}（${acc}%）`
-    : "答题完成；简答请对照参考答案与评分要点。";
+  $("gradeResult").textContent=`答题用时 ${sec} 秒 · 客观题正确率 ${right}/${objective}（${acc}%）`;
   // 提交后异步生成并展示复盘教学内容（词汇、长难句、对照），不阻塞判分
   fetchReview();
-  // 记录历史
+  // 记录历史（主观均分待批阅回填）
   const lv=curLevel();
   const article=normalizedArticle||$("article").value.trim();
   const words=wordCount(article);
   const mins=Math.max(sec/60,0.01);
   const spd=Math.round(words/mins);
-  results.unshift({spd,acc,sec,lang:lv.lang,level:lv.name,at:new Date().toLocaleString()});
+  results.unshift({spd,acc,sec,lang:lv.lang,level:lv.name,subjAvg:null,at:new Date().toLocaleString()});
   localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
+  // 异步批阅主观题
+  gradeSubjectives(subjIdx);
+}
+
+function dimHtml(d){
+  if(!d) return "";
+  return `<span class="dim">要点 ${d.point}</span><span class="dim">语言 ${d.language}</span><span class="dim">连贯 ${d.coherence}</span>`;
+}
+async function gradeSubjective(lv,article,q,answer){
+  const content=await callAI([
+    {role:"system",content:GRADE_SYSTEM},
+    {role:"user",content:`难度：${lv.name}\n材料：\n${article}\n\n题目：${esc(q.q)}\n参考答案 / 要点：${q.ans||""} ${q.explain||""}\n\n学生作答：\n${answer}`}
+  ],1200);
+  const d=extractJson(content);
+  const score=Math.min(100,Math.max(0,Math.round(Number(d.score)||0)));
+  const dims=Object.assign({point:0,language:0,coherence:0},d.dims||{});
+  return {score,dims,feedback:String(d.feedback||"").trim(),missing:Array.isArray(d.missing)?d.missing:[]};
+}
+async function gradeSubjectives(idxs){
+  const lv=curLevel();
+  const article=normalizedArticle||$("article").value.trim();
+  const scores=[];
+  for(const qi of idxs){
+    const q=aiQuiz[qi];
+    const ans=String(aiAnswers[qi]||"").trim();
+    const box=$("subjG"+qi);
+    if(!ans){ if(box) box.innerHTML='<span class="badge warn">未作答</span>'; scores.push(null); continue; }
+    try{
+      const g=await gradeSubjective(lv,article,q,ans);
+      aiQuiz[qi]._grade=g;
+      scores.push(g.score);
+      if(box){
+        box.innerHTML=`<div><b>AI 批阅得分：${g.score} 分</b> ${dimHtml(g.dims)}</div>
+          ${g.feedback?`<div style="margin-top:6px">💬 ${esc(g.feedback)}</div>`:""}
+          ${g.missing.length?`<div style="margin-top:4px;color:var(--sub)">未覆盖要点：${g.missing.map(esc).join("；")}</div>`:""}`;
+      }
+    }catch(e){
+      scores.push(null);
+      if(box) box.innerHTML=`<span class="badge warn">批阅失败：${esc(e.message||"")}</span>`;
+    }
+  }
+  const valid=scores.filter(s=>s!=null);
+  const avg=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length):null;
+  const rec=results[0];
+  if(rec){ rec.subjAvg=avg; localStorage.setItem(LS,JSON.stringify(results)); renderHistory(); }
 }
 
 /* ================= 复盘渲染 ================= */
@@ -576,14 +654,28 @@ function exportTxt(){
     if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
   });
   L.push("");
-  L.push("【答案】");
+  L.push("【作答与答案】");
   aiQuiz.forEach((q,qi)=>{
-    L.push(q.type==="short" ? `${qi+1}. 简答` : `${qi+1}. ${letters[q.ans]||String(q.ans+1)}`);
+    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+    if(isSubj){
+      const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
+      L.push(`${qi+1}. [${QTYPE_META[q.type].label}]`);
+      L.push(`   我的作答：${mine}`);
+      L.push(`   参考答案：${q.ans||"（无）"}`);
+      const g=q._grade;
+      if(g){
+        L.push(`   AI 批阅：${g.score} 分（要点 ${g.dims.point} / 语言 ${g.dims.language} / 连贯 ${g.dims.coherence}）`);
+        if(g.feedback) L.push(`   评语：${g.feedback}`);
+        if(g.missing&&g.missing.length) L.push(`   未覆盖要点：${g.missing.join("；")}`);
+      }
+    }else{
+      L.push(`${qi+1}. [${QTYPE_META[q.type].label}] 答案：${letters[q.ans]||String(q.ans+1)}`);
+    }
   });
   L.push("");
-  L.push("【解析】");
+  L.push("【解析 / 要点】");
   aiQuiz.forEach((q,qi)=>{
-    const ref=q.type==="short"&&q.ans?`参考答案：${q.ans}　`:"";
+    const ref=SUBJECTIVE_TYPES.includes(q.type)&&q.ans?`参考答案：${q.ans}　`:"";
     L.push(`${qi+1}. ${ref}${q.explain||"（无解析）"}`);
   });
   L.push("");
@@ -619,13 +711,16 @@ function renderHistory(){
   if(!results.length){box.innerHTML='<span class="muted">暂无成绩。</span>';bars.innerHTML="";return}
   const avgSpd=Math.round(results.reduce((a,b)=>a+(b.spd||b.wpm||0),0)/results.length);
   const avgAcc=Math.round(results.reduce((a,b)=>a+b.acc,0)/results.length);
+  const subjRecs=results.filter(r=>r.subjAvg!=null);
+  const avgSubj=subjRecs.length?Math.round(subjRecs.reduce((a,b)=>a+b.subjAvg,0)/subjRecs.length):null;
   const isZh=results[0]&&results[0].lang==="zh";
   const spdLabel=isZh?"平均阅读速度（字/分）":"平均 WPM（词/分）";
-  box.innerHTML=`<div class="stats"><div class="stat"><div class="num">${avgSpd}</div><div class="label">${spdLabel}</div></div><div class="stat"><div class="num">${avgAcc}%</div><div class="label">平均理解率</div></div><div class="stat"><div class="num">${results.length}</div><div class="label">训练次数</div></div></div>`;
+  box.innerHTML=`<div class="stats"><div class="stat"><div class="num">${avgSpd}</div><div class="label">${spdLabel}</div></div><div class="stat"><div class="num">${avgAcc}%</div><div class="label">平均理解率</div></div>${avgSubj!=null?`<div class="stat"><div class="num">${avgSubj}</div><div class="label">平均主观分</div></div>`:""}<div class="stat"><div class="num">${results.length}</div><div class="label">训练次数</div></div></div>`;
   bars.innerHTML=results.slice(0,8).reverse().map(r=>{
     const sp=r.spd||r.wpm||0;
     const unit=r.lang==="zh"?" 字/分":" WPM";
-    return `<div class="bar-row"><div class="lab"><span>${r.at}</span><span>${sp}${unit} · ${r.acc}%${r.sec?(" · "+r.sec+"s"):""}${r.level?(" · "+r.level):""}</span></div><div class="bar"><i style="width:${Math.min(sp,200)/2}%"></i></div></div>`;
+    const subj=r.subjAvg!=null?` · 主观 ${r.subjAvg}`:"";
+    return `<div class="bar-row"><div class="lab"><span>${r.at}</span><span>${sp}${unit} · ${r.acc}%${subj}${r.sec?(" · "+r.sec+"s"):""}${r.level?(" · "+r.level):""}</span></div><div class="bar"><i style="width:${Math.min(sp,200)/2}%"></i></div></div>`;
   }).join("");
 }
 
@@ -663,6 +758,8 @@ function redoQuiz(){
   submitted=false;
   $("exportBtn").disabled=true;
   aiAnswers=aiQuiz.map(()=>null);
+  aiQuiz.forEach(q=>{delete q._grade});
+  document.querySelectorAll(".short-ans").forEach(t=>{t.value="";});
   document.querySelectorAll(".opt").forEach(o=>o.classList.remove("correct","wrong","sel"));
   document.querySelectorAll(".explain").forEach(e=>{ e.classList.remove("show"); e.innerHTML=""; });
   $("gradeResult").textContent="";
@@ -773,8 +870,9 @@ function sanitizeQuiz(list){
     let type=QTYPE_META[q.type]?q.type:"single";
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
     const options=(q.options||[]).map(stripPrefix).filter(Boolean);
+    const isSubj=SUBJECTIVE_TYPES.includes(type);
     let ans;
-    if(type==="short"){
+    if(isSubj){
       ans=String(q.ans==null?"":q.ans).trim();
     }else{
       let a=Array.isArray(q.ans)?q.ans[0]:q.ans; // 匹配题偶发返回数组，取首项兜底
@@ -782,14 +880,14 @@ function sanitizeQuiz(list){
       if(options.length&&(ans<0||ans>=options.length)) ans=0;
     }
     return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim() };
-  }).filter(q=>q.q&&(q.type==="short"||q.options.length>=2));
+  }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
 /* ================= 各模块提示词 ================= */
 const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；题目为原创，适配日常应试训练。
 
 只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
-【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 single / tf / match / short 之一：
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 single / tf / match / short / summary 之一：
 {
   "quiz": [ {"type":"single", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
 }
@@ -797,9 +895,13 @@ const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成�
 - single 单选题：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
 - match 匹配题：options 为打乱顺序的备选项（小标题 / 信息项），ans 为与题干匹配的【单个】备选项下标（0 起）；备选项可被多题复用。
-- short 填空简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
-【通用】explain 简要说明正确理由与排除理由；short 题给出参考答案与要点。
+- short 简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
+- summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的参考答案（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
+【通用】explain 简要说明正确理由与排除理由；主观题（short / summary）给出参考答案与要点。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
+
+/* 主观题 AI 批阅口径：百分制 + 三维度 + 遗漏要点 + 评语 */
+const GRADE_SYSTEM=`你是严谨的外语 / 汉语主观题阅卷教师。按百分制 0–100 给学生作答打分，并从三个维度各打 0–100 分：point 要点覆盖、language 语言准确、coherence 连贯切题。另给出 feedback 简明评语（中文，指出优点与可改进处），missing 列出学生作答未覆盖到的材料要点（字符串数组，无则空数组）。严格只输出 JSON：{"score":number,"dims":{"point":number,"language":number,"coherence":number},"feedback":"string","missing":["string"]}。评分须紧扣给定材料与参考答案，不得脱离材料拔高或压分；作答过短或跑题时在评语中明确指出。`;
 
 const VOCAB_SYSTEM=`你是专业的阅读理解教研助手。根据给定文章与难度，挑出 2–5 个值得讲的重点词汇 / 词组，做简要讲解与辨析。只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
 【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 words 一个键：
