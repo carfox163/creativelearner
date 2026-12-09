@@ -32,6 +32,8 @@
   .seg:last-child{border-bottom:0}
   .seg .role{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:#f4eef8;border-radius:8px;padding:1px 8px;margin-right:6px}
   .seg .zh{font-size:14px;color:var(--sub);margin-top:6px}
+  .seg-q{padding:5px 0 5px 18px;font-size:14px;line-height:1.7}
+  .seg-qn{font-weight:700;margin-right:6px;color:var(--brand-d,#334155)}
   .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
   .opt:hover{border-color:var(--brand)}
   .opt.sel{border-color:var(--brand);background:#f4eef8}
@@ -827,23 +829,21 @@ async function gradeSubjectives(idxs){
   if(rec){ rec.subjAvg=avg; localStorage.setItem(LS,JSON.stringify(results)); renderHistory(); }
 }
 
-/* 提交后渲染听力稿（原文 + 对照译文，译文来自复盘懒加载；未就绪先占位）；层级与卷面对齐：Section → 篇标题 → 范围句 → 材料台词 → 该篇小题 */
+/* 提交后渲染听力原文材料（阅读卷面：篇标题 → 材料台词(M:/W:) → Questions 范围句 → 缩进冒号题干；选项不显示；与录音稿格式区分） */
 function renderSegments(){
   $("blindBox").style.display="none";
   $("segmentsBox").style.display="";
   const box=$("segmentsBox");
-  const lv=curLevel(); const letters=["A","B","C","D"];
+  const lv=curLevel();
   const groups=sectionsOfQuiz();
   const segHtml=(s,i)=>{
     const zh=(paragraphsData[i]&&paragraphsData[i].zh)||"（对照译文稍后生成）";
-    return `<div class="seg"><span class="role">${esc(s.role)}</span>${esc(s.text)} ${ttsBtn(s.text,lv.lang,i)}<div class="zh">${esc(zh)}</div></div>`;
+    const tag=roleTagEn(s.role);
+    const roleHtml=tag?`<span class="role">${tag}</span>`:"";
+    return `<div class="seg">${roleHtml}${esc(s.text)} ${ttsBtn(s.text,lv.lang,i)}<div class="zh">${esc(zh)}</div></div>`;
   };
   const quizHtml=(q,qi)=>{
-    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-    let body;
-    if(isSubj){ body=`<div class="subj-box">主观题：${esc(q.ans||"（参考答案见复盘）")}</div>`; }
-    else{ body=(q.options||[]).map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt">${L}. ${esc(o)}</div>`;}).join(""); }
-    return `<div class="ai-q"><div class="qt"><b>${qi+1}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${qi}">🔊</button></div>${body}</div>`;
+    return `<div class="seg-q"><span class="seg-qn">Question ${qi+1}:</span> ${esc(q.q)}</div>`;
   };
   let html="";
   if(groups.length){
@@ -852,9 +852,9 @@ function renderSegments(){
       html+=`<div class="quiz-dir">${esc(sectionDir(g.sec,n+1))}</div>`;
       g.pis.forEach((pi,gi)=>{
         html+=`<div class="quiz-group-title">${esc(sectionSubTitle(g.sec,gi+1))}</div>`;
+        segments.forEach((s,i)=>{ if((s.pi||0)===pi) html+=segHtml(s,i); });
         const rng=quizRange(pi);
         if(rng) html+=`<div class="quiz-range">${esc(rangeSentence(g.sec,pi))}</div>`;
-        segments.forEach((s,i)=>{ if((s.pi||0)===pi) html+=segHtml(s,i); });
         aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) html+=quizHtml(q,qi); });
       });
     });
@@ -984,6 +984,12 @@ function roleTag(role){
   if(/女/.test(role)) return "[女]";
   return ""; // 独白不加角色标签
 }
+/* 阅读卷面用英文角色前缀：男声 M: / 女声 W:，独白不加 */
+function roleTagEn(role){
+  if(/男/.test(role)) return "M:";
+  if(/女/.test(role)) return "W:";
+  return "";
+}
 function downloadTxt(name, lines){
   const blob=new Blob(["﻿"+lines.join("\r\n")],{type:"text/plain;charset=utf-8"});
   const a=document.createElement("a");
@@ -1071,19 +1077,27 @@ function exportPaper(){
   downloadTxt(`AALTS_${lv.name}_${stampStr()}_试卷复盘.txt`, L);
 }
 
-// 文件二：录音文字稿（朗读女格式：角色标签 + 停顿符号）
+// 文件二：录音文字稿（朗读女格式：角色标签 + 停顿符号；选项只在卷面展示，不写入录音稿）
 function exportScript(){
   if(!aiQuiz.length){ alert("暂无题目可导出。"); return; }
-  const lv=curLevel(); const letters=["A","B","C","D"];
+  const lv=curLevel();
   const L=[];
-  L.push("CreativeLearner · AALTS 录音文字稿（朗读女格式）");
+  L.push("CreativeLearner · AALTS（https://creativelearn.netlify.app/app/aalts） 录音文字稿");
   L.push(`难度：${lv.name}    生成时间：${new Date().toLocaleString()}`);
   L.push("说明：[男]/[女] 为角色标签，独白不加标签；[停顿N秒] 为停顿符号，可直接导入 TTS 软件生成 MP3。");
   L.push("");
-  // 按真题卷面交错：Section 标题 → Directions → 篇标题 → Questions 范围句 → 材料台词 → 该篇小题；选项仅展示不朗读
+  // 篇内顺序：篇标题 → 材料台词 → Questions 范围句 → 该篇题干；题干 Question N. + 停顿10秒，不含选项
   const dumpQ=(q,qi)=>{
-    L.push(`[停顿1秒] Question ${qi+1}，${q.q} [停顿1秒] [停顿10秒]`);
-    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
+    L.push(`Question ${qi+1}. ${q.q} [停顿10秒]`);
+  };
+  const dumpSegs=(pi)=>{
+    const segs=segments.filter(s=>(s.pi||0)===pi);
+    segs.forEach((s,i)=>{
+      const tag=roleTag(s.role);
+      const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
+      const isLast=i===segs.length-1;
+      L.push(isLast?`${line} [停顿3秒]`:line);
+    });
   };
   const groups=sectionsOfQuiz();
   if(groups.length){
@@ -1092,14 +1106,9 @@ function exportScript(){
       L.push(sectionDir(g.sec,n+1));
       g.pis.forEach((pi,gi)=>{
         L.push(sectionSubTitle(g.sec,gi+1));
+        dumpSegs(pi);
+        L.push("");
         L.push(rangeSentence(g.sec,pi));
-        const segs=segments.filter(s=>(s.pi||0)===pi);
-        segs.forEach((s,i)=>{
-          const tag=roleTag(s.role);
-          const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
-          const isLast=i===segs.length-1;
-          L.push(isLast?`${line} [停顿3秒]`:line);
-        });
         aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) dumpQ(q,qi); });
       });
     });
@@ -1107,13 +1116,8 @@ function exportScript(){
     const order=[]; const byPi={};
     aiQuiz.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
     order.forEach(pi=>{
-      const segs=segments.filter(s=>(s.pi||0)===pi);
-      segs.forEach((s,i)=>{
-        const tag=roleTag(s.role);
-        const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
-        const isLast=i===segs.length-1;
-        L.push(isLast?`${line} [停顿3秒]`:line);
-      });
+      dumpSegs(pi);
+      L.push("");
       byPi[pi].forEach(idx=>dumpQ(aiQuiz[idx],idx));
     });
   }
