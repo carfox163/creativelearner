@@ -66,8 +66,9 @@
   .quiz-section-title{margin:20px 0 6px;font-size:17px;font-weight:800;color:var(--brand-d);border-bottom:2px solid var(--brand);padding-bottom:6px}
   .quiz-dir{margin:4px 0 10px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;line-height:1.75;color:var(--ink)}
   .speak-progress{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
-  .speak-progress .speak-bar{flex:1;height:8px;background:#eee;border-radius:6px;overflow:hidden}
-  .speak-progress .speak-fill{height:100%;width:0;background:var(--accent,#0f766e);border-radius:6px;transition:width .3s}
+  .speak-progress #speakRange{flex:1;appearance:none;-webkit-appearance:none;height:8px;background:#eee;border-radius:6px;outline:none;cursor:pointer}
+  .speak-progress #speakRange::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent,#0f766e);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
+  .speak-progress #speakRange::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent,#0f766e);border:2px solid #fff;cursor:pointer}
   .speak-progress #speakProgressLabel{font-size:12.5px;white-space:nowrap}
   .directions-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:14px}
   .directions-box .dir-text{flex:1;line-height:1.7}
@@ -174,14 +175,13 @@
     <div class="toolbar"><span class="muted" id="segCount"></span></div>
     <div class="speak-progress" id="speakProgress" style="display:none">
       <span id="speakProgressLabel" class="muted"></span>
-      <div class="speak-bar"><div class="speak-fill" id="speakFill"></div></div>
+      <input type="range" id="speakRange" min="0" max="0" step="1" value="0" aria-label="朗读进度，拖动跳转题目">
     </div>
 
     <div class="sec-row">
       <h2 class="sec" id="quizTitle" style="margin-bottom:0">📝 听力理解训练（CET-4 难度）</h2>
     </div>
     <div class="directions-box" id="directionsBox" style="display:none">
-      <span class="muted">📋 Directions：</span>
       <span class="dir-text" id="directionsText"></span>
       <button class="a-tts" data-dir="0" title="朗读 Directions">🔊</button>
     </div>
@@ -541,8 +541,10 @@ async function generateMaterial(){
     const paceNote=(lv.wpm||lv.duration)?`语速 ${lv.wpm||""}，整套 ${lv.duration||""}；录音只播放一遍，卷面给出题干与选项。`:"";
     let allSegs=[], allQuiz=[], directions="";
 
+    // 板块展开为篇目序列：每个启用板块重复其设定篇数，第 i 篇归属对应板块（不再轮分打乱归属）
+    const plans=[]; active.forEach(sec=>{ for(let k=0;k<sec.parts;k++) plans.push(sec); });
     for(let i=0;i<P;i++){
-      const sec=hasSec?active[i%active.length]:null;
+      const sec=hasSec?plans[i%plans.length]:null;
       const per=sec?sec.perPart:basePer;
       const it=items[i];
       const passBlock=it.fill?"（无参考素材，请按难度原创生成）":it.text;
@@ -550,12 +552,33 @@ async function generateMaterial(){
       setStatus(`CreativeLearner 正在准备第 ${i+1}/${P} 篇听力材料（${sec?sec.label:""}）…`,"info");
       const content=await callAI([
         {role:"system",content:MATERIAL_SYSTEM},
-        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${secNote}请只为这一篇生成听力稿与题目：${distAsk}（每篇 ${per} 道）；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
+        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${secNote}请只为这一篇生成听力稿与题目：${distAsk}（本篇须出 ${per} 道，不得少出）；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
       ],1600);
       const data=extractJson(content);
       allSegs=allSegs.concat(sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))));
       allQuiz=allQuiz.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0}))));
       if(!directions) directions=String(data.directions||"").trim();
+    }
+    // 板块题量缺口补题：按设定 count 核对，不足则回喂该板块材料补出缺口题（不重出听力稿）
+    if(hasSec){
+      for(const sec of active){
+        const existing=allQuiz.filter(q=>q.secLabel===sec.label);
+        const gap=sec.count-existing.length;
+        if(gap<=0) continue;
+        const planIdx=plans.findIndex(p=>p.label===sec.label);
+        const pi=planIdx>=0?planIdx:0;
+        const ctx=allSegs.filter(s=>s.pi===pi).map(s=>s.text).join("\n");
+        setStatus(`CreativeLearner 正在为板块「${sec.label}」补出缺口 ${gap} 道题…`,"info");
+        try{
+          const c=await callAI([
+            {role:"system",content:MATERIAL_SYSTEM},
+            {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}\n\n请仅补出 ${gap} 道与该材料对应的听力题（客观题 single 为主），角度与现有题目不重复；每条 segment、每题 pi 一律为 ${pi}。${langRule}`}
+          ],1200);
+          const d=extractJson(c);
+          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})));
+          allQuiz=allQuiz.concat(extra.slice(0,gap));
+        }catch(e){ setStatus(`⚠ 板块「${sec.label}」补题未完成（不影响已出题目）：${e.message}`,"err"); }
+      }
     }
     segments=allSegs;
     aiQuiz=allQuiz;
@@ -1014,21 +1037,37 @@ function exportScript(){
   L.push(`难度：${lv.name}    生成时间：${new Date().toLocaleString()}`);
   L.push("说明：[男]/[女] 为角色标签，独白不加标签；[停顿N秒] 为停顿符号，可直接导入 TTS 软件生成 MP3。");
   L.push("");
-  // 材料台词：对话标 [男]/[女]，独白纯台词；每篇材料末尾停顿 3 秒
+  // 材料台词：按 Section 大标题 → Directions → 篇标题 → 台词分组；对话标 [男]/[女]，独白纯台词；每篇材料末尾停顿 3 秒
   L.push("【听力材料】");
-  segments.forEach((s,i)=>{
-    const tag=roleTag(s.role);
-    const line=`${tag?tag+" ":""}${s.text}`;
-    const isLastOfPi=!(segments[i+1]&&segments[i+1].pi===s.pi);
-    L.push(isLastOfPi?`${line} [停顿3秒]`:line);
-  });
+  const groups=sectionsOfQuiz();
+  if(groups.length){
+    groups.forEach((g,n)=>{
+      L.push(sectionTitle(g.sec,n+1));
+      L.push(sectionDir(g.sec,n+1));
+      g.pis.forEach((pi,gi)=>{
+        L.push(sectionSubTitle(g.sec,gi+1));
+        const segs=segments.filter(s=>(s.pi||0)===pi);
+        segs.forEach((s,i)=>{
+          const tag=roleTag(s.role);
+          const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
+          const isLast=i===segs.length-1;
+          L.push(isLast?`${line} [停顿3秒]`:line);
+        });
+      });
+    });
+  }else{
+    segments.forEach((s,i)=>{
+      const tag=roleTag(s.role);
+      const line=`${tag?tag+" ":""}${cleanSpeakText(s.text)}`;
+      const isLastOfPi=!(segments[i+1]&&segments[i+1].pi===s.pi);
+      L.push(isLastOfPi?`${line} [停顿3秒]`:line);
+    });
+  }
   L.push("");
-  // 题目朗读稿：题干序号前后停顿 1 秒；小题后客观 6 秒 / 主观 10 秒
+  // 题目朗读稿：题干以 Question 编号，前后停顿 1 秒；小题后统一停顿 10 秒；选项仅展示不朗读
   L.push("【题目朗读】");
   aiQuiz.forEach((q,qi)=>{
-    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-    const gap=isSubj?10:6;
-    L.push(`[停顿1秒] ${qi+1}. ${q.q} [停顿1秒] [停顿${gap}秒]`);
+    L.push(`[停顿1秒] Question ${qi+1}，${q.q} [停顿1秒] [停顿10秒]`);
     if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
   });
   downloadTxt(`AALTS_${lv.name}_${stampStr()}_录音稿.txt`, L);
@@ -1368,6 +1407,7 @@ function voiceFor(role, lang){
   return sorted.find(v=>!_excludedVoice(v))||sorted[0]||null;
 }
 let speakQueue=[];
+let speakIdx=0;
 let speaking=false, paused=false;
 let activeKey=""; // 当前正在朗读的对象标识，用于区分“同一喇叭再点暂停”与“切换到其他喇叭”
 let _startTimer=null;
@@ -1381,17 +1421,28 @@ function updateSpeakProgress(kind,qi,total){
   if(!box) return;
   if(!total){ box.style.display="none"; return; }
   box.style.display="flex";
-  const label=$("speakProgressLabel"), fill=$("speakFill");
+  const label=$("speakProgressLabel"), range=$("speakRange");
+  range.max=total-1;
   if(kind==="question"){
     label.textContent=`朗读进度：Question ${qi+1} / 共 ${total}`;
-    fill.style.width=((qi+1)/total*100)+"%";
+    range.value=qi;
   }else{
     label.textContent="朗读中：标题 / Directions / 材料…";
-    fill.style.width=fill.style.width||"0%";
   }
+}
+/* 拖动进度条：跳到指定 Question（按队列中第 qi 道题定位） */
+function seekToQuestion(qi){
+  if(!speakQueue.length) return;
+  const qIdx=speakQueue.findIndex(it=>it.kind==="question"&&it.qi===qi);
+  if(qIdx<0) return;
+  if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  speakIdx=qIdx; speaking=false; paused=false;
+  scheduleStart();
 }
 function stopSpeech(){
   speakQueue=[];
+  speakIdx=0;
   if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
   speaking=false; paused=false;
@@ -1432,10 +1483,11 @@ function speakOne(text,lang,role,onend){
   speechSynthesis.speak(u);
 }
 function startQueue(){
-  if(speakQueue.length===0){ activeKey=""; updateSpeakProgress(); return; }
-  const it=speakQueue.shift();
+  if(speakIdx>=speakQueue.length){ activeKey=""; updateSpeakProgress(); return; }
+  const it=speakQueue[speakIdx];
   updateSpeakProgress(it.kind,it.qi,aiQuiz.length);
   speakOne(it.text,it.lang,it.role,()=>{
+    speakIdx++;
     if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
   });
 }
@@ -1619,6 +1671,11 @@ document.addEventListener("click",e=>{
   else if(btn.hasAttribute("data-replay")) replaySegment(+btn.dataset.replay);
   else if(btn.hasAttribute("data-tts")) speakText(btn.dataset.tts,btn.dataset.lang);
 });
+(function initSpeakRange(){
+  const range=$("speakRange");
+  if(!range) return;
+  range.addEventListener("input",()=>seekToQuestion(+range.value));
+})();
 
 /* 文档拖入加载（仅支持 .txt） */
 function loadDocFile(f){
