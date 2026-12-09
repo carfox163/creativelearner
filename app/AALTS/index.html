@@ -245,7 +245,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.52</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.53</div>
 
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
@@ -579,7 +579,7 @@ async function generateMaterial(){
     // 全部串行请求，逐篇等待，避免并发过高被限流导致整套报错
     const results=[];
     for(let i=0;i<P;i++){
-      setStatus(`CreativeLearner 正在准备第 ${i+1}/${P} 篇听力材料…`,"info");
+      setStatus(`CreativeLearner 正在准备第 ${i+1}/${P} 篇听力材料，请稍后…`,"info");
       results.push(await buildOne(i));
     }
     results.forEach(r=>{
@@ -1443,6 +1443,7 @@ const COMPARE_ZH_SYSTEM=`你是中文听力理解教研助手。根据用户提�
    浏览器仅能选用系统已安装语音；未装神经语音时回退本机本地语音，按口音优先、性别匹配挑选，排除印度 en-IN 口音。 */
 let VOICES=[];
 let manualVoice=null; // null=按角色/语言自动匹配；否则固定为下拉选中的系统语音
+let voiceOptions=[]; // 下拉列出的语音（仅 en-US / en-GB / zh-CN / multilingual）
 function refreshVoices(){
   if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices();
   populateVoiceSelect();
@@ -1452,8 +1453,12 @@ if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschange
 function populateVoiceSelect(){
   const sel=$("voiceSelect"); if(!sel) return;
   const keep=sel.value;
+  voiceOptions=VOICES.filter(v=>{
+    const lg=(v.lang||"").toLowerCase(), nm=(v.name||"").toLowerCase();
+    return lg==="en-us"||lg==="en-gb"||lg==="zh-cn"||nm.includes("multilingual")||lg.includes("multilingual");
+  });
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
-  VOICES.forEach((v,i)=>{
+  voiceOptions.forEach((v,i)=>{
     const g=/woman|female|zira|aria|sonia|jenny|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧/i.test(v.name||"")?"女":"男";
     const opt=document.createElement("option");
     opt.value=String(i);
@@ -1465,7 +1470,7 @@ function populateVoiceSelect(){
 function onVoiceChange(){
   const sel=$("voiceSelect"); if(!sel) return;
   const i=+sel.value;
-  manualVoice=(i>=0&&VOICES[i])?VOICES[i]:null;
+  manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null;
 }
 
 const VOICE_PREFS={
@@ -1738,9 +1743,9 @@ function readQuizSequence(){
   enqueueSpeak(END_LINE,"en",{kind:"end"});
   scheduleStart();
 }
-/* 单题入队：题号单独一条，读完停 1 秒再读题干正文；该停顿仅朗读生效，不落听力材料与录音稿 */
+/* 单题入队：题号单独一条，读完停 0.6 秒再读题干正文；该停顿仅朗读生效，不落听力材料与录音稿 */
 function enqueueQuestion(qi,q,lv){
-  enqueueSpeak(`Question ${qi+1}.`,lv.qLang,{pauseAfter:1000,kind:"question",qi});
+  enqueueSpeak(`Question ${qi+1}.`,lv.qLang,{pauseAfter:600,kind:"question",qi});
   enqueueSpeak(q.q,lv.qLang,{pauseAfter:questionGap(q),kind:"question",qi});
 }
 /* 入队某篇(pi)的全部小题题干；题号按全局连续编号 */

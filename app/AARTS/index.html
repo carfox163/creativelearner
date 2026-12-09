@@ -207,7 +207,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a></div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.50</div>
 
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
@@ -1055,17 +1055,22 @@ const COMPARE_ZH_SYSTEM=`你是中文阅读理解教研助手。根据用户提�
 /* ================= 双语点读：英男 Ryan / 中男 Yunyang（备选 Yunxi）；口音优先、性别匹配，排除印度 en-IN 口音 ================= */
 let VOICES=[];
 let manualVoice=null; // null=按角色/语言自动匹配；否则固定为下拉选中的系统语音
+let voiceOptions=[]; // 下拉列出的语音（仅 en-US / en-GB / zh-CN / multilingual）
 function refreshVoices(){
   if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices();
   populateVoiceSelect();
 }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
-/* 音色下拉：列出本机可用语音，默认自动匹配；选具体语音后全局覆盖自动挑选 */
+/* 音色下拉：仅列 en-US / en-GB / zh-CN / multilingual 语音，默认自动匹配；选具体语音后全局覆盖自动挑选 */
 function populateVoiceSelect(){
   const sel=$("voiceSelect"); if(!sel) return;
   const keep=sel.value;
+  voiceOptions=VOICES.filter(v=>{
+    const lg=(v.lang||"").toLowerCase(), nm=(v.name||"").toLowerCase();
+    return lg==="en-us"||lg==="en-gb"||lg==="zh-cn"||nm.includes("multilingual")||lg.includes("multilingual");
+  });
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
-  VOICES.forEach((v,i)=>{
+  voiceOptions.forEach((v,i)=>{
     const g=/woman|female|zira|aria|sonia|jenny|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧/i.test(v.name||"")?"女":"男";
     const opt=document.createElement("option");
     opt.value=String(i);
@@ -1077,7 +1082,7 @@ function populateVoiceSelect(){
 function onVoiceChange(){
   const sel=$("voiceSelect"); if(!sel) return;
   const i=+sel.value;
-  manualVoice=(i>=0&&VOICES[i])?VOICES[i]:null;
+  manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null;
 }
 
 const VOICE_PREFS={
