@@ -140,6 +140,15 @@
     <h2 class="sec">② 通读文章并作答</h2>
     <div class="toolbar">
       <button class="a-tts" id="passageTts">🔊 朗读全文（英文 · Ryan）</button>
+      <button class="btn" id="speakToggleBtn" onclick="speakToggle()">⏸ 暂停/继续</button>
+      <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
+        <input type="range" id="speakRate" min="0.8" max="1.2" step="0.05" value="1" style="width:110px">
+        <span id="speakRateLabel">1.00×</span>
+      </label>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
+        <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
+      </label>
       <span class="muted">先读文章，再选择答案；提交答案后才显示判分、解析与复盘内容。</span>
     </div>
     <div class="passage" id="passageBox"></div>
@@ -586,8 +595,9 @@ function renderQuiz(qs){
       box.appendChild(d);
     });
   });
-  box.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{
+  box.querySelectorAll(".opt").forEach(el=>el.onclick=(e)=>{
     if(submitted) return;
+    if(e.target.closest(".a-tts")) return; // 点选项旁喇叭，不选中该选项
     if(el.dataset.ao===undefined) return; // 简答作答框，不参与选项选择
     const qi=+el.dataset.aq;
     box.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
@@ -1044,8 +1054,31 @@ const COMPARE_ZH_SYSTEM=`你是中文阅读理解教研助手。根据用户提�
 
 /* ================= 双语点读：英男 Ryan / 中男 Yunyang（备选 Yunxi）；口音优先、性别匹配，排除印度 en-IN 口音 ================= */
 let VOICES=[];
-function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); }
+let manualVoice=null; // null=按角色/语言自动匹配；否则固定为下拉选中的系统语音
+function refreshVoices(){
+  if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices();
+  populateVoiceSelect();
+}
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
+/* 音色下拉：列出本机可用语音，默认自动匹配；选具体语音后全局覆盖自动挑选 */
+function populateVoiceSelect(){
+  const sel=$("voiceSelect"); if(!sel) return;
+  const keep=sel.value;
+  sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
+  VOICES.forEach((v,i)=>{
+    const g=/woman|female|zira|aria|sonia|jenny|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧/i.test(v.name||"")?"女":"男";
+    const opt=document.createElement("option");
+    opt.value=String(i);
+    opt.textContent=`${v.name}（${v.lang}·${g}）`;
+    sel.appendChild(opt);
+  });
+  sel.value=keep||"-1";
+}
+function onVoiceChange(){
+  const sel=$("voiceSelect"); if(!sel) return;
+  const i=+sel.value;
+  manualVoice=(i>=0&&VOICES[i])?VOICES[i]:null;
+}
 
 const VOICE_PREFS={
   en:{
@@ -1081,11 +1114,14 @@ function voiceFor(role, lang){
 }
 function pickVoice(lang){ return voiceFor("男声", lang); }
 let speakQueue=[];
+let speakIdx=0;
 let speaking=false, paused=false;
+let rateMul=1; // 朗读倍速（0.8~1.2），由语速滑竿调节
 let _startTimer=null;
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
 function stopSpeech(){
   speakQueue=[];
+  speakIdx=0;
   if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
   speaking=false; paused=false;
@@ -1102,13 +1138,24 @@ function toggleSpeech(){
   if(paused){ speechSynthesis.resume(); paused=false; return true; }
   return false;
 }
-function speakOne(text,lang,onend){
+/* 控制条：暂停/继续、停止、倍速滑竿 */
+function speakToggle(){ toggleSpeech(); }
+function speakStop(){ stopSpeech(); }
+function onRateChange(){
+  const r=$("speakRate"); if(!r) return;
+  rateMul=+r.value;
+  const lab=$("speakRateLabel"); if(lab) lab.textContent=rateMul.toFixed(2)+"×";
+}
+function speakOne(text,lang,role,onend){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
-  const l=lang||detectLang(text);
+  const l=detectLang(text)||lang||"en";
   const u=new SpeechSynthesisUtterance(text);
-  const v=pickVoice(l);
+  let v=voiceFor(role||"男声",l);
+  if(manualVoice && (manualVoice.lang||"").slice(0,2)===l) v=manualVoice;
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
-  u.rate=l==="zh"?0.95:0.9;
+  const basePace=l==="zh"?0.95:0.9;
+  u.rate=+(basePace*rateMul).toFixed(3);
+  u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
   u.onstart=()=>{ speaking=true; paused=false; };
   u.onend=()=>{ speaking=false; paused=false; if(onend) onend(); };
   u.onerror=()=>{
@@ -1116,7 +1163,7 @@ function speakOne(text,lang,onend){
     speechSynthesis.cancel();
     const u2=new SpeechSynthesisUtterance(text);
     u2.lang=l==="zh"?"zh-CN":"en-US";
-    u2.rate=u.rate;
+    u2.rate=u.rate; u2.pitch=u.pitch;
     u2.onstart=u.onstart;
     u2.onend=u.onend;
     u2.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
@@ -1125,18 +1172,19 @@ function speakOne(text,lang,onend){
   speechSynthesis.speak(u);
 }
 function startQueue(){
-  if(speakQueue.length===0) return;
-  const it=speakQueue.shift();
-  speakOne(it.text,it.lang,()=>{
+  if(speakIdx>=speakQueue.length){ speaking=false; paused=false; return; }
+  const it=speakQueue[speakIdx];
+  speakOne(it.text,it.lang,it.role,()=>{
+    speakIdx++;
     if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
   });
 }
 // 单条点读：打断当前朗读并清空队列后重新播放
-function speakText(text,lang){
+function speakText(text,lang,role){
   if(!text) return;
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   stopSpeech();
-  enqueueSpeak(text,lang);
+  enqueueSpeak(text,lang,{role:role||"男声"});
   scheduleStart();
 }
 /* 连续朗读：词汇 / 长难句 / 对照，按顺序逐条播放 */
