@@ -73,6 +73,8 @@
   .bank-select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink);margin-top:6px}
   .bank-select.correct{background:#e7f6ef;border-color:var(--good)}
   .bank-select.wrong{background:#fdecec;border-color:var(--warn)}
+  .bank-select.inline-bank{display:inline-block;width:auto;margin:0 3px;padding:3px 8px;font-size:13px;border-radius:8px;vertical-align:middle}
+  .bank-slot{display:inline-block;min-width:58px}
   .explain{margin-top:8px;padding:10px 12px;background:#e3f1f3;border-radius:10px;font-size:13px;display:none}
   .explain.show{display:block}
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
@@ -228,7 +230,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.65</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.66</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -561,11 +563,22 @@ function splitPassages(raw){
 }
 
 /* ================= 逐篇渐进渲染：文章与题目逐篇就位，后台续生成不打断上方作答 ================= */
+/* 选词篇：正文每个空位插入内嵌下拉占位，顺序与材料空号一致 */
+function renderBankedParagraphs(text){
+  let order=0;
+  return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(line=>{
+    const parts=line.split(/_{3,}/);
+    let html=esc(parts[0]);
+    for(let i=1;i<parts.length;i++){ html+=`<span class="bank-slot" data-order="${order++}"></span>`+esc(parts[i]); }
+    return `<p>${html}</p>`;
+  }).join("");
+}
 function appendPassageBlock(pi){
   const body=$("readingBody");
   const pl=plan[pi]||{}, p=passages[pi]||{};
   const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
-  const paras=String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
+  const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
+  const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
   const words=(p.words&&p.words.length)?`<div class="bank-words"><span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
   const secLabel=pl.label?`<div class="slot-sec-title">${esc(pl.label)}</div>`:"";
   const block=document.createElement("div");
@@ -727,7 +740,8 @@ function lowerProper(s){
   const words=s.split(/\s+/).filter(Boolean);
   const upperWords=words.filter(w=>/^[A-Z][A-Z']+/.test(w.replace(/[^A-Za-z']/g,""))).length;
   const wordRatio=words.length? upperWords/words.length:0;
-  if(letters.length && (charRatio>0.28 || wordRatio>0.3)){
+  const leadCaps=/^([A-Z][A-Z']{2,})(\s+[A-Z][A-Z']{2,})+/.test(s);
+  if(letters.length && (charRatio>0.28 || wordRatio>0.3 || leadCaps)){
     s=s.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g,(_,p,c)=>p+c.toUpperCase());
   }
   return s;
@@ -735,7 +749,7 @@ function lowerProper(s){
 function normalizeMatchCaps(text){
   return String(text||"").split(/\r?\n+/).map(line=>{
     const m=line.match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
-    if(m) return `${m[1]}. ${lowerProper(m[2])}`;
+    if(m){ const body=lowerProper(m[2]); return body?`${m[1]}. ${body}`:""; }
     return lowerProper(line);
   }).filter(Boolean).join("\n");
 }
@@ -749,7 +763,7 @@ async function genBanked(lv,topic){
 {"text":"短文正文，含恰好 10 个以 ___（三个下划线）表示的空","words":["第一个备选词","第二个备选词"]}
 硬性要求：
 1. 短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；空位一律写成纯三个下划线 ___，不要加数字编号（禁止写成 ___1___、__2__ 等）。
-2. 10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分。
+2. 10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分；每个空彼此独立，一句话内最多一个空，不得在同一句挖两个及以上空。
 3. words 必须是 JSON 数组，数组里每个元素只放一个单词（或一个固定搭配），共恰好 15 个、互不重复、词性多样；严禁把多个词用逗号连写后塞进同一个字符串元素；10 个为正确词，另 5 个为干扰词。
 4. 不得在正文给出答案词原形。`;
   let d=null, tries=0, text="", words=[];
@@ -800,8 +814,8 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     const target=d.count;
     const ask=`${QTYPE_META[d.type].label} ${target} 道（必须输出恰好 ${target} 道独立题目，每题对应一个空/一个段落，不得合并、不得少于目标数量）`;
     const bankNote=passage.words&&passage.words.length
-      ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库，ans 为正确词下标（0 起）。`
-      : (d.type==="matching" ? "本篇为段落匹配，题干为对应某段落的陈述性信息/观点句（不要写成疑问句），options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
+      ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库全量 10 词，ans 为正确词下标（0 起）；每题只对应文中一个空，题干只保留一个 ___，不得一句两空。`
+      : (d.type==="matching" ? "本篇为段落匹配，题干为对应某段落的陈述性信息/观点句（不要写成疑问句），options 必须覆盖原文全部段落标号（A、B、C……直到最后一段），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
     let got=[]; let round=0;
     while(got.length<target && round<2){
       round++;
@@ -814,6 +828,31 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     }
     all=all.concat(got.slice(0,target));
   }
+  /* 选项兜底：选词强制全量词库；匹配覆盖材料全部段落标号；ans 越界钳制 */
+  const matchLabels=()=>{
+    const labels=[];
+    String(passage.text||"").split(/\n+/).forEach(line=>{
+      const m=line.match(/^\s*([A-P])\s*[.、．:：-]/);
+      if(m&&!labels.includes(m[1])) labels.push(m[1]);
+    });
+    return labels;
+  };
+  all.forEach(q=>{
+    if(q.type==="banked"&&passage.words&&passage.words.length){
+      q.options=passage.words.slice();
+      if(q.ans==null||q.ans<0||q.ans>=q.options.length) q.ans=0;
+    }
+    if(q.type==="matching"){
+      const labels=matchLabels();
+      if(labels.length){
+        const opts=labels.slice();
+        (q.options||[]).forEach(o=>{ const L=String(o).trim().replace(/[.、．:：-]/g,""); if(L&&opts.indexOf(L)<0) opts.push(L); });
+        q.options=opts;
+        if(typeof q.ans==="string"&&/^[A-P]$/.test(q.ans)){ q.ans=opts.indexOf(q.ans); }
+        if(q.ans==null||q.ans<0||q.ans>=q.options.length) q.ans=0;
+      }
+    }
+  });
   return all;
 }
 
@@ -920,11 +959,34 @@ function buildQuestionEl(q,gi){
 /* 填充指定篇的题目槽位；事件统一在 readingBody 委托，避免重复绑定 */
 function renderQuizSlot(pi){
   const slot=$("quizSlot-"+pi); if(!slot) return;
-  slot.innerHTML='<div class="quiz-slot-title">📝 本篇作答</div>';
+  const p=passages[pi]||{};
+  const banked=[], plain=[];
   aiQuiz.forEach((q,idx)=>{
     if((q.pi||0)!==pi) return;
-    slot.appendChild(buildQuestionEl(q,idx+1));
+    if(q.type==="banked") banked.push(idx); else plain.push({q,idx});
   });
+  slot.innerHTML="";
+  const block=slot.closest(".passage-block");
+  const slots=block?Array.from(block.querySelectorAll(".bank-slot")):[];
+  banked.forEach((qi,k)=>{
+    const q=aiQuiz[qi];
+    const words=(p.words&&p.words.length)?p.words:(q.options||[]);
+    const anchor=slots[k];
+    if(anchor){
+      const sel=document.createElement("select");
+      sel.className="bank-select inline-bank"; sel.dataset.aq=qi;
+      sel.innerHTML=`<option value="-1" selected>__</option>`+words.map((w,oi)=>`<option value="${oi}">${optLetter(oi)}</option>`).join("");
+      anchor.replaceWith(sel);
+    }else{
+      slot.appendChild(buildQuestionEl(q,qi+1));
+    }
+  });
+  slots.forEach((s,k)=>{ if(k>=banked.length) s.remove(); });
+  if(plain.length){
+    const t=document.createElement("div"); t.className="quiz-slot-title"; t.textContent="📝 本篇作答";
+    slot.appendChild(t);
+    plain.forEach(({q,idx})=>slot.appendChild(buildQuestionEl(q,idx+1)));
+  }else if(!slot.querySelector(".ai-q")){ slot.style.display="none"; }
 }
 
 /* 事件委托：选项选择 / 简答输入 / 单题朗读（绑定一次） */
@@ -964,7 +1026,7 @@ function gradeQuiz(){
     opts.forEach(o=>o.classList.remove("correct","wrong"));
     const sel=aiAnswers[qi];
     let ex=$("explain"+qi);
-    const qEl=document.querySelector(`.ai-q[data-aq="${qi}"]`);
+    const qEl=document.querySelector(`.ai-q[data-aq="${qi}"]`)||document.querySelector(`.bank-select[data-aq="${qi}"]`);
     if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (qEl||$("readingBody")).appendChild(ex); }
     if(SUBJECTIVE_TYPES.includes(q.type)){
       const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
