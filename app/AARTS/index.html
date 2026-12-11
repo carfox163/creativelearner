@@ -235,7 +235,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.67</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.68</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -783,10 +783,13 @@ async function genBanked(lv,topic){
       if(countBlanks(text)>=10 && words.length>=10 && wordCount(text)>=bankMin) break;
     }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
   }
-  // 超长压缩到选词难度字数范围
-  if(text&&wordCount(text)>bankMax){
+  // 超长压缩到选词难度字数范围（最多两轮，复查空位不被压掉）
+  let comp=0;
+  while(text&&wordCount(text)>bankMax&&comp<2){
+    comp++;
     const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`压缩到 ${bankMin}–${bankMax} ${lv.unit}，保留主干与 10 处空格，保持原意：\n${text}`}],1400,{forceJson:false});
-    const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) text=normalizeBlanks(c2);
+    const c2=String(again||"").trim().replace(/```/g,"").trim();
+    if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
   }
   words=words.slice(0,15);
   return {title:"",text,words};
@@ -967,6 +970,8 @@ const _BANK_STOP=new Set("the a an and or of to in on for with that this it is a
 function _contentWords(s){
   return String(s||"").toLowerCase().replace(/_{3,}/g," ").replace(/[^a-z\s'-]/g," ").split(/\s+/).filter(w=>w&&w.length>2&&!_BANK_STOP.has(w));
 }
+function _lastSentence(s){ const m=String(s||"").match(/[^.!?]*[.!?]\s*$/); return m?m[0]:String(s||""); }
+function _firstSentence(s){ const m=String(s||"").match(/^[^.!?]*[.!?]/); return m?m[0]:String(s||""); }
 function orderBankedByPosition(text, idxs){
   const parts=String(text||"").split(/_{3,}/);
   const blanks=parts.length-1;
@@ -974,8 +979,8 @@ function orderBankedByPosition(text, idxs){
   const kw=idxs.map(qi=>new Set(_contentWords(aiQuiz[qi].q)));
   const ctx=[];
   for(let n=1;n<=blanks;n++){
-    const tail=parts[n-1]?parts[n-1].slice(-140):"";
-    const head=parts[n]?parts[n].slice(0,140):"";
+    const tail=parts[n-1]?_lastSentence(parts[n-1]):"";
+    const head=parts[n]?_firstSentence(parts[n]):"";
     ctx.push(new Set(_contentWords(tail+" "+head)));
   }
   const used=new Array(idxs.length).fill(false); const out=[];
@@ -1473,7 +1478,11 @@ function sanitizeQuiz(list){
       ans=String(q.ans==null?"":q.ans).trim().replace(/^参考答案\s*[:：]\s*/,"");
     }else{
       let a=Array.isArray(q.ans)?q.ans[0]:q.ans; // 匹配题偶发返回数组，取首项兜底
-      ans=Number.isInteger(a)?a:0;
+      if(typeof a==="string"){
+        const L=a.trim().toUpperCase();
+        if(/^[A-P]$/.test(L)) ans=L.charCodeAt(0)-65;
+        else{ const n=parseInt(a,10); ans=Number.isNaN(n)?0:n; }
+      }else{ ans=Number.isInteger(a)?a:0; }
       if(options.length&&(ans<0||ans>=options.length)) ans=0;
     }
     const score=QTYPE_META[type]?QTYPE_META[type].score:1;
