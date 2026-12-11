@@ -275,48 +275,64 @@ const LEVELS={
 };
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
-/* ---- 题型勾选 + 各题型题量：默认按真题量表，允许手动增删与改数量 ---- */
+/* ---- 题型勾选 + 总题量：篇数决定总题量区间，系统按篇均分、每篇 1–5 题 ---- */
+/* 篇数 P → 总题量区间：1篇1-5、2篇6-10、3篇11-15、4篇16-20；单篇约束 1-5 题 */
+function qRange(P){
+  const lo=[1,6,11,16][P-1]||1;
+  const hi=[5,10,15,20][P-1]||5;
+  return {lo,hi};
+}
 function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,short:0,summary:0}, lv.defaults||{}); }
 function renderQTypes(){
   const lv=curLevel(), bar=$("qTypeBar");
   if(!bar) return;
+  const P=nPassages(), {lo,hi}=qRange(P);
   const d=defaultsOf(lv);
-  bar.innerHTML='<span class="muted">题型 · 每篇题量：</span>'+Object.keys(QTYPE_META).map(t=>{
-    const on=d[t]>0, kind=QTYPE_META[t].kind;
+  const defQ=Math.min(hi,Math.max(lo,Object.keys(d).reduce((s,t)=>s+(d[t]||0),0)||lo));
+  const checked=Object.keys(QTYPE_META).filter(t=>d[t]>0);
+  bar.innerHTML='<span class="muted">题型：</span>'+Object.keys(QTYPE_META).map(t=>{
+    const on=checked.includes(t), kind=QTYPE_META[t].kind;
     return `<label class="qtype-item ${kind}" title="${QTYPE_META[t].desc}">
       <input type="checkbox" class="qtype-cb" value="${t}" ${on?"checked":""}>
       <span class="qt-name">${QTYPE_META[t].label}</span>
-      <input type="number" class="qtype-num" value="${d[t]}" min="0" max="5" data-t="${t}" ${on?"":"disabled"}>
     </label>`;
-  }).join("");
+  }).join("")+
+  `<span class="muted" style="margin-left:10px">总题量</span>
+   <input type="number" id="quizTotal" class="qtype-num" value="${defQ}" min="${lo}" max="${hi}" style="width:84px">
+   <span class="muted">（${lo}–${hi} 题，每篇 1–5 题）</span>`;
   bar.querySelectorAll(".qtype-cb").forEach(cb=>cb.addEventListener("change",()=>{
-    const num=bar.querySelector(`.qtype-num[data-t="${cb.value}"]`);
-    num.disabled=!cb.checked;
-    if(cb.checked && (+num.value||0)<=0){ num.value=defaultsOf(lv)[cb.value]||1; }
-    if(!selectedQTypes().length){ cb.checked=true; num.disabled=false; } // 至少保留一种题型
+    if(!selectedQTypes().length){ cb.checked=true; } // 至少保留一种题型
   }));
-}
-function countOf(t){
-  const inp=document.querySelector(`.qtype-num[data-t="${t}"]`);
-  if(!inp) return 0;
-  const v=parseInt(inp.value,10);
-  return isNaN(v)?0:Math.min(Math.max(v,0),5);
 }
 function selectedQTypes(){
   const boxes=Array.from(document.querySelectorAll(".qtype-cb"));
-  const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]&&countOf(t)>0);
+  const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]);
   return picked.length?picked:["single"];
 }
-function typeDist(){
-  return Object.keys(QTYPE_META).filter(t=>countOf(t)>0).map(t=>({type:t,count:countOf(t)}));
+function totalQ(){
+  const inp=$("quizTotal"); if(!inp) return 0;
+  const {lo,hi}=qRange(nPassages());
+  const v=parseInt(inp.value,10);
+  return isNaN(v)?lo:Math.min(Math.max(v,lo),hi);
 }
-function totalQ(){ return typeDist().reduce((s,x)=>s+x.count,0); }
+/* 总题量 Q 分到 P 篇：尽量均分，余数补到前几篇；每篇 1–5 */
+function distribute(P,Q){
+  const base=Math.floor(Q/P), rem=Q%P;
+  return Array.from({length:P},(_,i)=>base+(i<rem?1:0));
+}
+/* 单篇 q 题分到所选题型：均分，余数补到前几类 */
+function typeSplit(q,types){
+  const k=types.length; if(!k) return [];
+  const base=Math.floor(q/k), rem=q%k;
+  return types.map((t,i)=>({type:t,count:base+(i<rem?1:0)}));
+}
+function typeDist(){ return typeSplit(totalQ(),selectedQTypes()); }
 function onLevelChange(){ updateLevelTitle(); renderQTypes(); }
 function nPassages(){
   const v=parseInt($("passageNum").value,10);
   return isNaN(v)?1:Math.min(Math.max(v,1),4);
 }
-function onPassageNumChange(){}
+function onPassageNumChange(){ renderQTypes(); }
 
 /* 随机选题方向池：空输入原创时每次抽取不同主题，避免反复出同一批文章 */
 const TOPIC_POOL=["校园教育","科技与人工智能","环境与自然","健康与运动","文化传统","城市与交通","传媒与阅读","工作与职业","社会观察","艺术审美","旅行探索","家庭关系","科普知识","经济消费","心理成长","语言学习","志愿服务","未来生活","生活方式","影视娱乐"];
@@ -575,22 +591,25 @@ async function generateOneOriginal(lv,topic){
 async function fetchAI(){
   const lv=curLevel();
   const article=normalizedArticle||$("article").value.trim();
-  const dist=typeDist();
-  const per=totalQ();
-  if(per<=0){ setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return; }
-  const P=passages.length, total=per*Math.max(P,1);
+  const P=Math.max(passages.length,1);
+  const Q=totalQ();
+  if(Q<=0){ setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return; }
+  const perArr=distribute(P,Q);   // 每篇题量（1–5），合计 Q
+  const types=selectedQTypes();
+  const total=Q;
   setStatus("CreativeLearner 正在为你出题，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
       ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
       : "题干 q、选项 options 与解析 explain 均使用中文。";
-    const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
     let allQuiz=[];
     if(P<=1){
+      const dist=typeSplit(perArr[0],types);
+      const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
       const passBlock=passages.length?passages.map(p=>p.text).join("\n\n"):article;
       const content=await callAI([
         {role:"system",content:QUIZ_SYSTEM},
-        {role:"user",content:`阅读材料：\n${passBlock}\n\n难度：${lv.name}。请严格按以下题量生成阅读理解题：${distAsk}，合计 ${per} 道。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
+        {role:"user",content:`阅读材料：\n${passBlock}\n\n难度：${lv.name}。请严格按以下题量生成阅读理解题：${distAsk}，合计 ${perArr[0]} 道。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
       ],1600);
       const data=extractJson(content);
       allQuiz=sanitizeQuiz(data.quiz||[]);
@@ -598,9 +617,11 @@ async function fetchAI(){
       // 多篇：逐篇串行出题，每篇独立成套，避免模型合并成一套题
       for(let i=0;i<P;i++){
         setStatus(`CreativeLearner 正在为第 ${i+1}/${P} 篇出题…`,"info");
+        const dist=typeSplit(perArr[i],types);
+        const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
         const content=await callAI([
           {role:"system",content:QUIZ_SYSTEM},
-          {role:"user",content:`阅读材料（第 ${i+1} 篇，pi=${i}）：\n${passages[i].text}\n\n难度：${lv.name}。请只为这一篇生成阅读理解题：${distAsk}（每篇 ${per} 道）；每题 pi 一律为 ${i}。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
+          {role:"user",content:`阅读材料（第 ${i+1} 篇，pi=${i}）：\n${passages[i].text}\n\n难度：${lv.name}。请只为这一篇生成阅读理解题：${distAsk}（本篇 ${perArr[i]} 道）；每题 pi 一律为 ${i}。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
         ],1600);
         const data=extractJson(content);
         allQuiz=allQuiz.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i}))));
