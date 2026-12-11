@@ -444,7 +444,8 @@
     var data = await res.json();
     if(!res.ok){ showGate(data.error||"登录失败"); return; }
     me = data.actor;
-    whoAmI.innerHTML = "当前：<b>"+esc(me.name)+"</b>（"+roleLabel(me.role)+"）" +
+    var rolePart = me.role === "owner" ? "" : "（" + roleLabel(me.role) + "）";
+    whoAmI.innerHTML = "当前：<b>"+esc(me.name)+"</b>" + rolePart +
       (me.scope&&me.scope.length ? " · 管辖："+esc(me.scope.join("、")) : "");
     showPanel();
     await loadStudents();
