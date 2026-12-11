@@ -87,8 +87,6 @@
   .qtype-item .qt-name{font-size:13px}
   .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item input[type=checkbox]{margin:0}
-  .qtype-item .qtype-num{width:56px;padding:4px 8px}
-  .qtype-item .qtype-num:disabled{opacity:.45}
   .short-ans{width:100%;min-height:54px;resize:vertical}
   .subj-box{margin-top:6px}
   .mine-answer{margin-top:8px;padding:10px 12px;background:#f4eef8;border:1px solid var(--line);border-radius:10px;font-size:13px}
@@ -104,6 +102,16 @@
   .sec-mini{font-weight:600}
   .quiz-group-title .g-title{font-weight:700;margin-left:6px}
   .quiz-group-title .g-score{font-weight:400;font-size:12px;margin-left:6px}
+  .qt-group{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .qt-group-title{flex:none;font-size:12.5px;font-weight:700;color:var(--brand-d);padding:2px 0}
+  .qt-group.extra .qt-group-title{color:var(--accent,#b9791f)}
+  .qt-items{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .qt-mini{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+  .qt-mini select{width:auto;padding:4px 6px;font-size:12px;border-radius:8px}
+  .qt-fixed{font-size:12px;color:var(--sub);background:#f4eef8;border-radius:8px;padding:2px 8px}
+  .qt-group.extra .qt-fixed{background:#fff7ef;color:#9a6a2a}
+  .qt-total{margin-top:6px}
+  .qt-total b{color:var(--brand-d)}
 </style>
 </head>
 <body>
@@ -248,7 +256,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.59</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.60</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -258,11 +266,13 @@ const QTYPE_META={
   single:{label:"单选题",desc:"四选一客观题",kind:"objective"},
   tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective"},
   match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配",kind:"objective"},
-  dictation:{label:"听写",desc:"听句默写，AI 批阅",kind:"subjective"},
-  summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅",kind:"subjective"},
-  translation:{label:"翻译",desc:"听译 / 笔译，AI 批阅",kind:"subjective"},
-  retelling:{label:"复述",desc:"复述主要内容，AI 批阅",kind:"subjective"}
+  dictation:{label:"听写",desc:"听句默写，AI 批阅（一篇多句多题）",kind:"subjective"},
+  summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅（一篇一题）",kind:"subjective",one:true},
+  translation:{label:"翻译",desc:"听译 / 笔译，AI 批阅（一篇一题）",kind:"subjective",one:true},
+  retelling:{label:"复述",desc:"复述主要内容，AI 批阅（一篇一题）",kind:"subjective",one:true}
 };
+/* 零散练习整套总篇数上限（真题板块整套不受此限） */
+const MAX_PASSAGES=5;
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
 const LEVELS={
@@ -321,49 +331,144 @@ const LEVELS={
 };
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
-/* ---- 题型勾选 + 各题型题量：默认按真题量表，允许手动增删与改数量 ---- */
+/* 各难度听力真题题型映射：值为每篇固定题数；null=题量开放(1–10)；"sec"=题量由真题板块决定。
+ * 题量确定的才写死，不确定的留 null；未列入的题型归入“其他题型”。取值依据各考试听力真题公开大纲与样卷。 */
+const LEVEL_EXAM_LT={
+  hsk3:{single:null},
+  hsk4:{tf:null,single:null},
+  hsk5:{single:null},
+  hsk6:{single:null},
+  hsk7_9:{single:null,match:null},
+  mhk3:{single:null,tf:null},
+  mhk4:{single:null,tf:null,match:null},
+  zhongkao_en:{single:null,tf:null},
+  gaokao_en:{single:"sec"},
+  cet4:{single:"sec"},
+  cet6:{single:"sec"},
+  kaoyan_en:{single:null,tf:null},
+  tem4:{dictation:null,single:null},
+  tem8:{single:null},
+  ielts:{single:null,match:null},
+  toefl:{single:"sec"}
+};
+/* 某难度真题题型：返回 [{type, fixedPer}]；fixedPer 为数字 / null / "sec" */
+function examTypesOf(lv){
+  const e=LEVEL_EXAM_LT[lv.id]||{single:null};
+  return Object.entries(e).map(([type,fixedPer])=>({type,fixedPer})).filter(x=>QTYPE_META[x.type]);
+}
+/* 某难度其他题型：free（篇×题开放：判断/单选/匹配/听写）与 one（一篇一题：摘要/翻译/复述）两组 */
+function extraTypesOf(lv){
+  const exam=new Set(Object.keys(LEVEL_EXAM_LT[lv.id]||{single:null}));
+  const FREE_EXTRA=["tf","single","match","dictation"];
+  const ONE_EXTRA=["summary","translation","retelling"];
+  return { free:FREE_EXTRA.filter(t=>!exam.has(t)), one:ONE_EXTRA.filter(t=>!exam.has(t)) };
+}
+/* 某难度某题型每篇题数：数字=固定；null=开放；1=一篇一题；"sec"=板块决定 */
+function fixedPerOf(lv,type){
+  const e=LEVEL_EXAM_LT[lv.id]||{};
+  if(type in e) return e[type];
+  if(QTYPE_META[type].one) return 1;
+  return null;
+}
+
+/* ---- 题型勾选配置：on 是否勾选，passages 篇数，per 每篇题数（开放题型 1–10） ---- */
+let typeConfig={};
+function ensureCfg(t){ if(!typeConfig[t]) typeConfig[t]={on:false,passages:0,per:1}; return typeConfig[t]; }
 function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0}, lv.defaults||{}); }
+function initTypeConfig(lv){
+  typeConfig={};
+  Object.keys(QTYPE_META).forEach(t=>ensureCfg(t));
+  const d=defaultsOf(lv);
+  Object.keys(QTYPE_META).forEach(t=>{
+    const def=d[t]||0; if(def<=0) return;
+    const c=typeConfig[t]; c.on=true; c.passages=1;
+    const fp=fixedPerOf(lv,t);
+    c.per=(fp!=null&&fp!=="sec")?fp:Math.min(10,Math.max(1,def));
+  });
+}
+/* 普通题型合计：题量=Σ篇数×每篇题数；板块题型不计入，由真题板块区决定 */
+function calcTotal(){
+  const lv=curLevel(); let q=0,p=0;
+  Object.keys(typeConfig).forEach(t=>{
+    const c=typeConfig[t]; if(!c.on||c.passages<1) return;
+    const fp=fixedPerOf(lv,t);
+    if(fp==="sec") return; // 板块题型题量/篇数由真题板块区决定，不计入普通合计
+    const per=fp!=null?fp:Math.min(10,Math.max(1,c.per||1));
+    q+=c.passages*per; p+=c.passages;
+  });
+  return {q,p};
+}
 function renderQTypes(){
   const lv=curLevel(), bar=$("qTypeBar");
   if(!bar) return;
-  const d=defaultsOf(lv);
+  if(!Object.keys(typeConfig).length) initTypeConfig(lv);
   const hasSec=!!(lv.sections&&lv.sections.length);
-  const secCount=sectionTotalCount();
-  bar.innerHTML='<span class="muted">题型 · 题量：</span>'+Object.keys(QTYPE_META).map(t=>{
-    const on=d[t]>0, kind=QTYPE_META[t].kind;
-    const locked=hasSec && t==="single"; // 四六级单选题数量由真题板块决定，锁定不可手改
-    const val=locked?secCount:d[t];
-    return `<label class="qtype-item ${kind}" title="${QTYPE_META[t].desc}">
-      <input type="checkbox" class="qtype-cb" value="${t}" ${on?"checked":""} ${locked?"disabled":""}>
-      <span class="qt-name">${QTYPE_META[t].label}</span>
-      <input type="number" class="qtype-num" value="${val}" min="0" max="30" data-t="${t}" ${locked?"readonly disabled":(on?"":"disabled")}>
+  const renderItem=(type,x)=>{
+    const meta=QTYPE_META[type], c=ensureCfg(type);
+    const fp=x.fixedPer!=null?x.fixedPer:fixedPerOf(lv,type);
+    const off=c.on?"":"disabled";
+    let ctrl;
+    if(fp==="sec"){ ctrl=`<span class="qt-fixed">板块题量（见下方真题板块）</span>`; }
+    else if(fp!=null){ ctrl=`<span class="qt-fixed">${fp} 题/篇</span>`; }
+    else if(meta.one){ ctrl=`<span class="qt-fixed">1 题/篇</span>`; }
+    else{ ctrl=`<label class="qt-mini">题/篇 <select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select></label>`; }
+    const passSel=fp==="sec"?"":`<label class="qt-mini">篇 <select class="qt-pass" data-t="${type}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.passages===n?"selected":""}>${n}</option>`).join("")}</select></label>`;
+    return `<label class="qtype-item ${meta.kind}" title="${meta.desc}">
+      <input type="checkbox" class="qt-on" value="${type}" ${c.on?"checked":""}>
+      <span class="qt-name">${meta.label}</span>${passSel}${ctrl}
     </label>`;
-  }).join("");
-  bar.querySelectorAll(".qtype-cb").forEach(cb=>cb.addEventListener("change",()=>{
-    if(cb.disabled) return;
-    const num=bar.querySelector(`.qtype-num[data-t="${cb.value}"]`);
-    num.disabled=!cb.checked;
-    if(cb.checked && (+num.value||0)<=0){ num.value=defaultsOf(lv)[cb.value]||1; }
-    if(!selectedQTypes().length){ cb.checked=true; num.disabled=false; } // 至少保留一种题型
+  };
+  const exam=examTypesOf(lv).map(x=>renderItem(x.type,x)).join("");
+  const ex=extraTypesOf(lv);
+  const extra=[...ex.free.map(t=>({type:t,fixedPer:fixedPerOf(lv,t)})),...ex.one.map(t=>({type:t,fixedPer:1}))].map(x=>renderItem(x.type,x)).join("");
+  const sec=sectionActiveList();
+  const sq=sec.reduce((a,s)=>a+s.count,0), sp=sec.reduce((a,s)=>a+s.parts,0);
+  const ct=calcTotal();
+  const overP=ct.p>MAX_PASSAGES;
+  bar.innerHTML=
+    `<div class="qt-group"><span class="qt-group-title">真题题型</span><div class="qt-items">${exam||'<span class="muted">本难度无专属真题题型</span>'}</div></div>`+
+    `<div class="qt-group extra"><span class="qt-group-title">其他题型</span><div class="qt-items">${extra||'<span class="muted">无</span>'}</div></div>`+
+    `<div class="qt-total"><span class="muted">总题量 <b>${ct.q+sq}</b> 题 · 共 <b style="${overP?'color:var(--warn)':''}">${ct.p+sp}</b> 篇${overP?`（已超零散练习 ${MAX_PASSAGES} 篇上限）`:'（零散练习上限 '+MAX_PASSAGES+' 篇）'}</span></div>`;
+  bar.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
+    const c=ensureCfg(cb.value); c.on=cb.checked;
+    if(cb.checked&&c.passages<1) c.passages=1; if(!cb.checked) c.passages=0;
+    renderQTypes();
+  }));
+  bar.querySelectorAll(".qt-pass").forEach(s=>s.addEventListener("change",()=>{
+    const c=ensureCfg(s.dataset.t); c.passages=parseInt(s.value,10)||0; c.on=c.passages>0; renderQTypes();
+  }));
+  bar.querySelectorAll(".qt-per").forEach(s=>s.addEventListener("change",()=>{
+    ensureCfg(s.dataset.t).per=Math.min(10,Math.max(1,parseInt(s.value,10)||1)); renderQTypes();
   }));
 }
 function countOf(t){
   const lv=curLevel();
   if(t==="single" && lv.sections&&lv.sections.length) return sectionTotalCount();
-  const inp=document.querySelector(`.qtype-num[data-t="${t}"]`);
-  if(!inp) return 0;
-  const v=parseInt(inp.value,10);
-  return isNaN(v)?0:Math.min(Math.max(v,0),30);
+  const c=typeConfig[t]; if(!c||!c.on||c.passages<1) return 0;
+  const fp=fixedPerOf(lv,t);
+  const per=fp==="sec"?0:(fp!=null?fp:Math.min(10,Math.max(1,c.per||1)));
+  return c.passages*per;
 }
 function selectedQTypes(){
-  const boxes=Array.from(document.querySelectorAll(".qtype-cb"));
+  const boxes=Array.from(document.querySelectorAll(".qt-on"));
   const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]&&countOf(t)>0);
   return picked.length?picked:["single"];
 }
 function typeDist(){
-  return Object.keys(QTYPE_META).filter(t=>countOf(t)>0).map(t=>({type:t,count:countOf(t)}));
+  return Object.keys(QTYPE_META).filter(t=>countOf(t)>0).map(t=>{
+    const c=typeConfig[t]||{}, fp=fixedPerOf(curLevel(),t);
+    const per=fp==="sec"?0:(fp!=null?fp:(c.per||1));
+    return {type:t,count:countOf(t),passages:c.passages||0,per};
+  });
 }
 function totalQ(){ return typeDist().reduce((s,x)=>s+x.count,0); }
+function refreshTotal(){
+  const sec=sectionActiveList();
+  const sq=sec.reduce((a,s)=>a+s.count,0), sp=sec.reduce((a,s)=>a+s.parts,0);
+  const ct=calcTotal();
+  const qe=$("quizTotal"), pe=$("quizPass");
+  if(qe) qe.textContent=ct.q+sq; if(pe) pe.textContent=ct.p+sp;
+}
 
 /* ---- 真题板块（CET4/CET6 新闻 / 长对话 / 篇章 / 讲座）：篇数与题量 DIY，默认对齐真题 ---- */
 let fullSet=false; // 是否按真题整套排布；否则为零散练习默认（听力篇章 2 篇 5 题，其余板块 0）
@@ -423,17 +528,16 @@ function renderSections(){
     let pv=Math.min(10,Math.max(0,parseInt(p.value,10)||0)); p.value=pv;
     if(pv<=0){ c.value=0; c.disabled=true; }
     else { if((+c.value||0)<=0) c.value=def.count; c.disabled=false; }
-    syncLockedSingle();
+    syncLockedSingle(); renderQTypes();
   }));
-  bar.querySelectorAll(".sec-count").forEach(c=>c.addEventListener("change",()=>{ syncLockedSingle(); }));
+  bar.querySelectorAll(".sec-count").forEach(c=>c.addEventListener("change",()=>{ syncLockedSingle(); renderQTypes(); }));
   syncLockedSingle(); // 板块重建后，刷新锁定的单选题数量为当前板块总数
+  renderQTypes(); // 板块篇数/题量变化后，同步题型区底部合计
 }
 // 四六级锁定的单选题数量框，随板块篇数/题量同步为板块总题数
 function syncLockedSingle(){
-  const lv=curLevel();
-  if(!(lv.sections&&lv.sections.length)) return;
-  const num=document.querySelector('.qtype-num[data-t="single"]');
-  if(num) num.value=sectionTotalCount();
+  // 板块单选题量由真题板块区展示，普通区不再设 single 数量框；合计由 refreshTotal 汇总
+  return;
 }
 // 随机洗牌（贴多篇时随机抽取设定篇数）
 function shuffle(arr){
@@ -441,7 +545,7 @@ function shuffle(arr){
   for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
-function onLevelChange(){ fullSet=false; updateLevelTitle(); renderQTypes(); renderSections(); }
+function onLevelChange(){ fullSet=false; initTypeConfig(curLevel()); updateLevelTitle(); renderSections(); renderQTypes(); }
 
 /* ================= 状态与历史记录 ================= */
 const INTRO_NOTE="　　在此粘贴听力素材原文，或将 .txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。\n　　AI 辅助听力训练系统 AI-Assisted Listening Training System（AALTS）是面向全球跨文化听力学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型生成贴合水平的听力材料与题目，先盲听作答，提交后再对照听力稿、译文与解析复盘，帮助循序渐进提升听力理解能力。";
@@ -565,50 +669,55 @@ async function generateMaterial(){
   const hasSec=secs.length>0;
   const N=sectionTotalParts();    // 板块目标篇数
   const T=sectionTotalCount();    // 板块目标题数
-  const basePer=totalQ();
   const dist=typeDist();
-  if(hasSec? T<=0 : basePer<=0){
-    setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return;
+  const total=totalQ();
+  if(hasSec? T<=0 : total<=0){
+    setStatus("请至少勾选一种题型并设置篇数。","err"); return;
   }
+  // 篇目序列：板块难度先按板块均分篇展开，再把普通勾选的其他题型按篇追加；每篇归属对应题型
+  const plans=[];
+  if(hasSec){ active.forEach(sec=>{ sec.planCounts.forEach(q=>plans.push({sec,type:sec.key,targetQ:q})); }); }
+  dist.forEach(d=>{
+    if(fixedPerOf(lv,d.type)==="sec") return; // 板块题型已在上方展开
+    for(let k=0;k<d.passages;k++) plans.push({sec:null,type:d.type,targetQ:d.per});
+  });
+  const targetP=plans.length;
+  if(!hasSec && targetP>MAX_PASSAGES){ setStatus(`⚠ 总篇数不能超过 ${MAX_PASSAGES} 篇，当前 ${targetP} 篇。`,"err"); return; }
   // 确定最终篇目：贴得多随机抽设定篇数；贴得少保留用户篇 + AI 补齐到设定篇数；未载入全部由 AI 原创
   let working=raw.slice();
   let fillCount=0;
-  if(hasSec && N>0){
-    if(working.length>N) working=shuffle(working).slice(0,N);
-    else if(working.length<N) fillCount=N-working.length;
+  if(targetP>0){
+    if(working.length>targetP) working=shuffle(working).slice(0,targetP);
+    else if(working.length<targetP) fillCount=targetP-working.length;
   }else if(working.length===0){
-    fillCount=1; // 无板块难度且未贴素材：由 AI 原创一篇材料
+    fillCount=1;
   }
   const items=working.map(p=>({title:p.title,text:p.text,fill:false}));
   for(let k=0;k<fillCount;k++) items.push({title:"",text:"",fill:true});
   passages=items.map(x=>({title:x.title,text:x.text}));
   const P=items.length;
-  const expectTotal=hasSec?T:basePer*Math.max(P,1);
+  const expectTotal=hasSec?T:total;
   setStatus("CreativeLearner 正在为你准备听力材料，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
       ? "听力稿台词 segment.text 与题干 q、选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
       : "听力稿台词 segment.text、题干 q、选项 options 与解析 explain 均使用中文。";
-    // 有真题板块时，题量以板块每篇题数为准，大类只报题型名，避免两套题量冲突
-    const distAsk=hasSec
-      ? dist.map(x=>QTYPE_META[x.type].label).join("、")
-      : dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
     const paceNote=(lv.wpm||lv.duration)?`语速 ${lv.wpm||""}，整套 ${lv.duration||""}；录音只播放一遍，卷面给出题干与选项。`:"";
     let allSegs=[], allQuiz=[], directions="";
 
-    // 板块展开为篇目序列：每个启用板块按其均分篇题数重复，第 i 篇归属对应板块（不再轮分打乱归属）
-    const plans=[]; active.forEach(sec=>{ sec.planCounts.forEach(q=>plans.push({sec,targetQ:q})); });
     // 单篇命题请求：独立容错，失败篇返回空段/空题，不中断整套
     const buildOne=(i)=>{
-      const plan=hasSec?plans[i%plans.length]:null;
+      const plan=plans[i%plans.length];
       const sec=plan?plan.sec:null;
-      const per=plan?plan.targetQ:basePer;
+      const typeName=sec?"":(QTYPE_META[plan.type]?QTYPE_META[plan.type].label:"");
+      const per=plan?plan.targetQ:1;
       const it=items[i];
       const passBlock=it.fill?"（无参考素材，请按难度原创生成）":it.text;
       const secNote=sec?`本材料按真题板块「${sec.label}」命题（每题 ${sec.score} 分）；`:"";
+      const ask=`${typeName}（本篇须出 ${per} 道，不得少出）`;
       return callAI([
         {role:"system",content:MATERIAL_SYSTEM},
-        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${secNote}请只为这一篇生成听力稿与题目：${distAsk}（本篇须出 ${per} 道，不得少出）；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
+        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${secNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
       ],1600).then(content=>{
         const data=extractJson(content);
         return {
@@ -1911,8 +2020,8 @@ function loadDocFile(f){
 
 $("article").placeholder=INTRO_NOTE;
 updateLevelTitle();
-renderQTypes();
 renderSections();
+renderQTypes();
 renderHistory();
 </script>
 </body>
