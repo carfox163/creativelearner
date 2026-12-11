@@ -228,7 +228,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.63</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.64</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -791,7 +791,7 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     const ask=`${QTYPE_META[d.type].label} ${target} 道（必须输出恰好 ${target} 道独立题目，每题对应一个空/一个段落，不得合并、不得少于目标数量）`;
     const bankNote=passage.words&&passage.words.length
       ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库，ans 为正确词下标（0 起）。`
-      : (d.type==="matching" ? "本篇为段落匹配，options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
+      : (d.type==="matching" ? "本篇为段落匹配，题干为对应某段落的陈述性信息/观点句（不要写成疑问句），options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
     let got=[]; let round=0;
     while(got.length<target && round<2){
       round++;
@@ -1372,7 +1372,7 @@ const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成�
 - careful 仔细阅读单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
 - banked 选词填空：options 为给定的 15 个备选词（不得增删改写、不得重复），ans 为正确词下标（0 起）；题干 q 必须保留该空所在句中的 ___ 空格，不要把答案词填进空里。
-- matching 段落匹配：options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
+- matching 段落匹配：题干 q 为对应某一段落的陈述性信息或观点句（不要写成 "What / Why / According to…" 式疑问句）；options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
 - short 简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
 - summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的摘要（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
 - conclude 总结：options 留空数组 []，ans 写一段归纳全文结论、收获与启示的总结（英文 100–150 词 / 中文 120–180 字），侧重结论推断与个人收获，区别于概括段意的摘要；explain 列出必须覆盖的结论要点。
