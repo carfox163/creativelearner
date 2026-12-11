@@ -235,7 +235,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.69</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.70</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -647,6 +647,24 @@ async function runPipeline(){
   finalizeQuiz(failed);
 }
 
+/* 提取段落匹配材料的标号段落（A. B. C.…），返回去重后的字母数组 */
+function matchingLabels(text){
+  const labels=[];
+  String(text||"").split(/\n+/).forEach(line=>{
+    const m=line.match(/^\s*([A-P])\s*[.、．:：-]/);
+    if(m&&!labels.includes(m[1])) labels.push(m[1]);
+  });
+  return labels;
+}
+/* 材料可用性校验：空文 / 选词无空位 / 匹配无标号段视为不可用，避免凭空出题 */
+function materialUsable(pl,p){
+  const t=(p&&p.text)||"";
+  if(!t.trim()) return false;
+  const types=(pl.dist||[]).map(d=>d.type);
+  if(types.includes("banked")) return countBlanks(normalizeBlanks(t))>=1 && (p.words||[]).length>=1;
+  if(types.includes("matching")) return matchingLabels(t).length>=3;
+  return true;
+}
 async function processPassage(i){
   const lv=curLevel(), pl=plan[i];
   if(!passages[i]||!passages[i].text){
@@ -655,8 +673,17 @@ async function processPassage(i){
   }else if(passages.length===1){
     await normalizeTypedSingle(lv); // 粘贴单篇：按语言/字数按需改写
   }
+  // 材料不可用时先重新生成一次；仍不可用则跳过该篇，不凭空出题
+  if(!materialUsable(pl,passages[i])){
+    const made=await genPassage(lv,pl,i);
+    if(made&&made.text) passages[i]=made;
+  }
   normalizedArticle=passages.map(p=>p&&p.text||"").join("\n\n");
   appendPassageBlock(i);
+  if(!materialUsable(pl,passages[i])){
+    setStatus(`⚠ 第 ${i+1} 篇（${pl.label}）材料未就绪，已跳过该篇出题，可重置后重试。`,"err");
+    return;
+  }
   setStatus(`正在为第 ${i+1}/${plan.length} 篇（${pl.label}）出题…`,"info");
   const quiz=await buildQuizForPassage(lv,pl,passages[i],i);
   quiz.forEach(q=>{q.pi=i; aiQuiz.push(q);});
@@ -773,6 +800,8 @@ async function genBanked(lv,topic){
 4. 不得在正文给出答案词原形。`;
   let d=null, tries=0, text="", words=[], best=null;
   const blankOf=t=>countBlanks(normalizeBlanks(t||""));
+  // 评分：空位越接近 10 越优先，其次词库越长越好；分越小越优
+  const score=(t,w)=>Math.abs(blankOf(t)-10)*1000 - w.length;
   while(tries<3){
     tries++;
     try{
@@ -780,9 +809,9 @@ async function genBanked(lv,topic){
       d=extractJson(c);
       const t=normalizeBlanks((d&&d.text)||"");
       const w=parseBankWords(d&&d.words);
-      if(!best||blankOf(t)>blankOf(best.text)) best={text:t,words:w};
-      // 空位 ≥10、词库 ≥10、字数达标才采用
-      if(countBlanks(t)>=10 && w.length>=10 && wordCount(t)>=bankMin){ text=t; words=w; break; }
+      if(!best||score(t,w)<score(best.text,best.words)) best={text:t,words:w};
+      // 恰好 10 空、词库 ≥15、字数达标才采用
+      if(blankOf(t)===10 && w.length>=15 && wordCount(t)>=bankMin){ text=t; words=w; break; }
       text=t; words=w;
     }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
   }
@@ -805,12 +834,17 @@ async function genMatching(lv,topic){
   const range=is6?"约 1200 词":"约 1000 词";
   const maxW=is6?1500:1300;
   const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行、约 80–120 词，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。正文按正常英文大小写书写，除句首和专有名词外不要大写，严禁把整段全部写成大写字母。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
+  let cleaned="", tries=0;
   try{
-    const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
-    let cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
-    if(wordCount(cleaned)>maxW){
-      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`压缩到 ${range}，保留 12–15 个标号段落、每段简短，保持原意：\n${cleaned}`}],1600,{forceJson:false});
-      const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) cleaned=normalizeMatchCaps(c2);
+    while(tries<2){
+      tries++;
+      const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
+      cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
+      if(wordCount(cleaned)>maxW){
+        const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`压缩到 ${range}，保留 12–15 个标号段落、每段简短，保持原意：\n${cleaned}`}],1600,{forceJson:false});
+        const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) cleaned=normalizeMatchCaps(c2);
+      }
+      if(matchingLabels(cleaned).length>=6) break;
     }
     return {title:"",text:cleaned};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
@@ -828,6 +862,8 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     const bankNote=passage.words&&passage.words.length
       ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库全量词，ans 为正确词下标（0 起）；每题只对应文中一个空，题干只保留一个 ___，不得一句两空；题目按空位在短文中出现的先后顺序排列。`
       : (d.type==="matching" ? "本篇为段落匹配，题干为对应某段落的陈述性信息/观点句（不要写成疑问句），options 必须覆盖原文全部段落标号（A、B、C……直到最后一段），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
+    // 选词题题干必须保留 ___ 空位；无空位的题目视为无效剔除
+    const valid=q=>!(q.type==="banked"&&!/_{3,}/.test(q.q||""));
     let got=[]; let round=0;
     while(got.length<target && round<2){
       round++;
@@ -836,26 +872,19 @@ async function buildQuizForPassage(lv,pl,passage,pi){
         {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要 / 总结）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
       ],1600);
       const data=extractJson(content);
-      got=got.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))));
+      const fresh=sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))).filter(valid);
+      got=got.concat(fresh);
     }
     all=all.concat(got.slice(0,target));
   }
   /* 选项兜底：选词强制全量词库；匹配覆盖材料全部段落标号；ans 越界钳制 */
-  const matchLabels=()=>{
-    const labels=[];
-    String(passage.text||"").split(/\n+/).forEach(line=>{
-      const m=line.match(/^\s*([A-P])\s*[.、．:：-]/);
-      if(m&&!labels.includes(m[1])) labels.push(m[1]);
-    });
-    return labels;
-  };
   all.forEach(q=>{
     if(q.type==="banked"&&passage.words&&passage.words.length){
       q.options=passage.words.slice();
       if(q.ans==null||q.ans<0||q.ans>=q.options.length) q.ans=0;
     }
     if(q.type==="matching"){
-      const labels=matchLabels();
+      const labels=matchingLabels(passage.text);
       if(labels.length){
         const opts=labels.slice();
         (q.options||[]).forEach(o=>{ const L=String(o).trim().replace(/[.、．:：-]/g,""); if(L&&opts.indexOf(L)<0) opts.push(L); });
