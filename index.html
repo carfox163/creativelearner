@@ -59,6 +59,9 @@
 
   .foot{margin-top:40px;text-align:center;color:var(--sub);font-size:12px;line-height:1.8}
   .foot .ai-setup{color:var(--brand);cursor:pointer;text-decoration:underline;background:none;border:none;font-size:12px}
+  .foot .foot-gap{display:inline-block;width:1.2em}
+  .foot #curModelLabel{color:var(--sub)}
+  .foot .jinbang-link{font-size:12px;color:var(--sub);text-decoration:underline}
   .ai-mask{position:fixed;inset:0;background:rgba(20,40,48,.5);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
   .ai-modal{background:#fff;border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:360px;padding:22px}
   .ai-modal h3{font-size:16px;font-weight:800;margin-bottom:6px}
@@ -265,7 +268,11 @@
 
 <div class="foot">
   CreativeLearner 外语研学空间<br>
-  <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型设置</button>
+  <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
+  <span class="foot-gap"></span>
+  <span id="curModelLabel">当前大模型：硅基GLM</span>
+  <span class="foot-gap"></span>
+  <button class="ai-setup jinbang-link" id="jinbangBtn" type="button">金考帮</button>
 </div>
 
 <div class="ai-mask" id="aiMask">
@@ -291,11 +298,24 @@
     </div>
   </div>
 </div>
+
+<div class="ai-mask" id="jpMask">
+  <div class="ai-modal" role="dialog" aria-label="金考帮访问验证">
+    <h3>🔒 金考帮 · 访问验证</h3>
+    <div class="tip">请输入口令以查看金考系统使用帮助手册。</div>
+    <input type="text" id="jpPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <div class="err" id="jpErr"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="jpCancel">取消</button>
+      <button class="btn btn-primary" type="button" id="jpOk">进入</button>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
-  var NAMES={siliconflow:"硅基 GLM-4-9B",zhipu:"智谱 glm-4-plus"};
+  var SHORT={siliconflow:"硅基GLM",zhipu:"智谱GLM"};
   function getEngine(){try{var v=localStorage.getItem(LS_ENGINE);return (v==="siliconflow"||v==="zhipu")?v:"siliconflow"}catch(e){return"siliconflow"}}
   function setEngine(v){try{localStorage.setItem(LS_ENGINE,v)}catch(e){}}
 
@@ -305,7 +325,12 @@
   var pwdInput=document.getElementById("aiPwd");
   var pwdErr=document.getElementById("aiPwdErr");
 
-  function refreshBtn(){var b=document.getElementById("aiSetupBtn");if(b){b.textContent="⚙ AI 模型："+NAMES[getEngine()];}}
+  function refreshBtn(){
+    var b=document.getElementById("aiSetupBtn");
+    if(b){b.textContent="⚙ AI 模型管理";}
+    var lbl=document.getElementById("curModelLabel");
+    if(lbl){lbl.textContent="当前大模型："+SHORT[getEngine()];}
+  }
 
   function open(){
     pwdStage.style.display="block";
@@ -339,6 +364,23 @@
   mask.addEventListener("click",function(e){if(e.target===mask){close();}});
   pwdInput.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("aiPwdOk").click();}});
   refreshBtn();
+
+  // ===== 金考帮口令弹窗（宽松匹配：忽略大小写/空格/标点，含 ilove 与 creativelearner 即可）=====
+  var jpMask=document.getElementById("jpMask");
+  var jpPwd=document.getElementById("jpPwd");
+  var jpErr=document.getElementById("jpErr");
+  function jpNormalize(s){return (s||"").toLowerCase().replace(/[^a-z]/g,"");}
+  function jpPass(s){var n=jpNormalize(s);return n.indexOf("ilove")>=0 && n.indexOf("creativelearner")>=0;}
+  function jpOpen(){jpPwd.value="";jpErr.textContent="";jpMask.style.display="flex";setTimeout(function(){jpPwd.focus();},50);}
+  function jpClose(){jpMask.style.display="none";}
+  document.getElementById("jinbangBtn").addEventListener("click",jpOpen);
+  document.getElementById("jpCancel").addEventListener("click",jpClose);
+  document.getElementById("jpOk").addEventListener("click",function(){
+    if(jpPass(jpPwd.value)){location.href="app/jinbang/";}
+    else{jpErr.textContent="口令不正确，请重试。";}
+  });
+  jpPwd.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("jpOk").click();}});
+  jpMask.addEventListener("click",function(e){if(e.target===jpMask){jpClose();}});
 })();
 </script>
 </body>

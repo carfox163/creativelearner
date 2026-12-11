@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金考帮 | CreativeLearner</title>
+<style>
+  :root{--bg:#f2f8f9;--card:#fff;--ink:#1d2b2e;--sub:#5c7074;--line:#dfecef;--brand:#1f7a8c;--brand-d:#135564;--warn:#d9534f;--shadow:0 2px 10px rgba(20,70,80,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:380px;padding:26px}
+  .card h3{font-size:17px;font-weight:800;margin-bottom:6px}
+  .card .tip{font-size:12.5px;color:var(--sub);margin-bottom:14px}
+  .card input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:10px;outline:none}
+  .card input[type=text]:focus{border-color:var(--brand)}
+  .err{color:var(--warn);font-size:12.5px;min-height:16px;margin-bottom:6px}
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+  .btn{border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .topbar{display:none;align-items:center;gap:10px;background:var(--brand-d);color:#fff;padding:8px 14px}
+  .topbar a{color:#fff;text-decoration:none;font-size:13px;opacity:.9}
+  .topbar a:hover{opacity:1}
+  .topbar .spacer{flex:1}
+  iframe{display:none;width:100%;height:calc(100vh - 42px);border:0}
+</style>
+</head>
+<body>
+
+<div class="center" id="gate">
+  <div class="card">
+    <h3>🔒 金考帮 · 访问验证</h3>
+    <div class="tip">请输入口令以查看金考系统使用帮助手册。</div>
+    <input type="text" id="jpPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <div class="err" id="jpErr"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="jpCancel">返回主页</button>
+      <button class="btn btn-primary" type="button" id="jpOk">进入</button>
+    </div>
+  </div>
+</div>
+
+<div class="topbar" id="topbar">
+  <a href="../../index.html">← 返回主页</a>
+  <span class="spacer"></span>
+  <a href="../../index.html">CreativeLearner</a>
+</div>
+<iframe id="helpFrame" title="金考系统使用帮助系统"></iframe>
+
+<script>
+(function(){
+  // 与本地加密构建脚本一致的解密参数（PBKDF2-SHA256 → AES-GCM-256）
+  var PHRASE = atob('Q3JlYXRpdmVMZWFybmVyIEkgbG92ZSB5b3U=');
+  var SALT   = atob('Q3JlYXRpdmVMZWFybmVyOjpqaW5iYW5nOjp2MTo6c2FsdA==');
+  var ITER   = 100000;
+  var ENC_URL = '../../assets/jinbang-help.enc';
+
+  var gate=document.getElementById('gate');
+  var pwd=document.getElementById('jpPwd');
+  var err=document.getElementById('jpErr');
+  var topbar=document.getElementById('topbar');
+  var frame=document.getElementById('helpFrame');
+
+  function normalize(s){return (s||'').toLowerCase().replace(/[^a-z]/g,'');}
+  function passCheck(s){
+    var n=normalize(s);
+    return n.indexOf('ilove')>=0 && n.indexOf('creativelearner')>=0;
+  }
+  function b64ToBytes(b){var bin=atob(b);var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++){u[i]=bin.charCodeAt(i);}return u;}
+
+  async function decrypt(){
+    var resp=await fetch(ENC_URL,{cache:'no-store'});
+    if(!resp.ok){throw new Error('help resource unavailable');}
+    var text=await resp.text();
+    var parts=text.split(':');
+    if(parts.length!==3){throw new Error('bad resource');}
+    var iv=b64ToBytes(parts[0]), tag=b64ToBytes(parts[1]), data=b64ToBytes(parts[2]);
+    var enc=new TextEncoder();
+    var baseKey=await crypto.subtle.importKey('raw',enc.encode(PHRASE),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:enc.encode(SALT),iterations:ITER,hash:'SHA-256'},
+      baseKey,{name:'AES-GCM',length:256},false,['decrypt']);
+    var ct=new Uint8Array(data.length+tag.length);
+    ct.set(data,0);ct.set(tag,data.length);
+    var plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128},key,ct);
+    return new TextDecoder('utf-8').decode(plain);
+  }
+
+  async function enter(){
+    if(!passCheck(pwd.value)){err.textContent='口令不正确，请重试。';return;}
+    err.textContent='';
+    try{
+      var html=await decrypt();
+      gate.style.display='none';
+      topbar.style.display='flex';
+      frame.style.display='block';
+      frame.srcdoc=html;
+    }catch(e){
+      err.textContent='解密失败，资源可能已损坏。';
+    }
+  }
+
+  document.getElementById('jpOk').addEventListener('click',enter);
+  document.getElementById('jpCancel').addEventListener('click',function(){location.href='../../index.html';});
+  pwd.addEventListener('keydown',function(e){if(e.key==='Enter'){enter();}});
+  setTimeout(function(){pwd.focus();},60);
+})();
+</script>
+</body>
+</html>
