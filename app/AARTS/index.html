@@ -745,7 +745,7 @@ function optLetter(i){ return OPT_LETTERS[i]||String(i+1); }
 
 /* 构造单题 DOM；gi 为全局题号（1 起） */
 function buildQuestionEl(q,gi){
-  const d=document.createElement("div"); d.className="ai-q";
+  const d=document.createElement("div"); d.className="ai-q"; d.dataset.aq=gi-1;
   const isSubj=SUBJECTIVE_TYPES.includes(q.type);
   let qbody="";
   if(isSubj){
@@ -811,7 +811,8 @@ function gradeQuiz(){
     opts.forEach(o=>o.classList.remove("correct","wrong"));
     const sel=aiAnswers[qi];
     let ex=$("explain"+qi);
-    if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (opts[0]?opts[0].parentNode:$("readingBody")).appendChild(ex); }
+    const qEl=document.querySelector(`.ai-q[data-aq="${qi}"]`);
+    if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (qEl||$("readingBody")).appendChild(ex); }
     if(SUBJECTIVE_TYPES.includes(q.type)){
       const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
       ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="mine-answer"><b>我的作答：</b><div class="mine-text">${esc(mine)}</div></div><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
@@ -1202,14 +1203,14 @@ function sanitizeQuiz(list){
     const isSubj=SUBJECTIVE_TYPES.includes(type);
     let ans;
     if(isSubj){
-      ans=String(q.ans==null?"":q.ans).trim();
+      ans=String(q.ans==null?"":q.ans).trim().replace(/^参考答案\s*[:：]\s*/,"");
     }else{
       let a=Array.isArray(q.ans)?q.ans[0]:q.ans; // 匹配题偶发返回数组，取首项兜底
       ans=Number.isInteger(a)?a:0;
       if(options.length&&(ans<0||ans>=options.length)) ans=0;
     }
     const score=QTYPE_META[type]?QTYPE_META[type].score:1;
-    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0, score };
+    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(解析|评分要点)\s*[:：]\s*/,""), pi:Number.isInteger(q.pi)?q.pi:0, score };
   }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
