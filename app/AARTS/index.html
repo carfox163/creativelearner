@@ -228,7 +228,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.64</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.65</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -718,12 +718,16 @@ function parseBankWords(raw){
   return out;
 }
 
-/* 段落正文大小写规范化：整段全大写时降为正常句首大写，避免 AI 输出整段大写 */
+/* 段落正文大小写规范化：整段全大写（含全大写词夹杂标题式大小写）时降为正常句首大写 */
 function lowerProper(s){
   s=String(s||"").trim(); if(!s) return "";
   const letters=s.replace(/[^A-Za-z]/g,"");
-  const upper=(letters.match(/[A-Z]/g)||[]).length;
-  if(letters.length && upper/letters.length>0.5){
+  const upperChars=(letters.match(/[A-Z]/g)||[]).length;
+  const charRatio=letters.length? upperChars/letters.length:0;
+  const words=s.split(/\s+/).filter(Boolean);
+  const upperWords=words.filter(w=>/^[A-Z][A-Z']+/.test(w.replace(/[^A-Za-z']/g,""))).length;
+  const wordRatio=words.length? upperWords/words.length:0;
+  if(letters.length && (charRatio>0.28 || wordRatio>0.3)){
     s=s.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g,(_,p,c)=>p+c.toUpperCase());
   }
   return s;
@@ -771,11 +775,17 @@ async function genBanked(lv,topic){
 
 /* 长篇阅读：12–15 段长文，段落以 A. / B. / C. …… 标号开头，供段落匹配 */
 async function genMatching(lv,topic){
-  const range=lv.id==="cet6"?"约 1200 词":"约 1000 词";
-  const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。正文按正常英文大小写书写，除句首和专有名词外不要大写，严禁把整段全部写成大写字母。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
+  const is6=lv.id==="cet6";
+  const range=is6?"约 1200 词":"约 1000 词";
+  const maxW=is6?1500:1300;
+  const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行、约 80–120 词，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。正文按正常英文大小写书写，除句首和专有名词外不要大写，严禁把整段全部写成大写字母。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
   try{
     const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
-    const cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
+    let cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
+    if(wordCount(cleaned)>maxW){
+      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`压缩到 ${range}，保留 12–15 个标号段落、每段简短，保持原意：\n${cleaned}`}],1600,{forceJson:false});
+      const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) cleaned=normalizeMatchCaps(c2);
+    }
     return {title:"",text:cleaned};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
 }
