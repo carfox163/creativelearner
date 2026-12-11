@@ -235,7 +235,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.68</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.69</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -771,18 +771,22 @@ async function genBanked(lv,topic){
 2. 10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分；每个空彼此独立，一句话内最多一个空，不得在同一句挖两个及以上空。
 3. words 必须是 JSON 数组，数组里每个元素只放一个单词（或一个固定搭配），共恰好 15 个、互不重复、词性多样；严禁把多个词用逗号连写后塞进同一个字符串元素；10 个为正确词，另 5 个为干扰词。
 4. 不得在正文给出答案词原形。`;
-  let d=null, tries=0, text="", words=[];
-  while(tries<2){
+  let d=null, tries=0, text="", words=[], best=null;
+  const blankOf=t=>countBlanks(normalizeBlanks(t||""));
+  while(tries<3){
     tries++;
     try{
       const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],1600);
       d=extractJson(c);
-      text=normalizeBlanks((d&&d.text)||"");
-      words=parseBankWords(d&&d.words);
+      const t=normalizeBlanks((d&&d.text)||"");
+      const w=parseBankWords(d&&d.words);
+      if(!best||blankOf(t)>blankOf(best.text)) best={text:t,words:w};
       // 空位 ≥10、词库 ≥10、字数达标才采用
-      if(countBlanks(text)>=10 && words.length>=10 && wordCount(text)>=bankMin) break;
+      if(countBlanks(t)>=10 && w.length>=10 && wordCount(t)>=bankMin){ text=t; words=w; break; }
+      text=t; words=w;
     }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
   }
+  if(best){ text=best.text; words=best.words; }
   // 超长压缩到选词难度字数范围（最多两轮，复查空位不被压掉）
   let comp=0;
   while(text&&wordCount(text)>bankMax&&comp<2){
