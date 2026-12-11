@@ -259,9 +259,9 @@ function recSection(type, scores){
   if(type==="style"){
     const prefer = scores.indexOf(Math.max(...scores));
     recs=[
-      {t:"背词与复习闭环",d:"把生词收入统一词库，按遗忘曲线自动推送复习。",link:"../01-词汇复习中心/index.html",ext:"https://creativelearners.netlify.app/"},
+      {t:"背词与复习闭环",d:"把生词收入统一词库，按遗忘曲线自动推送复习。",ext:"https://creativelearners.netlify.app/"},
       {t:"听写 / 跟读练习",d:"听觉型优先；跟读两遍、报序号、留书写间隔。",link:"",ext:"https://dctx.netlify.app/"},
-      {t:"听力精听与跟读",d:"逐句听写、对照原文、录音回放打磨发音。",link:"../03-听力精听跟读/index.html"},
+      {t:"听力精听与跟读",d:"逐句听写、对照原文、录音回放打磨发音。",ext:"https://dctx.netlify.app/"},
       {t:"精读互动课件",d:"视觉型配合图文；课文内嵌生词点读与长难句拆解。",link:"../04-精读互动课件/index.html"},
     ];
   } else {
@@ -269,7 +269,7 @@ function recSection(type, scores){
       {t:"跨文化专题阅读",d:"在英语书架中选人文素养、文化对比类群文阅读。",ext:"https://creativelearner.lanzn.com/b0hcyvoze"},
       {t:"跨文化能力正式测评",d:"使用完整版 ICCT 情境测试，生成五维报告与证书。",ext:"https://icct.netlify.app/"},
       {t:"精读与表达练习",d:"通过精读课件积累话题词汇，训练得体表达。",link:"../04-精读互动课件/index.html"},
-      {t:"听力输入积累",d:"精听真实语料，熟悉不同口音与表达习惯。",link:"../03-听力精听跟读/index.html"},
+      {t:"听力输入积累",d:"精听真实语料，熟悉不同口音与表达习惯。",ext:"https://dctx.netlify.app/"},
     ];
   }
   let h=`<div class="card"><h2 class="sec">📌 为你匹配的学习路径</h2><div class="rec-grid">`;

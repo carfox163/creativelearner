@@ -70,11 +70,8 @@ creativelearner-site/
 ├── netlify.toml                    # Netlify 部署配置（发布目录为根）
 ├── .gitignore
 └── app/
-    ├── 01-词汇复习中心/index.html
     ├── 02-测评闭环/index.html
-    ├── 03-听力精听跟读/index.html
     ├── 04-精读互动课件/index.html
-    ├── 05-考试题库自测/index.html
     ├── 06-音标语音练习/index.html
     ├── 07-链接备份台账/index.html
     ├── 08-需求选题看板/index.html
@@ -91,12 +88,11 @@ creativelearner-site/
     ├── 17-班级薄弱看板/index.html
     ├── 18-打卡成就徽章/index.html
     ├── 19-影视歌曲互动/index.html
-    ├── 20-跨文化情境模拟/index.html
     ├── 21-离线音频导出/index.html
     └── 22-词汇关系图谱/index.html
 ```
 
-共 24 个工具 / 模板页，分组见首页导航：词汇与复习、听力阅读精读、输出练习、题库与测评、备课教研互评、班级激励、趣味情境、资源管理与样板。
+首页分两组：**已上线 · 在线工具**（AALTS 听力、AARTS 阅读、单词挑战、听写跟读、ICCT 跨文化测评、学习风格自测、飞书研学资源目录，卡片直接跳转）与**在建 · 本地模板**（备课教研、班级看板、打卡激励、语料台账等后续完善项）。
 
 ## AI 解析代理（服务端函数）
 
