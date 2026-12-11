@@ -245,7 +245,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.57</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.58</div>
 
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
@@ -1530,6 +1530,8 @@ let speaking=false, paused=false;
 let rateMul=1; // 朗读倍速（0.8~1.2），由语速滑竿调节
 let activeKey=""; // 当前正在朗读的对象标识，用于区分“同一喇叭再点暂停”与“切换到其他喇叭”
 let _startTimer=null;
+let generation=0; // 打断代际：每次 stopSpeech 递增，使旧 utterance 的异步回调失效，避免污染新朗读
+let currentUtt=null; // 当前正在播放的 utterance 引用
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
 /* 朗读文本剥离行首角色标记（W:/M:/男:/女:/男声:/女声: 等），角色仅在文字稿显示，不读出 */
 function cleanSpeakText(text){
@@ -1556,6 +1558,7 @@ function seekToQuestion(qi){
   if(qIdx<0) return;
   if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
+  generation++; currentUtt=null;
   speakIdx=qIdx; speaking=false; paused=false;
   scheduleStart();
 }
@@ -1563,8 +1566,10 @@ function stopSpeech(){
   speakQueue=[];
   speakIdx=0;
   if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
+  generation++; // 让旧 utterance 的 onstart/onend/onerror 回调全部失效
+  currentUtt=null;
   if("speechSynthesis" in window) speechSynthesis.cancel();
-  speaking=false; paused=false;
+  speaking=false; paused=false; activeKey="";
   updateSpeakProgress();
 }
 /* 切换喇叭后稍候再发声，避开 cancel 异步清空同帧新 utterance 的竞态 */
@@ -1589,6 +1594,7 @@ function onRateChange(){
 function speakOne(text,lang,role,onend){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en";
+  const myGen=generation; // 记录本次代际，旧 utterance 回调据此失效
   const u=new SpeechSynthesisUtterance(text);
   let v=voiceFor(role,l);
   if(manualVoice && (manualVoice.lang||"").slice(0,2)===l) v=manualVoice;
@@ -1596,23 +1602,26 @@ function speakOne(text,lang,role,onend){
   const basePace=curLevel().pace||(l==="zh"?0.95:0.9);
   u.rate=+(basePace*rateMul).toFixed(3);
   u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
-  u.onstart=()=>{ speaking=true; paused=false; };
-  u.onend=()=>{ speaking=false; paused=false; if(onend) onend(); };
+  u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; };
+  u.onend=()=>{ if(myGen!==generation) return; speaking=false; paused=false; currentUtt=null; if(onend) onend(); };
   u.onerror=()=>{
-    // 语音未就绪 / 匹配失败：解绑语音，用默认语言兜底重试一次
+    if(myGen!==generation) return;
+    // 语音未就绪 / 匹配失败：保留已选音色，用默认语言兜底重试一次（避免男声跳成女声）
     speechSynthesis.cancel();
     const u2=new SpeechSynthesisUtterance(text);
-    u2.lang=l==="zh"?"zh-CN":"en-US";
+    if(v){ u2.voice=v; u2.lang=v.lang; } else { u2.lang=l==="zh"?"zh-CN":"en-US"; }
     u2.rate=u.rate; u2.pitch=u.pitch;
     u2.onstart=u.onstart;
     u2.onend=u.onend;
-    u2.onerror=()=>{ speaking=false; paused=false; if(onend) onend(); };
+    u2.onerror=()=>{ if(myGen!==generation) return; speaking=false; paused=false; currentUtt=null; if(onend) onend(); };
+    currentUtt=u2;
     speechSynthesis.speak(u2);
   };
+  currentUtt=u;
   speechSynthesis.speak(u);
 }
 function startQueue(){
-  if(speakIdx>=speakQueue.length){ activeKey=""; updateSpeakProgress(); return; }
+  if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; updateSpeakProgress(); return; }
   const it=speakQueue[speakIdx];
   updateSpeakProgress(it.kind,it.qi,aiQuiz.length);
   speakOne(it.text,it.lang,it.role,()=>{
