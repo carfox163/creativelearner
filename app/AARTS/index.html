@@ -64,7 +64,13 @@
   .passage-block{margin-bottom:24px}
   .passage-block:last-child{margin-bottom:0}
   .quiz-slot{margin-top:14px}
+  .slot-sec-title{font-size:15px;font-weight:800;color:var(--brand-d);border-left:3px solid var(--brand);padding-left:8px;margin:2px 0 10px}
   .quiz-slot-title{font-size:14px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px;margin:6px 0 10px}
+  .bank-words{margin-top:10px;padding:10px 12px;background:#fff7ef;border:1px dashed #f0d9b8;border-radius:10px;line-height:2}
+  .bank-word{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:#fff;border:1px solid #f0d9b8;border-radius:8px;font-size:13px;font-weight:600}
+  .bank-select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink);margin-top:6px}
+  .bank-select.correct{background:#e7f6ef;border-color:var(--good)}
+  .bank-select.wrong{background:#fdecec;border-color:var(--warn)}
   .explain{margin-top:8px;padding:10px 12px;background:#e3f1f3;border-radius:10px;font-size:13px;display:none}
   .explain.show{display:block}
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
@@ -93,7 +99,7 @@
     <div><div class="brand-title">AI辅助阅读训练系统</div><div class="brand-sub">AI-Assisted Reading Training System（AARTS）· By CreativeLearner</div></div>
     <a class="home-link" href="../../index.html">← 返回主页</a>
   </div>
-  <div class="edge-note">💡 若使用朗读功能，须使用 Microsoft Edge 浏览器。选择考试难度后载入参考文章（中英文皆可，留空视为让 CreativeLearner 为您生成），点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该考试难度的语言、字数与题型规则调教 / 生成文章并自动出题；题型含客观、主观题，提交后由 AI 评阅并给出结果。先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。成绩暂保存在本机，待后续部署 Supabase 后，为大家提供注册登录后的在线个人储存服务。</div>
+  <div class="edge-note">💡 若使用朗读功能，须使用 Microsoft Edge 浏览器。选择考试难度后载入参考文章（中英文皆可，留空视为让 CreativeLearner 为您生成），点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该考试难度的语言、字数与题型规则生成文章并自动出题；CET-4/6 可选「真题整套」（选词填空 / 段落匹配 / 仔细阅读，30 题 35 分），也可在 DIY 模式自由选择题型与题量。客观题自动判分，主观题由 AI 评阅；提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。登录后成绩同步保存到云端，未登录时暂存本机。</div>
 </div></header>
 
 <div class="wrap">
@@ -134,15 +140,15 @@
         </optgroup>
       </select>
     </div>
-    <div class="toolbar">
+    <div class="toolbar" id="passageRow">
       <label class="muted">篇数</label>
       <select id="passageNum" style="width:auto" onchange="onPassageNumChange()">
-        <option value="1" selected>1 篇</option>
-        <option value="2">2 篇</option>
+        <option value="1">1 篇</option>
+        <option value="2" selected>2 篇</option>
         <option value="3">3 篇</option>
         <option value="4">4 篇</option>
       </select>
-      <span class="muted" id="passageHint">每篇最多 5 小题</span>
+      <span class="muted" id="passageHint">每篇至少 1 题</span>
     </div>
     <div class="toolbar" id="qTypeBar" style="gap:10px;flex-wrap:wrap"></div>
     <div class="toolbar">
@@ -177,7 +183,7 @@
     </div>
 
     <div class="toolbar">
-      <button class="btn primary" onclick="gradeQuiz()">✅ 提交答案并判分</button>
+      <button class="btn primary" id="submitBtn" onclick="gradeQuiz()" disabled>✅ 提交答案并判分</button>
       <button class="btn" onclick="redoQuiz()">↩ 重做</button>
       <button class="btn" id="exportBtn" onclick="exportTxt()" disabled>⬇ 导出 TXT</button>
       <span class="muted" id="gradeResult"></span>
@@ -223,21 +229,38 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.56</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.57</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
-/* 题型元数据：single 单选 / tf 判断正误 / match 信息·标题匹配（客观）；short 简答 / summary 摘要（主观） */
+/* 题型元数据：objective 客观 / subjective 主观；score 为每题分值（主观题不计分，0） */
+/* 客观：single 通用单选 / tf 判断正误 / match 通用匹配 / banked 选词填空 / matching 段落匹配 / careful 仔细阅读单选 */
 const QTYPE_META={
-  single:{label:"单选题",desc:"四选一客观题",kind:"objective"},
-  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective"},
-  match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配",kind:"objective"},
-  short:{label:"简答",desc:"按要点作答，AI 批阅",kind:"subjective"},
-  summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅",kind:"subjective"}
+  single:{label:"单选题",desc:"四选一客观题",kind:"objective",score:1},
+  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective",score:1},
+  match:{label:"匹配题",desc:"信息匹配 / 标题匹配（DIY）",kind:"objective",score:1},
+  banked:{label:"词汇理解·选词填空",desc:"短文挖空，15 个备选词选词补全",kind:"objective",score:0.5},
+  matching:{label:"长篇阅读·段落匹配",desc:"题干信息匹配原文段落",kind:"objective",score:1},
+  careful:{label:"仔细阅读·单选",desc:"四选一，深度理解细节/主旨/推理",kind:"objective",score:2},
+  short:{label:"简答",desc:"按要点作答，AI 批阅",kind:"subjective",score:0},
+  summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅",kind:"subjective",score:0}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
+
+/* CET-4 / CET-6 整套真题阅读计划：三段式，合计 30 题 / 35 分 / 限时 40 分钟；四级六级框架一致，仅篇幅与难度不同 */
+const FULLSET_PLAN=[
+  {type:"banked",   label:"词汇理解（选词填空）",   passages:1, per:10, score:0.5,
+    range:"选词短文：四级 200–250 词，六级 250–300 词（三类题型中篇幅最短）"},
+  {type:"matching", label:"长篇阅读（段落匹配）",   passages:1, per:10, score:1,
+    range:"长篇文章：四级约 1000 词，六级约 1200 词，通常 12–15 段；考定位不考精读"},
+  {type:"careful",  label:"仔细阅读（单项选择）",   passages:2, per:5,  score:2,
+    range:"两篇选择短文：四级每篇 300–350 词，六级每篇 400–450 词；单题分值最高"}
+];
+const FULLSET_TOTAL_Q=FULLSET_PLAN.reduce((s,p)=>s+p.passages*p.per,0);
+const FULLSET_TOTAL_SCORE=FULLSET_PLAN.reduce((s,p)=>s+p.passages*p.per*p.score,0);
+const FULLSET_MINUTES=40;
 const LEVELS={
   hsk4:{id:"hsk4",lang:"zh",qLang:"zh",name:"HSK4 汉语",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
     brief:"词汇严格限定在 HSK4 大纲 1200 常用词范围内；以短句为主，单篇最多仅允许 2 个基础复句；不出现生僻字与复杂文化典故；题型以细节定位、关键信息提取为主。"},
@@ -261,10 +284,10 @@ const LEVELS={
     brief:"词汇限定在中考 1500–1600 大纲词范围内，仅允许 1–2 个标注中文释义的超纲词；以简单句、基础并列句为主；题型为细节判断类。"},
   gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
     brief:"以高考 3500 大纲词为核心，可适当加入熟词僻义与派生词；包含少量基础定语、状语从句；题型覆盖主旨概括、简单推理。"},
-  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"320–400 词",min:320,max:400,unit:"词",qTypes:["single"],defaults:{single:5,tf:0,match:0,short:0,summary:0},
-    brief:"多含四级核心词与常用词组；题材扩展到科普说明文、新闻报道、议论文等；长难句占比约 20%；题型考察信息定位细节题、推理题及段落主旨归纳。"},
-  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"380–460 词",min:380,max:460,unit:"词",qTypes:["single","match"],defaults:{single:5,tf:0,match:0,short:0,summary:0},
-    brief:"覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句占比约 35%；题型考察态度判断、推理题、跨段信息整合。仔细阅读每篇 5 道单选（对齐真题）。"},
+  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"300–350 词/篇",min:300,max:350,unit:"词",qTypes:["careful","single","tf","match","banked","matching"],defaults:{careful:10,single:0,tf:0,match:0,banked:0,matching:0,short:0,summary:0},
+    brief:"四级阅读：核心词与常用词组，题材含科普说明文、新闻报道、议论文；长难句约 20%。真题三段式篇幅——选词填空短文 200–250 词；长篇匹配约 1000 词、12–15 段；仔细阅读每篇 300–350 词。题型考察信息定位细节、推理与段落主旨归纳。CET 阅读题均为客观选择题。"},
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"400–450 词/篇",min:400,max:450,unit:"词",qTypes:["careful","single","tf","match","banked","matching"],defaults:{careful:10,single:0,tf:0,match:0,banked:0,matching:0,short:0,summary:0},
+    brief:"六级阅读：覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句约 35%，文本更长、逻辑分析要求更高。真题三段式篇幅——选词填空短文 250–300 词；长篇匹配约 1200 词、12–15 段；仔细阅读每篇 400–450 词。题型考察态度判断、推理与跨段信息整合。CET 阅读题均为客观选择题。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
     brief:"以考研核心词为主，重点考察熟词僻义；允许少量无注释的超纲派生词；大量出现从句嵌套、插入语类长难句；以科学说明文、议论文为主；配套覆盖深层逻辑推理、干扰选项辨析。"},
   tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",qTypes:["single","match","tf"],defaults:{single:3,tf:1,match:1,short:0,summary:0},
@@ -278,22 +301,38 @@ const LEVELS={
 };
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 
-/* ---- 题型勾选 + 总题量：篇数决定总题量区间，系统按篇均分、每篇 1–5 题 ---- */
+/* ---- 整套 / DIY 两种模式：整套仅 CET-4 / CET-6 可用 ---- */
+let fullSet=false;
+function isCet(){ return ["cet4","cet6"].includes(curLevel().id); }
+function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,banked:0,matching:0,careful:0,short:0,summary:0}, lv.defaults||{}); }
+
 /* 篇数 P → 总题量区间：1篇1-5、2篇6-10、3篇11-15、4篇16-20；单篇约束 1-5 题 */
 function qRange(P){
   const lo=[1,6,11,16][P-1]||1;
   const hi=[5,10,15,20][P-1]||5;
   return {lo,hi};
 }
-function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,short:0,summary:0}, lv.defaults||{}); }
+
 function renderQTypes(){
   const lv=curLevel(), bar=$("qTypeBar");
   if(!bar) return;
+  const cet=isCet();
+  const head = cet
+    ? `<label class="qtype-item" style="border-color:var(--brand)"><input type="checkbox" id="fullSetCb" ${fullSet?"checked":""}> <span class="qt-name">真题整套（${FULLSET_TOTAL_Q} 题 / ${FULLSET_TOTAL_SCORE} 分 / ${FULLSET_MINUTES} 分钟）</span></label>`
+    : "";
+  const passRow=$("passageRow"); if(passRow) passRow.style.display = fullSet?"none":"";
+
+  if(fullSet){
+    bar.innerHTML = head + `<span class="muted" style="margin-left:10px">${FULLSET_PLAN.map(p=>`${p.label} ${p.passages} 篇×${p.per} 题`).join("；")}，合计 ${FULLSET_TOTAL_Q} 题 / ${FULLSET_TOTAL_SCORE} 分；限时 ${FULLSET_MINUTES} 分钟（仅计时，不强制交卷）。</span>`;
+    const cb=$("fullSetCb"); if(cb) cb.addEventListener("change",()=>{ fullSet=cb.checked; renderQTypes(); });
+    return;
+  }
+
   const P=nPassages(), {lo,hi}=qRange(P);
   const d=defaultsOf(lv);
   const defQ=Math.min(hi,Math.max(lo,Object.keys(d).reduce((s,t)=>s+(d[t]||0),0)||lo));
   const checked=Object.keys(QTYPE_META).filter(t=>d[t]>0);
-  bar.innerHTML='<span class="muted">题型：</span>'+Object.keys(QTYPE_META).map(t=>{
+  bar.innerHTML = head + '<span class="muted">题型：</span>'+Object.keys(QTYPE_META).map(t=>{
     const on=checked.includes(t), kind=QTYPE_META[t].kind;
     return `<label class="qtype-item ${kind}" title="${QTYPE_META[t].desc}">
       <input type="checkbox" class="qtype-cb" value="${t}" ${on?"checked":""}>
@@ -302,15 +341,16 @@ function renderQTypes(){
   }).join("")+
   `<span class="muted" style="margin-left:10px">总题量</span>
    <input type="number" id="quizTotal" class="qtype-num" value="${defQ}" min="${lo}" max="${hi}" style="width:84px">
-   <span class="muted">（${lo}–${hi} 题，每篇 1–5 题）</span>`;
+   <span class="muted">（${lo}–${hi} 题，每篇至少 1 题）</span>`;
   bar.querySelectorAll(".qtype-cb").forEach(cb=>cb.addEventListener("change",()=>{
     if(!selectedQTypes().length){ cb.checked=true; } // 至少保留一种题型
   }));
+  const cb=$("fullSetCb"); if(cb) cb.addEventListener("change",()=>{ fullSet=cb.checked; renderQTypes(); });
 }
 function selectedQTypes(){
   const boxes=Array.from(document.querySelectorAll(".qtype-cb"));
   const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]);
-  return picked.length?picked:["single"];
+  return picked.length?picked:["careful"];
 }
 function totalQ(){
   const inp=$("quizTotal"); if(!inp) return 0;
@@ -318,24 +358,47 @@ function totalQ(){
   const v=parseInt(inp.value,10);
   return isNaN(v)?lo:Math.min(Math.max(v,lo),hi);
 }
-/* 总题量 Q 分到 P 篇：尽量均分，余数补到前几篇；每篇 1–5 */
+/* 总题量 Q 分到 P 篇：尽量均分，余数补到前几篇；每篇至少 1 题 */
 function distribute(P,Q){
   const base=Math.floor(Q/P), rem=Q%P;
-  return Array.from({length:P},(_,i)=>base+(i<rem?1:0));
+  return Array.from({length:P},(_,i)=>Math.max(1,base+(i<rem?1:0)));
 }
 /* 单篇 q 题分到所选题型：均分，余数补到前几类 */
 function typeSplit(q,types){
   const k=types.length; if(!k) return [];
   const base=Math.floor(q/k), rem=q%k;
-  return types.map((t,i)=>({type:t,count:base+(i<rem?1:0)}));
+  return types.map((t,i)=>({type:t,count:Math.max(1,base+(i<rem?1:0))}));
 }
 function typeDist(){ return typeSplit(totalQ(),selectedQTypes()); }
-function onLevelChange(){ updateLevelTitle(); renderQTypes(); }
+function onLevelChange(){ if(!isCet()) fullSet=false; updateLevelTitle(); renderQTypes(); }
 function nPassages(){
   const v=parseInt($("passageNum").value,10);
   return isNaN(v)?1:Math.min(Math.max(v,1),4);
 }
 function onPassageNumChange(){ renderQTypes(); }
+
+/* 整套 / DIY 统一规划：返回篇数组 plan，每项 {pi,type,label,count,score,dist:[{type,count}],topic} */
+function buildPlan(){
+  const plan=[];
+  if(fullSet){
+    let pi=0;
+    FULLSET_PLAN.forEach(sec=>{
+      for(let k=0;k<sec.passages;k++){
+        plan.push({pi,type:sec.type,label:sec.label,count:sec.per,score:sec.score,
+          dist:[{type:sec.type,count:sec.per}],topic:""});
+        pi++;
+      }
+    });
+    return plan;
+  }
+  const P=($("article").value.trim().length>0)?Math.max(passages.length,1):nPassages(), Q=totalQ(), perArr=distribute(P,Q), types=selectedQTypes();
+  for(let i=0;i<P;i++){
+    const t=types[i%types.length];   // 一篇固定一种题型：第 i 篇循环绑定所选题型
+    const dist=[{type:t,count:perArr[i]}];
+    plan.push({pi:i,type:t,label:QTYPE_META[t].label,count:perArr[i],score:QTYPE_META[t].score||1,dist,topic:""});
+  }
+  return plan;
+}
 
 /* 随机选题方向池：空输入原创时每次抽取不同主题，避免反复出同一批文章 */
 const TOPIC_POOL=["校园教育","科技与人工智能","环境与自然","健康与运动","文化传统","城市与交通","传媒与阅读","工作与职业","社会观察","艺术审美","旅行探索","家庭关系","科普知识","经济消费","心理成长","语言学习","志愿服务","未来生活","生活方式","影视娱乐"];
@@ -351,10 +414,13 @@ function pickTopics(n){
 const INTRO_NOTE="　　在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。留空时 AI 将按所选难度与设定篇数原创阅读材料（1–4 篇）。\n　　AI 辅助阅读训练系统 AI-Assisted Reading Training System（AARTS）是面向全球跨文化阅读学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型的文本处理能力，给学习者提供阅读方面的智能辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
 const LS="cl_reading_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
+let readyCount=0;          // 已就位的篇数（全部就位后才开放提交）
+let warn35=false, warn40=false;  // 整套 35/40 分钟语音提醒标志（防重复）
 let aiQuiz=[], aiAnswers=[], submitted=false;
 let paragraphsData=[], analysisData=[], vocabData=[];
 let normalizedArticle="";
 let passages=[];
+let plan=[];   // 当前套卷的逐篇规划（buildPlan 生成）
 try{
   results=JSON.parse(localStorage.getItem(LS))||[];
   if(!results.length){ const old=JSON.parse(localStorage.getItem("cl_reading_results_v1"))||[]; results=old; }
@@ -424,227 +490,194 @@ function splitPassages(raw){
   return out.filter(p=>p.text.trim());
 }
 
-function renderPassage(){
-  const lv=curLevel();
+/* ================= 逐篇渐进渲染：文章与题目逐篇就位，后台续生成不打断上方作答 ================= */
+function appendPassageBlock(pi){
   const body=$("readingBody");
-  if(!passages.length){ body.innerHTML='<p>CreativeLearner 正在按所选难度原创阅读材料，请稍候…</p>'; return; }
-  body.innerHTML=passages.map((p,i)=>{
-    const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
-    const paras=p.text.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
-    return `<div class="passage-block" data-pi="${i}">
-      <div class="passage">${title}${paras}</div>
-      <div class="quiz-slot" id="quizSlot-${i}"></div>
-    </div>`;
-  }).join("");
+  const pl=plan[pi]||{}, p=passages[pi]||{};
+  const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
+  const paras=String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
+  const words=(p.words&&p.words.length)?`<div class="bank-words"><span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
+  const secLabel=pl.label?`<div class="slot-sec-title">${esc(pl.label)}</div>`:"";
+  const block=document.createElement("div");
+  block.className="passage-block"; block.dataset.pi=pi;
+  block.innerHTML=`<div class="passage">${secLabel}${title}${paras}${words}</div>
+    <div class="quiz-slot" id="quizSlot-${pi}"></div>`;
+  body.appendChild(block);
+  const lv=curLevel();
   $("passageCount").textContent="全文"+lv.unit+"数："+wordCount(normalizedArticle)+"（建议 "+lv.range+"）";
 }
 function updateLevelTitle(){
   const lv=curLevel();
-  $("quizTitle").textContent=`📝 阅读理解训练（${lv.name} 难度）`;
+  $("quizTitle").textContent=`📝 阅读理解训练（${lv.name} 难度${fullSet?" · 整套":""}）`;
   $("passageTts").textContent = lv.lang==="en"?"🔊 朗读全文（英文 · Ryan）":"🔊 朗读全文（中文 · Yunyang）";
   $("compareTitle").textContent = lv.lang==="en"?"📖 逐段英汉对照":"📖 逐段原文与通俗释义对照";
   $("wordCount").textContent=`本文字数：${countLen($("article").value)}（建议 ${lv.range}）`;
 }
 
-/* ================= 流程：开始阅读 → 重置状态 → 计时 → 按难度调教文章 → 出题 ================= */
+/* ================= 流程：开始阅读 → 重置 → 逐篇后台流水线生成 → 整套统一提交 ================= */
 async function startReading(){
-  let article=$("article").value.trim();
   const lv=curLevel();
-  // 开始即彻底重置全部状态与复盘卡片，避免上一次残留导致「第二次刷新才正常」
+  const article=$("article").value.trim();
   submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
+  readyCount=0; warn35=false; warn40=false;
   passages=splitPassages(article);
-  const typed=article.length>0;
-  const targetN=typed?Math.max(passages.length,1):nPassages();
+  plan=buildPlan();
   normalizedArticle=passages.map(p=>p.text).join("\n\n");
   clearInterval(timerInt); elapsedSec=0;
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
+  $("submitBtn").disabled=true;
+  setStatus("材料生成中，请稍候…","info");
   $("readingBody").innerHTML="";
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
   $("drillCard").style.display="";
-  renderPassage();
   updateLevelTitle();
   startTime=Date.now();
-  timerInt=setInterval(()=>{elapsedSec=Math.floor((Date.now()-startTime)/1000);$("timer").textContent="用时 "+elapsedSec+" 秒"},1000);
-  await normalizeArticle(targetN);
-  fetchAI();
+  timerInt=setInterval(()=>{
+    elapsedSec=Math.floor((Date.now()-startTime)/1000);
+    $("timer").textContent="用时 "+elapsedSec+" 秒";
+    if(fullSet){
+      const at35=(FULLSET_MINUTES-5)*60, at40=FULLSET_MINUTES*60;
+      if(elapsedSec>=at35&&!warn35){ warn35=true; speakOne(`英语四六级阅读考试时间为${FULLSET_MINUTES}分钟，现在已${FULLSET_MINUTES-5}分钟，还剩5分钟。`,"zh","男声"); }
+      if(elapsedSec>=at40&&!warn40){ warn40=true; speakOne("阅读考试时间到，请考生交卷。","zh","男声"); }
+    }
+  },1000);
+  await runPipeline();
 }
 
-/* 文章预处理：粘贴多篇保留原文；空输入按所选篇数随机原创；粘贴单篇按语言/字数按需改写 */
-async function normalizeArticle(targetN){
-  const lv=curLevel();
-  if(passages.length>1) return; // 多篇分别保留原文，不合并改写
-  let article=normalizedArticle || $("article").value.trim();
-  const empty=!article;
-
-  if(empty){
-    // AI 原创：按目标篇数生成，题材每次随机抽取、各篇彼此不同
-    const made=await generateOriginalPassages(lv, Math.max(targetN||1,1));
-    if(made&&made.length){
-      passages=made;
-      normalizedArticle=made.map(p=>p.text).join("\n\n");
-      renderPassage();
-    }
-    return;
+/* 逐篇串行流水线：第 i 篇文章→题目就位后，再后台续生成下一篇；上方已就位内容不被重绘 */
+async function runPipeline(){
+  let failed=0;
+  for(let i=0;i<plan.length;i++){
+    try{ await processPassage(i); }
+    catch(e){ failed++; setStatus("⚠ 第 "+(i+1)+" 篇生成失败："+e.message,"err"); }
   }
+  finalizeQuiz(failed);
+}
 
+async function processPassage(i){
+  const lv=curLevel(), pl=plan[i];
+  if(!passages[i]||!passages[i].text){
+    const made=await genPassage(lv,pl,i);
+    passages[i]=made||{title:"",text:""};
+  }else if(passages.length===1){
+    await normalizeTypedSingle(lv); // 粘贴单篇：按语言/字数按需改写
+  }
+  normalizedArticle=passages.map(p=>p&&p.text||"").join("\n\n");
+  appendPassageBlock(i);
+  setStatus(`正在为第 ${i+1}/${plan.length} 篇（${pl.label}）出题…`,"info");
+  const quiz=await buildQuizForPassage(lv,pl,passages[i],i);
+  quiz.forEach(q=>{q.pi=i; aiQuiz.push(q);});
+  renderQuizSlot(i);
+  readyCount++;
+}
+
+/* 文章生成：粘贴材料保留原文；空输入按板块类型原创（选词填空 / 长篇匹配 / 普通短文） */
+async function genPassage(lv,pl,i){
+  const topic=pickTopics(1)[0];
+  if(pl.type==="banked") return genBanked(lv,topic);
+  if(pl.type==="matching") return genMatching(lv,topic);
+  return genPlain(lv,topic,pl);
+}
+
+/* 粘贴单篇预处理：语言不符 / 过短过长 / 中英夹杂时按需改写（扩写、压缩、净化） */
+async function normalizeTypedSingle(lv){
+  let article=normalizedArticle||$("article").value.trim();
+  if(!article) return;
   const len=wordCount(article);
-  const srcLang=detectLang(article);
-  const needRewriteLang=(srcLang!==lv.lang);
-  const short=len<lv.min, long=len>lv.max;
-  const hanMix = lv.lang==="en" && containsHan(article);
-  if(!needRewriteLang && !short && !long && !hanMix) return;
-
-  const langAsk = lv.lang==="en"
-    ? "改写为自然流畅的纯英文文章；除明确标注的中文释义注释外，正文不得出现任何汉字或夹带中文词汇；"
-    : "改写为通顺规范的纯中文文章；除必要的外文专有名词外，正文不得夹杂整段英文词句；";
-  const sizeAsk = short
-      ? `把成文扩写到 ${lv.min}–${lv.max} ${lv.unit}，内容充实但不堆砌辞藻；`
-      : long
-        ? `把成文压缩到 ${lv.min}–${lv.max} ${lv.unit}，只保留主干信息与关键细节，删除冗余铺陈、重复修饰和原文没有的引申，不得随意添加原文未提及的事例与观点；`
-        : `成文保持在 ${lv.min}–${lv.max} ${lv.unit}；`;
-
+  const needRewriteLang=detectLang(article)!==lv.lang;
+  const short=len<lv.min, long=len>lv.max, hanMix=lv.lang==="en"&&containsHan(article);
+  if(!needRewriteLang&&!short&&!long&&!hanMix) return;
+  const langAsk=lv.lang==="en"?"改写为自然流畅的纯英文文章；除明确标注的中文释义注释外，正文不得出现任何汉字或夹带中文词汇；":"改写为通顺规范的纯中文文章；除必要的外文专有名词外，正文不得夹杂整段英文词句；";
+  const sizeAsk=short?`扩写到 ${lv.min}–${lv.max} ${lv.unit}，内容充实但不堆砌；`:long?`压缩到 ${lv.min}–${lv.max} ${lv.unit}，只保留主干与关键细节，不得添加原文未提及的事例观点；`:`保持在 ${lv.min}–${lv.max} ${lv.unit}；`;
   setStatus("CreativeLearner 正在按 "+lv.name+" 难度处理文章…","info");
   try{
-    const userContent = `原文：\n${article}\n\n难度：${lv.name}。要求：${langAsk}${sizeAsk}难度与题材规则：${lv.brief}保持原意、段落连贯、表达自然；相邻难度之间词汇量、句子复杂度与思辨深度平滑递进，不得出现难度断层。`;
     let content=await callAI([
-      {role:"system",content:`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；成文须为原创，适配日常应试训练。成文语言必须纯净：英语难度输出纯英文，中文难度输出纯中文。只输出处理后的文章正文，不要任何解释、标题、序号或 markdown 标记。`},
-      {role:"user",content:userContent}
+      {role:"system",content:`你是专业阅读理解教研写作编辑。成文语言纯净：英语难度输出纯英文，中文难度输出纯中文；只输出文章正文，不要解释、标题、序号或 markdown 标记。`},
+      {role:"user",content:`原文：\n${article}\n\n要求：${langAsk}${sizeAsk}难度规则：${lv.brief}保持原意、段落连贯、表达自然。`}
     ],2200,{forceJson:false});
     let cleaned=String(content||"").trim().replace(/```/g,"").trim();
-    if(cleaned && wordCount(cleaned)>lv.max){
-      setStatus("CreativeLearner 正在压缩文章篇幅…","info");
-      const again=await callAI([
-        {role:"system",content:`你是专业阅读理解教研写作编辑。只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}文章正文，不得夹带另一语言的词汇，不要解释、标题或 markdown 标记。`},
-        {role:"user",content:`下面文章过长，请压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干与关键细节，删去冗余，保持原意和段落连贯：\n${cleaned}`}
-      ],1600,{forceJson:false});
-      const c2=String(again||"").trim().replace(/```/g,"").trim();
-      if(c2) cleaned=c2;
-    }
-    if(cleaned && lv.lang==="en" && containsHan(cleaned)){
-      setStatus("CreativeLearner 正在净化文章语言…","info");
-      const pur=await callAI([
-        {role:"system",content:"你是英语教研写作编辑。把给定文章改写为纯英文，将其中夹带的中文词汇逐一译为对应英文；只输出英文正文，不要解释、标题或 markdown 标记。"},
-        {role:"user",content:`请将下面文章中所有中文词汇改为对应英文表达，输出纯英文成文，保持原意、术语准确与段落连贯：\n${cleaned}`}
-      ],1600,{forceJson:false});
-      const pc=String(pur||"").trim().replace(/```/g,"").trim();
-      if(pc && !containsHan(pc)) cleaned=pc;
-    }
-    if(cleaned){ normalizedArticle=cleaned; passages=[{title:"",text:cleaned}]; renderPassage(); }
-  }catch(e){
-    setStatus("⚠ 文章处理失败："+e.message,"err");
-  }
+    if(cleaned){ normalizedArticle=cleaned; passages=[{title:"",text:cleaned}]; }
+  }catch(e){ setStatus("⚠ 文章处理失败："+e.message,"err"); }
 }
 
-/* 随机原创 n 篇不同主题阅读材料：一次生成后按篇标题切分，缺篇再逐篇补 */
-async function generateOriginalPassages(lv,n){
-  const topics=pickTopics(n);
-  setStatus("CreativeLearner 正在按 "+lv.name+" 难度原创 "+n+" 篇阅读材料…","info");
-  const sys=`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；成文须为原创，适配日常应试训练。成文语言必须纯净：英语难度输出纯英文，中文难度输出纯中文。`;
-  const langPure = lv.lang==="en" ? "正文除明确标注的中文释义注释外，不得出现任何汉字或夹带中文词汇；" : "正文除必要的外文专有名词外，不得夹杂整段英文词句；";
-  let out=[];
-  if(n===1){
-    const one=await generateOneOriginal(lv,topics[0]);
-    if(one) out=[one];
-  }else{
-    const lines=[];
-    lines.push(`难度：${lv.name}。请原创 ${n} 篇${lv.lang==="en"?"纯英文":"纯中文"}阅读材料，每篇 ${lv.min}–${lv.max} ${lv.unit}。`);
-    lines.push(`本次各篇主题方向（彼此不同）：${topics.join("；")}。`);
-    lines.push(`要求：题材具体、角度新鲜，避免说教套话与常见范文；各篇主题、人物、事例互不重复；${langPure}难度与题材规则：${lv.brief}`);
-    lines.push(`格式：每篇另起一行，以“第1篇”“第2篇”……作为小标题开头，小标题后空一行再写正文；不要输出任何解释、题号或 markdown 标记。`);
-    let content=await callAI([{role:"system",content:sys},{role:"user",content:lines.join("\n")}],2600,{forceJson:false});
-    let cleaned=String(content||"").trim().replace(/```/g,"").trim();
-    out=splitPassages(cleaned);
-    for(let i=out.length;i<n;i++){
-      const one=await generateOneOriginal(lv, topics[i]||topics[0]);
-      if(one) out.push(one);
-    }
-  }
-  return out.slice(0,n);
-}
-
-/* 随机原创单篇阅读材料（含篇幅压缩与语言净化兜底） */
-async function generateOneOriginal(lv,topic){
+/* 普通原创短文（仔细阅读 / 单选 / 判断 / DIY 通用） */
+async function genPlain(lv,topic,pl){
   const sys=`你是专业的中英文阅读理解训练内容专属生成器，成文严格贴合考试命题风格与难度字数规则，语言纯净：英语难度输出纯英文，中文难度输出纯中文；只输出文章正文，不要解释、标题、序号或 markdown 标记。`;
-  const langPure = lv.lang==="en" ? "正文不得出现汉字或夹带中文词汇；" : "正文不得夹整段英文词句；";
-  const user=`难度：${lv.name}。主题方向：${topic||"自选新鲜题材"}。请原创一篇 ${lv.min}–${lv.max} ${lv.unit} 的文章，题材具体、角度新鲜，避免说教套话与常见范文；${langPure}难度与题材规则：${lv.brief}段落连贯、表达自然。`;
+  const langPure=lv.lang==="en"?"正文不得出现汉字或夹带中文词汇；":"正文不得夹整段英文词句；";
+  const user=`难度：${lv.name}。主题方向：${topic||"自选新鲜题材"}。请原创一篇 ${lv.min}–${lv.max} ${lv.unit} 的文章，题材具体、角度新鲜，避免说教套话与常见范文；${langPure}难度规则：${lv.brief}段落连贯、表达自然。`;
   try{
-    let content=await callAI([{role:"system",content:sys},{role:"user",content:user}],1800,{forceJson:false});
-    let cleaned=String(content||"").trim().replace(/```/g,"").trim();
-    if(!cleaned) return null;
-    if(wordCount(cleaned)>lv.max){
-      const again=await callAI([
-        {role:"system",content:`你是专业阅读理解教研写作编辑。只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}文章正文，不要解释、标题或 markdown 标记。`},
-        {role:"user",content:`下面文章过长，请压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干与关键细节，删去冗余，保持原意和段落连贯：\n${cleaned}`}
-      ],1400,{forceJson:false});
-      const c2=String(again||"").trim().replace(/```/g,"").trim();
-      if(c2) cleaned=c2;
+    const c=await callAI([{role:"system",content:sys},{role:"user",content:user}],1800,{forceJson:false});
+    let cleaned=String(c||"").trim().replace(/```/g,"").trim();
+    if(cleaned&&wordCount(cleaned)>lv.max){
+      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干，保持原意：\n${cleaned}`}],1400,{forceJson:false});
+      const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) cleaned=c2;
     }
-    if(lv.lang==="en" && containsHan(cleaned)){
-      const pur=await callAI([
-        {role:"system",content:"你是英语教研写作编辑。把给定文章改写为纯英文，将夹带的中文词汇逐一译为对应英文；只输出英文正文。"},
-        {role:"user",content:`请将下面文章中所有中文词汇改为对应英文表达，输出纯英文成文：\n${cleaned}`}
-      ],1400,{forceJson:false});
-      const pc=String(pur||"").trim().replace(/```/g,"").trim();
-      if(pc && !containsHan(pc)) cleaned=pc;
-    }
-    return {title:"",text:cleaned};
-  }catch(e){ setStatus("⚠ 文章原创失败："+e.message,"err"); return null; }
+    if(cleaned) return {title:"",text:cleaned};
+  }catch(e){ setStatus("⚠ 文章原创失败："+e.message,"err"); }
+  return {title:"",text:""};
 }
 
-async function fetchAI(){
-  const lv=curLevel();
-  const article=normalizedArticle||$("article").value.trim();
-  const P=Math.max(passages.length,1);
-  const Q=totalQ();
-  if(Q<=0){ setStatus("请至少勾选一种题型并填写大于 0 的题量。","err"); return; }
-  const perArr=distribute(P,Q);   // 每篇题量（1–5），合计 Q
-  const types=selectedQTypes();
-  const total=Q;
-  setStatus("CreativeLearner 正在为你出题，请稍候…","info");
+/* 选词填空：短文挖 10 空 + 15 个备选词（10 正确 + 5 干扰，字母序） */
+async function genBanked(lv,topic){
+  const range=lv.id==="cet6"?"250–300 词":"200–250 词";
+  const sys=`你是大学英语选词填空（Banked Cloze）题库出题编辑。只输出一个严格合法 JSON，不要 markdown 或多余文字：
+{"text":"短文正文，含恰好 10 个以 ___ 表示的空","words":["15 个备选词，按字母序 a–z 排列"]}
+要求：短文 ${range}，纯英文；10 个空分别对应 words 中 10 个正确词，另 5 个为干扰词；words 恰好 15 个、词性多样；不得在正文给出答案词原形。`;
   try{
-    const langRule = lv.qLang==="en"
-      ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
-      : "题干 q、选项 options 与解析 explain 均使用中文。";
-    let allQuiz=[];
-    if(P<=1){
-      const dist=typeSplit(perArr[0],types);
-      const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
-      const passBlock=passages.length?passages.map(p=>p.text).join("\n\n"):article;
-      const content=await callAI([
-        {role:"system",content:QUIZ_SYSTEM},
-        {role:"user",content:`阅读材料：\n${passBlock}\n\n难度：${lv.name}。请严格按以下题量生成阅读理解题：${distAsk}，合计 ${perArr[0]} 道。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
-      ],1600);
-      const data=extractJson(content);
-      allQuiz=sanitizeQuiz(data.quiz||[]);
-    }else{
-      // 多篇：逐篇串行出题，每篇独立成套，避免模型合并成一套题
-      for(let i=0;i<P;i++){
-        setStatus(`CreativeLearner 正在为第 ${i+1}/${P} 篇出题…`,"info");
-        const dist=typeSplit(perArr[i],types);
-        const distAsk=dist.map(x=>`${QTYPE_META[x.type].label} ${x.count} 道`).join("、");
-        const content=await callAI([
-          {role:"system",content:QUIZ_SYSTEM},
-          {role:"user",content:`阅读材料（第 ${i+1} 篇，pi=${i}）：\n${passages[i].text}\n\n难度：${lv.name}。请只为这一篇生成阅读理解题：${distAsk}（本篇 ${perArr[i]} 道）；每题 pi 一律为 ${i}。命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、在 explain 中列出评分要点；客观题 ans 为正确选项下标。`}
-        ],1600);
-        const data=extractJson(content);
-        allQuiz=allQuiz.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i}))));
-      }
-    }
-    aiQuiz=allQuiz;
-    // 客观题在前、主观题在后，保持同类内原有顺序
-    aiQuiz.sort((a,b)=>(OBJECTIVE_TYPES.indexOf(a.type)>-1?0:1)-(OBJECTIVE_TYPES.indexOf(b.type)>-1?0:1));
-    aiAnswers=aiQuiz.map(()=>null);
-    renderQuiz(aiQuiz);
-    if(P>1 && aiQuiz.length<total){
-      setStatus(`⚠ 题目未出全（应为 ${total} 道，实得 ${aiQuiz.length} 道）；可重置后重新开始阅读重试。作答后点「提交答案并判分」查看解析与复盘。`,"err");
-    }else{
-      setStatus(`✅ 已生成 ${aiQuiz.length} 道阅读题；作答后点「提交答案并判分」查看解析与复盘。`,"ok");
-    }
-  }catch(e){
-    setStatus("⚠ AI 出题失败："+e.message,"err");
+    const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],1600);
+    const d=extractJson(c);
+    const words=(d.words||[]).map(w=>String(w).trim()).filter(Boolean);
+    return {title:"",text:String(d.text||""),words};
+  }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
+}
+
+/* 长篇阅读：12–15 段长文，段落以 A. / B. / C. …… 标号开头，供段落匹配 */
+async function genMatching(lv,topic){
+  const range=lv.id==="cet6"?"约 1200 词":"约 1000 词";
+  const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
+  try{
+    const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
+    const cleaned=String(c||"").trim().replace(/```/g,"").trim();
+    return {title:"",text:cleaned};
+  }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
+}
+
+/* 按单篇题型分布出题；客观题 ans 为选项下标，主观题 ans 为参考答案 */
+async function buildQuizForPassage(lv,pl,passage,pi){
+  const langRule=lv.qLang==="en"
+    ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
+    : "题干 q、选项 options 与解析 explain 均使用中文。";
+  let all=[];
+  for(const d of pl.dist){
+    const ask=`${QTYPE_META[d.type].label} ${d.count} 道`;
+    const bankNote=passage.words&&passage.words.length
+      ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库，ans 为正确词下标（0 起）。`
+      : (d.type==="matching" ? "本篇为段落匹配，options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
+    const content=await callAI([
+      {role:"system",content:QUIZ_SYSTEM},
+      {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
+    ],1600);
+    const data=extractJson(content);
+    all=all.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))));
+  }
+  return all;
+}
+
+/* 整套题目就绪：排序、初始化作答、核对题量、启用导出 */
+function finalizeQuiz(failed){
+  aiQuiz.sort((a,b)=>(OBJECTIVE_TYPES.indexOf(a.type)>-1?0:1)-(OBJECTIVE_TYPES.indexOf(b.type)>-1?0:1));
+  aiAnswers=aiQuiz.map(()=>null);
+  $("exportBtn").disabled=!aiQuiz.length;
+  $("submitBtn").disabled=false;
+  const total=plan.reduce((s,p)=>s+p.count,0);
+  if(!aiQuiz.length){ setStatus("⚠ 本次未生成题目，可重置后重试。","err"); return; }
+  if(aiQuiz.length<total){
+    setStatus(`⚠ 题目未出全（应为 ${total} 道，实得 ${aiQuiz.length} 道）；可重置后重新开始阅读重试。`,"err");
+  }else{
+    setStatus(`✅ 已生成 ${aiQuiz.length} 道阅读题；作答后点「提交答案并判分」查看解析与复盘。`,"ok");
   }
 }
 
@@ -707,44 +740,63 @@ async function fetchReview(){
 }
 
 /* ================= 题目渲染（答题前不展示解析/对照/长难句） ================= */
-function renderQuiz(qs){
-  const body=$("readingBody");
-  if(!qs.length){ body.querySelectorAll(".quiz-slot").forEach(s=>{ s.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; }); return; }
-  const letters=["A","B","C","D"];
-  // 按篇分组，题目紧跟各自文章；保留现有客观/主观排序后的相对顺序
-  const order=[]; const byPi={};
-  qs.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
-  let gi=0;
-  order.forEach(pi=>{
-    const slot=$("quizSlot-"+pi);
-    if(!slot) return;
-    slot.innerHTML='<div class="quiz-slot-title">📝 本篇作答</div>';
-    byPi[pi].forEach(idx=>{
-      const q=qs[idx]; gi++;
-      const d=document.createElement("div"); d.className="ai-q";
-      const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-      let qbody="";
-      if(isSubj){
-        qbody=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
-      }else{
-        qbody=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
-      }
-      d.innerHTML=
-        `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+qbody;
-      slot.appendChild(d);
-    });
-  });
-  body.querySelectorAll(".opt").forEach(el=>el.onclick=(e)=>{
-    if(submitted) return;
-    if(el.dataset.ao===undefined) return; // 简答作答框，不参与选项选择
-    const qi=+el.dataset.aq;
-    body.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
-    el.classList.add("sel"); aiAnswers[qi]=+el.dataset.ao;
-  });
-  body.querySelectorAll(".short-ans").forEach(t=>t.addEventListener("input",()=>{
-    aiAnswers[+t.dataset.aq]=t.value;
-  }));
+const OPT_LETTERS=["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P"];
+function optLetter(i){ return OPT_LETTERS[i]||String(i+1); }
+
+/* 构造单题 DOM；gi 为全局题号（1 起） */
+function buildQuestionEl(q,gi){
+  const d=document.createElement("div"); d.className="ai-q";
+  const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+  let qbody="";
+  if(isSubj){
+    qbody=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
+  }else if(q.type==="banked"){
+    qbody=`<select class="bank-select" data-aq="${gi-1}">
+      <option value="-1" selected>请从上方词库选择…</option>
+      ${(q.options||[]).map((o,oi)=>`<option value="${oi}">${optLetter(oi)}. ${esc(o)}</option>`).join("")}
+    </select>`;
+  }else{
+    qbody=(q.options||[]).map((o,oi)=>`<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${optLetter(oi)}. ${esc(o)}</span></div>`).join("");
+  }
+  const score=q.score?` <span class="muted">（${q.score} 分）</span>`:"";
+  d.innerHTML=
+    `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span>${score} ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+qbody;
+  return d;
 }
+
+/* 填充指定篇的题目槽位；事件统一在 readingBody 委托，避免重复绑定 */
+function renderQuizSlot(pi){
+  const slot=$("quizSlot-"+pi); if(!slot) return;
+  slot.innerHTML='<div class="quiz-slot-title">📝 本篇作答</div>';
+  aiQuiz.forEach((q,idx)=>{
+    if((q.pi||0)!==pi) return;
+    slot.appendChild(buildQuestionEl(q,idx+1));
+  });
+}
+
+/* 事件委托：选项选择 / 简答输入 / 单题朗读（绑定一次） */
+(function bindQuizEvents(){
+  const body=$("readingBody");
+  if(!body) return;
+  body.addEventListener("click",e=>{
+    const opt=e.target.closest(".opt");
+    if(opt&&!submitted){
+      const qi=+opt.dataset.aq;
+      body.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
+      opt.classList.add("sel"); aiAnswers[qi]=+opt.dataset.ao;
+    }
+    const tts=e.target.closest("[data-quiz]");
+    if(tts) readOneQuiz(+tts.dataset.quiz);
+  });
+  body.addEventListener("input",e=>{
+    const t=e.target.closest(".short-ans");
+    if(t) aiAnswers[+t.dataset.aq]=t.value;
+  });
+  body.addEventListener("change",e=>{
+    const sel=e.target.closest(".bank-select");
+    if(sel&&!submitted){ aiAnswers[+sel.dataset.aq]=(sel.value==="-1"?null:+sel.value); }
+  });
+})();
 
 /* ================= 提交判分 → 客观自动判分，主观异步 AI 批阅 ================= */
 function gradeQuiz(){
@@ -752,7 +804,7 @@ function gradeQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，请先点「开始阅读并计时」让 AI 出题。"); return; }
   clearInterval(timerInt);
   const sec=elapsedSec;
-  let right=0, objective=0;
+  let right=0, objective=0, objScore=0, objMax=0;
   const subjIdx=[];
   aiQuiz.forEach((q,qi)=>{
     const opts=document.querySelectorAll(`.opt[data-aq="${qi}"]`);
@@ -766,8 +818,13 @@ function gradeQuiz(){
       subjIdx.push(qi);
     }else{
       objective++;
-      if(sel===q.ans) right++; else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
+      const wt=q.score||1; objMax+=wt;
+      if(sel===q.ans){ right++; objScore+=wt; } else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
       if(opts[q.ans]) opts[q.ans].classList.add("correct");
+      if(q.type==="banked"){
+        const selEl=document.querySelector(`.bank-select[data-aq="${qi}"]`);
+        if(selEl){ selEl.value=String(q.ans); selEl.classList.add(sel===q.ans?"correct":"wrong"); }
+      }
       ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${sel===q.ans?"good":"warn"}">${sel===q.ans?"回答正确":"回答错误"}</span>`;
     }
     ex.classList.add("show");
@@ -775,7 +832,8 @@ function gradeQuiz(){
   submitted=true;
   $("exportBtn").disabled=false;
   const acc=objective?Math.round(right/objective*100):0;
-  $("gradeResult").textContent=`答题用时 ${sec} 秒 · 客观题正确率 ${right}/${objective}（${acc}%）`;
+  const score=Math.round(objScore*10)/10, maxScore=Math.round(objMax*10)/10;
+  $("gradeResult").textContent=`答题用时 ${sec} 秒 · 客观 ${right}/${objective}（${acc}%） · 得分 ${score}/${maxScore} 分`;
   // 提交后异步生成并展示复盘教学内容（词汇、长难句、对照），不阻塞判分
   fetchReview();
   // 记录历史（主观均分待批阅回填）
@@ -784,7 +842,7 @@ function gradeQuiz(){
   const words=wordCount(article);
   const mins=Math.max(sec/60,0.01);
   const spd=Math.round(words/mins);
-  results.unshift({spd,acc,sec,lang:lv.lang,level:lv.name,subjAvg:null,at:new Date().toLocaleString()});
+  results.unshift({spd,acc,score,maxScore,sec,lang:lv.lang,level:lv.name,subjAvg:null,fullSet,at:new Date().toLocaleString()});
   localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
   syncCloudRecord(results[0]);
   // 异步批阅主观题
@@ -865,23 +923,29 @@ function renderCompare(ps){
 function exportTxt(){
   if(!aiQuiz.length){ alert("暂无题目可导出。"); return; }
   const lv=curLevel();
-  const letters=["A","B","C","D"];
   const pad=n=>String(n).padStart(2,"0");
   const now=new Date();
   const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
   const L=[];
+  const objMax=aiQuiz.filter(q=>!SUBJECTIVE_TYPES.includes(q.type)).reduce((s,q)=>s+(q.score||1),0);
   L.push("CreativeLearner · AARTS 阅读训练记录");
-  L.push(`难度：${lv.name}    生成时间：${now.toLocaleString()}`);
+  L.push(`难度：${lv.name}${fullSet?" · 真题整套":""}    客观满分：${objMax} 分    生成时间：${now.toLocaleString()}`);
   L.push("");
-  // 【文章】
+  // 【文章】按篇列出，标注板块与备选词库
   L.push("【文章】");
-  L.push(normalizedArticle||$("article").value.trim()||"（无文章）");
-  L.push("");
-  // 【题目】
+  passages.forEach((p,pi)=>{
+    const pl=plan[pi]||{};
+    L.push(`—— 第 ${pi+1} 篇${pl.label?`（${pl.label}）`:""} ——`);
+    if(p.words&&p.words.length) L.push(`备选词库：${p.words.join(" / ")}`);
+    L.push(p.text||"（无文章）");
+    L.push("");
+  });
+  // 【题目】按篇分组，标注分值
   L.push("【题目】");
   aiQuiz.forEach((q,qi)=>{
-    L.push(`${qi+1}. [${QTYPE_META[q.type].label}] ${q.q}`);
-    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
+    const wt=q.score?`（${q.score} 分）`:"";
+    L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`);
+    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${optLetter(oi)}. ${o}`)); }
   });
   L.push("");
   // 【答案】：客观题正确选项 + 主观题参考答案
@@ -889,7 +953,7 @@ function exportTxt(){
   aiQuiz.forEach((q,qi)=>{
     const isSubj=SUBJECTIVE_TYPES.includes(q.type);
     if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`); }
-    else{ L.push(`${qi+1}. 答案：${letters[q.ans]||String(q.ans+1)}`); }
+    else{ L.push(`${qi+1}. 答案：${optLetter(q.ans)||String(q.ans+1)}`); }
   });
   L.push("");
   // 【解析】（若有）
@@ -949,14 +1013,17 @@ function renderHistory(){
   const avgAcc=Math.round(results.reduce((a,b)=>a+b.acc,0)/results.length);
   const subjRecs=results.filter(r=>r.subjAvg!=null);
   const avgSubj=subjRecs.length?Math.round(subjRecs.reduce((a,b)=>a+b.subjAvg,0)/subjRecs.length):null;
+  const scored=results.filter(r=>r.score!=null&&r.maxScore);
+  const avgScore=scored.length?Math.round(scored.reduce((a,b)=>a+b.score,0)/scored.length*10)/10:null;
   const isZh=results[0]&&results[0].lang==="zh";
   const spdLabel=isZh?"平均阅读速度（字/分）":"平均 WPM（词/分）";
-  box.innerHTML=`<div class="stats"><div class="stat"><div class="num">${avgSpd}</div><div class="label">${spdLabel}</div></div><div class="stat"><div class="num">${avgAcc}%</div><div class="label">平均理解率</div></div>${avgSubj!=null?`<div class="stat"><div class="num">${avgSubj}</div><div class="label">平均主观分</div></div>`:""}<div class="stat"><div class="num">${results.length}</div><div class="label">训练次数</div></div></div>`;
+  box.innerHTML=`<div class="stats"><div class="stat"><div class="num">${avgSpd}</div><div class="label">${spdLabel}</div></div><div class="stat"><div class="num">${avgAcc}%</div><div class="label">平均理解率</div></div>${avgScore!=null?`<div class="stat"><div class="num">${avgScore}</div><div class="label">平均得分</div></div>`:""}${avgSubj!=null?`<div class="stat"><div class="num">${avgSubj}</div><div class="label">平均主观分</div></div>`:""}<div class="stat"><div class="num">${results.length}</div><div class="label">训练次数</div></div></div>`;
   bars.innerHTML=results.slice(0,8).reverse().map(r=>{
     const sp=r.spd||r.wpm||0;
     const unit=r.lang==="zh"?" 字/分":" WPM";
     const subj=r.subjAvg!=null?` · 主观 ${r.subjAvg}`:"";
-    return `<div class="bar-row"><div class="lab"><span>${r.at}</span><span>${sp}${unit} · ${r.acc}%${subj}${r.sec?(" · "+r.sec+"s"):""}${r.level?(" · "+r.level):""}</span></div><div class="bar"><i style="width:${Math.min(sp,200)/2}%"></i></div></div>`;
+    const scoreTxt=r.score!=null?`${r.score}/${r.maxScore} 分（${r.acc}%）`:`${r.acc}%`;
+    return `<div class="bar-row"><div class="lab"><span>${r.at}</span><span>${sp}${unit} · ${scoreTxt}${subj}${r.sec?(" · "+r.sec+"s"):""}${r.level?(" · "+r.level):""}${r.fullSet?" · 整套":""}</span></div><div class="bar"><i style="width:${Math.min(sp,200)/2}%"></i></div></div>`;
   }).join("");
 }
 
@@ -972,9 +1039,10 @@ function resetAll(){
   clearInterval(timerInt);
   stopSpeech();
   submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
-  normalizedArticle=""; passages=[];
+  normalizedArticle=""; passages=[]; plan=[];
   elapsedSec=0;
   $("exportBtn").disabled=true;
+  $("submitBtn").disabled=true;
   $("article").value="";
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
@@ -996,6 +1064,7 @@ function redoQuiz(){
   aiAnswers=aiQuiz.map(()=>null);
   aiQuiz.forEach(q=>{delete q._grade});
   document.querySelectorAll(".short-ans").forEach(t=>{t.value="";});
+  document.querySelectorAll(".bank-select").forEach(s=>{s.value="-1";});
   document.querySelectorAll(".opt").forEach(o=>o.classList.remove("correct","wrong","sel"));
   document.querySelectorAll(".explain").forEach(e=>{ e.classList.remove("show"); e.innerHTML=""; });
   $("gradeResult").textContent="";
@@ -1128,7 +1197,7 @@ function extractJson(text){
 function sanitizeQuiz(list){
   return (list||[]).map(q=>{
     let type=QTYPE_META[q.type]?q.type:"single";
-    const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
+    const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"");
     const options=(q.options||[]).map(stripPrefix).filter(Boolean);
     const isSubj=SUBJECTIVE_TYPES.includes(type);
     let ans;
@@ -1139,7 +1208,8 @@ function sanitizeQuiz(list){
       ans=Number.isInteger(a)?a:0;
       if(options.length&&(ans<0||ans>=options.length)) ans=0;
     }
-    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0 };
+    const score=QTYPE_META[type]?QTYPE_META[type].score:1;
+    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0, score };
   }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
@@ -1147,16 +1217,19 @@ function sanitizeQuiz(list){
 const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；题目为原创，适配日常应试训练。
 
 只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
-【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 single / tf / match / short / summary 之一：
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 single / careful / tf / match / banked / matching / short / summary 之一：
 {
-  "quiz": [ {"type":"single", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
+  "quiz": [ {"type":"careful", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
 }
 【各题型规则】
-- single 单选题：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
+- careful 仔细阅读单选 / single 通用单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
-- match 匹配题：options 为打乱顺序的备选项（小标题 / 信息项），ans 为与题干匹配的【单个】备选项下标（0 起）；备选项可被多题复用。
+- match 通用匹配：options 为打乱顺序的备选项（小标题 / 信息项），ans 为与题干匹配的【单个】备选项下标（0 起）；备选项可被多题复用。
+- banked 选词填空：options 为给定的 15 个备选词（不得增删改写），ans 为正确词下标（0 起）；题干 q 写明该空所在句与空格位置。
+- matching 段落匹配：options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
 - short 简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
 - summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的参考答案（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
+【CET 口径】CET-4 / CET-6 阅读题均为客观选择题，不出简答、摘要等主观题。
 【通用】explain 简要说明正确理由与排除理由；主观题（short / summary）给出参考答案与要点。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
 
@@ -1370,8 +1443,7 @@ function readOneQuiz(qi){
   activeKey="q:"+qi;
   enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
   q.options.forEach((o,oi)=>{
-    const L=["A","B","C","D"][oi]||String(oi+1);
-    enqueueSpeak(`${L}. ${o}`,lv.qLang,{pauseAfter:1000});
+    enqueueSpeak(`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
   });
   scheduleStart();
 }
@@ -1383,8 +1455,7 @@ function readAllQuiz(){
   aiQuiz.forEach((q,qi)=>{
     enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
     q.options.forEach((o,oi)=>{
-      const L=["A","B","C","D"][oi]||String(oi+1);
-      enqueueSpeak(`${L}. ${o}`,lv.qLang,{pauseAfter:1000});
+      enqueueSpeak(`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
     });
   });
   scheduleStart();

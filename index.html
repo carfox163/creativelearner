@@ -50,8 +50,8 @@
 
   /* 已上线成品卡片：整卡可点，品牌高亮 */
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:8px;transition:.15s;text-decoration:none;color:var(--ink);position:relative;overflow:hidden}
-  .card.product{border-left:4px solid var(--brand);background:linear-gradient(180deg,#fff 0%,#f6fbfc 100%)}
-  .card.product:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 8px 22px rgba(31,122,140,.18)}
+  .card.product{border-left:4px solid var(--c,var(--brand));background:linear-gradient(180deg,#fff 0%,#f6fbfc 100%)}
+  .card.product:hover{transform:translateY(-3px);border-color:var(--c,var(--brand));box-shadow:0 8px 22px rgba(31,122,140,.18)}
   .card .badge{position:absolute;top:14px;right:16px;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.5px}
   .card .icon{font-size:28px}
   .card h3{font-size:16px;font-weight:800;padding-right:48px}
@@ -111,63 +111,63 @@
   <section class="group">
     <div class="group-title"><span class="bar"></span>已上线的功能模块 <span class="tag">可直接使用</span></div>
     <div class="grid">
-      <a class="card product" id="accountCard" href="app/00-账号登录/index.html" target="_blank" rel="noopener noreferrer">
+      <a class="card product" id="accountCard" href="app/00-账号登录/index.html" target="_blank" rel="noopener noreferrer" style="--c:#2563eb">
         <span class="badge">👤</span>
         <div class="icon">🔐</div>
         <h3>我的账号 · 云端同步</h3>
         <p>注册或登录后，听力、阅读等练习记录会保存到云端，换设备登录即可取回；不登录也可在本机正常使用。</p>
         <span class="enter" id="accountEnter">登录 / 注册</span>
       </a>
-      <a class="card product" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer" style="--c:#6366f1">
         <span class="badge">🔥</span>
         <div class="icon">🎧</div>
         <h3>AI 辅助听力训练系统（AALTS）</h3>
         <p>中英文分级听力：汉语 HSK、MHK；英语中高考、四六级、考研、专四专八、雅思托福。盲听作答后显文稿与对照译文，客观题自动判分，主观题 AI 批阅，支持一键导出 TXT。</p>
         <span class="enter">进入听力训练</span>
       </a>
-      <a class="card product" href="app/AARTS/index.html" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="app/AARTS/index.html" target="_blank" rel="noopener noreferrer" style="--c:#1f7a8c">
         <span class="badge">🔥</span>
         <div class="icon">📖</div>
         <h3>AI 辅助阅读训练系统（AARTS）</h3>
         <p>中英文分级阅读：汉语 HSK、MHK、中高考、大学语文、行测言语；英语中高考、四六级、考研、专四专八、雅思托福。单选/判断/匹配加简答/摘要，主观题 AI 百分制批阅，复盘词汇、长难句与对照阅读。</p>
         <span class="enter">进入阅读训练</span>
       </a>
-      <a class="card product" href="https://creativelearners.netlify.app" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="https://creativelearners.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#e8a33d">
         <span class="badge">🔥</span>
         <div class="icon">🔤</div>
         <h3>单词挑战 Vocabulary Challenge</h3>
         <p>生词与错词计时挑战，快速巩固词汇，检验记忆效果。</p>
         <span class="enter">开始背词挑战</span>
       </a>
-      <a class="card product" href="https://dctx.netlify.app" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="https://dctx.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#db5461">
         <span class="badge">🔥</span>
         <div class="icon">✍️</div>
         <h3>单词 / 短语 / 句子听写·跟读工具</h3>
         <p>逐句听写、跟读回放，导出带停顿标记的配音文案，供 TTS 软件生成 MP3。</p>
         <span class="enter">进入听写跟读</span>
       </a>
-      <a class="card product" href="https://icct.netlify.app" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="https://icct.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#2e9e6b">
         <span class="badge">🔥</span>
         <div class="icon">🌏</div>
         <h3>跨文化交际能力测试（ICCT）</h3>
         <p>情境化跨文化交际测评，从多个维度生成能力报告与反馈。</p>
         <span class="enter">参加 ICCT 测试</span>
       </a>
-      <a class="card product" href="https://learnstyle.netlify.app" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="https://learnstyle.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#8b5cf6">
         <span class="badge">🔥</span>
         <div class="icon">🎓</div>
         <h3>Learning Styles Quiz 学习风格在线自测</h3>
         <p>测评视觉、听觉、动觉等学习风格倾向，匹配适合的学习路径。</p>
         <span class="enter">自测学习风格</span>
       </a>
-      <a class="card product" href="https://ocng7yjui0em.feishu.cn/wiki/Devzwr1sJicKEVkmXHTctAnUnAg" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="https://ocng7yjui0em.feishu.cn/wiki/Devzwr1sJicKEVkmXHTctAnUnAg" target="_blank" rel="noopener noreferrer" style="--c:#a16207">
         <span class="badge">🔥</span>
         <div class="icon">📚</div>
         <h3>CreativeLearner 研学资源目录</h3>
         <p>教学与研学资源总目录（飞书 Wiki），集中检索课文、影视、听力、歌曲等语料与资料。</p>
         <span class="enter">打开资源目录</span>
       </a>
-      <a class="card product" href="app/board/index.html" target="_blank" rel="noopener noreferrer">
+      <a class="card product" href="app/board/index.html" target="_blank" rel="noopener noreferrer" style="--c:#5b707c">
         <span class="badge">🔥</span>
         <div class="icon">💬</div>
         <h3>留言板 · 访客交流</h3>
