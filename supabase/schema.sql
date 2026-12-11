@@ -130,3 +130,14 @@ create policy "messages_public_insert" on public.messages
 -- 管理员的审核 / 删除不走浏览器直连 RLS，统一由 Netlify 函数持 service_role key 处理，
 -- service_role key 只放在 Netlify 环境变量，绝不下发到前端。
 
+-- ---------- 基础表权限授权（RLS 策略之上仍需授予 DML 权限） ----------
+grant usage on schema public to anon, authenticated, service_role;
+
+grant select, insert, update, delete on public.profiles            to anon, authenticated, service_role;
+grant select, insert, update, delete on public.activity_records    to anon, authenticated, service_role;
+grant select, insert, update, delete on public.session_stats        to anon, authenticated, service_role;
+grant select, insert, update, delete on public.messages             to anon, authenticated, service_role;
+
+-- 自增标识列的使用权限（identity / sequence）
+grant usage on all sequences in schema public to anon, authenticated, service_role;
+
