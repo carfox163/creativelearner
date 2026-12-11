@@ -7,7 +7,9 @@
 <style>
   :root{--bg:#f2f8f9;--card:#fff;--ink:#1d2b2e;--sub:#5c7074;--line:#dfecef;--brand:#1f7a8c;--brand-d:#135564;--warn:#d9534f;--shadow:0 2px 10px rgba(20,70,80,.08)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-user-select:none;user-select:none}
+  .card input[type=text]{-webkit-user-select:text;user-select:text}
+  @media print{body{display:none!important}}
   .center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:380px;padding:26px}
   .card h3{font-size:17px;font-weight:800;margin-bottom:6px}
@@ -87,6 +89,43 @@
     return new TextDecoder('utf-8').decode(plain);
   }
 
+  function isEditable(el){return el && (el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.isContentEditable);}
+
+  // 外层壳：禁右键 / 拖拽 / 复制剪切 / 常用快捷键（口令输入框放行）
+  document.addEventListener('contextmenu',function(e){if(!isEditable(e.target)){e.preventDefault();}});
+  document.addEventListener('dragstart',function(e){e.preventDefault();});
+  document.addEventListener('copy',function(e){if(!isEditable(e.target)){e.preventDefault();}});
+  document.addEventListener('cut',function(e){if(!isEditable(e.target)){e.preventDefault();}});
+  document.addEventListener('keydown',function(e){
+    if(!(e.ctrlKey||e.metaKey)){return;}
+    if(isEditable(e.target)){return;}
+    var c=(e.key||'').toLowerCase();
+    if(['c','x','a','p','s','u'].indexOf(c)>=0){e.preventDefault();}
+  });
+
+  // 手册 iframe 内部：禁选择 / 右键 / 拖拽 / 复制剪切 / 快捷键 / 打印按钮
+  function hardenFrame(doc){
+    if(!doc){return;}
+    var st=doc.createElement('style');
+    st.textContent='html,body,body *{user-select:none!important;-webkit-user-select:none!important;-moz-user-select:none!important}input,textarea{user-select:text!important;-webkit-user-select:text!important}@media print{body{display:none!important}}';
+    if(doc.head){doc.head.appendChild(st);}
+    doc.addEventListener('contextmenu',function(e){e.preventDefault();});
+    doc.addEventListener('dragstart',function(e){e.preventDefault();});
+    doc.addEventListener('copy',function(e){e.preventDefault();});
+    doc.addEventListener('cut',function(e){e.preventDefault();});
+    doc.addEventListener('keydown',function(e){
+      if(!(e.ctrlKey||e.metaKey)){return;}
+      if(isEditable(e.target)){return;}
+      var c=(e.key||'').toLowerCase();
+      if(['c','x','a','p','s','u'].indexOf(c)>=0){e.preventDefault();}
+    });
+    // 隐藏自带的“打印 / 存PDF”按钮
+    var btns=doc.querySelectorAll('button');
+    for(var i=0;i<btns.length;i++){
+      if(/打印|PDF/i.test(btns[i].textContent||'')){btns[i].style.display='none';}
+    }
+  }
+
   async function enter(){
     if(!passCheck(pwd.value)){err.textContent='口令不正确，请重试。';return;}
     err.textContent='';
@@ -95,6 +134,7 @@
       gate.style.display='none';
       topbar.style.display='flex';
       frame.style.display='block';
+      frame.onload=function(){hardenFrame(frame.contentDocument);};
       frame.srcdoc=html;
     }catch(e){
       err.textContent='解密失败，资源可能已损坏。';
