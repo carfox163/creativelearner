@@ -209,6 +209,7 @@
 
 <div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.56</div>
 
+<script src="/assets/cl-auth.js"></script>
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
 /* 题型元数据：single 单选 / tf 判断正误 / match 信息·标题匹配（客观）；short 简答 / summary 摘要（主观） */
@@ -311,6 +312,27 @@ try{
   results=JSON.parse(localStorage.getItem(LS))||[];
   if(!results.length){ const old=JSON.parse(localStorage.getItem("cl_reading_results_v1"))||[]; results=old; }
 }catch(e){results=[]}
+
+/* ---------- 云端记录同步（未登录/断网时退回本地） ---------- */
+async function syncCloudRecord(rec){
+  if(!window.CLAuth||!rec) return;
+  await CLAuth.uploadRecord("aarts", rec, rec.acc, rec.sec);
+}
+async function mergeCloud(){
+  if(!window.CLAuth) return;
+  const rows=await CLAuth.fetchRecords("aarts");
+  if(!rows||!rows.length) return;
+  const byAt={};
+  results.forEach(function(r){ if(r&&r.at) byAt[r.at]=r; });
+  rows.forEach(function(row){
+    const p=row.payload||{};
+    const item=Object.assign({},p,{acc:row.score!=null?row.score:p.acc, sec:row.duration_sec!=null?row.duration_sec:p.sec});
+    if(item.at && !byAt[item.at]) byAt[item.at]=item;
+  });
+  results=Object.keys(byAt).sort(function(a,b){return String(b).localeCompare(String(a));}).map(function(k){return byAt[k];});
+  localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
+}
+mergeCloud();
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -646,6 +668,7 @@ function gradeQuiz(){
   const spd=Math.round(words/mins);
   results.unshift({spd,acc,sec,lang:lv.lang,level:lv.name,subjAvg:null,at:new Date().toLocaleString()});
   localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
+  syncCloudRecord(results[0]);
   // 异步批阅主观题
   gradeSubjectives(subjIdx);
 }
@@ -690,7 +713,7 @@ async function gradeSubjectives(idxs){
   const valid=scores.filter(s=>s!=null);
   const avg=valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length):null;
   const rec=results[0];
-  if(rec){ rec.subjAvg=avg; localStorage.setItem(LS,JSON.stringify(results)); renderHistory(); }
+  if(rec){ rec.subjAvg=avg; localStorage.setItem(LS,JSON.stringify(results)); renderHistory(); syncCloudRecord(rec); }
 }
 
 /* ================= 复盘渲染 ================= */

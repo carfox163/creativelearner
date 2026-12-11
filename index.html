@@ -111,6 +111,13 @@
   <section class="group">
     <div class="group-title"><span class="bar"></span>已上线的功能模块 <span class="tag">可直接使用</span></div>
     <div class="grid">
+      <a class="card product" id="accountCard" href="app/00-账号登录/index.html">
+        <span class="badge">👤</span>
+        <div class="icon">🔐</div>
+        <h3>我的账号 · 云端同步</h3>
+        <p>注册或登录后，听力、阅读等练习记录会保存到云端，换设备登录即可取回；不登录也可在本机正常使用。</p>
+        <span class="enter" id="accountEnter">登录 / 注册</span>
+      </a>
       <a class="card product" href="app/AALTS/index.html">
         <span class="badge">🔥</span>
         <div class="icon">🎧</div>
@@ -341,8 +348,22 @@
     </div>
   </div>
 </div>
+<script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
+  // 账号入口状态：已登录显示昵称，未登录显示登录/注册
+  var accEnter=document.getElementById("accountEnter");
+  function refreshAcc(){
+    if(!window.CLAuth||!accEnter) return;
+    CLAuth.getSession().then(function(session){
+      if(!session){ accEnter.textContent="登录 / 注册"; return; }
+      CLAuth.getProfile().then(function(p){
+        accEnter.textContent=p&&p.nickname?("已登录 · "+p.nickname):"已登录";
+      });
+    });
+  }
+  if(window.CLAuth){ CLAuth.onChange(refreshAcc); refreshAcc(); }
+
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
   var SHORT={siliconflow:"硅基GLM",zhipu:"智谱GLM"};
