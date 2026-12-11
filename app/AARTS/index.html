@@ -235,7 +235,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.70</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.71</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -824,6 +824,14 @@ async function genBanked(lv,topic){
     const c2=String(again||"").trim().replace(/```/g,"").trim();
     if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
   }
+  // 过短则扩写一轮（保留 10 处空位，复查空位不被抹掉）
+  let ext=0;
+  while(text&&wordCount(text)<bankMin&&ext<1){
+    ext++;
+    const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`在保持原意、人物观点与全部 ___ 空位不变的前提下，把文章扩写到 ${bankMin}–${bankMax} ${lv.unit}，补充具体细节、例子与衔接；不要改动空位、不要在空里填入答案词：\n${text}`}],1400,{forceJson:false});
+    const c2=String(again||"").trim().replace(/```/g,"").trim();
+    if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
+  }
   words=words.slice(0,15);
   return {title:"",text,words};
 }
@@ -893,6 +901,8 @@ async function buildQuizForPassage(lv,pl,passage,pi){
         if(q.ans==null||q.ans<0||q.ans>=q.options.length) q.ans=0;
       }
     }
+    // 仔细阅读 / 判断：打乱选项顺序，使正确答案位置分散（选词词库与匹配标号不参与洗牌）
+    if((q.type==="careful"||q.type==="tf")&&q.options.length>=2) shuffleOptions(q);
   });
   return all;
 }
@@ -1495,6 +1505,17 @@ function extractJson(text){
   if(!data) throw new Error("AI 返回内容无法解析为 JSON。");
   if(Array.isArray(data)) data={quiz:data};
   return data;
+}
+
+/* 确定性打乱选项顺序，ans 随选项同步重映射；种子来自题干，避免重复渲染时顺序变动 */
+function shuffleOptions(q){
+  const n=q.options.length;
+  const idx=Array.from({length:n},(_,k)=>k);
+  let seed=0; for(const ch of q.q||"") seed=(seed+ch.charCodeAt(0))|0; seed=seed||1;
+  const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+  q.options=idx.map(k=>q.options[k]);
+  q.ans=idx.indexOf(q.ans);
 }
 
 function sanitizeQuiz(list){
