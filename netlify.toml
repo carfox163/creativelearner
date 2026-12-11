@@ -2,6 +2,12 @@
 [build]
   publish = "."
 
+# 密钥扫描豁免：SUPABASE_URL 为公开项目地址、publishable key 本就下发前端；
+# 真正的 service_role / secret key 只在服务端函数运行时从环境变量读取，不进仓库。
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL"
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "sb_publishable_-JbvgsW_mGK_npYQY2DMpQ_nqUofB69"
+
 # 服务端函数目录（AI 代理，Key 存环境变量，不进前端代码）
 [functions]
   directory = "netlify/functions"
