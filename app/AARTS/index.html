@@ -75,6 +75,11 @@
   .bank-select.wrong{background:#fdecec;border-color:var(--warn)}
   .bank-select.inline-bank{display:inline-block;width:auto;margin:0 3px;padding:3px 8px;font-size:13px;border-radius:8px;vertical-align:middle}
   .bank-slot{display:inline-block;min-width:58px}
+  .bank-anchor{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+  .bank-no{display:inline-block;min-width:18px;font-size:12px;font-weight:800;color:var(--brand-d);background:#eef6f7;border-radius:6px;padding:1px 4px;text-align:center}
+  .bank-anchor .a-tts{margin-left:2px;padding:2px 6px;font-size:11px}
+  .bank-ans{font-size:12px;font-weight:700;color:var(--good);margin-left:2px}
+  .bank-ans.wrong{color:var(--warn)}
   .explain{margin-top:8px;padding:10px 12px;background:#e3f1f3;border-radius:10px;font-size:13px;display:none}
   .explain.show{display:block}
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
@@ -230,7 +235,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.66</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.67</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -814,7 +819,7 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     const target=d.count;
     const ask=`${QTYPE_META[d.type].label} ${target} 道（必须输出恰好 ${target} 道独立题目，每题对应一个空/一个段落，不得合并、不得少于目标数量）`;
     const bankNote=passage.words&&passage.words.length
-      ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库全量 10 词，ans 为正确词下标（0 起）；每题只对应文中一个空，题干只保留一个 ___，不得一句两空。`
+      ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库全量词，ans 为正确词下标（0 起）；每题只对应文中一个空，题干只保留一个 ___，不得一句两空；题目按空位在短文中出现的先后顺序排列。`
       : (d.type==="matching" ? "本篇为段落匹配，题干为对应某段落的陈述性信息/观点句（不要写成疑问句），options 必须覆盖原文全部段落标号（A、B、C……直到最后一段），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
     let got=[]; let round=0;
     while(got.length<target && round<2){
@@ -957,6 +962,35 @@ function buildQuestionEl(q,gi){
 }
 
 /* 填充指定篇的题目槽位；事件统一在 readingBody 委托，避免重复绑定 */
+/* 选词题按题干在材料中的位置对齐空位：实词重合度贪心匹配，避免题目顺序与空号错位 */
+const _BANK_STOP=new Set("the a an and or of to in on for with that this it is are was be have has they we you our their its which what when by at as from but not so if than then also into over after before up down out about between each other more most such only own same too very just where why how there here who whom whose did will would can could should may might must shall been being had does".split(" "));
+function _contentWords(s){
+  return String(s||"").toLowerCase().replace(/_{3,}/g," ").replace(/[^a-z\s'-]/g," ").split(/\s+/).filter(w=>w&&w.length>2&&!_BANK_STOP.has(w));
+}
+function orderBankedByPosition(text, idxs){
+  const parts=String(text||"").split(/_{3,}/);
+  const blanks=parts.length-1;
+  if(blanks<=0||idxs.length<=1) return idxs.slice();
+  const kw=idxs.map(qi=>new Set(_contentWords(aiQuiz[qi].q)));
+  const ctx=[];
+  for(let n=1;n<=blanks;n++){
+    const tail=parts[n-1]?parts[n-1].slice(-140):"";
+    const head=parts[n]?parts[n].slice(0,140):"";
+    ctx.push(new Set(_contentWords(tail+" "+head)));
+  }
+  const used=new Array(idxs.length).fill(false); const out=[];
+  for(let n=0;n<blanks;n++){
+    let best=-1,bestS=-1;
+    for(let i=0;i<idxs.length;i++){
+      if(used[i]) continue;
+      let s=0; kw[i].forEach(w=>{ if(ctx[n].has(w)) s++; });
+      if(s>bestS){ bestS=s; best=i; }
+    }
+    if(best>=0){ used[best]=true; out.push(idxs[best]); }
+  }
+  idxs.forEach((qi,i)=>{ if(!used[i]) out.push(qi); });
+  return out;
+}
 function renderQuizSlot(pi){
   const slot=$("quizSlot-"+pi); if(!slot) return;
   const p=passages[pi]||{};
@@ -965,23 +999,30 @@ function renderQuizSlot(pi){
     if((q.pi||0)!==pi) return;
     if(q.type==="banked") banked.push(idx); else plain.push({q,idx});
   });
+  const bankedOrdered=orderBankedByPosition(p.text,banked);
   slot.innerHTML="";
   const block=slot.closest(".passage-block");
   const slots=block?Array.from(block.querySelectorAll(".bank-slot")):[];
-  banked.forEach((qi,k)=>{
+  bankedOrdered.forEach((qi,k)=>{
     const q=aiQuiz[qi];
     const words=(p.words&&p.words.length)?p.words:(q.options||[]);
     const anchor=slots[k];
     if(anchor){
+      const wrap=document.createElement("span");
+      wrap.className="bank-anchor"; wrap.dataset.aq=qi;
+      const no=document.createElement("span"); no.className="bank-no"; no.textContent=k+1;
       const sel=document.createElement("select");
       sel.className="bank-select inline-bank"; sel.dataset.aq=qi;
-      sel.innerHTML=`<option value="-1" selected>__</option>`+words.map((w,oi)=>`<option value="${oi}">${optLetter(oi)}</option>`).join("");
-      anchor.replaceWith(sel);
+      sel.innerHTML=`<option value="-1" selected>__</option>`+words.map((w,oi)=>`<option value="${oi}">${optLetter(oi)}. ${esc(w)}</option>`).join("");
+      const tts=document.createElement("button"); tts.className="a-tts"; tts.dataset.quiz=qi; tts.textContent="🔊";
+      const ans=document.createElement("span"); ans.className="bank-ans"; ans.hidden=true;
+      wrap.appendChild(no); wrap.appendChild(sel); wrap.appendChild(tts); wrap.appendChild(ans);
+      anchor.replaceWith(wrap);
     }else{
       slot.appendChild(buildQuestionEl(q,qi+1));
     }
   });
-  slots.forEach((s,k)=>{ if(k>=banked.length) s.remove(); });
+  slots.forEach((s,k)=>{ if(k>=bankedOrdered.length) s.remove(); });
   if(plain.length){
     const t=document.createElement("div"); t.className="quiz-slot-title"; t.textContent="📝 本篇作答";
     slot.appendChild(t);
@@ -1035,11 +1076,14 @@ function gradeQuiz(){
     }else{
       objective++;
       const wt=q.score||1; objMax+=wt;
-      if(sel===q.ans){ right++; objScore+=wt; } else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
+      if(sel===q.ans){ right++; objScore+=wt; } else if(sel!==null&&sel!==undefined&&opts[sel]) opts[sel].classList.add("wrong");
       if(opts[q.ans]) opts[q.ans].classList.add("correct");
       if(q.type==="banked"){
         const selEl=document.querySelector(`.bank-select[data-aq="${qi}"]`);
-        if(selEl){ selEl.value=String(q.ans); selEl.classList.add(sel===q.ans?"correct":"wrong"); }
+        const ansEl=document.querySelector(`.bank-anchor[data-aq="${qi}"] .bank-ans`);
+        const rightWord=q.options&&q.options[q.ans]!=null?q.options[q.ans]:"";
+        if(selEl){ selEl.classList.add(sel===q.ans?"correct":"wrong"); }
+        if(ansEl){ ansEl.hidden=false; ansEl.textContent="✓ "+optLetter(q.ans)+". "+rightWord; ansEl.classList.toggle("wrong",sel!==q.ans); }
       }
       ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${sel===q.ans?"good":"warn"}">${sel===q.ans?"回答正确":"回答错误"}</span>`;
     }
@@ -1202,7 +1246,11 @@ function exportTxt(){
   L.push("【作答记录】");
   if(hasRecord){
     aiQuiz.forEach((q,qi)=>{
-      const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
+      let mine=String(aiAnswers[qi]??"").trim()||"（未作答）";
+      if(mine!=="（未作答）"&&!SUBJECTIVE_TYPES.includes(q.type)){
+        const idx=+mine;
+        if(!Number.isNaN(idx)&&q.options&&q.options[idx]!=null){ mine=q.type==="matching"?q.options[idx]:`${optLetter(idx)}. ${q.options[idx]}`; }
+      }
       L.push(`${qi+1}. [${QTYPE_META[q.type].label}] 我的作答：${mine}`);
       const g=q._grade;
       if(g){
@@ -1280,7 +1328,8 @@ function redoQuiz(){
   aiAnswers=aiQuiz.map(()=>null);
   aiQuiz.forEach(q=>{delete q._grade});
   document.querySelectorAll(".short-ans").forEach(t=>{t.value="";});
-  document.querySelectorAll(".bank-select").forEach(s=>{s.value="-1";});
+  document.querySelectorAll(".bank-select").forEach(s=>{s.value="-1"; s.classList.remove("correct","wrong");});
+  document.querySelectorAll(".bank-ans").forEach(a=>{a.hidden=true; a.textContent=""; a.classList.remove("wrong");});
   document.querySelectorAll(".opt").forEach(o=>o.classList.remove("correct","wrong","sel"));
   document.querySelectorAll(".explain").forEach(e=>{ e.classList.remove("show"); e.innerHTML=""; });
   $("gradeResult").textContent="";
@@ -1443,7 +1492,7 @@ const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成�
 【各题型规则】
 - careful 仔细阅读单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
-- banked 选词填空：options 为给定的 15 个备选词（不得增删改写、不得重复），ans 为正确词下标（0 起）；题干 q 必须保留该空所在句中的 ___ 空格，不要把答案词填进空里。
+- banked 选词填空：options 为给定的 15 个备选词（不得增删改写、不得重复），ans 为正确词下标（0 起）；题干 q 必须保留该空所在句中的 ___ 空格，不要把答案词填进空里；题目必须按空位在短文中出现的先后顺序排列，第一题对应文中第一个空，依次类推。
 - matching 段落匹配：题干 q 为对应某一段落的陈述性信息或观点句（不要写成 "What / Why / According to…" 式疑问句）；options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
 - short 简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
 - summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的摘要（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
