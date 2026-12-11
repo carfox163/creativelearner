@@ -245,7 +245,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.56</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.57</div>
 
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
@@ -735,12 +735,14 @@ function startMaterialPlayback(){
     }else{
       const allow=$("allowReplay").checked;
       const rounds=allow?2:1;
+      const SENT_GAP=250; // 正常句子间停顿基准（毫秒）
+      const PARA_GAP=Math.round(SENT_GAP*1.2); // 段间停顿 = 句间 ×1.2 = 300ms
       for(let r=0;r<rounds;r++){
         const lastRound=r===rounds-1;
         segs.forEach((s,i)=>{
           const lastSeg=i===segs.length-1;
-          // 材料读完停 2 秒再出题干；遍内句间按正常句末短停，非最后一遍末段不停 2 秒
-          const pauseAfter=lastSeg?(lastRound?2000:300):400;
+          // 材料读完停 2 秒再出题干；遍内段间按句间 ×1.2 短停，非最后一遍末段不停 2 秒
+          const pauseAfter=lastSeg?(lastRound?2000:300):PARA_GAP;
           enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter});
         });
       }

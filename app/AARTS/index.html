@@ -86,7 +86,7 @@
     </a>
     <div><div class="brand-title">AI辅助阅读训练系统</div><div class="brand-sub">AI-Assisted Reading Training System（AARTS）· By CreativeLearner</div></div>
   </div>
-  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文 / 英语难度后载入文章，点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该难度的语言、字数与题型规则调教文章并自动出题；题型含客观单选 / 判断 / 匹配与主观简答 / 摘要，主观题提交后由 AI 按百分制批阅，给出要点、语言、连贯三维度得分与评语。先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。英文由 Ryan 朗读，中文及混合由 Yunyang 朗读。成绩暂保存在本机，待后续部署 Supabase 后，为大家提供在线储存服务。</div>
+  <div class="edge-note">💡 若使用朗读功能，须使用 Microsoft Edge 浏览器。选择考试难度后载入参考文章（中英文皆可，留空视为让 CreativeLearner 为您生成），点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该考试难度的语言、字数与题型规则调教 / 生成文章并自动出题；题型含客观、主观题，提交后由 AI 评阅并给出结果。先在线作答，提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。成绩暂保存在本机，待后续部署 Supabase 后，为大家提供注册登录后的在线个人储存服务。</div>
 </div></header>
 
 <div class="wrap">
@@ -207,7 +207,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.52</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.55</div>
 
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
@@ -571,7 +571,6 @@ async function fetchReview(){
 function renderQuiz(qs){
   const box=$("quizBox"); box.innerHTML="";
   if(!qs.length){ box.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; return; }
-  const lv=curLevel();
   const letters=["A","B","C","D"];
   // 按篇分组，保留现有客观/主观排序后的相对顺序
   const order=[]; const byPi={};
@@ -588,7 +587,7 @@ function renderQuiz(qs){
       if(isSubj){
         body=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
       }else{
-        body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span>${ttsBtn(`${L}. ${o}`,lv.qLang)}</div>`;}).join("");
+        body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
       }
       d.innerHTML=
         `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+body;
@@ -597,7 +596,6 @@ function renderQuiz(qs){
   });
   box.querySelectorAll(".opt").forEach(el=>el.onclick=(e)=>{
     if(submitted) return;
-    if(e.target.closest(".a-tts")) return; // 点选项旁喇叭，不选中该选项
     if(el.dataset.ao===undefined) return; // 简答作答框，不参与选项选择
     const qi=+el.dataset.aq;
     box.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
@@ -1121,6 +1119,7 @@ function pickVoice(lang){ return voiceFor("男声", lang); }
 let speakQueue=[];
 let speakIdx=0;
 let speaking=false, paused=false;
+let activeKey=""; // 当前朗读/暂停内容的标识：同一喇叭再点才暂停/继续，换喇叭则打断切换
 let rateMul=1; // 朗读倍速（0.8~1.2），由语速滑竿调节
 let _startTimer=null;
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
@@ -1129,7 +1128,7 @@ function stopSpeech(){
   speakIdx=0;
   if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
   if("speechSynthesis" in window) speechSynthesis.cancel();
-  speaking=false; paused=false;
+  speaking=false; paused=false; activeKey="";
 }
 /* 切换喇叭后稍候再发声，避开 cancel 异步清空同帧新 utterance 的竞态 */
 function scheduleStart(){
@@ -1189,6 +1188,7 @@ function speakText(text,lang,role){
   if(!text) return;
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   stopSpeech();
+  activeKey="t:"+text;
   enqueueSpeak(text,lang,{role:role||"男声"});
   scheduleStart();
 }
@@ -1196,6 +1196,7 @@ function speakText(text,lang,role){
 function readOneVocab(vi){
   const v=vocabData[vi]; if(!v) return;
   stopSpeech();
+  activeKey="v:"+vi;
   enqueueSpeak(v.term,detectLang(v.term));
   enqueueSpeak(v.meaning,"zh");
   enqueueSpeak(v.note,"zh");
@@ -1205,6 +1206,7 @@ function readOneVocab(vi){
 function readOneAnalysis(ai){
   const a=analysisData[ai]; if(!a) return;
   stopSpeech();
+  activeKey="a:"+ai;
   enqueueSpeak(a.sentence,detectLang(a.sentence));
   enqueueSpeak(a.structure,"zh");
   enqueueSpeak(a.translation,"zh");
@@ -1216,6 +1218,7 @@ function readOneQuiz(qi){
   const q=aiQuiz[qi]; if(!q) return;
   const lv=curLevel();
   stopSpeech();
+  activeKey="q:"+qi;
   enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
   q.options.forEach((o,oi)=>{
     const L=["A","B","C","D"][oi]||String(oi+1);
@@ -1227,6 +1230,7 @@ function readAllQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，开始阅读后再连续朗读。"); return; }
   const lv=curLevel();
   stopSpeech();
+  activeKey="aq";
   aiQuiz.forEach((q,qi)=>{
     enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
     q.options.forEach((o,oi)=>{
@@ -1239,6 +1243,7 @@ function readAllQuiz(){
 function readAllVocab(){
   if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; }
   stopSpeech();
+  activeKey="av";
   vocabData.forEach(v=>{
     enqueueSpeak(v.term,detectLang(v.term));
     enqueueSpeak(v.meaning,"zh");
@@ -1250,6 +1255,7 @@ function readAllVocab(){
 function readAllAnalysis(){
   if(!analysisData.length){ alert("暂无长难句解析。"); return; }
   stopSpeech();
+  activeKey="aa";
   analysisData.forEach(a=>{
     enqueueSpeak(a.sentence,detectLang(a.sentence));
     enqueueSpeak(a.structure,"zh");
@@ -1261,6 +1267,7 @@ function readAllAnalysis(){
 function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照阅读。"); return; }
   stopSpeech();
+  activeKey="ac";
   paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,"zh"); });
   scheduleStart();
 }
@@ -1269,19 +1276,20 @@ function ttsBtn(text,lang){
   return `<button class="a-tts" data-tts="${esc(text)}" data-lang="${lang||detectLang(text)}">🔊</button>`;
 }
 document.addEventListener("click",e=>{
-  // 朗读中再点任意喇叭：暂停；暂停中再点：继续接着读；空闲才开始播放对应内容
-  const anyBtn=e.target.closest("[data-vocab],[data-ai],[data-quiz],[data-tts]");
-  if(anyBtn && toggleSpeech()){ e.stopPropagation(); return; }
+  // 同一喇叭再点：暂停 / 继续本段；换一个喇叭：打断并停止其他正在播放的内容，开始播放本段；空闲则直接播放本段
   const vi=e.target.closest("[data-vocab]");
-  if(vi){ e.stopPropagation(); readOneVocab(+vi.dataset.vocab); return; }
   const ai=e.target.closest("[data-ai]");
-  if(ai){ e.stopPropagation(); readOneAnalysis(+ai.dataset.ai); return; }
   const qb=e.target.closest("[data-quiz]");
-  if(qb){ e.stopPropagation(); readOneQuiz(+qb.dataset.quiz); return; }
   const b=e.target.closest("[data-tts]");
-  if(!b) return;
+  let key=null, fn=null;
+  if(vi){ key="v:"+vi.dataset.vocab; fn=()=>readOneVocab(+vi.dataset.vocab); }
+  else if(ai){ key="a:"+ai.dataset.ai; fn=()=>readOneAnalysis(+ai.dataset.ai); }
+  else if(qb){ key="q:"+qb.dataset.quiz; fn=()=>readOneQuiz(+qb.dataset.quiz); }
+  else if(b){ key="t:"+b.dataset.tts; fn=()=>speakText(b.dataset.tts,b.dataset.lang); }
+  else return;
   e.stopPropagation();
-  speakText(b.dataset.tts,b.dataset.lang);
+  if(activeKey===key){ toggleSpeech(); return; } // 本段：暂停 / 继续
+  fn(); // 其他段或空闲：打断其他并播放本段
 });
 
 /* 文档拖入加载（仅支持 .txt） */
@@ -1303,7 +1311,12 @@ function loadDocFile(f){
 })();
 
 $("article").placeholder=INTRO_NOTE;
-$("passageTts").onclick=()=>{ if(!toggleSpeech()) speakText((normalizedArticle||$("article").value).trim(),curLevel().lang); };
+$("passageTts").onclick=()=>{
+  const text=(normalizedArticle||$("article").value).trim();
+  if(!text) return;
+  if(activeKey==="t:"+text){ toggleSpeech(); return; } // 全文：暂停 / 继续
+  speakText(text,curLevel().lang); // 其他段或空闲：打断并播放全文
+};
 updateLevelTitle();
 renderQTypes();
 renderHistory();
