@@ -77,11 +77,18 @@
   .badge.good{background:#e7f6ef;color:var(--good)}
   .badge.warn{background:#fdecec;color:var(--warn)}
   .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#f3f9fa;cursor:pointer}
+  .qtype-item.cet{background:#eef6f7;border-color:#c7e3e8}
+  .qtype-item.extra{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item .qt-name{font-size:13px}
-  .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item input[type=checkbox]{margin:0}
-  .qtype-item .qtype-num{width:56px;padding:4px 8px}
-  .qtype-item .qtype-num:disabled{opacity:.45}
+  .qt-group{margin:6px 0}
+  .qt-group-title{font-size:12px;color:var(--sub);font-weight:700;margin:4px 0}
+  .qt-items{display:flex;flex-wrap:wrap;gap:8px}
+  .qt-mini{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+  .qt-mini select{width:auto;padding:3px 6px;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .qt-mini select:disabled{opacity:.4;cursor:not-allowed;background:#f2f4f5}
+  .qt-fixed{font-size:12px;color:var(--sub)}
+  .qt-total{margin-top:8px}
   .short-ans{width:100%;min-height:54px;resize:vertical}
   .subj-box{margin-top:6px}
   .mine-answer{margin-top:8px;padding:10px 12px;background:#e3f1f3;border:1px solid var(--line);border-radius:10px;font-size:13px}
@@ -139,16 +146,6 @@
           <option value="toefl">托福阅读</option>
         </optgroup>
       </select>
-    </div>
-    <div class="toolbar" id="passageRow">
-      <label class="muted">篇数</label>
-      <select id="passageNum" style="width:auto" onchange="onPassageNumChange()">
-        <option value="1">1 篇</option>
-        <option value="2" selected>2 篇</option>
-        <option value="3">3 篇</option>
-        <option value="4">4 篇</option>
-      </select>
-      <span class="muted" id="passageHint">每篇至少 1 题</span>
     </div>
     <div class="toolbar" id="qTypeBar" style="gap:10px;flex-wrap:wrap"></div>
     <div class="toolbar">
@@ -229,25 +226,72 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.57</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.60</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
-/* 题型元数据：objective 客观 / subjective 主观；score 为每题分值（主观题不计分，0） */
-/* 客观：single 通用单选 / tf 判断正误 / match 通用匹配 / banked 选词填空 / matching 段落匹配 / careful 仔细阅读单选 */
+/* 题型元数据：kind objective/subjective；score 每题分值；group cet=真题组（品牌色）/ extra=其他题型组（橙色）；
+ * one=true 表示一篇一题（摘要/总结，固定 1 题/篇）。其余题型题量是否固定由各难度真题表 LEVEL_EXAM 决定。 */
 const QTYPE_META={
-  single:{label:"单选题",desc:"四选一客观题",kind:"objective",score:1},
-  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective",score:1},
-  match:{label:"匹配题",desc:"信息匹配 / 标题匹配（DIY）",kind:"objective",score:1},
-  banked:{label:"词汇理解·选词填空",desc:"短文挖空，15 个备选词选词补全",kind:"objective",score:0.5},
-  matching:{label:"长篇阅读·段落匹配",desc:"题干信息匹配原文段落",kind:"objective",score:1},
-  careful:{label:"仔细阅读·单选",desc:"四选一，深度理解细节/主旨/推理",kind:"objective",score:2},
-  short:{label:"简答",desc:"按要点作答，AI 批阅",kind:"subjective",score:0},
-  summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅",kind:"subjective",score:0}
+  banked:{label:"词汇理解·选词填空",desc:"短文挖空，15 个备选词选词补全",kind:"objective",score:0.5,group:"cet"},
+  matching:{label:"长篇阅读·段落匹配",desc:"题干信息匹配原文段落",kind:"objective",score:1,group:"cet"},
+  careful:{label:"仔细阅读·单选",desc:"四选一，深度理解细节/主旨/推理",kind:"objective",score:2,group:"cet"},
+  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective",score:1,group:"extra"},
+  short:{label:"简答",desc:"按要点分题作答，AI 批阅（一篇多题）",kind:"subjective",score:0,group:"extra"},
+  summary:{label:"摘要",desc:"概括段落与文章要点，写成摘要（一篇一题）",kind:"subjective",score:0,group:"extra",one:true},
+  conclude:{label:"总结",desc:"归纳全文结论、收获与启示，写成总结（一篇一题）",kind:"subjective",score:0,group:"extra",one:true}
+};
+/* 各考试难度的真题题型；值为每篇固定题数，null 表示该题型在本难度题量不固定、由用户开放设置（1–10 题）。
+ * 取值依据各考试阅读真题公开大纲与样卷；题量确定的才写死，不确定的留空。未列出的题型归入“其他题型”。 */
+const LEVEL_EXAM={
+  /* 英语 */
+  cet4:{banked:10,matching:10,careful:5},
+  cet6:{banked:10,matching:10,careful:5},
+  zhongkao_en:{careful:null},
+  gaokao_en:{careful:null,matching:5},
+  kaoyan_en:{careful:5,matching:5},
+  tem4:{careful:null,short:null},
+  tem8:{careful:null,short:null},
+  ielts:{careful:null,tf:null,matching:null},
+  toefl:{careful:10},
+  /* 中文 */
+  hsk4:{careful:null},
+  hsk5:{careful:null},
+  hsk6:{careful:null},
+  mhk3:{careful:null},
+  mhk4:{careful:null},
+  zhongkao_zh:{careful:null,short:null},
+  gaokao_zh:{careful:null,short:null},
+  daxue_zh:{careful:null,short:null},
+  xingce_zh:{careful:null,matching:null}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
+
+/* 某难度真题题型：返回 [{type, fixedPer}]，fixedPer 为数字（固定题数）或 null（题量开放） */
+function examTypesOf(lv){
+  const e=LEVEL_EXAM[lv.id]||{careful:null};
+  return Object.entries(e).map(([type,fixedPer])=>({type,fixedPer}))
+    .filter(x=>QTYPE_META[x.type]);
+}
+/* 某难度某题型每篇题数：数字=固定；null=开放；one 题型固定 1 */
+function fixedPerOf(lv,type){
+  const e=LEVEL_EXAM[lv.id]||{};
+  if(type in e) return e[type];
+  if(QTYPE_META[type].one) return 1;
+  return null;
+}
+/* 某难度其他题型（非真题）：free（题量开放，判断/简答）与 one（一篇一题，摘要/总结）两组；
+ * 真题专属题型（选词填空/段落匹配/仔细阅读）只通过真题表出现，不进其他组。 */
+function extraTypesOf(lv){
+  const exam=new Set(Object.keys(LEVEL_EXAM[lv.id]||{careful:null}));
+  const FREE_EXTRA=["tf","short"];
+  const ONE_EXTRA=["summary","conclude"];
+  const free=FREE_EXTRA.filter(t=>!exam.has(t));
+  const one=ONE_EXTRA.filter(t=>!exam.has(t));
+  return {free,one};
+}
 
 /* CET-4 / CET-6 整套真题阅读计划：三段式，合计 30 题 / 35 分 / 限时 40 分钟；四级六级框架一致，仅篇幅与难度不同 */
 const FULLSET_PLAN=[
@@ -262,41 +306,41 @@ const FULLSET_TOTAL_Q=FULLSET_PLAN.reduce((s,p)=>s+p.passages*p.per,0);
 const FULLSET_TOTAL_SCORE=FULLSET_PLAN.reduce((s,p)=>s+p.passages*p.per*p.score,0);
 const FULLSET_MINUTES=40;
 const LEVELS={
-  hsk4:{id:"hsk4",lang:"zh",qLang:"zh",name:"HSK4 汉语",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
+  hsk4:{id:"hsk4",lang:"zh",qLang:"zh",name:"HSK4 汉语",range:"300–600 字",min:300,max:600,unit:"字",
     brief:"词汇严格限定在 HSK4 大纲 1200 常用词范围内；以短句为主，单篇最多仅允许 2 个基础复句；不出现生僻字与复杂文化典故；题型以细节定位、关键信息提取为主。"},
-  hsk5:{id:"hsk5",lang:"zh",qLang:"zh",name:"HSK5 汉语",range:"300–800 字",min:300,max:800,unit:"字",qTypes:["single","tf","match"],defaults:{single:3,tf:1,match:1,short:0,summary:0},
+  hsk5:{id:"hsk5",lang:"zh",qLang:"zh",name:"HSK5 汉语",range:"300–800 字",min:300,max:800,unit:"字",
     brief:"词汇覆盖 HSK5 大纲约 2500 词，句式由短句过渡到复合句，可含少量常用连接成分；题型以细节定位、主旨概括、信息判断为主。"},
-  hsk6:{id:"hsk6",lang:"zh",qLang:"zh",name:"HSK6 汉语",range:"300–800 字",min:300,max:800,unit:"字",qTypes:["single","match","short"],defaults:{single:3,tf:0,match:1,short:1,summary:0},
+  hsk6:{id:"hsk6",lang:"zh",qLang:"zh",name:"HSK6 汉语",range:"300–800 字",min:300,max:800,unit:"字",
     brief:"词汇覆盖 HSK6 大纲约 5000 词，含成语、惯用语与抽象表达；长句与复句增多，篇章具备多层逻辑；题型考察推理判断、作者观点、词义语境推断与段落大意匹配。"},
-  mhk3:{id:"mhk3",lang:"zh",qLang:"zh",name:"MHK 三级",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
+  mhk3:{id:"mhk3",lang:"zh",qLang:"zh",name:"MHK 三级",range:"300–600 字",min:300,max:600,unit:"字",
     brief:"面向少数民族汉语水平考试三级，贴近生活、社会与学习话题，使用规范常用表达；题型为细节理解、信息判断与关键句提取。"},
-  mhk4:{id:"mhk4",lang:"zh",qLang:"zh",name:"MHK 四级",range:"300–600 字",min:300,max:600,unit:"字",qTypes:["single","match","tf"],defaults:{single:2,tf:1,match:2,short:0,summary:0},
+  mhk4:{id:"mhk4",lang:"zh",qLang:"zh",name:"MHK 四级",range:"300–600 字",min:300,max:600,unit:"字",
     brief:"MHK 四级，题材扩展到社会文化、说明议论，句子结构较复杂；题型覆盖信息匹配、主旨归纳与推理判断。"},
-  zhongkao_zh:{id:"zhongkao_zh",lang:"zh",qLang:"zh",name:"中考语文",range:"500–1000 字",min:500,max:1000,unit:"字",qTypes:["single","match"],defaults:{single:3,tf:0,match:2,short:0,summary:0},
+  zhongkao_zh:{id:"zhongkao_zh",lang:"zh",qLang:"zh",name:"中考语文",range:"500–1000 字",min:500,max:1000,unit:"字",
     brief:"优先选择中考高频短篇记叙文、基础说明文体裁；仅使用常见常用成语，不出现晦涩文学表达；题型覆盖事件梳理、人物基础情感分析、关键句理解。"},
-  gaokao_zh:{id:"gaokao_zh",lang:"zh",qLang:"zh",name:"高考语文",range:"800–1500 字",min:800,max:1500,unit:"字",qTypes:["single","match","short"],defaults:{single:3,tf:0,match:1,short:1,summary:0},
+  gaokao_zh:{id:"gaokao_zh",lang:"zh",qLang:"zh",name:"高考语文",range:"800–1500 字",min:800,max:1500,unit:"字",
     brief:"覆盖高考核心论述类短文、抒情散文等体裁；可适当加入少量专业术语；文本具备清晰的多层逻辑；题型考察论证思路梳理、作者观点推断、表达技巧鉴赏。"},
-  daxue_zh:{id:"daxue_zh",lang:"zh",qLang:"zh",name:"大学语文",range:"1000–2000 字",min:1000,max:2000,unit:"字",qTypes:["single","short"],defaults:{single:3,tf:0,match:0,short:1,summary:0},
+  daxue_zh:{id:"daxue_zh",lang:"zh",qLang:"zh",name:"大学语文",range:"1000–2000 字",min:1000,max:2000,unit:"字",
     brief:"选用经典散文节选、浅度人文随笔、文化评论类文本；可涉及文史哲相关思辨内容，包含合理的文化背景信息；逻辑层次丰富；题型考察主旨提炼、观点辨析、拓展解读。"},
-  xingce_zh:{id:"xingce_zh",lang:"zh",qLang:"zh",name:"行测 · 言语理解",range:"片段150–300字/篇章800–1200字",min:150,max:1200,unit:"字",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
+  xingce_zh:{id:"xingce_zh",lang:"zh",qLang:"zh",name:"行测 · 言语理解",range:"片段150–300字/篇章800–1200字",min:150,max:1200,unit:"字",
     brief:"公务员行政职业能力测验·言语理解：片段阅读单段 150–300 字，篇章阅读 800–1200 字；题型为主旨概括、意图判断、细节判断、语句衔接与顺序排列。"},
-  zhongkao_en:{id:"zhongkao_en",lang:"en",qLang:"en",name:"中考英语",range:"200–300 词",min:200,max:300,unit:"词",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
+  zhongkao_en:{id:"zhongkao_en",lang:"en",qLang:"en",name:"中考英语",range:"200–300 词",min:200,max:300,unit:"词",
     brief:"词汇限定在中考 1500–1600 大纲词范围内，仅允许 1–2 个标注中文释义的超纲词；以简单句、基础并列句为主；题型为细节判断类。"},
-  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",qTypes:["single","tf"],defaults:{single:3,tf:2,match:0,short:0,summary:0},
+  gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",
     brief:"以高考 3500 大纲词为核心，可适当加入熟词僻义与派生词；包含少量基础定语、状语从句；题型覆盖主旨概括、简单推理。"},
-  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"300–350 词/篇",min:300,max:350,unit:"词",qTypes:["careful","single","tf","match","banked","matching"],defaults:{careful:10,single:0,tf:0,match:0,banked:0,matching:0,short:0,summary:0},
+  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"300–350 词/篇",min:300,max:350,unit:"词",
     brief:"四级阅读：核心词与常用词组，题材含科普说明文、新闻报道、议论文；长难句约 20%。真题三段式篇幅——选词填空短文 200–250 词；长篇匹配约 1000 词、12–15 段；仔细阅读每篇 300–350 词。题型考察信息定位细节、推理与段落主旨归纳。CET 阅读题均为客观选择题。"},
-  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"400–450 词/篇",min:400,max:450,unit:"词",qTypes:["careful","single","tf","match","banked","matching"],defaults:{careful:10,single:0,tf:0,match:0,banked:0,matching:0,short:0,summary:0},
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"400–450 词/篇",min:400,max:450,unit:"词",
     brief:"六级阅读：覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句约 35%，文本更长、逻辑分析要求更高。真题三段式篇幅——选词填空短文 250–300 词；长篇匹配约 1200 词、12–15 段；仔细阅读每篇 400–450 词。题型考察态度判断、推理与跨段信息整合。CET 阅读题均为客观选择题。"},
-  kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",qTypes:["single","match"],defaults:{single:4,tf:0,match:1,short:0,summary:0},
+  kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",
     brief:"以考研核心词为主，重点考察熟词僻义；允许少量无注释的超纲派生词；大量出现从句嵌套、插入语类长难句；以科学说明文、议论文为主；配套覆盖深层逻辑推理、干扰选项辨析。"},
-  tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",qTypes:["single","match","tf"],defaults:{single:3,tf:1,match:1,short:0,summary:0},
+  tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",
     brief:"英语专业四级阅读，题材涵盖社会、文化、教育、科普；词汇含专业级派生词，长难句占比偏高；题型为细节、推理、态度与信息匹配。"},
-  tem8:{id:"tem8",lang:"en",qLang:"en",name:"TEM-8 专八",range:"600–800 词",min:600,max:800,unit:"词",qTypes:["single","match"],defaults:{single:3,tf:0,match:1,short:0,summary:0},
+  tem8:{id:"tem8",lang:"en",qLang:"en",name:"TEM-8 专八",range:"600–800 词",min:600,max:800,unit:"词",
     brief:"英语专业八级阅读，题材学术性与思辨性更强，词汇量要求高，句式复杂、修辞丰富；题型为主旨推断、态度辨析、篇章结构与释义匹配。"},
-  ielts:{id:"ielts",lang:"en",qLang:"en",name:"雅思阅读",range:"700–1000 词",min:700,max:1000,unit:"词",qTypes:["single","match"],defaults:{single:3,tf:0,match:2,short:0,summary:0},
+  ielts:{id:"ielts",lang:"en",qLang:"en",name:"雅思阅读",range:"700–1000 词",min:700,max:1000,unit:"词",
     brief:"雅思阅读，三篇长文 700–1000 词，题材科普、社会、商业；题型含选择、判断、段落标题匹配与信息匹配；注重同义替换与定位。"},
-  toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福阅读",range:"700–1000 词",min:700,max:1000,unit:"词",qTypes:["single","match"],defaults:{single:3,tf:0,match:2,short:0,summary:0},
+  toefl:{id:"toefl",lang:"en",qLang:"en",name:"托福阅读",range:"700–1000 词",min:700,max:1000,unit:"词",
     brief:"托福阅读，学术科普长文 700–1000 词，含学科概念与论证结构；题型为事实信息、推理、句子简化、文本插入与篇章小结匹配。"}
 };
 function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
@@ -304,23 +348,40 @@ function curLevel(){ return LEVELS[$("level").value]||LEVELS.cet4; }
 /* ---- 整套 / DIY 两种模式：整套仅 CET-4 / CET-6 可用 ---- */
 let fullSet=false;
 function isCet(){ return ["cet4","cet6"].includes(curLevel().id); }
-function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,banked:0,matching:0,careful:0,short:0,summary:0}, lv.defaults||{}); }
+const MAX_PASSAGES=5;
 
-/* 篇数 P → 总题量区间：1篇1-5、2篇6-10、3篇11-15、4篇16-20；单篇约束 1-5 题 */
-function qRange(P){
-  const lo=[1,6,11,16][P-1]||1;
-  const hi=[5,10,15,20][P-1]||5;
-  return {lo,hi};
+/* 各题型勾选配置：on 是否勾选，passages 篇数，per 每篇题数（仅 free 题型可设 1–10） */
+let typeConfig={};
+function ensureCfg(t){ if(!typeConfig[t]) typeConfig[t]={on:false,passages:0,per:1}; return typeConfig[t]; }
+function initTypeConfig(lv){
+  typeConfig={};
+  Object.keys(QTYPE_META).forEach(t=>{ ensureCfg(t); });
+  // 默认组卷：CET 默认仔细阅读 2 篇（10 小题）；其余难度默认仔细阅读 1 篇；主观题默认不勾
+  if(isCet()){
+    typeConfig.careful.on=true; typeConfig.careful.passages=2;
+  }else{
+    typeConfig.careful.on=true; typeConfig.careful.passages=1;
+  }
+}
+function calcTotal(){
+  const lv=curLevel(); let q=0,p=0;
+  Object.keys(typeConfig).forEach(t=>{
+    const c=typeConfig[t]; if(!c.on||c.passages<1) return;
+    const fp=fixedPerOf(lv,t);
+    const per=fp!=null?fp:Math.min(10,Math.max(1,c.per||1));
+    q+=c.passages*per; p+=c.passages;
+  });
+  return {q,p};
 }
 
 function renderQTypes(){
   const lv=curLevel(), bar=$("qTypeBar");
   if(!bar) return;
+  if(!Object.keys(typeConfig).length) initTypeConfig(lv);
   const cet=isCet();
   const head = cet
     ? `<label class="qtype-item" style="border-color:var(--brand)"><input type="checkbox" id="fullSetCb" ${fullSet?"checked":""}> <span class="qt-name">真题整套（${FULLSET_TOTAL_Q} 题 / ${FULLSET_TOTAL_SCORE} 分 / ${FULLSET_MINUTES} 分钟）</span></label>`
     : "";
-  const passRow=$("passageRow"); if(passRow) passRow.style.display = fullSet?"none":"";
 
   if(fullSet){
     bar.innerHTML = head + `<span class="muted" style="margin-left:10px">${FULLSET_PLAN.map(p=>`${p.label} ${p.passages} 篇×${p.per} 题`).join("；")}，合计 ${FULLSET_TOTAL_Q} 题 / ${FULLSET_TOTAL_SCORE} 分；限时 ${FULLSET_MINUTES} 分钟（仅计时，不强制交卷）。</span>`;
@@ -328,54 +389,56 @@ function renderQTypes(){
     return;
   }
 
-  const P=nPassages(), {lo,hi}=qRange(P);
-  const d=defaultsOf(lv);
-  const defQ=Math.min(hi,Math.max(lo,Object.keys(d).reduce((s,t)=>s+(d[t]||0),0)||lo));
-  const checked=Object.keys(QTYPE_META).filter(t=>d[t]>0);
-  bar.innerHTML = head + '<span class="muted">题型：</span>'+Object.keys(QTYPE_META).map(t=>{
-    const on=checked.includes(t), kind=QTYPE_META[t].kind;
-    return `<label class="qtype-item ${kind}" title="${QTYPE_META[t].desc}">
-      <input type="checkbox" class="qtype-cb" value="${t}" ${on?"checked":""}>
-      <span class="qt-name">${QTYPE_META[t].label}</span>
-    </label>`;
-  }).join("")+
-  `<span class="muted" style="margin-left:10px">总题量</span>
-   <input type="number" id="quizTotal" class="qtype-num" value="${defQ}" min="${lo}" max="${hi}" style="width:84px">
-   <span class="muted">（${lo}–${hi} 题，每篇至少 1 题）</span>`;
-  bar.querySelectorAll(".qtype-cb").forEach(cb=>cb.addEventListener("change",()=>{
-    if(!selectedQTypes().length){ cb.checked=true; } // 至少保留一种题型
+  const exam=examTypesOf(lv);
+  const extra=extraTypesOf(lv);
+  const extraArr=[...extra.free.map(t=>({type:t})), ...extra.one.map(t=>({type:t,fixedPer:1}))];
+
+  const renderGroup=(types,cls,title)=>{
+    const items=types.map(x=>{
+      const type=x.type, meta=QTYPE_META[type], c=ensureCfg(type);
+      const off=c.on?"":"disabled";
+      const passSel=`<label class="qt-mini">篇 <select class="qt-pass" data-t="${type}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.passages===n?"selected":""}>${n}</option>`).join("")}</select></label>`;
+      let perCtrl;
+      if(x.fixedPer!=null){
+        perCtrl=`<span class="qt-fixed">${x.fixedPer} 题/篇</span>`;
+      }else if(meta.one){
+        perCtrl=`<span class="qt-fixed">1 题/篇</span>`;
+      }else{
+        perCtrl=`<label class="qt-mini">题/篇 <select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select></label>`;
+      }
+      return `<label class="qtype-item ${meta.group}" title="${meta.desc}">
+        <input type="checkbox" class="qt-on" value="${type}" ${c.on?"checked":""}>
+        <span class="qt-name">${meta.label}</span>
+        ${passSel}${perCtrl}
+      </label>`;
+    }).join("");
+    return `<div class="qt-group ${cls}"><span class="qt-group-title">${title}</span><div class="qt-items">${items}</div></div>`;
+  };
+
+  const total=calcTotal();
+  bar.innerHTML = head + renderGroup(exam,"cet",cet?"真题题型（CET）":"真题题型") + renderGroup(extraArr,"extra","其他题型")
+    + `<div class="qt-total"><span class="muted">总题量 <b id="quizTotal">${total.q}</b> 题 · 共 <b id="quizPass">${total.p}</b> 篇（上限 ${MAX_PASSAGES} 篇）</span></div>`;
+
+  bar.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
+    const c=ensureCfg(cb.value); c.on=cb.checked;
+    if(cb.checked&&c.passages<1) c.passages=1; if(!cb.checked) c.passages=0;
+    renderQTypes();
   }));
-  const cb=$("fullSetCb"); if(cb) cb.addEventListener("change",()=>{ fullSet=cb.checked; renderQTypes(); });
+  bar.querySelectorAll(".qt-pass").forEach(s=>s.addEventListener("change",()=>{
+    const c=ensureCfg(s.dataset.t); c.passages=parseInt(s.value,10);
+    c.on=c.passages>0; renderQTypes();
+  }));
+  bar.querySelectorAll(".qt-per").forEach(s=>s.addEventListener("change",()=>{
+    ensureCfg(s.dataset.t).per=Math.min(10,Math.max(1,parseInt(s.value,10)||1)); refreshTotal();
+  }));
+  const fb=$("fullSetCb"); if(fb) fb.addEventListener("change",()=>{ fullSet=fb.checked; renderQTypes(); });
 }
-function selectedQTypes(){
-  const boxes=Array.from(document.querySelectorAll(".qtype-cb"));
-  const picked=boxes.filter(c=>c.checked).map(c=>c.value).filter(t=>QTYPE_META[t]);
-  return picked.length?picked:["careful"];
+function refreshTotal(){
+  const t=calcTotal();
+  const qe=$("quizTotal"); if(qe) qe.textContent=t.q;
+  const pe=$("quizPass"); if(pe) pe.textContent=t.p;
 }
-function totalQ(){
-  const inp=$("quizTotal"); if(!inp) return 0;
-  const {lo,hi}=qRange(nPassages());
-  const v=parseInt(inp.value,10);
-  return isNaN(v)?lo:Math.min(Math.max(v,lo),hi);
-}
-/* 总题量 Q 分到 P 篇：尽量均分，余数补到前几篇；每篇至少 1 题 */
-function distribute(P,Q){
-  const base=Math.floor(Q/P), rem=Q%P;
-  return Array.from({length:P},(_,i)=>Math.max(1,base+(i<rem?1:0)));
-}
-/* 单篇 q 题分到所选题型：均分，余数补到前几类 */
-function typeSplit(q,types){
-  const k=types.length; if(!k) return [];
-  const base=Math.floor(q/k), rem=q%k;
-  return types.map((t,i)=>({type:t,count:Math.max(1,base+(i<rem?1:0))}));
-}
-function typeDist(){ return typeSplit(totalQ(),selectedQTypes()); }
-function onLevelChange(){ if(!isCet()) fullSet=false; updateLevelTitle(); renderQTypes(); }
-function nPassages(){
-  const v=parseInt($("passageNum").value,10);
-  return isNaN(v)?1:Math.min(Math.max(v,1),4);
-}
-function onPassageNumChange(){ renderQTypes(); }
+function onLevelChange(){ if(!isCet()) fullSet=false; typeConfig={}; updateLevelTitle(); renderQTypes(); }
 
 /* 整套 / DIY 统一规划：返回篇数组 plan，每项 {pi,type,label,count,score,dist:[{type,count}],topic} */
 function buildPlan(){
@@ -391,12 +454,17 @@ function buildPlan(){
     });
     return plan;
   }
-  const P=($("article").value.trim().length>0)?Math.max(passages.length,1):nPassages(), Q=totalQ(), perArr=distribute(P,Q), types=selectedQTypes();
-  for(let i=0;i<P;i++){
-    const t=types[i%types.length];   // 一篇固定一种题型：第 i 篇循环绑定所选题型
-    const dist=[{type:t,count:perArr[i]}];
-    plan.push({pi:i,type:t,label:QTYPE_META[t].label,count:perArr[i],score:QTYPE_META[t].score||1,dist,topic:""});
-  }
+  let pi=0; const lv=curLevel();
+  Object.keys(typeConfig).forEach(t=>{
+    const c=typeConfig[t]; if(!c.on||c.passages<1) return;
+    const fp=fixedPerOf(lv,t);
+    const per=fp!=null?fp:Math.min(10,Math.max(1,c.per||1));
+    for(let k=0;k<c.passages;k++){
+      plan.push({pi,type:t,label:QTYPE_META[t].label,count:per,score:QTYPE_META[t].score,
+        dist:[{type:t,count:per}],topic:""});
+      pi++;
+    }
+  });
   return plan;
 }
 
@@ -411,7 +479,7 @@ function pickTopics(n){
 }
 
 /* ================= 状态与历史记录 ================= */
-const INTRO_NOTE="　　在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。留空时 AI 将按所选难度与设定篇数原创阅读材料（1–4 篇）。\n　　AI 辅助阅读训练系统 AI-Assisted Reading Training System（AARTS）是面向全球跨文化阅读学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型的文本处理能力，给学习者提供阅读方面的智能辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
+const INTRO_NOTE="　　在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。留空时 AI 将按所选难度与设定篇数原创阅读材料（1–5 篇）。\n　　AI 辅助阅读训练系统 AI-Assisted Reading Training System（AARTS）是面向全球跨文化阅读学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型的文本处理能力，给学习者提供阅读方面的智能辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
 const LS="cl_reading_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let readyCount=0;          // 已就位的篇数（全部就位后才开放提交）
@@ -522,6 +590,8 @@ async function startReading(){
   readyCount=0; warn35=false; warn40=false;
   passages=splitPassages(article);
   plan=buildPlan();
+  if(!plan.length){ setStatus("⚠ 请至少勾选一个题型并设置篇数。","err"); return; }
+  if(plan.length>MAX_PASSAGES){ setStatus(`⚠ 总篇数不能超过 ${MAX_PASSAGES} 篇，当前 ${plan.length} 篇。`,"err"); return; }
   normalizedArticle=passages.map(p=>p.text).join("\n\n");
   clearInterval(timerInt); elapsedSec=0;
   $("timer").textContent="用时 0 秒";
@@ -658,7 +728,7 @@ async function buildQuizForPassage(lv,pl,passage,pi){
       : (d.type==="matching" ? "本篇为段落匹配，options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
     const content=await callAI([
       {role:"system",content:QUIZ_SYSTEM},
-      {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
+      {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要 / 总结）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
     ],1600);
     const data=extractJson(content);
     all=all.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))));
@@ -1197,7 +1267,7 @@ function extractJson(text){
 
 function sanitizeQuiz(list){
   return (list||[]).map(q=>{
-    let type=QTYPE_META[q.type]?q.type:"single";
+    let type=QTYPE_META[q.type]?q.type:"careful";
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"");
     const options=(q.options||[]).map(stripPrefix).filter(Boolean);
     const isSubj=SUBJECTIVE_TYPES.includes(type);
@@ -1218,20 +1288,20 @@ function sanitizeQuiz(list){
 const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成器，所有产出严格贴合对应考试的命题风格，完全匹配指定难度与字数规则，不得出现超纲内容、字数偏差和难度断层；题目为原创，适配日常应试训练。
 
 只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
-【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 single / careful / tf / match / banked / matching / short / summary 之一：
+【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 careful / tf / banked / matching / short / summary / conclude 之一：
 {
   "quiz": [ {"type":"careful", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
 }
 【各题型规则】
-- careful 仔细阅读单选 / single 通用单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
+- careful 仔细阅读单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
-- match 通用匹配：options 为打乱顺序的备选项（小标题 / 信息项），ans 为与题干匹配的【单个】备选项下标（0 起）；备选项可被多题复用。
 - banked 选词填空：options 为给定的 15 个备选词（不得增删改写），ans 为正确词下标（0 起）；题干 q 写明该空所在句与空格位置。
 - matching 段落匹配：options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
 - short 简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
-- summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的参考答案（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
-【CET 口径】CET-4 / CET-6 阅读题均为客观选择题，不出简答、摘要等主观题。
-【通用】explain 简要说明正确理由与排除理由；主观题（short / summary）给出参考答案与要点。
+- summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的摘要（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
+- conclude 总结：options 留空数组 []，ans 写一段归纳全文结论、收获与启示的总结（英文 100–150 词 / 中文 120–180 字），侧重结论推断与个人收获，区别于概括段意的摘要；explain 列出必须覆盖的结论要点。
+【CET 口径】CET-4 / CET-6 阅读题均为客观选择题，不出简答、摘要、总结等主观题。
+【通用】explain 简要说明正确理由与排除理由；主观题（short / summary / conclude）给出参考答案与要点。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
 
 /* 主观题 AI 批阅口径：百分制 + 三维度 + 遗漏要点 + 评语 */
