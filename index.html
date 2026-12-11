@@ -23,15 +23,19 @@
   @media(max-width:600px){img.logo{height:44px;padding:4px}}
   .brand-title{font-size:26px;font-weight:900;letter-spacing:.5px}
   .brand-sub{font-size:14px;opacity:.88;margin-top:2px}
-  .hero-desc{margin-top:16px;max-width:760px;font-size:15px;opacity:.92}
-  .hero-desc p{margin-top:8px}
-  .hero-desc .desc-list{margin:10px 0 0 18px;padding:0}
-  .hero-desc .desc-list li{margin-top:6px;font-size:13.5px;line-height:1.6}
   .edge-note{margin-top:14px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;max-width:720px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}
-  .stat{border:none;background:none;padding:8px 0}
-  .stat .num{font-size:26px;font-weight:900}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;justify-content:center}
+  .stat{flex:1 1 220px;max-width:300px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:baseline;gap:10px}
+  .stat .num{font-size:24px;font-weight:900}
   .stat .label{font-size:13px;opacity:.85}
+
+  .about-block{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px}
+  .about-block p{margin-top:10px;font-size:14px;color:var(--ink)}
+  .about-block ul{margin:10px 0 0 18px;padding:0}
+  .about-block li{margin-top:6px;font-size:13.5px;color:var(--sub);line-height:1.6}
+  .about-block li b{color:var(--ink)}
+  .about-logo{margin-top:22px;text-align:center}
+  .about-logo img{max-width:320px;width:100%;height:auto;border-radius:10px}
 
   section.group{margin-top:30px}
   .group-title{font-size:17px;font-weight:800;color:var(--brand-d);margin-bottom:14px;display:flex;align-items:center;gap:8px}
@@ -89,20 +93,6 @@
         <div class="brand-title">CreativeLearner AI数字化语言研学空间</div>
         <div class="brand-sub">Listening · Reading · Vocabulary · Dictation · Culture · Quiz · By CreativeLearner &amp; FarSeer</div>
       </div>
-    </div>
-    <div class="hero-desc">
-      <p>CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。网站把听力、阅读、词汇、听写、跨文化交际和学习风格测评整合在同一入口中，教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>
-      <p>平台围绕“分层输入 + AI 反馈 + 自主复盘”组织训练，目前已上线 7 类在线工具：</p>
-      <ul class="desc-list">
-        <li><b>AI 辅助听力训练（AALTS）：</b>汉语覆盖 HSK、MHK，英语覆盖中高考、四六级、考研、专四专八、雅思托福。支持盲听作答后显文稿与对照译文，客观题自动判分、主观题 AI 批阅，练习结果一键导出 TXT。</li>
-        <li><b>AI 辅助阅读训练（AARTS）：</b>分级阅读配套单选、判断、匹配与简答、摘要题型，主观题按百分制 AI 批阅，并提供词汇、长难句与对照阅读复盘。</li>
-        <li><b>单词挑战 Vocabulary Challenge：</b>针对生词与错词做计时挑战，快速检验记忆效果。</li>
-        <li><b>单词 / 短语 / 句子听写·跟读：</b>逐句听写、跟读回放，可导出带停顿标记的配音文案，供 TTS 软件生成 MP3。</li>
-        <li><b>跨文化交际能力测试（ICCT）：</b>情境化测评，从多维度生成能力报告与反馈。</li>
-        <li><b>学习风格自测：</b>识别视觉、听觉、动觉等学习倾向，匹配适合的学习路径。</li>
-        <li><b>研学资源目录：</b>集中检索课文、影视、听力、歌曲等语料与资料。</li>
-      </ul>
-      <p>此外，平台还有音标语音练习、词汇关系图谱、精读互动课件、写作翻译自评台、口语情景陪练、学习画像与成长档案、AI 备课助手、同伴互评量规、班级薄弱项看板、学习打卡徽章、影视歌曲互动、TTS 离线音频批量生成等十多项 AI 大模型支持下的交互式研学项目，正在 CreativeLearner 团队的努力下持续制作测试完善中，逐步补齐从“练”到“教”再到“管”的闭环。</p>
     </div>
     <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器打开；发音由在线语音合成完成。</div>
     <div class="stats">
@@ -277,6 +267,22 @@
         <span class="soon-tag">在建</span>
       </a>
     </div>
+  </section>
+
+  <section class="about-block">
+    <p>CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。网站把听力、阅读、词汇、听写、跨文化交际和学习风格测评整合在同一入口中，教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>
+    <p>平台围绕“分层输入 + AI 反馈 + 自主复盘”组织训练，目前已上线 7 类在线工具：</p>
+    <ul class="about-list">
+      <li><b>AI 辅助听力训练（AALTS）：</b>汉语覆盖 HSK、MHK，英语覆盖中高考、四六级、考研、专四专八、雅思托福。支持盲听作答后显文稿与对照译文，客观题自动判分、主观题 AI 批阅，练习结果一键导出 TXT。</li>
+      <li><b>AI 辅助阅读训练（AARTS）：</b>分级阅读配套单选、判断、匹配与简答、摘要题型，主观题按百分制 AI 批阅，并提供词汇、长难句与对照阅读复盘。</li>
+      <li><b>单词挑战 Vocabulary Challenge：</b>针对生词与错词做计时挑战，快速检验记忆效果。</li>
+      <li><b>单词 / 短语 / 句子听写·跟读：</b>逐句听写、跟读回放，可导出带停顿标记的配音文案，供 TTS 软件生成 MP3。</li>
+      <li><b>跨文化交际能力测试（ICCT）：</b>情境化测评，从多维度生成能力报告与反馈。</li>
+      <li><b>学习风格自测：</b>识别视觉、听觉、动觉等学习倾向，匹配适合的学习路径。</li>
+      <li><b>研学资源目录：</b>集中检索课文、影视、听力、歌曲等语料与资料。</li>
+    </ul>
+    <p>此外，平台还有音标语音练习、词汇关系图谱、精读互动课件、写作翻译自评台、口语情景陪练、学习画像与成长档案、AI 备课助手、同伴互评量规、班级薄弱项看板、学习打卡徽章、影视歌曲互动、TTS 离线音频批量生成等十多项 AI 大模型支持下的交互式研学项目，正在 CreativeLearner 团队的努力下持续制作测试完善中，逐步补齐从“练”到“教”再到“管”的闭环。</p>
+    <div class="about-logo"><img src="assets/creativelearner-farseer.png" alt="CreativeLearner &amp; FarSeer"></div>
   </section>
 
 </div>
