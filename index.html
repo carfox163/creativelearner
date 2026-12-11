@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1f7a8c">
-<meta name="description" content="CreativeLearner 外语研学空间 · 在线学习工具集合">
-<title>CreativeLearner 外语研学空间</title>
+<meta name="description" content="CreativeLearner AI数字化语言研学空间 · 面向全球中英文学习者的在线语言训练工具集合">
+<title>CreativeLearner AI数字化语言研学空间</title>
 <style>
   :root{
     --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
@@ -23,20 +23,23 @@
   @media(max-width:600px){img.logo{height:44px;padding:4px}}
   .brand-title{font-size:26px;font-weight:900;letter-spacing:.5px}
   .brand-sub{font-size:14px;opacity:.88;margin-top:2px}
-  .hero-desc{margin-top:16px;max-width:720px;font-size:15px;opacity:.92}
+  .hero-desc{margin-top:16px;max-width:760px;font-size:15px;opacity:.92}
+  .hero-desc p{margin-top:8px}
+  .hero-desc .desc-list{margin:10px 0 0 18px;padding:0}
+  .hero-desc .desc-list li{margin-top:6px;font-size:13.5px;line-height:1.6}
   .edge-note{margin-top:14px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;max-width:720px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}
-  .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:16px}
+  .stat{border:none;background:none;padding:8px 0}
   .stat .num{font-size:26px;font-weight:900}
   .stat .label{font-size:13px;opacity:.85}
 
   section.group{margin-top:30px}
   .group-title{font-size:17px;font-weight:800;color:var(--brand-d);margin-bottom:14px;display:flex;align-items:center;gap:8px}
   .group-title .bar{width:6px;height:18px;border-radius:3px;background:var(--accent)}
-  .group-title .tag{font-size:11px;font-weight:700;color:var(--good);background:rgba(46,158,107,.12);border:1px solid rgba(46,158,107,.3);border-radius:999px;padding:2px 10px}
+  .group-title .tag{font-size:11px;font-weight:700;color:var(--good);background:none;border:none;border-radius:0;padding:0}
   .group-title.soon{color:var(--sub)}
   .group-title.soon .bar{background:#b9c8cf}
-  .group-title .tag.soon{color:var(--sub);background:#eef3f5;border-color:var(--line)}
+  .group-title .tag.soon{color:var(--sub);background:none;border:none}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 
@@ -79,29 +82,41 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="brand-row">
-      <a class="brand-logo-link" href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer" aria-label="访问 CreativeLearner 外语研学空间（新窗口打开）">
+      <a class="brand-logo-link" href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer" aria-label="访问 CreativeLearner AI数字化语言研学空间（新窗口打开）">
         <img class="logo" src="assets/creativelearner-logo.webp" alt="CreativeLearner 品牌 Logo">
       </a>
       <div>
-        <div class="brand-title">CreativeLearner 外语研学空间</div>
-        <div class="brand-sub">Listening · Reading · Vocabulary · Dictation · Culture · Quiz · By CreativeLearner</div>
+        <div class="brand-title">CreativeLearner AI数字化语言研学空间</div>
+        <div class="brand-sub">Listening · Reading · Vocabulary · Dictation · Culture · Quiz · By CreativeLearner &amp; FarSeer</div>
       </div>
     </div>
-    <p class="hero-desc">面向大学英语教学与自主学习的在线工具集合：听力与阅读 AI 训练、背词挑战、听写跟读、跨文化交际测评、学习风格自测；其余备课教研、班级看板、打卡激励等模板陆续完善中。</p>
+    <div class="hero-desc">
+      <p>CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。网站把听力、阅读、词汇、听写、跨文化交际和学习风格测评整合在同一入口中，教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>
+      <p>平台围绕“分层输入 + AI 反馈 + 自主复盘”组织训练，目前已上线 7 类在线工具：</p>
+      <ul class="desc-list">
+        <li><b>AI 辅助听力训练（AALTS）：</b>汉语覆盖 HSK、MHK，英语覆盖中高考、四六级、考研、专四专八、雅思托福。支持盲听作答后显文稿与对照译文，客观题自动判分、主观题 AI 批阅，练习结果一键导出 TXT。</li>
+        <li><b>AI 辅助阅读训练（AARTS）：</b>分级阅读配套单选、判断、匹配与简答、摘要题型，主观题按百分制 AI 批阅，并提供词汇、长难句与对照阅读复盘。</li>
+        <li><b>单词挑战 Vocabulary Challenge：</b>针对生词与错词做计时挑战，快速检验记忆效果。</li>
+        <li><b>单词 / 短语 / 句子听写·跟读：</b>逐句听写、跟读回放，可导出带停顿标记的配音文案，供 TTS 软件生成 MP3。</li>
+        <li><b>跨文化交际能力测试（ICCT）：</b>情境化测评，从多维度生成能力报告与反馈。</li>
+        <li><b>学习风格自测：</b>识别视觉、听觉、动觉等学习倾向，匹配适合的学习路径。</li>
+        <li><b>研学资源目录：</b>集中检索课文、影视、听力、歌曲等语料与资料。</li>
+      </ul>
+      <p>此外，平台还有音标语音练习、词汇关系图谱、精读互动课件、写作翻译自评台、口语情景陪练、学习画像与成长档案、AI 备课助手、同伴互评量规、班级薄弱项看板、学习打卡徽章、影视歌曲互动、TTS 离线音频批量生成等十多项 AI 大模型支持下的交互式研学项目，正在 CreativeLearner 团队的努力下持续制作测试完善中，逐步补齐从“练”到“教”再到“管”的闭环。</p>
+    </div>
     <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器打开；发音由在线语音合成完成。</div>
     <div class="stats">
-      <div class="stat"><div class="num">7</div><div class="label">已上线在线工具</div></div>
-      <div class="stat"><div class="num">17</div><div class="label">在建本地模板</div></div>
-      <div class="stat"><div class="num">0</div><div class="label">后端依赖</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">已上线的功能模块</div></div>
+      <div class="stat"><div class="num">17</div><div class="label">在建功能模块</div></div>
     </div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <!-- 已上线 · 在线工具（直接跳转，按使用顺序排列） -->
+  <!-- 已上线的功能模块（直接跳转，按使用顺序排列） -->
   <section class="group">
-    <div class="group-title"><span class="bar"></span>已上线 · 在线工具 <span class="tag">可直接使用</span></div>
+    <div class="group-title"><span class="bar"></span>已上线的功能模块 <span class="tag">可直接使用</span></div>
     <div class="grid">
       <a class="card product" href="app/AALTS/index.html">
         <span class="badge">🔥</span>
@@ -155,9 +170,9 @@
     </div>
   </section>
 
-  <!-- 在建 · 本地模板（后续完善，依次排列） -->
+  <!-- 在建功能模块（后续完善，依次排列） -->
   <section class="group">
-    <div class="group-title soon"><span class="bar"></span>在建 · 本地模板 <span class="tag soon">持续完善中</span></div>
+    <div class="group-title soon"><span class="bar"></span>在建功能模块 <span class="tag soon">持续完善中</span></div>
     <div class="grid">
       <a class="card soon" href="app/06-音标语音练习/index.html">
         <div class="icon">🔤</div>
@@ -267,7 +282,7 @@
 </div>
 
 <div class="foot">
-  CreativeLearner 外语研学空间<br>
+  CreativeLearner AI数字化语言研学空间<br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
