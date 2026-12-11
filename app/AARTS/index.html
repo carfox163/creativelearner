@@ -228,7 +228,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.61</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.62</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -695,53 +695,86 @@ async function genPlain(lv,topic,pl){
 /* 统计短文中的空位（___ / ____ 等三处及以上连续下划线） */
 function countBlanks(t){ return (String(t||"").match(/_{3,}/g)||[]).length; }
 
+/* 段落正文大小写规范化：整段全大写时降为正常句首大写，避免 AI 输出整段大写 */
+function lowerProper(s){
+  s=String(s||"").trim(); if(!s) return "";
+  const letters=s.replace(/[^A-Za-z]/g,"");
+  const upper=(letters.match(/[A-Z]/g)||[]).length;
+  if(letters.length && upper/letters.length>0.5){
+    s=s.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g,(_,p,c)=>p+c.toUpperCase());
+  }
+  return s;
+}
+function normalizeMatchCaps(text){
+  return String(text||"").split(/\r?\n+/).map(line=>{
+    const m=line.match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
+    if(m) return `${m[1]}. ${lowerProper(m[2])}`;
+    return lowerProper(line);
+  }).filter(Boolean).join("\n");
+}
+
 /* 选词填空：短文挖 10 空 + 15 个备选词（10 正确 + 5 干扰，字母序） */
 async function genBanked(lv,topic){
-  const range=lv.id==="cet6"?"250–300 词":"200–250 词";
+  const is6=lv.id==="cet6";
+  const range=is6?"250–300 词":"200–250 词";
+  const bankMin=is6?250:200, bankMax=is6?300:250;
   const sys=`你是大学英语选词填空（Banked Cloze）题库出题编辑。只输出一个严格合法 JSON，不要 markdown 或多余文字：
 {"text":"短文正文，含恰好 10 个以 ___（三个下划线）表示的空","words":["15 个备选词，按字母序 a–z 排列"]}
-硬性要求：短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；10 个空分别对应 words 中 10 个正确词，另 5 个为干扰词；words 恰好 15 个、互不重复、词性多样；不得在正文给出答案词原形。`;
+硬性要求：短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分；10 个空分别对应 words 中 10 个正确词，另 5 个为干扰词；words 恰好 15 个、互不重复、词性多样；不得在正文给出答案词原形。`;
   let d=null, tries=0;
   while(tries<2){
     tries++;
     try{
       const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],1600);
       d=extractJson(c);
-      if(countBlanks(d&&d.text)>=10) break; // 空位达标再采用
+      const text=String((d&&d.text)||"");
+      if(countBlanks(text)>=10 && wordCount(text)>=bankMin) break; // 空位与字数达标再采用
     }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
   }
+  let text=String((d&&d.text)||"");
+  // 超长压缩到选词难度字数范围
+  if(text&&wordCount(text)>bankMax){
+    const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`压缩到 ${bankMin}–${bankMax} ${lv.unit}，保留主干与 10 处空格，保持原意：\n${text}`}],1400,{forceJson:false});
+    const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) text=c2;
+  }
   const words=[...new Set(((d&&d.words)||[]).map(w=>String(w).trim()).filter(Boolean))];
-  return {title:"",text:String((d&&d.text)||""),words};
+  return {title:"",text,words};
 }
 
 /* 长篇阅读：12–15 段长文，段落以 A. / B. / C. …… 标号开头，供段落匹配 */
 async function genMatching(lv,topic){
   const range=lv.id==="cet6"?"约 1200 词":"约 1000 词";
-  const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
+  const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。正文按正常英文大小写书写，除句首和专有名词外不要大写，严禁把整段全部写成大写字母。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
   try{
     const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
-    const cleaned=String(c||"").trim().replace(/```/g,"").trim();
+    const cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
     return {title:"",text:cleaned};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
 }
 
-/* 按单篇题型分布出题；客观题 ans 为选项下标，主观题 ans 为参考答案 */
+/* 按单篇题型分布出题；客观题 ans 为选项下标，主观题 ans 为参考答案；题量不足自动补题（最多两轮） */
 async function buildQuizForPassage(lv,pl,passage,pi){
   const langRule=lv.qLang==="en"
     ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
     : "题干 q、选项 options 与解析 explain 均使用中文。";
   let all=[];
   for(const d of pl.dist){
-    const ask=`${QTYPE_META[d.type].label} ${d.count} 道`;
+    const target=d.count;
+    const ask=`${QTYPE_META[d.type].label} ${target} 道（必须输出恰好 ${target} 道独立题目，每题对应一个空/一个段落，不得合并、不得少于目标数量）`;
     const bankNote=passage.words&&passage.words.length
       ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库，ans 为正确词下标（0 起）。`
       : (d.type==="matching" ? "本篇为段落匹配，options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
-    const content=await callAI([
-      {role:"system",content:QUIZ_SYSTEM},
-      {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要 / 总结）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
-    ],1600);
-    const data=extractJson(content);
-    all=all.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))));
+    let got=[]; let round=0;
+    while(got.length<target && round<2){
+      round++;
+      const content=await callAI([
+        {role:"system",content:QUIZ_SYSTEM},
+        {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要 / 总结）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
+      ],1600);
+      const data=extractJson(content);
+      got=got.concat(sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))));
+    }
+    all=all.concat(got.slice(0,target));
   }
   return all;
 }
@@ -836,7 +869,7 @@ function buildQuestionEl(q,gi){
       ${(q.options||[]).map((o,oi)=>`<option value="${oi}">${optLetter(oi)}</option>`).join("")}
     </select>`;
   }else if(q.type==="matching"){
-    qbody=`<div class="opt-grid">`+(q.options||[]).map((o,oi)=>`<div class="opt opt-mini" data-aq="${gi-1}" data-ao="${oi}"><span>${optLetter(oi)}. ${esc(o)}</span></div>`).join("")+`</div>`;
+    qbody=`<div class="opt-grid">`+(q.options||[]).map((o,oi)=>`<div class="opt opt-mini" data-aq="${gi-1}" data-ao="${oi}"><span>${esc(o)}</span></div>`).join("")+`</div>`;
   }else{
     qbody=(q.options||[]).map((o,oi)=>`<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${optLetter(oi)}. ${esc(o)}</span></div>`).join("");
   }
@@ -1028,7 +1061,7 @@ function exportTxt(){
   aiQuiz.forEach((q,qi)=>{
     const wt=q.score?`（${q.score} 分）`:"";
     L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`);
-    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${optLetter(oi)}. ${o}`)); }
+    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(q.type==="matching"?`   ${o}`:`   ${optLetter(oi)}. ${o}`)); }
   });
   L.push("");
   // 【答案】：客观题正确选项 + 主观题参考答案
@@ -1036,7 +1069,7 @@ function exportTxt(){
   aiQuiz.forEach((q,qi)=>{
     const isSubj=SUBJECTIVE_TYPES.includes(q.type);
     if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`); }
-    else{ L.push(`${qi+1}. 答案：${optLetter(q.ans)||String(q.ans+1)}`); }
+    else{ const ans=q.type==="matching"?(q.options[q.ans]||optLetter(q.ans)):optLetter(q.ans); L.push(`${qi+1}. 答案：${ans}`); }
   });
   L.push("");
   // 【解析】（若有）
@@ -1529,7 +1562,7 @@ function readOneQuiz(qi){
   activeKey="q:"+qi;
   enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
   q.options.forEach((o,oi)=>{
-    enqueueSpeak(`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
+    enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
   });
   scheduleStart();
 }
@@ -1541,7 +1574,7 @@ function readAllQuiz(){
   aiQuiz.forEach((q,qi)=>{
     enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
     q.options.forEach((o,oi)=>{
-      enqueueSpeak(`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
+      enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
     });
   });
   scheduleStart();
