@@ -23,6 +23,7 @@
   @media(max-width:600px){img.logo{height:44px;padding:4px}}
   .brand-title{font-size:26px;font-weight:900;letter-spacing:.5px}
   .brand-sub{font-size:14px;opacity:.88;margin-top:2px}
+  .hero-intro{margin-top:14px;max-width:760px;font-size:15px;opacity:.92;line-height:1.7}
   .edge-note{margin-top:14px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:8px 12px;max-width:720px}
   .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;justify-content:center}
   .stat{flex:1 1 220px;max-width:300px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:baseline;gap:10px}
@@ -65,6 +66,7 @@
   .card .soon-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);background:#eef3f5;border:1px solid var(--line);border-radius:999px;padding:2px 10px;width:max-content}
 
   .foot{margin-top:40px;text-align:center;color:var(--sub);font-size:12px;line-height:1.8}
+  .foot .ver{opacity:.7;font-size:11px}
   .foot .ai-setup{color:var(--brand);cursor:pointer;text-decoration:underline;background:none;border:none;font-size:12px}
   .foot .foot-gap{display:inline-block;width:1.2em}
   .foot #curModelLabel{color:var(--sub)}
@@ -94,6 +96,7 @@
         <div class="brand-sub">Listening · Reading · Vocabulary · Dictation · Culture · Quiz · By CreativeLearner &amp; FarSeer</div>
       </div>
     </div>
+    <p class="hero-intro">CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。网站把听力、阅读、词汇、听写、跨文化交际和学习风格测评整合在同一入口中，教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>
     <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器打开；发音由在线语音合成完成。</div>
     <div class="stats">
       <div class="stat"><div class="num">7</div><div class="label">已上线的功能模块</div></div>
@@ -270,7 +273,6 @@
   </section>
 
   <section class="about-block">
-    <p>CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。网站把听力、阅读、词汇、听写、跨文化交际和学习风格测评整合在同一入口中，教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>
     <p>平台围绕“分层输入 + AI 反馈 + 自主复盘”组织训练，目前已上线 7 类在线工具：</p>
     <ul class="about-list">
       <li><b>AI 辅助听力训练（AALTS）：</b>汉语覆盖 HSK、MHK，英语覆盖中高考、四六级、考研、专四专八、雅思托福。支持盲听作答后显文稿与对照译文，客观题自动判分、主观题 AI 批阅，练习结果一键导出 TXT。</li>
@@ -288,7 +290,7 @@
 </div>
 
 <div class="foot">
-  CreativeLearner AI数字化语言研学空间<br>
+  CreativeLearner AI数字化语言研学空间 <span class="ver">v1.51</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
