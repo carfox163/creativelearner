@@ -61,6 +61,10 @@
   .ai-q .qt{font-weight:700;margin-bottom:6px}
   .passage-title{margin:14px 0 6px;font-size:16px;font-weight:700;color:var(--ink,#1f2937)}
   .quiz-group-title{margin:18px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
+  .passage-block{margin-bottom:24px}
+  .passage-block:last-child{margin-bottom:0}
+  .quiz-slot{margin-top:14px}
+  .quiz-slot-title{font-size:14px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px;margin:6px 0 10px}
   .explain{margin-top:8px;padding:10px 12px;background:#e3f1f3;border-radius:10px;font-size:13px;display:none}
   .explain.show{display:block}
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
@@ -164,14 +168,13 @@
       </label>
       <span class="muted">先读文章，再选择答案；提交答案后才显示判分、解析与复盘内容。</span>
     </div>
-    <div class="passage" id="passageBox"></div>
+    <div id="readingBody"></div>
     <div class="toolbar"><span class="muted" id="passageCount"></span></div>
 
     <div class="sec-row">
       <h2 class="sec" id="quizTitle" style="margin-bottom:0">📝 阅读理解单选题（CET-4 难度）</h2>
       <button class="a-tts" onclick="readAllQuiz()">🔊 连续朗读全部题目</button>
     </div>
-    <div id="quizBox"></div>
 
     <div class="toolbar">
       <button class="btn primary" onclick="gradeQuiz()">✅ 提交答案并判分</button>
@@ -423,12 +426,15 @@ function splitPassages(raw){
 
 function renderPassage(){
   const lv=curLevel();
-  const box=$("passageBox");
-  if(!passages.length){ box.innerHTML='<p>CreativeLearner 正在按所选难度原创阅读材料，请稍候…</p>'; return; }
-  box.innerHTML=passages.map(p=>{
+  const body=$("readingBody");
+  if(!passages.length){ body.innerHTML='<p>CreativeLearner 正在按所选难度原创阅读材料，请稍候…</p>'; return; }
+  body.innerHTML=passages.map((p,i)=>{
     const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
     const paras=p.text.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
-    return title+paras;
+    return `<div class="passage-block" data-pi="${i}">
+      <div class="passage">${title}${paras}</div>
+      <div class="quiz-slot" id="quizSlot-${i}"></div>
+    </div>`;
   }).join("");
   $("passageCount").textContent="全文"+lv.unit+"数："+wordCount(normalizedArticle)+"（建议 "+lv.range+"）";
 }
@@ -453,7 +459,7 @@ async function startReading(){
   clearInterval(timerInt); elapsedSec=0;
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
-  $("quizBox").innerHTML="";
+  $("readingBody").innerHTML="";
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
@@ -702,39 +708,40 @@ async function fetchReview(){
 
 /* ================= 题目渲染（答题前不展示解析/对照/长难句） ================= */
 function renderQuiz(qs){
-  const box=$("quizBox"); box.innerHTML="";
-  if(!qs.length){ box.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; return; }
+  const body=$("readingBody");
+  if(!qs.length){ body.querySelectorAll(".quiz-slot").forEach(s=>{ s.innerHTML='<span class="muted">本次未生成题目，可重置后重试。</span>'; }); return; }
   const letters=["A","B","C","D"];
-  // 按篇分组，保留现有客观/主观排序后的相对顺序
+  // 按篇分组，题目紧跟各自文章；保留现有客观/主观排序后的相对顺序
   const order=[]; const byPi={};
   qs.forEach((q,i)=>{ const pi=q.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
   let gi=0;
   order.forEach(pi=>{
-    const title=passages[pi]&&passages[pi].title?`<div class="quiz-group-title">${esc(passages[pi].title)}</div>`:"";
-    if(title) box.insertAdjacentHTML("beforeend",title);
+    const slot=$("quizSlot-"+pi);
+    if(!slot) return;
+    slot.innerHTML='<div class="quiz-slot-title">📝 本篇作答</div>';
     byPi[pi].forEach(idx=>{
       const q=qs[idx]; gi++;
       const d=document.createElement("div"); d.className="ai-q";
       const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-      let body="";
+      let qbody="";
       if(isSubj){
-        body=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
+        qbody=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
       }else{
-        body=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
+        qbody=q.options.map((o,oi)=>{const L=letters[oi]||String(oi+1);return `<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${L}. ${esc(o)}</span></div>`;}).join("");
       }
       d.innerHTML=
-        `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+body;
-      box.appendChild(d);
+        `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span> ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+qbody;
+      slot.appendChild(d);
     });
   });
-  box.querySelectorAll(".opt").forEach(el=>el.onclick=(e)=>{
+  body.querySelectorAll(".opt").forEach(el=>el.onclick=(e)=>{
     if(submitted) return;
     if(el.dataset.ao===undefined) return; // 简答作答框，不参与选项选择
     const qi=+el.dataset.aq;
-    box.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
+    body.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel"));
     el.classList.add("sel"); aiAnswers[qi]=+el.dataset.ao;
   });
-  box.querySelectorAll(".short-ans").forEach(t=>t.addEventListener("input",()=>{
+  body.querySelectorAll(".short-ans").forEach(t=>t.addEventListener("input",()=>{
     aiAnswers[+t.dataset.aq]=t.value;
   }));
 }
@@ -752,7 +759,7 @@ function gradeQuiz(){
     opts.forEach(o=>o.classList.remove("correct","wrong"));
     const sel=aiAnswers[qi];
     let ex=$("explain"+qi);
-    if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (opts[0]?opts[0].parentNode:$("quizBox")).appendChild(ex); }
+    if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (opts[0]?opts[0].parentNode:$("readingBody")).appendChild(ex); }
     if(SUBJECTIVE_TYPES.includes(q.type)){
       const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
       ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="mine-answer"><b>我的作答：</b><div class="mine-text">${esc(mine)}</div></div><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
@@ -971,7 +978,7 @@ function resetAll(){
   $("article").value="";
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
-  $("quizBox").innerHTML="";
+  $("readingBody").innerHTML="";
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
