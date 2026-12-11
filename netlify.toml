@@ -21,3 +21,15 @@
   from = "/api/ai-proxy"
   to = "/.netlify/functions/ai-proxy"
   status = 200
+
+# 留言板：公开端（访客查看已公开留言 / 提交待审）
+[[redirects]]
+  from = "/api/board-public"
+  to = "/.netlify/functions/board-public"
+  status = 200
+
+# 留言板：管理员端（独立口令鉴权，审核 / 驳回 / 删除）
+[[redirects]]
+  from = "/api/board-admin"
+  to = "/.netlify/functions/board-admin"
+  status = 200

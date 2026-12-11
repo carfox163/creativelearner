@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a8c">
+<title>留言板 · CreativeLearner AI数字化语言研学空间</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
+    --brand:#1f7a8c; --brand-d:#155866; --accent:#e8a33d; --good:#2e9e6b; --bad:#c0392b;
+    --shadow:0 2px 12px rgba(20,60,70,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .tip{font-size:13px;color:var(--sub);margin-bottom:14px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:110px;resize:vertical}
+  .actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end}
+  .btn{border:none;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+  .msg{margin-top:12px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)}
+  .msg.err{color:var(--bad)}
+  .board{margin-top:26px}
+  .board h2{font-size:16px;font-weight:800;color:var(--brand-d);margin-bottom:14px}
+  .post{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:14px}
+  .post-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .post-name{font-weight:800;color:var(--brand-d)}
+  .post-time{font-size:12px;color:var(--sub)}
+  .post-contact{font-size:12px;color:var(--sub);margin-top:4px}
+  .post-body{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
+  .foot{margin-top:30px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../index.html">← 返回主页</a>
+    <h1>💬 留言板</h1>
+  </div>
+
+  <section class="card">
+    <div class="tip">欢迎留下使用建议、题目反馈或想说的话。留言需经管理员审核后公开显示；联系方式选填，仅用于必要回复。</div>
+    <form id="boardForm">
+      <label for="guestName">昵称</label>
+      <input id="guestName" type="text" maxlength="20" placeholder="怎么称呼你" autocomplete="off">
+      <label for="contact">联系方式（选填）</label>
+      <input id="contact" type="text" maxlength="50" placeholder="邮箱 / 微信，可不填" autocomplete="off">
+      <label for="content">留言内容</label>
+      <textarea id="content" maxlength="500" placeholder="请填写留言内容…"></textarea>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="submitBtn">提交留言</button>
+      </div>
+      <div class="msg" id="formMsg"></div>
+    </form>
+  </section>
+
+  <section class="board">
+    <h2>已公开留言</h2>
+    <div id="postList"><div class="empty">加载中…</div></div>
+  </section>
+
+  <div class="foot">CreativeLearner AI数字化语言研学空间 · 留言仅代表访客个人观点</div>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById("boardForm");
+  var guestName=document.getElementById("guestName");
+  var contact=document.getElementById("contact");
+  var content=document.getElementById("content");
+  var formMsg=document.getElementById("formMsg");
+  var submitBtn=document.getElementById("submitBtn");
+  var postList=document.getElementById("postList");
+
+  function fmtTime(iso){
+    if(!iso) return "";
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    function p(n){return (n<10?"0":"")+n;}
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+  function escText(s){return String(s==null?"":s);}
+
+  function render(rows){
+    postList.innerHTML="";
+    if(!rows || !rows.length){
+      var e=document.createElement("div");e.className="empty";e.textContent="还没有公开留言，来发第一条吧。";postList.appendChild(e);return;
+    }
+    rows.forEach(function(r){
+      var post=document.createElement("div");post.className="post";
+      var head=document.createElement("div");head.className="post-head";
+      var name=document.createElement("span");name.className="post-name";name.textContent=escText(r.guest_name);
+      var time=document.createElement("span");time.className="post-time";time.textContent=fmtTime(r.approved_at||r.created_at);
+      head.appendChild(name);head.appendChild(time);
+      var body=document.createElement("div");body.className="post-body";body.textContent=escText(r.content);
+      post.appendChild(head);post.appendChild(body);
+      if(r.contact){
+        var c=document.createElement("div");c.className="post-contact";c.textContent="联系方式："+escText(r.contact);
+        post.appendChild(c);
+      }
+      postList.appendChild(post);
+    });
+  }
+
+  async function load(){
+    try{
+      var res=await fetch("/api/board-public",{method:"GET"});
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"加载失败");
+      render(data.messages||[]);
+    }catch(err){
+      postList.innerHTML="";
+      var e=document.createElement("div");e.className="empty";e.textContent="留言加载失败："+err.message;postList.appendChild(e);
+    }
+  }
+
+  form.addEventListener("submit",async function(e){
+    e.preventDefault();
+    formMsg.className="msg";formMsg.textContent="";
+    var name=guestName.value.trim(), txt=content.value.trim();
+    if(!name){formMsg.className="msg err";formMsg.textContent="请填写昵称。";guestName.focus();return;}
+    if(!txt){formMsg.className="msg err";formMsg.textContent="请填写留言内容。";content.focus();return;}
+    submitBtn.disabled=true;
+    try{
+      var res=await fetch("/api/board-public",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({guest_name:name,contact:contact.value.trim(),content:txt})
+      });
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"提交失败");
+      formMsg.className="msg ok";formMsg.textContent=data.message||"留言已提交。";
+      form.reset();
+      load();
+    }catch(err){
+      formMsg.className="msg err";formMsg.textContent="提交失败："+err.message;
+    }finally{
+      submitBtn.disabled=false;
+    }
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

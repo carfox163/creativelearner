@@ -102,3 +102,31 @@ create trigger on_auth_user_created
 
 -- ---------- 提升管理员（注册成功后手动执行，学号换成你自己的） ----------
 -- update public.profiles set role = 'admin' where student_no = '你的学号';
+
+-- 4. 留言表（访客提交待审，approved 后才对外公开）
+create table if not exists public.messages (
+  id           bigint generated always as identity primary key,
+  guest_name   text not null,                 -- 昵称
+  content      text not null,                 -- 留言内容
+  contact      text,                          -- 可选联系方式
+  status       text not null default 'pending' check (status in ('pending','approved','rejected')),
+  approved_at  timestamptz,
+  moderated_by text,
+  created_at   timestamptz not null default now()
+);
+create index if not exists idx_messages_status_time
+  on public.messages(status, created_at desc);
+
+alter table public.messages enable row level security;
+
+-- 访客：可提交留言；只能读到已公开（approved）的留言
+drop policy if exists "messages_public_read" on public.messages;
+create policy "messages_public_read" on public.messages
+  for select using (status = 'approved');
+drop policy if exists "messages_public_insert" on public.messages;
+create policy "messages_public_insert" on public.messages
+  for insert with check (status = 'pending');
+
+-- 管理员的审核 / 删除不走浏览器直连 RLS，统一由 Netlify 函数持 service_role key 处理，
+-- service_role key 只放在 Netlify 环境变量，绝不下发到前端。
+
