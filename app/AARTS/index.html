@@ -37,6 +37,8 @@
   .opt.sel{border-color:var(--brand);background:#e3f1f3}
   .opt.correct{background:#e7f6ef;border-color:var(--good)}
   .opt.wrong{background:#fdecec;border-color:var(--warn)}
+  .opt-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .opt-grid .opt{margin:0;padding:6px 12px;font-size:13px}
   .bar-row{margin:8px 0}
   .bar-row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
   .bar{height:10px;background:#f0ecf3;border-radius:999px;overflow:hidden}
@@ -226,7 +228,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.60</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.61</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -690,18 +692,26 @@ async function genPlain(lv,topic,pl){
   return {title:"",text:""};
 }
 
+/* 统计短文中的空位（___ / ____ 等三处及以上连续下划线） */
+function countBlanks(t){ return (String(t||"").match(/_{3,}/g)||[]).length; }
+
 /* 选词填空：短文挖 10 空 + 15 个备选词（10 正确 + 5 干扰，字母序） */
 async function genBanked(lv,topic){
   const range=lv.id==="cet6"?"250–300 词":"200–250 词";
   const sys=`你是大学英语选词填空（Banked Cloze）题库出题编辑。只输出一个严格合法 JSON，不要 markdown 或多余文字：
-{"text":"短文正文，含恰好 10 个以 ___ 表示的空","words":["15 个备选词，按字母序 a–z 排列"]}
-要求：短文 ${range}，纯英文；10 个空分别对应 words 中 10 个正确词，另 5 个为干扰词；words 恰好 15 个、词性多样；不得在正文给出答案词原形。`;
-  try{
-    const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],1600);
-    const d=extractJson(c);
-    const words=(d.words||[]).map(w=>String(w).trim()).filter(Boolean);
-    return {title:"",text:String(d.text||""),words};
-  }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
+{"text":"短文正文，含恰好 10 个以 ___（三个下划线）表示的空","words":["15 个备选词，按字母序 a–z 排列"]}
+硬性要求：短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；10 个空分别对应 words 中 10 个正确词，另 5 个为干扰词；words 恰好 15 个、互不重复、词性多样；不得在正文给出答案词原形。`;
+  let d=null, tries=0;
+  while(tries<2){
+    tries++;
+    try{
+      const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],1600);
+      d=extractJson(c);
+      if(countBlanks(d&&d.text)>=10) break; // 空位达标再采用
+    }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
+  }
+  const words=[...new Set(((d&&d.words)||[]).map(w=>String(w).trim()).filter(Boolean))];
+  return {title:"",text:String((d&&d.text)||""),words};
 }
 
 /* 长篇阅读：12–15 段长文，段落以 A. / B. / C. …… 标号开头，供段落匹配 */
@@ -823,8 +833,10 @@ function buildQuestionEl(q,gi){
   }else if(q.type==="banked"){
     qbody=`<select class="bank-select" data-aq="${gi-1}">
       <option value="-1" selected>请从上方词库选择…</option>
-      ${(q.options||[]).map((o,oi)=>`<option value="${oi}">${optLetter(oi)}. ${esc(o)}</option>`).join("")}
+      ${(q.options||[]).map((o,oi)=>`<option value="${oi}">${optLetter(oi)}</option>`).join("")}
     </select>`;
+  }else if(q.type==="matching"){
+    qbody=`<div class="opt-grid">`+(q.options||[]).map((o,oi)=>`<div class="opt opt-mini" data-aq="${gi-1}" data-ao="${oi}"><span>${optLetter(oi)}. ${esc(o)}</span></div>`).join("")+`</div>`;
   }else{
     qbody=(q.options||[]).map((o,oi)=>`<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${optLetter(oi)}. ${esc(o)}</span></div>`).join("");
   }
@@ -1269,7 +1281,10 @@ function sanitizeQuiz(list){
   return (list||[]).map(q=>{
     let type=QTYPE_META[q.type]?q.type:"careful";
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"");
-    const options=(q.options||[]).map(stripPrefix).filter(Boolean);
+    const seen=new Set();
+    const options=(q.options||[]).map(stripPrefix).filter(Boolean).filter(o=>{
+      const k=o.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true;
+    });
     const isSubj=SUBJECTIVE_TYPES.includes(type);
     let ans;
     if(isSubj){
@@ -1295,7 +1310,7 @@ const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成�
 【各题型规则】
 - careful 仔细阅读单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
-- banked 选词填空：options 为给定的 15 个备选词（不得增删改写），ans 为正确词下标（0 起）；题干 q 写明该空所在句与空格位置。
+- banked 选词填空：options 为给定的 15 个备选词（不得增删改写、不得重复），ans 为正确词下标（0 起）；题干 q 必须保留该空所在句中的 ___ 空格，不要把答案词填进空里。
 - matching 段落匹配：options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
 - short 简答：options 留空数组 []，ans 直接写参考答案要点文本（不是下标），explain 写评分要点与采分关键词。
 - summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的摘要（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
