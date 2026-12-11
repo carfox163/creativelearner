@@ -228,7 +228,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.62</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.63</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -695,6 +695,29 @@ async function genPlain(lv,topic,pl){
 /* 统计短文中的空位（___ / ____ 等三处及以上连续下划线） */
 function countBlanks(t){ return (String(t||"").match(/_{3,}/g)||[]).length; }
 
+/* 归一化挖空：把 ___1___ / ____ 等带编号或多下划线的空统一为 ___，并规整空旁空格 */
+function normalizeBlanks(text){
+  let s=String(text||"");
+  s=s.replace(/_{2,}\s*\d+\s*_{2,}/g,"___"); // 带编号空，如 ___1___
+  s=s.replace(/_{2,}/g,"___");               // 统一下划线数量
+  s=s.replace(/\s*_{3,}\s*/g," ___ ").trim(); // 空两侧留单空格
+  return s;
+}
+/* 解析备选词库：兼容 AI 把多个词写成逗号连写的单个字符串，摊平拆分、去标号、去重保序 */
+function parseBankWords(raw){
+  const arr=Array.isArray(raw)?raw:(raw==null?[]:[raw]);
+  const out=[]; const seen=new Set();
+  for(const item of arr){
+    String(item).split(/[,，、;；/]/).forEach(part=>{
+      const w=part.trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"").trim();
+      if(!w) return;
+      const k=w.toLowerCase();
+      if(!seen.has(k)){ seen.add(k); out.push(w); }
+    });
+  }
+  return out;
+}
+
 /* 段落正文大小写规范化：整段全大写时降为正常句首大写，避免 AI 输出整段大写 */
 function lowerProper(s){
   s=String(s||"").trim(); if(!s) return "";
@@ -719,25 +742,30 @@ async function genBanked(lv,topic){
   const range=is6?"250–300 词":"200–250 词";
   const bankMin=is6?250:200, bankMax=is6?300:250;
   const sys=`你是大学英语选词填空（Banked Cloze）题库出题编辑。只输出一个严格合法 JSON，不要 markdown 或多余文字：
-{"text":"短文正文，含恰好 10 个以 ___（三个下划线）表示的空","words":["15 个备选词，按字母序 a–z 排列"]}
-硬性要求：短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分；10 个空分别对应 words 中 10 个正确词，另 5 个为干扰词；words 恰好 15 个、互不重复、词性多样；不得在正文给出答案词原形。`;
-  let d=null, tries=0;
+{"text":"短文正文，含恰好 10 个以 ___（三个下划线）表示的空","words":["第一个备选词","第二个备选词"]}
+硬性要求：
+1. 短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；空位一律写成纯三个下划线 ___，不要加数字编号（禁止写成 ___1___、__2__ 等）。
+2. 10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分。
+3. words 必须是 JSON 数组，数组里每个元素只放一个单词（或一个固定搭配），共恰好 15 个、互不重复、词性多样；严禁把多个词用逗号连写后塞进同一个字符串元素；10 个为正确词，另 5 个为干扰词。
+4. 不得在正文给出答案词原形。`;
+  let d=null, tries=0, text="", words=[];
   while(tries<2){
     tries++;
     try{
       const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],1600);
       d=extractJson(c);
-      const text=String((d&&d.text)||"");
-      if(countBlanks(text)>=10 && wordCount(text)>=bankMin) break; // 空位与字数达标再采用
+      text=normalizeBlanks((d&&d.text)||"");
+      words=parseBankWords(d&&d.words);
+      // 空位 ≥10、词库 ≥10、字数达标才采用
+      if(countBlanks(text)>=10 && words.length>=10 && wordCount(text)>=bankMin) break;
     }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
   }
-  let text=String((d&&d.text)||"");
   // 超长压缩到选词难度字数范围
   if(text&&wordCount(text)>bankMax){
     const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`压缩到 ${bankMin}–${bankMax} ${lv.unit}，保留主干与 10 处空格，保持原意：\n${text}`}],1400,{forceJson:false});
-    const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) text=c2;
+    const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) text=normalizeBlanks(c2);
   }
-  const words=[...new Set(((d&&d.words)||[]).map(w=>String(w).trim()).filter(Boolean))];
+  words=words.slice(0,15);
   return {title:"",text,words};
 }
 
