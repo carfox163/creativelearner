@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<meta name="robots" content="noindex,nofollow">
+<title>用户管理 · CreativeLearner</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
+    --brand:#1f7a8c; --brand-d:#155866; --good:#2e9e6b; --bad:#c0392b; --warn:#e8a33d;
+    --shadow:0 2px 12px rgba(20,60,70,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
+  .who{font-size:13px;color:var(--sub)}
+  .who b{color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .toolbar input[type=text]{max-width:220px}
+  .toolbar select{max-width:180px}
+  .spacer{flex:1}
+  .btn{border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .btn-good{background:var(--good);color:#fff}
+  .btn-bad{background:var(--bad);color:#fff}
+  .btn-warn{background:var(--warn);color:#fff}
+  .msg{margin-top:12px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)}
+  .msg.err{color:var(--bad)}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{color:var(--sub);font-size:12px;font-weight:700}
+  td .sub{color:var(--sub);font-size:12px}
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px}
+  .badge.ok{color:var(--good);background:#e7f4ee}
+  .badge.ban{color:var(--bad);background:#fbeae8}
+  .badge.owner{color:var(--brand-d);background:#e6f1f3}
+  .row-ops{display:flex;gap:6px;flex-wrap:wrap}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
+  .hidden{display:none}
+  .admins{margin-top:26px}
+  .admins h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:6px}
+  .admins .tip{font-size:12px;color:var(--sub);margin-bottom:14px}
+  .admin-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end;margin:14px 0}
+  .admin-form .field{display:flex;flex-direction:column}
+  .admin-form label{margin:0 0 5px}
+  .modal-mask{position:fixed;inset:0;background:rgba(20,40,45,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+  .modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:80vh;overflow:auto;padding:22px}
+  .modal h3{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:12px}
+  .rec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .rec-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub);margin-bottom:4px}
+  .rec-body{font-size:13px;white-space:pre-wrap;word-break:break-word}
+  .foot-tip{margin-top:18px;font-size:12px;color:var(--sub);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../index.html">← 返回主页</a>
+    <h1>🛠 用户管理后台</h1>
+    <span class="who" id="whoAmI"></span>
+  </div>
+
+  <!-- 口令门 -->
+  <section class="card" id="gate">
+    <div class="who">本页面仅管理员可访问；口令与学生登录、金考帮相互独立。</div>
+    <label for="adminPass">后台口令</label>
+    <input type="password" id="adminPass" placeholder="请输入管理员口令" autocomplete="off" spellcheck="false">
+    <div class="msg" id="gateMsg"></div>
+    <div class="toolbar" style="margin-top:16px">
+      <button class="btn btn-ghost" type="button" id="logoutBtn">退出</button>
+      <button class="btn btn-primary" type="button" id="loginBtn">进入后台</button>
+    </div>
+  </section>
+
+  <!-- 主面板 -->
+  <section id="panel" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <input type="text" id="searchBox" placeholder="搜学号 / 昵称 / 班级">
+        <select id="classFilter"><option value="">全部班级</option></select>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" type="button" id="exportListBtn">导出名单 CSV</button>
+        <button class="btn btn-primary" type="button" id="exportRecBtn">导出成绩表 CSV</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>学号</th><th>昵称</th><th>班级</th><th>身份</th><th>状态</th>
+              <th>练习条数</th><th>平均</th><th>最近登录</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="studentBody"><tr><td colspan="9" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 老师口令管理（仅站主人） -->
+    <div class="card admins hidden" id="adminsPanel">
+      <h2>二级老师账号</h2>
+      <div class="tip">为老师分配独立后台口令，并绑定其负责的一个或多个班级；老师只能查看、导出和管理本班学生。</div>
+
+      <div class="admin-form">
+        <div class="field">
+          <label for="admName">老师称呼</label>
+          <input id="admName" type="text" placeholder="如 李老师" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="admPass">后台口令</label>
+          <input id="admPass" type="text" placeholder="至少 6 位" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="admScope">管辖班级（逗号分隔）</label>
+          <input id="admScope" type="text" placeholder="如 2026级1班,2026级2班" spellcheck="false">
+        </div>
+        <div class="field">
+          <button class="btn btn-primary" type="button" id="admSaveBtn">添加老师</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>称呼</th><th>口令</th><th>管辖班级</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="adminBody"><tr><td colspan="5" class="empty">暂无老师账号</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="foot-tip">说明：禁用后该学生无法登录；删除会同时清除其档案与练习记录。老师账号的增删改仅站主人可操作。</p>
+  </section>
+</div>
+
+<!-- 明细弹窗 -->
+<div class="modal-mask hidden" id="recModal">
+  <div class="modal">
+    <h3 id="recTitle">练习明细</h3>
+    <div id="recList"></div>
+    <div class="toolbar" style="margin-top:14px;justify-content:flex-end">
+      <button class="btn btn-ghost" type="button" id="recCloseBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var GATE_KEY = "cl_admin_users_v1";
+  var gate = document.getElementById("gate");
+  var panel = document.getElementById("panel");
+  var adminPass = document.getElementById("adminPass");
+  var gateMsg = document.getElementById("gateMsg");
+  var whoAmI = document.getElementById("whoAmI");
+  var students = [];
+  var classes = [];
+  var me = null;
+  var editingAdminId = null;
+
+  function getPass(){ try{ return sessionStorage.getItem(GATE_KEY)||""; }catch(e){ return ""; } }
+  function setPass(p){ try{ sessionStorage.setItem(GATE_KEY,p); }catch(e){} }
+  function clearPass(){ try{ sessionStorage.removeItem(GATE_KEY); }catch(e){} }
+
+  function esc(s){ return String(s==null?"":s); }
+
+  function api(action, options){
+    options = options || {};
+    var headers = { "Content-Type":"application/json" };
+    headers["x-admin-pass"] = getPass();
+    var url = "/api/users-admin?action=" + encodeURIComponent(action);
+    if(options.query) url += "&" + options.query;
+    return fetch(url, Object.assign({}, options, { headers: headers }));
+  }
+
+  function fmtTime(iso){
+    if(!iso) return "—";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    function p(n){ return (n<10?"0":"")+n; }
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+
+  function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"二级老师":"学生"); }
+
+  function showGate(msg){
+    panel.classList.add("hidden");
+    gate.classList.remove("hidden");
+    gateMsg.className = "msg" + (msg?" err":"");
+    gateMsg.textContent = msg||"";
+    if(!msg) adminPass.value="";
+    setTimeout(function(){ adminPass.focus(); },50);
+  }
+
+  function showPanel(){
+    gate.classList.add("hidden");
+    panel.classList.remove("hidden");
+  }
+
+  // ---------- 学生列表 ----------
+  function renderStudents(){
+    var body = document.getElementById("studentBody");
+    body.innerHTML = "";
+    if(!students.length){ body.innerHTML = '<tr><td colspan="9" class="empty">暂无学生。</td></tr>'; return; }
+    students.forEach(function(s){
+      var tr = document.createElement("tr");
+      var banBadge = s.banned ? '<span class="badge ban">禁用</span>' : '<span class="badge ok">正常</span>';
+      var roleBadge = s.role==="owner" ? '<span class="badge owner">站主人</span>' : '<span class="badge">学生</span>';
+
+      var ops = document.createElement("div"); ops.className="row-ops";
+      var view = document.createElement("button"); view.className="btn btn-ghost"; view.type="button"; view.textContent="明细";
+      view.addEventListener("click", function(){ openRecords(s); });
+      ops.appendChild(view);
+
+      if(s.banned){
+        var ub = document.createElement("button"); ub.className="btn btn-good"; ub.type="button"; ub.textContent="解禁";
+        ub.addEventListener("click", function(){ actStudent(s,"unban"); });
+        ops.appendChild(ub);
+      }else{
+        var bn = document.createElement("button"); bn.className="btn btn-warn"; bn.type="button"; bn.textContent="禁用";
+        bn.addEventListener("click", function(){ actStudent(s,"ban"); });
+        ops.appendChild(bn);
+      }
+      var rp = document.createElement("button"); rp.className="btn btn-ghost"; rp.type="button"; rp.textContent="重置密码";
+      rp.addEventListener("click", function(){ resetPwd(s); });
+      ops.appendChild(rp);
+      var dl = document.createElement("button"); dl.className="btn btn-bad"; dl.type="button"; dl.textContent="删除";
+      dl.addEventListener("click", function(){ delStudent(s); });
+      ops.appendChild(dl);
+
+      tr.innerHTML =
+        "<td>"+esc(s.student_no)+"</td>"+
+        "<td>"+esc(s.nickname)+"</td>"+
+        "<td>"+esc(s.class_name||"未填写")+"</td>"+
+        "<td>"+roleBadge+"</td>"+
+        "<td>"+banBadge+"</td>"+
+        "<td>"+esc(s.record_count)+"</td>"+
+        "<td>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
+        "<td class='sub'>"+fmtTime(s.last_login_at)+"</td>";
+      tr.appendChild(ops);
+      body.appendChild(tr);
+    });
+  }
+
+  function renderClasses(){
+    var sel = document.getElementById("classFilter");
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">全部班级</option>';
+    classes.forEach(function(c){
+      var o = document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o);
+    });
+    sel.value = cur;
+  }
+
+  async function loadStudents(){
+    var res = await api("list");
+    if(res.status===401){ showGate("口令不正确或已失效，请重新输入。"); return; }
+    var data = await res.json();
+    if(!res.ok) throw new Error(data.error||"加载失败");
+    students = data.students||[];
+    classes = data.classes||[];
+    renderStudents(); renderClasses();
+  }
+
+  // ---------- 明细 ----------
+  async function openRecords(s){
+    var list = document.getElementById("recList");
+    document.getElementById("recTitle").textContent = "练习明细 · " + s.nickname + "（" + s.student_no + "）";
+    list.innerHTML = '<div class="empty">加载中…</div>';
+    document.getElementById("recModal").classList.remove("hidden");
+    var res = await api("records", { query:"id="+encodeURIComponent(s.id) });
+    var data = await res.json();
+    if(!res.ok){ list.innerHTML = '<div class="empty">'+esc(data.error||"加载失败")+'</div>'; return; }
+    var records = data.records||[];
+    list.innerHTML = "";
+    if(!records.length){ list.innerHTML = '<div class="empty">暂无练习记录。</div>'; return; }
+    records.forEach(function(r){
+      var rec = document.createElement("div"); rec.className="rec";
+      var head = document.createElement("div"); head.className="rec-head";
+      var tool = document.createElement("span"); tool.textContent = "工具："+esc(r.tool);
+      var time = document.createElement("span"); time.textContent = fmtTime(r.created_at);
+      head.appendChild(tool); head.appendChild(time);
+      var body = document.createElement("div"); body.className="rec-body";
+      var parts = [];
+      if(r.score!=null && r.score!=="") parts.push("主指标："+r.score);
+      if(r.duration_sec!=null) parts.push("用时："+r.duration_sec+" 秒");
+      if(r.payload && typeof r.payload==="object"){
+        Object.keys(r.payload).forEach(function(k){
+          parts.push(k+"："+esc(r.payload[k]));
+        });
+      }
+      body.textContent = parts.join("　");
+      rec.appendChild(head); rec.appendChild(body);
+      list.appendChild(rec);
+    });
+  }
+
+  document.getElementById("recCloseBtn").addEventListener("click", function(){
+    document.getElementById("recModal").classList.add("hidden");
+  });
+
+  // ---------- 学生操作 ----------
+  async function postStudent(action, id, extra){
+    var body = Object.assign({ action:action, id:id }, extra||{});
+    var res = await api("", { method:"POST", body: JSON.stringify(body) });
+    var data = await res.json();
+    if(res.status===401){ showGate("口令不正确或已失效，请重新输入。"); return null; }
+    if(!res.ok){ alert(data.error||"操作失败"); return null; }
+    return data;
+  }
+
+  async function actStudent(s, action){
+    if(action==="ban"){
+      var reason = prompt("禁用原因（选填）：","");
+      if(reason===null) return;
+      var r = await postStudent("ban", s.id, { reason:reason.trim() });
+      if(r){ alert(r.message||"已禁用"); loadStudents(); }
+    }else{
+      if(!confirm("确认解禁该学生？")) return;
+      var r2 = await postStudent("unban", s.id);
+      if(r2){ alert(r2.message||"已解禁"); loadStudents(); }
+    }
+  }
+
+  async function resetPwd(s){
+    var pwd = prompt("为 "+s.nickname+" 设置新密码（至少 6 位）：","");
+    if(pwd===null) return;
+    if(pwd.length<6){ alert("密码至少 6 位"); return; }
+    var r = await postStudent("reset-password", s.id, { password:pwd });
+    if(r) alert(r.message||"密码已重置");
+  }
+
+  async function delStudent(s){
+    if(!confirm("确认删除学生 "+s.nickname+"（"+s.student_no+"）？\n其档案与全部练习记录将一并清除，此操作不可恢复。")) return;
+    var r = await postStudent("delete", s.id);
+    if(r){ alert(r.message||"已删除"); loadStudents(); }
+  }
+
+  // ---------- 老师口令管理（owner） ----------
+  async function loadAdmins(){
+    if(!me || me.role!=="owner"){ document.getElementById("adminsPanel").classList.add("hidden"); return; }
+    document.getElementById("adminsPanel").classList.remove("hidden");
+    var res = await api("admins");
+    var data = await res.json();
+    if(!res.ok) return;
+    var body = document.getElementById("adminBody");
+    body.innerHTML = "";
+    var admins = data.admins||[];
+    if(!admins.length){ body.innerHTML = '<tr><td colspan="5" class="empty">暂无老师账号</td></tr>'; return; }
+    admins.forEach(function(a){
+      var tr = document.createElement("tr");
+      var scope = (a.scope_classes||[]).join("、") || "未分配班级";
+      var status = a.active ? '<span class="badge ok">启用</span>' : '<span class="badge ban">停用</span>';
+      var ops = document.createElement("div"); ops.className="row-ops";
+
+      var edit = document.createElement("button"); edit.className="btn btn-ghost"; edit.type="button"; edit.textContent="编辑";
+      edit.addEventListener("click", function(){ fillAdmin(a); });
+      ops.appendChild(edit);
+
+      var tog = document.createElement("button"); tog.className="btn btn-warn"; tog.type="button";
+      tog.textContent = a.active?"停用":"启用";
+      tog.addEventListener("click", function(){ toggleAdmin(a); });
+      ops.appendChild(tog);
+
+      var dl = document.createElement("button"); dl.className="btn btn-bad"; dl.type="button"; dl.textContent="删除";
+      dl.addEventListener("click", function(){ removeAdmin(a); });
+      ops.appendChild(dl);
+
+      tr.innerHTML =
+        "<td>"+esc(a.name)+"</td>"+
+        "<td>"+esc(a.pass)+"</td>"+
+        "<td>"+esc(scope)+"</td>"+
+        "<td>"+status+"</td>";
+      tr.appendChild(ops);
+      body.appendChild(tr);
+    });
+  }
+
+  function fillAdmin(a){
+    editingAdminId = a.id;
+    document.getElementById("admName").value = a.name||"";
+    document.getElementById("admPass").value = a.pass||"";
+    document.getElementById("admScope").value = (a.scope_classes||[]).join(",");
+    document.getElementById("admSaveBtn").textContent = "保存修改";
+  }
+
+  function clearAdminForm(){
+    editingAdminId = null;
+    document.getElementById("admName").value="";
+    document.getElementById("admPass").value="";
+    document.getElementById("admScope").value="";
+    document.getElementById("admSaveBtn").textContent="添加老师";
+  }
+
+  document.getElementById("admSaveBtn").addEventListener("click", async function(){
+    var name = document.getElementById("admName").value.trim();
+    var pass = document.getElementById("admPass").value.trim();
+    var scope = document.getElementById("admScope").value.split(/[,，、]/).map(function(s){return s.trim();}).filter(Boolean);
+    if(!name){ alert("请填写老师称呼"); return; }
+    if(!pass || pass.length<6){ alert("后台口令至少 6 位"); return; }
+
+    var action, body;
+    if(editingAdminId){
+      action = "admin-update";
+      body = { action:action, id:editingAdminId, name:name, pass:pass, scope_classes:scope };
+    }else{
+      action = "admin-create";
+      body = { action:action, name:name, pass:pass, scope_classes:scope };
+    }
+    var res = await api("", { method:"POST", body:JSON.stringify(body) });
+    var data = await res.json();
+    if(!res.ok){ alert(data.error||"操作失败"); return; }
+    clearAdminForm();
+    loadAdmins();
+  });
+
+  async function toggleAdmin(a){
+    var res = await api("", { method:"POST", body:JSON.stringify({ action:"admin-toggle", id:a.id, active:!a.active }) });
+    var data = await res.json();
+    if(!res.ok){ alert(data.error||"操作失败"); return; }
+    loadAdmins();
+  }
+
+  async function removeAdmin(a){
+    if(!confirm("确认删除老师 "+a.name+" 的后台口令？")) return;
+    var res = await api("", { method:"POST", body:JSON.stringify({ action:"admin-delete", id:a.id }) });
+    var data = await res.json();
+    if(!res.ok){ alert(data.error||"删除失败"); return; }
+    loadAdmins();
+  }
+
+  // ---------- 登录 / 启动 ----------
+  async function bootstrap(){
+    var res = await api("me");
+    if(res.status===401){ showGate("口令不正确或已失效。"); return; }
+    var data = await res.json();
+    if(!res.ok){ showGate(data.error||"登录失败"); return; }
+    me = data.actor;
+    whoAmI.innerHTML = "当前：<b>"+esc(me.name)+"</b>（"+roleLabel(me.role)+"）" +
+      (me.scope&&me.scope.length ? " · 管辖："+esc(me.scope.join("、")) : "");
+    showPanel();
+    await loadStudents();
+    await loadAdmins();
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", async function(){
+    var p = adminPass.value.trim();
+    if(!p){ gateMsg.className="msg err"; gateMsg.textContent="请输入后台口令。"; return; }
+    setPass(p);
+    document.getElementById("loginBtn").disabled = true;
+    try{ await bootstrap(); }
+    finally{ document.getElementById("loginBtn").disabled = false; }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", function(){ clearPass(); showGate(); });
+
+  document.getElementById("searchBox").addEventListener("input", function(){
+    var q = this.value.trim().toLowerCase();
+    var cls = document.getElementById("classFilter").value;
+    var rows = students.filter(function(s){
+      if(cls && s.class_name!==cls) return false;
+      if(!q) return true;
+      return [s.student_no,s.nickname,s.class_name].some(function(f){ return String(f||"").toLowerCase().includes(q); });
+    });
+    var body = document.getElementById("studentBody");
+    body.innerHTML="";
+    if(!rows.length){ body.innerHTML='<tr><td colspan="9" class="empty">无匹配学生。</td></tr>'; return; }
+    // 临时复用渲染：直接按 rows 重绘
+    var backup = students; students = rows; renderStudents(); students = backup;
+  });
+
+  document.getElementById("classFilter").addEventListener("change", function(){
+    document.getElementById("searchBox").dispatchEvent(new Event("input"));
+  });
+
+  document.getElementById("exportListBtn").addEventListener("click", function(){ exportCsv("list"); });
+  document.getElementById("exportRecBtn").addEventListener("click", function(){ exportCsv("records"); });
+
+  async function exportCsv(type){
+    var cls = document.getElementById("classFilter").value;
+    var res = await api("export", { query:"type="+type+"&class="+encodeURIComponent(cls) });
+    if(res.status===401){ showGate("口令已失效，请重新输入。"); return; }
+    if(!res.ok){ alert("导出失败"); return; }
+    var blob = await res.blob();
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = type==="records" ? "creativelearn-成绩表.csv" : "creativelearn-学生名单.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  }
+
+  if(getPass()){ bootstrap(); } else { showGate(); }
+})();
+</script>
+</body>
+</html>

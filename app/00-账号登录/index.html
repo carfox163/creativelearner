@@ -93,6 +93,7 @@
   </div>
 
   <p class="foot-tip">仅保存学号、昵称、班级与学习练习记录，不收集手机号、身份证等敏感信息；密码由服务端加密托管。如有问题请通过留言板反馈。</p>
+  <p class="foot-tip" style="margin-top:10px">教师 / 管理员入口：<a href="../admin/users.html" style="color:var(--brand)">用户管理后台</a>（凭口令进入）</p>
 </div>
 
 <script src="/assets/cl-auth.js"></script>
@@ -126,7 +127,15 @@
     var session=await CLAuth.getSession();
     if(!session){ authCard.style.display="block"; meCard.style.display="none"; return; }
     var profile=await CLAuth.getProfile(true);
-    if(profile){ showMe(profile); }
+    if(profile){
+      if(profile.banned){
+        await CLAuth.signOut();
+        switchTab("login");
+        $("loginErr").textContent="该账号已被禁用，请联系老师或管理员";
+        return;
+      }
+      showMe(profile);
+    }
     else { authCard.style.display="block"; meCard.style.display="none"; }
   }
 

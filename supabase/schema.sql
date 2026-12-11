@@ -141,3 +141,24 @@ grant select, insert, update, delete on public.messages             to anon, aut
 -- 自增标识列的使用权限（identity / sequence）
 grant usage on all sequences in schema public to anon, authenticated, service_role;
 
+-- ---------- 管理员分权（站主人 / 二级老师） ----------
+-- 站主人口令复用 Netlify 环境变量 ADMIN_PASS，不入库；
+-- 二级老师口令存入 public.admins，绑定管辖班级，仅 Netlify 函数持 service_role 访问。
+create table if not exists public.admins (
+  id            uuid primary key default gen_random_uuid(),
+  name          text not null,
+  pass          text not null,
+  scope_classes text[] not null default '{}',
+  active        boolean not null default true,
+  created_at    timestamptz not null default now(),
+  last_login_at timestamptz
+);
+
+alter table public.profiles add column if not exists banned boolean not null default false;
+alter table public.profiles add column if not exists banned_reason text;
+
+alter table public.admins enable row level security;
+
+grant select, insert, update, delete on public.admins to service_role;
+create index if not exists idx_profiles_class on public.profiles(class_name);
+

@@ -78,7 +78,7 @@
     if (profileCache && !force) return profileCache;
     var session = await getSession();
     if (!session) return null;
-    var res = await c.from("profiles").select("id,student_no,nickname,class_name,role").eq("id", session.user.id).single();
+    var res = await c.from("profiles").select("id,student_no,nickname,class_name,role,banned,banned_reason").eq("id", session.user.id).single();
     if (res && res.data) { profileCache = res.data; return profileCache; }
     return null;
   }
@@ -128,6 +128,13 @@
     var res = await c.auth.signInWithPassword({ email: no + "@student.local", password: pwd });
     if (res.error) return { ok: false, error: friendlyError(res.error), user: null };
     profileCache = null;
+    // 禁用账号拦截：拉取档案，若已被禁用则立即登出并提示
+    var profile = await getProfile(true);
+    if (profile && profile.banned) {
+      await c.auth.signOut();
+      profileCache = null;
+      return { ok: false, error: "该账号已被禁用，请联系老师或管理员", user: null };
+    }
     return { ok: true, error: "", user: res.data.user };
   }
 
