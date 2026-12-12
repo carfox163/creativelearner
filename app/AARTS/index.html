@@ -32,6 +32,11 @@
   .passage{background:#f3f9fa;border:1px dashed var(--line);border-radius:14px;padding:16px;font-size:16px;line-height:1.9}
   .passage p{text-indent:2em;margin:0 0 10px}
   .passage p:last-child{margin-bottom:0}
+  /* 朗读当前句/题高亮：浅紫背景 + 品牌色左条，播放结束或切换时自动清除 */
+  .passage p.speaking{background:#f4eef8;border-left:3px solid var(--brand);text-indent:calc(2em - 3px);border-radius:8px;padding:4px 10px 4px 7px}
+  .ai-q.speaking{border-color:var(--brand);background:#faf7fc;box-shadow:0 0 0 2px rgba(139,92,246,.18)}
+  .pair.speaking{background:#f4eef8;border-left:3px solid var(--brand);padding-left:10px;border-radius:8px}
+  .analysis-card.speaking{border-color:var(--brand);background:#f4eef8;box-shadow:0 0 0 2px rgba(139,92,246,.18)}
   .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
   .opt:hover{border-color:var(--brand)}
   .opt.sel{border-color:var(--brand);background:#e3f1f3}
@@ -240,7 +245,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.75</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.76</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -576,11 +581,11 @@ function splitPassages(raw){
 /* 选词篇：正文每个空位插入内嵌下拉占位，顺序与材料空号一致 */
 function renderBankedParagraphs(text){
   let order=0;
-  return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(line=>{
+  return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((line,si)=>{
     const parts=line.split(/_{3,}/);
     let html=esc(parts[0]);
     for(let i=1;i<parts.length;i++){ html+=`<span class="bank-slot" data-order="${order++}"></span>`+esc(parts[i]); }
-    return `<p>${html}</p>`;
+    return `<p data-seg="${si}">${html}</p>`;
   }).join("");
 }
 function appendPassageBlock(pi){
@@ -588,7 +593,7 @@ function appendPassageBlock(pi){
   const pl=plan[pi]||{}, p=passages[pi]||{};
   const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
   const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
-  const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
+  const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,si)=>`<p data-seg="${si}">${esc(s)}</p>`).join("");
   const head=`<div class="passage-head">${title}</div>`;
   const words=(p.words&&p.words.length)?`<div class="bank-words"><button class="a-tts" data-bank="${pi}" title="朗读备选词库">🔊</button> <span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
   const secLabel=pl.label?`<div class="slot-sec-title"><button class="a-tts" data-passage="${pi}" title="朗读本篇文章与题目">🔊</button> ${esc(pl.label)}</div>`:"";
@@ -1042,7 +1047,7 @@ async function fetchReview(){
         const d1=extractJson(c1);
         z=d1.translations||(d1.paragraphs||[]).map(x=>(x&&typeof x==="object")?x.zh:x);
       }catch(err){ z=[]; }
-      g.pairs=g.enParas.map((en,i)=>({en, zh:(z[i]&&(typeof z[i]==="string"?z[i]:z[i].zh))||"（本段暂无对照）"}));
+      g.pairs=g.enParas.map((en,i)=>({en, zh:(z[i]&&(typeof z[i]==="string"?z[i]:z[i].zh))||"（本段暂无对照）", rid:paragraphsData.length+i}));
       paragraphsData=paragraphsData.concat(g.pairs);
     }
     renderCompareGroups(groups);
@@ -1275,7 +1280,7 @@ async function gradeSubjectives(idxs){
 /* ================= 复盘渲染 ================= */
 function renderVocab(list){
   $("vocabCard").style.display=list.length?"":"none";
-  $("vocabBox").innerHTML=list.map((v,vi)=>`<div class="analysis-card vocab-card">
+  $("vocabBox").innerHTML=list.map((v,vi)=>`<div class="analysis-card vocab-card" data-vc="${vi}">
     <div class="a-sent">${esc(v.term)} <span class="muted">${esc(v.pos||"")}</span> <button class="a-tts" data-vocab="${vi}">🔊</button></div>
     <div class="a-row"><b>释义：</b>${esc(v.meaning||"")}</div>
     <div class="a-row note"><b>讲解 / 辨析：</b>${esc(v.note||"")}</div>
@@ -1284,7 +1289,7 @@ function renderVocab(list){
 }
 function renderAnalysis(list){
   $("analysisCard").style.display=list.length?"":"none";
-  $("analysisBox").innerHTML=list.map((a,ai)=>`<div class="analysis-card">
+  $("analysisBox").innerHTML=list.map((a,ai)=>`<div class="analysis-card" data-ac="${ai}">
     <div class="a-sent">${esc(a.sentence)} <button class="a-tts" data-ai="${ai}">🔊</button></div>
     <div class="a-row"><b>结构：</b>${esc(a.structure)}</div>
     <div class="a-row"><b>译文：</b>${esc(a.translation)}</div>
@@ -1297,7 +1302,7 @@ function renderCompareGroups(groups){
   $("compareCard").style.display=has?"":"none";
   $("compareBox").innerHTML=compareGroups.map((g,gi)=>`<div class="compare-group">
     <h4 class="compare-group-title"><button class="a-tts" data-cmpgroup="${gi}" title="朗读本板块对照">🔊</button> ${esc(g.label)}</h4>
-    ${g.pairs.map(p=>`<div class="pair">
+    ${g.pairs.map(p=>`<div class="pair" data-rid="${p.rid}">
       <div class="en">${esc(p.en)} ${ttsBtn(p.en,detectLang(p.en))}</div>
       <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,detectLang(p.zh))}</div>
     </div>`).join("")}
@@ -1750,6 +1755,26 @@ let _startTimer=null;
 let generation=0; // 打断代际：每次 stopSpeech 递增，使旧 utterance 的异步回调失效，避免污染新朗读
 let currentUtt=null; // 当前正在播放的 utterance 引用
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
+/* 朗读高亮：清空当前高亮；按条目绑定的材料段(pi,si)或题号(qi)定位并点亮对应段/题卡 */
+function clearSpeakHighlight(){
+  document.querySelectorAll(".speaking").forEach(el=>el.classList.remove("speaking"));
+}
+function highlightSpeak(it){
+  clearSpeakHighlight();
+  if(!it) return;
+  if(it.kind==="question"){
+    document.querySelectorAll(`.ai-q[data-aq="${it.qi}"],.bank-anchor[data-aq="${it.qi}"],.bank-select[data-aq="${it.qi}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="material" && it.pi!=null && it.si!=null){
+    const el=document.querySelector(`.passage-block[data-pi="${it.pi}"] p[data-seg="${it.si}"]`);
+    if(el) el.classList.add("speaking");
+  }else if(it.kind==="vocab"){
+    document.querySelectorAll(`.vocab-card[data-vc="${it.vc}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="analysis"){
+    document.querySelectorAll(`.analysis-card[data-ac="${it.ac}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="compare"){
+    document.querySelectorAll(`.pair[data-rid="${it.rid}"]`).forEach(el=>el.classList.add("speaking"));
+  }
+}
 function stopSpeech(){
   speakQueue=[];
   speakIdx=0;
@@ -1758,6 +1783,7 @@ function stopSpeech(){
   currentUtt=null;
   if("speechSynthesis" in window) speechSynthesis.cancel();
   speaking=false; paused=false; activeKey="";
+  clearSpeakHighlight();
 }
 /* 切换喇叭后稍候再发声，避开 cancel 异步清空同帧新 utterance 的竞态 */
 function scheduleStart(){
@@ -1779,7 +1805,7 @@ function onRateChange(){
   rateMul=+r.value;
   const lab=$("speakRateLabel"); if(lab) lab.textContent=rateMul.toFixed(2)+"×";
 }
-function speakOne(text,lang,role,onend){
+function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en";
   const myGen=generation; // 记录本次代际，旧 utterance 回调据此失效
@@ -1790,7 +1816,7 @@ function speakOne(text,lang,role,onend){
   const basePace=l==="zh"?0.95:0.9;
   u.rate=+(basePace*rateMul).toFixed(3);
   u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
-  u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; };
+  u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; if(onstartCb) onstartCb(); };
   u.onend=()=>{ if(myGen!==generation) return; speaking=false; paused=false; currentUtt=null; if(onend) onend(); };
   u.onerror=()=>{
     if(myGen!==generation) return;
@@ -1809,14 +1835,14 @@ function speakOne(text,lang,role,onend){
   speechSynthesis.speak(u);
 }
 function startQueue(){
-  if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; return; }
+  if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; clearSpeakHighlight(); return; }
   const it=speakQueue[speakIdx];
   // 空文本项仅作停顿占位（选词下划线空位不朗读，按停顿等待）
   if(!it.text){ speakIdx++; if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); } return; }
   speakOne(it.text,it.lang,it.role,()=>{
     speakIdx++;
     if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
-  });
+  },()=>highlightSpeak(it));
 }
 // 单条点读：打断当前朗读并清空队列后重新播放
 function speakText(text,lang,role){
@@ -1827,15 +1853,15 @@ function speakText(text,lang,role){
   enqueueSpeak(text,lang,{role:role||"男声"});
   scheduleStart();
 }
-/* 正文入队：选词篇按下划线切段，空位不朗读、按 3 秒停顿等待；段内残留下划线一并清除 */
-function enqueueArticleText(text,lang,isBanked){
+/* 正文入队：选词篇按下划线切段，空位不朗读、按 3 秒停顿等待；段内残留下划线一并清除；附篇号/段号用于朗读高亮 */
+function enqueueArticleText(text,lang,isBanked,pi){
   const lines=String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
-  lines.forEach(line=>{
-    if(!isBanked){ enqueueSpeak(line.replace(/_{2,}/g,"").trim(),lang,{pauseAfter:800}); return; }
+  lines.forEach((line,si)=>{
+    if(!isBanked){ enqueueSpeak(line.replace(/_{2,}/g,"").trim(),lang,{pauseAfter:800,kind:"material",pi,si}); return; }
     const parts=line.split(/_{2,}/);
     parts.forEach((seg,idx)=>{
       const segT=seg.replace(/_{2,}/g,"").trim();
-      if(segT) enqueueSpeak(segT,lang,{pauseAfter:400});
+      if(segT) enqueueSpeak(segT,lang,{pauseAfter:400,kind:"material",pi,si});
       if(idx<parts.length-1) enqueueSpeak("",lang,{pauseAfter:3000});
     });
   });
@@ -1847,7 +1873,7 @@ function readPassage(pi){
   const pl=plan[pi]||{};
   const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
   stopSpeech(); activeKey="p:"+pi;
-  enqueueArticleText(p.text,lv.qLang,isBanked);
+  enqueueArticleText(p.text,lv.qLang,isBanked,pi);
   aiQuiz.forEach((q,qi)=>{
     if((q.pi||0)!==pi) return;
     if(q.type==="banked"){
@@ -1855,8 +1881,8 @@ function readPassage(pi){
       enqueueArticleText(q.q,lv.qLang,true);
       return;
     }
-    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
-    q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000}));
+    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000,kind:"question",qi});
+    q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000,kind:"question",qi}));
   });
   scheduleStart();
 }
@@ -1872,20 +1898,20 @@ function readOneVocab(vi){
   const v=vocabData[vi]; if(!v) return;
   stopSpeech();
   activeKey="v:"+vi;
-  enqueueSpeak(v.term,detectLang(v.term));
-  enqueueSpeak(v.meaning,"zh");
-  enqueueSpeak(v.note,"zh");
-  enqueueSpeak(v.example,detectLang(v.example));
+  enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi});
+  enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi});
+  enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi});
+  enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi});
   scheduleStart();
 }
 function readOneAnalysis(ai){
   const a=analysisData[ai]; if(!a) return;
   stopSpeech();
   activeKey="a:"+ai;
-  enqueueSpeak(a.sentence,detectLang(a.sentence));
-  enqueueSpeak(a.structure,"zh");
-  enqueueSpeak(a.translation,"zh");
-  enqueueSpeak(a.note,"zh");
+  enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai});
+  enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai});
+  enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai});
+  enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai});
   scheduleStart();
 }
 /* 单题连读：题干喇叭 → 读完该题题干 + 全部选项 */
@@ -1894,9 +1920,9 @@ function readOneQuiz(qi){
   const lv=curLevel();
   stopSpeech();
   activeKey="q:"+qi;
-  enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
+  enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000,kind:"question",qi});
   q.options.forEach((o,oi)=>{
-    enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
+    enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000,kind:"question",qi});
   });
   scheduleStart();
 }
@@ -1909,12 +1935,12 @@ function readAllQuiz(){
   passages.forEach((p,pi)=>{
     const pl=plan[pi]||{};
     const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
-    enqueueArticleText((p&&p.text)||"",lv.qLang,isBanked);
+    enqueueArticleText((p&&p.text)||"",lv.qLang,isBanked,pi);
   });
   aiQuiz.forEach((q,qi)=>{
-    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
+    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000,kind:"question",qi});
     q.options.forEach((o,oi)=>{
-      enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000});
+      enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000,kind:"question",qi});
     });
   });
   scheduleStart();
@@ -1923,11 +1949,11 @@ function readAllVocab(){
   if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; }
   stopSpeech();
   activeKey="av";
-  vocabData.forEach(v=>{
-    enqueueSpeak(v.term,detectLang(v.term));
-    enqueueSpeak(v.meaning,"zh");
-    enqueueSpeak(v.note,"zh");
-    enqueueSpeak(v.example,detectLang(v.example));
+  vocabData.forEach((v,vi)=>{
+    enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi});
+    enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi});
+    enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi});
+    enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi});
   });
   scheduleStart();
 }
@@ -1935,11 +1961,11 @@ function readAllAnalysis(){
   if(!analysisData.length){ alert("暂无长难句解析。"); return; }
   stopSpeech();
   activeKey="aa";
-  analysisData.forEach(a=>{
-    enqueueSpeak(a.sentence,detectLang(a.sentence));
-    enqueueSpeak(a.structure,"zh");
-    enqueueSpeak(a.translation,"zh");
-    enqueueSpeak(a.note,"zh");
+  analysisData.forEach((a,ai)=>{
+    enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai});
+    enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai});
+    enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai});
+    enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai});
   });
   scheduleStart();
 }
@@ -1947,7 +1973,7 @@ function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照阅读。"); return; }
   stopSpeech();
   activeKey="ac";
-  paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,detectLang(p.zh)); });
+  paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en),{kind:"compare",rid:p.rid}); enqueueSpeak(p.zh,detectLang(p.zh),{kind:"compare",rid:p.rid}); });
   scheduleStart();
 }
 /* 单个对照板块：只读本板块全部对照对，读完即停 */
@@ -1955,7 +1981,7 @@ function readOneCompareGroup(gi){
   const g=compareGroups[gi]; if(!g||!g.pairs) return;
   stopSpeech();
   activeKey="cg:"+gi;
-  g.pairs.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,detectLang(p.zh)); });
+  g.pairs.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en),{kind:"compare",rid:p.rid}); enqueueSpeak(p.zh,detectLang(p.zh),{kind:"compare",rid:p.rid}); });
   scheduleStart();
 }
 function ttsBtn(text,lang){

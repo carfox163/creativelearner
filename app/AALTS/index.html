@@ -39,6 +39,9 @@
   .seg.speaking{background:#e5f6f5;border-left:3px solid #14b8a6;padding-left:9px;border-radius:8px}
   .seg-q.speaking{background:#e5f6f5;border-left:3px solid #14b8a6;padding-left:15px;border-radius:8px}
   .ai-q.speaking{border-color:#14b8a6;background:#f2fbfa;box-shadow:0 0 0 2px rgba(20,184,166,.2)}
+  .pair.speaking{background:#e5f6f5;border-left:3px solid #14b8a6;padding-left:10px;border-radius:8px}
+  .analysis-card.speaking{border-color:#14b8a6;background:#e5f6f5;box-shadow:0 0 0 2px rgba(20,184,166,.2)}
+  .quiz-section-title.speaking,.quiz-dir.speaking,.quiz-group-title.speaking,.quiz-range.speaking{background:#e5f6f5;border-left:3px solid #14b8a6;border-radius:8px;padding-left:10px}
   .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
   .opt:hover{border-color:var(--brand)}
   .opt.sel{border-color:var(--brand);background:#f4eef8}
@@ -258,7 +261,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.67</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.68</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -834,12 +837,12 @@ function renderQuiz(qs){
   };
   if(groups.length){
     groups.forEach((g,n)=>{
-      box.insertAdjacentHTML("beforeend",`<div class="quiz-section-title"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`);
-      box.insertAdjacentHTML("beforeend",`<div class="quiz-dir"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`);
+      box.insertAdjacentHTML("beforeend",`<div class="quiz-section-title" data-sec="${n}"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`);
+      box.insertAdjacentHTML("beforeend",`<div class="quiz-dir" data-dirsec="${n}"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`);
       g.pis.forEach((pi,gi2)=>{
-        box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
+        box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title" data-pi="${pi}"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
         const rng=quizRange(pi);
-        if(rng) box.insertAdjacentHTML("beforeend",`<div class="quiz-range">${esc(rangeSentence(g.sec,pi))}</div>`);
+        if(rng) box.insertAdjacentHTML("beforeend",`<div class="quiz-range" data-pi="${pi}">${esc(rangeSentence(g.sec,pi))}</div>`);
         qs.filter(q=>(q.pi||0)===pi).forEach(renderQ);
       });
     });
@@ -908,15 +911,15 @@ function startMaterialPlayback(){
   };
   if(groups.length){
     groups.forEach((g,n)=>{
-      enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"title"});
+      enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"title",sec:n});
       if($("playDirections").checked){
-        enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"dir"});
+        enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:n});
       }
       g.pis.forEach((pi,gi)=>{
-        enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title"});
+        enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi});
         emitSegs(segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi));
         const rng=quizRange(pi);
-        if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
+        if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir",pi:pi});
         enqueuePiQuiz(pi,lv);
       });
     });
@@ -1045,13 +1048,13 @@ function renderSegments(){
   let html="";
   if(groups.length){
     groups.forEach((g,n)=>{
-      html+=`<div class="quiz-section-title"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`;
-      html+=`<div class="quiz-dir"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`;
+      html+=`<div class="quiz-section-title" data-sec="${n}"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`;
+      html+=`<div class="quiz-dir" data-dirsec="${n}"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`;
       g.pis.forEach((pi,gi)=>{
-        html+=`<div class="quiz-group-title"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi+1))}</div>`;
+        html+=`<div class="quiz-group-title" data-pi="${pi}"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi+1))}</div>`;
         segments.forEach((s,i)=>{ if((s.pi||0)===pi) html+=segHtml(s,i); });
         const rng=quizRange(pi);
-        if(rng) html+=`<div class="quiz-range">${esc(rangeSentence(g.sec,pi))}</div>`;
+        if(rng) html+=`<div class="quiz-range" data-pi="${pi}">${esc(rangeSentence(g.sec,pi))}</div>`;
         aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) html+=quizHtml(q,qi); });
       });
     });
@@ -1137,7 +1140,7 @@ async function fetchReview(){
 /* ================= 复盘渲染 ================= */
 function renderVocab(list){
   $("vocabCard").style.display=list.length?"":"none";
-  $("vocabBox").innerHTML=list.map((v,vi)=>`<div class="analysis-card vocab-card">
+  $("vocabBox").innerHTML=list.map((v,vi)=>`<div class="analysis-card vocab-card" data-vc="${vi}">
     <div class="a-sent">${esc(v.term)} <span class="muted">${esc(v.pos||"")}</span> <button class="a-tts" data-vocab="${vi}">🔊</button></div>
     <div class="a-row"><b>释义：</b>${esc(v.meaning||"")}</div>
     <div class="a-row note"><b>讲解 / 辨析：</b>${esc(v.note||"")}</div>
@@ -1146,7 +1149,7 @@ function renderVocab(list){
 }
 function renderAnalysis(list){
   $("analysisCard").style.display=list.length?"":"none";
-  $("analysisBox").innerHTML=list.map((a,ai)=>`<div class="analysis-card">
+  $("analysisBox").innerHTML=list.map((a,ai)=>`<div class="analysis-card" data-ac="${ai}">
     <div class="a-sent">${esc(a.sentence)} <button class="a-tts" data-ai="${ai}">🔊</button></div>
     <div class="a-row"><b>结构：</b>${esc(a.structure)}</div>
     <div class="a-row"><b>译文：</b>${esc(a.translation)}</div>
@@ -1155,7 +1158,7 @@ function renderAnalysis(list){
 }
 function compareGroups(ps){
   const order=[], byPi={};
-  ps.forEach(p=>{ const pi=p.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(p); });
+  ps.forEach((p,idx)=>{ p.rid=idx; const pi=p.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(p); });
   return order.map((pi,gi)=>({pi,gi,list:byPi[pi],head:compareHead(byPi[pi][0],gi)}));
 }
 function compareHead(p,gi){
@@ -1168,7 +1171,7 @@ function renderCompare(ps){
   $("compareBox").innerHTML=compareGroups(ps).map(g=>`
     <div class="compare-group">
       <div class="compare-head"><button class="a-tts" data-cmpgroup="${g.gi}" title="朗读本组对照">🔊</button> 📑 ${esc(g.head)}</div>
-      ${g.list.map(p=>{const tag=roleTag(p.role);const tgtL=detectLang(p.text)==="zh"?"en":"zh";return `<div class="pair">
+      ${g.list.map(p=>{const tag=roleTag(p.role);const tgtL=detectLang(p.text)==="zh"?"en":"zh";return `<div class="pair" data-rid="${p.rid}">
         <div class="en">${tag?tag+" ":""}${esc(p.text)} ${ttsBtn(p.text,detectLang(p.text))}</div>
         <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,tgtL)}</div>
       </div>`;}).join("")}
@@ -1708,6 +1711,18 @@ function highlightSpeak(it){
   }else if(it.kind==="material" && it.seg!=null){
     const el=document.querySelector(`[data-seg="${it.seg}"]`);
     if(el) el.classList.add("speaking");
+  }else if(it.kind==="vocab"){
+    document.querySelectorAll(`.vocab-card[data-vc="${it.vc}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="analysis"){
+    document.querySelectorAll(`.analysis-card[data-ac="${it.ac}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="compare"){
+    document.querySelectorAll(`.pair[data-rid="${it.rid}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="title"){
+    if(it.sec!=null) document.querySelectorAll(`[data-sec="${it.sec}"]`).forEach(el=>el.classList.add("speaking"));
+    else if(it.pi!=null) document.querySelectorAll(`.quiz-group-title[data-pi="${it.pi}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="dir"){
+    if(it.dirsec!=null) document.querySelectorAll(`[data-dirsec="${it.dirsec}"]`).forEach(el=>el.classList.add("speaking"));
+    else if(it.pi!=null) document.querySelectorAll(`.quiz-range[data-pi="${it.pi}"]`).forEach(el=>el.classList.add("speaking"));
   }
 }
 /* 朗读文本剥离行首角色标记（W:/M:/男:/女:/男声:/女声: 等），角色仅在文字稿显示，不读出 */
@@ -1821,19 +1836,19 @@ function speakText(text,lang,role){
 function readOneVocab(vi){
   const v=vocabData[vi]; if(!v) return;
   stopSpeech();
-  enqueueSpeak(v.term,detectLang(v.term));
-  enqueueSpeak(v.meaning,"zh");
-  enqueueSpeak(v.note,"zh");
-  enqueueSpeak(v.example,detectLang(v.example));
+  enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi});
+  enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi});
+  enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi});
+  enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi});
   scheduleStart();
 }
 function readOneAnalysis(ai){
   const a=analysisData[ai]; if(!a) return;
   stopSpeech();
-  enqueueSpeak(a.sentence,detectLang(a.sentence));
-  enqueueSpeak(a.structure,"zh");
-  enqueueSpeak(a.translation,"zh");
-  enqueueSpeak(a.note,"zh");
+  enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai});
+  enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai});
+  enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai});
+  enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai});
   scheduleStart();
 }
 function titleText(){ return `听力理解训练，${curLevel().name}难度`; }
@@ -1925,17 +1940,17 @@ function readSection(gn){
   const groups=effectiveGroups(); const g=groups[gn]; if(!g) return;
   const lv=curLevel();
   stopSpeech(); activeKey="sec:"+gn;
-  enqueueSpeak(sectionTitle(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
-  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
+  enqueueSpeak(sectionTitle(g.sec,gn+1),lv.qLang,{pauseAfter:1000,kind:"title",sec:gn});
+  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:gn});
   g.pis.forEach((pi,gi)=>{
-    enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
+    enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi});
     const segs=segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi);
     segs.forEach((x,si)=>{
       const last=si===segs.length-1;
       enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:last?2000:400});
     });
     const rng=quizRange(pi);
-    if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
+    if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir",pi:pi});
     enqueuePiQuiz(pi,lv);
   });
   scheduleStart();
@@ -1945,7 +1960,7 @@ function readDirSection(gn){
   const groups=effectiveGroups(); const g=groups[gn]; if(!g) return;
   const lv=curLevel();
   stopSpeech(); activeKey="dirsec:"+gn;
-  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
+  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:gn});
   scheduleStart();
 }
 /* 朗读某一对话/篇章：小标题 + 材料稿 + 范围句 + 该篇问题 */
@@ -1955,13 +1970,13 @@ function readPassage(pi){
   if(!aiQuiz.some(q=>(q.pi||0)===pi) && !segs.length) return;
   stopSpeech(); activeKey="pi:"+pi;
   const g=effectiveGroups().find(x=>x.pis.includes(pi));
-  if(g){ const gi=g.pis.indexOf(pi); enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000}); }
+  if(g){ const gi=g.pis.indexOf(pi); enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi}); }
   segs.forEach((x,si)=>{
     const last=si===segs.length-1;
     enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:last?2000:400});
   });
   const rng=quizRange(pi);
-  if(rng && g) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
+  if(rng && g) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir",pi:pi});
   enqueuePiQuiz(pi,lv);
   scheduleStart();
 }
@@ -1974,19 +1989,19 @@ function readQuizSequence(){
   const groups=effectiveGroups();
   if(groups.length){
     groups.forEach((g,n)=>{
-      enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000});
+      enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"title",sec:n});
       if($("playDirections").checked){
-        enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000});
+        enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:n});
       }
       g.pis.forEach((pi,gi)=>{
-        enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
+        enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi});
         const segs=segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi);
         segs.forEach((x,si)=>{
           const last=si===segs.length-1;
           enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:last?2000:400});
         });
         const rng=quizRange(pi);
-        if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
+        if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir",pi:pi});
         enqueuePiQuiz(pi,lv);
       });
     });
@@ -2026,11 +2041,11 @@ function readAllVocab(){
   if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; }
   stopSpeech();
   activeKey="vocab:all";
-  vocabData.forEach(v=>{
-    enqueueSpeak(v.term,detectLang(v.term));
-    enqueueSpeak(v.meaning,"zh");
-    enqueueSpeak(v.note,"zh");
-    enqueueSpeak(v.example,detectLang(v.example));
+  vocabData.forEach((v,vi)=>{
+    enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi});
+    enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi});
+    enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi});
+    enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi});
   });
   scheduleStart();
 }
@@ -2038,11 +2053,11 @@ function readAllAnalysis(){
   if(!analysisData.length){ alert("暂无关键句解析。"); return; }
   stopSpeech();
   activeKey="ai:all";
-  analysisData.forEach(a=>{
-    enqueueSpeak(a.sentence,detectLang(a.sentence));
-    enqueueSpeak(a.structure,"zh");
-    enqueueSpeak(a.translation,"zh");
-    enqueueSpeak(a.note,"zh");
+  analysisData.forEach((a,ai)=>{
+    enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai});
+    enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai});
+    enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai});
+    enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai});
   });
   scheduleStart();
 }
@@ -2050,14 +2065,14 @@ function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照译文。"); return; }
   stopSpeech();
   activeKey="compare:all";
-  paragraphsData.forEach(p=>{ const tgtL=detectLang(p.text)==="zh"?"en":"zh"; enqueueSpeak(p.text,detectLang(p.text),{role:p.role}); enqueueSpeak(p.zh,tgtL); });
+  paragraphsData.forEach(p=>{ const tgtL=detectLang(p.text)==="zh"?"en":"zh"; enqueueSpeak(p.text,detectLang(p.text),{role:p.role,kind:"compare",rid:p.rid}); enqueueSpeak(p.zh,tgtL,{kind:"compare",rid:p.rid}); });
   scheduleStart();
 }
 /* 只读某一对照分组：该组内各段原文与译文 */
 function readOneCompareGroup(gi){
   const groups=compareGroups(paragraphsData); const g=groups[gi]; if(!g) return;
   stopSpeech(); activeKey="cmp:"+gi;
-  g.list.forEach(p=>{ const tgtL=detectLang(p.text)==="zh"?"en":"zh"; enqueueSpeak(p.text,detectLang(p.text),{role:p.role}); enqueueSpeak(p.zh,tgtL); });
+  g.list.forEach(p=>{ const tgtL=detectLang(p.text)==="zh"?"en":"zh"; enqueueSpeak(p.text,detectLang(p.text),{role:p.role,kind:"compare",rid:p.rid}); enqueueSpeak(p.zh,tgtL,{kind:"compare",rid:p.rid}); });
   scheduleStart();
 }
 function ttsBtn(text,lang,extra){
