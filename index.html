@@ -331,6 +331,8 @@
       <label class="opt"><input type="radio" name="aiEngine" value="zp-glm4-flash250414"> 智谱 · GLM-4-Flash-250414（免费档 · 备选）</label>
       <label class="opt"><input type="radio" name="aiEngine" value="zp-glm4-flash"> 智谱 · GLM-4-Flash（免费档 · 备选）</label>
       <label class="opt"><input type="radio" name="aiEngine" value="zp-glm4-plus"> 智谱 · GLM-4-Plus（付费旗舰 · 按量计费，稳妥备选）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="ark-doubao-lite"> 火山方舟 · 豆包 Seed-2.1-lite（免费额度 · 备选）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="ark-doubao-turbo"> 火山方舟 · 豆包 Seed-2.1-turbo（免费额度 · 低时延备选）</label>
       <div class="err" id="aiPickErr"></div>
       <div class="actions">
         <button class="btn btn-ghost" type="button" id="aiPickCancel">取消</button>
@@ -375,7 +377,9 @@
     "sf-qwen25-7b":{provider:"siliconflow",model:"Qwen/Qwen2.5-7B-Instruct",short:"硅基 Qwen2.5-7B"},
     "zp-glm4-flash250414":{provider:"zhipu",model:"glm-4-flash-250414",short:"智谱 GLM-4-Flash-250414"},
     "zp-glm4-flash":{provider:"zhipu",model:"glm-4-flash",short:"智谱 GLM-4-Flash"},
-    "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus",short:"智谱 GLM-4-Plus(付费)"}
+    "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus",short:"智谱 GLM-4-Plus(付费)"},
+    "ark-doubao-lite":{provider:"volcengine",model:"doubao-seed-2-1-lite-260915",short:"豆包 2.1-lite(免费额度)"},
+    "ark-doubao-turbo":{provider:"volcengine",model:"doubao-seed-2-1-turbo-260628",short:"豆包 2.1-turbo(免费额度)"}
   };
   // 旧版二选一值映射到新组合键，避免老用户本地存储失效
   var LEGACY={siliconflow:"sf-glm4-9b",zhipu:"zp-glm4-plus"};

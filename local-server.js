@@ -27,6 +27,13 @@ const PROVIDERS = {
     // 已排除（>30s 超时）：Qwen3-8B、Qwen3.5-4B、GLM-Z1-9B-0414、Xing4.1-Preview。
     defaultModel: "THUDM/GLM-4-9B-0414",
     modelPrefix: "/"
+  },
+  volcengine: {
+    // 火山方舟（字节·豆包），OpenAI 兼容接口；免费额度走协作奖励计划资源包抵扣。
+    url: "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    envKey: "ARK_API_KEY",
+    defaultModel: "doubao-seed-2-1-lite-260915",
+    modelPrefix: "doubao-"
   }
 };
 

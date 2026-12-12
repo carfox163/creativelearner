@@ -3,9 +3,10 @@
 // API Key 只存放在 Netlify 环境变量，不进入前端代码、不暴露给访客。
 //
 // 厂商选择（一键切换，无需改前端/重新发版）：
-//   环境变量 AI_PROVIDER = "siliconflow"（默认） | "zhipu"
+//   环境变量 AI_PROVIDER = "siliconflow"（默认） | "zhipu" | "volcengine"
 //   - siliconflow 硅基流动，Key 环境变量 SILICONFLOW_API_KEY，默认 GLM-4-9B-0414（免费档）
 //   - zhipu      智谱，Key 环境变量 ZHIPU_API_KEY，默认 glm-4-plus（备选；后台设 AI_PROVIDER=zhipu 即切回）
+//   - volcengine 火山方舟（豆包），Key 环境变量 ARK_API_KEY，默认 doubao-seed-2-1-lite（免费额度）
 //
 // 流式说明：上游以 stream:true 返回 SSE（text/event-stream），本函数把上游 ReadableStream
 // 直接透传给浏览器，逐 token 下发，避免缓冲式等待期间边缘收不到字节而触发 Inactivity Timeout。
@@ -24,6 +25,13 @@ const PROVIDERS = {
     envKey: "SILICONFLOW_API_KEY",
     defaultModel: "THUDM/GLM-4-9B-0414",
     modelPrefix: "/"
+  },
+  volcengine: {
+    // 火山方舟（字节·豆包），OpenAI 兼容接口；免费额度走协作奖励计划资源包抵扣。
+    url: "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    envKey: "ARK_API_KEY",
+    defaultModel: "doubao-seed-2-1-lite-260915",
+    modelPrefix: "doubao-"
   }
 };
 
