@@ -124,7 +124,7 @@
     <div><div class="brand-title">AI辅助听力训练系统</div><div class="brand-sub">AI-Assisted Listening Training System（AALTS）· By CreativeLearner</div></div>
     <a class="home-link" href="../../index.html">← 返回主页</a>
   </div>
-  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文/英语难度后生成听力材料，先<b>盲听作答</b>：默认只听材料、不显示听力稿；提交后再显文稿与对照译文。题型含客观单选 / 判断 / 匹配与主观听写 / 摘要 / 翻译 / 复述；主观题提交后由 AI 按百分制批阅并给出要点、语言、连贯三维度得分与评语。材料默认播一遍，勾选「精听模式」可听两遍；开头可选择朗读 Directions；听写题逐句朗读两遍、小题间10秒间隔作答时间；任意单句可单独重听，不计入遍数。成绩暂保存在本机，待后续部署 Supabase 后提供在线储存服务。</div>
+  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文/英语难度后生成听力材料，先<b>盲听作答</b>：默认只听材料、不显示听力稿；提交后再显文稿与对照译文。题型含客观单选 / 判断 / 匹配与主观听写 / 摘要 / 翻译 / 复述 / 问答；主观题提交后由 AI 按百分制批阅并给出要点、语言、连贯三维度得分与评语。材料默认播一遍，勾选「精听模式」可听两遍；开头可选择朗读 Directions；听写题逐句朗读两遍、小题间10秒间隔作答时间；任意单句可单独重听，不计入遍数。成绩暂保存在本机，待后续部署 Supabase 后提供在线储存服务。</div>
 </div></header>
 
 <div class="wrap">
@@ -254,20 +254,21 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.64</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.65</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
-/* 客观：single 单选 / tf 判断正误 / match 信息·标题匹配；主观：dictation 听写 / summary 摘要 / translation 翻译 / retelling 复述 */
+/* 客观：single 单选 / tf 判断正误 / match 信息·标题匹配；主观：dictation 听写 / summary 摘要 / translation 翻译 / retelling 复述（一篇一题锁定）；short 问答题（一篇多题，题数可选 1–5） */
 const QTYPE_META={
   single:{label:"单选题",desc:"四选一客观题",kind:"objective"},
   tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective"},
   match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配",kind:"objective"},
-  dictation:{label:"听写",desc:"听句默写，AI 批阅（一篇多句多题）",kind:"subjective"},
+  dictation:{label:"听写",desc:"听句默写，AI 批阅（一篇一题）",kind:"subjective",one:true},
   summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅（一篇一题）",kind:"subjective",one:true},
   translation:{label:"翻译",desc:"听译 / 笔译，AI 批阅（一篇一题）",kind:"subjective",one:true},
-  retelling:{label:"复述",desc:"复述主要内容，AI 批阅（一篇一题）",kind:"subjective",one:true}
+  retelling:{label:"复述",desc:"复述主要内容，AI 批阅（一篇一题）",kind:"subjective",one:true},
+  short:{label:"问答题",desc:"按要点分题作答，AI 批阅（一篇多题）",kind:"subjective"}
 };
 /* 零散练习整套总篇数上限（真题板块整套不受此限） */
 const MAX_PASSAGES=5;
@@ -354,11 +355,11 @@ function examTypesOf(lv){
   const e=LEVEL_EXAM_LT[lv.id]||{single:null};
   return Object.entries(e).map(([type,fixedPer])=>({type,fixedPer})).filter(x=>QTYPE_META[x.type]);
 }
-/* 某难度其他题型：free（篇×题开放：判断/单选/匹配/听写）与 one（一篇一题：摘要/翻译/复述）两组 */
+/* 某难度其他题型：free（篇×题开放：判断/单选/匹配/问答）与 one（一篇一题：听写/摘要/翻译/复述）两组 */
 function extraTypesOf(lv){
   const exam=new Set(Object.keys(LEVEL_EXAM_LT[lv.id]||{single:null}));
-  const FREE_EXTRA=["tf","single","match","dictation"];
-  const ONE_EXTRA=["summary","translation","retelling"];
+  const FREE_EXTRA=["tf","single","match","short"];
+  const ONE_EXTRA=["dictation","summary","translation","retelling"];
   return { free:FREE_EXTRA.filter(t=>!exam.has(t)), one:ONE_EXTRA.filter(t=>!exam.has(t)) };
 }
 /* 某难度某题型每篇题数：数字=固定；null=开放；1=一篇一题；"sec"=板块决定 */
@@ -368,20 +369,27 @@ function fixedPerOf(lv,type){
   if(QTYPE_META[type].one) return 1;
   return null;
 }
+/* 真题板块 key → 必须对齐的听力体裁描述，防止素材体裁跑偏 */
+const SEC_GENRE={
+  news:"短篇新闻播报，主播 / 独白口吻，含时间、地点、事件等新闻要点",
+  convo:"两人长对话，男声 / 女声交替，围绕同一话题展开多轮交流",
+  passage:"单人独白篇章，围绕一个主题叙述或说明",
+  lecture:"学术讲座 / 报道独白，观点明确、论证层次清晰",
+  short:"简短日常对话",
+  long:"长对话或独白"
+};
 
 /* ---- 题型勾选配置：on 是否勾选，passages 篇数，per 每篇题数（开放题型 1–10） ---- */
 let typeConfig={};
 function ensureCfg(t){ if(!typeConfig[t]) typeConfig[t]={on:false,passages:0,per:3}; return typeConfig[t]; }
-function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0}, lv.defaults||{}); }
+function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0,short:0}, lv.defaults||{}); }
 function initTypeConfig(lv){
   typeConfig={};
-  Object.keys(QTYPE_META).forEach(t=>ensureCfg(t));
-  const d=defaultsOf(lv);
   Object.keys(QTYPE_META).forEach(t=>{
-    const c=typeConfig[t];
+    const c=ensureCfg(t);
     const fp=fixedPerOf(lv,t);
-    c.per=(fp!=null&&fp!=="sec")?fp:3;
-    if((d[t]||0)>0){ c.on=true; c.passages=1; }
+    c.on=false; c.passages=0;
+    c.per=(fp!=null&&fp!=="sec")?fp:(QTYPE_META[t].one?1:3);
   });
 }
 /* 普通题型合计：题量=Σ篇数×每篇题数；板块题型不计入，由真题板块区决定 */
@@ -404,19 +412,22 @@ function renderQTypes(){
   const renderItem=(type,x)=>{
     const meta=QTYPE_META[type], c=ensureCfg(type);
     const fp=x.fixedPer!=null?x.fixedPer:fixedPerOf(lv,type);
+    if(fp==="sec") return ""; // 板块题型由真题板块区代表，不单独出勾选框
     const off=c.on?"":"disabled";
     let ctrl;
-    if(fp==="sec"){ ctrl=""; }
-    else if(fp!=null){ ctrl=`<span class="qt-fixed">${fp} 题/篇</span>`; }
-    else if(meta.one){ ctrl=`<span class="qt-fixed">1 题/篇</span>`; }
-    else{ ctrl=`<label class="qt-mini"><select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select> 题/篇</label>`; }
-    const passSel=fp==="sec"?"":`<label class="qt-mini"><select class="qt-pass" data-t="${type}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.passages===n?"selected":""}>${n}</option>`).join("")}</select> 篇</label>`;
+    if(meta.one){ ctrl=`<span class="qt-fixed">1 题/篇</span>`; }
+    else if(type==="short"){
+      ctrl=`<label class="qt-mini"><select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select> 题/篇</label>`;
+    }else{
+      ctrl=`<label class="qt-mini"><select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select> 题/篇</label>`;
+    }
+    const passSel=`<label class="qt-mini"><select class="qt-pass" data-t="${type}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.passages===n?"selected":""}>${n}</option>`).join("")}</select> 篇</label>`;
     return `<label class="qtype-item ${meta.kind}" title="${meta.desc}">
       <input type="checkbox" class="qt-on" value="${type}" ${c.on?"checked":""}>
       <span class="qt-name">${meta.label}</span>${passSel}${ctrl}
     </label>`;
   };
-  const exam=examTypesOf(lv).map(x=>renderItem(x.type,x)).join("");
+  const exam=examTypesOf(lv).filter(x=>x.fixedPer!=="sec").map(x=>renderItem(x.type,x)).join("");
   const ex=extraTypesOf(lv);
   const extra=[...ex.free.map(t=>({type:t,fixedPer:fixedPerOf(lv,t)})),...ex.one.map(t=>({type:t,fixedPer:1}))].map(x=>renderItem(x.type,x)).join("");
   const sec=sectionActiveList();
@@ -424,7 +435,7 @@ function renderQTypes(){
   const ct=calcTotal();
   const overP=ct.p>MAX_PASSAGES;
   bar.innerHTML=
-    `<div class="qt-group"><span class="qt-group-title">真题题型</span><div class="qt-items">${exam||'<span class="muted">本难度无专属真题题型</span>'}</div></div>`;
+    `<div class="qt-group"><span class="qt-group-title">真题题型</span><div class="qt-items">${exam||(hasSec?'':'<span class="muted">本难度无专属真题题型</span>')}</div></div>`;
   const exbar=$("extraBar");
   if(exbar){
     exbar.innerHTML=
@@ -442,7 +453,8 @@ function renderQTypes(){
       const c=ensureCfg(s.dataset.t); c.passages=parseInt(s.value,10)||0; c.on=c.passages>0; renderQTypes();
     }));
     container.querySelectorAll(".qt-per").forEach(s=>s.addEventListener("change",()=>{
-      ensureCfg(s.dataset.t).per=Math.min(10,Math.max(1,parseInt(s.value,10)||1)); renderQTypes();
+      const max=s.dataset.t==="short"?5:10;
+      ensureCfg(s.dataset.t).per=Math.min(max,Math.max(1,parseInt(s.value,10)||1)); renderQTypes();
     }));
   });
 }
@@ -515,7 +527,7 @@ function renderSections(){
   const toggleHtml=lv.practice
     ? `<label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="fullSetToggle" ${fullSet?"checked":""}> 整套</label>`
     : "";
-  bar.innerHTML='<span class="muted">真题板块（可改篇数 / 题量）：</span>'+toggleHtml+
+  bar.innerHTML=toggleHtml+
     secs.map((s,si)=>`
     <label class="sec-item" title="${esc(s.label)}">
       <span class="sec-name">${esc(s.label)}</span>
@@ -683,7 +695,7 @@ async function generateMaterial(){
   }
   // 篇目序列：板块难度先按板块均分篇展开，再把普通勾选的其他题型按篇追加；每篇归属对应题型
   const plans=[];
-  if(hasSec){ active.forEach(sec=>{ sec.planCounts.forEach(q=>plans.push({sec,type:sec.key,targetQ:q})); }); }
+  if(hasSec){ active.forEach(sec=>{ sec.planCounts.forEach(q=>plans.push({sec,type:"single",targetQ:q})); }); }
   dist.forEach(d=>{
     if(fixedPerOf(lv,d.type)==="sec") return; // 板块题型已在上方展开
     for(let k=0;k<d.passages;k++) plans.push({sec:null,type:d.type,targetQ:d.per});
@@ -716,20 +728,24 @@ async function generateMaterial(){
     const buildOne=(i)=>{
       const plan=plans[i%plans.length];
       const sec=plan?plan.sec:null;
-      const typeName=sec?"":(QTYPE_META[plan.type]?QTYPE_META[plan.type].label:"");
+      const typeName=sec?"单选题":(QTYPE_META[plan.type]?QTYPE_META[plan.type].label:"");
       const per=plan?plan.targetQ:1;
       const it=items[i];
       const passBlock=it.fill?"（无参考素材，请按难度原创生成）":it.text;
-      const secNote=sec?`本材料按真题板块「${sec.label}」命题（每题 ${sec.score} 分）；`:"";
-      const ask=`${typeName}（本篇须出 ${per} 道，不得少出）`;
+      let secNote="";
+      if(sec){
+        const genre=SEC_GENRE[sec.key]||"";
+        secNote=`本材料按真题板块「${sec.label}」命题（每题 ${sec.score} 分）；本篇体裁必须是：${genre}，不得写成其他体裁；题目只能出四选一客观单选题，恰好 4 个选项，不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题。`;
+      }
+      const ask=sec?`单选题（本篇须出 ${per} 道四选一单选，每道恰好 4 个选项，不得少出）`:`${typeName}（本篇须出 ${per} 道，不得少出）`;
       return callAI([
         {role:"system",content:MATERIAL_SYSTEM},
-        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${secNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
+        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${secNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述 / 问答）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
       ],1600).then(content=>{
         const data=extractJson(content);
         return {
           segs:sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))),
-          quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0}))),
+          quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec),
           directions:String(data.directions||"").trim()
         };
       }).catch(()=>({segs:[],quiz:[],directions:""}));
@@ -764,10 +780,10 @@ async function generateMaterial(){
         try{
           const c=await callAI([
             {role:"system",content:MATERIAL_SYSTEM},
-            {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}\n\n请仅补出 ${gap} 道与该材料对应的听力题（客观题 single 为主），角度与现有题目不重复；每条 segment、每题 pi 一律为 ${pi}。${langRule}`}
+            {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}\n\n请仅补出 ${gap} 道与该材料对应的四选一客观单选题（type 一律为 single，每道恰好 4 个选项），角度与现有题目不重复；不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题；每条 segment、每题 pi 一律为 ${pi}。${langRule}`}
           ],1200);
           const d=extractJson(c);
-          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})));
+          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})), true);
           allQuiz=allQuiz.concat(extra.slice(0,gap));
         }catch(e){ setStatus(`⚠ 板块「${sec.label}」补题未完成（不影响已出题目）：${e.message}`,"err"); }
       }
@@ -1517,12 +1533,13 @@ function sanitizeSegments(list){
   })).filter(s=>s.text);
 }
 
-function sanitizeQuiz(list){
+function sanitizeQuiz(list, forceObjective){
   return (list||[]).map(q=>{
     let type=QTYPE_META[q.type]?q.type:"single";
+    if(forceObjective) type="single"; // 真题板块只出四选一单选，混入的主观题强制转客观
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
     const options=(q.options||[]).map(stripPrefix).filter(Boolean);
-    const isSubj=SUBJECTIVE_TYPES.includes(type);
+    const isSubj=!forceObjective&&SUBJECTIVE_TYPES.includes(type);
     let ans;
     if(isSubj){
       ans=String(q.ans==null?"":q.ans).trim();
@@ -1533,7 +1550,7 @@ function sanitizeQuiz(list){
     }
     return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0,
       secLabel:String(q.secLabel||""), score:Number.isInteger(q.score)?q.score:0 };
-  }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
+  }).filter(q=>q.q&&(forceObjective? q.options.length>=2 : SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
 /* ================= 各模块提示词 ================= */
@@ -1555,7 +1572,7 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 - 对话贴近真实场景，独白信息点清晰；段落数量与篇幅匹配档位要求。
 - 若参考素材含多篇材料，每条 segment 用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
 【quiz 规则】
-- type 取值为 single / tf / match / dictation / summary / translation / retelling 之一。
+- type 取值为 single / tf / match / dictation / summary / translation / retelling / short 之一。
 - 若参考素材含多篇材料，每题用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
 - single 单选题：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
@@ -1564,6 +1581,8 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 - summary 摘要：options 留空数组 []，ans 写概括材料主旨与要点的参考答案，explain 列出必须覆盖的要点。
 - translation 翻译：options 留空数组 []，ans 写参考译文，explain 列出采分要点。
 - retelling 复述：options 留空数组 []，ans 写复述应包含的要点参考答案，explain 列出信息点。
+- short 问答题：options 留空数组 []，ans 写分点作答的参考答案要点，explain 列出必须覆盖的信息点。
+- 真题板块（新闻 / 长对话 / 篇章 / 讲座）命题时，type 只能是 single，必须出四选一客观题，不得混入听写 / 摘要 / 翻译 / 复述 / 问答等任何主观题；听力稿体裁必须与所选板块一致。
 - explain 简要说明正确理由与排除理由，使用中文。
 【通用】题目答案必须能在听力稿中找到依据；不得出现听力稿未提及的信息。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。`;
