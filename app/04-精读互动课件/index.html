@@ -625,6 +625,17 @@ body.focus-mode .para.playing{opacity:1}
 .ai-foot button{border:1px solid var(--line2);border-radius:9px;background:var(--paper);color:var(--ink2);
   padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .ai-foot button:hover{border-color:var(--accent);color:var(--accent2)}
+/* 段落 / 练习题前的 AI 讲课按钮 */
+.aiteach-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid #c7d6f5;
+  background:linear-gradient(135deg,#eef3ff,#e3ecff);color:#17398f;border-radius:999px;
+  padding:3px 10px;font-size:11.5px;font-weight:800;cursor:pointer;transition:.15s;
+  font-family:var(--sans);white-space:nowrap;line-height:1.5}
+.aiteach-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);
+  box-shadow:0 3px 10px rgba(29,78,216,.25)}
+.para .aiteach-btn{margin-right:6px}
+.exset li>.aiteach-btn,.exset li .aiteach-wrap{margin:2px 0 6px}
+.exset .items>li{list-style:none}
+.aiteach-wrap{display:block}
 
 </style>
 </head>
@@ -903,6 +914,7 @@ function render(){
           <p class="zh">${esc(pa.zh)||'（本段译文未收录）'}</p>
         </div>
         <div class="ptools">
+          <button class="aiteach-btn" title="让 AI 老师针对性讲解本段" data-aiteach="${u.id}|${p.id}|${i}">🤖 AI讲段</button>
           <button class="play" ${canRead?'':'disabled'} title="${canRead?'朗读本段（再点停止）':'本段无可朗读文本'}" data-p="${u.id}|${p.id}|${i}">
             <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           </button>
@@ -1303,7 +1315,8 @@ function exCard(u, set){
         html += `<span class="cnb"><i>${n}</i><u>&nbsp;</u><b>${esc((set.answers||[])[n-1]||'')}</b></span>`;
       }
     }
-    body = `<p class="cztext">${html}</p>`;
+    const ansPlain = (set.answers||[]).map((a,i)=>(i+1)+'. '+a).join('；');
+    body = `<div class="aiteach-wrap"><button class="aiteach-btn" data-ai-q="${esc(['完形填空', set.title_en||'', '', String(set.passage||'').replace(/\{\{|\}\}/g,'____'), ansPlain, ''].join('§|§'))}" title="让 AI 老师针对性讲解本篇完形填空">🤖 AI讲题</button></div><p class="cztext">${html}</p>`;
   } else {
     const isCN = set.dir === 'zh2en';
     body = `<ol class="items">${(set.items||[]).map((it, ii) => {
@@ -1313,7 +1326,12 @@ function exCard(u, set){
       const mc = set.type==='mc' && it.opts ? `<div class="tfrow mcrow" data-tf="${u.id}|${si}|${ii}">` +
           it.opts.map(o=>`<button class="tfbtn mcbtn" data-v="${esc(o.k)}"><span class="k">${esc(o.k)}</span>
             <span class="ot">${esc(o.en)}</span>${o.zh?`<span class="oz">${esc(o.zh)}</span>`:''}</button>`).join('') + `</div>` : '';
-      return `<li><div class="q${isCN?' cn':''}">${fmtQ(it.q)}</div>
+      const qPlain = String(it.q||'').replace(/\[\[(.+?)\]\]/g,'$1').replace(/_{3,}/g,'____').trim();
+      const aPlain = it.a ? String(it.a).trim() : '';
+      const optsPlain = it.opts ? ('；选项：'+it.opts.map(o=>(o.k||'')+'. '+(o.en||'')+(o.zh?'（'+o.zh+'）':'')).join('  ')) : '';
+      const aiData = esc([set.title_en||'', qPlain, it.zh||'', aPlain, optsPlain, it.hint||''].join('§|§'));
+      return `<li><div class="aiteach-wrap"><button class="aiteach-btn" data-ai-q="${aiData}" title="让 AI 老师针对性讲解本题">🤖 AI讲题</button></div>
+        <div class="q${isCN?' cn':''}">${fmtQ(it.q)}</div>
         ${it.zh && !isCN ? `<div class="qzh">${esc(it.zh)}</div>` : ''}
         ${it.hint?`<div class="qhint">提示：${esc(it.hint)}</div>`:''}
         ${tf}${mc}${answered}</li>`;
@@ -1691,6 +1709,51 @@ function bindUnit(u){
       playParaTTS(uid, pid, +idx);
     };
   });
+  /* 练习题 AI 讲题按钮：按题干 / 选项 / 答案生成针对性讲评提示词 */
+  document.querySelectorAll('[data-ai-q]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const parts = btn.dataset.aiQ.split('§|§');
+      const title=parts[0]||'', q=parts[1]||'', zh=parts[2]||'', ans=parts[3]||'', opts=parts[4]||'', hint=parts[5]||'';
+      const prompt =
+        '你是大学英语精读课资深教师，正在课堂讲评练习题。请针对下面这道题，生成一份可直接口述的讲评稿，要求：\n'+
+        '1) 一句话说明本题考查什么能力/知识点；\n'+
+        '2) 给出正确答案并详细解释为什么对（结合课文或语法/词汇知识）；\n'+
+        '3) 逐一分析干扰项为什么错（若是选择题）；\n'+
+        '4) 提炼本题涉及的重点词汇、搭配或句型并举例；\n'+
+        '5) 给出同类题的解题技巧与 1 个举一反三的例句；\n'+
+        '6) 附一句给全班的学习提醒。\n'+
+        '用中文讲解、保留关键英文原句，层次分明，适合投影到大屏幕。\n\n'+
+        '【练习类型】'+title+'\n【题干】'+q+'\n'+
+        (zh?'【题干中文】'+zh+'\n':'')+(opts?opts+'\n':'')+
+        (hint?'【提示】'+hint+'\n':'')+'【参考答案】'+(ans||'（见课件答案开关）');
+      if(typeof window.aiTeachTarget==='function') window.aiTeachTarget('题目精讲', prompt);
+    };
+  });
+  /* 段落 AI 讲课按钮：按本段原文 + 译文生成针对性讲授提示词 */
+  document.querySelectorAll('[data-aiteach]').forEach(btn=>{
+    btn.onclick = ()=>{
+      const [uid, pid, idx] = btn.dataset.aiteach.split('|');
+      const node = btn.closest('.para');
+      const enEl = node.querySelector('.en'), zhEl = node.querySelector('.zh');
+      const en = enEl ? enEl.textContent.trim() : '';
+      const zh = zhEl ? zhEl.textContent.trim() : '';
+      const unit = DATA.find(x=>x.id===uid);
+      const pass = unit && (unit.passages||[]).find(x=>x.id===pid);
+      const head = pass ? (pass.title_en + (pass.title_zh?'（'+pass.title_zh+'）':'')) : (unit?unit.title_zh:'课文');
+      const n = node.querySelector('.n') ? node.querySelector('.n').textContent.trim() : String(+idx+1);
+      const prompt =
+        '你是大学英语精读课资深教师，正在给大学生上课。请针对下面这一段课文，生成一份可直接用于课堂讲授的讲稿，要求：\n'+
+        '1) 先用一句话点明本段主旨（中英双语）；\n'+
+        '2) 逐句精讲：挑出本段 4-8 个重点单词/短语，给出音标、词性、中文释义和课文语境用法；\n'+
+        '3) 长难句拆解：找出 1-2 个复杂句，分析主干与从句结构并给出通顺译文；\n'+
+        '4) 文化/修辞/写作手法点评（如有）；\n'+
+        '5) 设计 2 个课堂提问（理解 + 批判思考），附参考答案要点；\n'+
+        '6) 结尾用一句话衔接下文或升华主题。\n'+
+        '用中文讲解、保留关键英文原句，层次分明，适合投影到大屏幕。\n\n'+
+        '【课文】'+head+'\n【段落】第 '+n+' 段\n【英文原文】\n'+en+'\n【中文译文】\n'+zh;
+      if(typeof window.aiTeachTarget==='function') window.aiTeachTarget('第'+n+'段 · 精讲', prompt);
+    };
+  });
   document.querySelectorAll('.tfrow').forEach(row=>{
     row.querySelectorAll('.tfbtn').forEach(b=>{
       b.onclick = ()=>{ state.tf[row.dataset.tf] = b.dataset.v; localStorage.setItem('tf', JSON.stringify(state.tf)); paintTF(); };
@@ -1982,13 +2045,20 @@ window.addEventListener('hashchange', ()=>{
     }catch(e){ clearTimeout(timer); if(out) return out; throw e; }
     clearTimeout(timer); return out;
   }
+  let customPrompt=null;   /* 段落/题目按钮传入的针对性提示词；为 null 时使用讲课台预设 */
   async function generate(act){
     const extra=$q('#aiCustom').value.trim();
     const c=unitContext();
-    let prompt=PROMPTS[act]?PROMPTS[act](c.text):(extra||'请基于下面内容生成课堂讲课方案。\n\n'+c.text);
-    if(extra && PROMPTS[act]) prompt+='\n补充要求：'+extra;
-    $q('#aiOut').textContent='';
-    setStatus('🤖 AI 正在生成「'+(c.label)+'」讲课方案，请稍候…');
+    let prompt, label=c.label;
+    if(customPrompt){
+      prompt=customPrompt.text+(extra?'\n补充要求：'+extra:'');
+      label=customPrompt.label||label;
+    }else{
+      prompt=PROMPTS[act]?PROMPTS[act](c.text):(extra||'请基于下面内容生成课堂讲课方案。\n\n'+c.text);
+      if(extra && PROMPTS[act]) prompt+='\n补充要求：'+extra;
+    }
+    $q('#aiOut').innerHTML='';
+    setStatus('🤖 AI 老师正在准备「'+label+'」的讲授内容，请稍候…');
     $q('#aiGo').disabled=true;
     try{
       const text=await callAI([{role:'user',content:prompt}]);
@@ -1997,9 +2067,19 @@ window.addEventListener('hashchange', ()=>{
       setStatus('✅ 已生成，可复制、朗读或切换大字投影。');
     }catch(e){
       setStatus('❌ 生成失败：'+e.message,true);
-      if(!$q('#aiOut').textContent.trim()) $q('#aiOut').textContent='生成失败，请稍后重试或检查网络。';
+      if(!$q('#aiOut').textContent.trim()) $q('#aiOut').innerHTML='<p>生成失败，请稍后重试或检查网络。</p>';
     }finally{ $q('#aiGo').disabled=false; ctrl=null; }
   }
+  /* 供课文段落 / 练习题按钮调用：打开同一弹窗并直接用针对性提示词生成 */
+  window.aiTeachTarget=function(label, prompt){
+    if(typeof stopSpeak==='function') stopSpeak();
+    customPrompt={label:label, text:prompt};
+    $q('#aiUnitTag').textContent=label;
+    $q('#aiCustom').value='';
+    modal.querySelectorAll('#aiChips button').forEach(x=>x.classList.remove('on'));
+    modal.classList.add('show');
+    generate('');
+  };
   modal.addEventListener('click',e=>{
     if(e.target===modal){ modal.classList.remove('show'); if(tts&&typeof stopSpeak==='function') stopSpeak(); }
   });
@@ -2024,6 +2104,7 @@ window.addEventListener('hashchange', ()=>{
     setStatus('🔊 正在朗读（长文本截取前 600 字）。');
   };
   window.openAiTeach=function(){
+    customPrompt=null;
     $q('#aiUnitTag').textContent=unitContext().label;
     setStatus('选择上方功能或输入补充要求；内容基于当前单元的课文与词汇自动生成。');
     modal.classList.add('show');

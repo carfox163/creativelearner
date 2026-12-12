@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f766e">
+<title>CreativeLearner AI 助教 · 智慧课堂</title>
+<style>
+:root{
+  --bg:#eef2f1; --card:#fff; --ink:#16241f; --ink2:#3d5049; --muted:#7c8f88;
+  --line:#dce6e2; --line2:#c6d5d0;
+  --brand:#0f766e; --brand2:#0b554f; --brand-soft:#e2f2ef;
+  --gold:#b45309; --gold-soft:#fef3c7; --good:#15803d;
+  --danger:#b91c1c; --shadow:0 4px 18px rgba(15,70,60,.10); --radius:16px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,var(--brand2),var(--brand));
+  color:#fff;box-shadow:0 2px 14px rgba(10,70,60,.25)}
+.tb-in{max-width:1180px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tb-logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;letter-spacing:.3px}
+.tb-logo .m{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.18);
+  display:grid;place-items:center;font-size:19px}
+.tb-cls{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px}
+.tb-cls .code{font-family:ui-monospace,monospace;letter-spacing:1px}
+.tb-sp{flex:1}
+.tb-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;
+  border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.tb-btn:hover{background:rgba(255,255,255,.24)}
+.tb-btn.solid{background:#fff;color:var(--brand2)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 70px}
+
+/* 通用卡片/按钮 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px}
+.btn{border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:9px;
+  padding:8px 15px;font-size:13px;font-weight:700;transition:.15s}
+.btn:hover{border-color:var(--brand);color:var(--brand2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.danger{color:var(--danger);border-color:#e9b7b7}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{border:1px solid var(--line2);border-radius:9px;padding:9px 11px;
+  font-size:13px;color:var(--ink);background:#fff;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink2);font-weight:700}
+.hint{font-size:12px;color:var(--muted)}
+h2.sec{font-size:17px;font-weight:900;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+h2.sec .bar{width:5px;height:18px;border-radius:3px;background:var(--brand)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand2)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.pill.ok{background:#dcfce7;color:var(--good)}
+
+/* 登录/建班首页 */
+.entry{max-width:940px;margin:24px auto}
+.entry-hero{text-align:center;padding:24px 20px 8px}
+.entry-hero h1{font-size:27px;font-weight:900;margin:0 0 8px;color:var(--brand2)}
+.entry-hero p{color:var(--ink2);margin:0 auto;max-width:680px;font-size:14px}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+@media(max-width:760px){.entry-grid{grid-template-columns:1fr}}
+.entry-card h3{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.entry-card p{color:var(--muted);font-size:13px;margin:0 0 16px}
+.entry-card .fld{margin-bottom:12px}
+.entry-card .row{display:flex;gap:10px;flex-wrap:wrap}
+.entry-card .row .btn{flex:1}
+.feature-strip{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:26px}
+.feature-strip span{background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:12px;color:var(--ink2);font-weight:600;box-shadow:var(--shadow)}
+
+/* 课堂首页九宫格 */
+.class-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.class-head h1{font-size:20px;font-weight:900;margin:0}
+.stat-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.stat{flex:1;min-width:120px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:26px;color:var(--brand2);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+.tile{border:none;border-radius:15px;padding:18px 14px;color:#fff;text-align:left;min-height:104px;
+  display:flex;flex-direction:column;justify-content:space-between;transition:.15s;position:relative}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.tile .ic{font-size:24px}
+.tile .nm{font-size:15px;font-weight:900}
+.tile .badge{position:absolute;top:10px;right:11px;background:rgba(255,255,255,.25);
+  border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
+.tile.teach{background:linear-gradient(140deg,#2563eb,#1e40af)}
+.tile.teal{background:linear-gradient(140deg,#0d9488,#115e59)}
+.tile.green{background:linear-gradient(140deg,#16a34a,#14532d)}
+.tile.amber{background:linear-gradient(140deg,#d97706,#92400e)}
+.tile.violet{background:linear-gradient(140deg,#7c3aed,#4c1d95)}
+.tile.rose{background:linear-gradient(140deg,#e11d48,#881337)}
+.tile.sky{background:linear-gradient(140deg,#0284c7,#0c4a6e)}
+.tile.slate{background:linear-gradient(140deg,#475569,#1e293b)}
+.mgmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.mgmt{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:13px 14px;font-weight:700;font-size:13px;color:var(--ink2);box-shadow:var(--shadow)}
+.mgmt:hover{border-color:var(--brand);color:var(--brand2)}
+.mgmt .ic{width:34px;height:34px;border-radius:9px;background:var(--brand-soft);
+  display:grid;place-items:center;font-size:17px}
+
+/* 功能面板 */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;min-height:360px}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.panel-head h2{font-size:18px;font-weight:900;margin:0}
+.panel-head .sp{flex:1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+.tabs button{border:none;background:transparent;color:var(--ink2);border-radius:8px;
+  padding:8px 14px;font-size:13px;font-weight:700}
+.tabs button.on{background:var(--brand);color:#fff}
+.tabs button:hover:not(.on){background:var(--brand-soft);color:var(--brand2)}
+
+/* 签到 */
+.checkin-layout{display:grid;grid-template-columns:290px 1fr;gap:20px}
+@media(max-width:820px){.checkin-layout{grid-template-columns:1fr}}
+.qr-box{text-align:center;border:1px dashed var(--line2);border-radius:14px;padding:16px;background:#fbfdfc}
+.qr-box canvas,.qr-box img{max-width:100%;width:230px;height:230px;image-rendering:pixelated;border-radius:8px}
+.qr-box .joink{font-family:ui-monospace,monospace;font-size:22px;font-weight:900;
+  letter-spacing:4px;color:var(--brand2);margin:10px 0 4px}
+.count-num{font-family:ui-monospace,monospace;font-size:64px;font-weight:900;letter-spacing:4px;
+  color:var(--brand2);text-align:center;font-variant-numeric:tabular-nums}
+.mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mode-row button{flex:1;min-width:110px;border:1px solid var(--line2);background:#fff;color:var(--ink2);
+  border-radius:9px;padding:10px;font-weight:700;font-size:13px}
+.mode-row button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.stu-list{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto}
+.stu-list li{display:flex;align-items:center;gap:9px;padding:8px 10px;border-bottom:1px dotted var(--line2)}
+.stu-list .no{font-family:ui-monospace,monospace;color:var(--muted);font-size:12px;min-width:78px}
+.stu-list .nm{flex:1;font-weight:700}
+.stu-list .tm{color:var(--muted);font-size:11px}
+
+/* 点答头像墙 */
+.avatar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
+.av{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 6px;text-align:center;
+  transition:.15s;position:relative}
+.av:hover{border-color:var(--brand);transform:translateY(-2px)}
+.av.picked{background:var(--gold-soft);border-color:var(--gold);box-shadow:0 0 0 3px rgba(180,83,9,.18)}
+.av .face{width:52px;height:52px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;
+  font-size:22px;font-weight:900;color:#fff;background:linear-gradient(140deg,var(--brand),var(--brand2))}
+.av .nm{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av .meta{font-size:10.5px;color:var(--muted)}
+.av .star{color:var(--gold);font-weight:800}
+.roll-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.roll-big{font-size:26px;font-weight:900;color:var(--gold);min-width:120px;text-align:center}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{background:#f3f7f5;color:var(--ink2);font-weight:800;font-size:12px;position:sticky;top:0}
+.tbl tr:hover td{background:#fafdfc}
+.tbl .num{font-variant-numeric:tabular-nums}
+.tbl-wrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+
+/* 讨论 */
+.disc-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fbfdfc}
+.disc-item .who{font-weight:800;color:var(--brand2);font-size:13px}
+.disc-item .when{color:var(--muted);font-size:11px;margin-left:8px}
+.disc-item .txt{margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.disc-item .acts{margin-top:7px;display:flex;gap:8px}
+.disc-item .acts button{border:none;background:transparent;color:var(--muted);font-size:12px}
+.disc-item .acts button:hover{color:var(--brand)}
+.disc-item.reply{margin-left:26px;background:#f2f7f5}
+
+/* AI 助教 */
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ai-chips button{border:1px solid var(--line2);background:#fff;color:var(--ink2);border-radius:999px;
+  padding:8px 14px;font-size:12.5px;font-weight:700}
+.ai-chips button:hover,.ai-chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ai-out{background:#f8fbfa;border:1px solid var(--line2);border-radius:12px;padding:16px 18px;min-height:180px;
+  white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.85;margin-top:12px}
+.ai-out h3{color:var(--brand2);font-size:1.15em;margin:.8em 0 .4em;border-left:4px solid var(--brand);padding-left:9px}
+.ai-out strong{color:var(--brand2);background:var(--brand-soft);border-radius:4px;padding:0 3px}
+.ai-out code{background:#eef4f2;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--brand2)}
+.ai-out ul,.ai-out ol{margin:.5em 0 .5em 1.2em}
+.ai-row{display:flex;gap:8px}
+.ai-row input{flex:1}
+
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(10,30,25,.55);z-index:100;display:none;
+  align-items:center;justify-content:center;padding:16px}
+.mask.show{display:flex}
+.modal{background:#fff;border-radius:16px;box-shadow:0 20px 70px rgba(0,0,0,.35);
+  width:100%;max-width:520px;padding:22px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 6px;font-size:17px;font-weight:900}
+.modal .tip{font-size:12px;color:var(--muted);margin-bottom:14px}
+.modal .fld{margin-bottom:12px}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;
+  background:rgba(16,40,34,.94);color:#fff;padding:10px 20px;border-radius:999px;font-size:13px;
+  font-weight:700;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+.err{color:var(--danger);font-size:12px;min-height:16px;margin-top:6px}
+.offline-note{background:var(--gold-soft);border:1px solid #f5d08a;border-radius:10px;
+  padding:9px 13px;font-size:12px;color:var(--gold);margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="tb-in">
+    <div class="tb-logo"><span class="m">🤖</span><span>CreativeLearner AI 助教</span></div>
+    <div class="tb-cls hidden" id="clsChip">课堂：<span id="chipName"></span> · <span class="code" id="chipCode"></span></div>
+    <div class="tb-sp"></div>
+    <button class="tb-btn hidden" id="btnHome">🏠 课堂首页</button>
+    <button class="tb-btn hidden" id="btnQuit">退出课堂</button>
+  </div>
+</div>
+
+<div class="wrap" id="wrap"></div>
+
+<!-- 通用弹窗 -->
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="/assets/cl-auth.js"></script>
+<script src="qrcode.min.js"></script>
+<script>
+/* ============================================================
+   CreativeLearner AI 助教 · 主逻辑
+   数据：云端 /api/classroom（Supabase）优先，失败自动降级 localStorage
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const wrap = $('#wrap');
+
+const S = {
+  cls: null,          // {code,name,key,owner,term}
+  tab: 'home',
+  cloud: false,       // 云端是否可用
+  session: null,      // 当前签到会话
+  timer: null,
+  picked: null
+};
+
+/* ---------- 工具 ---------- */
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
+function openModal(html){ $('#modal').innerHTML=html; $('#mask').classList.add('show'); }
+function closeModal(){ $('#mask').classList.remove('show'); }
+$('#mask').addEventListener('click',e=>{ if(e.target===$('#mask')) closeModal(); });
+
+/* 本地存储 key */
+const LK = {
+  classes:'cl_ai_classrooms', members:'cl_ai_members', sessions:'cl_ai_sessions',
+  checkins:'cl_ai_checkins', scores:'cl_ai_scores', disc:'cl_ai_disc', peer:'cl_ai_peer'
+};
+function lget(k,d){ try{ return JSON.parse(localStorage.getItem(k)||'null')||d; }catch(e){ return d; } }
+function lset(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+/* 云端调用，失败返回 {__offline:true} */
+async function api(action, extra){
+  try{
+    const r = await fetch('/api/classroom',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(Object.assign({action},extra||{}))});
+    const j = await r.json();
+    if(!r.ok) return {__offline:true, error:j.error||('HTTP '+r.status)};
+    S.cloud = true;
+    return j;
+  }catch(e){ return {__offline:true, error:e.message}; }
+}
+
+/* 当前班的数据（本地视图） */
+function clsId(){ return S.cls ? S.cls.code : ''; }
+function localMembers(){ const all=lget(LK.members,{}); return all[clsId()]||[]; }
+function saveLocalMembers(list){ const all=lget(LK.members,{}); all[clsId()]=list; lset(LK.members,all); }
+
+/* ============================================================
+   AI 助手（复用站内代理，Key 不进前端）
+   ============================================================ */
+const AI_ENGINES={
+  "sf-glm4-9b":{provider:"siliconflow",model:"THUDM/GLM-4-9B-0414"},
+  "sf-qwen25-7b":{provider:"siliconflow",model:"Qwen/Qwen2.5-7B-Instruct"},
+  "zp-glm4-flash250414":{provider:"zhipu",model:"glm-4-flash-250414"},
+  "zp-glm4-flash":{provider:"zhipu",model:"glm-4-flash"},
+  "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus"},
+  "ark-doubao-lite":{provider:"volcengine",model:"doubao-seed-2-1-lite-260915"}
+};
+function engine(){
+  let k='sf-glm4-9b';
+  try{ const LEG={siliconflow:'sf-glm4-9b',zhipu:'zp-glm4-plus'};
+    k=LEG[localStorage.getItem('cl_ai_engine_v1')]||localStorage.getItem('cl_ai_engine_v1')||k; }catch(e){}
+  return AI_ENGINES[k]||AI_ENGINES['sf-glm4-9b'];
+}
+let aiCtrl=null;
+async function callAI(prompt, onDelta){
+  const eng=engine(); aiCtrl=new AbortController();
+  const timer=setTimeout(()=>aiCtrl.abort(),60000);
+  let resp;
+  try{
+    resp=await fetch('/api/ai-proxy',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:eng.model,provider:eng.provider,messages:[{role:'user',content:prompt}],
+        maxTokens:2000,forceJson:false}),signal:aiCtrl.signal});
+  }catch(e){ clearTimeout(timer); throw new Error('无法连接 AI 代理：'+e.message); }
+  if(!resp.ok){ clearTimeout(timer); const t=await resp.text().catch(()=>''); throw new Error('HTTP '+resp.status+' '+t.slice(0,100)); }
+  const reader=resp.body.getReader(), dec=new TextDecoder(); let buf='',out='';
+  try{
+    while(true){ const {done,value}=await reader.read(); if(done) break;
+      buf+=dec.decode(value,{stream:true}); let i;
+      while((i=buf.indexOf('\n'))>=0){ const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+        if(!line) continue; const s=line.startsWith('data:')?line.slice(5).trim():line;
+        if(s==='[DONE]') continue;
+        try{ const j=JSON.parse(s); const d=(j.choices&&j.choices[0]&&j.choices[0].delta)||{};
+          if(d.content){ out+=d.content; if(onDelta) onDelta(out); } }catch(e){}
+      } }
+  }catch(e){ clearTimeout(timer); if(out) return out; throw e; }
+  clearTimeout(timer); return out;
+}
+function mdRender(src){
+  let s=String(src==null?'':src).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const lines=s.split('\n'); let html='',list=null,para=[];
+  const inline=x=>x.replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/\*\*\*([^*\n]+?)\*\*\*/g,'<strong><em>$1</em></strong>')
+    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+  const fp=()=>{ if(para.length){html+='<p>'+inline(para.join('<br>'))+'</p>';para=[];} };
+  const cl=()=>{ if(list){html+='</'+list+'>';list=null;} };
+  lines.forEach(raw=>{ const t=raw.trim();
+    if(!t){fp();cl();return;}
+    if(/^(-{3,}|\*{3,})$/.test(t)){fp();cl();html+='<hr>';return;}
+    let m;
+    if((m=t.match(/^(#{1,4})\s+(.+)$/))){fp();cl();const lv=m[1].length;html+='<h'+lv+'>'+inline(m[2])+'</h'+lv+'>';return;}
+    if((m=t.match(/^[-*+]\s+(.+)$/))){fp();if(list!=='ul'){cl();html+='<ul>';list='ul';}html+='<li>'+inline(m[1])+'</li>';return;}
+    if((m=t.match(/^\d+[.、)]\s*(.+)$/))){fp();if(list!=='ol'){cl();html+='<ol>';list='ol';}html+='<li>'+inline(m[1])+'</li>';return;}
+    cl();para.push(raw);
+  });
+  fp();cl();return html;
+}
+
+/* ============================================================
+   页面渲染
+   ============================================================ */
+function render(){
+  if(!S.cls) renderEntry();
+  else renderClass();
+}
+function renderEntry(){
+  $('#topbar').classList.remove('hidden');
+  $('#clsChip').classList.add('hidden'); $('#btnHome').classList.add('hidden'); $('#btnQuit').classList.add('hidden');
+  const joinCode = new URLSearchParams(location.search).get('join')||'';
+  wrap.innerHTML=`
+  <div class="entry">
+    <div class="entry-hero">
+      <h1>🤖 CreativeLearner AI 助教 · 智慧课堂</h1>
+      <p>一站式课堂互动与教学管理平台：二维码签到、随机点答、课堂评分、成绩管理、出勤统计、讨论互评与 AI 辅助教学，教师建班、学生扫码加入，课堂数据实时汇聚。</p>
+    </div>
+    <div class="feature-strip">
+      <span>📱 二维码签到</span><span>🎯 随机点答</span><span>⭐ 课堂评分</span><span>📊 成绩管理</span>
+      <span>📅 出勤统计</span><span>💬 讨论版</span><span>🤝 互评</span><span>🤖 AI 助教</span>
+    </div>
+    <div class="entry-grid">
+      <div class="card entry-card">
+        <h3>👨‍🏫 教师 · 创建课堂</h3>
+        <p>建班后获得 6 位班级码与二维码，学生扫码即可加入，导入名单批量建班。</p>
+        <label class="fld">课堂名称<input id="etName" placeholder="如：新编英语 3 班 Unit 2"></label>
+        <label class="fld">教师姓名<input id="etOwner" placeholder="选填"></label>
+        <label class="fld">教师口令（用于管理，请牢记）<input id="etKey" placeholder="如：1234"></label>
+        <div class="row"><button class="btn primary" id="etCreate">创建课堂</button></div>
+        <div class="err" id="etErr"></div>
+      </div>
+      <div class="card entry-card">
+        <h3>🎓 学生 · 加入课堂</h3>
+        <p>输入老师提供的班级码加入；也可直接扫课堂二维码进入本页面自动填码。</p>
+        <label class="fld">班级码<input id="ejCode" maxlength="6" placeholder="6 位班级码" value="${esc(joinCode.toUpperCase())}" style="text-transform:uppercase;letter-spacing:2px;font-weight:800"></label>
+        <label class="fld">学号<input id="ejNo" placeholder="你的学号"></label>
+        <label class="fld">姓名<input id="ejName" placeholder="你的姓名"></label>
+        <div class="row"><button class="btn" id="ejJoin">加入课堂</button></div>
+        <div class="err" id="ejErr"></div>
+      </div>
+    </div>
+    <p class="hint" style="text-align:center;margin-top:18px">
+      AI 讲课能力由本站服务端大模型代理提供；课堂数据优先存云端，未配置云端时自动使用本机存储（单机可用）。
+    </p>
+  </div>`;
+
+  $('#etCreate').onclick=async()=>{
+    const name=$('#etName').value.trim(), owner=$('#etOwner').value.trim(), key=$('#etKey').value.trim();
+    if(!name){$('#etErr').textContent='请填写课堂名称';return;}
+    let code, realKey=key;
+    const r=await api('class-create',{name,owner,key});
+    if(r.__offline){
+      // 本地建班
+      code=Math.random().toString(36).slice(2,8).toUpperCase(); realKey=key||'1234';
+      const all=lget(LK.classes,[]); all.push({code,name,owner,key:realKey}); lset(LK.classes,all);
+    }else{ code=r.code; realKey=r.key; }
+    S.cls={code,name,owner,key:realKey};
+    saveSession(); toast('课堂创建成功，班级码 '+code); render();
+  };
+  $('#ejJoin').onclick=async()=>{
+    const code=$('#ejCode').value.trim().toUpperCase(), no=$('#ejNo').value.trim(), name=$('#ejName').value.trim();
+    if(!code||!no||!name){$('#ejErr').textContent='请填写班级码、学号和姓名';return;}
+    const r=await api('class-get',{code});
+    if(r.__offline){
+      const all=lget(LK.classes,[]); const c=all.find(x=>x.code===code);
+      if(!c){$('#ejErr').textContent='班级码不存在（本地模式仅能加入本机创建的课堂）';return;}
+      const list=localMembersOf(code);
+      if(!list.some(m=>m.student_no===no)){list.push({student_no:no,name,nickname:name,group_no:0});saveMembersOf(code,list);}
+      S.cls={code,name:c.name,key:c.key,owner:c.owner,role:'student',student_no:no,student_name:name};
+    }else{
+      await api('member-join',{code,student_no:no,name});
+      S.cls={code,name:r.name,owner:r.owner,key:'',role:'student',student_no:no,student_name:name};
+    }
+    saveSession(); toast('已加入 '+S.cls.name); render();
+  };
+}
+
+/* 本地多班成员存取（按班级码） */
+function localMembersOf(code){ const all=lget(LK.members,{}); return all[code]||[]; }
+function saveMembersOf(code,list){ const all=lget(LK.members,{}); all[code]=list; lset(LK.members,all); }
+
+function saveSession(){ try{ sessionStorage.setItem('cl_ai_cls',JSON.stringify(S.cls)); }catch(e){} }
+function loadSession(){ try{ S.cls=JSON.parse(sessionStorage.getItem('cl_ai_cls')||'null'); }catch(e){} }
+function quitClass(){ S.cls=null; try{sessionStorage.removeItem('cl_ai_cls');}catch(e){} render(); }
+
+/* 教师端 / 学生端 课堂首页 */
+function renderClass(){
+  const isStu=S.cls.role==='student';
+  $('#clsChip').classList.remove('hidden');
+  $('#chipName').textContent=S.cls.name; $('#chipCode').textContent=S.cls.code;
+  $('#btnHome').classList.remove('hidden'); $('#btnQuit').classList.remove('hidden');
+  $('#btnHome').onclick=()=>{S.tab='home';renderClass();};
+  $('#btnQuit').onclick=quitClass;
+
+  if(S.tab!=='home'){ renderPanel(); return; }
+
+  const tiles=isStu?[
+    ['签到','checkin','teal','📱'],['点答','roll','amber','🎯'],['讨论','discussion','violet','💬'],
+    ['互评','peer','sky','🤝'],['成绩查询','grade','green','📊'],['AI 助教','ai','rose','🤖']
+  ]:[
+    ['课件资源','course','teach','📚'],['签到','checkin','teal','📱'],['答题','quiz','teach','✍️'],
+    ['课堂反馈','feedback','violet','💬'],['讨论','discussion','green','💬'],['点答','roll','amber','🎯'],
+    ['互评','peer','sky','🤝'],['AI 助教','ai','rose','🤖'],['作业','homework','rose','📝'],['问答','qa','teach','🙋'],
+    ['考试','exam','teach','📋'],['课堂计时','timer','slate','⏱️']
+  ];
+  const mgmt=isStu?[]:[
+    ['学生管理','students','👥'],['分组管理','groups','🧩'],['成绩管理','grade','📊'],
+    ['出勤统计','attend','📅'],['课堂设置','settings','⚙️']
+  ];
+  wrap.innerHTML=`
+  <div class="class-head">
+    <h1>${esc(S.cls.name)}</h1>
+    <span class="pill">班级码 ${esc(S.cls.code)}</span>
+    <span class="pill gold">${isStu?'学生端':'教师端'}</span>
+    <div class="tb-sp"></div>
+    <button class="btn" id="showQR">📱 班级二维码</button>
+  </div>
+  ${S.cloud?'':'<div class="offline-note">⚠️ 云端课堂接口未就绪，当前为<b>本机存储模式</b>：功能可用，但跨设备签到/同步需部署后端并执行 Supabase 迁移脚本。</div>'}
+  <div class="stat-row">
+    <div class="stat"><b id="stMem">—</b><span>班级人数</span></div>
+    <div class="stat"><b id="stChk">—</b><span>今日签到</span></div>
+    <div class="stat"><b id="stScore">—</b><span>成绩记录</span></div>
+    <div class="stat"><b>${isStu?'—':'6'}</b><span>${isStu?'我的记录':'教学模块'}</span></div>
+  </div>
+  <h2 class="sec"><span class="bar"></span>教学互动</h2>
+  <div class="tile-grid">
+    ${tiles.map(t=>`<button class="tile ${t[2]}" data-tab="${t[1]}"><span class="ic">${t[3]}</span><span class="nm">${t[0]}</span></button>`).join('')}
+  </div>
+  ${mgmt.length?`<h2 class="sec" style="margin-top:26px"><span class="bar"></span>课堂管理</h2>
+  <div class="mgmt-grid">${mgmt.map(t=>`<button class="mgmt" data-tab="${t[1]}"><span class="ic">${t[2]}</span>${t[0]}</button>`).join('')}</div>`:''}`;
+
+  wrap.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;renderPanel();});
+  $('#showQR').onclick=showClassQR;
+  refreshStats();
+}
+
+function renderPanel(){
+  const t=S.tab, isStu=S.cls.role==='student';
+  const titles={checkin:'📱 签到',roll:'🎯 随机点答',grade:'📊 成绩管理',students:'👥 学生管理',
+    groups:'🧩 分组管理',attend:'📅 出勤统计',discussion:'💬 课堂讨论',peer:'🤝 同伴互评',
+    ai:'🤖 AI 助教',settings:'⚙️ 课堂设置',course:'📚 课件资源',quiz:'✍️ 答题',
+    feedback:'💬 课堂反馈',homework:'📝 作业',qa:'🙋 问答',exam:'📋 考试',timer:'⏱️ 课堂计时'};
+  wrap.innerHTML=`
+  <div class="tabs"><button id="tabBack">← 返回课堂</button>
+    <button class="on">${titles[t]||t}</button></div>
+  <div class="panel" id="panelBody"></div>`;
+  $('#tabBack').onclick=()=>{S.tab='home';renderClass();};
+  const body=$('#panelBody');
+  if(t==='checkin') panelCheckin(body,isStu);
+  else if(t==='roll') panelRoll(body);
+  else if(t==='grade') panelGrade(body,isStu);
+  else if(t==='students') panelStudents(body);
+  else if(t==='groups') panelGroups(body);
+  else if(t==='attend') panelAttend(body);
+  else if(t==='discussion') panelDiscussion(body);
+  else if(t==='peer') panelPeer(body);
+  else if(t==='ai') panelAI(body);
+  else if(t==='settings') panelSettings(body);
+  else if(t==='timer') panelTimer(body);
+  else panelPlaceholder(body,titles[t]||t);
+}
+
+function panelPlaceholder(body,title){
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>${title}</h2>
+    <div class="hint" style="padding:30px 6px;text-align:center;line-height:2">
+      该模块正在接入中。<br>当前可用核心模块：签到、随机点答、成绩、学生/分组管理、出勤统计、讨论、互评、AI 助教与课堂计时。
+    </div>`;
+}
+
+/* ============================================================
+   课堂面板实现
+   ============================================================ */
+async function refreshStats(){
+  const mem = S.cloud ? ((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]) : localMembersOf(S.cls.code);
+  const stM=$('#stMem'); if(stM) stM.textContent=mem.length;
+  let chk=0,score=0;
+  if(S.cloud){
+    const ses=(await api('sessions-list',{code:S.cls.code,key:S.cls.key})).list||[];
+    if(ses.length){ const r=await api('checkin-list',{code:S.cls.code,key:S.cls.key,session_id:ses[0].id}); chk=(r.list||[]).length; }
+    const sc=(await api('score-list',{code:S.cls.code,key:S.cls.key})).list||[]; score=sc.length;
+  }else{
+    const ck=lget(LK.checkins,{})[S.cls.code]||[];
+    const today=new Date().toISOString().slice(0,10);
+    chk=ck.filter(x=>String(x.t||'').slice(0,10)===today).length;
+    score=(lget(LK.scores,{})[S.cls.code]||[]).length;
+  }
+  const stC=$('#stChk'),stS=$('#stScore');
+  if(stC) stC.textContent=chk; if(stS) stS.textContent=score;
+}
+
+/* ---------- 班级二维码 ---------- */
+function classJoinURL(){ return location.origin+location.pathname+'?join='+encodeURIComponent(S.cls.code); }
+function showClassQR(){
+  const url=classJoinURL();
+  openModal(`<h3>📱 扫码加入「${esc(S.cls.name)}」</h3>
+    <div class="tip">学生用手机扫码即可进入并输入学号姓名加入；也可直接报班级码。</div>
+    <div class="qr-box"><div id="qrHost"></div><div class="joink">${esc(S.cls.code)}</div></div>
+    <div class="hint" style="margin-top:10px;word-break:break-all">链接：${esc(url)}</div>
+    <div class="actions"><button class="btn" id="qrCopy">复制链接</button><button class="btn primary" id="qrClose">完成</button></div>`);
+  try{ new QRCode(document.getElementById('qrHost'),{text:url,width:230,height:230,colorDark:'#0b554f',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M}); }
+  catch(e){ document.getElementById('qrHost').innerHTML='<p class="err">二维码生成失败：'+esc(e.message)+'</p>'; }
+  $('#qrCopy').onclick=async()=>{ try{await navigator.clipboard.writeText(url);toast('链接已复制');}catch(e){toast('复制失败');} };
+  $('#qrClose').onclick=closeModal;
+}
+
+/* ---------- 签到面板 ---------- */
+async function panelCheckin(body,isStu){
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>${isStu?'课堂签到':'二维码 / 普通签到'}</h2><div id="ckInner"></div>`;
+  const inner=$('#ckInner');
+  if(isStu){
+    const sess=S.cloud?((await api('class-get',{code:S.cls.code})).session||null):(lget(LK.sessions,{})[S.cls.code]||[])[0]||null;
+    inner.innerHTML=`
+      <div class="card" style="max-width:520px;margin:0 auto">
+        <h3 style="margin:0 0 6px">${sess?esc(sess.title||'课堂签到'):'当前暂无进行中的签到'}</h3>
+        <p class="hint">${sess?'签到方式：'+esc(({qr:'二维码',gps:'定位',normal:'普通'})[sess.mode]||'签到')+' · 请在老师发起后签到':'请等待老师发起签到'}</p>
+        <label class="fld" style="margin-top:14px">学号<input id="ckNo" value="${esc(S.cls.student_no||'')}"></label>
+        <label class="fld">姓名<input id="ckName" value="${esc(S.cls.student_name||'')}"></label>
+        <button class="btn primary" id="ckDo" ${sess?'':'disabled'}>✅ 提交签到</button>
+        <div class="err" id="ckErr"></div>
+      </div>`;
+    $('#ckDo').onclick=async()=>{
+      const no=$('#ckNo').value.trim(),name=$('#ckName').value.trim();
+      if(!no){$('#ckErr').textContent='请填写学号';return;}
+      if(S.cloud){ const r=await api('checkin-submit',{code:S.cls.code,student_no:no,name,method:sess.mode});
+        if(r.__offline){$('#ckErr').textContent='签到失败：'+r.error;return;} }
+      else{ const all=lget(LK.checkins,{}); const list=all[S.cls.code]||[];
+        const i=list.findIndex(x=>x.no===no&&x.sid===sess.id); const rec={sid:sess.id,no,name,t:new Date().toISOString(),method:sess.mode};
+        if(i>=0)list[i]=rec;else list.push(rec); all[S.cls.code]=list; lset(LK.checkins,all); }
+      toast('✅ 签到成功'); $('#ckErr').textContent='';
+    };
+    return;
+  }
+  // 教师端
+  let sessions=S.cloud?((await api('sessions-list',{code:S.cls.code,key:S.cls.key})).list||[]):(lget(LK.sessions,{})[S.cls.code]||[]);
+  const active=sessions.find(s=>!s.ended_at);
+  inner.innerHTML=`
+  <div class="checkin-layout">
+    <div>
+      <div class="mode-row">
+        <button class="on" data-mode="qr">📱 二维码</button>
+        <button data-mode="gps">📍 定位</button>
+        <button data-mode="normal">✍️ 普通</button>
+      </div>
+      <label class="fld">签到主题<input id="ckTitle" placeholder="如：第 3 周周一课"></label>
+      <label class="fld" style="margin-top:10px">限时（秒，0=不限）<input id="ckDur" type="number" min="0" value="0"></label>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn primary" id="ckStart">▶ 发起签到</button>
+        <button class="btn" id="ckEnd">■ 结束</button>
+      </div>
+      <div class="qr-box" style="margin-top:14px"><div id="ckQR">尚未发起签到</div></div>
+    </div>
+    <div>
+      <div class="count-num" id="ckCount">00</div>
+      <div class="hint" style="text-align:center;margin-bottom:12px">已签到人数</div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>学号</th><th>姓名</th><th>方式</th><th>时间</th></tr></thead>
+        <tbody id="ckRows"><tr><td colspan="4" class="hint" style="text-align:center">暂无签到记录</td></tr></tbody></table></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" id="ckRefresh">🔄 刷新</button>
+        <button class="btn" id="ckExport">📄 导出 CSV</button>
+      </div>
+    </div>
+  </div>`;
+  let mode='qr', left=0;
+  inner.querySelectorAll('.mode-row button').forEach(b=>b.onclick=()=>{
+    mode=b.dataset.mode; inner.querySelectorAll('.mode-row button').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  async function paint(){
+    const cur=S.cloud?(await api('class-get',{code:S.cls.code})).session:(lget(LK.sessions,{})[S.cls.code]||[]).find(s=>!s.ended_at);
+    if(!cur){ $('#ckCount').textContent='00'; return; }
+    let list;
+    if(S.cloud) list=(await api('checkin-list',{code:S.cls.code,key:S.cls.key,session_id:cur.id})).list||[];
+    else list=(lget(LK.checkins,{})[S.cls.code]||[]).filter(x=>x.sid===cur.id);
+    $('#ckCount').textContent=String(list.length).padStart(2,'0');
+    $('#ckRows').innerHTML=list.length?list.map(x=>`<tr><td class="num">${esc(x.student_no||x.no)}</td><td>${esc(x.name)}</td><td>${esc(x.method||'qr')}</td><td>${esc(String(x.checked_at||x.t||'').slice(11,19))}</td></tr>`).join('')
+      :'<tr><td colspan="4" class="hint" style="text-align:center">暂无签到记录</td></tr>';
+    window.__ckList=list;
+  }
+  $('#ckStart').onclick=async()=>{
+    const title=$('#ckTitle').value.trim(), dur=+$('#ckDur').value||0;
+    if(S.cloud){ const r=await api('checkin-start',{code:S.cls.code,key:S.cls.key,mode,title,duration:dur}); if(r.__offline){toast('发起失败：'+r.error);return;} }
+    else{ const all=lget(LK.sessions,{}); const list=all[S.cls.code]||[];
+      list.forEach(s=>s.ended_at=new Date().toISOString());
+      list.push({id:'s'+Date.now(),mode,title,duration_sec:dur,started_at:new Date().toISOString(),ended_at:null});
+      all[S.cls.code]=list; lset(LK.sessions,all); }
+    toast('✅ 签到已发起');
+    if(mode==='qr'){
+      const url=classJoinURL();
+      $('#ckQR').innerHTML='';
+      try{ new QRCode($('#ckQR'),{text:url,width:200,height:200,colorDark:'#0b554f',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M}); }catch(e){ $('#ckQR').textContent=url; }
+    }else $('#ckQR').innerHTML='<p class="hint">'+({gps:'定位签到已开启（演示模式记录位置标记）',normal:'普通签到已开启'})[mode]+'</p>';
+    // 倒计时
+    clearInterval(S.timer);
+    if(dur>0){ left=dur; S.timer=setInterval(()=>{ left--; $('#ckCount').textContent=left>0?String(left).padStart(2,'0'):'00';
+      if(left<=0){clearInterval(S.timer);toast('签到时间到');}},1000); }
+    paint();
+  };
+  $('#ckEnd').onclick=async()=>{
+    clearInterval(S.timer);
+    if(S.cloud) await api('checkin-end',{code:S.cls.code,key:S.cls.key});
+    else{ const all=lget(LK.sessions,{}); (all[S.cls.code]||[]).forEach(s=>{if(!s.ended_at)s.ended_at=new Date().toISOString();}); lset(LK.sessions,all); }
+    toast('签到已结束'); paint();
+  };
+  $('#ckRefresh').onclick=paint;
+  $('#ckExport').onclick=()=>{
+    const list=window.__ckList||[];
+    const csv='\ufeff学号,姓名,方式,时间\n'+list.map(x=>[x.student_no||x.no,x.name,x.method||'qr',x.checked_at||x.t].join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download=S.cls.code+'_签到.csv';a.click();URL.revokeObjectURL(a.href);
+  };
+  paint();
+}
+
+/* ---------- 随机点答 ---------- */
+async function panelRoll(body){
+  const members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>随机点答 · 头像墙</h2>
+    <p class="hint">点击「随机点人」抽取学生；点击头像可加减星级评分（本地记录）。</p>
+    <div class="avatar-grid">${members.length?members.map((m,i)=>
+      `<button class="av" data-no="${esc(m.student_no)}"><div class="face" style="background:linear-gradient(140deg,hsl(${(i*47)%360} 55% 45%),hsl(${(i*47+30)%360} 55% 32%))">${esc((m.name||'?').slice(-2))}</div>
+       <div class="nm">${esc(m.name)}</div><div class="meta"><span class="star">★</span><b>${(m.group_no?'组'+m.group_no+' · ':'')}${esc(m.student_no)}</b></div></button>`).join('')
+      :'<p class="hint">暂无学生，请先在「学生管理」导入名单</p>'}</div>
+    <div class="roll-bar"><span class="roll-big" id="rollBig">准备</span>
+      <button class="btn primary" id="rollGo">🎯 随机点人</button>
+      <button class="btn" id="rollSeq">🔄 连续抽取</button>
+      <button class="btn" id="rollStop">⏹ 停止</button></div>`;
+  let seq=null;
+  const avs=body.querySelectorAll('.av');
+  avs.forEach(av=>av.onclick=()=>{
+    avs.forEach(x=>x.classList.remove('picked')); av.classList.add('picked');
+    $('#rollBig').textContent=av.querySelector('.nm').textContent;
+    const no=av.dataset.no;
+    const stars=lget(LK.rollStar,{})[S.cls.code]||{};
+    openModal(`<h3>⭐ 课堂表现评分</h3><div class="tip">${esc(av.querySelector('.nm').textContent)} · ${esc(no)}</div>
+      <div class="mode-row">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${(stars[no]||0)>=n?'on':''}">${'★'.repeat(n)}</button>`).join('')}</div>
+      <div class="actions"><button class="btn" id="starCancel">取消</button><button class="btn primary" id="starSave">保存</button></div>`);
+    let pick=stars[no]||0;
+    document.querySelectorAll('#modal [data-star]').forEach(b=>b.onclick=()=>{pick=+b.dataset.star;
+      document.querySelectorAll('#modal [data-star]').forEach(x=>x.classList.toggle('on',+x.dataset.star<=pick));});
+    $('#starCancel').onclick=closeModal;
+    $('#starSave').onclick=()=>{ const all=lget(LK.rollStar,{}); const m=all[S.cls.code]||{}; m[no]=pick; all[S.cls.code]=m; lset(LK.rollStar,all);
+      if(S.cloud) api('score-save',{code:S.cls.code,key:S.cls.key,student_no:no,item:'课堂表现',score:pick,full_score:5});
+      closeModal();toast('评分已保存'); };
+  });
+  const pick=()=>{ if(!avs.length)return; avs.forEach(x=>x.classList.remove('picked'));
+    const a=avs[Math.floor(Math.random()*avs.length)]; a.classList.add('picked'); $('#rollBig').textContent=a.querySelector('.nm').textContent; };
+  $('#rollGo').onclick=pick;
+  $('#rollSeq').onclick=()=>{ if(seq){clearInterval(seq);seq=null;$('#rollSeq').textContent='🔄 连续抽取';return;}
+    $('#rollSeq').textContent='⏹ 停止连抽'; pick(); seq=setInterval(pick,900); };
+  $('#rollStop').onclick=()=>{clearInterval(seq);seq=null;$('#rollBig').textContent='准备';avs.forEach(x=>x.classList.remove('picked'));};
+}
+
+/* ---------- 成绩管理 / 查询 ---------- */
+async function panelGrade(body,isStu){
+  if(isStu){
+    const no=S.cls.student_no;
+    const list=S.cloud?((await api('my-scores',{code:S.cls.code,student_no:no})).list||[])
+      :((lget(LK.scores,{})[S.cls.code]||[]).filter(x=>x.no===no));
+    body.innerHTML=`<h2 class="sec"><span class="bar"></span>我的成绩</h2>
+      ${list.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>评分项</th><th>得分</th><th>评价</th><th>时间</th></tr></thead><tbody>
+      ${list.map(x=>`<tr><td>${esc(x.item)}</td><td class="num"><b>${esc(x.score)}</b>/${esc(x.full_score||100)}</td><td>${esc(x.note||'')}</td><td>${esc(String(x.created_at||x.t||'').slice(0,10))}</td></tr>`).join('')}
+      </tbody></table></div>`:'<p class="hint">暂无成绩记录</p>'}`;
+    return;
+  }
+  const members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+  let scores=S.cloud?((await api('score-list',{code:S.cls.code,key:S.cls.key})).list||[]):(lget(LK.scores,{})[S.cls.code]||[]);
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>成绩管理</h2>
+    <div class="card" style="margin-bottom:16px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+      <label class="fld">学号<select id="grNo">${members.map(m=>`<option value="${esc(m.student_no)}">${esc(m.name)} (${esc(m.student_no)})</option>`).join('')}</select></label>
+      <label class="fld">评分项<input id="grItem" value="课堂表现"></label>
+      <label class="fld">得分<input id="grScore" type="number" value="100" style="width:90px"></label>
+      <label class="fld">满分<input id="grFull" type="number" value="100" style="width:90px"></label>
+      <label class="fld">备注<input id="grNote" placeholder="选填"></label>
+      <button class="btn primary" id="grAdd">＋ 记录</button>
+    </div></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>学号</th><th>姓名</th><th>评分项</th><th>得分</th><th>备注</th><th>时间</th><th></th></tr></thead>
+      <tbody id="grRows"></tbody></table></div>`;
+  function paint(){
+    const map={}; members.forEach(m=>map[m.student_no]=m.name);
+    $('#grRows').innerHTML=scores.length?scores.map((x,i)=>`<tr><td class="num">${esc(x.student_no||x.no)}</td><td>${esc(map[x.student_no||x.no]||'')}</td>
+      <td>${esc(x.item)}</td><td class="num"><b>${esc(x.score)}</b>/${esc(x.full_score||100)}</td><td>${esc(x.note||'')}</td>
+      <td>${esc(String(x.created_at||x.t||'').slice(0,10))}</td><td><button class="btn danger" data-gdel="${i}" style="padding:3px 8px">删</button></td></tr>`).join('')
+      :'<tr><td colspan="7" class="hint" style="text-align:center">暂无成绩记录</td></tr>';
+    $('#grRows').querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.gdel, rec=scores[i];
+      if(S.cloud&&rec.id) api('score-del',{code:S.cls.code,key:S.cls.key,id:rec.id});
+      scores.splice(i,1); if(S.cloud){} else lset(LK.scores,Object.assign(lget(LK.scores,{}),{[S.cls.code]:scores}));
+      paint();toast('已删除');
+    });
+  }
+  $('#grAdd').onclick=async()=>{
+    const no=$('#grNo').value,item=$('#grItem').value.trim()||'课堂表现',score=+$('#grScore').value||0,full=+$('#grFull').value||100,note=$('#grNote').value.trim();
+    if(!no){toast('请先导入学生');return;}
+    const rec={student_no:no,item,score,full_score:full,note,created_at:new Date().toISOString(),t:new Date().toISOString()};
+    if(S.cloud) await api('score-save',{code:S.cls.code,key:S.cls.key,student_no:no,item,score,full_score:full,note});
+    else{ const all=lget(LK.scores,{}); const list=all[S.cls.code]||[]; list.push(rec); all[S.cls.code]=list; lset(LK.scores,all); scores=list; }
+    if(S.cloud) scores.push(rec);
+    paint();toast('成绩已记录');
+  };
+  paint();
+}
+
+/* ---------- 学生管理 ---------- */
+async function panelStudents(body){
+  let members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>学生管理</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="stuImport">📥 导入名单</button>
+        <button class="btn" id="stuAdd">＋ 添加学生</button>
+        <button class="btn" id="stuExport">📄 导出 CSV</button>
+        <button class="btn danger" id="stuClear">清空名单</button>
+      </div>
+      <p class="hint" style="margin-top:10px">导入格式：每行一位学生，用逗号/Tab/空格分隔「学号 姓名」，支持直接粘贴 Excel 表格内容。</p>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>学号</th><th>姓名</th><th>分组</th><th>加入时间</th><th></th></tr></thead>
+      <tbody id="stuRows"></tbody></table></div>`;
+  function paint(){
+    $('#stuRows').innerHTML=members.length?members.map((m,i)=>`<tr><td class="num">${esc(m.student_no)}</td><td>${esc(m.name)}</td>
+      <td>${m.group_no?'第'+m.group_no+'组':'—'}</td><td>${esc(String(m.joined_at||m.t||'').slice(0,10))}</td>
+      <td><button class="btn danger" data-sdel="${i}" style="padding:3px 8px">删除</button></td></tr>`).join('')
+      :'<tr><td colspan="5" class="hint" style="text-align:center">暂无学生，点击「导入名单」开始</td></tr>';
+    $('#stuRows').querySelectorAll('[data-sdel]').forEach(b=>b.onclick=async()=>{
+      const i=+b.dataset.sdel,m=members[i];
+      if(S.cloud) await api('member-del',{code:S.cls.code,key:S.cls.key,student_no:m.student_no});
+      members.splice(i,1); if(!S.cloud) saveLocalMembers(members);
+      paint();toast('已删除');
+    });
+  }
+  $('#stuImport').onclick=()=>{
+    openModal(`<h3>📥 导入学生名单</h3><div class="tip">每行一位：学号 姓名（逗号/Tab/空格分隔均可）</div>
+      <textarea id="impText" style="width:100%;min-height:180px" placeholder="2024001,张三&#10;2024002,李四&#10;2024003 王五"></textarea>
+      <div class="actions"><button class="btn" id="impCancel">取消</button><button class="btn primary" id="impGo">导入</button></div>`);
+    $('#impCancel').onclick=closeModal;
+    $('#impGo').onclick=async()=>{
+      const lines=$('#impText').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+      const list=lines.map(l=>{ const parts=l.split(/[,，\t ]+/).filter(Boolean);
+        return parts.length>=2?{no:parts[0],name:parts[1]}:null; }).filter(Boolean);
+      if(!list.length){toast('未识别到有效数据');return;}
+      if(S.cloud){ const r=await api('member-import',{code:S.cls.code,key:S.cls.key,list}); if(r.__offline){toast('导入失败：'+r.error);return;} }
+      else{ const cur=localMembersOf(S.cls.code);
+        list.forEach(x=>{ if(!cur.some(m=>m.student_no===x.no)) cur.push({student_no:x.no,name:x.name,nickname:x.name,group_no:0,joined_at:new Date().toISOString()}); });
+        saveMembersOf(S.cls.code,cur); }
+      members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+      closeModal();paint();toast('已导入 '+list.length+' 人');
+    };
+  };
+  $('#stuAdd').onclick=()=>{
+    openModal(`<h3>＋ 添加学生</h3>
+      <label class="fld" style="margin-bottom:10px">学号<input id="addNo"></label>
+      <label class="fld">姓名<input id="addName"></label>
+      <div class="actions"><button class="btn" id="addCancel">取消</button><button class="btn primary" id="addGo">添加</button></div>`);
+    $('#addCancel').onclick=closeModal;
+    $('#addGo').onclick=async()=>{
+      const no=$('#addNo').value.trim(),name=$('#addName').value.trim();
+      if(!no||!name){toast('请填写完整');return;}
+      if(S.cloud) await api('member-add',{code:S.cls.code,key:S.cls.key,student_no:no,name});
+      else{ const cur=localMembersOf(S.cls.code); if(!cur.some(m=>m.student_no===no)) cur.push({student_no:no,name,group_no:0,joined_at:new Date().toISOString()}); saveMembersOf(S.cls.code,cur); }
+      members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+      closeModal();paint();toast('已添加');
+    };
+  };
+  $('#stuExport').onclick=()=>{
+    const csv='\ufeff学号,姓名,分组\n'+members.map(m=>[m.student_no,m.name,m.group_no||''].join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download=S.cls.code+'_学生名单.csv';a.click();URL.revokeObjectURL(a.href);
+  };
+  $('#stuClear').onclick=()=>{
+    if(!confirm('确定清空全部学生名单？此操作不可撤销。'))return;
+    if(S.cloud){ (members||[]).forEach(m=>api('member-del',{code:S.cls.code,key:S.cls.key,student_no:m.student_no})); }
+    else saveLocalMembers([]);
+    members=[];paint();toast('已清空');
+  };
+  paint();
+}
+
+/* ---------- 分组管理 ---------- */
+async function panelGroups(body){
+  let members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>分组管理</h2>
+    <div class="card" style="margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span>每组人数</span><input id="gpSize" type="number" value="4" min="2" max="20" style="width:80px">
+      <button class="btn primary" id="gpAuto">🎲 随机分组</button>
+      <button class="btn" id="gpClear">清除分组</button>
+    </div>
+    <div id="gpList"></div>`;
+  function paint(){
+    const groups={}; members.forEach(m=>{ const g=m.group_no||0; (groups[g]=groups[g]||[]).push(m); });
+    $('#gpList').innerHTML=Object.keys(groups).sort((a,b)=>a-b).map(g=>`<div class="card" style="margin-bottom:12px">
+      <h3 style="margin:0 0 10px">${g==0?'未分组':'第 '+g+' 组'} <span class="pill">${groups[g].length} 人</span></h3>
+      <div style="display:flex;gap:7px;flex-wrap:wrap">${groups[g].map(m=>`<span class="pill">${esc(m.name)}</span>`).join('')}</div></div>`).join('');
+  }
+  $('#gpAuto').onclick=async()=>{
+    const size=Math.max(2,+$('#gpSize').value||4);
+    const shuffled=members.slice().sort(()=>Math.random()-.5);
+    shuffled.forEach((m,i)=>m.group_no=Math.floor(i/size)+1);
+    if(S.cloud){ for(const m of shuffled) await api('member-import',{code:S.cls.code,key:S.cls.key,list:[{no:m.student_no,name:m.name,group:m.group_no}]}); }
+    else saveLocalMembers(members);
+    paint();toast('已随机分组');
+  };
+  $('#gpClear').onclick=async()=>{ members.forEach(m=>m.group_no=0);
+    if(S.cloud){ for(const m of members) await api('member-import',{code:S.cls.code,key:S.cls.key,list:[{no:m.student_no,name:m.name,group:0}]}); }
+    else saveLocalMembers(members);
+    paint();toast('已清除分组'); };
+  paint();
+}
+
+/* ---------- 出勤统计 ---------- */
+async function panelAttend(body){
+  const members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+  let sessions=S.cloud?((await api('sessions-list',{code:S.cls.code,key:S.cls.key})).list||[]):(lget(LK.sessions,{})[S.cls.code]||[]);
+  const total=members.length||1;
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>出勤统计</h2>
+    ${sessions.length?`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>日期</th><th>主题</th><th>方式</th><th>签到人数</th><th>出勤率</th></tr></thead><tbody>
+    ${await Promise.all(sessions.map(async s=>{
+      let n;
+      if(S.cloud) n=((await api('checkin-list',{code:S.cls.code,key:S.cls.key,session_id:s.id})).list||[]).length;
+      else n=(lget(LK.checkins,{})[S.cls.code]||[]).filter(x=>x.sid===s.id).length;
+      const rate=Math.round(n/total*100);
+      return `<tr><td>${esc(String(s.started_at||s.started||'').slice(0,16).replace('T',' '))}</td><td>${esc(s.title||'课堂签到')}</td>
+        <td>${esc(({qr:'二维码',gps:'定位',normal:'普通'})[s.mode]||'')}</td><td class="num">${n}/${total}</td>
+        <td><span class="pill ${rate>=80?'ok':''}">${rate}%</span></td></tr>`;
+    })).then(x=>x.join(''))}
+    </tbody></table></div>`:'<p class="hint">暂无签到记录。发起签到后此处自动统计出勤率。</p>'}`;
+}
+
+/* ---------- 讨论版 ---------- */
+async function panelDiscussion(body){
+  const isStu=S.cls.role==='student';
+  let list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):(lget(LK.disc,{})[S.cls.code]||[]);
+  const author=isStu?S.cls.student_name:(S.cls.owner||'老师');
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂讨论</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div class="ai-row"><input id="dsText" placeholder="发表你的观点或提问…"><button class="btn primary" id="dsPost">发布</button></div>
+    </div>
+    <div id="dsList"></div>`;
+  function paint(){
+    const roots=list.filter(x=>!x.parent_id);
+    $('#dsList').innerHTML=roots.length?roots.map(p=>`
+      <div class="disc-item"><div><span class="who">${esc(p.author)}</span><span class="when">${esc(String(p.created_at||p.t||'').slice(0,16).replace('T',' '))}</span></div>
+        <div class="txt">${esc(p.content)}</div>
+        <div class="acts"><button data-like="${esc(p.id||p.t)}">👍 ${p.likes||0}</button><button data-reply="${esc(p.id||p.t)}">💬 回复</button>
+          ${!isStu?`<button data-ddel="${esc(p.id||p.t)}">🗑 删除</button>`:''}</div></div>
+      ${list.filter(r=>String(r.parent_id)===String(p.id||p.t)).map(r=>`<div class="disc-item reply"><span class="who">${esc(r.author)}</span>
+        <span class="when">${esc(String(r.created_at||r.t||'').slice(0,16).replace('T',' '))}</span><div class="txt">${esc(r.content)}</div></div>`).join('')}
+    `).join(''):'<p class="hint">还没有讨论，来发第一条吧。</p>';
+    $('#dsList').querySelectorAll('[data-like]').forEach(b=>b.onclick=async()=>{
+      const id=b.dataset.like;
+      if(S.cloud) await api('discussion-like',{code:S.cls.code,id});
+      else{const p=list.find(x=>String(x.id||x.t)===id);if(p)p.likes=(p.likes||0)+1;saveLocal();}
+      paint();
+    });
+    $('#dsList').querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{
+      const pid=b.dataset.reply;
+      openModal(`<h3>💬 回复讨论</h3><textarea id="rpText" style="width:100%;min-height:120px"></textarea>
+        <div class="actions"><button class="btn" id="rpCancel">取消</button><button class="btn primary" id="rpGo">回复</button></div>`);
+      $('#rpCancel').onclick=closeModal;
+      $('#rpGo').onclick=async()=>{ const txt=$('#rpText').value.trim(); if(!txt)return;
+        const post={id:'d'+Date.now(),author,content:txt,parent_id:pid,likes:0,created_at:new Date().toISOString()};
+        if(S.cloud) await api('discussion-post',{code:S.cls.code,author,content:txt,parent_id:isNaN(+pid)?null:+pid});
+        else{list.push(post);saveLocal();}
+        closeModal();list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):list;paint();toast('已回复'); };
+    });
+    $('#dsList').querySelectorAll('[data-ddel]').forEach(b=>b.onclick=async()=>{
+      const id=b.dataset.ddel;
+      if(S.cloud) await api('discussion-del',{code:S.cls.code,key:S.cls.key,id});
+      else{list=list.filter(x=>String(x.id||x.t)!==id);saveLocal();}
+      paint();toast('已删除');
+    });
+  }
+  function saveLocal(){ const all=lget(LK.disc,{}); all[S.cls.code]=list; lset(LK.disc,all); }
+  $('#dsPost').onclick=async()=>{
+    const txt=$('#dsText').value.trim(); if(!txt){toast('请输入内容');return;}
+    const post={id:'d'+Date.now(),author,content:txt,parent_id:null,likes:0,created_at:new Date().toISOString(),t:new Date().toISOString()};
+    if(S.cloud) await api('discussion-post',{code:S.cls.code,author,content:txt});
+    else{list.push(post);saveLocal();}
+    $('#dsText').value=''; list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):list; paint();toast('已发布');
+  };
+  paint();
+}
+
+/* ---------- 互评 ---------- */
+async function panelPeer(body){
+  const isStu=S.cls.role==='student';
+  const members=S.cloud?((await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[]):localMembersOf(S.cls.code);
+  const selfNo=isStu?S.cls.student_no:'';
+  let list=S.cloud?((await api('peer-list',{code:S.cls.code})).list||[]):(lget(LK.peer,{})[S.cls.code]||[]);
+  const tasks=[...new Set(list.map(x=>x.task))];
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>同伴互评</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+        <label class="fld">互评任务<input id="peTask" placeholder="如：Unit 2 口头报告" value="${esc(tasks[0]||'课堂展示')}"></label>
+        <label class="fld">评价者<select id="peFrom">${members.map(m=>`<option value="${esc(m.student_no)}" ${m.student_no===selfNo?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>
+        <label class="fld">被评者<select id="peTo">${members.filter(m=>m.student_no!==selfNo).map(m=>`<option value="${esc(m.student_no)}">${esc(m.name)}</option>`).join('')}</select></label>
+        <label class="fld">分数<input id="peScore" type="number" value="90" style="width:80px"></label>
+        <button class="btn primary" id="peAdd">提交互评</button>
+      </div>
+      <label class="fld" style="margin-top:10px">评语<textarea id="peCmt" style="min-height:70px" placeholder="优点、不足与建议…"></textarea></label>
+    </div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>任务</th><th>评价者</th><th>被评者</th><th>分数</th><th>评语</th></tr></thead>
+      <tbody id="peRows"></tbody></table></div>`;
+  const nameOf=no=>{const m=members.find(x=>x.student_no===no);return m?m.name:no;};
+  $('#peRows').innerHTML=list.length?list.map(x=>`<tr><td>${esc(x.task)}</td><td>${esc(nameOf(x.reviewer))}</td><td>${esc(nameOf(x.target))}</td>
+    <td class="num">${esc(x.score)}</td><td>${esc(x.comment||'')}</td></tr>`).join(''):'<tr><td colspan="5" class="hint" style="text-align:center">暂无互评记录</td></tr>';
+  $('#peAdd').onclick=async()=>{
+    const task=$('#peTask').value.trim(),reviewer=$('#peFrom').value,target=$('#peTo').value,score=+$('#peScore').value||0,comment=$('#peCmt').value.trim();
+    if(!task||!reviewer||!target){toast('请填写完整');return;}
+    if(S.cloud) await api('peer-submit',{code:S.cls.code,task,reviewer,target,score,comment});
+    else{ const all=lget(LK.peer,{}); const cur=all[S.cls.code]||[];
+      const i=cur.findIndex(x=>x.task===task&&x.reviewer===reviewer&&x.target===target);
+      const rec={task,reviewer,target,score,comment,created_at:new Date().toISOString()};
+      if(i>=0)cur[i]=rec;else cur.push(rec); all[S.cls.code]=cur; lset(LK.peer,all); list=cur; }
+    if(S.cloud) list=(await api('peer-list',{code:S.cls.code})).list||[];
+    toast('互评已提交'); panelPeer(body,isStu);
+  };
+}
+
+/* ---------- AI 助教 ---------- */
+function panelAI(body){
+  const acts=[
+    ['lesson','📝 生成教案'],['questions','❓ 课堂提问'],['summary','📌 知识小结'],
+    ['analyze','📊 学情分析'],['comment','💬 评语生成'],['activity','🎲 课堂活动'],['assist','🤖 自由问答']
+  ];
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>AI 助教</h2>
+    <p class="hint">结合本班学情（人数、签到、成绩概况）与你的问题，由 CreativeLearner AI 生成可直接用于课堂的内容。</p>
+    <div class="ai-chips">${acts.map(a=>`<button data-act="${a[0]}" class="${a[0]==='lesson'?'on':''}">${a[1]}</button>`).join('')}</div>
+    <div class="ai-row"><input id="aiQ" placeholder="输入主题或补充要求，如：device 单元的词汇导入，基础薄弱班…"><button class="btn gold" id="aiGo">🤖 生成</button></div>
+    <div class="hint" id="aiSt" style="margin-top:8px">选择功能并输入主题后点击生成。</div>
+    <div class="ai-out" id="aiOut">AI 助教将在这里输出内容，可复制用于课堂讲解或投屏。</div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn" id="aiCopy">📋 复制</button><button class="btn" id="aiStop">⏹ 停止</button></div>`;
+  let last='', act='lesson';
+  body.querySelectorAll('.ai-chips button').forEach(b=>b.onclick=()=>{
+    act=b.dataset.act; body.querySelectorAll('.ai-chips button').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  $('#aiGo').onclick=async()=>{
+    const q=$('#aiQ').value.trim();
+    let members=[],scores=[],checkins=[];
+    if(S.cloud){ members=(await api('member-list',{code:S.cls.code,key:S.cls.key})).list||[];
+      scores=(await api('score-list',{code:S.cls.code,key:S.cls.key})).list||[];
+      const ses=(await api('sessions-list',{code:S.cls.code,key:S.cls.key})).list||[];
+      if(ses.length) checkins=(await api('checkin-list',{code:S.cls.code,key:S.cls.key,session_id:ses[0].id})).list||[]; }
+    else{ members=localMembersOf(S.cls.code); scores=lget(LK.scores,{})[S.cls.code]||[]; checkins=lget(LK.checkins,{})[S.cls.code]||[]; }
+    const ctx=`课堂：${S.cls.name}；学生 ${members.length} 人；成绩记录 ${scores.length} 条；最近签到 ${checkins.length} 人。`;
+    const P={
+      lesson:t=>`你是资深大学英语教师。请为「${t||'本单元'}」设计一份 45 分钟教案：教学目标、导入、重点词汇与句型、课文讲解层次、课堂活动、板书设计与作业。用中文，条理清晰，适合投屏。\n\n${ctx}`,
+      questions:t=>`你是大学英语教师。围绕「${t||'本课主题'}」设计 10 个课堂问题：由浅入深，含理解、分析、批判三类，每题给英文题干、中文提示和参考答案要点。\n\n${ctx}`,
+      summary:t=>`请为「${t||'本课'}」整理一份知识小结：核心主题、8-12 个关键词（英文+中文）、3-5 个重点句型、易错点提醒。简洁适合投屏。\n\n${ctx}`,
+      analyze:t=>`作为 AI 助教，请根据以下班级数据做学情分析：整体出勤、成绩分布、需要关注的学生类型，并给出 3 条教学改进建议。数据有限时请说明推断依据。\n\n${ctx}\n成绩样本：${JSON.stringify(scores.slice(0,20))}`,
+      comment:t=>`你是班主任老师。请根据以下学生表现数据，生成 3 段个性化的期末评语模板（优/中/需努力），语气积极具体。\n\n${ctx}\n成绩：${JSON.stringify(scores.slice(0,20))}`,
+      activity:t=>`请围绕「${t||'本课主题'}」设计 3 个课堂互动活动：给出活动目标、英文任务说明、分组方式、时间安排与教师巡视要点，适合大学英语课堂。\n\n${ctx}`,
+      assist:t=>`你是 CreativeLearner AI 助教，服务大学英语教师。请回答：${t||'如何上好一节精读课'}\n\n${ctx}`
+    };
+    last=''; $('#aiOut').textContent=''; $('#aiSt').textContent='🤖 AI 助教正在生成，请稍候…';
+    try{
+      const text=await callAI(P[act](q), out=>{ last=out; $('#aiOut').innerHTML=mdRender(out); });
+      last=text; $('#aiOut').innerHTML=mdRender(text); $('#aiSt').textContent='✅ 已生成';
+    }catch(e){ $('#aiSt').textContent='❌ '+e.message; if(!$('#aiOut').textContent.trim()) $('#aiOut').textContent='生成失败，请重试。'; }
+  };
+  $('#aiCopy').onclick=async()=>{ if(!last)return; try{await navigator.clipboard.writeText(last);toast('已复制');}catch(e){toast('复制失败');} };
+  $('#aiStop').onclick=()=>{ if(aiCtrl)aiCtrl.abort(); $('#aiSt').textContent='已停止'; };
+}
+
+/* ---------- 课堂设置 ---------- */
+function panelSettings(body){
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂设置</h2>
+    <div class="card" style="max-width:560px">
+      <p style="margin:0 0 14px"><b>班级码：</b><span class="pill">${esc(S.cls.code)}</span>　<b>教师口令：</b><span class="pill gold">${esc(S.cls.key||'—')}</span></p>
+      <p class="hint">班级码供学生扫码加入；教师口令用于管理操作。请告知学生班级码，妥善保管教师口令。</p>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button class="btn" id="setQR">📱 显示班级二维码</button>
+        <button class="btn" id="setCopy">复制加入链接</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+      <p class="hint">数据存储：${S.cloud?'☁️ 云端 Supabase（跨设备同步）':'💾 本机浏览器（单机模式）'}。
+        如需启用云端跨设备签到，请部署 /api/classroom 后端并执行 Supabase 迁移脚本。</p>
+    </div>`;
+  $('#setQR').onclick=showClassQR;
+  $('#setCopy').onclick=async()=>{ try{await navigator.clipboard.writeText(classJoinURL());toast('链接已复制');}catch(e){toast('复制失败');} };
+}
+
+/* ---------- 课堂计时 ---------- */
+function panelTimer(body){
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂计时器</h2>
+    <div class="card" style="max-width:560px;text-align:center">
+      <div class="count-num" id="tmNum">05:00</div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+        <label class="fld">分钟<input id="tmMin" type="number" value="5" min="1" max="90" style="width:90px"></label>
+        <button class="btn primary" id="tmStart">▶ 开始</button>
+        <button class="btn" id="tmPause">⏸ 暂停</button>
+        <button class="btn" id="tmReset">↺ 重置</button>
+      </div>
+      <p class="hint" style="margin-top:14px">适合课堂限时讨论、抢答与小组活动。</p>
+    </div>`;
+  let left=300,tick=null,running=false;
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('#tmNum').textContent=fmt(left);
+  $('#tmStart').onclick=()=>{ if(running){clearInterval(tick);running=false;$('#tmStart').textContent='▶ 继续';return;}
+    running=true;$('#tmStart').textContent='⏸ 暂停';
+    tick=setInterval(()=>{left--;$('#tmNum').textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(tick);running=false;$('#tmStart').textContent='▶ 开始';toast('时间到');}},1000); };
+  $('#tmPause').onclick=()=>{clearInterval(tick);running=false;$('#tmStart').textContent='▶ 继续';};
+  $('#tmReset').onclick=()=>{clearInterval(tick);running=false;left=Math.max(60,(+$('#tmMin').value||5)*60);$('#tmNum').textContent=fmt(left);$('#tmStart').textContent='▶ 开始';};
+}
+
+/* ---------- 启动 ---------- */
+loadSession();
+render();
+
+</script>
+</body>
+</html>
