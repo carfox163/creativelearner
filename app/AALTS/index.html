@@ -65,8 +65,9 @@
   .a-tts{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;margin-left:6px}
   .ai-q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
   .ai-q .qt{font-weight:700;margin-bottom:6px}
-  .seg-group-title,.quiz-group-title{margin:16px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
-  .quiz-section-title{margin:20px 0 6px;font-size:17px;font-weight:800;color:var(--brand-d);border-bottom:2px solid var(--brand);padding-bottom:6px}
+  .seg-group-title,.quiz-group-title{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
+  .seg-group-title .a-tts,.quiz-group-title .a-tts,.quiz-section-title .a-tts{margin-left:0}
+  .quiz-section-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px;font-weight:800;color:var(--brand-d);border-bottom:2px solid var(--brand);padding-bottom:6px}
   .quiz-dir{margin:4px 0 10px;padding:10px 12px;background:#faf7fc;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;line-height:1.75;color:var(--ink)}
   .quiz-range{margin:2px 0 8px;font-size:13.5px;font-style:italic;color:var(--brand-d,#334155)}
   .speak-progress{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
@@ -164,6 +165,7 @@
     </div>
     <div class="toolbar" id="qTypeBar" style="gap:10px;flex-wrap:wrap"></div>
     <div class="toolbar" id="secBar" style="gap:10px;flex-wrap:wrap"></div>
+    <div class="toolbar" id="extraBar" style="gap:10px;flex-wrap:wrap"></div>
     <div class="toolbar">
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="allowReplay" onchange="updateReplayHint()"> 精听模式（材料可听两遍）</label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="playDirections" checked onchange="updateReplayHint()"> 开头朗读 Directions</label>
@@ -221,8 +223,8 @@
   <!-- 复盘 ①：重点词汇讲解与辨析（提交后展示） -->
   <div class="card" id="vocabCard" style="display:none">
     <div class="sec-row">
+      <button class="a-tts" data-vocaball title="朗读全部重点词汇">🔊</button>
       <h2 class="sec" style="margin-bottom:0">📚 重点词汇讲解与辨析</h2>
-      <button class="a-tts" onclick="readAllVocab()">🔊 连续朗读本部分</button>
     </div>
     <div id="vocabBox"></div>
   </div>
@@ -230,8 +232,8 @@
   <!-- 复盘 ②：关键句解析（提交后展示） -->
   <div class="card" id="analysisCard" style="display:none">
     <div class="sec-row">
+      <button class="a-tts" data-aiall title="朗读全部关键句解析">🔊</button>
       <h2 class="sec" style="margin-bottom:0">🧩 关键句 / 信息点解析</h2>
-      <button class="a-tts" onclick="readAllAnalysis()">🔊 连续朗读本部分</button>
     </div>
     <div id="analysisBox"></div>
   </div>
@@ -239,8 +241,8 @@
   <!-- 复盘 ③：对照译文（提交后展示） -->
   <div class="card" id="compareCard" style="display:none">
     <div class="sec-row">
+      <button class="a-tts" data-compareall title="朗读全部对照译文">🔊</button>
       <h2 class="sec" id="compareTitle" style="margin-bottom:0">📖 听力稿对照译文</h2>
-      <button class="a-tts" onclick="readAllCompare()">🔊 连续朗读本部分</button>
     </div>
     <div id="compareBox"></div>
   </div>
@@ -256,7 +258,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.62</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.63</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -304,7 +306,7 @@ const LEVELS={
       {key:"convo",label:"长对话",en:"Long Conversation",parts:2,count:8,score:1},
       {key:"passage",label:"听力篇章",en:"Passage",parts:3,count:10,score:2}
     ],
-    practice:[{key:"news",parts:0,count:0},{key:"convo",parts:0,count:0},{key:"passage",parts:2,count:5}],
+    practice:[{key:"news",parts:0,count:0},{key:"convo",parts:0,count:0},{key:"passage",parts:1,count:3}],
     brief:"四级听力真题板块：短篇新闻 3 篇共 7 题（每题 1 分）、长对话 2 篇共 8 题（每题 1 分）、听力篇章 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 120–140 词/分钟，整套约 25 分钟。题型考察信息定位细节题、推理题与段落主旨归纳。"},
   cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,wpm:"140–160 词/分钟",duration:"约 30 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
@@ -312,7 +314,7 @@ const LEVELS={
       {key:"passage",label:"听力篇章",en:"Passage",parts:2,count:7,score:1},
       {key:"lecture",label:"讲话/报道/讲座",en:"Lecture",parts:3,count:10,score:2}
     ],
-    practice:[{key:"convo",parts:0,count:0},{key:"passage",parts:2,count:5},{key:"lecture",parts:0,count:0}],
+    practice:[{key:"convo",parts:0,count:0},{key:"passage",parts:1,count:3},{key:"lecture",parts:0,count:0}],
     brief:"六级听力真题板块：长对话 2 篇共 8 题（每题 1 分）、听力篇章 2 篇共 7 题（每题 1 分）、讲话/报道/讲座 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 140–160 词/分钟，整套约 30 分钟。信息密度更高，题型考察态度判断、推理与跨段信息整合。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语 / 复试",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,qTypes:["single","tf"],defaults:{single:3,tf:1,match:0,dictation:0,summary:0,translation:0,retelling:0},
     brief:"对话与口述独白，兼顾复试听说场景；词汇以考研核心词为主，题型为细节理解与观点判断。"},
@@ -373,17 +375,17 @@ function fixedPerOf(lv,type){
 
 /* ---- 题型勾选配置：on 是否勾选，passages 篇数，per 每篇题数（开放题型 1–10） ---- */
 let typeConfig={};
-function ensureCfg(t){ if(!typeConfig[t]) typeConfig[t]={on:false,passages:0,per:1}; return typeConfig[t]; }
+function ensureCfg(t){ if(!typeConfig[t]) typeConfig[t]={on:false,passages:0,per:3}; return typeConfig[t]; }
 function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0}, lv.defaults||{}); }
 function initTypeConfig(lv){
   typeConfig={};
   Object.keys(QTYPE_META).forEach(t=>ensureCfg(t));
   const d=defaultsOf(lv);
   Object.keys(QTYPE_META).forEach(t=>{
-    const def=d[t]||0; if(def<=0) return;
-    const c=typeConfig[t]; c.on=true; c.passages=1;
+    const c=typeConfig[t];
     const fp=fixedPerOf(lv,t);
-    c.per=(fp!=null&&fp!=="sec")?fp:Math.min(10,Math.max(1,def));
+    c.per=(fp!=null&&fp!=="sec")?fp:3;
+    if((d[t]||0)>0){ c.on=true; c.passages=1; }
   });
 }
 /* 普通题型合计：题量=Σ篇数×每篇题数；板块题型不计入，由真题板块区决定 */
@@ -408,7 +410,7 @@ function renderQTypes(){
     const fp=x.fixedPer!=null?x.fixedPer:fixedPerOf(lv,type);
     const off=c.on?"":"disabled";
     let ctrl;
-    if(fp==="sec"){ ctrl=`<span class="qt-fixed">板块题量（见下方真题板块）</span>`; }
+    if(fp==="sec"){ ctrl=""; }
     else if(fp!=null){ ctrl=`<span class="qt-fixed">${fp} 题/篇</span>`; }
     else if(meta.one){ ctrl=`<span class="qt-fixed">1 题/篇</span>`; }
     else{ ctrl=`<label class="qt-mini">题/篇 <select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select></label>`; }
@@ -426,20 +428,27 @@ function renderQTypes(){
   const ct=calcTotal();
   const overP=ct.p>MAX_PASSAGES;
   bar.innerHTML=
-    `<div class="qt-group"><span class="qt-group-title">真题题型</span><div class="qt-items">${exam||'<span class="muted">本难度无专属真题题型</span>'}</div></div>`+
-    `<div class="qt-group extra"><span class="qt-group-title">其他题型</span><div class="qt-items">${extra||'<span class="muted">无</span>'}</div></div>`+
-    `<div class="qt-total"><span class="muted">总题量 <b>${ct.q+sq}</b> 题 · 共 <b style="${overP?'color:var(--warn)':''}">${ct.p+sp}</b> 篇${overP?`（已超零散练习 ${MAX_PASSAGES} 篇上限）`:'（零散练习上限 '+MAX_PASSAGES+' 篇）'}</span></div>`;
-  bar.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
-    const c=ensureCfg(cb.value); c.on=cb.checked;
-    if(cb.checked&&c.passages<1) c.passages=1; if(!cb.checked) c.passages=0;
-    renderQTypes();
-  }));
-  bar.querySelectorAll(".qt-pass").forEach(s=>s.addEventListener("change",()=>{
-    const c=ensureCfg(s.dataset.t); c.passages=parseInt(s.value,10)||0; c.on=c.passages>0; renderQTypes();
-  }));
-  bar.querySelectorAll(".qt-per").forEach(s=>s.addEventListener("change",()=>{
-    ensureCfg(s.dataset.t).per=Math.min(10,Math.max(1,parseInt(s.value,10)||1)); renderQTypes();
-  }));
+    `<div class="qt-group"><span class="qt-group-title">真题题型</span><div class="qt-items">${exam||'<span class="muted">本难度无专属真题题型</span>'}</div></div>`;
+  const exbar=$("extraBar");
+  if(exbar){
+    exbar.innerHTML=
+      `<div class="qt-group extra"><span class="qt-group-title">其他题型</span><div class="qt-items">${extra||'<span class="muted">无</span>'}</div></div>`+
+      `<div class="qt-total"><span class="muted">总题量 <b>${ct.q+sq}</b> 题 · 共 <b style="${overP?'color:var(--warn)':''}">${ct.p+sp}</b> 篇${overP?`（已超零散练习 ${MAX_PASSAGES} 篇上限）`:'（零散练习上限 '+MAX_PASSAGES+' 篇）'}</span></div>`;
+  }
+  [bar,exbar].forEach(container=>{
+    if(!container) return;
+    container.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
+      const c=ensureCfg(cb.value); c.on=cb.checked;
+      if(cb.checked&&c.passages<1) c.passages=1; if(!cb.checked) c.passages=0;
+      renderQTypes();
+    }));
+    container.querySelectorAll(".qt-pass").forEach(s=>s.addEventListener("change",()=>{
+      const c=ensureCfg(s.dataset.t); c.passages=parseInt(s.value,10)||0; c.on=c.passages>0; renderQTypes();
+    }));
+    container.querySelectorAll(".qt-per").forEach(s=>s.addEventListener("change",()=>{
+      ensureCfg(s.dataset.t).per=Math.min(10,Math.max(1,parseInt(s.value,10)||1)); renderQTypes();
+    }));
+  });
 }
 function countOf(t){
   const lv=curLevel();
@@ -810,10 +819,10 @@ function renderQuiz(qs){
   };
   if(groups.length){
     groups.forEach((g,n)=>{
-      box.insertAdjacentHTML("beforeend",`<div class="quiz-section-title">${esc(sectionTitle(g.sec,n+1))}</div>`);
-      box.insertAdjacentHTML("beforeend",`<div class="quiz-dir">${esc(sectionDir(g.sec,n+1))}</div>`);
+      box.insertAdjacentHTML("beforeend",`<div class="quiz-section-title"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`);
+      box.insertAdjacentHTML("beforeend",`<div class="quiz-dir"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`);
       g.pis.forEach((pi,gi2)=>{
-        box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title">${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
+        box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
         const rng=quizRange(pi);
         if(rng) box.insertAdjacentHTML("beforeend",`<div class="quiz-range">${esc(rangeSentence(g.sec,pi))}</div>`);
         qs.filter(q=>(q.pi||0)===pi).forEach(renderQ);
@@ -827,7 +836,7 @@ function renderQuiz(qs){
       const q0=qs[byPi[pi][0]];
       const pTitle=passages[pi]&&passages[pi].title?esc(passages[pi].title):"";
       const score=q0.score?` · 每题 ${q0.score} 分`:"";
-      if(pTitle){ box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title"><span class="g-title">${pTitle}</span><span class="g-score muted">${score}</span></div>`); }
+      if(pTitle){ box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> <span class="g-title">${pTitle}</span><span class="g-score muted">${score}</span></div>`); }
       byPi[pi].forEach(idx=>renderQ(qs[idx]));
     });
   }
@@ -1013,7 +1022,7 @@ function renderSegments(){
   const segHtml=(s,i)=>{
     const tag=roleTagEn(s.role);
     const roleHtml=tag?`<span class="role">${tag}</span>`:"";
-    return `<div class="seg">${roleHtml}${esc(s.text)} ${ttsBtn(s.text,lv.lang,i)}</div>`;
+    return `<div class="seg">${roleHtml}${esc(s.text)}</div>`;
   };
   const quizHtml=(q,qi)=>{
     return `<div class="seg-q"><span class="seg-qn">Question ${qi+1}:</span> ${esc(q.q)}</div>`;
@@ -1021,10 +1030,10 @@ function renderSegments(){
   let html="";
   if(groups.length){
     groups.forEach((g,n)=>{
-      html+=`<div class="quiz-section-title">${esc(sectionTitle(g.sec,n+1))}</div>`;
-      html+=`<div class="quiz-dir">${esc(sectionDir(g.sec,n+1))}</div>`;
+      html+=`<div class="quiz-section-title"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`;
+      html+=`<div class="quiz-dir"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`;
       g.pis.forEach((pi,gi)=>{
-        html+=`<div class="quiz-group-title">${esc(sectionSubTitle(g.sec,gi+1))}</div>`;
+        html+=`<div class="quiz-group-title"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi+1))}</div>`;
         segments.forEach((s,i)=>{ if((s.pi||0)===pi) html+=segHtml(s,i); });
         const rng=quizRange(pi);
         if(rng) html+=`<div class="quiz-range">${esc(rangeSentence(g.sec,pi))}</div>`;
@@ -1035,8 +1044,9 @@ function renderSegments(){
     const order=[]; const byPi={};
     segments.forEach((s,i)=>{ const pi=s.pi||0; if(!byPi[pi]){byPi[pi]=[];order.push(pi);} byPi[pi].push(i); });
     order.forEach(pi=>{
-      const title=passages[pi]&&passages[pi].title?`<div class="seg-group-title">${esc(passages[pi].title)}</div>`:"";
-      html+=title+byPi[pi].map(i=>segHtml(segments[i],i)).join("");
+      const title=passages[pi]&&passages[pi].title?esc(passages[pi].title):"";
+      if(title) html+=`<div class="seg-group-title"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${title}</div>`;
+      html+=byPi[pi].map(i=>segHtml(segments[i],i)).join("");
       aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) html+=quizHtml(q,qi); });
     });
   }
@@ -1142,7 +1152,7 @@ function renderCompare(ps){
   $("compareCard").style.display=ps.length?"":"none";
   $("compareBox").innerHTML=compareGroups(ps).map(g=>`
     <div class="compare-group">
-      <div class="compare-head">📑 ${esc(g.head)}</div>
+      <div class="compare-head"><button class="a-tts" data-cmpgroup="${g.gi}" title="朗读本组对照">🔊</button> 📑 ${esc(g.head)}</div>
       ${g.list.map(p=>{const tag=roleTag(p.role);return `<div class="pair">
         <div class="en">${tag?tag+" ":""}${esc(p.text)} ${ttsBtn(p.text,detectLang(p.text))}</div>
         <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
@@ -1872,6 +1882,50 @@ function readDirections(){
   enqueueSpeak(txt,lv.qLang,{pauseAfter:1000});
   scheduleStart();
 }
+/* 朗读某一 Section：标题 + Directions + 各组材料稿与问题，读完即停 */
+function readSection(gn){
+  const groups=sectionsOfQuiz(); const g=groups[gn]; if(!g) return;
+  const lv=curLevel();
+  stopSpeech(); activeKey="sec:"+gn;
+  enqueueSpeak(sectionTitle(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
+  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
+  g.pis.forEach((pi,gi)=>{
+    enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
+    const segs=segments.filter(s=>(s.pi||0)===pi);
+    segs.forEach((s,si)=>{
+      const last=si===segs.length-1;
+      enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter:last?2000:400});
+    });
+    const rng=quizRange(pi);
+    if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
+    enqueuePiQuiz(pi,lv);
+  });
+  scheduleStart();
+}
+/* 只读某一 Section 的 Directions */
+function readDirSection(gn){
+  const groups=sectionsOfQuiz(); const g=groups[gn]; if(!g) return;
+  const lv=curLevel();
+  stopSpeech(); activeKey="dirsec:"+gn;
+  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
+  scheduleStart();
+}
+/* 朗读某一对话/篇章：材料稿 + 范围句 + 该篇问题 */
+function readPassage(pi){
+  const lv=curLevel();
+  const segs=segments.filter(s=>(s.pi||0)===pi);
+  if(!aiQuiz.some(q=>(q.pi||0)===pi) && !segs.length) return;
+  stopSpeech(); activeKey="pi:"+pi;
+  segs.forEach((s,si)=>{
+    const last=si===segs.length-1;
+    enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter:last?2000:400});
+  });
+  const g=sectionsOfQuiz().find(x=>x.pis.includes(pi));
+  const rng=quizRange(pi);
+  if(rng && g) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
+  enqueuePiQuiz(pi,lv);
+  scheduleStart();
+}
 /* 整套连读：板块大标题 → Directions → 逐篇小标题 → 材料稿 → Questions 范围句 → 该篇题干；题间按考试间隔 */
 function readQuizSequence(){
   if(!aiQuiz.length){ alert("还没有题目，开始训练后再朗读。"); return; }
@@ -1960,12 +2014,26 @@ function readAllCompare(){
   paragraphsData.forEach(p=>{ enqueueSpeak(p.text,detectLang(p.text),{role:p.role}); enqueueSpeak(p.zh,"zh"); });
   scheduleStart();
 }
+/* 只读某一对照分组：该组内各段原文与译文 */
+function readOneCompareGroup(gi){
+  const groups=compareGroups(paragraphsData); const g=groups[gi]; if(!g) return;
+  stopSpeech(); activeKey="cmp:"+gi;
+  g.list.forEach(p=>{ enqueueSpeak(p.text,detectLang(p.text),{role:p.role}); enqueueSpeak(p.zh,"zh"); });
+  scheduleStart();
+}
 function ttsBtn(text,lang,extra){
   if(!text) return "";
   const dataAttr=extra!==undefined?` data-replay="${extra}"`:` data-tts="${esc(text)}" data-lang="${lang||detectLang(text)}"`;
   return `<button class="a-tts"${dataAttr}>🔊</button>`;
 }
 function btnKey(btn){
+  if(btn.hasAttribute("data-vocaball")) return "vocab:all";
+  if(btn.hasAttribute("data-aiall")) return "ai:all";
+  if(btn.hasAttribute("data-compareall")) return "compare:all";
+  if(btn.hasAttribute("data-cmpgroup")) return "cmp:"+btn.dataset.cmpgroup;
+  if(btn.hasAttribute("data-sec")) return "sec:"+btn.dataset.sec;
+  if(btn.hasAttribute("data-dirsec")) return "dirsec:"+btn.dataset.dirsec;
+  if(btn.hasAttribute("data-pi")) return "pi:"+btn.dataset.pi;
   if(btn.hasAttribute("data-dir")) return "dir";
   if(btn.hasAttribute("data-vocab")) return "vocab:"+btn.dataset.vocab;
   if(btn.hasAttribute("data-ai")) return "ai:"+btn.dataset.ai;
@@ -1975,7 +2043,7 @@ function btnKey(btn){
   return "";
 }
 document.addEventListener("click",e=>{
-  const btn=e.target.closest("[data-dir],[data-vocab],[data-ai],[data-quiz],[data-tts],[data-replay]");
+  const btn=e.target.closest("[data-dir],[data-vocab],[data-ai],[data-quiz],[data-tts],[data-replay],[data-sec],[data-dirsec],[data-pi],[data-vocaball],[data-aiall],[data-compareall],[data-cmpgroup]");
   if(!btn) return;
   e.stopPropagation();
   const key=btnKey(btn);
@@ -1983,7 +2051,14 @@ document.addEventListener("click",e=>{
   if((speaking||paused)&&same){ toggleSpeech(); return; }  // 同一喇叭再点 → 暂停/继续
   stopSpeech();                                            // 切换到其他喇叭 → 停止当前
   activeKey=key;
-  if(btn.hasAttribute("data-dir")) readDirections();
+  if(btn.hasAttribute("data-vocaball")) readAllVocab();
+  else if(btn.hasAttribute("data-aiall")) readAllAnalysis();
+  else if(btn.hasAttribute("data-compareall")) readAllCompare();
+  else if(btn.hasAttribute("data-cmpgroup")) readOneCompareGroup(+btn.dataset.cmpgroup);
+  else if(btn.hasAttribute("data-sec")) readSection(+btn.dataset.sec);
+  else if(btn.hasAttribute("data-dirsec")) readDirSection(+btn.dataset.dirsec);
+  else if(btn.hasAttribute("data-pi")) readPassage(+btn.dataset.pi);
+  else if(btn.hasAttribute("data-dir")) readDirections();
   else if(btn.hasAttribute("data-vocab")) readOneVocab(+btn.dataset.vocab);
   else if(btn.hasAttribute("data-ai")) readOneAnalysis(+btn.dataset.ai);
   else if(btn.hasAttribute("data-quiz")){ if(btn.dataset.quiz==="all") readAllQuiz(); else readOneQuiz(+btn.dataset.quiz); }
