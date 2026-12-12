@@ -202,6 +202,7 @@
       <button class="btn primary" id="submitBtn" onclick="gradeQuiz()" disabled>✅ 提交答案并判分</button>
       <button class="btn" onclick="redoQuiz()">↩ 重做</button>
       <button class="btn" id="exportBtn" onclick="exportTxt()" disabled>⬇ 导出 TXT</button>
+      <button class="btn" id="ttsStudioBtn" onclick="sendToTtsStudio()" title="把当前文章与题目发到本地 TTS Studio 配音（需先启动本地服务）">🎙 发到 TTS Studio</button>
       <span class="muted" id="gradeResult"></span>
     </div>
     <div id="aiStatus" class="status"></div>
@@ -245,9 +246,10 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.79</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.80</div>
 
 <script src="/assets/cl-auth.js"></script>
+<script src="/assets/tts-studio.js"></script>
 <script>
 /* ================= 难度体系：中文 9 档 + 英语 9 档 ================= */
 /* 题型元数据：kind objective/subjective；score 每题分值；group cet=真题组（品牌色）/ extra=其他题型组（橙色）；
@@ -1322,6 +1324,35 @@ function renderCompareGroups(groups){
       <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,detectLang(p.zh))}</div>
     </div>`).join("")}
   </div>`).join("");
+}
+
+/* ================= 发到本地 TTS Studio ================= */
+/* 拼配音文稿：文章正文 + 题干/选项（不带答案、解析、译文） */
+function buildTtsScript(){
+  const L=[];
+  passages.forEach((p,pi)=>{
+    const pl=plan[pi]||{};
+    if(pl.label) L.push(`第 ${pi+1} 篇 ${pl.label}`);
+    if(p.words&&p.words.length) L.push(`备选词库：${p.words.join(" / ")}`);
+    L.push(p.text||"");
+    L.push("");
+  });
+  if(aiQuiz.length){
+    L.push("【题目】");
+    aiQuiz.forEach((q,qi)=>{
+      L.push(`${qi+1}. ${q.q}`);
+      if(q.options&&q.options.length){
+        q.options.forEach((o,oi)=>L.push(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`));
+      }
+    });
+  }
+  return L.join("\n").trim();
+}
+function sendToTtsStudio(){
+  const text=buildTtsScript();
+  if(!text){ alert("当前还没有可朗读的文稿，请先生成阅读材料。"); return; }
+  if(window.clTtsStudio){ clTtsStudio.open(text, "AARTS 阅读稿"); }
+  else{ alert("TTS Studio 组件未加载，请刷新页面重试。"); }
 }
 
 /* ================= 导出 TXT ================= */
