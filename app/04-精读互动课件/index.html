@@ -600,6 +600,27 @@ body.focus-mode .para.playing{opacity:1}
   min-height:180px;white-space:pre-wrap;word-break:break-word;
   font-size:calc(16px * var(--fs));line-height:1.85;color:var(--ink)}
 .ai-modal.bigtext .ai-out{font-size:26px;line-height:1.7}
+/* AI 输出富文本排版（把 Markdown 标记渲染成版式，适合投屏讲解） */
+.ai-out h1,.ai-out h2,.ai-out h3,.ai-out h4{color:var(--accent2);font-weight:800;line-height:1.4;
+  margin:1.05em 0 .5em;padding-left:10px;border-left:4px solid var(--accent)}
+.ai-out h1{font-size:1.5em}.ai-out h2{font-size:1.32em}
+.ai-out h3{font-size:1.16em}.ai-out h4{font-size:1.05em}
+.ai-out h1:first-child,.ai-out h2:first-child,.ai-out h3:first-child{margin-top:0}
+.ai-out p{margin:.55em 0}
+.ai-out strong{color:var(--accent2);font-weight:800;background:var(--accent-soft);
+  border-radius:4px;padding:0 3px}
+.ai-out em{color:#b45309;font-style:normal;text-decoration:underline;text-decoration-color:#f0c674;
+  text-underline-offset:3px}
+.ai-out code{font-family:ui-monospace,Consolas,Monaco,monospace;font-size:.88em;
+  background:#eef2f7;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;
+  color:#0f3d86;word-break:break-word}
+.ai-out ul,.ai-out ol{margin:.5em 0 .5em 1.2em;padding-left:1.1em}
+.ai-out li{margin:.3em 0}
+.ai-out li::marker{color:var(--accent);font-weight:700}
+.ai-out hr{border:none;border-top:1px dashed var(--line2);margin:1em 0}
+.ai-out blockquote{margin:.6em 0;padding:6px 12px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 8px 8px 0;color:var(--ink2)}
+.ai-out .md-tip{display:block;font-size:.8em;color:var(--muted);font-weight:400}
 .ai-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
 .ai-foot button{border:1px solid var(--line2);border-radius:9px;background:var(--paper);color:var(--ink2);
   padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
@@ -1877,6 +1898,40 @@ window.addEventListener('hashchange', ()=>{
   window.__aiModal=modal;
   const $q=s=>modal.querySelector(s);
 
+  /* 轻量 Markdown 渲染：把模型输出里的标题/粗体/列表/代码渲染成投屏友好版式 */
+  function mdInline(s){
+    return s.replace(/`([^`]+)`/g,'<code>$1</code>')
+            .replace(/\*\*\*([^*\n]+?)\*\*\*/g,'<strong><em>$1</em></strong>')
+            .replace(/\*\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>')   /* 模型常见瑕疵：3星开头2星结尾 */
+            .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+            .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,'$1<em>$2</em>');
+  }
+  function mdRender(src){
+    let s=String(src==null?'':src)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const lines=s.split('\n');
+    let html='', list=null, para=[];
+    const flushPara=()=>{ if(para.length){ html+='<p>'+mdInline(para.join('<br>'))+'</p>'; para=[]; } };
+    const closeList=()=>{ if(list){ html+='</'+list+'>'; list=null; } };
+    lines.forEach(raw=>{
+      const t=raw.trim();
+      if(!t){ flushPara(); closeList(); return; }
+      if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)){ flushPara(); closeList(); html+='<hr>'; return; }
+      let m;
+      if((m=t.match(/^(#{1,4})\s+(.+)$/))){ flushPara(); closeList();
+        const lv=m[1].length; html+='<h'+lv+'>'+mdInline(m[2])+'</h'+lv+'>'; return; }
+      if((m=t.match(/^[-*+]\s+(.+)$/))){ flushPara();
+        if(list!=='ul'){ closeList(); html+='<ul>'; list='ul'; }
+        html+='<li>'+mdInline(m[1])+'</li>'; return; }
+      if((m=t.match(/^\d+[.、)]\s*(.+)$/))){ flushPara();
+        if(list!=='ol'){ closeList(); html+='<ol>'; list='ol'; }
+        html+='<li>'+mdInline(m[1])+'</li>'; return; }
+      closeList(); para.push(raw);
+    });
+    flushPara(); closeList();
+    return html;
+  }
+
   /* 组装当前单元上下文：标题 + 教学目标 + 课文（前若干段）+ 重点词汇 */
   function unitContext(){
     const u=(typeof DATA!=='undefined'&&typeof state!=='undefined'&&state.unit)?DATA.find(x=>x.id===state.unit):null;
@@ -1938,7 +1993,7 @@ window.addEventListener('hashchange', ()=>{
     try{
       const text=await callAI([{role:'user',content:prompt}]);
       lastText=text||'';
-      $q('#aiOut').textContent=lastText||'（未返回内容，请重试）';
+      $q('#aiOut').innerHTML=lastText?mdRender(lastText):'<p>（未返回内容，请重试）</p>';
       setStatus('✅ 已生成，可复制、朗读或切换大字投影。');
     }catch(e){
       setStatus('❌ 生成失败：'+e.message,true);
