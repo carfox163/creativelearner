@@ -192,6 +192,7 @@
       <span class="muted" id="replayHint"></span>
       <button class="btn" id="speakToggleBtn" onclick="speakToggle()">⏸ 暂停/继续</button>
       <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
+      <button class="btn" id="ttsStudioBtn" onclick="sendToTtsStudio()" title="把当前听力稿与题目发到 TTS 配音工坊（云端在线，本机服务兜底）">🎙 发到 TTS Studio</button>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
         <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px">
         <span id="speakRateLabel">1.00×</span>
@@ -264,8 +265,7 @@
 <div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.70</div>
 
 <script src="/assets/cl-auth.js"></script>
-<!-- 云端 TTS 垫片：把页面朗读接到云端 Edge 神经语音；桥不可用时自动回退浏览器原生语音。sharecode 随脚本 src 携带，勿删。 -->
-<script src="https://aalts-tts-studio.app.workbuddy.host/bridge.js?sharecode=XMLV46MOHT"></script>
+<script src="/assets/tts-studio.js"></script>
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
 /* 客观：single 单选 / tf 判断正误 / match 信息·标题匹配；主观：dictation 听写 / summary 摘要 / translation 翻译 / retelling 复述（一篇一题锁定）；short 问答题（一篇多题，题数可选 1–5） */
@@ -1789,6 +1789,33 @@ function toggleSpeech(){
 /* 控制条：暂停/继续、停止、倍速滑竿 */
 function speakToggle(){ toggleSpeech(); }
 function speakStop(){ stopSpeech(); }
+/* 拼装配音文稿：听力稿分段 + 题目与选项，发给 TTS 配音控制台（不接管页面朗读） */
+function buildTtsScript(){
+  const L=[];
+  segments.forEach((s,si)=>{
+    const pt=passages[s.pi]&&passages[s.pi].title;
+    if(pt && !L.includes(pt)) L.push(pt);
+    const t=cleanSpeakText(s.text||"");
+    if(t) L.push(t);
+  });
+  if(aiQuiz.length){
+    L.push("【题目】");
+    const letters=["A","B","C","D"];
+    aiQuiz.forEach((q,qi)=>{
+      L.push(`${qi+1}. ${q.q||""}`);
+      if(q.options&&q.options.length){
+        q.options.forEach((o,oi)=>L.push(`${letters[oi]||(oi+1)}. ${o}`));
+      }
+    });
+  }
+  return L.join("\n").trim();
+}
+function sendToTtsStudio(){
+  const text=buildTtsScript();
+  if(!text){ alert("当前还没有可朗读的文稿，请先生成听力材料。"); return; }
+  if(window.clTtsStudio){ clTtsStudio.open(text, "AALTS 听力稿"); }
+  else{ alert("TTS Studio 组件未加载，请刷新页面重试。"); }
+}
 function onRateChange(){
   const r=$("speakRate"); if(!r) return;
   rateMul=+r.value;
