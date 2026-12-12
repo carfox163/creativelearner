@@ -566,6 +566,44 @@ body.focus-mode .para.playing{opacity:1}
 .tb-bigclock .num{font-family:var(--serif);font-size:min(28vw,240px);font-weight:800;color:#fff;
   line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 8px 40px rgba(0,0,0,.5)}
 .tb-bigclock .hint{position:absolute;bottom:40px;color:#9db4d8;font-size:15px}
+/* 教师版默认字号更大（教室大屏幕 readable）；A+/A− 与投影模式继续可放大 */
+.teach-panel button.tb.ai{background:linear-gradient(135deg,#1d4ed8,#0b2e78);border-color:#0b2e78;color:#fff}
+.teach-panel button.tb.ai:hover{background:#17398f;color:#fff}
+/* AI 辅助讲课弹窗 */
+.ai-modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:18px;
+  background:rgba(9,16,30,.72);backdrop-filter:blur(3px);font-family:var(--sans)}
+.ai-modal.show{display:grid}
+.ai-box{width:min(900px,96vw);max-height:92vh;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid var(--line2);border-radius:18px;
+  box-shadow:0 24px 80px rgba(0,0,0,.45);overflow:hidden}
+.ai-head{display:flex;align-items:center;gap:10px;padding:14px 18px;
+  background:linear-gradient(120deg,#1d4ed8,#0b2e78);color:#fff}
+.ai-head h3{margin:0;font-size:17px;font-weight:800;flex:1}
+.ai-head .ai-unit{font-size:12px;opacity:.85}
+.ai-head button{background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:8px;
+  width:30px;height:30px;cursor:pointer;font-size:17px;line-height:1}
+.ai-head button:hover{background:rgba(255,255,255,.32)}
+.ai-body{padding:16px 18px;overflow-y:auto;flex:1}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ai-chips button{border:1px solid var(--line2);background:var(--paper);color:var(--ink2);
+  border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.ai-chips button:hover,.ai-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ai-custom{display:flex;gap:8px;margin-bottom:12px}
+.ai-custom input{flex:1;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;
+  font-size:13px;color:var(--ink);background:#fff;font-family:inherit}
+.ai-custom button{border:none;border-radius:10px;background:var(--accent);color:#fff;
+  padding:9px 16px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.ai-custom button:disabled{opacity:.55;cursor:not-allowed}
+.ai-status{font-size:12px;color:var(--muted);min-height:17px;margin-bottom:6px}
+.ai-status.err{color:#b91c1c}
+.ai-out{background:#f8fafc;border:1px solid var(--line2);border-radius:12px;padding:16px 18px;
+  min-height:180px;white-space:pre-wrap;word-break:break-word;
+  font-size:calc(16px * var(--fs));line-height:1.85;color:var(--ink)}
+.ai-modal.bigtext .ai-out{font-size:26px;line-height:1.7}
+.ai-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.ai-foot button{border:1px solid var(--line2);border-radius:9px;background:var(--paper);color:var(--ink2);
+  padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.ai-foot button:hover{border-color:var(--accent);color:var(--accent2)}
 
 </style>
 </head>
@@ -645,7 +683,7 @@ const state = {
   zh: localStorage.getItem('zh') === '1',
   exzh: localStorage.getItem('exzh') === '1',
   ans: localStorage.getItem('ans') === '1',
-  fs: (parseFloat(localStorage.getItem('fs') || '1') || 1),   /* 脏数据兜底为 1 */
+  fs: (parseFloat(localStorage.getItem('fs') || '1.12') || 1.12),   /* 教师版默认更大字号，适合教室大屏幕 */
   tf: JSON.parse(localStorage.getItem('tf') || '{}')
 };
 
@@ -1651,8 +1689,8 @@ function bindUnit(u){
 $('#sw-zh').onclick = ()=>{ state.zh = !state.zh; applyState(); };
 $('#sw-exzh').onclick = ()=>{ state.exzh = !state.exzh; applyState(); };
 $('#sw-ans').onclick = ()=>{ state.ans = !state.ans; applyState(); };
-$('#fsup').onclick = ()=>{ state.fs = Math.min(1.3, +((+state.fs) + 0.05).toFixed(2)); applyState(); };
-$('#fsdown').onclick = ()=>{ state.fs = Math.max(0.85, +((+state.fs) - 0.05).toFixed(2)); applyState(); };
+$('#fsup').onclick = ()=>{ state.fs = Math.min(1.8, +((+state.fs) + 0.06).toFixed(2)); applyState(); };
+$('#fsdown').onclick = ()=>{ state.fs = Math.max(0.9, +((+state.fs) - 0.06).toFixed(2)); applyState(); };
 $('#menubtn').onclick = ()=>{ $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); };
 /* 桌面端侧栏收起 / 展开 */
 $('#sideclose').onclick = ()=>{ document.body.classList.add('side-closed'); };
@@ -1728,6 +1766,8 @@ window.addEventListener('hashchange', ()=>{
         '<button class="tb" id="tbFocus">🔦 聚焦段落</button>'+
       '</div>'+
       '<div class="tb-row"><button class="tb" id="tbAnsAll">👁 显示全部答案</button></div>'+
+      '<div class="tb-label" style="margin-top:12px">AI 辅助讲课</div>'+
+      '<div class="tb-row"><button class="tb ai" id="tbAiOpen">🤖 打开 AI 讲课台</button></div>'+
       '<div class="tb-hint" style="font-size:11px;color:var(--muted);margin-top:10px;text-align:center">'+
         '快捷键：Z 中文 / A 答案 / X 对照 / 空格 朗读</div>'+
     '</div>'+
@@ -1783,10 +1823,156 @@ window.addEventListener('hashchange', ()=>{
   $('#tbProject').onclick=()=>{ document.body.classList.toggle('project-mode'); $('#tbProject').classList.toggle('on'); };
   $('#tbFocus').onclick=()=>{ document.body.classList.toggle('focus-mode'); $('#tbFocus').classList.toggle('on'); };
   $('#tbAnsAll').onclick=()=>{ if(typeof state!=='undefined'){ state.ans=!state.ans; if(typeof applyState==='function') applyState(); $('#tbAnsAll').classList.toggle('on',state.ans); } };
+  $('#tbAiOpen').onclick=()=>{ if(typeof window.openAiTeach==='function') window.openAiTeach(); };
   document.addEventListener('keydown',e=>{
     if(big.classList.contains('show') && e.key===' '){ e.preventDefault(); run(); }
-    if(e.key==='Escape'){ big.classList.remove('show'); panel.classList.remove('open'); }
+    if(e.key==='Escape'){ big.classList.remove('show'); panel.classList.remove('open');
+      if(window.__aiModal && window.__aiModal.classList.contains('show')) window.__aiModal.classList.remove('show'); }
   });
+})();
+
+/* ================= AI 辅助讲课台（经本站服务端代理，Key 不进前端） ================= */
+(function(){
+  const AI_ENGINES={
+    "sf-glm4-9b":{provider:"siliconflow", model:"THUDM/GLM-4-9B-0414"},
+    "sf-qwen25-7b":{provider:"siliconflow", model:"Qwen/Qwen2.5-7B-Instruct"},
+    "zp-glm4-flash250414":{provider:"zhipu", model:"glm-4-flash-250414"},
+    "zp-glm4-flash":{provider:"zhipu", model:"glm-4-flash"},
+    "zp-glm4-plus":{provider:"zhipu", model:"glm-4-plus"},
+    "ark-doubao-lite":{provider:"volcengine", model:"doubao-seed-2-1-lite-260915"}
+  };
+  const LEGACY={siliconflow:"sf-glm4-9b",zhipu:"zp-glm4-plus"};
+  function engine(){
+    let k="sf-glm4-9b";
+    try{ k=LEGACY[localStorage.getItem("cl_ai_engine_v1")]||localStorage.getItem("cl_ai_engine_v1")||k; }catch(e){}
+    return AI_ENGINES[k]||AI_ENGINES["sf-glm4-9b"];
+  }
+  const modal=document.createElement('div'); modal.className='ai-modal'; modal.id='aiTeachModal';
+  modal.innerHTML =
+    '<div class="ai-box">'+
+      '<div class="ai-head"><h3>🤖 AI 辅助讲课台</h3><span class="ai-unit" id="aiUnitTag"></span>'+
+        '<button type="button" id="aiClose" title="关闭">✕</button></div>'+
+      '<div class="ai-body">'+
+        '<div class="ai-chips" id="aiChips">'+
+          '<button type="button" data-act="lead">📌 课堂导入</button>'+
+          '<button type="button" data-act="outline">🗺 讲解提纲</button>'+
+          '<button type="button" data-act="question">❓ 互动提问</button>'+
+          '<button type="button" data-act="grammar">🔍 语言点精讲</button>'+
+          '<button type="button" data-act="activity">🎲 课堂活动</button>'+
+          '<button type="button" data-act="summary">📝 板书小结</button>'+
+        '</div>'+
+        '<div class="ai-custom"><input id="aiCustom" type="text" placeholder="补充要求，如：针对基础薄弱班、全英文提问、3 分钟导入…">'+
+          '<button type="button" id="aiGo">生成讲课方案</button></div>'+
+        '<div class="ai-status" id="aiStatus">选择上方功能或输入补充要求；内容基于当前单元的课文与词汇自动生成。</div>'+
+        '<div class="ai-out" id="aiOut">点选一个功能，AI 会结合当前单元课文生成可直接用于课堂的讲课内容。</div>'+
+      '</div>'+
+      '<div class="ai-foot">'+
+        '<button type="button" id="aiBig">🔠 大字投影</button>'+
+        '<button type="button" id="aiSpeak">🔊 朗读</button>'+
+        '<button type="button" id="aiCopy">📋 复制</button>'+
+        '<button type="button" id="aiStop">⏹ 停止</button>'+
+      '</div>'+
+    '</div>';
+  document.body.appendChild(modal);
+  window.__aiModal=modal;
+  const $q=s=>modal.querySelector(s);
+
+  /* 组装当前单元上下文：标题 + 教学目标 + 课文（前若干段）+ 重点词汇 */
+  function unitContext(){
+    const u=(typeof DATA!=='undefined'&&typeof state!=='undefined'&&state.unit)?DATA.find(x=>x.id===state.unit):null;
+    if(!u) return {label:'全册', text:'《全新版大学进阶英语·综合教程》第三册、第四册，共 6 个单元。'};
+    let txt='单元：'+u.unit+' '+u.title_en+'（'+u.title_zh+'）\n';
+    if(u.goals&&u.goals.length) txt+='教学目标：'+u.goals.slice(0,6).join('；')+'\n';
+    (u.passages||[]).forEach(p=>{
+      txt+='课文《'+p.title_en+'》：\n';
+      (p.paras||[]).slice(0,8).forEach(par=>{ txt+=(par.en||'')+'\n'; });
+    });
+    const vw=(u.vocab||[]).map(v=>v.w).filter(Boolean).slice(0,40);
+    if(vw.length) txt+='重点词汇：'+vw.join(', ')+'\n';
+    return {label:u.unit+' '+u.title_zh, text:txt};
+  }
+  const PROMPTS={
+    lead:t=>'你是大学英语精读课教师。请基于下面单元内容，设计一段 2-3 分钟的课堂导入（lead-in），包含：一个贴近学生生活的热点问题、一段英文导入话术（附中文）、2 个可全班讨论的 warm-up 问题。用中文讲解并保留关键英文原句，条理清晰，可直接口述。\n\n'+t,
+    outline:t=>'你是大学英语精读课教师。请基于下面单元内容，给出一份课堂讲解提纲：按“语篇理解—重点词汇—长难句—写作手法—主题升华”五个板块，每板块列出 3-4 个讲解要点，附关键英文例句。用中文，层次分明，适合投影到大屏幕。\n\n'+t,
+    question:t=>'你是大学英语精读课教师。请基于下面单元内容，设计课堂互动提问 8 个：由浅入深，包含 3 个理解类、3 个分析类、2 个批判思考类。每题给出英文题干 + 中文提示 + 参考答案要点，适合教师在大屏上逐条点名提问。\n\n'+t,
+    grammar:t=>'你是大学英语精读课教师。请基于下面单元课文，挑选 5 个最值得精讲的语言点（重点词汇用法、搭配、长难句结构、修辞），逐个给出：原句、结构拆解、中文释义、1 个例句、易错提醒。用中文讲解，适合课堂投屏精讲。\n\n'+t,
+    activity:t=>'你是大学英语精读课教师。请基于下面单元内容，设计 3 个课堂活动（如 pair work、group discussion、角色扮演、限时演讲），每个活动给出：活动目标、英文任务说明、时间安排、教师巡视要点与期待产出。用中文说明，可直接用于 45 分钟课堂。\n\n'+t,
+    summary:t=>'你是大学英语精读课教师。请基于下面单元内容，整理一份板书小结：用分级要点列出本单元的核心主题、5-8 个关键词（英文）、2-3 个重点句型，以及一句话主题概括。简洁、适合抄写与投屏。\n\n'+t
+  };
+  let ctrl=null, lastText='';
+  function setStatus(msg,err){ const s=$q('#aiStatus'); s.textContent=msg||''; s.className='ai-status'+(err?' err':''); }
+  async function callAI(messages){
+    const eng=engine();
+    ctrl=new AbortController(); const timer=setTimeout(()=>ctrl.abort(),60000);
+    let resp;
+    try{
+      resp=await fetch('/api/ai-proxy',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:2200,forceJson:false}),signal:ctrl.signal});
+    }catch(e){ clearTimeout(timer); throw new Error('无法连接本站 AI 代理：'+e.message); }
+    if(!resp.ok){ clearTimeout(timer); const tx=await resp.text().catch(()=>''); throw new Error('HTTP '+resp.status+' '+tx.slice(0,120)); }
+    const reader=resp.body.getReader(), dec=new TextDecoder(); let buf='',out='';
+    try{
+      while(true){
+        const {done,value}=await reader.read(); if(done) break;
+        buf+=dec.decode(value,{stream:true});
+        let i;
+        while((i=buf.indexOf('\n'))>=0){
+          const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+          if(!line) continue;
+          const s=line.startsWith('data:')?line.slice(5).trim():line;
+          if(s==='[DONE]') continue;
+          try{ const j=JSON.parse(s); const d=(j.choices&&j.choices[0]&&j.choices[0].delta)||{}; if(d.content) out+=d.content; }catch(e){}
+        }
+      }
+    }catch(e){ clearTimeout(timer); if(out) return out; throw e; }
+    clearTimeout(timer); return out;
+  }
+  async function generate(act){
+    const extra=$q('#aiCustom').value.trim();
+    const c=unitContext();
+    let prompt=PROMPTS[act]?PROMPTS[act](c.text):(extra||'请基于下面内容生成课堂讲课方案。\n\n'+c.text);
+    if(extra && PROMPTS[act]) prompt+='\n补充要求：'+extra;
+    $q('#aiOut').textContent='';
+    setStatus('🤖 AI 正在生成「'+(c.label)+'」讲课方案，请稍候…');
+    $q('#aiGo').disabled=true;
+    try{
+      const text=await callAI([{role:'user',content:prompt}]);
+      lastText=text||'';
+      $q('#aiOut').textContent=lastText||'（未返回内容，请重试）';
+      setStatus('✅ 已生成，可复制、朗读或切换大字投影。');
+    }catch(e){
+      setStatus('❌ 生成失败：'+e.message,true);
+      if(!$q('#aiOut').textContent.trim()) $q('#aiOut').textContent='生成失败，请稍后重试或检查网络。';
+    }finally{ $q('#aiGo').disabled=false; ctrl=null; }
+  }
+  modal.addEventListener('click',e=>{
+    if(e.target===modal){ modal.classList.remove('show'); if(tts&&typeof stopSpeak==='function') stopSpeak(); }
+  });
+  $q('#aiClose').onclick=()=>{ modal.classList.remove('show'); if(typeof stopSpeak==='function') stopSpeak(); };
+  $q('#aiChips').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]'); if(!b) return;
+    modal.querySelectorAll('#aiChips button').forEach(x=>x.classList.toggle('on',x===b));
+    generate(b.dataset.act);
+  });
+  $q('#aiGo').onclick=()=>generate('');
+  $q('#aiCustom').addEventListener('keydown',e=>{ if(e.key==='Enter') generate(''); });
+  $q('#aiStop').onclick=()=>{ if(ctrl) ctrl.abort(); if(typeof stopSpeak==='function') stopSpeak(); setStatus('已停止。'); };
+  $q('#aiBig').onclick=()=>{ modal.classList.toggle('bigtext'); $q('#aiBig').textContent=modal.classList.contains('bigtext')?'🔡 恢复字号':'🔠 大字投影'; };
+  $q('#aiCopy').onclick=async()=>{
+    if(!lastText) return;
+    try{ await navigator.clipboard.writeText(lastText); setStatus('📋 已复制到剪贴板。'); }
+    catch(e){ setStatus('复制失败，请手动选择文本复制。',true); }
+  };
+  $q('#aiSpeak').onclick=()=>{
+    if(!lastText) return;
+    if(typeof speakWord==='function') speakWord(lastText.slice(0,600));
+    setStatus('🔊 正在朗读（长文本截取前 600 字）。');
+  };
+  window.openAiTeach=function(){
+    $q('#aiUnitTag').textContent=unitContext().label;
+    setStatus('选择上方功能或输入补充要求；内容基于当前单元的课文与词汇自动生成。');
+    modal.classList.add('show');
+  };
 })();
 
 /* ---------- 启动 ---------- */
