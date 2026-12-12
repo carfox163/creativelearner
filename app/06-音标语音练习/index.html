@@ -12,9 +12,9 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px 60px}
   header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
-  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .top-inner{max-width:1040px;margin:0 auto;padding:18px 16px}
   .brand-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .logo{width:56px;height:56px;border-radius:12px;background:#fff;object-fit:contain;flex:none;padding:3px}
   .brand-title{font-size:21px;font-weight:800;letter-spacing:.5px}
@@ -22,25 +22,36 @@
   .edge-note{margin-top:10px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:7px 11px}
   .home-link{display:inline-block;margin-top:10px;background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:13px}
   nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(70,60,20,.05)}
-  .tabs-inner{max-width:1000px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
+  .tabs-inner{max-width:1040px;margin:0 auto;display:flex;gap:6px;padding:8px 16px;overflow-x:auto}
   .tab-btn{border:0;background:transparent;padding:10px 16px;border-radius:10px;font-size:14px;color:var(--sub);cursor:pointer;white-space:nowrap;transition:.15s}
   .tab-btn:hover{background:#f3f0e6}
   .tab-btn.active{background:var(--brand);color:#fff;font-weight:700}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
   h2.sec{font-size:17px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  h3.sub{font-size:14px;margin:14px 0 2px;color:var(--brand-d);display:flex;align-items:center;gap:6px}
   .muted{color:var(--sub);font-size:13px}
+  .toolrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:#fff;padding:7px 14px;font-size:13px;cursor:pointer;color:var(--sub)}
+  .seg button.on{background:var(--brand);color:#fff;font-weight:700}
   .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--brand);background:#fffdf7}
   .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
   .btn.primary:hover{background:var(--brand-d)}
   .btn:disabled{opacity:.6;cursor:default}
-  .phon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:10px;margin-top:12px}
-  .phon{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:.15s;user-select:none}
+  .phon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .phon{border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;background:#fff;transition:.15s;user-select:none;cursor:pointer}
   .phon:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow)}
   .phon.playing{border-color:var(--accent);background:#fff8ea}
-  .phon .sym{font-size:23px;font-weight:800;color:var(--brand-d);font-family:"Times New Roman",serif}
-  .phon .ex{font-size:12px;color:var(--sub);margin-top:4px}
-  .phon .ex b{color:var(--ink)}
+  .phon .sym{font-size:24px;font-weight:800;color:var(--brand-d);font-family:"Times New Roman",serif;line-height:1.2}
+  .phon .tag{font-size:10px;color:var(--accent);font-weight:700;display:inline-block;background:#fff5e4;border-radius:6px;padding:0 6px;margin-top:2px}
+  .phon .exs{margin-top:6px;display:flex;flex-direction:column;gap:2px}
+  .phon .ex{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .phon .ex b{color:var(--ink);font-weight:700}
+  .phon .ex .hl{color:#d2691e;font-weight:800}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:10px}
+  .legend .chip{display:inline-flex;align-items:center;gap:5px}
+  .legend .dot{width:9px;height:9px;border-radius:50%}
   .panel{display:none}
   .panel.active{display:block}
   .game-box{max-width:640px;margin:0 auto;text-align:center}
@@ -67,11 +78,36 @@
   .src-tip{text-align:center;font-size:12px;color:var(--sub);margin-top:12px}
   .src-tip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:5px}
   .src-tip .dot.local{background:var(--accent)}
+  /* 教学工具条 & 详解 */
+  .teachbar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;justify-content:center;background:#faf7ee;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+  .tb-group{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+  .seg.sm button{padding:5px 10px;font-size:12px}
+  .chk{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:4px;cursor:pointer;user-select:none}
+  .btn.sm{padding:6px 10px;font-size:12px}
+  .btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .detail{margin-top:12px;min-height:0}
+  .detail-box{display:inline-block;background:#fff8ea;border:1px solid #f0dcb4;border-radius:10px;padding:8px 14px;font-size:13px;color:#5a4a20}
+  .detail-box b{color:var(--brand-d)}
+  .game-box.bigmode{max-width:none}
+  .game-box.bigmode .big-word{font-size:72px}
+  .game-box.bigmode .opt{font-size:34px;padding:28px 16px}
+  .game-box.bigmode .muted,.game-box.bigmode .qcount{font-size:17px}
+  .game-box.bigmode .feedback{font-size:24px}
+  .game-box.bigmode .detail-box{font-size:20px}
+  /* 学习指南 */
+  .guide h3{font-size:15px;margin:16px 0 6px;color:var(--brand-d)}
+  .guide p,.guide li{font-size:13.5px;color:#3d4036;margin:5px 0}
+  .guide ul,.guide ol{padding-left:22px}
+  .guide .note{background:#fff8ea;border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+  .guide table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+  .guide th,.guide td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+  .guide th{background:#faf7ee;color:var(--brand-d)}
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px;line-height:1.9}
   .foot a{color:var(--brand);text-decoration:none}
   @media(max-width:560px){
     .brand-title{font-size:18px} .logo{width:48px;height:48px}
     .big-word{font-size:30px} .opt{font-size:17px;padding:14px 8px}
+    .phon-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
   }
 </style>
 </head>
@@ -82,10 +118,10 @@
       <img class="logo" src="../../assets/creativelearner-logo.webp" alt="CreativeLearner Logo">
       <div>
         <div class="brand-title">音标 · 语音互动练习</div>
-        <div class="brand-sub">Phonetics · Minimal Pairs · Listening Drill · By CreativeLearner</div>
+        <div class="brand-sub">IPA Chart · Minimal Pairs · Listening Drill · By CreativeLearner</div>
       </div>
     </div>
-    <div class="edge-note">💡 点击音标或例词听标准发音（优先 Edge 在线神经语音 Ryan，自动回退本地语音）。用「听音辨词」和「音标配对」小游戏巩固国际音标，进度会自动保存。</div>
+    <div class="edge-note">💡 44 个国际音标（BBC 版）按语音学分类，点音标或例词听标准发音（Edge 在线神经语音，男声 Ryan / 女声 Sonia，自动回退本地语音）。用「听音辨词」「音标配对」巩固，进度自动保存。</div>
     <a class="home-link" href="../../index.html">← 返回主页</a>
   </div>
 </header>
@@ -95,6 +131,7 @@
     <button class="tab-btn active" data-p="table">🔤 音标表</button>
     <button class="tab-btn" data-p="listen">👂 听音辨词</button>
     <button class="tab-btn" data-p="match">🎯 音标配对</button>
+    <button class="tab-btn" data-p="guide">📖 学习指南</button>
   </div>
 </nav>
 
@@ -102,27 +139,56 @@
   <!-- 音标表 -->
   <section class="panel active" id="panel-table">
     <div class="card">
-      <h2 class="sec">🔤 元音 Vowels</h2>
-      <p class="muted">共 20 个元音音标，点击卡片听例词标准发音。</p>
-      <div class="phon-grid" id="vowelGrid"></div>
+      <h2 class="sec">🔤 国际音标表（44 个 · BBC 版）</h2>
+      <p class="muted">按语音学分类：元音 20 个（短元音 / 长元音 / 双元音），辅音 24 个（清辅音 / 浊辅音 / 其他辅音）。每个音标配 3 个例词，<span style="color:var(--brand);font-weight:800">橙色字母</span>为对应发音部分。</p>
+      <div class="toolrow">
+        <span class="muted">发音音色：</span>
+        <div class="seg" id="voiceSeg">
+          <button data-v="m" class="on">♂ 男声 Ryan</button>
+          <button data-v="f">♀ 女声 Sonia</button>
+        </div>
+        <span class="muted" id="voiceStep" style="margin-left:auto">语速：0.85×</span>
+      </div>
     </div>
-    <div class="card">
-      <h2 class="sec">🔤 辅音 Consonants</h2>
-      <p class="muted">共 24 个辅音音标，点击卡片听例词标准发音。</p>
-      <div class="phon-grid" id="consGrid"></div>
+    <div id="phonGroups"></div>
+    <div class="card" style="padding:12px 18px">
+      <div class="legend">
+        <span class="chip"><span class="dot" style="background:#7fb069"></span>短元音</span>
+        <span class="chip"><span class="dot" style="background:#4a90d9"></span>长元音</span>
+        <span class="chip"><span class="dot" style="background:#c78be8"></span>双元音</span>
+        <span class="chip"><span class="dot" style="background:#e8734a"></span>清辅音</span>
+        <span class="chip"><span class="dot" style="background:#5aa9a0"></span>浊辅音</span>
+        <span class="chip"><span class="dot" style="background:#c9a227"></span>其他辅音</span>
+      </div>
     </div>
   </section>
 
   <!-- 听音辨词 -->
   <section class="panel" id="panel-listen">
-    <div class="card game-box">
+    <div class="card game-box" id="listenBox">
       <h2 class="sec" style="justify-content:center">👂 听音辨词（最小对立体）</h2>
-      <p class="muted">听播放的单词，从三个选项中选出你听到的那个。</p>
-      <div class="progress-row"><span class="qcount" id="listenCount">第 1 / 8 题</span><div class="progress"><i id="listenBar"></i></div></div>
-      <button class="btn primary" onclick="playListen()">🔊 播放单词</button>
+      <p class="muted">听单词，从选项中选出你听到的那个。每组词只有<b>一个音</b>不同——这是练发音最有效的方法。</p>
+      <div class="teachbar">
+        <div class="tb-group"><span>范围</span><div class="seg sm" id="listenCat">
+          <button data-c="all" class="on">全部</button><button data-c="v">元音</button><button data-c="c">辅音</button>
+        </div></div>
+        <div class="tb-group"><span>题量</span><div class="seg sm" id="listenNum">
+          <button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="20">20</button><button data-n="0">全部</button>
+        </div></div>
+        <label class="chk"><input type="checkbox" id="listenAuto"> 自动连播</label>
+        <button class="btn sm" onclick="toggleBig('listen')" title="放大字体并全屏，适合课堂投影">🖥 投影模式</button>
+        <button class="btn sm" id="listenWrong" onclick="answerWrong('listen')" title="重练之前答错的题">📕 错题重练</button>
+      </div>
+      <div class="progress-row"><span class="qcount" id="listenCount">第 1 / 10 题</span><div class="progress"><i id="listenBar"></i></div></div>
+      <div class="toolrow" style="justify-content:center">
+        <button class="btn primary" onclick="playListen()">🔊 播放单词</button>
+        <button class="btn sm" onclick="playListenSlow()" title="慢速再听一遍，看清每个音">🐢 慢速</button>
+        <button class="btn sm" onclick="revealAnswer('listen')" title="教师用：直接揭晓答案，不计入统计">👁 揭晓答案</button>
+      </div>
       <div class="big-word" id="listenWord">？</div>
       <div class="options" id="listenOpts"></div>
       <div class="feedback" id="listenFb"></div>
+      <div class="detail" id="listenDetail"></div>
       <div class="toolbar">
         <button class="btn" onclick="nextListen()">下一题 →</button>
         <button class="btn" onclick="reshuffle('listen')">🔀 重新洗牌</button>
@@ -132,18 +198,70 @@
 
   <!-- 音标配对 -->
   <section class="panel" id="panel-match">
-    <div class="card game-box">
+    <div class="card game-box" id="matchBox">
       <h2 class="sec" style="justify-content:center">🎯 听音选音标</h2>
-      <p class="muted">听例词，选出它对应的正确音标。</p>
-      <div class="progress-row"><span class="qcount" id="matchCount">第 1 / 8 题</span><div class="progress"><i id="matchBar"></i></div></div>
-      <button class="btn primary" onclick="playMatch()">🔊 播放单词</button>
+      <p class="muted">听例词发音，选出它的<b>起始音 / 目标音</b>对应的音标。</p>
+      <div class="teachbar">
+        <div class="tb-group"><span>范围</span><div class="seg sm" id="matchCat">
+          <button data-c="all" class="on">全部</button><button data-c="v">元音</button><button data-c="c">辅音</button>
+        </div></div>
+        <div class="tb-group"><span>题量</span><div class="seg sm" id="matchNum">
+          <button data-n="5">5</button><button data-n="10" class="on">10</button><button data-n="20">20</button><button data-n="0">全部</button>
+        </div></div>
+        <label class="chk"><input type="checkbox" id="matchAuto"> 自动连播</label>
+        <button class="btn sm" onclick="toggleBig('match')" title="放大字体并全屏，适合课堂投影">🖥 投影模式</button>
+        <button class="btn sm" id="matchWrong" onclick="answerWrong('match')" title="重练之前答错的题">📕 错题重练</button>
+      </div>
+      <div class="progress-row"><span class="qcount" id="matchCount">第 1 / 10 题</span><div class="progress"><i id="matchBar"></i></div></div>
+      <div class="toolrow" style="justify-content:center">
+        <button class="btn primary" onclick="playMatch()">🔊 播放单词</button>
+        <button class="btn sm" onclick="revealAnswer('match')" title="教师用：直接揭晓答案，不计入统计">👁 揭晓答案</button>
+      </div>
       <div class="big-word" id="matchWord">？</div>
       <div class="options" id="matchOpts"></div>
       <div class="feedback" id="matchFb"></div>
+      <div class="detail" id="matchDetail"></div>
       <div class="toolbar">
         <button class="btn" onclick="nextMatch()">下一题 →</button>
         <button class="btn" onclick="reshuffle('match')">🔀 重新洗牌</button>
       </div>
+    </div>
+  </section>
+
+  <!-- 学习指南 -->
+  <section class="panel" id="panel-guide">
+    <div class="card guide">
+      <h2 class="sec">📖 音标学习指南</h2>
+      <p class="muted">整理自公开的音标学习资料，帮助把「知识」练成「技能」。</p>
+
+      <h3>一、30 天学习法</h3>
+      <ul>
+        <li>第一次学习，用「听标准音 → 看口型 → 模仿跟读」逐个过完 44 个音标和例词。</li>
+        <li>之后每天花 10–60 分钟复习，不熟悉的多重复 3–20 遍。</li>
+        <li>连续练习约 30 天，达到看到音标或单词不经思考就能读准，才算真正掌握。</li>
+        <li>根据「练习天数 / 正确率」调整强度；30 天不够就再来 30 天，熟能生巧。</li>
+      </ul>
+      <div class="note">🔑 核心方法：<b>录音对比 → 自我修正</b>。听标准音、模仿并录下自己的发音，对比差异后调整，长期坚持覆盖旧发音习惯。成年人修正口音是慢功夫，贵在坚持与好心态。</div>
+
+      <h3>二、为什么是 44 个音标？</h3>
+      <p>本页采用 2014 年 BBC 推出的 44 音标体系（20 元音 + 24 辅音）。国外语言学认为 <b>tr / dr / ts / dz</b> 属于连读、不是独立音素，因此主流词典只列 44 个；国内部分教材把它们算作独立连缀辅音，故有 48 个之说。两套体系只是切分口径不同，并不矛盾。</p>
+
+      <h3>三、IPA / DJ / KK / 韦氏音标的区别</h3>
+      <table>
+        <tr><th>体系</th><th>说明</th><th>主要使用地区</th></tr>
+        <tr><td>IPA 国际音标</td><td>1890 年代由国际语音协会设计，可转写人类所有语言</td><td>全球通用</td></tr>
+        <tr><td>DJ 音标</td><td>Daniel Jones 在 IPA 基础上设计的英式（RP）注音，国内教材多用其第 14 版</td><td>中国大陆、中国香港</td></tr>
+        <tr><td>KK 音标</td><td>Kenyon & Knott 设计的美式注音，元音与 DJ 差异较大</td><td>中国台湾地区教材</td></tr>
+        <tr><td>韦氏音标</td><td>韦氏词典自用的重拼式注音系统</td><td>美国韦氏词典</td></tr>
+      </table>
+      <p class="muted">本页音标符号属 DJ / IPA 体系，例词发音采用标准英音（Received Pronunciation）。</p>
+
+      <h3>四、音标与自然拼读、汉语拼音</h3>
+      <p>英语母语儿童通常靠自然拼读（Phonics）习得读写，不必单独学音标；但中国学习者缺少数千词汇的听说基础，自然拼读规则多达 200+ 条，学习成本更高。对已有汉语拼音经验的学习者（尤其成年人），先掌握音标能更快分清相近音、读准单词并辅助记忆拼写。</p>
+
+      <h3>五、发音引擎说明</h3>
+      <p>本页发音优先使用 CreativeLearner TTS 配音坊的 Edge 在线神经语音（英音男声 Ryan / 女声 Sonia，跨浏览器一致、音质稳定）；在线服务不可用时自动回退浏览器本地语音，页面底部会显示当前所用引擎。</p>
+      <p class="muted" style="margin-top:14px">学习要点整理参考公开音标教学资料；音标表分类与例词参照 BBC 44 音标体系。</p>
     </div>
   </section>
 
@@ -154,7 +272,7 @@
     <div class="stat"><div class="num"><button class="btn" style="padding:6px 12px" onclick="resetStats()">重置</button></div><div class="label">清空统计</div></div>
   </div>
 
-  <div class="src-tip" id="srcTip"><span class="dot"></span>发音引擎检测中…</div>
+  <div class="src-tip" id="srcTip"><span class="dot local"></span>发音引擎检测中…</div>
 </div>
 
 <div class="foot">
@@ -163,117 +281,219 @@
 </div>
 
 <script>
-/* ================= 音标数据 ================= */
-const VOWELS=[
-  {sym:"/iː/", word:"sheep", mean:"羊"},{sym:"/ɪ/", word:"ship", mean:"船"},
-  {sym:"/e/", word:"bed", mean:"床"},{sym:"/æ/", word:"bad", mean:"坏的"},
-  {sym:"/ɑː/", word:"father", mean:"父亲"},{sym:"/ɒ/", word:"hot", mean:"热的"},
-  {sym:"/ɔː/", word:"door", mean:"门"},{sym:"/ʊ/", word:"full", mean:"满的"},
-  {sym:"/uː/", word:"fool", mean:"愚人"},{sym:"/ʌ/", word:"cut", mean:"切"},
-  {sym:"/ɜː/", word:"bird", mean:"鸟"},{sym:"/ə/", word:"about", mean:"关于"},
-  {sym:"/eɪ/", word:"day", mean:"白天"},{sym:"/aɪ/", word:"light", mean:"光"},
-  {sym:"/ɔɪ/", word:"boy", mean:"男孩"},{sym:"/aʊ/", word:"mouth", mean:"嘴"},
-  {sym:"/əʊ/", word:"go", mean:"去"},{sym:"/ɪə/", word:"near", mean:"近的"},
-  {sym:"/eə/", word:"hair", mean:"头发"},{sym:"/ʊə/", word:"tour", mean:"旅行"}
+/* ================= 音标数据：44 个，按语音学分类，每音标 3 例词 =================
+   例词中的大写字母 = 对应发音部分，渲染时转为高亮 */
+const GROUPS=[
+  {name:"短元音 Short Vowels", color:"#7fb069", items:[
+    {sym:"ɪ", ex:[["shIp","船"],["bIt","一点"],["gYm","健身房"]]},
+    {sym:"ʊ", ex:[["pUt","放"],["tOOk","拿(过去式)"],["cOUld","能"]]},
+    {sym:"ʌ", ex:[["cUt","切"],["Up","向上"],["lOve","爱"]]},
+    {sym:"ɒ", ex:[["hOt","热"],["whAt","什么"],["wAnt","想要"]]},
+    {sym:"ə", ex:[["bEttEr","更好的"],["About","关于"],["singEr","歌手"]]},
+    {sym:"e", ex:[["bEd","床"],["sAId","说(过去式)"],["hEAd","头"]]},
+    {sym:"æ", ex:[["cAt","猫"],["flAt","平的"],["lAnd","陆地"]]}
+  ]},
+  {name:"长元音 Long Vowels", color:"#4a90d9", items:[
+    {sym:"iː", ex:[["shEEp","羊"],["rEEd","读"],["kEY","钥匙"]]},
+    {sym:"uː", ex:[["bOOt","靴子"],["fOOd","食物"],["rUDe","粗鲁的"]]},
+    {sym:"ɑː", ex:[["cAlm","平静"],["hEArt","心"],["lAUgh","笑"]]},
+    {sym:"ɔː", ex:[["fOrk","叉子"],["mOre","更多"],["hOrse","马"]]},
+    {sym:"ɜː", ex:[["bIrd","鸟"],["wOrd","单词"],["hEArd","听见"]]}
+  ]},
+  {name:"双元音 Diphthongs", color:"#c78be8", items:[
+    {sym:"ɪə", ex:[["hEre","这里"],["nEar","附近"],["idEA","主意"]]},
+    {sym:"ʊə", ex:[["tOUr","旅行"],["cURe","治愈"],["pURe","纯净的"]]},
+    {sym:"eɪ", ex:[["mAKe","制作"],["wEIgh","称重"],["thEY","他们"]]},
+    {sym:"aɪ", ex:[["hIgh","高的"],["I","我"],["pIe","馅饼"]]},
+    {sym:"ɔɪ", ex:[["bOY","男孩"],["avOId","避免"],["vOIce","声音"]]},
+    {sym:"aʊ", ex:[["hOW","怎样"],["hOUse","房子"],["clOUd","云"]]},
+    {sym:"əʊ", ex:[["hellO","你好"],["althOUgh","尽管"],["tOAst","吐司"]]},
+    {sym:"eə", ex:[["whEre","哪里"],["bEar","熊"],["hAir","头发"]]}
+  ]},
+  {name:"清辅音 Voiceless Consonants", color:"#e8734a", items:[
+    {sym:"p", ex:[["PEn","钢笔"],["PIn","别针"],["haPPen","发生"]]},
+    {sym:"t", ex:[["TAlk","说话"],["TEn","十"],["waTEr","水"]]},
+    {sym:"k", ex:[["Class","班级"],["booK","书"],["Call","打电话"]]},
+    {sym:"f", ex:[["Foot","脚"],["FOne","电话"],["iF","如果"]]},
+    {sym:"θ", ex:[["THink","思考"],["maTH","数学"],["THree","三"]]},
+    {sym:"s", ex:[["Sun","太阳"],["Seat","座位"],["iCe","冰"]]},
+    {sym:"ʃ", ex:[["SHip","船"],["fiSH","鱼"],["naTion","国家"]]},
+    {sym:"tʃ", ex:[["CHair","椅子"],["CHina","中国"],["waTCH","手表"]]}
+  ]},
+  {name:"浊辅音 Voiced Consonants", color:"#5aa9a0", items:[
+    {sym:"b", ex:[["Book","书"],["Bed","床"],["caB","出租车"]]},
+    {sym:"d", ex:[["Dog","狗"],["Door","门"],["baD","坏的"]]},
+    {sym:"g", ex:[["Girl","女孩"],["GOne","去(过去分词)"],["biG","大的"]]},
+    {sym:"v", ex:[["Van","货车"],["View","视野"],["coVer","覆盖"]]},
+    {sym:"ð", ex:[["THis","这个"],["THat","那个"],["moTHer","妈妈"]]},
+    {sym:"z", ex:[["Zoo","动物园"],["Zebra","斑马"],["iS","是"]]},
+    {sym:"ʒ", ex:[["viSion","视力"],["meaSure","测量"],["leiSure","闲暇"]]},
+    {sym:"dʒ", ex:[["Jump","跳"],["JOne","琼(人名)"],["paGE","页"]]}
+  ]},
+  {name:"其他辅音 Other Consonants", color:"#c9a227", items:[
+    {sym:"m", ex:[["Man","男人"],["Map","地图"],["rooM","房间"]]},
+    {sym:"n", ex:[["Nose","鼻子"],["KNown","知道(过去分词)"],["suN","太阳"]]},
+    {sym:"ŋ", ex:[["siNG","唱歌"],["thiNG","东西"],["loNG","长的"]]},
+    {sym:"h", ex:[["Hat","帽子"],["Head","头"],["House","房子"]]},
+    {sym:"l", ex:[["Leg","腿"],["Look","看"],["yELLow","黄色"]]},
+    {sym:"r", ex:[["Red","红色"],["WRite","写"],["RUn","跑"]]},
+    {sym:"w", ex:[["We","我们"],["Window","窗户"],["WOrld","世界"]]},
+    {sym:"j", ex:[["Yes","是的"],["Yellow","黄色"],["YOung","年轻的"]]}
+  ]}
 ];
-const CONS=[
-  {sym:"/p/", word:"pen", mean:"钢笔"},{sym:"/b/", word:"book", mean:"书"},
-  {sym:"/t/", word:"tea", mean:"茶"},{sym:"/d/", word:"dog", mean:"狗"},
-  {sym:"/k/", word:"cat", mean:"猫"},{sym:"/g/", word:"goose", mean:"鹅"},
-  {sym:"/f/", word:"fish", mean:"鱼"},{sym:"/v/", word:"van", mean:"厢式货车"},
-  {sym:"/θ/", word:"think", mean:"思考"},{sym:"/ð/", word:"this", mean:"这个"},
-  {sym:"/s/", word:"sun", mean:"太阳"},{sym:"/z/", word:"zoo", mean:"动物园"},
-  {sym:"/ʃ/", word:"ship", mean:"船"},{sym:"/ʒ/", word:"vision", mean:"视力"},
-  {sym:"/h/", word:"hat", mean:"帽子"},{sym:"/r/", word:"red", mean:"红色"},
-  {sym:"/l/", word:"leg", mean:"腿"},{sym:"/m/", word:"map", mean:"地图"},
-  {sym:"/n/", word:"nose", mean:"鼻子"},{sym:"/ŋ/", word:"sing", mean:"唱歌"},
-  {sym:"/w/", word:"wall", mean:"墙"},{sym:"/j/", word:"yes", mean:"是的"},
-  {sym:"/tʃ/", word:"chair", mean:"椅子"},{sym:"/dʒ/", word:"jump", mean:"跳"}
-];
+const ALL_PHON=GROUPS.flatMap(g=>g.items);
 
-/* 听音辨词：答案词 + 干扰项（含音标，用于揭晓） */
+/* 听音辨词：40 组最小对立体（c=辅音对，其余为元音对） */
 const LISTEN=[
-  {word:"ship", phon:"/ʃɪp/", opts:["sheep","ship","shop"]},
-  {word:"bad", phon:"/bæd/", opts:["bed","bad","bid"]},
-  {word:"cat", phon:"/kæt/", opts:["cut","cap","cat"]},
-  {word:"full", phon:"/fʊl/", opts:["fool","full","fall"]},
-  {word:"light", phon:"/laɪt/", opts:["night","right","light"]},
-  {word:"mouth", phon:"/maʊθ/", opts:["north","mouth","moth"]},
-  {word:"pen", phon:"/pen/", opts:["pan","pin","pen"]},
-  {word:"think", phon:"/θɪŋk/", opts:["sink","think","thing"]}
+  {word:"sheep",phon:"/ʃiːp/",mean:"羊",c:"v",tip:"/iː/ 长音 vs /ɪ/ 短音",opts:["ship","sheep","shape"]},
+  {word:"ship",phon:"/ʃɪp/",mean:"船",c:"v",tip:"/ɪ/ 短音 vs /iː/ 长音",opts:["sheep","ship","shop"]},
+  {word:"seat",phon:"/siːt/",mean:"座位",c:"v",tip:"/iː/ vs /ɪ/",opts:["sit","seat","set"]},
+  {word:"bad",phon:"/bæd/",mean:"坏的",c:"v",tip:"/æ/ 嘴张大 vs /e/",opts:["bed","bad","bid"]},
+  {word:"bed",phon:"/bed/",mean:"床",c:"v",tip:"/e/ vs /æ/",opts:["bad","bed","bird"]},
+  {word:"cat",phon:"/kæt/",mean:"猫",c:"v",tip:"/æ/ vs /ʌ/",opts:["cut","cat","cot"]},
+  {word:"full",phon:"/fʊl/",mean:"满的",c:"v",tip:"/ʊ/ 短音 vs /uː/ 长音",opts:["fool","full","fall"]},
+  {word:"fool",phon:"/fuːl/",mean:"傻瓜",c:"v",tip:"/uː/ vs /ʊ/",opts:["full","fool","foal"]},
+  {word:"light",phon:"/laɪt/",mean:"光",c:"v",tip:"/aɪ/ 双元音 vs /e/",opts:["let","light","late"]},
+  {word:"mouth",phon:"/maʊθ/",mean:"嘴",c:"c",tip:"/θ/ 咬舌清音 vs /s/",opts:["moth","mouth","mouse"]},
+  {word:"pen",phon:"/pen/",mean:"钢笔",c:"v",tip:"/e/ vs /æ/ vs /ɪ/",opts:["pan","pen","pin"]},
+  {word:"think",phon:"/θɪŋk/",mean:"思考",c:"c",tip:"/θ/ 清辅音 vs /s/",opts:["sink","think","thing"]},
+  {word:"hot",phon:"/hɒt/",mean:"热的",c:"v",tip:"/ɒ/ vs /əʊ/",opts:["hot","how","hope"]},
+  {word:"cut",phon:"/kʌt/",mean:"切",c:"v",tip:"/ʌ/ vs /æ/",opts:["cat","cut","cart"]},
+  {word:"bird",phon:"/bɜːd/",mean:"鸟",c:"v",tip:"/ɜː/ vs /ɑː/",opts:["bard","bird","bed"]},
+  {word:"door",phon:"/dɔː/",mean:"门",c:"v",tip:"/ɔː/ vs /ʊ/",opts:["do","door","doll"]},
+  {word:"she",phon:"/ʃiː/",mean:"她",c:"c",tip:"/ʃ/ 嘘音 vs /s/",opts:["see","she","sea"]},
+  {word:"they",phon:"/ðeɪ/",mean:"他们",c:"c",tip:"/ð/ 咬舌浊音 vs /d/",opts:["day","they","say"]},
+  {word:"fish",phon:"/fɪʃ/",mean:"鱼",c:"c",tip:"尾音 /ʃ/ vs /tʃ/",opts:["fish","fit","fitch"]},
+  {word:"this",phon:"/ðɪs/",mean:"这个",c:"c",tip:"/ð/ 浊音 vs /θ/ 清音",opts:["this","thin","dis"]},
+  {word:"three",phon:"/θriː/",mean:"三",c:"c",tip:"/θr/ vs /tr/",opts:["tree","three","free"]},
+  {word:"zip",phon:"/zɪp/",mean:"拉链",c:"c",tip:"/z/ 浊音 vs /s/ 清音",opts:["sip","zip","ship"]},
+  {word:"fine",phon:"/faɪn/",mean:"好的",c:"c",tip:"/f/ 清音 vs /v/ 浊音",opts:["vine","fine","wine"]},
+  {word:"chair",phon:"/tʃeə/",mean:"椅子",c:"c",tip:"/tʃ/ 破擦音 vs /ʃ/",opts:["chair","share","cheer"]},
+  {word:"jump",phon:"/dʒʌmp/",mean:"跳",c:"c",tip:"/dʒ/ 破擦音 vs /tʃ/",opts:["jump","chump","pump"]},
+  {word:"sing",phon:"/sɪŋ/",mean:"唱歌",c:"c",tip:"/ŋ/ 后鼻音 vs /n/",opts:["sin","sing","thin"]},
+  {word:"long",phon:"/lɒŋ/",mean:"长的",c:"c",tip:"/ŋ/ vs /n/",opts:["long","lawn","lon"]},
+  {word:"red",phon:"/red/",mean:"红色",c:"c",tip:"/r/ vs /l/",opts:["red","led","wed"]},
+  {word:"light",phon:"/laɪt/",mean:"轻的",c:"c",tip:"/l/ vs /r/",opts:["right","light","might"]},
+  {word:"wine",phon:"/waɪn/",mean:"酒",c:"c",tip:"/w/ vs /v/",opts:["vine","wine","line"]},
+  {word:"west",phon:"/west/",mean:"西方",c:"c",tip:"/w/ vs /v/",opts:["vest","west","vessel"]},
+  {word:"fan",phon:"/fæn/",mean:"风扇",c:"c",tip:"/f/ 清音 vs /v/ 浊音",opts:["van","fan","ban"]},
+  {word:"save",phon:"/seɪv/",mean:"拯救",c:"c",tip:"/s/ vs /ʃ/",opts:["shave","save","cave"]},
+  {word:"glass",phon:"/ɡlɑːs/",mean:"玻璃",c:"c",tip:"/g/ 浊音 vs /k/ 清音",opts:["class","glass","grass"]},
+  {word:"back",phon:"/bæk/",mean:"背部",c:"c",tip:"/b/ 浊音 vs /p/ 清音",opts:["pack","back","bad"]},
+  {word:"big",phon:"/bɪɡ/",mean:"大的",c:"c",tip:"/g/ vs /k/",opts:["pig","big","pick"]},
+  {word:"cold",phon:"/kəʊld/",mean:"冷的",c:"c",tip:"/k/ vs /g/",opts:["gold","cold","sold"]},
+  {word:"sea",phon:"/siː/",mean:"海",c:"v",tip:"/s/ vs /ʃ/，且 /iː/ 长音",opts:["she","sea","see"]},
+  {word:"now",phon:"/naʊ/",mean:"现在",c:"v",tip:"/aʊ/ vs /əʊ/",opts:["know","now","new"]},
+  {word:"here",phon:"/hɪə/",mean:"这里",c:"v",tip:"/ɪə/ vs /eə/",opts:["hair","here","hire"]}
 ];
-/* 音标配对：词 + 音标选项 */
-const MATCH=[
-  {word:"sheep", phon:"/iː/", opts:["/ɪ/","/iː/","/e/"]},
-  {word:"bed", phon:"/e/", opts:["/æ/","/ɑː/","/e/"]},
-  {word:"cat", phon:"/k/", opts:["/g/","/k/","/t/"]},
-  {word:"fish", phon:"/f/", opts:["/v/","/p/","/f/"]},
-  {word:"sun", phon:"/s/", opts:["/z/","/ʃ/","/s/"]},
-  {word:"chair", phon:"/tʃ/", opts:["/dʒ/","/tʃ/","/ʃ/"]},
-  {word:"goose", phon:"/g/", opts:["/k/","/g/","/d/"]},
-  {word:"nose", phon:"/n/", opts:["/ŋ/","/m/","/n/"]}
-];
+/* 音标配对：由 44 音标表自动生成，干扰项取易混音 */
+const CONFUSE={
+  "ɪ":["iː","e"],"iː":["ɪ","e"],"e":["æ","ɪ"],"æ":["e","ʌ"],"ʌ":["ɑː","æ"],"ɑː":["ɔː","ʌ"],"ɔː":["ɒ","ɑː"],"ɒ":["ɔː","ʌ"],
+  "ʊ":["uː","ɒ"],"uː":["ʊ","ɔː"],"ɜː":["ə","ɑː"],"ə":["ɜː","ɪ"],"eɪ":["aɪ","e"],"aɪ":["eɪ","ɔɪ"],"ɔɪ":["aɪ","eɪ"],
+  "aʊ":["əʊ","aɪ"],"əʊ":["aʊ","ɔː"],"ɪə":["eə","ʊə"],"eə":["ɪə","æ"],"ʊə":["ɪə","əʊ"],
+  "p":["b","t"],"b":["p","d"],"t":["d","p"],"d":["t","b"],"k":["g","t"],"g":["k","d"],
+  "f":["v","p"],"v":["f","z"],"θ":["s","ð"],"ð":["z","θ"],"s":["ʃ","z"],"z":["ʒ","s"],"ʃ":["s","tʃ"],"ʒ":["ʃ","z"],
+  "tʃ":["ʃ","dʒ"],"dʒ":["tʃ","ʒ"],"m":["n","ŋ"],"n":["ŋ","m"],"ŋ":["n","m"],"h":["f","l"],
+  "l":["r","n"],"r":["l","w"],"w":["v","r"],"j":["w","iː"]
+};
+/* 每个音标的代表例词（目标音清晰可辨，元音取包含该音的常见词） */
+const REP={ "ɪ":"ship","ʊ":"book","ʌ":"cup","ɒ":"hot","ə":"about","e":"bed","æ":"cat",
+  "iː":"sheep","uː":"food","ɑː":"father","ɔː":"door","ɜː":"bird",
+  "ɪə":"here","ʊə":"tour","eɪ":"make","aɪ":"like","ɔɪ":"boy","aʊ":"house","əʊ":"go","eə":"where",
+  "p":"pen","t":"tea","tʃ":"chair","k":"cat","f":"fish","θ":"think","s":"sun","ʃ":"ship",
+  "b":"bed","d":"dog","dʒ":"jump","g":"go","v":"van","ð":"this","z":"zoo","ʒ":"vision",
+  "m":"map","n":"nose","ŋ":"sing","h":"hat","l":"leg","r":"red","w":"we","j":"yes" };
+const MATCH=ALL_PHON.map(p=>{
+  const sym=p.sym, cands=CONFUSE[sym]||["e","p"];
+  return {word:REP[sym]||plainWord(p.ex[0][0]), sym:sym,
+          tip:"例词中的 /"+sym+"/ 音",
+          cat:GROUPS.findIndex(g=>g.items.includes(p))<=2?"v":"c",
+          opts:["/"+sym+"/","/"+cands[0]+"/","/"+cands[1]+"/"]};
+});
 
-/* ================= TTS：配音坊 edge-tts 优先，本地 speechSynthesis 回退 ================= */
+/* ================= TTS：配音坊 edge-tts 优先，本地回退 ================= */
 const TTS_BASE="https://aalts-tts-studio.app.workbuddy.host";
 const SHARE="XMLV46MOHT";
-const VOICE="edge:en-GB-RyanNeural";
+const VOICES={m:"edge:en-GB-RyanNeural", f:"edge:en-GB-SoniaNeural"};
+let voiceGender="m";
 const audioCache=new Map();
-let usingCloud=null;
-let curAudio=null;
+let usingCloud=null, curAudio=null;
 
+function $(id){ return document.getElementById(id); }
 function setSrcTip(){
-  const el=$("srcTip");
-  if(usingCloud===true) el.innerHTML='<span class="dot"></span>发音引擎：Edge 在线神经语音（Ryan）· 跨浏览器一致';
+  const el=$("srcTip"); const who=voiceGender==="m"?"Ryan":"Sonia";
+  if(usingCloud===true) el.innerHTML='<span class="dot"></span>发音引擎：Edge 在线神经语音（'+who+'）· 跨浏览器一致';
   else if(usingCloud===false) el.innerHTML='<span class="dot local"></span>发音引擎：本地浏览器语音（在线服务暂不可用，已自动回退）';
   else el.innerHTML='<span class="dot local"></span>发音引擎检测中…';
 }
-
+function cacheKey(text){ return voiceGender+"|"+text; }
 function stopAudio(){ if(curAudio){ try{curAudio.pause();}catch(e){} curAudio=null; } if("speechSynthesis" in window) speechSynthesis.cancel(); }
 
-function getCloudAudio(text){
-  if(audioCache.has(text)) return Promise.resolve(audioCache.get(text));
-  const q=new URLSearchParams({sharecode:SHARE,text:text,voice:VOICE,rate:"0.85"});
+function getCloudAudio(text,rate){
+  rate=rate||"0.85";
+  const key=cacheKey(text)+"@"+rate;
+  if(audioCache.has(key)) return Promise.resolve(audioCache.get(key));
+  const q=new URLSearchParams({sharecode:SHARE,text:text,voice:VOICES[voiceGender],rate:String(rate)});
   return fetch(TTS_BASE+"/tts?"+q.toString(),{cache:"force-cache"})
     .then(r=>{ if(!r.ok) throw new Error("tts "+r.status); return r.blob(); })
-    .then(blob=>{ const url=URL.createObjectURL(blob); audioCache.set(text,url); usingCloud=true; setSrcTip(); return url; });
+    .then(blob=>{ const url=URL.createObjectURL(blob); audioCache.set(key,url); usingCloud=true; setSrcTip(); return url; });
 }
-
-function localSpeak(text){
+function localSpeak(text,rate){
   usingCloud=false; setSrcTip();
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Microsoft Edge 打开。"); return; }
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(text);
-  u.lang="en-GB"; u.rate=0.85;
+  u.lang="en-GB"; u.rate=rate?parseFloat(rate):0.85;
   const vs=speechSynthesis.getVoices();
   const v=vs.find(x=>/en[-_]GB/i.test(x.lang))||vs.find(x=>/en/i.test(x.lang));
   if(v) u.voice=v;
   speechSynthesis.speak(u);
 }
-
-function speak(text,btn){
+function speak(text,btn,rate){
+  rate=rate||"0.85";
   stopAudio();
   document.querySelectorAll(".phon.playing").forEach(e=>e.classList.remove("playing"));
   if(btn) btn.classList.add("playing");
   const done=()=>{ if(btn) btn.classList.remove("playing"); };
-  getCloudAudio(text)
-    .then(url=>{ const a=new Audio(url); curAudio=a; a.onended=done; a.onerror=()=>{done();localSpeak(text);}; a.play().catch(()=>{done();localSpeak(text);}); })
-    .catch(()=>{ done(); localSpeak(text); });
+  getCloudAudio(text,rate)
+    .then(url=>{ const a=new Audio(url); curAudio=a; a.onended=done; a.onerror=()=>{done();localSpeak(text,rate);}; a.play().catch(()=>{done();localSpeak(text,rate);}); })
+    .catch(()=>{ done(); localSpeak(text,rate); });
 }
 if("speechSynthesis" in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices(); }
 
+/* 音色切换 */
+document.querySelectorAll("#voiceSeg button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("#voiceSeg button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    voiceGender=b.dataset.v;
+    audioCache.clear(); stopAudio(); setSrcTip();
+  };
+});
+
 /* ================= 渲染音标表 ================= */
-function renderPhon(grid,list){
-  const box=$(grid); box.innerHTML="";
-  list.forEach(p=>{
-    const el=document.createElement("div"); el.className="phon";
-    el.innerHTML=`<div class="sym">${p.sym}</div><div class="ex"><b>${p.word}</b> · ${p.mean}</div>`;
-    el.onclick=()=>speak(p.word,el);
-    box.appendChild(el);
+function hlWord(w){ return w.replace(/[A-Z]+/g,m=>'<span class="hl">'+m+'</span>').replace(/\(([^)]*)\)/g,''); }
+function plainWord(w){ return w.replace(/[A-Z()]/g,c=>c==='('||c===')'?'':c.toLowerCase()); }
+function renderGroups(){
+  const root=$("phonGroups"); root.innerHTML="";
+  GROUPS.forEach(g=>{
+    const card=document.createElement("div"); card.className="card";
+    card.innerHTML='<h2 class="sec"><span style="color:'+g.color+'">●</span> '+g.name+'</h2>'+
+      '<p class="muted">'+g.items.length+' 个音标 · 点击卡片听例词发音</p>';
+    const grid=document.createElement("div"); grid.className="phon-grid";
+    g.items.forEach(p=>{
+      const el=document.createElement("div"); el.className="phon";
+      let exHtml="";
+      p.ex.forEach(e=>{ exHtml+='<div class="ex" title="'+e[1]+'">'+hlWord(e[0])+' <span style="color:#9a9c90">'+e[1]+'</span></div>'; });
+      el.innerHTML='<div class="sym">/'+p.sym+'/</div>'+exHtml;
+      el.title="点击听第一个例词发音";
+      el.onclick=()=>speak(plainWord(p.ex[0][0]),el);
+      grid.appendChild(el);
+    });
+    card.appendChild(grid); root.appendChild(card);
   });
 }
-renderPhon("vowelGrid",VOWELS);
-renderPhon("consGrid",CONS);
+renderGroups();
 
 /* ================= tab 切换 ================= */
 document.querySelectorAll(".tab-btn").forEach(b=>{
@@ -286,7 +506,7 @@ document.querySelectorAll(".tab-btn").forEach(b=>{
 });
 
 /* ================= 统计（localStorage 持久化） ================= */
-const SKEY="cl_phonetic_stats_v1";
+const SKEY="cl_phonetic_stats_v2";
 let played=0, right=0;
 try{ const s=JSON.parse(localStorage.getItem(SKEY)||"null"); if(s&&typeof s.played==="number"){played=s.played;right=s.right;} }catch(e){}
 function saveStats(){ try{ localStorage.setItem(SKEY,JSON.stringify({played,right})); }catch(e){} }
@@ -301,68 +521,137 @@ function resetStats(){
 }
 renderStats();
 
-/* ================= 洗牌工具 ================= */
+/* ================= 洗牌 & 通用练习引擎 ================= */
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-
-/* ================= 听音辨词 ================= */
-let listenOrder=shuffle(LISTEN), li=0, listenAnswered=false;
-function playListen(){ speak(listenOrder[li].word); }
 function setProgress(which,idx,total){
   $(which+"Count").textContent="第 "+(idx+1)+" / "+total+" 题";
   $(which+"Bar").style.width=((idx+1)/total*100)+"%";
 }
-function renderListenOpts(){
-  const q=listenOrder[li]; const box=$("listenOpts"); box.innerHTML="";
-  $("listenWord").textContent="？"; $("listenWord").classList.remove("reveal");
-  $("listenFb").textContent=""; $("listenFb").className="feedback";
-  listenAnswered=false; setProgress("listen",li,listenOrder.length);
+
+/* 题库配置：listen=听音辨词(选词)，match=音标配对(选音标) */
+const QUIZ={
+  listen:{pool:LISTEN, answerKey:"word", cat:"all", num:10, auto:false, order:[], i:0, answered:false,
+          wrongKey:"cl_phon_wrong_listen", id:"listen"},
+  match: {pool:MATCH,  answerKey:"sym",  cat:"all", num:10, auto:false, order:[], i:0, answered:false,
+          wrongKey:"cl_phon_wrong_match",  id:"match"}
+};
+function answerOf(kind,q){ return kind==="listen"? q.word : "/"+q.sym+"/"; }
+function loadWrong(kind){ try{ return JSON.parse(localStorage.getItem(QUIZ[kind].wrongKey)||"[]"); }catch(e){ return []; } }
+function saveWrong(kind,arr){ try{ localStorage.setItem(QUIZ[kind].wrongKey,JSON.stringify(arr)); }catch(e){} }
+function addWrong(kind,q){
+  const arr=loadWrong(kind); const key=kind==="listen"?q.word:q.sym;
+  if(!arr.some(x=>(kind==="listen"?x.word:x.sym)===key)) arr.push(q);
+  saveWrong(kind,arr); updateWrongBtn(kind);
+}
+function updateWrongBtn(kind){
+  const n=loadWrong(kind).length; const btn=$(kind+"Wrong");
+  btn.textContent="📕 错题重练"+(n?" ("+n+")":"");
+  btn.classList.toggle("on", n>0 && QUIZ[kind].wrongMode===true);
+}
+function buildOrder(kind, useWrong){
+  const cfg=QUIZ[kind];
+  let pool = useWrong ? loadWrong(kind) : cfg.pool;
+  if(!useWrong && cfg.cat!=="all") pool=pool.filter(q=>q.cat===cfg.cat);
+  let arr=shuffle(pool);
+  if(!useWrong && cfg.num>0) arr=arr.slice(0,cfg.num);
+  cfg.order=arr; cfg.i=0; cfg.wrongMode=!!useWrong;
+  renderQ(kind);
+}
+function renderQ(kind){
+  const cfg=QUIZ[kind], q=cfg.order[cfg.i]; const pre=kind;
+  if(!q){ $(pre+"Opts").innerHTML=""; $(pre+"Count").textContent="暂无题目"; return; }
+  const box=$(pre+"Opts"); box.innerHTML="";
+  $(pre+"Word").textContent="？"; $(pre+"Word").classList.remove("reveal");
+  $(pre+"Fb").textContent=""; $(pre+"Fb").className="feedback";
+  $(pre+"Detail").innerHTML="";
+  cfg.answered=false; setProgress(pre,cfg.i,cfg.order.length);
   shuffle(q.opts).forEach(o=>{
     const el=document.createElement("div"); el.className="opt"; el.textContent=o;
-    el.onclick=()=>judgeListen(el,o,q);
+    el.onclick=()=>judgeQ(kind,el,o,q);
     box.appendChild(el);
   });
+  if(cfg.auto) setTimeout(()=>speak(q.word), 250);
 }
-function judgeListen(el,chosen,q){
-  if(listenAnswered) return; listenAnswered=true;
-  const ans=q.word;
-  [...$("listenOpts").children].forEach(c=>c.classList.add("done"));
-  $("listenWord").textContent=ans+"  "+q.phon; $("listenWord").classList.add("reveal");
-  if(chosen===ans){ el.classList.add("correct"); $("listenFb").textContent="✅ 答对了！"+ans+" /"+q.phon.slice(1,-1)+"/"; $("listenFb").className="feedback ok"; bump(true); }
-  else{ el.classList.add("wrong"); [...$("listenOpts").children].find(c=>c.textContent===ans).classList.add("correct"); $("listenFb").textContent="❌ 正确答案是 "+ans; $("listenFb").className="feedback no"; bump(false); }
+function judgeQ(kind,el,chosen,q){
+  const cfg=QUIZ[kind]; if(cfg.answered) return; cfg.answered=true;
+  const ans=answerOf(kind,q), pre=kind;
+  [...$(pre+"Opts").children].forEach(c=>c.classList.add("done"));
+  if(kind==="listen"){ $(pre+"Word").textContent=q.word+"  "+q.phon; }
+  else{ $(pre+"Word").textContent=q.word+"  /"+q.sym+"/"; }
+  $(pre+"Word").classList.add("reveal");
+  const correctEl=[...$(pre+"Opts").children].find(c=>c.textContent===ans);
+  if(chosen===ans){
+    el.classList.add("correct"); $(pre+"Fb").textContent="✅ 答对了！"; $(pre+"Fb").className="feedback ok"; bump(true);
+  }else{
+    el.classList.add("wrong"); if(correctEl) correctEl.classList.add("correct");
+    $(pre+"Fb").textContent="❌ 正确答案是 "+ans; $(pre+"Fb").className="feedback no"; bump(false); addWrong(kind,q);
+  }
+  showDetail(kind,q);
+  if(cfg.auto) setTimeout(()=>nextQ(kind), 1800);
 }
-function nextListen(){ li=(li+1)%listenOrder.length; renderListenOpts(); }
-function reshuffle(which){
-  if(which==="listen"){ listenOrder=shuffle(LISTEN); li=0; renderListenOpts(); }
-  else{ matchOrder=shuffle(MATCH); mi=0; renderMatchOpts(); }
+function showDetail(kind,q){
+  const pre=kind;
+  if(kind==="listen"){
+    $(pre+"Detail").innerHTML='<div class="detail-box">🔊 <b>'+q.word+'</b> '+q.phon+' · '+q.mean+
+      (q.tip?' ｜ 辨析：<b>'+q.tip+'</b>':'')+'</div>';
+  }else{
+    $(pre+"Detail").innerHTML='<div class="detail-box">🎯 <b>'+q.word+'</b>（'+q.mean+'）中的目标音是 <b>/'+q.sym+'/</b> · '+q.tip+'</div>';
+  }
 }
-renderListenOpts();
+function revealAnswer(kind){
+  const cfg=QUIZ[kind]; if(cfg.answered) return; cfg.answered=true;
+  const q=cfg.order[cfg.i], pre=kind, ans=answerOf(kind,q);
+  [...$(pre+"Opts").children].forEach(c=>c.classList.add("done"));
+  const correctEl=[...$(pre+"Opts").children].find(c=>c.textContent===ans);
+  if(correctEl) correctEl.classList.add("correct");
+  if(kind==="listen"){ $(pre+"Word").textContent=q.word+"  "+q.phon; }
+  else{ $(pre+"Word").textContent=q.word+"  /"+q.sym+"/"; }
+  $(pre+"Word").classList.add("reveal");
+  $(pre+"Fb").textContent="👁 教师揭晓："+ans+"（不计入统计）"; $(pre+"Fb").className="feedback";
+  showDetail(kind,q);
+}
+function nextQ(kind){ const cfg=QUIZ[kind]; cfg.i=(cfg.i+1)%cfg.order.length; renderQ(kind); }
+function playListen(){ const q=QUIZ.listen.order[QUIZ.listen.i]; if(q) speak(q.word); }
+function playListenSlow(){ const q=QUIZ.listen.order[QUIZ.listen.i]; if(q) speak(q.word,null,"0.55"); }
+function playMatch(){ const q=QUIZ.match.order[QUIZ.match.i]; if(q) speak(q.word); }
+function nextListen(){ nextQ("listen"); }
+function nextMatch(){ nextQ("match"); }
+function reshuffle(kind){ buildOrder(kind, QUIZ[kind].wrongMode); }
+function answerWrong(kind){
+  const n=loadWrong(kind).length;
+  if(!n){ alert("还没有错题。答错的题会自动收进这里，方便集中重练。"); return; }
+  buildOrder(kind,true);
+}
 
-/* ================= 音标配对 ================= */
-let matchOrder=shuffle(MATCH), mi=0, matchAnswered=false;
-function playMatch(){ speak(matchOrder[mi].word); }
-function renderMatchOpts(){
-  const q=matchOrder[mi]; const box=$("matchOpts"); box.innerHTML="";
-  $("matchWord").textContent="？"; $("matchWord").classList.remove("reveal");
-  $("matchFb").textContent=""; $("matchFb").className="feedback";
-  matchAnswered=false; setProgress("match",mi,matchOrder.length);
-  shuffle(q.opts).forEach(o=>{
-    const el=document.createElement("div"); el.className="opt"; el.textContent=o;
-    el.onclick=()=>judgeMatch(el,o,q);
-    box.appendChild(el);
+/* 教学工具条事件绑定 */
+function bindToolbar(kind){
+  const pre=kind, cfg=QUIZ[kind];
+  document.querySelectorAll("#"+pre+"Cat button").forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll("#"+pre+"Cat button").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on"); cfg.cat=b.dataset.c; buildOrder(kind,false);
+    };
   });
+  document.querySelectorAll("#"+pre+"Num button").forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll("#"+pre+"Num button").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on"); cfg.num=parseInt(b.dataset.n,10); buildOrder(kind,false);
+    };
+  });
+  $(pre+"Auto").onchange=e=>{ cfg.auto=e.target.checked; };
+  updateWrongBtn(kind);
 }
-function judgeMatch(el,chosen,q){
-  if(matchAnswered) return; matchAnswered=true;
-  const ans=q.phon;
-  [...$("matchOpts").children].forEach(c=>c.classList.add("done"));
-  $("matchWord").textContent=q.word+"  "+ans; $("matchWord").classList.add("reveal");
-  if(chosen===ans){ el.classList.add("correct"); $("matchFb").textContent="✅ 答对了！"+q.word+" "+ans; $("matchFb").className="feedback ok"; bump(true); }
-  else{ el.classList.add("wrong"); [...$("matchOpts").children].find(c=>c.textContent===ans).classList.add("correct"); $("matchFb").textContent="❌ 正确答案是 "+ans; $("matchFb").className="feedback no"; bump(false); }
+/* 投影大字：切换样式 + 全屏 */
+function toggleBig(kind){
+  const box=$(kind+"Box"); box.classList.toggle("bigmode");
+  if(box.classList.contains("bigmode")){
+    if(box.requestFullscreen) box.requestFullscreen().catch(()=>{});
+  }else if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); }
 }
-function nextMatch(){ mi=(mi+1)%matchOrder.length; renderMatchOpts(); }
-renderMatchOpts();
-
-function $(id){ return document.getElementById(id); }
+bindToolbar("listen");
+bindToolbar("match");
+buildOrder("listen",false);
+buildOrder("match",false);
 setSrcTip();
 </script>
 </body>
