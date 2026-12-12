@@ -61,7 +61,9 @@
   .a-tts{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;margin-left:6px}
   .ai-q{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px}
   .ai-q .qt{font-weight:700;margin-bottom:6px}
-  .passage-title{margin:14px 0 6px;font-size:16px;font-weight:700;color:var(--ink,#1f2937)}
+  .passage-head{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
+  .passage-head .a-tts{margin-left:0}
+  .passage-title{margin:0;font-size:16px;font-weight:700;color:var(--ink,#1f2937)}
   .quiz-group-title{margin:18px 0 4px;font-size:15px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px}
   .passage-block{margin-bottom:24px}
   .passage-block:last-child{margin-bottom:0}
@@ -235,7 +237,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.71</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.72</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -584,11 +586,12 @@ function appendPassageBlock(pi){
   const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
   const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
   const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
-  const words=(p.words&&p.words.length)?`<div class="bank-words"><span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
+  const head=`<div class="passage-head"><button class="a-tts" data-passage="${pi}" title="朗读本篇文章与题目">🔊 朗读本篇</button>${title}</div>`;
+  const words=(p.words&&p.words.length)?`<div class="bank-words"><button class="a-tts" data-bank="${pi}" title="朗读备选词库">🔊</button> <span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
   const secLabel=pl.label?`<div class="slot-sec-title">${esc(pl.label)}</div>`:"";
   const block=document.createElement("div");
   block.className="passage-block"; block.dataset.pi=pi;
-  block.innerHTML=`<div class="passage">${secLabel}${title}${paras}${words}</div>
+  block.innerHTML=`<div class="passage">${secLabel}${head}${paras}${words}</div>
     <div class="quiz-slot" id="quizSlot-${pi}"></div>`;
   body.appendChild(block);
   const lv=curLevel();
@@ -753,9 +756,15 @@ function parseBankWords(raw){
   const arr=Array.isArray(raw)?raw:(raw==null?[]:[raw]);
   const out=[]; const seen=new Set();
   for(const item of arr){
-    String(item).split(/[,，、;；/]/).forEach(part=>{
-      const w=part.trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"").trim();
-      if(!w) return;
+    let parts;
+    if(item&&typeof item==="object"){
+      parts=[String(item.word||item.term||item.entry||item.text||"")];
+    }else{
+      parts=String(item).split(/[,，、;；/]/);
+    }
+    parts.forEach(part=>{
+      const w=String(part).trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"").trim();
+      if(!w||/^\[object/i.test(w)) return;
       const k=w.toLowerCase();
       if(!seen.has(k)){ seen.add(k); out.push(w); }
     });
@@ -784,6 +793,24 @@ function normalizeMatchCaps(text){
     if(m){ const body=lowerProper(m[2]); return body?`${m[1]}. ${body}`:""; }
     return lowerProper(line);
   }).filter(Boolean).join("\n");
+}
+
+/* 选词备选词兜底干扰词表（多词性，供 AI 给不足 15 个时补足到 15） */
+const BANK_FILLERS=["analyze","determine","establish","improve","observe","perform","promote","reduce","reveal","survive","maintain","pursue","register","suppress","advantage","behavior","circumstance","consequence","evidence","function","impact","instance","motivation","perspective","resource","tendency","welfare","dimension","adequate","arbitrary","complex","consistent","considerable","definite","evident","favorable","fragile","legitimate","moderate","precise","relevant","versatile","consequently","gradually","presumably","relatively","sufficiently","unexpectedly"];
+/* 补足备选词到 15：先请 AI 补一轮不同词性干扰词，仍不足再用内置词表兜底，排除已用词 */
+async function padBankWords(words,lv){
+  const seen=new Set(words.map(w=>String(w).toLowerCase()));
+  let out=words.slice();
+  if(out.length<15){
+    try{
+      const c=await callAI([{role:"system",content:`你是英语选词填空干扰词编辑。只输出 JSON 数组，返回与给定词不重复、词性多样的英文单词或固定搭配，用于作干扰项。`},{role:"user",content:`已有词：${out.join(", ")}。请再给 ${15-out.length} 个不同的干扰词，JSON 数组：`}],600);
+      const j=extractJson(c);
+      const extra=parseBankWords(j.words||j);
+      extra.forEach(w=>{ const k=String(w).toLowerCase(); if(k&&!seen.has(k)&&out.length<15){ seen.add(k); out.push(w); } });
+    }catch(e){ /* AI 补词失败则走内置兜底 */ }
+  }
+  for(const w of BANK_FILLERS){ if(out.length>=15) break; const k=w.toLowerCase(); if(!seen.has(k)){ seen.add(k); out.push(w); } }
+  return out.slice(0,15);
 }
 
 /* 选词填空：短文挖 10 空 + 15 个备选词（10 正确 + 5 干扰，字母序） */
@@ -832,7 +859,7 @@ async function genBanked(lv,topic){
     const c2=String(again||"").trim().replace(/```/g,"").trim();
     if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
   }
-  words=words.slice(0,15);
+  words=await padBankWords(words,lv);
   return {title:"",text,words};
 }
 
@@ -1062,9 +1089,8 @@ function renderQuizSlot(pi){
       const sel=document.createElement("select");
       sel.className="bank-select inline-bank"; sel.dataset.aq=qi;
       sel.innerHTML=`<option value="-1" selected>__</option>`+words.map((w,oi)=>`<option value="${oi}">${optLetter(oi)}. ${esc(w)}</option>`).join("");
-      const tts=document.createElement("button"); tts.className="a-tts"; tts.dataset.quiz=qi; tts.textContent="🔊";
       const ans=document.createElement("span"); ans.className="bank-ans"; ans.hidden=true;
-      wrap.appendChild(no); wrap.appendChild(sel); wrap.appendChild(tts); wrap.appendChild(ans);
+      wrap.appendChild(no); wrap.appendChild(sel); wrap.appendChild(ans);
       anchor.replaceWith(wrap);
     }else{
       slot.appendChild(buildQuestionEl(q,qi+1));
@@ -1731,6 +1757,8 @@ function speakOne(text,lang,role,onend){
 function startQueue(){
   if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; return; }
   const it=speakQueue[speakIdx];
+  // 空文本项仅作停顿占位（选词下划线空位不朗读，按停顿等待）
+  if(!it.text){ speakIdx++; if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); } return; }
   speakOne(it.text,it.lang,it.role,()=>{
     speakIdx++;
     if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
@@ -1743,6 +1771,46 @@ function speakText(text,lang,role){
   stopSpeech();
   activeKey="t:"+text;
   enqueueSpeak(text,lang,{role:role||"男声"});
+  scheduleStart();
+}
+/* 正文入队：选词篇按下划线切段，空位不朗读、按 3 秒停顿等待 */
+function enqueueArticleText(text,lang,isBanked){
+  const lines=String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  lines.forEach(line=>{
+    if(!isBanked){ enqueueSpeak(line,lang,{pauseAfter:800}); return; }
+    const parts=line.split(/_{3,}/);
+    parts.forEach((seg,idx)=>{
+      const segT=seg.trim();
+      if(segT) enqueueSpeak(segT,lang,{pauseAfter:400});
+      if(idx<parts.length-1) enqueueSpeak("",lang,{pauseAfter:3000});
+    });
+  });
+}
+/* 本篇总喇叭：朗读该篇正文（选词空位停顿）+ 本篇题目 */
+function readPassage(pi){
+  const p=passages[pi]; if(!p||!p.text) return;
+  const lv=curLevel();
+  const pl=plan[pi]||{};
+  const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
+  stopSpeech(); activeKey="p:"+pi;
+  enqueueArticleText(p.text,lv.qLang,isBanked);
+  aiQuiz.forEach((q,qi)=>{
+    if((q.pi||0)!==pi) return;
+    if(q.type==="banked"){
+      // 选词题干按下划线切段、空位停顿；选项（词库）由词库喇叭单独朗读，避免重复
+      enqueueArticleText(q.q,lv.qLang,true);
+      return;
+    }
+    enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
+    q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.qLang,{pauseAfter:1000}));
+  });
+  scheduleStart();
+}
+/* 词库总喇叭：朗读本篇全部备选词（字母 + 单词） */
+function readBank(pi){
+  const p=passages[pi]; if(!p||!p.words||!p.words.length) return;
+  stopSpeech(); activeKey="b:"+pi;
+  p.words.forEach((w,oi)=>enqueueSpeak(`${optLetter(oi)}. ${w}`,"en",{pauseAfter:700}));
   scheduleStart();
 }
 /* 连续朗读：词汇 / 长难句 / 对照，按顺序逐条播放 */
@@ -1831,11 +1899,15 @@ document.addEventListener("click",e=>{
   const vi=e.target.closest("[data-vocab]");
   const ai=e.target.closest("[data-ai]");
   const qb=e.target.closest("[data-quiz]");
+  const pb=e.target.closest("[data-passage]");
+  const bb=e.target.closest("[data-bank]");
   const b=e.target.closest("[data-tts]");
   let key=null, fn=null;
   if(vi){ key="v:"+vi.dataset.vocab; fn=()=>readOneVocab(+vi.dataset.vocab); }
   else if(ai){ key="a:"+ai.dataset.ai; fn=()=>readOneAnalysis(+ai.dataset.ai); }
   else if(qb){ key="q:"+qb.dataset.quiz; fn=()=>readOneQuiz(+qb.dataset.quiz); }
+  else if(pb){ key="p:"+pb.dataset.passage; fn=()=>readPassage(+pb.dataset.passage); }
+  else if(bb){ key="b:"+bb.dataset.bank; fn=()=>readBank(+bb.dataset.bank); }
   else if(b){ key="t:"+b.dataset.tts; fn=()=>speakText(b.dataset.tts,b.dataset.lang); }
   else return;
   e.stopPropagation();
@@ -1859,6 +1931,11 @@ function loadDocFile(f){
   ["dragover","drop"].forEach(ev=>art.addEventListener(ev,e=>e.preventDefault()));
   art.addEventListener("drop",e=>{ const f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) loadDocFile(f); });
   art.addEventListener("input",updateLevelTitle);
+})();
+/* 语速滑竿：绑定 input 事件（原先未绑定导致滑竿失效） */
+(function bindRate(){
+  const r=$("speakRate"); if(!r) return;
+  r.addEventListener("input",onRateChange);
 })();
 
 $("article").placeholder=INTRO_NOTE;
