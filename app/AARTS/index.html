@@ -237,7 +237,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.72</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.73</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -595,7 +595,8 @@ function appendPassageBlock(pi){
     <div class="quiz-slot" id="quizSlot-${pi}"></div>`;
   body.appendChild(block);
   const lv=curLevel();
-  $("passageCount").textContent="全文"+lv.unit+"数："+wordCount(normalizedArticle)+"（建议 "+lv.range+"）";
+  const rangeHint=pl.type==="matching"?"长篇文章：四级约 1000 词，六级约 1200 词（12–15 段）":pl.type==="banked"?"选词短文：四级 200–250 词，六级 250–300 词":lv.range;
+  $("passageCount").textContent="全文"+lv.unit+"数："+wordCount(normalizedArticle)+"（建议 "+rangeHint+"）";
 }
 function updateLevelTitle(){
   const lv=curLevel();
@@ -782,7 +783,7 @@ function lowerProper(s){
   const upperWords=words.filter(w=>/^[A-Z][A-Z']+/.test(w.replace(/[^A-Za-z']/g,""))).length;
   const wordRatio=words.length? upperWords/words.length:0;
   const leadCaps=/^([A-Z][A-Z']{2,})(\s+[A-Z][A-Z']{2,})+/.test(s);
-  if(letters.length && (charRatio>0.28 || wordRatio>0.3 || leadCaps)){
+  if(letters.length && (charRatio>0.18 || wordRatio>0.25 || upperWords>=2 || leadCaps)){
     s=s.toLowerCase().replace(/(^|[.!?]\s+)([a-z])/g,(_,p,c)=>p+c.toUpperCase());
   }
   return s;
@@ -867,7 +868,7 @@ async function genBanked(lv,topic){
 async function genMatching(lv,topic){
   const is6=lv.id==="cet6";
   const range=is6?"约 1200 词":"约 1000 词";
-  const maxW=is6?1500:1300;
+  const maxW=is6?1400:1200;
   const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行、约 80–120 词，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。正文按正常英文大小写书写，除句首和专有名词外不要大写，严禁把整段全部写成大写字母。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
   let cleaned="", tries=0;
   try{
@@ -875,11 +876,22 @@ async function genMatching(lv,topic){
       tries++;
       const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
       cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
-      if(wordCount(cleaned)>maxW){
+      let comp=0;
+      while(cleaned&&wordCount(cleaned)>maxW&&comp<2){
+        comp++;
         const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`压缩到 ${range}，保留 12–15 个标号段落、每段简短，保持原意：\n${cleaned}`}],1600,{forceJson:false});
-        const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) cleaned=normalizeMatchCaps(c2);
+        const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2){ const t2=normalizeMatchCaps(c2); if(matchingLabels(t2).length>=6) cleaned=t2; }
       }
       if(matchingLabels(cleaned).length>=6) break;
+    }
+    // 过短扩写兜底：补足到真题篇幅（四级约 1000 词、六级约 1200 词），保留各段标号与要点
+    const minW=is6?1000:800;
+    let ext=0;
+    while(cleaned&&wordCount(cleaned)<minW&&ext<2){
+      ext++;
+      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`在保持原意、各段信息点与 A./B./C. 标号不变的前提下，把文章扩写到 ${range}，每段补充具体细节、例子与衔接论述；不要合并段落、不要改动标号：\n${cleaned}`}],1800,{forceJson:false});
+      const c2=String(again||"").trim().replace(/```/g,"").trim();
+      if(c2){ const t2=normalizeMatchCaps(c2); if(matchingLabels(t2).length>=6) cleaned=t2; }
     }
     return {title:"",text:cleaned};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
@@ -896,7 +908,7 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     const ask=`${QTYPE_META[d.type].label} ${target} 道（必须输出恰好 ${target} 道独立题目，每题对应一个空/一个段落，不得合并、不得少于目标数量）`;
     const bankNote=passage.words&&passage.words.length
       ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库全量词，ans 为正确词下标（0 起）；每题只对应文中一个空，题干只保留一个 ___，不得一句两空；题目按空位在短文中出现的先后顺序排列。`
-      : (d.type==="matching" ? "本篇为段落匹配，题干为对应某段落的陈述性信息/观点句（不要写成疑问句），options 必须覆盖原文全部段落标号（A、B、C……直到最后一段），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。" : "");
+      : (d.type==="matching" ? "本篇为段落匹配。材料含若干标号段落（A、B、C……直到最后一段）。请出对应题数的陈述句：① 每题对应材料中某一段，题干用同义替换/改写/概括表达，不要照抄原句；② 题目排列顺序必须打乱，**严禁按段落 A→B→C 的先后顺序出题**，题目先后与段落行文顺序无关；③ 允许同一段被多道题匹配（一段多配），也允许个别段落不被任何题匹配（漏配）；④ options 必须覆盖材料全部段落标号（A 到最后一段），ans 为该题匹配段落在 options 中的下标（0 起）；题干写成陈述性信息/观点句，不要写成疑问句。" : "");
     // 选词题题干必须保留 ___ 空位；无空位的题目视为无效剔除
     const valid=q=>!(q.type==="banked"&&!/_{3,}/.test(q.q||""));
     let got=[]; let round=0;
@@ -931,6 +943,15 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     // 仔细阅读 / 判断：打乱选项顺序，使正确答案位置分散（选词词库与匹配标号不参与洗牌）
     if((q.type==="careful"||q.type==="tf")&&q.options.length>=2) shuffleOptions(q);
   });
+  /* 段落匹配：题目显示顺序确定性打乱，使题序与段落行文顺序解耦（每题保留各自正确段落，不改动答案） */
+  const mIdx=all.map((q,i)=>q.type==="matching"?i:-1).filter(i=>i>-1);
+  if(mIdx.length>1){
+    let seed=0; for(const ch of passage.text||"") seed=(seed+ch.charCodeAt(0))|0; seed=seed||1;
+    const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+    const mQs=mIdx.map(i=>all[i]);
+    for(let i=mQs.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [mQs[i],mQs[j]]=[mQs[j],mQs[i]]; }
+    mIdx.forEach((idx,k)=>{ all[idx]=mQs[k]; });
+  }
   return all;
 }
 
