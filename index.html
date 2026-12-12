@@ -325,8 +325,12 @@
       </div>
     </div>
     <div id="aiPickStage" style="display:none">
-      <label class="opt"><input type="radio" name="aiEngine" value="siliconflow"> 硅基流动 · GLM-4-9B（免费档）</label>
-      <label class="opt"><input type="radio" name="aiEngine" value="zhipu"> 智谱 · glm-4-plus（稳妥备选）</label>
+      <div class="tip" style="margin-bottom:8px">硅基流动 / 智谱 各模型任选其一；标注「免费」的为当前账号免费档，「付费」为按量计费旗舰。</div>
+      <label class="opt"><input type="radio" name="aiEngine" value="sf-glm4-9b"> 硅基 · GLM-4-9B-0414（免费档 · 当前默认）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="sf-qwen25-7b"> 硅基 · Qwen2.5-7B-Instruct（免费档 · 备选）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="zp-glm4-flash250414"> 智谱 · GLM-4-Flash-250414（免费档 · 备选）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="zp-glm4-flash"> 智谱 · GLM-4-Flash（免费档 · 备选）</label>
+      <label class="opt"><input type="radio" name="aiEngine" value="zp-glm4-plus"> 智谱 · GLM-4-Plus（付费旗舰 · 按量计费，稳妥备选）</label>
       <div class="err" id="aiPickErr"></div>
       <div class="actions">
         <button class="btn btn-ghost" type="button" id="aiPickCancel">取消</button>
@@ -366,8 +370,16 @@
 
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
-  var SHORT={siliconflow:"硅基GLM",zhipu:"智谱GLM"};
-  function getEngine(){try{var v=localStorage.getItem(LS_ENGINE);return (v==="siliconflow"||v==="zhipu")?v:"siliconflow"}catch(e){return"siliconflow"}}
+  var ENGINES={
+    "sf-glm4-9b":{provider:"siliconflow",model:"THUDM/GLM-4-9B-0414",short:"硅基 GLM-4-9B"},
+    "sf-qwen25-7b":{provider:"siliconflow",model:"Qwen/Qwen2.5-7B-Instruct",short:"硅基 Qwen2.5-7B"},
+    "zp-glm4-flash250414":{provider:"zhipu",model:"glm-4-flash-250414",short:"智谱 GLM-4-Flash-250414"},
+    "zp-glm4-flash":{provider:"zhipu",model:"glm-4-flash",short:"智谱 GLM-4-Flash"},
+    "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus",short:"智谱 GLM-4-Plus(付费)"}
+  };
+  // 旧版二选一值映射到新组合键，避免老用户本地存储失效
+  var LEGACY={siliconflow:"sf-glm4-9b",zhipu:"zp-glm4-plus"};
+  function getEngine(){try{var v=localStorage.getItem(LS_ENGINE);v=LEGACY[v]||v;return ENGINES[v]?v:"sf-glm4-9b"}catch(e){return"sf-glm4-9b"}}
   function setEngine(v){try{localStorage.setItem(LS_ENGINE,v)}catch(e){}}
 
   var mask=document.getElementById("aiMask");
@@ -380,7 +392,7 @@
     var b=document.getElementById("aiSetupBtn");
     if(b){b.textContent="⚙ AI 模型管理";}
     var lbl=document.getElementById("curModelLabel");
-    if(lbl){lbl.textContent="当前大模型："+SHORT[getEngine()];}
+    if(lbl){lbl.textContent="当前大模型："+ENGINES[getEngine()].short;}
   }
 
   function open(){

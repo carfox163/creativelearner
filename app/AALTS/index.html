@@ -261,7 +261,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.68</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.69</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -1398,14 +1398,18 @@ function redoQuiz(){
 
 /* ================= AI 调用（经本站服务端代理，Key 不进前端） ================= */
 const AI_ENGINES={
-  siliconflow:{provider:"siliconflow", model:"THUDM/GLM-4-9B-0414"},
-  zhipu:{provider:"zhipu", model:"glm-4-plus"}
+  "sf-glm4-9b":{provider:"siliconflow", model:"THUDM/GLM-4-9B-0414"},
+  "sf-qwen25-7b":{provider:"siliconflow", model:"Qwen/Qwen2.5-7B-Instruct"},
+  "zp-glm4-flash250414":{provider:"zhipu", model:"glm-4-flash-250414"},
+  "zp-glm4-flash":{provider:"zhipu", model:"glm-4-flash"},
+  "zp-glm4-plus":{provider:"zhipu", model:"glm-4-plus"}
 };
 const LS_ENGINE="cl_ai_engine_v1";
+const ENGINE_LEGACY={siliconflow:"sf-glm4-9b",zhipu:"zp-glm4-plus"};
 function currentEngine(){
-  let k="siliconflow";
-  try{ k=localStorage.getItem(LS_ENGINE)||"siliconflow"; }catch(e){}
-  return AI_ENGINES[k]||AI_ENGINES.siliconflow;
+  let k="sf-glm4-9b";
+  try{ k=ENGINE_LEGACY[localStorage.getItem(LS_ENGINE)]||localStorage.getItem(LS_ENGINE)||"sf-glm4-9b"; }catch(e){}
+  return AI_ENGINES[k]||AI_ENGINES["sf-glm4-9b"];
 }
 function setStatus(msg,type){
   const el=$("aiStatus");
