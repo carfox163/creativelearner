@@ -305,6 +305,7 @@
       <li><b>研学资源目录：</b>集中检索课文、影视、听力、歌曲等语料与资料。</li>
     </ul>
     <p>此外，平台还有音标语音练习、词汇关系图谱、精读互动课件、写作翻译自评台、口语情景陪练、学习画像与成长档案、AI 备课助手、同伴互评量规、班级薄弱项看板、学习打卡徽章、影视歌曲互动、TTS 离线音频批量生成等十多项 AI 大模型支持下的交互式研学项目，正在 CreativeLearner 团队的努力下持续制作测试完善中，逐步补齐从“练”到“教”再到“管”的闭环。</p>
+    <p>因目前处于内测期，个人维护中受到模型算力、精力、服务器设备等的巨大限制，上线的工具仅做小范围体验使用，旨在初步收集反馈与测试效果，以更好地完善后续升级，并扩大使用规模范围。</p>
     <div class="about-logo"><img src="assets/creativelearner-farseer.png" alt="CreativeLearner &amp; FarSeer"></div>
   </section>
 
@@ -379,12 +380,12 @@
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
   var ENGINES={
-    "sf-glm4-9b":{provider:"siliconflow",model:"THUDM/GLM-4-9B-0414",short:"硅基 GLM-4-9B"},
-    "sf-qwen25-7b":{provider:"siliconflow",model:"Qwen/Qwen2.5-7B-Instruct",short:"硅基 Qwen2.5-7B"},
-    "zp-glm4-flash250414":{provider:"zhipu",model:"glm-4-flash-250414",short:"智谱 GLM-4-Flash-250414"},
-    "zp-glm4-flash":{provider:"zhipu",model:"glm-4-flash",short:"智谱 GLM-4-Flash"},
-    "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus",short:"智谱 GLM-4-Plus(付费)"},
-    "ark-doubao-lite":{provider:"volcengine",model:"doubao-seed-2-1-lite-260915",short:"豆包 2.1-lite(免费额度)"}
+    "sf-glm4-9b":{provider:"siliconflow",model:"THUDM/GLM-4-9B-0414",short:"硅基 GLM-4-9B",label:"硅基GLM"},
+    "sf-qwen25-7b":{provider:"siliconflow",model:"Qwen/Qwen2.5-7B-Instruct",short:"硅基 Qwen2.5-7B",label:"硅基Qwen"},
+    "zp-glm4-flash250414":{provider:"zhipu",model:"glm-4-flash-250414",short:"智谱 GLM-4-Flash-250414",label:"智谱GLM"},
+    "zp-glm4-flash":{provider:"zhipu",model:"glm-4-flash",short:"智谱 GLM-4-Flash",label:"智谱GLM"},
+    "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus",short:"智谱 GLM-4-Plus(付费)",label:"智谱GLM"},
+    "ark-doubao-lite":{provider:"volcengine",model:"doubao-seed-2-1-lite-260915",short:"豆包 2.1-lite(免费额度)",label:"火山豆包"}
   };
   // 旧版二选一值映射到新组合键，避免老用户本地存储失效
   var LEGACY={siliconflow:"sf-glm4-9b",zhipu:"zp-glm4-plus"};
@@ -401,7 +402,7 @@
     var b=document.getElementById("aiSetupBtn");
     if(b){b.textContent="⚙ AI 模型管理";}
     var lbl=document.getElementById("curModelLabel");
-    if(lbl){lbl.textContent="当前大模型："+ENGINES[getEngine()].short;}
+    if(lbl){lbl.textContent="当前大模型："+ENGINES[getEngine()].label;}
   }
 
   function open(){
