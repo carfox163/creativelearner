@@ -50,6 +50,8 @@
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
   .status.info{display:block;background:#e3f1f3;color:var(--brand-d);border:1px solid #c7e3e8}
+  .compare-group{margin:14px 0}
+  .compare-group-title{font-size:15px;font-weight:800;color:var(--brand-d);border-left:3px solid var(--brand);padding-left:8px;margin:0 0 8px}
   .pair{padding:12px 0;border-bottom:1px dashed var(--line)}
   .pair:last-child{border-bottom:0}
   .pair .en{font-size:16px;line-height:1.9;color:var(--ink)}
@@ -68,7 +70,8 @@
   .passage-block{margin-bottom:24px}
   .passage-block:last-child{margin-bottom:0}
   .quiz-slot{margin-top:14px}
-  .slot-sec-title{font-size:15px;font-weight:800;color:var(--brand-d);border-left:3px solid var(--brand);padding-left:8px;margin:2px 0 10px}
+  .slot-sec-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--brand-d);border-left:3px solid var(--brand);padding-left:8px;margin:2px 0 10px}
+  .slot-sec-title .a-tts{margin-left:0}
   .quiz-slot-title{font-size:14px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px;margin:6px 0 10px}
   .bank-words{margin-top:10px;padding:10px 12px;background:#fff7ef;border:1px dashed #f0d9b8;border-radius:10px;line-height:2}
   .bank-word{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:#fff;border:1px solid #f0d9b8;border-radius:8px;font-size:13px;font-weight:600}
@@ -237,7 +240,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.73</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.74</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -408,14 +411,14 @@ function renderQTypes(){
     const items=types.map(x=>{
       const type=x.type, meta=QTYPE_META[type], c=ensureCfg(type);
       const off=c.on?"":"disabled";
-      const passSel=`<label class="qt-mini">篇 <select class="qt-pass" data-t="${type}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.passages===n?"selected":""}>${n}</option>`).join("")}</select></label>`;
+      const passSel=`<label class="qt-mini"><select class="qt-pass" data-t="${type}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.passages===n?"selected":""}>${n}</option>`).join("")}</select> 篇</label>`;
       let perCtrl;
       if(x.fixedPer!=null){
         perCtrl=`<span class="qt-fixed">${x.fixedPer} 题/篇</span>`;
       }else if(meta.one){
         perCtrl=`<span class="qt-fixed">1 题/篇</span>`;
       }else{
-        perCtrl=`<label class="qt-mini">题/篇 <select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select></label>`;
+        perCtrl=`<label class="qt-mini"><select class="qt-per" data-t="${type}" ${off}>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}" ${c.per===n?"selected":""}>${n}</option>`).join("")}</select> 题/篇</label>`;
       }
       return `<label class="qtype-item ${meta.group}" title="${meta.desc}">
         <input type="checkbox" class="qt-on" value="${type}" ${c.on?"checked":""}>
@@ -586,9 +589,9 @@ function appendPassageBlock(pi){
   const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
   const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
   const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join("");
-  const head=`<div class="passage-head"><button class="a-tts" data-passage="${pi}" title="朗读本篇文章与题目">🔊 朗读本篇</button>${title}</div>`;
+  const head=`<div class="passage-head">${title}</div>`;
   const words=(p.words&&p.words.length)?`<div class="bank-words"><button class="a-tts" data-bank="${pi}" title="朗读备选词库">🔊</button> <span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
-  const secLabel=pl.label?`<div class="slot-sec-title">${esc(pl.label)}</div>`:"";
+  const secLabel=pl.label?`<div class="slot-sec-title"><button class="a-tts" data-passage="${pi}" title="朗读本篇文章与题目">🔊</button> ${esc(pl.label)}</div>`:"";
   const block=document.createElement("div");
   block.className="passage-block"; block.dataset.pi=pi;
   block.innerHTML=`<div class="passage">${secLabel}${head}${paras}${words}</div>
@@ -621,7 +624,7 @@ async function startReading(){
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
   $("submitBtn").disabled=true;
-  setStatus("材料生成中，请稍候…","info");
+  setStatus("CreativeLearner正在准备材料中，请稍候…","info");
   $("readingBody").innerHTML="";
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
@@ -912,15 +915,20 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     // 选词题题干必须保留 ___ 空位；无空位的题目视为无效剔除
     const valid=q=>!(q.type==="banked"&&!/_{3,}/.test(q.q||""));
     let got=[]; let round=0;
-    while(got.length<target && round<2){
+    while(got.length<target && round<3){
       round++;
-      const content=await callAI([
-        {role:"system",content:QUIZ_SYSTEM},
-        {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要 / 总结）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
-      ],1600);
-      const data=extractJson(content);
-      const fresh=sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))).filter(valid);
-      got=got.concat(fresh);
+      try{
+        const content=await callAI([
+          {role:"system",content:QUIZ_SYSTEM},
+          {role:"user",content:`阅读材料（第 ${pi+1} 篇，pi=${pi}）：\n${passage.text}\n\n难度：${lv.name}。请只为这一篇生成：${ask}。${bankNote}命题规则：${lv.brief}语言要求：${langRule}主观题（简答 / 摘要 / 总结）须在 ans 中给出参考答案、explain 列出评分要点；客观题 ans 为正确选项下标。`}
+        ],1600);
+        const data=extractJson(content);
+        const fresh=sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi,score:QTYPE_META[q.type]?QTYPE_META[q.type].score:1}))).filter(valid);
+        got=got.concat(fresh);
+      }catch(e){
+        // 单轮解析/网络失败：重试下一轮，不中断本篇；已得到的题目保留
+        if(round>=3) setStatus("⚠ 部分题目生成失败："+e.message,"err");
+      }
     }
     all=all.concat(got.slice(0,target));
   }
@@ -1008,19 +1016,29 @@ async function fetchReview(){
     setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err");
   }
 
-  // ③ 逐段对照阅读（英语：英文段+中译文；中文：原文段+通俗释义）
+  // ③ 逐段对照阅读（英语：英文段+中译文；中文：原文段+通俗释义）——按篇分组、逐篇对齐，避免跨篇错位缺译
   setStatus("CreativeLearner 正在准备复盘材料（3/3）：逐段对照阅读...","info");
   try{
-    const c1=await callAI([
-      {role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},
-      {role:"user",content:`文章：\n${article}`}
-    ],1800);
-    const d1=extractJson(c1);
-    const zhList=d1.translations||(d1.paragraphs||[]).map(p=>p.zh||"");
-    const enParas=article.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-    paragraphsData=enParas.map((en,i)=>({en,zh:(zhList[i]&&(typeof zhList[i]==="string"?zhList[i]:zhList[i].zh))||"（本段暂无对照）"}));
-    zhList.forEach((z,i)=>{ if(i>=enParas.length) paragraphsData.push({en:"",zh:typeof z==="string"?z:(z.zh||"")}); });
-    renderCompare(paragraphsData);
+    const groups=passages.map((p,pi)=>{
+      const pl=plan[pi]||{};
+      const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+      return {label:pl.label||("第 "+(pi+1)+" 篇"), enParas};
+    }).filter(g=>g.enParas.length);
+    paragraphsData=[];
+    for(const g of groups){
+      let z=[];
+      try{
+        const c1=await callAI([
+          {role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},
+          {role:"user",content:`文章：\n${g.enParas.join("\n")}`}
+        ],1200);
+        const d1=extractJson(c1);
+        z=d1.translations||(d1.paragraphs||[]).map(x=>(x&&typeof x==="object")?x.zh:x);
+      }catch(err){ z=[]; }
+      g.pairs=g.enParas.map((en,i)=>({en, zh:(z[i]&&(typeof z[i]==="string"?z[i]:z[i].zh))||"（本段暂无对照）"}));
+      paragraphsData=paragraphsData.concat(g.pairs);
+    }
+    renderCompareGroups(groups);
   }catch(e){
     reviewErr=true;
     setStatus("⚠ 对照阅读生成失败（不影响本次判分）："+e.message,"err");
@@ -1266,11 +1284,15 @@ function renderAnalysis(list){
     <div class="a-row note"><b>要点：</b>${esc(a.note)}</div>
   </div>`).join("");
 }
-function renderCompare(ps){
-  $("compareCard").style.display=ps.length?"":"none";
-  $("compareBox").innerHTML=ps.map(p=>`<div class="pair">
-    <div class="en">${esc(p.en)} ${ttsBtn(p.en,detectLang(p.en))}</div>
-    <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
+function renderCompareGroups(groups){
+  const has=groups.some(g=>g.pairs&&g.pairs.length);
+  $("compareCard").style.display=has?"":"none";
+  $("compareBox").innerHTML=groups.map(g=>`<div class="compare-group">
+    <h4 class="compare-group-title">${esc(g.label)}</h4>
+    ${g.pairs.map(p=>`<div class="pair">
+      <div class="en">${esc(p.en)} ${ttsBtn(p.en,detectLang(p.en))}</div>
+      <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
+    </div>`).join("")}
   </div>`).join("");
 }
 
