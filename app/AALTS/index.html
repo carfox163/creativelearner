@@ -184,7 +184,7 @@
       <button class="btn" id="speakToggleBtn" onclick="speakToggle()">⏸ 暂停/继续</button>
       <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
-        <input type="range" id="speakRate" min="0.8" max="1.2" step="0.05" value="1" style="width:110px">
+        <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px">
         <span id="speakRateLabel">1.00×</span>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
@@ -256,7 +256,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.61</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.62</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -1610,8 +1610,9 @@ function populateVoiceSelect(){
   const sel=$("voiceSelect"); if(!sel) return;
   const keep=sel.value;
   voiceOptions=VOICES.filter(v=>{
-    const lg=(v.lang||"").toLowerCase(), nm=(v.name||"").toLowerCase();
-    return lg==="en-us"||lg==="en-gb"||lg==="zh-cn"||nm.includes("multilingual")||lg.includes("multilingual");
+    const lg=(v.lang||"").toLowerCase();
+    // 仅保留英语 / 中文语音；剔除意大利语、韩语、葡语等其他语种的多音色语音
+    return lg==="en"||lg.startsWith("en-")||lg==="zh"||lg.startsWith("zh-");
   });
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
   voiceOptions.forEach((v,i)=>{
@@ -1662,7 +1663,7 @@ function voiceFor(role, lang){
 let speakQueue=[];
 let speakIdx=0;
 let speaking=false, paused=false;
-let rateMul=1; // 朗读倍速（0.8~1.2），由语速滑竿调节
+let rateMul=1; // 朗读倍速（0.6~1.5），由语速滑竿调节
 let activeKey=""; // 当前正在朗读的对象标识，用于区分“同一喇叭再点暂停”与“切换到其他喇叭”
 let _startTimer=null;
 let generation=0; // 打断代际：每次 stopSpeech 递增，使旧 utterance 的异步回调失效，避免污染新朗读

@@ -120,7 +120,7 @@
     <div><div class="brand-title">AI辅助阅读训练系统</div><div class="brand-sub">AI-Assisted Reading Training System（AARTS）· By CreativeLearner</div></div>
     <a class="home-link" href="../../index.html">← 返回主页</a>
   </div>
-  <div class="edge-note">💡 若使用朗读功能，须使用 Microsoft Edge 浏览器。选择考试难度后载入参考文章（中英文皆可，留空视为让 CreativeLearner 为您生成），点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该考试难度的语言、字数与题型规则生成文章并自动出题；CET-4/6 可选「真题整套」（选词填空 / 段落匹配 / 仔细阅读，30 题 35 分），也可在 DIY 模式自由选择题型与题量。客观题自动判分，主观题由 AI 评阅；提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。登录后成绩同步保存到云端，未登录时暂存本机。</div>
+  <div class="edge-note">💡 若使用朗读功能，须使用 Microsoft Edge 浏览器。选择考试难度后载入参考文章（中英文皆可，留空视为让 CreativeLearner 为您生成），点「开始阅读并计时」，CreativeLearner 的 AI 大模型会按该考试难度的语言、字数与题型规则生成文章并自动出题；CET-4/6 可选「仿真整套」（选词填空 / 段落匹配 / 仔细阅读，30 题 35 分，AI 按真题结构现生成，非历年原题），也可在 DIY 模式自由选择题型与题量。客观题自动判分，主观题由 AI 评阅；提交后依次展示：重点词汇讲解与辨析 → 长难句解析 → 逐段对照阅读。登录后成绩同步保存到云端，未登录时暂存本机。</div>
 </div></header>
 
 <div class="wrap">
@@ -177,7 +177,7 @@
       <button class="btn" id="speakToggleBtn" onclick="speakToggle()">⏸ 暂停/继续</button>
       <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
-        <input type="range" id="speakRate" min="0.8" max="1.2" step="0.05" value="1" style="width:110px">
+        <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px">
         <span id="speakRateLabel">1.00×</span>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
@@ -205,8 +205,8 @@
   <!-- 复盘 ①：重点词汇讲解与辨析（提交后展示） -->
   <div class="card" id="vocabCard" style="display:none">
     <div class="sec-row">
+      <button class="a-tts" onclick="readAllVocab()" title="朗读本部分全部词汇">🔊</button>
       <h2 class="sec" style="margin-bottom:0">📚 重点词汇讲解与辨析</h2>
-      <button class="a-tts" onclick="readAllVocab()">🔊 连续朗读本部分</button>
     </div>
     <div id="vocabBox"></div>
   </div>
@@ -214,8 +214,8 @@
   <!-- 复盘 ②：长难句解析（提交后展示） -->
   <div class="card" id="analysisCard" style="display:none">
     <div class="sec-row">
+      <button class="a-tts" onclick="readAllAnalysis()" title="朗读本部分全部长难句">🔊</button>
       <h2 class="sec" style="margin-bottom:0">🧩 长难句 / 关键句结构解析</h2>
-      <button class="a-tts" onclick="readAllAnalysis()">🔊 连续朗读本部分</button>
     </div>
     <div id="analysisBox"></div>
   </div>
@@ -223,8 +223,8 @@
   <!-- 复盘 ③：逐段对照阅读（提交后展示） -->
   <div class="card" id="compareCard" style="display:none">
     <div class="sec-row">
+      <button class="a-tts" onclick="readAllCompare()" title="朗读全部逐段对照">🔊</button>
       <h2 class="sec" id="compareTitle" style="margin-bottom:0">📖 逐段英汉对照</h2>
-      <button class="a-tts" onclick="readAllCompare()">🔊 连续朗读本部分</button>
     </div>
     <div id="compareBox"></div>
   </div>
@@ -240,7 +240,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.74</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.75</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -374,7 +374,7 @@ function initTypeConfig(lv){
   if(isCet()){
     typeConfig.careful.on=true; typeConfig.careful.passages=2;
   }else{
-    typeConfig.careful.on=true; typeConfig.careful.passages=1;
+    typeConfig.careful.on=true; typeConfig.careful.passages=1; typeConfig.careful.per=5;
   }
 }
 function calcTotal(){
@@ -394,7 +394,7 @@ function renderQTypes(){
   if(!Object.keys(typeConfig).length) initTypeConfig(lv);
   const cet=isCet();
   const head = cet
-    ? `<label class="qtype-item" style="border-color:var(--brand)"><input type="checkbox" id="fullSetCb" ${fullSet?"checked":""}> <span class="qt-name">真题整套（${FULLSET_TOTAL_Q} 题 / ${FULLSET_TOTAL_SCORE} 分 / ${FULLSET_MINUTES} 分钟）</span></label>`
+    ? `<label class="qtype-item" style="border-color:var(--brand)"><input type="checkbox" id="fullSetCb" ${fullSet?"checked":""}> <span class="qt-name">仿真整套（按真题结构，${FULLSET_TOTAL_Q} 题 / ${FULLSET_TOTAL_SCORE} 分 / ${FULLSET_MINUTES} 分钟）</span></label>`
     : "";
 
   if(fullSet){
@@ -499,7 +499,7 @@ let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let readyCount=0;          // 已就位的篇数（全部就位后才开放提交）
 let warn35=false, warn40=false;  // 整套 35/40 分钟语音提醒标志（防重复）
 let aiQuiz=[], aiAnswers=[], submitted=false;
-let paragraphsData=[], analysisData=[], vocabData=[];
+let paragraphsData=[], analysisData=[], vocabData=[], compareGroups=[];
 let normalizedArticle="";
 let passages=[];
 let plan=[];   // 当前套卷的逐篇规划（buildPlan 生成）
@@ -605,11 +605,17 @@ function updateLevelTitle(){
   const lv=curLevel();
   $("quizTitle").textContent=`📝 阅读理解训练（${lv.name} 难度${fullSet?" · 整套":""}）`;
   $("passageTts").textContent = lv.lang==="en"?"🔊 朗读全文（英文 · Ryan）":"🔊 朗读全文（中文 · Yunyang）";
-  $("compareTitle").textContent = lv.lang==="en"?"📖 逐段英汉对照":"📖 逐段原文与通俗释义对照";
+  $("compareTitle").textContent = lv.lang==="en"?"📖 逐段英汉对照":"📖 逐段中英对照（原文 + 英文译文）";
   $("wordCount").textContent=`本文字数：${countLen($("article").value)}（建议 ${lv.range}）`;
 }
 
 /* ================= 流程：开始阅读 → 重置 → 逐篇后台流水线生成 → 整套统一提交 ================= */
+/* 生成过程中锁定设置区：难度下拉与题型勾选/下拉一律禁用，避免中途改动影响本次生成；重置后解锁并按状态刷新 */
+function setSettingsLocked(lock){
+  const lv=$("level"); if(lv) lv.disabled=lock;
+  const bar=$("qTypeBar");
+  if(bar) bar.querySelectorAll("input,select").forEach(el=>{ el.disabled=lock; });
+}
 async function startReading(){
   const lv=curLevel();
   const article=$("article").value.trim();
@@ -619,6 +625,7 @@ async function startReading(){
   plan=buildPlan();
   if(!plan.length){ setStatus("⚠ 请至少勾选一个题型并设置篇数。","err"); return; }
   if(plan.length>MAX_PASSAGES){ setStatus(`⚠ 总篇数不能超过 ${MAX_PASSAGES} 篇，当前 ${plan.length} 篇。`,"err"); return; }
+  setSettingsLocked(true);
   normalizedArticle=passages.map(p=>p.text).join("\n\n");
   clearInterval(timerInt); elapsedSec=0;
   $("timer").textContent="用时 0 秒";
@@ -1016,7 +1023,7 @@ async function fetchReview(){
     setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err");
   }
 
-  // ③ 逐段对照阅读（英语：英文段+中译文；中文：原文段+通俗释义）——按篇分组、逐篇对齐，避免跨篇错位缺译
+  // ③ 逐段对照阅读（英语：英文段+中译文；中文：中文原文+英文译文）——按篇分组、逐篇对齐，避免跨篇错位缺译
   setStatus("CreativeLearner 正在准备复盘材料（3/3）：逐段对照阅读...","info");
   try{
     const groups=passages.map((p,pi)=>{
@@ -1285,13 +1292,14 @@ function renderAnalysis(list){
   </div>`).join("");
 }
 function renderCompareGroups(groups){
-  const has=groups.some(g=>g.pairs&&g.pairs.length);
+  compareGroups=groups||[];
+  const has=compareGroups.some(g=>g.pairs&&g.pairs.length);
   $("compareCard").style.display=has?"":"none";
-  $("compareBox").innerHTML=groups.map(g=>`<div class="compare-group">
-    <h4 class="compare-group-title">${esc(g.label)}</h4>
+  $("compareBox").innerHTML=compareGroups.map((g,gi)=>`<div class="compare-group">
+    <h4 class="compare-group-title"><button class="a-tts" data-cmpgroup="${gi}" title="朗读本板块对照">🔊</button> ${esc(g.label)}</h4>
     ${g.pairs.map(p=>`<div class="pair">
       <div class="en">${esc(p.en)} ${ttsBtn(p.en,detectLang(p.en))}</div>
-      <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,"zh")}</div>
+      <div class="zh">${esc(p.zh)} ${ttsBtn(p.zh,detectLang(p.zh))}</div>
     </div>`).join("")}
   </div>`).join("");
 }
@@ -1306,7 +1314,7 @@ function exportTxt(){
   const L=[];
   const objMax=aiQuiz.filter(q=>!SUBJECTIVE_TYPES.includes(q.type)).reduce((s,q)=>s+(q.score||1),0);
   L.push("CreativeLearner · AARTS 阅读训练记录");
-  L.push(`难度：${lv.name}${fullSet?" · 真题整套":""}    客观满分：${objMax} 分    生成时间：${now.toLocaleString()}`);
+  L.push(`难度：${lv.name}${fullSet?" · 仿真整套":""}    客观满分：${objMax} 分    生成时间：${now.toLocaleString()}`);
   L.push("");
   // 【文章】按篇列出，标注板块与备选词库
   L.push("【文章】");
@@ -1434,6 +1442,8 @@ function resetAll(){
   $("drillCard").style.display="none";
   setStatus("");
   updateLevelTitle();
+  setSettingsLocked(false);
+  renderQTypes();
 }
 
 /* 重做：保留当前文章与题目，清空作答、对错标记、解析与已生成复盘，重新计时答题 */
@@ -1658,11 +1668,11 @@ const COMPARE_EN_SYSTEM=`你是大学 / 应试英语阅读教研助手。根据�
 要求：按原文自然段落顺序逐段翻译，只输出中文译文，不要复述英文原文，段数与原文段落一一对应；译文通顺准确。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
 
-const COMPARE_ZH_SYSTEM=`你是中文阅读理解教研助手。根据用户提供的中文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
-【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 translations 一个键，是逐段通俗释义 / 白话对照数组：
-{ "translations": ["第一段通俗释义", "第二段通俗释义", "..."] }
-要求：按原文自然段落顺序逐段给出通俗释义，用更直白的话讲明本段意思与关键信息，不要复述原文句子，段数与原文段落一一对应。
-【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」。`;
+const COMPARE_ZH_SYSTEM=`你是中文—英文双语翻译教研助手。根据用户提供的中文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
+【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 translations 一个键，是逐段英文译文数组：
+{ "translations": ["第一段英文译文", "第二段英文译文", "..."] }
+要求：按原文自然段落顺序逐段翻译成通顺、准确、自然的英文，不要复述中文原文，段数与原文段落一一对应；译文使用规范英语，不夹带中文。
+【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
 
 /* ================= 双语点读：英男 Ryan / 中男 Yunyang（备选 Yunxi）；口音优先、性别匹配，排除印度 en-IN 口音 ================= */
 const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|云扬|云希|康康/i;
@@ -1680,8 +1690,9 @@ function populateVoiceSelect(){
   const sel=$("voiceSelect"); if(!sel) return;
   const keep=sel.value;
   voiceOptions=VOICES.filter(v=>{
-    const lg=(v.lang||"").toLowerCase(), nm=(v.name||"").toLowerCase();
-    return lg==="en-us"||lg==="en-gb"||lg==="zh-cn"||nm.includes("multilingual")||lg.includes("multilingual");
+    const lg=(v.lang||"").toLowerCase();
+    // 仅保留英语 / 中文语音；剔除意大利语、韩语、葡语等其他语种的多音色语音
+    return lg==="en"||lg.startsWith("en-")||lg==="zh"||lg.startsWith("zh-");
   });
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
   voiceOptions.forEach((v,i)=>{
@@ -1816,14 +1827,14 @@ function speakText(text,lang,role){
   enqueueSpeak(text,lang,{role:role||"男声"});
   scheduleStart();
 }
-/* 正文入队：选词篇按下划线切段，空位不朗读、按 3 秒停顿等待 */
+/* 正文入队：选词篇按下划线切段，空位不朗读、按 3 秒停顿等待；段内残留下划线一并清除 */
 function enqueueArticleText(text,lang,isBanked){
   const lines=String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
   lines.forEach(line=>{
-    if(!isBanked){ enqueueSpeak(line,lang,{pauseAfter:800}); return; }
-    const parts=line.split(/_{3,}/);
+    if(!isBanked){ enqueueSpeak(line.replace(/_{2,}/g,"").trim(),lang,{pauseAfter:800}); return; }
+    const parts=line.split(/_{2,}/);
     parts.forEach((seg,idx)=>{
-      const segT=seg.trim();
+      const segT=seg.replace(/_{2,}/g,"").trim();
       if(segT) enqueueSpeak(segT,lang,{pauseAfter:400});
       if(idx<parts.length-1) enqueueSpeak("",lang,{pauseAfter:3000});
     });
@@ -1894,6 +1905,12 @@ function readAllQuiz(){
   const lv=curLevel();
   stopSpeech();
   activeKey="aq";
+  // 通读全套文章正文（选词篇空位停顿），再读全套题目
+  passages.forEach((p,pi)=>{
+    const pl=plan[pi]||{};
+    const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
+    enqueueArticleText((p&&p.text)||"",lv.qLang,isBanked);
+  });
   aiQuiz.forEach((q,qi)=>{
     enqueueSpeak(`${qi+1}. ${q.q}`,lv.qLang,{pauseAfter:1000});
     q.options.forEach((o,oi)=>{
@@ -1930,7 +1947,15 @@ function readAllCompare(){
   if(!paragraphsData.length){ alert("暂无对照阅读。"); return; }
   stopSpeech();
   activeKey="ac";
-  paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,"zh"); });
+  paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,detectLang(p.zh)); });
+  scheduleStart();
+}
+/* 单个对照板块：只读本板块全部对照对，读完即停 */
+function readOneCompareGroup(gi){
+  const g=compareGroups[gi]; if(!g||!g.pairs) return;
+  stopSpeech();
+  activeKey="cg:"+gi;
+  g.pairs.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en)); enqueueSpeak(p.zh,detectLang(p.zh)); });
   scheduleStart();
 }
 function ttsBtn(text,lang){
@@ -1944,6 +1969,7 @@ document.addEventListener("click",e=>{
   const qb=e.target.closest("[data-quiz]");
   const pb=e.target.closest("[data-passage]");
   const bb=e.target.closest("[data-bank]");
+  const cg=e.target.closest("[data-cmpgroup]");
   const b=e.target.closest("[data-tts]");
   let key=null, fn=null;
   if(vi){ key="v:"+vi.dataset.vocab; fn=()=>readOneVocab(+vi.dataset.vocab); }
@@ -1951,6 +1977,7 @@ document.addEventListener("click",e=>{
   else if(qb){ key="q:"+qb.dataset.quiz; fn=()=>readOneQuiz(+qb.dataset.quiz); }
   else if(pb){ key="p:"+pb.dataset.passage; fn=()=>readPassage(+pb.dataset.passage); }
   else if(bb){ key="b:"+bb.dataset.bank; fn=()=>readBank(+bb.dataset.bank); }
+  else if(cg){ key="cg:"+cg.dataset.cmpgroup; fn=()=>readOneCompareGroup(+cg.dataset.cmpgroup); }
   else if(b){ key="t:"+b.dataset.tts; fn=()=>speakText(b.dataset.tts,b.dataset.lang); }
   else return;
   e.stopPropagation();
