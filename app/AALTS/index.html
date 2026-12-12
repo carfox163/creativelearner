@@ -35,6 +35,10 @@
   .seg .role{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);background:#f4eef8;border-radius:8px;padding:1px 8px;margin-right:6px}
   .seg-q{padding:5px 0 5px 18px;font-size:14px;line-height:1.7}
   .seg-qn{font-weight:700;margin-right:6px;color:var(--brand-d,#334155)}
+  /* 朗读当前句/题高亮：浅色背景 + 品牌色左条，播放结束或切换时自动清除 */
+  .seg.speaking{background:#f4eef8;border-left:3px solid var(--brand);padding-left:9px;border-radius:8px}
+  .seg-q.speaking{background:#f4eef8;border-left:3px solid var(--brand);padding-left:15px;border-radius:8px}
+  .ai-q.speaking{border-color:var(--brand);background:#faf7fc;box-shadow:0 0 0 2px rgba(139,92,246,.18)}
   .opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
   .opt:hover{border-color:var(--brand)}
   .opt.sel{border-color:var(--brand);background:#f4eef8}
@@ -254,7 +258,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.66</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.67</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -814,7 +818,7 @@ function renderQuiz(qs){
   let gi=0;
   const renderQ=(q)=>{
     gi++;
-    const d=document.createElement("div"); d.className="ai-q";
+    const d=document.createElement("div"); d.className="ai-q"; d.dataset.qi=gi-1;
     const isSubj=SUBJECTIVE_TYPES.includes(q.type);
     let body;
     if(isSubj){
@@ -879,12 +883,12 @@ function startMaterialPlayback(){
   const lv=curLevel();
   const groups=effectiveGroups();
   const hasDict=aiQuiz.some(q=>q.type==="dictation");
-  const emitSegs=(segs)=>{
+  const emitSegs=(arr)=>{
     if(hasDict){
       // 听写编排：每句朗读两遍，两遍之间按句长间隔 8–15 秒
-      segs.forEach(s=>{
-        enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material"});
-        enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter:dictationGap(s.text)});
+      arr.forEach(x=>{
+        enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i});
+        enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:dictationGap(x.s.text)});
       });
     }else{
       const allow=$("allowReplay").checked;
@@ -893,11 +897,11 @@ function startMaterialPlayback(){
       const PARA_GAP=Math.round(SENT_GAP*1.2); // 段间停顿 = 句间 ×1.2 = 300ms
       for(let r=0;r<rounds;r++){
         const lastRound=r===rounds-1;
-        segs.forEach((s,i)=>{
-          const lastSeg=i===segs.length-1;
+        arr.forEach((x,i)=>{
+          const lastSeg=i===arr.length-1;
           // 材料读完停 2 秒再出题干；遍内段间按句间 ×1.2 短停，非最后一遍末段不停 2 秒
           const pauseAfter=lastSeg?(lastRound?2000:300):PARA_GAP;
-          enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter});
+          enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter});
         });
       }
     }
@@ -910,7 +914,7 @@ function startMaterialPlayback(){
       }
       g.pis.forEach((pi,gi)=>{
         enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title"});
-        emitSegs(segments.filter(s=>(s.pi||0)===pi));
+        emitSegs(segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi));
         const rng=quizRange(pi);
         if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
         enqueuePiQuiz(pi,lv);
@@ -921,7 +925,7 @@ function startMaterialPlayback(){
     if($("playDirections").checked && directions){
       enqueueSpeak(lv.qLang==="zh"?"第一大题：":directions,lv.qLang,{pauseAfter:1000,kind:"dir"});
     }
-    emitSegs(segments);
+    emitSegs(segments.map((s,i)=>({s,i})));
     aiQuiz.forEach((q,qi)=>{ enqueueQuestion(qi,q,lv); });
   }
   enqueueSpeak(END_LINE,"en",{kind:"end"});
@@ -934,7 +938,7 @@ function startMaterialPlayback(){
 function replaySegment(i){
   const s=segments[i]; if(!s) return;
   stopSpeech();
-  enqueueSpeak(cleanSpeakText(s.text),curLevel().lang,{role:s.role});
+  enqueueSpeak(cleanSpeakText(s.text),curLevel().lang,{role:s.role,kind:"material",seg:i});
   scheduleStart();
 }
 
@@ -1033,10 +1037,10 @@ function renderSegments(){
   const segHtml=(s,i)=>{
     const tag=roleTagEn(s.role);
     const roleHtml=tag?`<span class="role">${tag}</span>`:"";
-    return `<div class="seg">${roleHtml}${esc(s.text)}</div>`;
+    return `<div class="seg" data-seg="${i}">${roleHtml}${esc(s.text)}</div>`;
   };
   const quizHtml=(q,qi)=>{
-    return `<div class="seg-q"><span class="seg-qn">${qHead(qi+1)}</span> ${esc(q.q)}</div>`;
+    return `<div class="seg-q" data-qi="${qi}"><span class="seg-qn">${qHead(qi+1)}</span> ${esc(q.q)}</div>`;
   };
   let html="";
   if(groups.length){
@@ -1692,6 +1696,20 @@ let _startTimer=null;
 let generation=0; // 打断代际：每次 stopSpeech 递增，使旧 utterance 的异步回调失效，避免污染新朗读
 let currentUtt=null; // 当前正在播放的 utterance 引用
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
+/* 朗读高亮：清空当前高亮；按队列条目绑定的材料句索引(seg)或题号(qi)定位并点亮对应行/题卡 */
+function clearSpeakHighlight(){
+  document.querySelectorAll(".speaking").forEach(el=>el.classList.remove("speaking"));
+}
+function highlightSpeak(it){
+  clearSpeakHighlight();
+  if(!it) return;
+  if(it.kind==="question"){
+    document.querySelectorAll(`[data-qi="${it.qi}"]`).forEach(el=>el.classList.add("speaking"));
+  }else if(it.kind==="material" && it.seg!=null){
+    const el=document.querySelector(`[data-seg="${it.seg}"]`);
+    if(el) el.classList.add("speaking");
+  }
+}
 /* 朗读文本剥离行首角色标记（W:/M:/男:/女:/男声:/女声: 等），角色仅在文字稿显示，不读出 */
 function cleanSpeakText(text){
   return String(text||"").replace(/^\s*(?:W|M|N|男|女|男声|女声|男童|女童|独白)\s*[:：]\s*/i,"").trim();
@@ -1721,6 +1739,7 @@ function seekToQuestion(qi){
   if("speechSynthesis" in window) speechSynthesis.cancel();
   generation++; currentUtt=null;
   speakIdx=qIdx; speaking=false; paused=false;
+  clearSpeakHighlight();
   scheduleStart();
 }
 function stopSpeech(){
@@ -1731,6 +1750,7 @@ function stopSpeech(){
   currentUtt=null;
   if("speechSynthesis" in window) speechSynthesis.cancel();
   speaking=false; paused=false; activeKey="";
+  clearSpeakHighlight();
   updateSpeakProgress();
 }
 /* 切换喇叭后稍候再发声，避开 cancel 异步清空同帧新 utterance 的竞态 */
@@ -1752,7 +1772,7 @@ function onRateChange(){
   rateMul=+r.value;
   const lab=$("speakRateLabel"); if(lab) lab.textContent=rateMul.toFixed(2)+"×";
 }
-function speakOne(text,lang,role,onend){
+function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en";
   const myGen=generation; // 记录本次代际，旧 utterance 回调据此失效
@@ -1763,7 +1783,7 @@ function speakOne(text,lang,role,onend){
   const basePace=curLevel().pace||(l==="zh"?0.95:0.9);
   u.rate=+(basePace*rateMul).toFixed(3);
   u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
-  u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; };
+  u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; if(onstartCb) onstartCb(); };
   u.onend=()=>{ if(myGen!==generation) return; speaking=false; paused=false; currentUtt=null; if(onend) onend(); };
   u.onerror=()=>{
     if(myGen!==generation) return;
@@ -1782,13 +1802,13 @@ function speakOne(text,lang,role,onend){
   speechSynthesis.speak(u);
 }
 function startQueue(){
-  if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; updateSpeakProgress(); return; }
+  if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; clearSpeakHighlight(); updateSpeakProgress(); return; }
   const it=speakQueue[speakIdx];
   updateSpeakProgress(it.kind,it.qi,aiQuiz.length);
   speakOne(it.text,it.lang,it.role,()=>{
     speakIdx++;
     if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
-  });
+  },()=>highlightSpeak(it));
 }
 function speakText(text,lang,role){
   if(!text) return;
@@ -1909,10 +1929,10 @@ function readSection(gn){
   enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000});
   g.pis.forEach((pi,gi)=>{
     enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
-    const segs=segments.filter(s=>(s.pi||0)===pi);
-    segs.forEach((s,si)=>{
+    const segs=segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi);
+    segs.forEach((x,si)=>{
       const last=si===segs.length-1;
-      enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter:last?2000:400});
+      enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:last?2000:400});
     });
     const rng=quizRange(pi);
     if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
@@ -1931,14 +1951,14 @@ function readDirSection(gn){
 /* 朗读某一对话/篇章：小标题 + 材料稿 + 范围句 + 该篇问题 */
 function readPassage(pi){
   const lv=curLevel();
-  const segs=segments.filter(s=>(s.pi||0)===pi);
+  const segs=segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi);
   if(!aiQuiz.some(q=>(q.pi||0)===pi) && !segs.length) return;
   stopSpeech(); activeKey="pi:"+pi;
   const g=effectiveGroups().find(x=>x.pis.includes(pi));
   if(g){ const gi=g.pis.indexOf(pi); enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000}); }
-  segs.forEach((s,si)=>{
+  segs.forEach((x,si)=>{
     const last=si===segs.length-1;
-    enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter:last?2000:400});
+    enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:last?2000:400});
   });
   const rng=quizRange(pi);
   if(rng && g) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
@@ -1960,10 +1980,10 @@ function readQuizSequence(){
       }
       g.pis.forEach((pi,gi)=>{
         enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000});
-        const segs=segments.filter(s=>(s.pi||0)===pi);
-        segs.forEach((s,si)=>{
+        const segs=segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi);
+        segs.forEach((x,si)=>{
           const last=si===segs.length-1;
-          enqueueSpeak(cleanSpeakText(s.text),lv.lang,{role:s.role,kind:"material",pauseAfter:last?2000:400});
+          enqueueSpeak(cleanSpeakText(x.s.text),lv.lang,{role:x.s.role,kind:"material",seg:x.i,pauseAfter:last?2000:400});
         });
         const rng=quizRange(pi);
         if(rng) enqueueSpeak(rangeSentence(g.sec,pi),lv.qLang,{pauseAfter:1000,kind:"dir"});
