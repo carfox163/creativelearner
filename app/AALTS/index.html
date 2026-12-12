@@ -254,7 +254,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.65</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.66</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
@@ -523,7 +523,6 @@ function renderSections(){
   if(!bar) return;
   const secs=sectionDefaults(lv);
   if(!secs.length){ bar.innerHTML=""; return; }
-  const fullSecs=lv.sections||[];
   const toggleHtml=lv.practice
     ? `<label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="fullSetToggle" ${fullSet?"checked":""}> 整套</label>`
     : "";
@@ -541,10 +540,9 @@ function renderSections(){
   if(tg) tg.addEventListener("change",()=>{ fullSet=tg.checked; renderSections(); });
   bar.querySelectorAll(".sec-parts").forEach(p=>p.addEventListener("change",()=>{
     const si=p.dataset.si; const c=bar.querySelector(`.sec-count[data-si="${si}"]`);
-    const def=fullSecs[si]||{};
     let pv=Math.min(10,Math.max(0,parseInt(p.value,10)||0)); p.value=pv;
     if(pv<=0){ c.value=0; c.disabled=true; }
-    else { if((+c.value||0)<=0) c.value=def.count; c.disabled=false; }
+    else { c.value=pv*3; c.disabled=false; }
     syncLockedSingle(); renderQTypes();
   }));
   bar.querySelectorAll(".sec-count").forEach(c=>c.addEventListener("change",()=>{ syncLockedSingle(); renderQTypes(); }));
