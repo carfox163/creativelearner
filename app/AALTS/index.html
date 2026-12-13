@@ -282,7 +282,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.75</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.76</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1577,11 +1577,13 @@ function sanitizeSegments(list){
   })).filter(s=>s.text);
 }
 
-function sanitizeQuiz(list, forceObjective, defaultType){
-  const fallback=QTYPE_META[defaultType]?defaultType:"single";
+function sanitizeQuiz(list, forceObjective, planType){
+  const forced=QTYPE_META[planType]?planType:null; // 普通题型归属由本篇计划决定；AI 回传 type 不可靠（短对话常被误标 single）
   return (list||[]).map(q=>{
-    let type=QTYPE_META[q.type]?q.type:fallback; // AI 未给合法题型时，沿用本篇计划题型（短对话 sdialog 不再被归成 single）
+    let type;
     if(forceObjective) type="single"; // 真题板块只出四选一单选，混入的主观题强制转客观
+    else if(forced) type=forced;      // 普通题型固定为计划题型，不再随 AI 回传漂移
+    else type=QTYPE_META[q.type]?q.type:"single";
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
     const options=(q.options||[]).map(stripPrefix).filter(Boolean);
     const isSubj=!forceObjective&&SUBJECTIVE_TYPES.includes(type);
