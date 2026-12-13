@@ -263,7 +263,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.72</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.73</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1914,6 +1914,10 @@ function sectionTitle(sec,n){
 /* 二级篇标题：英文 英文名 序号；中文 中文名 序号 */
 function sectionSubTitle(sec,idx){
   const lv=curLevel();
+  if(sec.kind){
+    if(lv.qLang==="zh") return `${sec.label} ${idx}`;
+    return `${KIND_EN[sec.kind]||"Material"} ${idx}`;
+  }
   const fb=!sec.key;
   const en=sec.en||sec.label;
   if(lv.qLang==="zh") return fb?`第${cnNum(idx)}篇`:`${sec.label} ${idx}`;
@@ -1923,8 +1927,7 @@ function sectionSubTitle(sec,idx){
 function sectionDir(sec,n){
   const lv=curLevel();
   if(lv.qLang==="zh") return `第${cnNum(n)}大题：`;
-  const fb=!sec.key;
-  const en=fb?"passage":(sec.en||sec.label);
+  const en=sec.kind?(KIND_NOUN[sec.kind]||"material"):(sec.key?(sec.en||sec.label):"passage");
   const onceTwice=$("allowReplay").checked?"twice":"once";
   const pl=sec.parts>1?"s":"";
   return `Directions: In this section, you will hear ${sec.parts} ${en}${pl} followed by questions. The recordings and the questions will be spoken only ${onceTwice}. After each question, choose the best answer from the four choices marked A), B), C), and D).`;
@@ -1938,12 +1941,24 @@ function sectionsOfQuiz(){
 }
 /* 兜底板块：无真题板块的难度（HSK/MHK/中考/高考等）用难度名拼一个通用 Section */
 function fbSection(){ const lv=curLevel(); return {label:lv.name, en:lv.name, parts:1}; }
-/* 生效分组：有板块用板块；否则把全部出现过的 pi 归入一个兜底 Section，保证标题/Directions/分组喇叭与朗读不缺 */
+/* 普通题型 → 英文板块名 / 句子名词（短对话用 Short Conversation，不用 dialogue） */
+const KIND_EN={sdialog:"Short Conversation",single:"Passage",tf:"Passage",match:"Passage",dictation:"Dictation",summary:"Summary",translation:"Translation",retelling:"Retelling",short:"Question"};
+const KIND_NOUN={sdialog:"short conversation",single:"passage",tf:"passage",match:"passage",dictation:"dictation",summary:"summary",translation:"translation",retelling:"retelling",short:"question"};
+/* 生效分组：有板块用板块；否则按题型聚合兜底 Section，标题/Directions/分组喇叭与朗读名词按题型自适应 */
 function effectiveGroups(){
   const g=sectionsOfQuiz();
   if(g.length) return g;
   const pis=[...new Set(aiQuiz.map(q=>q.pi||0).concat(segments.map(s=>s.pi||0)))];
-  return pis.length?[{sec:Object.assign(fbSection(),{parts:pis.length}), pis}]:[];
+  const byKind={};
+  pis.forEach(pi=>{
+    const q=aiQuiz.find(x=>(x.pi||0)===pi);
+    const kind=q?q.type:"material";
+    (byKind[kind]=byKind[kind]||[]).push(pi);
+  });
+  return Object.entries(byKind).map(([kind,pis2])=>{
+    const meta=QTYPE_META[kind]||{};
+    return { sec:Object.assign(fbSection(),{kind,key:null,label:meta.label||curLevel().name,en:KIND_EN[kind]||curLevel().name,parts:pis2.length}), pis:pis2 };
+  });
 }
 /* 某篇小题在全局题号中的起止：返回 {from,to,count}，无题返回 null */
 function quizRange(pi){
@@ -1954,6 +1969,7 @@ function quizRange(pi){
 }
 /* 范围句中出现的篇目名词（与真题 news report / conversation / passage / lecture 对齐） */
 function secNoun(sec){
+  if(sec.kind) return KIND_NOUN[sec.kind]||"material";
   const key=(sec.key||"").toLowerCase();
   if(key==="news") return "news report";
   if(key==="convo") return "conversation";
@@ -1971,7 +1987,7 @@ function rangeSentence(sec,pi){
   const lv=curLevel();
   const fb=!sec.key; // 兜底板块无真题篇目类型
   const noun=secNoun(sec);
-  const zhNoun=fb?"材料":sec.label;
+  const zhNoun=sec.kind?sec.label:(fb?"材料":sec.label);
   if(lv.qLang==="zh"){
     if(r.count===1) return `第 ${r.from} 题基于你刚听到的${zhNoun}。`;
     return `第 ${r.from} 至 ${r.to} 题基于你刚听到的${zhNoun}。`;
