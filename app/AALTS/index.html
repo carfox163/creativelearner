@@ -53,6 +53,11 @@
   .bar-row .lab{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
   .bar{height:10px;background:#f0ecf3;border-radius:999px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--brand)}
+  .bar i.good{background:var(--good)}
+  .bar i.warn{background:var(--warn)}
+  .qa-input{flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+  .qa-q{margin:10px 0 6px;padding:8px 12px;background:#f4f0f7;border-radius:10px}
+  .qa-a{margin:6px 0;padding:10px 12px;background:#eef6f1;border-radius:10px;line-height:1.7}
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
   .foot a{color:var(--sub);text-decoration:underline}
   .foot a:hover{color:var(--brand)}
@@ -283,6 +288,7 @@
     </div>
     <div id="statsHistory"></div>
     <div id="barsBox"></div>
+    <div id="weakBox"></div>
   </div>
 
   <!-- 收藏题本 -->
@@ -293,9 +299,33 @@
     </div>
     <div id="favBox"><span class="muted">暂无收藏。点题卡上的 ☆ 即可把本题与材料存入题本。</span></div>
   </div>
+
+  <!-- 复盘 ④：就本篇材料向 AI 追问 -->
+  <div class="card" id="qaCard" style="display:none">
+    <div class="sec-row">
+      <h2 class="sec" style="margin-bottom:0">💬 就本篇材料追问 AI</h2>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="qaInput" class="qa-input" placeholder="例如：这段对话里两个人最后达成了什么约定？" onkeydown="if(event.key==='Enter')askReview()">
+      <button class="btn primary" id="qaAskBtn" onclick="askReview()">提问</button>
+    </div>
+    <div id="qaBox"></div>
+  </div>
+
+  <!-- 错题本：自动归集答错/未作答题，支持只练错题 -->
+  <div class="card">
+    <div class="sec-row">
+      <h2 class="sec" style="margin-bottom:0">📕 错题本 <span id="wrongCount" class="muted"></span></h2>
+      <span>
+        <button class="btn primary" id="practiceWrongBtn" onclick="practiceWrong()" disabled>▶ 只练错题</button>
+        <button class="btn" onclick="clearWrong()">🧹 清空错题</button>
+      </span>
+    </div>
+    <div id="wrongBox"><span class="muted">提交后答错或未作答的题会自动归集到这里。</span></div>
+  </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.81</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.82</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -614,8 +644,12 @@ function onLevelChange(){ fullSet=false; initTypeConfig(curLevel()); updateLevel
 const INTRO_NOTE="　　在此粘贴听力素材原文，或将 .txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。\n　　AI 辅助听力训练系统 AI-Assisted Listening Training System（AALTS）是面向全球跨文化听力学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型生成贴合水平的听力材料与题目，先盲听作答，提交后再对照听力稿、译文与解析复盘，帮助循序渐进提升听力理解能力。";
 const LS="cl_listening_results_v2";
 const LS_FAV="cl_listening_favorites_v1";
+const LS_WRONG="cl_listening_wrong_v1";
 const LS_DEL="cl_listening_deleted_v1";
 let favs=[];
+let wrongList=[]; // 错题本：答错/未作答题快照，本地持久化，支持只练错题
+function loadWrong(){ try{ wrongList=JSON.parse(localStorage.getItem(LS_WRONG)||"[]"); if(!Array.isArray(wrongList)) wrongList=[]; }catch(e){ wrongList=[]; } }
+function saveWrong(){ try{ localStorage.setItem(LS_WRONG,JSON.stringify(wrongList)); }catch(e){} }
 let deletedAt=new Set(); // 已手动清空的成绩时间戳黑名单，防止云端旧记录刷新后复活
 function loadDeleted(){ try{ deletedAt=new Set(JSON.parse(localStorage.getItem(LS_DEL)||"[]")); }catch(e){ deletedAt=new Set(); } }
 function saveDeleted(){ try{ localStorage.setItem(LS_DEL,JSON.stringify([...deletedAt])); }catch(e){} }
@@ -649,7 +683,7 @@ try{
 /* ---------- 云端记录同步（未登录/断网时退回本地） ---------- */
 async function syncCloudRecord(rec){
   if(!window.CLAuth||!rec) return;
-  try{ await CLAuth.uploadRecord("aalts", rec, rec.acc, rec.sec); }
+  try{ const {detail,...recSafe}=rec; await CLAuth.uploadRecord("aalts", recSafe, rec.acc, rec.sec); }
   catch(e){ /* 未登录/断网/云端故障：静默退回本地成绩，不影响判分与本地记录 */ }
 }
 async function mergeCloud(){
@@ -753,6 +787,7 @@ async function startListening(){
     $("vocabCard").style.display="none";
     $("analysisCard").style.display="none";
     $("compareCard").style.display="none";
+    $("qaCard").style.display="none";
     $("segmentsBox").style.display="none";
     $("blindBox").style.display="block";
     $("drillCard").style.display="";
@@ -1057,6 +1092,8 @@ function gradeQuiz(){
   const sec=elapsedSec;
   let right=0, objective=0;
   const subjIdx=[];
+  const wrongQues=[];
+  const detail=[]; // 逐题对错明细，供薄弱点看板按题型聚合
   aiQuiz.forEach((q,qi)=>{
     const opts=document.querySelectorAll(`.opt[data-aq="${qi}"]`);
     opts.forEach(o=>o.classList.remove("correct","wrong"));
@@ -1067,14 +1104,19 @@ function gradeQuiz(){
       const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
       ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="mine-answer"><b>我的作答：</b><div class="mine-text">${esc(mine)}</div></div><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
       subjIdx.push(qi);
+      detail.push({t:q.type, ok:null});
+      if(!String(aiAnswers[qi]||"").trim()) wrongQues.push(wrongSnapshot(q,mine,"blank")); // 主观题未作答入错题本
     }else{
       objective++;
-      if(sel===q.ans) right++; else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
+      const ok=sel===q.ans;
+      if(ok) right++; else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
       if(opts[q.ans]) opts[q.ans].classList.add("correct");
       const selValid=sel!=null&&opts[sel];
       const selL=selValid?String.fromCharCode(65+sel):"未作答";
       const ansL=q.ans!=null&&opts[q.ans]?String.fromCharCode(65+q.ans):"-";
-      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${sel===q.ans?"good":"warn"}">${sel===q.ans?"回答正确":"回答错误"}</span> <span class="mine-answer">你的答案 ${selL} · 正确答案 ${ansL}</span>`;
+      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${ok?"good":"warn"}">${ok?"回答正确":"回答错误"}</span> <span class="mine-answer">你的答案 ${selL} · 正确答案 ${ansL}</span>`;
+      detail.push({t:q.type, ok:ok?1:0});
+      if(!ok) wrongQues.push(wrongSnapshot(q, String(aiAnswers[qi]!=null&&opts[sel]?String.fromCharCode(65+sel):""), sel==null?"blank":"wrong"));
     }
     ex.classList.add("show");
   });
@@ -1086,11 +1128,15 @@ function gradeQuiz(){
   const acc=objective?Math.round(right/objective*100):0;
   $("gradeResult").textContent=`材料 ${matSec}s · 答题 ${ansSec}s · 客观题正确率 ${right}/${objective}（${acc}%）`;
   fetchReview();
+  $("qaCard").style.display="";
   const lv=curLevel();
   const newAt=new Date().toLocaleString();
   if(deletedAt.has(newAt)){ deletedAt.delete(newAt); saveDeleted(); } // 新成绩撞黑名单时间戳则移出
-  results.unshift({acc,sec,mat:matSec,ans:ansSec,lang:lv.lang,level:lv.name,subjAvg:null,at:newAt});
+  results.unshift({acc,sec,mat:matSec,ans:ansSec,lang:lv.lang,level:lv.name,subjAvg:null,at:newAt,detail});
   localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
+  // 错题本：按 key 去重归集答错/未作答题
+  wrongQues.forEach(w=>{ if(!wrongList.some(x=>x.key===w.key)) wrongList.push(w); });
+  saveWrong(); renderWrong();
   syncCloudRecord(results[0]);
   gradeSubjectives(subjIdx);
 }
@@ -1478,6 +1524,11 @@ function refreshRecBtns(){
 
 /* ================= 收藏题本 ================= */
 function favKey(q){ return (q.pi||0)+"|"+String(q.q||"").trim(); }
+/* 错题本快照：连同所属段落材料一起保存，供只练错题重开 */
+function wrongSnapshot(q, mine, reason){
+  const segs=segments.filter(s=>(s.pi||0)===(q.pi||0)).map(s=>({role:s.role||"",text:s.text}));
+  return { key:favKey(q), type:q.type, q:q.q, options:q.options||[], ans:q.ans, explain:q.explain, secLabel:q.secLabel||"", pi:q.pi||0, segs, mine, reason, at:new Date().toLocaleString() };
+}
 function refreshFavBtns(){
   document.querySelectorAll(".fav-btn[data-fav]").forEach(b=>{
     const qi=+b.dataset.fav; const q=aiQuiz[qi]; if(!q) return;
@@ -1526,10 +1577,84 @@ function renderFavs(){
   }).join("");
 }
 
+/* ================= 错题本 ================= */
+function removeWrong(wi){ wrongList.splice(wi,1); saveWrong(); renderWrong(); }
+function clearWrong(){
+  if(!wrongList.length){ alert("当前暂无错题。"); return; }
+  if(!confirm("确定清空错题本？此操作不可恢复。")) return;
+  wrongList=[]; saveWrong(); renderWrong();
+}
+function playWrong(wi){
+  const w=wrongList[wi]; if(!w) return;
+  stopSpeech();
+  (w.segs||[]).forEach(s=>{ enqueueSpeak(s.text,detectLang(s.text),{role:s.role,kind:"fav-mat",rid:w.key}); });
+  enqueueSpeak(w.q,detectLang(w.q),{kind:"fav-q",rid:w.key});
+  startQueue();
+}
+function renderWrong(){
+  const box=$("wrongBox"), count=$("wrongCount"), btn=$("practiceWrongBtn");
+  if(!box) return;
+  if(btn) btn.disabled=!wrongList.length;
+  if(count) count.textContent=wrongList.length?`（${wrongList.length}）`:"";
+  if(!wrongList.length){ box.innerHTML='<span class="muted">提交后答错或未作答的题会自动归集到这里。</span>'; return; }
+  box.innerHTML=wrongList.map((w,i)=>{
+    const meta=QTYPE_META[w.type]?QTYPE_META[w.type].label:String(w.type);
+    const opts=(w.options||[]).map((o,oi)=>`${String.fromCharCode(65+oi)}. ${esc(o)}`).join("<br>");
+    const ansL=w.ans!=null&&w.options&&w.options[w.ans]?String.fromCharCode(65+w.ans):"主观题";
+    const ansTxt=SUBJECTIVE_TYPES.includes(w.type)?esc(String(w.ans||"")):"";
+    const reasonTxt=w.reason==="blank"?"未作答":"答错";
+    return `<div class="ai-q">
+      <div class="qt"><span class="badge warn">${esc(meta)} · ${esc(reasonTxt)}</span> ${w.secLabel?`<span class="badge warn sec-mini">${esc(w.secLabel)}</span>`:""} ${esc(w.q)}
+        <button class="a-tts" onclick="playWrong(${i})" title="朗读材料与本题">🔊</button>
+        <button class="fav-btn" onclick="removeWrong(${i})" title="移出错题本">✕</button></div>
+      ${opts?`<div class="fav-opts muted">${opts}</div>`:""}
+      <div class="explain show"><b>我的作答：</b>${esc(w.mine||"—")}<br><b>参考答案：</b>${esc(ansL)} ${ansTxt?`<br><b>要点：</b>${ansTxt}`:""}<br><b>解析：</b>${esc(w.explain||"（本题未提供解析）")}</div>
+    </div>`;
+  }).join("");
+}
+/* 只练错题：用错题快照重开作答，不请求 AI */
+function practiceWrong(){
+  if(genBusy) return;
+  if(!wrongList.length){ alert("错题本是空的，提交后答错或未作答的题会自动归集到这里。"); return; }
+  if(!confirm(`确定只练错题本中的 ${wrongList.length} 道题？将使用错题快照重开作答，不请求 AI。`)) return;
+  stopRecord();
+  Object.values(recUrls).forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} });
+  recUrls={};
+  submitted=false;
+  paragraphsData=[]; analysisData=[]; vocabData=[]; directions=""; passages=[];
+  const segMap=new Map();
+  wrongList.forEach(w=>{ (w.segs||[]).forEach(s=>{ const k=w.pi+"|"+s.text; if(!segMap.has(k)) segMap.set(k,{pi:w.pi,role:s.role||"",text:s.text}); }); });
+  segments=[...segMap.values()];
+  aiQuiz=wrongList.map(w=>({type:w.type,q:w.q,options:w.options,ans:w.ans,explain:w.explain,secLabel:w.secLabel,pi:w.pi}));
+  aiAnswers=aiQuiz.map(()=>null);
+  playCount=0; clearInterval(timerInt); elapsedSec=0; matSec=0; ansSec=0;
+  phase="material"; phaseStart=Date.now();
+  $("timer").textContent="材料 0s · 答题 0s";
+  $("gradeResult").textContent="";
+  $("quizBox").innerHTML="";
+  $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none"; $("qaCard").style.display="none";
+  $("segmentsBox").style.display="none";
+  $("blindBox").style.display="block";
+  $("drillCard").style.display="";
+  $("exportPaperBtn").disabled=true; $("exportScriptBtn").disabled=true;
+  updateLevelTitle();
+  timerInt=setInterval(()=>{
+    const now=Date.now();
+    if(phase==="material") matSec=Math.floor((now-phaseStart)/1000);
+    else if(phase==="answer") ansSec=Math.floor((now-phaseStart)/1000);
+    elapsedSec=matSec+ansSec;
+    $("timer").textContent="材料 "+matSec+"s · 答题 "+ansSec+"s（共 "+elapsedSec+"s）";
+  },1000);
+  renderQuiz(aiQuiz);
+  $("segCount").textContent="错题本 "+segments.length+" 段材料 · "+aiQuiz.length+" 道错题";
+  setStatus(`📕 错题本重练：${segments.length} 段材料 · ${aiQuiz.length} 道错题；先盲听作答，提交后显示文稿与解析。`,"ok");
+  $("practiceWrongBtn").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
 /* ================= 历史记录 ================= */
 function renderHistory(){
   const box=$("statsHistory"), bars=$("barsBox");
-  if(!results.length){box.innerHTML='<span class="muted">暂无成绩。</span>';bars.innerHTML="";return}
+  if(!results.length){box.innerHTML='<span class="muted">暂无成绩。</span>';bars.innerHTML="";const wb=$("weakBox");if(wb)wb.innerHTML="";return}
   const avgAcc=Math.round(results.reduce((a,b)=>a+b.acc,0)/results.length);
   const avgSec=Math.round(results.reduce((a,b)=>a+(b.sec||0),0)/results.length);
   const subjRecs=results.filter(r=>r.subjAvg!=null);
@@ -1540,6 +1665,40 @@ function renderHistory(){
     const split=(r.mat!=null&&r.ans!=null)?` · 听 ${r.mat}s / 答 ${r.ans}s`:"";
     return `<div class="bar-row"><div class="lab"><span>${r.at}</span><span>${r.acc}%${subj}${split}${r.level?(" · "+r.level):""}</span></div><div class="bar"><i style="width:${Math.min(r.acc,100)}%"></i></div></div>`;
   }).join("");
+  renderWeakBox();
+}
+/* 薄弱点看板：按题型聚合历次客观题正确率，短板排前 */
+function renderWeakBox(){
+  const weak=$("weakBox"); if(!weak) return;
+  if(!results.length){ weak.innerHTML=""; return; }
+  const agg={};
+  results.forEach(r=>{ (r.detail||[]).forEach(d=>{ if(d.ok==null) return; const a=agg[d.t]=agg[d.t]||{ok:0,total:0}; a.total++; a.ok+=d.ok; }); });
+  const rows=Object.entries(agg).map(([t,a])=>({t,label:QTYPE_META[t]?QTYPE_META[t].label:t,rate:Math.round(a.ok/a.total*100),ok:a.ok,total:a.total})).sort((a,b)=>a.rate-b.rate);
+  if(!rows.length){ weak.innerHTML=""; return; }
+  weak.innerHTML=`<div class="sec" style="margin:14px 0 6px">📊 薄弱点分布（按题型）</div>`+rows.map(r=>{
+    const cls=r.rate<60?"warn":(r.rate<85?"":"good");
+    const tag=r.rate<60?"⚠ 薄弱":(r.rate<85?"待巩固":"✓ 熟练");
+    return `<div class="bar-row"><div class="lab"><span>${esc(r.label)}</span><span>${r.rate}%（${r.ok}/${r.total}） · ${tag}</span></div><div class="bar"><i class="${cls}" style="width:${r.rate}%"></i></div></div>`;
+  }).join("");
+}
+
+/* 复盘追问：就本篇材料向 AI 提问，复用 /api/ai-proxy */
+async function askReview(){
+  const box=$("qaBox"), input=$("qaInput"), btn=$("qaAskBtn");
+  const q=(input.value||"").trim();
+  if(!q){ alert("先写下你想就本篇材料提问的内容。"); return; }
+  const material=materialText();
+  if(!material){ alert("当前没有可参考的材料，请先开始一次听力训练。"); return; }
+  btn.disabled=true;
+  box.innerHTML='<div class="muted">⏳ AI 正在思考…</div>';
+  try{
+    const ans=await callAI([
+      {role:"system",content:"你是英语听力辅导老师。下面是本篇听力材料，学生就此提问。请用简明、适合学习者的语言作答；材料中没有的信息不要编造，必要时指出依据不足。"},
+      {role:"user",content:`【听力材料】\n${material}\n\n【学生提问】${q}`}
+    ],1200,{forceJson:false});
+    box.innerHTML=`<div class="qa-q"><b>问：</b>${esc(q)}</div><div class="qa-a"><b>答：</b>${esc(ans||"（AI 未返回内容，请换个问法重试。）")} ${ttsBtn(ans||"","zh")}</div>`;
+  }catch(e){ box.innerHTML=`<div class="muted">⚠ 提问失败：${esc(e.message)}</div>`; }
+  finally{ btn.disabled=false; }
 }
 
 function clearHistory(){
@@ -1569,6 +1728,7 @@ function resetAll(){
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
+  $("qaCard").style.display="none";
   $("segmentsBox").style.display="none";
   $("blindBox").style.display="block";
   $("drillCard").style.display="none";
@@ -1596,6 +1756,7 @@ function redoQuiz(){
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
+  $("qaCard").style.display="none";
   $("blindBox").style.display="block";
   $("segmentsBox").style.display="none";
   playCount=0; elapsedSec=0; matSec=0; ansSec=0; phase="material"; phaseStart=Date.now();
@@ -2532,6 +2693,8 @@ renderQTypes();
 renderHistory();
 loadFavs();
 renderFavs();
+loadWrong();
+renderWrong();
 </script>
 </body>
 </html>
