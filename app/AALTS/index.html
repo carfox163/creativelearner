@@ -263,7 +263,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.71</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.72</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -704,7 +704,8 @@ async function generateMaterial(){
   const T=sectionTotalCount();    // 板块目标题数
   const dist=typeDist();
   const total=totalQ();
-  if(hasSec? T<=0 : total<=0){
+  const usable=(hasSec?T:0)+total;
+  if(usable<=0){
     setStatus("请至少勾选一种题型并设置篇数。","err"); return;
   }
   // 篇目序列：板块难度先按板块均分篇展开，再把普通勾选的其他题型按篇追加；每篇归属对应题型
@@ -729,7 +730,7 @@ async function generateMaterial(){
   for(let k=0;k<fillCount;k++) items.push({title:"",text:"",fill:true});
   passages=items.map(x=>({title:x.title,text:x.text}));
   const P=items.length;
-  const expectTotal=hasSec?T:total;
+  const expectTotal=T+total;
   setStatus("CreativeLearner 正在为你准备听力材料，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
