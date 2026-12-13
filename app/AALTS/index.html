@@ -195,8 +195,20 @@
       <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
       <button class="btn" id="ttsStudioBtn" onclick="sendToTtsStudio()" title="把当前听力稿与题目发到 TTS 配音工坊（云端在线，本机服务兜底）">🎙 发到 TTS Studio</button>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
-        <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px">
+        <input type="range" id="speakRate" min="0.5" max="2" step="0.05" value="1" style="width:110px">
         <span id="speakRateLabel">1.00×</span>
+      </label>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音调
+        <input type="range" id="speakPitch" min="0.5" max="1.5" step="0.05" value="1" style="width:100px">
+        <span id="speakPitchLabel">1.00</span>
+      </label>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音量
+        <input type="range" id="speakVol" min="0.2" max="1" step="0.05" value="1" style="width:100px">
+        <span id="speakVolLabel">100%</span>
+      </label>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">停顿
+        <input type="range" id="speakGap" min="0.3" max="2" step="0.1" value="1" style="width:100px">
+        <span id="speakGapLabel">1.0×</span>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
         <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
@@ -263,7 +275,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.73</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.74</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1714,7 +1726,10 @@ function voiceFor(role, lang){
 let speakQueue=[];
 let speakIdx=0;
 let speaking=false, paused=false;
-let rateMul=1; // 朗读倍速（0.6~1.5），由语速滑竿调节
+let rateMul=1; // 朗读倍速（0.5~2），由语速滑竿调节
+let pitchMul=1; // 音调倍率（0.5~1.5，相对角色基础音调），由音调滑竿调节
+let volMul=1;   // 音量倍率（0.2~1），由音量滑竿调节
+let gapMul=1;   // 句间停顿倍率（0.3~2，乘到各段/各题 pauseAfter），由停顿滑竿调节
 let activeKey=""; // 当前正在朗读的对象标识，用于区分“同一喇叭再点暂停”与“切换到其他喇叭”
 let _startTimer=null;
 let generation=0; // 打断代际：每次 stopSpeech 递增，使旧 utterance 的异步回调失效，避免污染新朗读
@@ -1835,6 +1850,21 @@ function onRateChange(){
   rateMul=+r.value;
   const lab=$("speakRateLabel"); if(lab) lab.textContent=rateMul.toFixed(2)+"×";
 }
+function onPitchChange(){
+  const r=$("speakPitch"); if(!r) return;
+  pitchMul=+r.value;
+  const lab=$("speakPitchLabel"); if(lab) lab.textContent=pitchMul.toFixed(2);
+}
+function onVolChange(){
+  const r=$("speakVol"); if(!r) return;
+  volMul=+r.value;
+  const lab=$("speakVolLabel"); if(lab) lab.textContent=Math.round(volMul*100)+"%";
+}
+function onGapChange(){
+  const r=$("speakGap"); if(!r) return;
+  gapMul=+r.value;
+  const lab=$("speakGapLabel"); if(lab) lab.textContent=gapMul.toFixed(1)+"×";
+}
 function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en";
@@ -1845,7 +1875,9 @@ function speakOne(text,lang,role,onend,onstartCb){
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
   const basePace=curLevel().pace||(l==="zh"?0.95:0.9);
   u.rate=+(basePace*rateMul).toFixed(3);
-  u.pitch = role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
+  const basePitch=role==="女声" ? 1.1 : role==="男声" ? 0.92 : 1.0;
+  u.pitch=Math.min(1.5,Math.max(0.5,+(basePitch*pitchMul).toFixed(3)));
+  u.volume=Math.min(1,Math.max(0.2,volMul));
   u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; if(onstartCb) onstartCb(); };
   u.onend=()=>{ if(myGen!==generation) return; speaking=false; paused=false; currentUtt=null; if(onend) onend(); };
   u.onerror=()=>{
@@ -1854,7 +1886,7 @@ function speakOne(text,lang,role,onend,onstartCb){
     speechSynthesis.cancel();
     const u2=new SpeechSynthesisUtterance(text);
     if(v){ u2.voice=v; u2.lang=v.lang; } else { u2.lang=l==="zh"?"zh-CN":"en-US"; }
-    u2.rate=u.rate; u2.pitch=u.pitch;
+    u2.rate=u.rate; u2.pitch=u.pitch; u2.volume=u.volume;
     u2.onstart=u.onstart;
     u2.onend=u.onend;
     u2.onerror=()=>{ if(myGen!==generation) return; speaking=false; paused=false; currentUtt=null; if(onend) onend(); };
@@ -1870,7 +1902,7 @@ function startQueue(){
   updateSpeakProgress(it.kind,it.qi,aiQuiz.length);
   speakOne(it.text,it.lang,it.role,()=>{
     speakIdx++;
-    if(it.pauseAfter){ setTimeout(startQueue,it.pauseAfter); } else { startQueue(); }
+    if(it.pauseAfter){ setTimeout(startQueue,Math.round(it.pauseAfter*gapMul)); } else { startQueue(); }
   },()=>highlightSpeak(it));
 }
 function speakText(text,lang,role){
@@ -2190,6 +2222,9 @@ document.addEventListener("click",e=>{
   const r=$("speakRate");
   if(!r) return;
   r.addEventListener("input",onRateChange);
+  const p=$("speakPitch"); if(p) p.addEventListener("input",onPitchChange);
+  const v=$("speakVol"); if(v) v.addEventListener("input",onVolChange);
+  const g=$("speakGap"); if(g) g.addEventListener("input",onGapChange);
 })();
 
 /* 文档拖入加载（仅支持 .txt） */
