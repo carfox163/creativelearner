@@ -55,9 +55,6 @@
   .bar i{display:block;height:100%;background:var(--brand)}
   .bar i.good{background:var(--good)}
   .bar i.warn{background:var(--warn)}
-  .qa-input{flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
-  .qa-q{margin:10px 0 6px;padding:8px 12px;background:#f4f0f7;border-radius:10px}
-  .qa-a{margin:6px 0;padding:10px 12px;background:#eef6f1;border-radius:10px;line-height:1.7}
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
   .foot a{color:var(--sub);text-decoration:underline}
   .foot a:hover{color:var(--brand)}
@@ -300,18 +297,6 @@
     <div id="favBox"><span class="muted">暂无收藏。点题卡上的 ☆ 即可把本题与材料存入题本。</span></div>
   </div>
 
-  <!-- 复盘 ④：就本篇材料向 AI 追问 -->
-  <div class="card" id="qaCard" style="display:none">
-    <div class="sec-row">
-      <h2 class="sec" style="margin-bottom:0">💬 就本篇材料追问 AI</h2>
-    </div>
-    <div class="toolbar">
-      <input type="text" id="qaInput" class="qa-input" placeholder="例如：这段对话里两个人最后达成了什么约定？" onkeydown="if(event.key==='Enter')askReview()">
-      <button class="btn primary" id="qaAskBtn" onclick="askReview()">提问</button>
-    </div>
-    <div id="qaBox"></div>
-  </div>
-
   <!-- 错题本：自动归集答错/未作答题，支持只练错题 -->
   <div class="card">
     <div class="sec-row">
@@ -325,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.82</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.83</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -787,7 +772,6 @@ async function startListening(){
     $("vocabCard").style.display="none";
     $("analysisCard").style.display="none";
     $("compareCard").style.display="none";
-    $("qaCard").style.display="none";
     $("segmentsBox").style.display="none";
     $("blindBox").style.display="block";
     $("drillCard").style.display="";
@@ -1128,7 +1112,6 @@ function gradeQuiz(){
   const acc=objective?Math.round(right/objective*100):0;
   $("gradeResult").textContent=`材料 ${matSec}s · 答题 ${ansSec}s · 客观题正确率 ${right}/${objective}（${acc}%）`;
   fetchReview();
-  $("qaCard").style.display="";
   const lv=curLevel();
   const newAt=new Date().toLocaleString();
   if(deletedAt.has(newAt)){ deletedAt.delete(newAt); saveDeleted(); } // 新成绩撞黑名单时间戳则移出
@@ -1632,7 +1615,7 @@ function practiceWrong(){
   $("timer").textContent="材料 0s · 答题 0s";
   $("gradeResult").textContent="";
   $("quizBox").innerHTML="";
-  $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none"; $("qaCard").style.display="none";
+  $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none";
   $("segmentsBox").style.display="none";
   $("blindBox").style.display="block";
   $("drillCard").style.display="";
@@ -1682,24 +1665,6 @@ function renderWeakBox(){
   }).join("");
 }
 
-/* 复盘追问：就本篇材料向 AI 提问，复用 /api/ai-proxy */
-async function askReview(){
-  const box=$("qaBox"), input=$("qaInput"), btn=$("qaAskBtn");
-  const q=(input.value||"").trim();
-  if(!q){ alert("先写下你想就本篇材料提问的内容。"); return; }
-  const material=materialText();
-  if(!material){ alert("当前没有可参考的材料，请先开始一次听力训练。"); return; }
-  btn.disabled=true;
-  box.innerHTML='<div class="muted">⏳ AI 正在思考…</div>';
-  try{
-    const ans=await callAI([
-      {role:"system",content:"你是英语听力辅导老师。下面是本篇听力材料，学生就此提问。请用简明、适合学习者的语言作答；材料中没有的信息不要编造，必要时指出依据不足。"},
-      {role:"user",content:`【听力材料】\n${material}\n\n【学生提问】${q}`}
-    ],1200,{forceJson:false});
-    box.innerHTML=`<div class="qa-q"><b>问：</b>${esc(q)}</div><div class="qa-a"><b>答：</b>${esc(ans||"（AI 未返回内容，请换个问法重试。）")} ${ttsBtn(ans||"","zh")}</div>`;
-  }catch(e){ box.innerHTML=`<div class="muted">⚠ 提问失败：${esc(e.message)}</div>`; }
-  finally{ btn.disabled=false; }
-}
 
 function clearHistory(){
   if(!results.length){ alert("当前暂无成绩记录。"); return; }
@@ -1728,7 +1693,6 @@ function resetAll(){
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
-  $("qaCard").style.display="none";
   $("segmentsBox").style.display="none";
   $("blindBox").style.display="block";
   $("drillCard").style.display="none";
@@ -1756,7 +1720,6 @@ function redoQuiz(){
   $("vocabCard").style.display="none";
   $("analysisCard").style.display="none";
   $("compareCard").style.display="none";
-  $("qaCard").style.display="none";
   $("blindBox").style.display="block";
   $("segmentsBox").style.display="none";
   playCount=0; elapsedSec=0; matSec=0; ansSec=0; phase="material"; phaseStart=Date.now();
