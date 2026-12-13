@@ -23,6 +23,8 @@
   .sec-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
   .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
   .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .mini-reset{border:1px dashed var(--line);background:#faf7fc;border-radius:8px;padding:3px 9px;font-size:12px;color:var(--sub);cursor:pointer;line-height:1.4}
+  .mini-reset:hover{color:var(--brand);border-color:var(--brand)}
   textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;background:#fff;color:var(--ink)}
   .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
@@ -197,22 +199,27 @@
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
         <input type="range" id="speakRate" min="0.5" max="2" step="0.05" value="1" style="width:110px">
         <span id="speakRateLabel">1.00×</span>
+        <button type="button" class="mini-reset" onclick="resetSpeakRate()" title="恢复语速默认值 1.00×">默认</button>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音调
         <input type="range" id="speakPitch" min="0.5" max="1.5" step="0.05" value="1" style="width:100px">
         <span id="speakPitchLabel">1.00</span>
+        <button type="button" class="mini-reset" onclick="resetSpeakPitch()" title="恢复音调默认值 1.00">默认</button>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音量
         <input type="range" id="speakVol" min="0.2" max="1" step="0.05" value="1" style="width:100px">
         <span id="speakVolLabel">100%</span>
+        <button type="button" class="mini-reset" onclick="resetSpeakVol()" title="恢复音量默认值 100%">默认</button>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">停顿
         <input type="range" id="speakGap" min="0.3" max="2" step="0.1" value="1" style="width:100px">
         <span id="speakGapLabel">1.0×</span>
+        <button type="button" class="mini-reset" onclick="resetSpeakGap()" title="恢复停顿默认值 1.0×">默认</button>
       </label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
         <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
       </label>
+      <button type="button" class="mini-reset" onclick="resetAllSpeak()" title="把语速、音调、音量、停顿全部恢复默认">全部默认</button>
     </div>
     <div class="blind" id="blindBox">听力稿在提交答案后显示；请先听材料再作答。</div>
     <div class="passage" id="segmentsBox" style="display:none"></div>
@@ -275,7 +282,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.74</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.75</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -777,7 +784,7 @@ async function generateMaterial(){
         const data=extractJson(content);
         return {
           segs:sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))),
-          quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec),
+          quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec, plan?plan.type:"single"),
           directions:String(data.directions||"").trim()
         };
       }).catch(()=>({segs:[],quiz:[],directions:""}));
@@ -1570,9 +1577,10 @@ function sanitizeSegments(list){
   })).filter(s=>s.text);
 }
 
-function sanitizeQuiz(list, forceObjective){
+function sanitizeQuiz(list, forceObjective, defaultType){
+  const fallback=QTYPE_META[defaultType]?defaultType:"single";
   return (list||[]).map(q=>{
-    let type=QTYPE_META[q.type]?q.type:"single";
+    let type=QTYPE_META[q.type]?q.type:fallback; // AI 未给合法题型时，沿用本篇计划题型（短对话 sdialog 不再被归成 single）
     if(forceObjective) type="single"; // 真题板块只出四选一单选，混入的主观题强制转客观
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
     const options=(q.options||[]).map(stripPrefix).filter(Boolean);
@@ -1865,6 +1873,12 @@ function onGapChange(){
   gapMul=+r.value;
   const lab=$("speakGapLabel"); if(lab) lab.textContent=gapMul.toFixed(1)+"×";
 }
+/* 单项恢复默认（默认倍率均为 1），并同步滑杆位置与标签；全部默认一并复位 */
+function resetSpeakRate(){ const r=$("speakRate"); if(r){ r.value=1; onRateChange(); } }
+function resetSpeakPitch(){ const r=$("speakPitch"); if(r){ r.value=1; onPitchChange(); } }
+function resetSpeakVol(){ const r=$("speakVol"); if(r){ r.value=1; onVolChange(); } }
+function resetSpeakGap(){ const r=$("speakGap"); if(r){ r.value=1; onGapChange(); } }
+function resetAllSpeak(){ resetSpeakRate(); resetSpeakPitch(); resetSpeakVol(); resetSpeakGap(); }
 function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en";
