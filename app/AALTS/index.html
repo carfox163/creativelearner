@@ -282,7 +282,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.76</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.77</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -965,7 +965,7 @@ function startMaterialPlayback(){
     emitSegs(segments.map((s,i)=>({s,i})));
     aiQuiz.forEach((q,qi)=>{ enqueueQuestion(qi,q,lv); });
   }
-  enqueueSpeak(END_LINE,"en",{kind:"end"});
+  enqueueSpeak(endLine(lv),lv.qLang,{kind:"end"});
   scheduleStart();
   updateReplayHint();
   if(!submitted){
@@ -1356,7 +1356,7 @@ function exportScript(){
     });
   }
   L.push("");
-  L.push(END_LINE);
+  L.push(endLine(lv));
   downloadTxt(`AALTS_${lv.name}_${stampStr()}_录音稿.txt`, L);
 }
 
@@ -1875,11 +1875,30 @@ function onGapChange(){
   gapMul=+r.value;
   const lab=$("speakGapLabel"); if(lab) lab.textContent=gapMul.toFixed(1)+"×";
 }
+/* Web Speech 的 utterance 一旦开口就无法改 rate/pitch/volume：滑杆调完要即时生效，
+   只能取消当前句、保留队列，从当前句用新倍率重播。generation++ 让旧回调失效，避免串音。 */
+let _replayT=null;
+function replayWithNewParams(){
+  if(!speaking || !speakQueue.length || speakIdx>=speakQueue.length) return;
+  const idx=speakIdx;
+  if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
+  generation++;
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  currentUtt=null; paused=false;
+  speakIdx=idx;
+  highlightSpeak(speakQueue[idx]);
+  scheduleStart();
+}
+/* 松手后 220ms 再重播：拖动过程中每一格都触发 input，避免反复重启朗读。 */
+function scheduleSpeakReplay(){
+  clearTimeout(_replayT);
+  _replayT=setTimeout(replayWithNewParams,220);
+}
 /* 单项恢复默认（默认倍率均为 1），并同步滑杆位置与标签；全部默认一并复位 */
-function resetSpeakRate(){ const r=$("speakRate"); if(r){ r.value=1; onRateChange(); } }
-function resetSpeakPitch(){ const r=$("speakPitch"); if(r){ r.value=1; onPitchChange(); } }
-function resetSpeakVol(){ const r=$("speakVol"); if(r){ r.value=1; onVolChange(); } }
-function resetSpeakGap(){ const r=$("speakGap"); if(r){ r.value=1; onGapChange(); } }
+function resetSpeakRate(){ const r=$("speakRate"); if(r){ r.value=1; onRateChange(); } scheduleSpeakReplay(); }
+function resetSpeakPitch(){ const r=$("speakPitch"); if(r){ r.value=1; onPitchChange(); } scheduleSpeakReplay(); }
+function resetSpeakVol(){ const r=$("speakVol"); if(r){ r.value=1; onVolChange(); } scheduleSpeakReplay(); }
+function resetSpeakGap(){ const r=$("speakGap"); if(r){ r.value=1; onGapChange(); } scheduleSpeakReplay(); }
 function resetAllSpeak(){ resetSpeakRate(); resetSpeakPitch(); resetSpeakVol(); resetSpeakGap(); }
 function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
@@ -2047,6 +2066,8 @@ function rangeSentence(sec,pi){
 /* 考试真题式读题间隔：题间统一约 10 秒 */
 function questionGap(q){ return 10000; }
 const END_LINE="This is the End of the Test.";
+/* 结束语按题干语种走：英文考试读英文，中文考试（HSK/MHK）读中文，避免中文稿结尾冒英文。 */
+function endLine(lv){ return lv && lv.qLang==="zh" ? "本部分测试结束。" : END_LINE; }
 /* 朗读某一 Section：标题 + Directions + 各组材料稿与问题，读完即停 */
 function readSection(gn){
   const groups=effectiveGroups(); const g=groups[gn]; if(!g) return;
@@ -2124,7 +2145,7 @@ function readQuizSequence(){
     }
     aiQuiz.forEach((q,qi)=>{ enqueueQuestion(qi,q,lv); });
   }
-  enqueueSpeak(END_LINE,"en",{kind:"end"});
+  enqueueSpeak(endLine(lv),lv.qLang,{kind:"end"});
   scheduleStart();
 }
 /* 单题入队：题号单独一条，读完停 0.6 秒再读题干正文；该停顿仅朗读生效，不落听力材料与录音稿 */
@@ -2237,10 +2258,12 @@ document.addEventListener("click",e=>{
 (function initSpeakRate(){
   const r=$("speakRate");
   if(!r) return;
+  /* input 实时更新数值/标签；change 松手后调度重播，正在朗读时即时用新参数从当前句继续。 */
   r.addEventListener("input",onRateChange);
   const p=$("speakPitch"); if(p) p.addEventListener("input",onPitchChange);
   const v=$("speakVol"); if(v) v.addEventListener("input",onVolChange);
   const g=$("speakGap"); if(g) g.addEventListener("input",onGapChange);
+  [r,p,v,g].forEach(el=>{ if(el) el.addEventListener("change",scheduleSpeakReplay); });
 })();
 
 /* 文档拖入加载（仅支持 .txt） */
