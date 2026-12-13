@@ -282,7 +282,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.77</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.78</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1875,30 +1875,14 @@ function onGapChange(){
   gapMul=+r.value;
   const lab=$("speakGapLabel"); if(lab) lab.textContent=gapMul.toFixed(1)+"×";
 }
-/* Web Speech 的 utterance 一旦开口就无法改 rate/pitch/volume：滑杆调完要即时生效，
-   只能取消当前句、保留队列，从当前句用新倍率重播。generation++ 让旧回调失效，避免串音。 */
-let _replayT=null;
-function replayWithNewParams(){
-  if(!speaking || !speakQueue.length || speakIdx>=speakQueue.length) return;
-  const idx=speakIdx;
-  if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
-  generation++;
-  if("speechSynthesis" in window) speechSynthesis.cancel();
-  currentUtt=null; paused=false;
-  speakIdx=idx;
-  highlightSpeak(speakQueue[idx]);
-  scheduleStart();
-}
-/* 松手后 220ms 再重播：拖动过程中每一格都触发 input，避免反复重启朗读。 */
-function scheduleSpeakReplay(){
-  clearTimeout(_replayT);
-  _replayT=setTimeout(replayWithNewParams,220);
-}
+/* Web Speech 的 utterance 一旦开口就无法改 rate/pitch/volume；但 speakOne 每读一句都会
+   实时读取 rateMul/pitchMul/volMul，句间停顿实时读取 gapMul。因此滑杆只更新全局倍率即可：
+   当前句正常读完不打断，下一句自动用新参数，不重播、不串音。 */
 /* 单项恢复默认（默认倍率均为 1），并同步滑杆位置与标签；全部默认一并复位 */
-function resetSpeakRate(){ const r=$("speakRate"); if(r){ r.value=1; onRateChange(); } scheduleSpeakReplay(); }
-function resetSpeakPitch(){ const r=$("speakPitch"); if(r){ r.value=1; onPitchChange(); } scheduleSpeakReplay(); }
-function resetSpeakVol(){ const r=$("speakVol"); if(r){ r.value=1; onVolChange(); } scheduleSpeakReplay(); }
-function resetSpeakGap(){ const r=$("speakGap"); if(r){ r.value=1; onGapChange(); } scheduleSpeakReplay(); }
+function resetSpeakRate(){ const r=$("speakRate"); if(r){ r.value=1; onRateChange(); } }
+function resetSpeakPitch(){ const r=$("speakPitch"); if(r){ r.value=1; onPitchChange(); } }
+function resetSpeakVol(){ const r=$("speakVol"); if(r){ r.value=1; onVolChange(); } }
+function resetSpeakGap(){ const r=$("speakGap"); if(r){ r.value=1; onGapChange(); } }
 function resetAllSpeak(){ resetSpeakRate(); resetSpeakPitch(); resetSpeakVol(); resetSpeakGap(); }
 function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
@@ -2258,12 +2242,11 @@ document.addEventListener("click",e=>{
 (function initSpeakRate(){
   const r=$("speakRate");
   if(!r) return;
-  /* input 实时更新数值/标签；change 松手后调度重播，正在朗读时即时用新参数从当前句继续。 */
+  /* input 实时更新全局倍率与标签；当前句读完不打断，下一句自动用新参数，无需重播。 */
   r.addEventListener("input",onRateChange);
   const p=$("speakPitch"); if(p) p.addEventListener("input",onPitchChange);
   const v=$("speakVol"); if(v) v.addEventListener("input",onVolChange);
   const g=$("speakGap"); if(g) g.addEventListener("input",onGapChange);
-  [r,p,v,g].forEach(el=>{ if(el) el.addEventListener("change",scheduleSpeakReplay); });
 })();
 
 /* 文档拖入加载（仅支持 .txt） */
