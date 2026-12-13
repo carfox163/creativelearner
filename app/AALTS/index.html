@@ -181,7 +181,7 @@
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="playDirections" checked onchange="updateReplayHint()"> 开头朗读 Directions</label>
     </div>
     <div class="toolbar">
-      <button class="btn primary" onclick="startListening()">▶ 开始听力训练</button>
+      <button class="btn primary" id="btnStartListen" onclick="startListening()">▶ 开始听力训练</button>
       <button class="btn" onclick="resetAll()">🔄 重置</button>
       <span class="muted" id="timer">用时 0 秒</span>
     </div>
@@ -282,7 +282,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.78</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.79</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -601,6 +601,7 @@ function onLevelChange(){ fullSet=false; initTypeConfig(curLevel()); updateLevel
 const INTRO_NOTE="　　在此粘贴听力素材原文，或将 .txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。\n　　AI 辅助听力训练系统 AI-Assisted Listening Training System（AALTS）是面向全球跨文化听力学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型生成贴合水平的听力材料与题目，先盲听作答，提交后再对照听力稿、译文与解析复盘，帮助循序渐进提升听力理解能力。";
 const LS="cl_listening_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
+let genBusy=false; // 生成锁：防止连点「开始听力训练」发起多波 AI 请求导致数据错乱
 let segments=[], aiQuiz=[], aiAnswers=[], submitted=false;
 let paragraphsData=[], analysisData=[], vocabData=[], directions="";
 let passages=[];
@@ -613,7 +614,8 @@ try{
 /* ---------- 云端记录同步（未登录/断网时退回本地） ---------- */
 async function syncCloudRecord(rec){
   if(!window.CLAuth||!rec) return;
-  await CLAuth.uploadRecord("aalts", rec, rec.acc, rec.sec);
+  try{ await CLAuth.uploadRecord("aalts", rec, rec.acc, rec.sec); }
+  catch(e){ /* 未登录/断网/云端故障：静默退回本地成绩，不影响判分与本地记录 */ }
 }
 async function mergeCloud(){
   if(!window.CLAuth) return;
@@ -692,23 +694,32 @@ function updateReplayHint(){
 
 /* ================= 流程：开始训练 → 重置 → 计时 → 生成听力稿与题目 ================= */
 async function startListening(){
-  const lv=curLevel();
-  submitted=false; segments=[]; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[]; directions=""; passages=[];
-  playCount=0;
-  clearInterval(timerInt); elapsedSec=0;
-  $("timer").textContent="用时 0 秒";
-  $("gradeResult").textContent="";
-  $("quizBox").innerHTML="";
-  $("vocabCard").style.display="none";
-  $("analysisCard").style.display="none";
-  $("compareCard").style.display="none";
-  $("segmentsBox").style.display="none";
-  $("blindBox").style.display="block";
-  $("drillCard").style.display="";
-  updateLevelTitle();
-  startTime=Date.now();
-  timerInt=setInterval(()=>{elapsedSec=Math.floor((Date.now()-startTime)/1000);$("timer").textContent="用时 "+elapsedSec+" 秒"},1000);
-  await generateMaterial();
+  if(genBusy) return;              // 生成中连点直接忽略，避免多波请求互相覆盖
+  genBusy=true;
+  const _btn=$("btnStartListen");
+  if(_btn){ _btn.disabled=true; _btn.textContent="⏳ 正在生成…"; }
+  try{
+    const lv=curLevel();
+    submitted=false; segments=[]; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[]; directions=""; passages=[];
+    playCount=0;
+    clearInterval(timerInt); elapsedSec=0;
+    $("timer").textContent="用时 0 秒";
+    $("gradeResult").textContent="";
+    $("quizBox").innerHTML="";
+    $("vocabCard").style.display="none";
+    $("analysisCard").style.display="none";
+    $("compareCard").style.display="none";
+    $("segmentsBox").style.display="none";
+    $("blindBox").style.display="block";
+    $("drillCard").style.display="";
+    updateLevelTitle();
+    startTime=Date.now();
+    timerInt=setInterval(()=>{elapsedSec=Math.floor((Date.now()-startTime)/1000);$("timer").textContent="用时 "+elapsedSec+" 秒"},1000);
+    await generateMaterial();
+  }finally{
+    genBusy=false;
+    if(_btn){ _btn.disabled=false; _btn.textContent="▶ 开始听力训练"; }
+  }
 }
 
 /* 生成听力稿分段（segments）与题目（quiz），大模型只出文本，音频由浏览器 TTS 朗读 */
