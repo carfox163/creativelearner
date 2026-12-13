@@ -295,7 +295,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.80</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.81</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -614,9 +614,13 @@ function onLevelChange(){ fullSet=false; initTypeConfig(curLevel()); updateLevel
 const INTRO_NOTE="　　在此粘贴听力素材原文，或将 .txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。\n　　AI 辅助听力训练系统 AI-Assisted Listening Training System（AALTS）是面向全球跨文化听力学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型生成贴合水平的听力材料与题目，先盲听作答，提交后再对照听力稿、译文与解析复盘，帮助循序渐进提升听力理解能力。";
 const LS="cl_listening_results_v2";
 const LS_FAV="cl_listening_favorites_v1";
+const LS_DEL="cl_listening_deleted_v1";
 let favs=[];
+let deletedAt=new Set(); // 已手动清空的成绩时间戳黑名单，防止云端旧记录刷新后复活
+function loadDeleted(){ try{ deletedAt=new Set(JSON.parse(localStorage.getItem(LS_DEL)||"[]")); }catch(e){ deletedAt=new Set(); } }
+function saveDeleted(){ try{ localStorage.setItem(LS_DEL,JSON.stringify([...deletedAt])); }catch(e){} }
 /* 跟读录音（仅当前会话，不落盘） */
-let mediaRecorder=null, recChunks=[], recQi=-1, recUrls={};
+let mediaRecorder=null, recQi=-1, recUrls={};
 function loadFavs(){ try{ favs=JSON.parse(localStorage.getItem(LS_FAV)||"[]"); if(!Array.isArray(favs)) favs=[]; }catch(e){ favs=[]; } }
 function saveFavs(){ try{ localStorage.setItem(LS_FAV,JSON.stringify(favs)); }catch(e){} }
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
@@ -658,6 +662,7 @@ async function mergeCloud(){
     rows.forEach(function(row){
       const p=row.payload||{};
       const item=Object.assign({},p,{acc:row.score!=null?row.score:p.acc, sec:row.duration_sec!=null?row.duration_sec:p.sec});
+      if(item.at && deletedAt.has(item.at)) return; // 已手动清空的条目，不再从云端拉回
       if(item.at && !byAt[item.at]) byAt[item.at]=item;
     });
     results=Object.keys(byAt).sort(function(a,b){return String(b).localeCompare(String(a));}).map(function(k){return byAt[k];});
@@ -1081,7 +1086,9 @@ function gradeQuiz(){
   $("gradeResult").textContent=`材料 ${matSec}s · 答题 ${ansSec}s · 客观题正确率 ${right}/${objective}（${acc}%）`;
   fetchReview();
   const lv=curLevel();
-  results.unshift({acc,sec,mat:matSec,ans:ansSec,lang:lv.lang,level:lv.name,subjAvg:null,at:new Date().toLocaleString()});
+  const newAt=new Date().toLocaleString();
+  if(deletedAt.has(newAt)){ deletedAt.delete(newAt); saveDeleted(); } // 新成绩撞黑名单时间戳则移出
+  results.unshift({acc,sec,mat:matSec,ans:ansSec,lang:lv.lang,level:lv.name,subjAvg:null,at:newAt});
   localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
   syncCloudRecord(results[0]);
   gradeSubjectives(subjIdx);
@@ -1432,27 +1439,32 @@ function exportScript(){
 async function toggleRecord(qi){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){ alert("当前浏览器不支持录音，请用 Edge 打开。"); return; }
   if(recQi===qi){ stopRecord(); return; }
+  stopRecord(); // 切题前先停掉上一题录音，释放麦克风，避免新旧录音串题
   try{
     const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    mediaRecorder=new MediaRecorder(stream);
-    recChunks=[];
-    mediaRecorder.ondataavailable=ev=>{ if(ev.data&&ev.data.size) recChunks.push(ev.data); };
-    mediaRecorder.onstop=()=>{
-      const blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+    const chunks=[]; // 每题 recorder 自己的闭包片段，不再共用全局数组
+    const rec=new MediaRecorder(stream);
+    rec.ondataavailable=ev=>{ if(ev.data&&ev.data.size) chunks.push(ev.data); };
+    rec.onstop=()=>{
+      const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
       const url=URL.createObjectURL(blob);
       if(recUrls[qi]) URL.revokeObjectURL(recUrls[qi]);
       recUrls[qi]=url;
       const rb=document.querySelector(`[data-recbox="${qi}"]`);
       if(rb) rb.innerHTML=`<audio controls src="${url}" style="margin-top:8px;width:100%"></audio>`;
       stream.getTracks().forEach(t=>t.stop());
-      refreshRecBtns();
+      if(recQi===qi){ recQi=-1; refreshRecBtns(); }
     };
-    mediaRecorder.start();
+    rec.start();
+    mediaRecorder=rec;
     recQi=qi; refreshRecBtns();
   }catch(e){ alert("无法访问麦克风："+e.message); }
 }
 function stopRecord(){
-  if(mediaRecorder&&mediaRecorder.state!=="inactive"){ mediaRecorder.stop(); }
+  if(mediaRecorder&&mediaRecorder.state!=="inactive"){
+    try{ mediaRecorder.stop(); }catch(e){}
+  }
+  mediaRecorder=null;
   recQi=-1; refreshRecBtns();
 }
 function refreshRecBtns(){
@@ -1465,6 +1477,12 @@ function refreshRecBtns(){
 
 /* ================= 收藏题本 ================= */
 function favKey(q){ return (q.pi||0)+"|"+String(q.q||"").trim(); }
+function refreshFavBtns(){
+  document.querySelectorAll(".fav-btn[data-fav]").forEach(b=>{
+    const qi=+b.dataset.fav; const q=aiQuiz[qi]; if(!q) return;
+    b.textContent=favs.some(f=>f.key===favKey(q))?"★":"☆";
+  });
+}
 function toggleFav(qi){
   const q=aiQuiz[qi]; if(!q) return;
   const k=favKey(q);
@@ -1474,12 +1492,12 @@ function toggleFav(qi){
     const segs=segments.filter(s=>(s.pi||0)===(q.pi||0)).map(s=>({role:s.role||"",text:s.text}));
     favs.unshift({key:k,at:new Date().toISOString(),type:q.type,q:q.q,options:q.options||[],ans:q.ans,explain:q.explain,secLabel:q.secLabel||"",segs});
   }
-  saveFavs(); renderFavs();
+  saveFavs(); renderFavs(); refreshFavBtns();
 }
 function clearFavs(){
   if(!favs.length){ alert("当前暂无收藏。"); return; }
   if(!confirm("确定清空收藏题本？此操作不可恢复。")) return;
-  favs=[]; saveFavs(); renderFavs();
+  favs=[]; saveFavs(); renderFavs(); refreshFavBtns();
 }
 function playFav(fi){
   const f=favs[fi]; if(!f) return;
@@ -1488,7 +1506,7 @@ function playFav(fi){
   enqueueSpeak(f.q,detectLang(f.q),{kind:"fav-q",rid:f.key});
   startQueue();
 }
-function removeFav(fi){ favs.splice(fi,1); saveFavs(); renderFavs(); }
+function removeFav(fi){ favs.splice(fi,1); saveFavs(); renderFavs(); refreshFavBtns(); }
 function renderFavs(){
   const box=$("favBox"); if(!box) return;
   if(!favs.length){ box.innerHTML='<span class="muted">暂无收藏。点题卡上的 ☆ 即可把本题与材料存入题本。</span>'; return; }
@@ -1526,6 +1544,8 @@ function renderHistory(){
 function clearHistory(){
   if(!results.length){ alert("当前暂无成绩记录。"); return; }
   if(!confirm("确定清空历次成绩？此操作不可恢复。")) return;
+  results.forEach(r=>{ if(r&&r.at) deletedAt.add(r.at); }); // 记入黑名单，避免云端旧记录刷新后复活
+  saveDeleted();
   results=[];
   localStorage.removeItem(LS);
   renderHistory();
@@ -1933,6 +1953,7 @@ function loadVoicePrefs(){
 }
 let activeKey=""; // 当前正在朗读的对象标识，用于区分“同一喇叭再点暂停”与“切换到其他喇叭”
 let _startTimer=null;
+let _pauseTimer=null; // 句间停顿定时器，纳入代际令牌，停止后重播不双启
 let generation=0; // 打断代际：每次 stopSpeech 递增，使旧 utterance 的异步回调失效，避免污染新朗读
 let currentUtt=null; // 当前正在播放的 utterance 引用
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
@@ -2000,6 +2021,7 @@ function stopSpeech(){
   speakQueue=[];
   speakIdx=0;
   if(_startTimer){ clearTimeout(_startTimer); _startTimer=null; }
+  if(_pauseTimer){ clearTimeout(_pauseTimer); _pauseTimer=null; }
   generation++; // 让旧 utterance 的 onstart/onend/onerror 回调全部失效
   currentUtt=null;
   if("speechSynthesis" in window) speechSynthesis.cancel();
@@ -2115,11 +2137,15 @@ function speakOne(text,lang,role,onend,onstartCb){
 function startQueue(){
   if(speakIdx>=speakQueue.length){ speaking=false; paused=false; activeKey=""; clearSpeakHighlight(); updateSpeakProgress(); return; }
   const it=speakQueue[speakIdx];
+  const myGen=generation; // 记录本次代际，停顿回调据此失效
   if(it.kind==="question"&&phase==="material"){ phase="answer"; phaseStart=Date.now(); } // 首题朗读起，材料阶段定格、进入答题阶段
   updateSpeakProgress(it.kind,it.qi,aiQuiz.length);
   speakOne(it.text,it.lang,it.role,()=>{
     speakIdx++;
-    if(it.pauseAfter){ setTimeout(startQueue,Math.round(it.pauseAfter*gapMul)); } else { startQueue(); }
+    if(it.pauseAfter){
+      if(_pauseTimer) clearTimeout(_pauseTimer);
+      _pauseTimer=setTimeout(()=>{ _pauseTimer=null; if(myGen!==generation) return; startQueue(); },Math.round(it.pauseAfter*gapMul));
+    } else { startQueue(); }
   },()=>highlightSpeak(it));
 }
 function speakText(text,lang,role){
@@ -2503,6 +2529,7 @@ updateLevelTitle();
 renderSections();
 renderQTypes();
 renderHistory();
+loadDeleted();
 loadFavs();
 renderFavs();
 </script>
