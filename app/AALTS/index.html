@@ -669,6 +669,7 @@ async function mergeCloud(){
     localStorage.setItem(LS,JSON.stringify(results)); renderHistory();
   }catch(e){ /* 未登录/断网/云端故障：静默保留本地成绩，不抛未处理拒绝 */ }
 }
+loadDeleted(); // 先于云端合并加载黑名单，避免依赖“网络请求必然异步”的时序
 mergeCloud().catch(()=>{});
 
 function $(id){return document.getElementById(id)}
@@ -2529,7 +2530,6 @@ updateLevelTitle();
 renderSections();
 renderQTypes();
 renderHistory();
-loadDeleted();
 loadFavs();
 renderFavs();
 </script>
