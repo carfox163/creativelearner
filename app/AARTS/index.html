@@ -54,7 +54,8 @@
   .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
-  .status.info{display:block;background:#e3f1f3;color:var(--brand-d);border:1px solid #c7e3e8}
+  .status.info{display:block;background:#e3f1f3;color:var(--brand-d);border:1px solid #c7e3e8;font-size:16px;font-weight:700;line-height:1.7;padding:16px 18px;border-radius:12px;letter-spacing:.2px;animation:status-busy-aarts 1.5s ease-in-out infinite}
+  @keyframes status-busy-aarts{0%,100%{opacity:1;background:#e3f1f3;border-color:#c7e3e8}50%{opacity:.72;background:#d6edf0;border-color:var(--brand)}}
   .compare-group{margin:14px 0}
   .compare-group-title{font-size:15px;font-weight:800;color:var(--brand-d);border-left:3px solid var(--brand);padding-left:8px;margin:0 0 8px}
   .pair{padding:12px 0;border-bottom:1px dashed var(--line)}

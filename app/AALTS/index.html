@@ -57,7 +57,8 @@
   .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
-  .status.info{display:block;background:#f4eef8;color:var(--brand-d);border:1px solid #ddd0ec}
+  .status.info{display:block;background:#f4eef8;color:var(--brand-d);border:1px solid #ddd0ec;font-size:16px;font-weight:700;line-height:1.7;padding:16px 18px;border-radius:12px;letter-spacing:.2px;animation:status-busy-aalts 1.5s ease-in-out infinite}
+  @keyframes status-busy-aalts{0%,100%{opacity:1;background:#f4eef8;border-color:#ddd0ec}50%{opacity:.72;background:#e9ddf3;border-color:var(--brand)}}
   .pair{padding:12px 0;border-bottom:1px dashed var(--line)}
   .pair:last-child{border-bottom:0}
   .pair .en{font-size:16px;line-height:1.9;color:var(--ink)}
