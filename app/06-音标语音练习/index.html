@@ -434,9 +434,23 @@ function getCloudAudio(text,rate){
   const key=cacheKey(text)+"@"+rate;
   if(audioCache.has(key)) return Promise.resolve(audioCache.get(key));
   const q=new URLSearchParams({sharecode:SHARE,text:text,voice:VOICES[voiceGender],rate:String(rate)});
-  return fetch(TTS_BASE+"/tts?"+q.toString(),{cache:"force-cache"})
+  // 沙箱休眠时网关直接 502（响应体为空），这里先经本站 /api/tts-warm 等待唤醒，
+  // 避免用户第一次点朗读没声音、要等很久才回退到本地语音。
+  return warmTts()
+    .then(()=>fetch(TTS_BASE+"/tts?"+q.toString(),{cache:"force-cache"}))
     .then(r=>{ if(!r.ok) throw new Error("tts "+r.status); return r.blob(); })
     .then(blob=>{ const url=URL.createObjectURL(blob); audioCache.set(key,url); usingCloud=true; setSrcTip(); return url; });
+}
+let warmPromise=null;
+/* 唤醒配音坊沙箱：服务端轮询 /health，最多约 60 秒；同一时刻只发一次请求 */
+function warmTts(){
+  if(warmPromise) return warmPromise;
+  const done=()=>{ warmPromise=null; };
+  warmPromise=fetch("/api/tts-warm?wait=1",{cache:"no-store"})
+    .then(r=>r.json()).then(d=>!!(d&&d.ok))
+    .catch(()=>false)
+    .then(ok=>{ done(); return ok; });
+  return warmPromise;
 }
 function localSpeak(text,rate){
   usingCloud=false; setSrcTip();

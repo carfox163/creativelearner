@@ -1,0 +1,39 @@
+name: Keep TTS Studio Warm
+
+# 定时保活 AALTS-TTS-Studio 沙箱。
+# 该沙箱闲置后会休眠，网关对休眠态请求直接返回 502（响应体为空），
+# 冷启动需要几十秒。用户点开页面时就会白屏，得刷新第二次才出内容。
+# 这里每 10 分钟打一次 /health 探针（带 sharecode），让容器保持唤醒状态。
+#
+# 触发方式：
+#   schedule  —— 每 10 分钟一次（GitHub Actions 允许的最小粒度为 5 分钟）
+#   workflow_dispatch —— 手动点一次立即执行
+#
+# 说明：失败不阻塞主流程，退出码恒为 0，避免频繁的红色告警邮件。
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  warm:
+    name: ping tts studio
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping health endpoint
+        run: |
+          URL="https://aalts-tts-studio.app.workbuddy.host/health?sharecode=XMLV46MOHT"
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$URL" || echo "000")
+            echo "attempt $i -> HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "TTS Studio is awake."
+              exit 0
+            fi
+            # 冷启动期间容器可能还没起来，稍等再试
+            sleep 15
+          done
+          echo "TTS Studio still cold, will retry on next schedule."
+          exit 0

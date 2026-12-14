@@ -1744,7 +1744,7 @@ function bindUnit(u){
       const prompt =
         '你是大学英语精读课资深教师，正在给大学生上课。请针对下面这一段课文，生成一份可直接用于课堂讲授的讲稿，要求：\n'+
         '1) 先用一句话点明本段主旨（中英双语）；\n'+
-        '2) 逐句精讲：挑出本段 4-8 个重点单词/短语，给出音标、词性、中文释义和课文语境用法；\n'+
+        '2) 逐句精讲：挑出本段 4-8 个重点单词/短语，给出词性、中文释义和课文语境用法；音标只在有把握时给出（务必准确），拿不准就不要写音标，避免误导学生；\n'+
         '3) 长难句拆解：找出 1-2 个复杂句，分析主干与从句结构并给出通顺译文；\n'+
         '4) 文化/修辞/写作手法点评（如有）；\n'+
         '5) 设计 2 个课堂提问（理解 + 批判思考），附参考答案要点；\n'+
@@ -1981,6 +1981,9 @@ window.addEventListener('hashchange', ()=>{
       if(!t){ flushPara(); closeList(); return; }
       if(/^(-{3,}|\*{3,}|_{3,})$/.test(t)){ flushPara(); closeList(); html+='<hr>'; return; }
       let m;
+      /* 引用行 > text：例句/原句对照，渲染成带色条的引用块 */
+      if(/^&gt;\s?/.test(t)){ flushPara(); closeList();
+        html+='<blockquote>'+mdInline(t.replace(/^&gt;\s?/,''))+'</blockquote>'; return; }
       if((m=t.match(/^(#{1,4})\s+(.+)$/))){ flushPara(); closeList();
         const lv=m[1].length; html+='<h'+lv+'>'+mdInline(m[2])+'</h'+lv+'>'; return; }
       if((m=t.match(/^[-*+]\s+(.+)$/))){ flushPara();

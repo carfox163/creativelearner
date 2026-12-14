@@ -128,6 +128,14 @@ h2.sec .bar{width:5px;height:18px;border-radius:3px;background:var(--brand)}
 .qr-box canvas,.qr-box img{max-width:100%;width:230px;height:230px;image-rendering:pixelated;border-radius:8px}
 .qr-box .joink{font-family:ui-monospace,monospace;font-size:22px;font-weight:900;
   letter-spacing:4px;color:var(--brand2);margin:10px 0 4px}
+.dynqr canvas,.dynqr img{width:200px!important;height:200px!important}
+.dyncode{font-family:ui-monospace,monospace;font-size:30px;font-weight:900;letter-spacing:6px;
+  color:var(--brand2);margin-top:10px;font-variant-numeric:tabular-nums}
+.dynhint{font-size:12px;color:#b45309;margin-top:2px;font-weight:700}
+.sign-field{background:#fff8e7;border:1px solid #f0c674;border-radius:10px;padding:10px 12px;margin-top:12px}
+.sign-field .lab{font-size:12px;color:#92400e;font-weight:800;display:block;margin-bottom:5px}
+.sign-field input{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:6px;text-align:center;
+  width:100%;border:1px solid #f0c674;border-radius:8px;padding:6px;font-weight:800}
 .count-num{font-family:ui-monospace,monospace;font-size:64px;font-weight:900;letter-spacing:4px;
   color:var(--brand2);text-align:center;font-variant-numeric:tabular-nums}
 .mode-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -171,6 +179,22 @@ h2.sec .bar{width:5px;height:18px;border-radius:3px;background:var(--brand)}
 .disc-item .acts button{border:none;background:transparent;color:var(--muted);font-size:12px}
 .disc-item .acts button:hover{color:var(--brand)}
 .disc-item.reply{margin-left:26px;background:#f2f7f5}
+/* 讨论观点词云 */
+.wordcloud{border:1px solid var(--line2);border-radius:14px;padding:16px;background:linear-gradient(135deg,#fbfdfc,#f2f8f5);margin-bottom:16px}
+.wordcloud h4{margin:0 0 4px;font-size:14px;color:var(--brand2);display:flex;align-items:center;gap:8px}
+.wordcloud .wtools{margin-left:auto;display:flex;gap:6px}
+.wordcloud .wtools button{font-size:11px;border:1px solid var(--line2);background:#fff;border-radius:7px;padding:3px 9px;cursor:pointer;color:var(--ink2)}
+.wordcloud .wtools button:hover{border-color:var(--brand)}
+.wc-words{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:baseline;margin-top:10px;line-height:1.35}
+.wc-words .w{cursor:pointer;border-radius:6px;padding:1px 5px;transition:.12s;font-weight:700}
+.wc-words .w:hover{background:#dff0e8}
+.wc-words .w.on{background:var(--brand);color:#fff}
+.wc-words .w[data-n="1"]{color:#9ab3a8;font-size:13px}
+.wc-words .w[data-n="2"]{color:#6f9b89;font-size:16px}
+.wc-words .w[data-n="3"]{color:#3f8268;font-size:20px}
+.wc-words .w[data-n="4"]{color:#1f6a4d;font-size:25px}
+.wc-words .w[data-n="5"]{color:#0b554f;font-size:31px}
+.disc-item.dim{opacity:.28}
 
 /* AI 助教 */
 .ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
@@ -203,6 +227,21 @@ h2.sec .bar{width:5px;height:18px;border-radius:3px;background:var(--brand)}
 .err{color:var(--danger);font-size:12px;min-height:16px;margin-top:6px}
 .offline-note{background:var(--gold-soft);border:1px solid #f5d08a;border-radius:10px;
   padding:9px 13px;font-size:12px;color:var(--gold);margin-bottom:16px}
+/* 新增面板样式 */
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.res-item:hover{border-color:var(--line2)}
+.emo-row{display:flex;gap:10px;flex-wrap:wrap}
+.emo-row button{font-size:26px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;transition:.15s}
+.emo-row button:hover{border-color:var(--brand)}
+.emo-row button.on{outline:2px solid var(--brand);background:var(--brand-soft)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bar-track{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:inline-block;min-width:60px}
+.bar-fill{display:block;height:100%;background:var(--brand);border-radius:5px}
+.exam-q{padding:14px 0;border-bottom:1px solid var(--line)}
+.exam-q h4{margin:0 0 10px;font-size:15px;line-height:1.5}
+.pill.ok{background:var(--brand-soft);color:var(--brand2)}
+
 </style>
 </head>
 <body>
@@ -224,6 +263,7 @@ h2.sec .bar{width:5px;height:18px;border-radius:3px;background:var(--brand)}
 <div class="toast" id="toast"></div>
 
 <script src="/assets/cl-auth.js"></script>
+<script src="supabase-js.js"></script>
 <script src="qrcode.min.js"></script>
 <script>
 /* ============================================================
@@ -240,8 +280,29 @@ const S = {
   cloud: false,       // 云端是否可用
   session: null,      // 当前签到会话
   timer: null,
-  picked: null
+  tick: null,         // 面板轮询定时器
+  signTimer: null,    // 动态签到码刷新定时器
+  realtime: null,     // Supabase Realtime 频道
+  picked: null,
+  busy: false
 };
+
+/* ============ 动态签到码（与后端 classroom.mjs 完全一致的算法） ============
+   码 = FNV1a(salt|时间片) 取 6 位，每 10 秒换一片；salt 由服务端发起签到时生成。
+   校验只认当前片：截图约 10 秒内即失效（微助教同款），跨片需重新扫码。 */
+const SIGN_WINDOW_MS = 10000;
+function salt8(){ return Math.random().toString(36).slice(2)+Date.now().toString(36); }
+function signCode(salt, w){
+  const str=String(salt||'')+'|'+w; let h=2166136261>>>0;
+  for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; }
+  return String(h%1000000).padStart(6,'0');
+}
+function signCheck(salt, sign, now){
+  const w=Math.floor((now==null?Date.now():now)/SIGN_WINDOW_MS);
+  const code=String(sign||'').replace(/\D/g,'');
+  if(!/^\d{6}$/.test(code)) return false;
+  return signCode(salt,w)===code;
+}
 
 /* ---------- 工具 ---------- */
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2200); }
@@ -252,21 +313,91 @@ $('#mask').addEventListener('click',e=>{ if(e.target===$('#mask')) closeModal();
 /* 本地存储 key */
 const LK = {
   classes:'cl_ai_classrooms', members:'cl_ai_members', sessions:'cl_ai_sessions',
-  checkins:'cl_ai_checkins', scores:'cl_ai_scores', disc:'cl_ai_disc', peer:'cl_ai_peer'
+  checkins:'cl_ai_checkins', scores:'cl_ai_scores', disc:'cl_ai_disc', peer:'cl_ai_peer',
+  rollStar:'cl_ai_rollstar', quizzes:'cl_ai_quizzes', quizans:'cl_ai_quizans',
+  hw:'cl_ai_hw', hwsub:'cl_ai_hwsub', qa:'cl_ai_qa', exams:'cl_ai_exams',
+  examrec:'cl_ai_examrec', fb:'cl_ai_fb', auth:'cl_ai_auth'
 };
 function lget(k,d){ try{ return JSON.parse(localStorage.getItem(k)||'null')||d; }catch(e){ return d; } }
 function lset(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+/* 按班级码读写某个本地集合 */
+function lbag(key,code){ const all=lget(key,{}); return all[code]||[]; }
+function lbagSet(key,code,list){ const all=lget(key,{}); all[code]=list; lset(key,all); }
+/* 本机多窗口实时通知（教师窗口 ↔ 学生窗口同机演示时立即联动） */
+const BC = (typeof BroadcastChannel!=='undefined') ? new BroadcastChannel('cl_ai_bus') : null;
+function busEmit(){ try{ BC && BC.postMessage({t:Date.now(),what:'change'}); }catch(e){} }
+/* 当前面板的实时刷新回调（由各面板注册，收到本机广播或云端 Realtime 事件时立即调用） */
+let REALTIME_REFRESH = null;
+function busInit(){
+  if(BC) BC.onmessage=(ev)=>{ const w=ev&&ev.data&&ev.data.what;
+    if(w==='change' && typeof REALTIME_REFRESH==='function'){ REALTIME_REFRESH(); } };
+}
+busInit();
+function busOn(fn){ REALTIME_REFRESH=fn; }
+function busOff(){ REALTIME_REFRESH=null; }
+function uid8(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 
-/* 云端调用，失败返回 {__offline:true} */
+/* 账号状态（Supabase Auth，可选） */
+const AUTH = { uid:'', profile:null };
+
+/* 云端调用：{__offline:true} = 后端不可用（自动落本地）；{__err:true} = 在线但业务出错 */
 async function api(action, extra){
+  const body = Object.assign({action}, extra||{});
+  if(AUTH.uid && !body.uid) body.uid = AUTH.uid;
   try{
     const r = await fetch('/api/classroom',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(Object.assign({action},extra||{}))});
-    const j = await r.json();
-    if(!r.ok) return {__offline:true, error:j.error||('HTTP '+r.status)};
+      body:JSON.stringify(body)});
+    let j=null;
+    try{ j = await r.json(); }catch(e){ return {__offline:true, error:'后端接口未就绪（返回非 JSON）'}; }
+    if(r.status===503) return {__offline:true, error:(j&&j.error)||'后端未配置 Supabase'};
     S.cloud = true;
-    return j;
-  }catch(e){ return {__offline:true, error:e.message}; }
+    if(!r.ok) return Object.assign({}, j||{}, {__err:true, error:(j&&j.error)||('HTTP '+r.status)});
+    return j||{};
+  }catch(e){ return {__offline:true, error:e.message||'网络不可用'}; }
+}
+
+/* ============ Realtime 秒级同步（Supabase Realtime，只读订阅） ============
+   前端用公开 publishable key 订阅本班互动表变更，事件到达即刷新当前面板；
+   所有写仍走 /api/classroom（service_role），RLS 只放开 SELECT。
+   无 SDK / 无云端 / 未建表时静默降级到本机广播 + 轮询。 */
+const RT_URL = 'https://svjhgnjldbnxhzgarahn.supabase.co';
+const RT_ANON = 'sb_publishable_-JbvgsW_mGK_npYQY2DMpQ_nqUofB69';
+let RT_LAST = 0;
+async function initRealtime(){
+  if(!S.cloud || !S.cls) return;
+  if(typeof supabase === 'undefined') return;           // SDK 没加载
+  try{
+    const cfg = await api('realtime-config',{code:S.cls.code});
+    if(cfg.__offline || cfg.__err || !cfg.classId) return;
+    if(S.realtime){ try{ S.realtime.removeAllChannels(); }catch(e){} S.realtime=null; }
+    const sb = supabase.createClient(RT_URL, RT_ANON, {
+      realtime:{ params:{eventsPerSecond:20} }
+    });
+    S.realtime = sb;
+    const cid = cfg.classId;
+    const fire = ()=>{ if(Date.now()-RT_LAST<120) return; RT_LAST=Date.now();
+      if(typeof REALTIME_REFRESH==='function') REALTIME_REFRESH(); };
+    // 一张频道订阅多张表，按 classroom id 过滤（签到会话用 class_id；签到记录经 session 无 class_id，订阅整表由前端按 sid 过滤）
+    const ch = sb.channel('class-'+cid)
+      .on('postgres_changes',{event:'*',schema:'public',table:'cl_checkin_sessions',filter:'class_id=eq.'+cid},fire)
+      .on('postgres_changes',{event:'*',schema:'public',table:'cl_checkins'},fire)
+      .on('postgres_changes',{event:'*',schema:'public',table:'cl_quiz_answers'},fire)
+      .on('postgres_changes',{event:'*',schema:'public',table:'cl_discussions'},fire)
+      .on('postgres_changes',{event:'*',schema:'public',table:'cl_qa'},fire)
+      .on('postgres_changes',{event:'*',schema:'public',table:'cl_feedback'},fire)
+      .subscribe();
+    window.__rtChannel = ch;
+  }catch(e){ /* 订阅失败不影响单机功能 */ }
+}
+/* 探活：确定云端是否真的可用（表已建） */
+let CLOUD_READY = false;
+async function probeCloud(){
+  try{
+    const r = await api('ping');
+    CLOUD_READY = !r.__offline;
+    S.cloud = CLOUD_READY;
+    if(r && r.migrated === false) S.cloud = false;   // 接口在但表没建
+  }catch(e){ CLOUD_READY = false; S.cloud = false; }
 }
 
 /* 当前班的数据（本地视图） */
@@ -345,7 +476,12 @@ function render(){
 function renderEntry(){
   $('#topbar').classList.remove('hidden');
   $('#clsChip').classList.add('hidden'); $('#btnHome').classList.add('hidden'); $('#btnQuit').classList.add('hidden');
-  const joinCode = new URLSearchParams(location.search).get('join')||'';
+  const _q = new URLSearchParams(location.search);
+  const joinCode = _q.get('join')||'';
+  // 动态签到码：扫码进入时记录 sign/sid，加入后自动带入签到页
+  if(_q.get('sign') && _q.get('sid')){
+    S.joinSign = {sign:_q.get('sign'), sid:_q.get('sid')};
+  }
   wrap.innerHTML=`
   <div class="entry">
     <div class="entry-hero">
@@ -363,7 +499,8 @@ function renderEntry(){
         <label class="fld">课堂名称<input id="etName" placeholder="如：新编英语 3 班 Unit 2"></label>
         <label class="fld">教师姓名<input id="etOwner" placeholder="选填"></label>
         <label class="fld">教师口令（用于管理，请牢记）<input id="etKey" placeholder="如：1234"></label>
-        <div class="row"><button class="btn primary" id="etCreate">创建课堂</button></div>
+        <div class="row"><button class="btn primary" id="etCreate">创建课堂</button>
+          <button class="btn" id="etAuth">👤 账号登录 / 找回班级</button></div>
         <div class="err" id="etErr"></div>
       </div>
       <div class="card entry-card">
@@ -372,7 +509,8 @@ function renderEntry(){
         <label class="fld">班级码<input id="ejCode" maxlength="6" placeholder="6 位班级码" value="${esc(joinCode.toUpperCase())}" style="text-transform:uppercase;letter-spacing:2px;font-weight:800"></label>
         <label class="fld">学号<input id="ejNo" placeholder="你的学号"></label>
         <label class="fld">姓名<input id="ejName" placeholder="你的姓名"></label>
-        <div class="row"><button class="btn" id="ejJoin">加入课堂</button></div>
+        <div class="row"><button class="btn primary" id="ejJoin">加入课堂</button>
+          <button class="btn" id="ejAuth">👤 登录 / 注册账号</button></div>
         <div class="err" id="ejErr"></div>
       </div>
     </div>
@@ -386,6 +524,7 @@ function renderEntry(){
     if(!name){$('#etErr').textContent='请填写课堂名称';return;}
     let code, realKey=key;
     const r=await api('class-create',{name,owner,key});
+    if(r.__err){ $('#etErr').textContent='创建失败：'+(r.error||'未知错误'); return; }
     if(r.__offline){
       // 本地建班
       code=Math.random().toString(36).slice(2,8).toUpperCase(); realKey=key||'1234';
@@ -398,6 +537,7 @@ function renderEntry(){
     const code=$('#ejCode').value.trim().toUpperCase(), no=$('#ejNo').value.trim(), name=$('#ejName').value.trim();
     if(!code||!no||!name){$('#ejErr').textContent='请填写班级码、学号和姓名';return;}
     const r=await api('class-get',{code});
+    if(r.__err){ $('#ejErr').textContent=r.error||'加入失败'; return; }
     if(r.__offline){
       const all=lget(LK.classes,[]); const c=all.find(x=>x.code===code);
       if(!c){$('#ejErr').textContent='班级码不存在（本地模式仅能加入本机创建的课堂）';return;}
@@ -408,8 +548,102 @@ function renderEntry(){
       await api('member-join',{code,student_no:no,name});
       S.cls={code,name:r.name,owner:r.owner,key:'',role:'student',student_no:no,student_name:name};
     }
+    S.tab='checkin';   // 扫码/加入后直达签到页
     saveSession(); toast('已加入 '+S.cls.name); render();
   };
+  $('#etAuth').onclick=()=>openAuthModal('teacher');
+  $('#ejAuth').onclick=()=>openAuthModal('student');
+}
+
+/* ============================================================
+   账号（可选）：登录 / 注册 / 教师找回班级
+   未登录不影响任何课堂功能，仅用于换设备找回数据
+   ============================================================ */
+async function authBoot(){
+  try{
+    if(!window.CLAuth) return;
+    const s = await CLAuth.getSession();
+    if(s && s.user){ AUTH.uid = s.user.id; AUTH.profile = await CLAuth.getProfile(); }
+  }catch(e){}
+}
+function openAuthModal(mode){
+  openModal(`<h3>👤 CreativeLearner 账号</h3>
+    <div class="tip">账号用于换设备后找回你的班级与学习记录；不登录也能正常使用课堂全部功能。</div>
+    <div class="mode-row" id="atTabs" style="margin-bottom:14px">
+      <button class="on" data-at="in">登录</button><button data-at="up">注册</button>
+    </div>
+    <div id="atBody"></div>
+    <div class="err" id="atErr"></div>
+    <div class="actions"><button class="btn" id="atCancel">关闭</button></div>`);
+  $('#atCancel').onclick=closeModal;
+  let at='in';
+  $('#atTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    at=b.dataset.at; $('#atTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); paintBody();
+  });
+  function paintBody(){
+    const isUp = at==='up';
+    $('#atBody').innerHTML=`
+      <label class="fld" style="margin-bottom:10px">学号 / 工号<input id="atNo" placeholder="如：2024001" value="${esc((AUTH.profile&&AUTH.profile.student_no)||'')}"></label>
+      ${isUp?`<label class="fld" style="margin-bottom:10px">昵称 / 姓名<input id="atNick" placeholder="显示名称"></label>`:''}
+      <label class="fld" style="margin-bottom:10px">密码<input id="atPwd" type="password" placeholder="${isUp?'至少 6 位':'你的登录密码'}"></label>
+      <div class="row"><button class="btn primary" id="atGo">${isUp?'注册并登录':'登录'}</button></div>
+      ${isUp?'':'<p class="hint" style="margin-top:8px">教师登录后可直接找回自己创建的班级；学生登录后自动填入学号姓名。</p>'}`;
+    $('#atGo').onclick=async()=>{
+      const no=$('#atNo').value.trim(), pwd=$('#atPwd').value;
+      $('#atErr').textContent='';
+      if(!window.CLAuth){ $('#atErr').textContent='账号服务不可用，请检查网络'; return; }
+      if(!no||!pwd){ $('#atErr').textContent='请填写学号与密码'; return; }
+      $('#atGo').disabled=true; $('#atGo').textContent='处理中…';
+      let r;
+      if(isUp){
+        const nick=$('#atNick').value.trim();
+        if(!nick){ $('#atErr').textContent='请填写昵称'; $('#atGo').disabled=false; $('#atGo').textContent='注册并登录'; return; }
+        r = await CLAuth.signUp(no, nick, '', pwd);
+      } else {
+        r = await CLAuth.signIn(no, pwd);
+      }
+      $('#atGo').disabled=false; $('#atGo').textContent=isUp?'注册并登录':'登录';
+      if(!r.ok){ $('#atErr').textContent=r.error||'操作失败'; return; }
+      const s = await CLAuth.getSession().catch(()=>null);
+      AUTH.uid = (s&&s.user&&s.user.id)||'';
+      AUTH.profile = await CLAuth.getProfile(true).catch(()=>null);
+      try{ lset(LK.auth,{uid:AUTH.uid,no,profile:AUTH.profile}); }catch(e){}
+      if(mode==='teacher'){ await teacherRecall(); }
+      else{
+        const noEl=$('#ejNo'), nmEl=$('#ejName');
+        if(noEl && !noEl.value) noEl.value = no;
+        if(nmEl && !nmEl.value) nmEl.value = (AUTH.profile&&(AUTH.profile.nickname||''))||'';
+        closeModal(); toast('已登录，请填写班级码加入课堂');
+      }
+    };
+  }
+  paintBody();
+}
+/* 教师登录后找回自己的班级 */
+async function teacherRecall(){
+  const r = await api('my-classes');
+  if(r.__offline){ closeModal(); toast('后端未就绪，暂无法找回云端班级'); return; }
+  if(r.error){ openModal(`<h3>🔑 找回班级</h3><div class="err">${esc(r.error)}</div>
+    <div class="actions"><button class="btn" id="rcClose">关闭</button></div>`); $('#rcClose').onclick=closeModal; return; }
+  const list=r.list||[];
+  if(!list.length){
+    openModal(`<h3>🔑 找回班级</h3>
+      <div class="tip">该账号下暂无已绑定的班级。你可以先创建课堂，创建时若已登录会自动绑定到本账号。</div>
+      <div class="actions"><button class="btn primary" id="rcClose">好的</button></div>`);
+    $('#rcClose').onclick=closeModal; return;
+  }
+  openModal(`<h3>🔑 找回我的班级</h3><div class="tip">选择要进入的课堂：</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+      ${list.map((c,i)=>`<button class="btn" data-rc="${i}" style="text-align:left;justify-content:flex-start">
+        <b>${esc(c.name)}</b>　<span class="pill">${esc(c.code)}</span> ${c.term?'· '+esc(c.term):''}</button>`).join('')}
+    </div>
+    <div class="actions"><button class="btn" id="rcCancel">取消</button></div>`);
+  $('#rcCancel').onclick=closeModal;
+  document.querySelectorAll('#modal [data-rc]').forEach(b=>b.onclick=()=>{
+    const c=list[+b.dataset.rc];
+    S.cls={code:c.code,name:c.name,owner:c.owner,key:c.key||'',term:c.term||''};
+    saveSession(); closeModal(); toast('已进入 '+c.name); render();
+  });
 }
 
 /* 本地多班成员存取（按班级码） */
@@ -432,8 +666,10 @@ function renderClass(){
   if(S.tab!=='home'){ renderPanel(); return; }
 
   const tiles=isStu?[
-    ['签到','checkin','teal','📱'],['点答','roll','amber','🎯'],['讨论','discussion','violet','💬'],
-    ['互评','peer','sky','🤝'],['成绩查询','grade','green','📊'],['AI 助教','ai','rose','🤖']
+    ['签到','checkin','teal','📱'],['答题','quiz','teal','✍️'],['作业','homework','rose','📝'],
+    ['问答','qa','teach','🙋'],['考试','exam','teach','📋'],['讨论','discussion','violet','💬'],
+    ['互评','peer','sky','🤝'],['课堂反馈','feedback','amber','💬'],['成绩查询','grade','green','📊'],
+    ['课件资源','course','teach','📚'],['AI 助教','ai','rose','🤖']
   ]:[
     ['课件资源','course','teach','📚'],['签到','checkin','teal','📱'],['答题','quiz','teach','✍️'],
     ['课堂反馈','feedback','violet','💬'],['讨论','discussion','green','💬'],['点答','roll','amber','🎯'],
@@ -472,6 +708,7 @@ function renderClass(){
 }
 
 function renderPanel(){
+  clearInterval(S.tick); S.tick=null;
   const t=S.tab, isStu=S.cls.role==='student';
   const titles={checkin:'📱 签到',roll:'🎯 随机点答',grade:'📊 成绩管理',students:'👥 学生管理',
     groups:'🧩 分组管理',attend:'📅 出勤统计',discussion:'💬 课堂讨论',peer:'🤝 同伴互评',
@@ -494,6 +731,12 @@ function renderPanel(){
   else if(t==='ai') panelAI(body);
   else if(t==='settings') panelSettings(body);
   else if(t==='timer') panelTimer(body);
+  else if(t==='quiz') panelQuiz(body,isStu);
+  else if(t==='homework') panelHomework(body,isStu);
+  else if(t==='qa') panelQA(body,isStu);
+  else if(t==='exam') panelExam(body,isStu);
+  else if(t==='feedback') panelFeedback(body,isStu);
+  else if(t==='course') panelCourse(body,isStu);
   else panelPlaceholder(body,titles[t]||t);
 }
 
@@ -540,34 +783,143 @@ function showClassQR(){
   $('#qrClose').onclick=closeModal;
 }
 
+/* ---------- 定位与时间辅助 ---------- */
+function getGeo(){
+  return new Promise((res,rej)=>{
+    if(!navigator.geolocation) return rej(new Error('当前设备不支持定位'));
+    navigator.geolocation.getCurrentPosition(
+      p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy||0)}),
+      e=>rej(new Error('定位失败：'+(e.code===1?'请允许浏览器获取位置':e.message))),
+      {enableHighAccuracy:true,timeout:12000,maximumAge:0}
+    );
+  });
+}
+function hhmm(v){
+  if(!v) return '';
+  const d=new Date(v);
+  if(isNaN(d.getTime())) return String(v).slice(11,16);
+  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+
+/* ---------- 动态签到码：教师端二维码渲染 ---------- */
+function signQRURL(code, sign, sid){
+  return location.origin + location.pathname + '?join=' + encodeURIComponent(code)
+    + '&sign=' + encodeURIComponent(sign) + '&sid=' + encodeURIComponent(sid);
+}
+/* salt/sid 由发起签到时确定：云端存后端 session，本机存 localStorage session。
+   渲染函数每 10 秒换片重绘二维码，并显示当前码与剩余秒数。 */
+function renderSignQR(host, code, salt, sid){
+  clearInterval(S.signTimer);
+  if(!host) return;
+  const draw = ()=>{
+    const now = Date.now();
+    const w = Math.floor(now/SIGN_WINDOW_MS);
+    const sign = signCode(salt, w);
+    const leftSec = Math.ceil((SIGN_WINDOW_MS - (now % SIGN_WINDOW_MS))/1000);
+    const url = signQRURL(code, sign, sid);
+    host.innerHTML = '<div class="dynqr"></div>'
+      + '<div class="dyncode">'+sign.slice(0,3)+' '+sign.slice(3)+'</div>'
+      + '<div class="dynhint">动态码 · '+leftSec+'s 后刷新 · 截图转发会过期</div>';
+    const qrHost=host.querySelector('.dynqr');
+    try{ new QRCode(qrHost,{text:url,width:200,height:200,colorDark:'#0b554f',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M}); }
+    catch(e){ qrHost.textContent=url; }
+    host._sign=sign;
+  };
+  draw();
+  // 每 1 秒更新倒计时，跨时间片时重绘二维码
+  let lastW=Math.floor(Date.now()/SIGN_WINDOW_MS);
+  S.signTimer=setInterval(()=>{
+    if(!document.querySelector('.dynqr')){ clearInterval(S.signTimer); return; }
+    const w=Math.floor(Date.now()/SIGN_WINDOW_MS);
+    if(w!==lastW){ lastW=w; draw(); }
+    else{
+      const h=host.querySelector('.dynhint');
+      if(h){ const leftSec=Math.ceil((SIGN_WINDOW_MS-(Date.now()%SIGN_WINDOW_MS))/1000);
+        h.textContent='动态码 · '+leftSec+'s 后刷新'; }
+    }
+  },1000);
+}
+
 /* ---------- 签到面板 ---------- */
 async function panelCheckin(body,isStu){
-  body.innerHTML=`<h2 class="sec"><span class="bar"></span>${isStu?'课堂签到':'二维码 / 普通签到'}</h2><div id="ckInner"></div>`;
+  clearInterval(S.tick);
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>${isStu?'课堂签到':'签到 · 二维码 / 定位 / 普通'}</h2><div id="ckInner"></div>`;
   const inner=$('#ckInner');
+
+  /* ================= 学生端 ================= */
   if(isStu){
-    const sess=S.cloud?((await api('class-get',{code:S.cls.code})).session||null):(lget(LK.sessions,{})[S.cls.code]||[])[0]||null;
+    let sess=null, mine=false, count=0;
+    if(S.cloud){
+      const r=await api('checkin-active',{code:S.cls.code,student_no:S.cls.student_no});
+      if(!r.__offline && !r.__err){ sess=r.session||null; mine=!!r.mine; count=r.count||0; }
+    }
+    if(!sess){
+      const local=(lget(LK.sessions,{})[S.cls.code]||[]).find(s=>!s.ended_at);
+      if(local){
+        sess=local;
+        const mineList=lbag(LK.checkins,S.cls.code).filter(x=>x.sid===local.id);
+        count=mineList.length; mine=mineList.some(x=>x.no===S.cls.student_no);
+      }
+    }
+    const modeName=({qr:'二维码签到',gps:'GPS 定位签到',normal:'普通签到'})[sess&&sess.mode]||'签到';
+    const needSign = sess && sess.mode==='qr';
+    // 扫码带来的动态码：sid 匹配当前会话才预填，否则提示重新扫码
+    const scanSign = (S.joinSign && S.joinSign.sid===sess?.id) ? S.joinSign.sign : '';
     inner.innerHTML=`
       <div class="card" style="max-width:520px;margin:0 auto">
         <h3 style="margin:0 0 6px">${sess?esc(sess.title||'课堂签到'):'当前暂无进行中的签到'}</h3>
-        <p class="hint">${sess?'签到方式：'+esc(({qr:'二维码',gps:'定位',normal:'普通'})[sess.mode]||'签到')+' · 请在老师发起后签到':'请等待老师发起签到'}</p>
+        <p class="hint">${sess?('签到方式：'+esc(modeName)+' · 已有 '+count+' 人签到'+(mine?' · 你已签到 ✅':'')):'请等待老师发起签到（页面会自动刷新）'}</p>
         <label class="fld" style="margin-top:14px">学号<input id="ckNo" value="${esc(S.cls.student_no||'')}"></label>
         <label class="fld">姓名<input id="ckName" value="${esc(S.cls.student_name||'')}"></label>
-        <button class="btn primary" id="ckDo" ${sess?'':'disabled'}>✅ 提交签到</button>
+        ${needSign?`<div class="sign-field"><label class="lab" for="ckSign">📱 动态签到码（扫老师屏幕上的二维码自动填入，10 秒刷新）</label>
+          <input id="ckSign" maxlength="6" inputmode="numeric" placeholder="6 位数字" value="${esc(scanSign)}"></div>`:''}
+        <button class="btn primary" id="ckDo" ${sess?'':'disabled'}>${sess&&sess.mode==='gps'?'📍 获取定位并签到':mine?'✅ 已签到（可重新提交）':'✅ 提交签到'}</button>
+        ${sess&&sess.mode==='gps'?'<p class="hint">需允许浏览器获取位置，且要在老师设定的课堂范围内。</p>':''}
+        ${needSign?'<p class="hint">二维码每 10 秒刷新，截图约 10 秒内即失效；提示过期请重新扫码。</p>':''}
         <div class="err" id="ckErr"></div>
       </div>`;
     $('#ckDo').onclick=async()=>{
-      const no=$('#ckNo').value.trim(),name=$('#ckName').value.trim();
-      if(!no){$('#ckErr').textContent='请填写学号';return;}
-      if(S.cloud){ const r=await api('checkin-submit',{code:S.cls.code,student_no:no,name,method:sess.mode});
-        if(r.__offline){$('#ckErr').textContent='签到失败：'+r.error;return;} }
-      else{ const all=lget(LK.checkins,{}); const list=all[S.cls.code]||[];
-        const i=list.findIndex(x=>x.no===no&&x.sid===sess.id); const rec={sid:sess.id,no,name,t:new Date().toISOString(),method:sess.mode};
-        if(i>=0)list[i]=rec;else list.push(rec); all[S.cls.code]=list; lset(LK.checkins,all); }
-      toast('✅ 签到成功'); $('#ckErr').textContent='';
+      const no=$('#ckNo').value.trim(), name=$('#ckName').value.trim();
+      if(!no){ $('#ckErr').textContent='请填写学号'; return; }
+      if(!sess){ $('#ckErr').textContent='当前没有进行中的签到'; return; }
+      const sign = needSign ? $('#ckSign').value.trim() : '';
+      if(needSign && !/^\d{6}$/.test(sign)){ $('#ckErr').textContent='请输入 6 位动态签到码（扫老师屏幕二维码）'; return; }
+      // 本机模式：qr 签到用 session 里的 salt 校验动态码（云端模式由后端校验）
+      if(needSign && !S.cloud){
+        const localSess=(lget(LK.sessions,{})[S.cls.code]||[]).find(x=>x.id===sess.id);
+        if(!localSess || !signCheck(localSess.sign_salt, sign)){
+          $('#ckErr').textContent='签到码无效或已过期，请重新扫老师屏幕上最新的二维码'; return;
+        }
+      }
+      let geo=null;
+      if(sess.mode==='gps'){
+        $('#ckErr').textContent='正在获取定位…';
+        try{ geo=await getGeo(); }catch(e){ $('#ckErr').textContent=e.message; return; }
+        $('#ckErr').textContent='';
+      }
+      if(S.cloud){
+        const r=await api('checkin-submit',{code:S.cls.code,student_no:no,name,method:sess.mode,
+          lat:geo?geo.lat:null,lng:geo?geo.lng:null,sign:sign,sid:sess.id});
+        if(r.__err){ $('#ckErr').textContent=r.error; return; }
+        if(!r.__offline){ toast('✅ 签到成功'); busEmit(); S.joinSign=null; S.tab='checkin'; renderPanel(); return; }
+      }
+      const all=lget(LK.checkins,{}); const list=all[S.cls.code]||[];
+      const i=list.findIndex(x=>x.no===no&&x.sid===sess.id);
+      const rec={sid:sess.id,no,name,t:new Date().toISOString(),method:sess.mode,note:geo?'定位 '+geo.acc+'m':''};
+      if(i>=0) list[i]=rec; else list.push(rec);
+      all[S.cls.code]=list; lset(LK.checkins,all); busEmit(); S.joinSign=null;
+      toast('✅ 签到成功'); S.tab='checkin'; renderPanel();
     };
+    S.tick=setInterval(()=>{
+      if(!document.querySelector('#ckDo')){ clearInterval(S.tick); return; }
+      const ae=document.activeElement;
+      if(ae && (ae.id==='ckNo'||ae.id==='ckName')) return;
+      panelCheckin(body,isStu);
+    },6000);
     return;
   }
-  // 教师端
+
+  /* ================= 教师端 ================= */
   let sessions=S.cloud?((await api('sessions-list',{code:S.cls.code,key:S.cls.key})).list||[]):(lget(LK.sessions,{})[S.cls.code]||[]);
   const active=sessions.find(s=>!s.ended_at);
   inner.innerHTML=`
@@ -580,6 +932,13 @@ async function panelCheckin(body,isStu){
       </div>
       <label class="fld">签到主题<input id="ckTitle" placeholder="如：第 3 周周一课"></label>
       <label class="fld" style="margin-top:10px">限时（秒，0=不限）<input id="ckDur" type="number" min="0" value="0"></label>
+      <div id="ckGpsBox" style="display:none;margin-top:12px">
+        <div class="row" style="align-items:end">
+          <button class="btn" id="ckSetPos">📍 用当前位置设为课堂位置</button>
+          <label class="fld" style="width:110px">半径(米)<input id="ckRadius" type="number" value="300" min="20"></label>
+        </div>
+        <p class="hint" id="ckGpsInfo">尚未设置课堂位置（GPS 签到必需）</p>
+      </div>
       <div style="display:flex;gap:8px;margin-top:14px">
         <button class="btn primary" id="ckStart">▶ 发起签到</button>
         <button class="btn" id="ckEnd">■ 结束</button>
@@ -588,63 +947,144 @@ async function panelCheckin(body,isStu){
     </div>
     <div>
       <div class="count-num" id="ckCount">00</div>
-      <div class="hint" style="text-align:center;margin-bottom:12px">已签到人数</div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>学号</th><th>姓名</th><th>方式</th><th>时间</th></tr></thead>
-        <tbody id="ckRows"><tr><td colspan="4" class="hint" style="text-align:center">暂无签到记录</td></tr></tbody></table></div>
+      <div class="hint" style="text-align:center;margin-bottom:12px">已签到人数 <span id="ckLive" class="pill">自动刷新</span></div>
+      <div class="tbl-wrap" style="max-height:360px;overflow:auto"><table class="tbl"><thead><tr><th>学号</th><th>姓名</th><th>方式</th><th>备注</th><th>时间</th></tr></thead>
+        <tbody id="ckRows"><tr><td colspan="5" class="hint" style="text-align:center">暂无签到记录</td></tr></tbody></table></div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <button class="btn" id="ckRefresh">🔄 刷新</button>
         <button class="btn" id="ckExport">📄 导出 CSV</button>
       </div>
     </div>
   </div>`;
-  let mode='qr', left=0;
+
+  let mode='qr', left=0, gpsSet=false;
+  const gpsBox=$('#ckGpsBox'), gpsInfo=$('#ckGpsInfo');
   inner.querySelectorAll('.mode-row button').forEach(b=>b.onclick=()=>{
-    mode=b.dataset.mode; inner.querySelectorAll('.mode-row button').forEach(x=>x.classList.toggle('on',x===b));
+    mode=b.dataset.mode;
+    inner.querySelectorAll('.mode-row button').forEach(x=>x.classList.toggle('on',x===b));
+    gpsBox.style.display = mode==='gps' ? 'block' : 'none';
   });
+  $('#ckSetPos').onclick=async()=>{
+    gpsInfo.textContent='正在获取定位…';
+    let g; try{ g=await getGeo(); }catch(e){ gpsInfo.textContent=e.message; return; }
+    const radius=Math.max(20,+$('#ckRadius').value||300);
+    if(S.cloud){
+      const r=await api('class-update',{code:S.cls.code,key:S.cls.key,lat:g.lat,lng:g.lng,radius_m:radius});
+      if(r.__err){ gpsInfo.textContent=r.error; return; }
+      if(!r.__offline){ gpsSet=true; gpsInfo.textContent='✅ 课堂位置已保存（半径 '+radius+' 米）'; toast('课堂位置已保存'); return; }
+    }
+    const all=lget(LK.classes,[]);
+    const c=all.find(x=>x.code===S.cls.code);
+    if(c){ c.lat=g.lat; c.lng=g.lng; c.radius_m=radius; lset(LK.classes,all); }
+    gpsSet=true; gpsInfo.textContent='✅ 课堂位置已保存（本机，半径 '+radius+' 米）';
+  };
+
   async function paint(){
-    const cur=S.cloud?(await api('class-get',{code:S.cls.code})).session:(lget(LK.sessions,{})[S.cls.code]||[]).find(s=>!s.ended_at);
-    if(!cur){ $('#ckCount').textContent='00'; return; }
-    let list;
-    if(S.cloud) list=(await api('checkin-list',{code:S.cls.code,key:S.cls.key,session_id:cur.id})).list||[];
-    else list=(lget(LK.checkins,{})[S.cls.code]||[]).filter(x=>x.sid===cur.id);
-    $('#ckCount').textContent=String(list.length).padStart(2,'0');
-    $('#ckRows').innerHTML=list.length?list.map(x=>`<tr><td class="num">${esc(x.student_no||x.no)}</td><td>${esc(x.name)}</td><td>${esc(x.method||'qr')}</td><td>${esc(String(x.checked_at||x.t||'').slice(11,19))}</td></tr>`).join('')
-      :'<tr><td colspan="4" class="hint" style="text-align:center">暂无签到记录</td></tr>';
+    let cur=null;
+    if(S.cloud){
+      const r=await api('checkin-active',{code:S.cls.code});
+      if(!r.__offline && !r.__err) cur=r.session;
+    }else{
+      cur=(lget(LK.sessions,{})[S.cls.code]||[]).find(s=>!s.ended_at);
+    }
+    if(!cur){
+      const c=$('#ckCount'); if(c) c.textContent='00';
+      const rows=$('#ckRows'); if(rows) rows.innerHTML='<tr><td colspan="5" class="hint" style="text-align:center">暂无进行中的签到</td></tr>';
+      window.__ckList=[];
+      return;
+    }
+    let list=[];
+    if(S.cloud){
+      const r=await api('checkin-list',{code:S.cls.code,key:S.cls.key,session_id:cur.id});
+      if(!r.__offline && !r.__err) list=r.list||[];
+    }else{
+      list=(lget(LK.checkins,{})[S.cls.code]||[]).filter(x=>x.sid===cur.id);
+    }
+    const cEl=$('#ckCount'); if(cEl) cEl.textContent=String(list.length).padStart(2,'0');
+    const tbody=$('#ckRows'); if(!tbody) return;
+    tbody.innerHTML=list.length?list.map(x=>`<tr><td class="num">${esc(x.student_no||x.no)}</td><td>${esc(x.name)}</td>
+      <td>${esc(({qr:'二维码',gps:'定位',normal:'普通'})[x.method]||x.method||'')}</td>
+      <td class="hint">${esc(x.note||'')}</td><td>${esc(hhmm(x.checked_at||x.t))}</td></tr>`).join('')
+      :'<tr><td colspan="5" class="hint" style="text-align:center">还没有人签到</td></tr>';
     window.__ckList=list;
   }
+
   $('#ckStart').onclick=async()=>{
     const title=$('#ckTitle').value.trim(), dur=+$('#ckDur').value||0;
-    if(S.cloud){ const r=await api('checkin-start',{code:S.cls.code,key:S.cls.key,mode,title,duration:dur}); if(r.__offline){toast('发起失败：'+r.error);return;} }
-    else{ const all=lget(LK.sessions,{}); const list=all[S.cls.code]||[];
+    if(mode==='gps' && !gpsSet){
+      // 云端模式下可能之前设置过，尝试校验一次
+      let ok=false;
+      if(S.cloud){
+        const r=await api('class-get',{code:S.cls.code});
+        if(!r.__offline && !r.__err) ok=!!r.gps;
+      }else{
+        const c=lget(LK.classes,[]).find(x=>x.code===S.cls.code);
+        ok=!!(c&&c.lat!=null);
+      }
+      if(!ok){ toast('请先设置课堂位置（定位签到必需）'); return; }
+    }
+    let signSalt='', signSid='';
+    if(S.cloud){
+      const r=await api('checkin-start',{code:S.cls.code,key:S.cls.key,mode,title,duration:dur});
+      if(r.__err){ toast('发起失败：'+r.error); return; }
+      if(r.__offline){ toast('云端不可用，已转本机模式'); }
+      else if(r.session){ signSalt=r.session.sign_salt||''; signSid=r.session.id||''; }
+    }
+    if(!S.cloud || !signSid){
+      // 本机镜像：便于离线使用与同机双窗口联调；二维码签到生成随机 salt
+      const all=lget(LK.sessions,{}); const list=all[S.cls.code]||[];
       list.forEach(s=>s.ended_at=new Date().toISOString());
-      list.push({id:'s'+Date.now(),mode,title,duration_sec:dur,started_at:new Date().toISOString(),ended_at:null});
-      all[S.cls.code]=list; lset(LK.sessions,all); }
-    toast('✅ 签到已发起');
+      signSalt = mode==='qr' ? salt8() : '';
+      signSid = 's'+uid8();
+      list.push({id:signSalt?signSid:signSid,mode,title,duration_sec:dur,started_at:new Date().toISOString(),ended_at:null,sign_salt:signSalt});
+      all[S.cls.code]=list; lset(LK.sessions,all);
+    }
+    toast('✅ 签到已发起'); busEmit();
     if(mode==='qr'){
-      const url=classJoinURL();
-      $('#ckQR').innerHTML='';
-      try{ new QRCode($('#ckQR'),{text:url,width:200,height:200,colorDark:'#0b554f',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M}); }catch(e){ $('#ckQR').textContent=url; }
-    }else $('#ckQR').innerHTML='<p class="hint">'+({gps:'定位签到已开启（演示模式记录位置标记）',normal:'普通签到已开启'})[mode]+'</p>';
-    // 倒计时
+      clearInterval(S.signTimer);
+      renderSignQR($('#ckQR'), S.cls.code, signSalt, signSid);
+    }else if(mode==='gps'){
+      clearInterval(S.signTimer);
+      $('#ckQR').innerHTML='<p class="hint">定位签到已开启：学生在课堂范围内才能签到成功。</p>';
+    }else{
+      $('#ckQR').innerHTML='<p class="hint">普通签到已开启：学生点“提交签到”即可。</p>';
+    }
     clearInterval(S.timer);
-    if(dur>0){ left=dur; S.timer=setInterval(()=>{ left--; $('#ckCount').textContent=left>0?String(left).padStart(2,'0'):'00';
-      if(left<=0){clearInterval(S.timer);toast('签到时间到');}},1000); }
+    if(dur>0){
+      left=dur;
+      S.timer=setInterval(()=>{
+        left--;
+        const el=$('#ckCount');
+        if(!el){ clearInterval(S.timer); return; }
+        if(left<=0){ clearInterval(S.timer); toast('签到时间到'); }
+      },1000);
+    }
     paint();
   };
+
   $('#ckEnd').onclick=async()=>{
-    clearInterval(S.timer);
+    clearInterval(S.timer); clearInterval(S.signTimer);
     if(S.cloud) await api('checkin-end',{code:S.cls.code,key:S.cls.key});
-    else{ const all=lget(LK.sessions,{}); (all[S.cls.code]||[]).forEach(s=>{if(!s.ended_at)s.ended_at=new Date().toISOString();}); lset(LK.sessions,all); }
-    toast('签到已结束'); paint();
+    const all=lget(LK.sessions,{});
+    (all[S.cls.code]||[]).forEach(s=>{ if(!s.ended_at) s.ended_at=new Date().toISOString(); });
+    lset(LK.sessions,all);
+    busEmit(); toast('签到已结束'); paint();
   };
   $('#ckRefresh').onclick=paint;
   $('#ckExport').onclick=()=>{
     const list=window.__ckList||[];
-    const csv='\ufeff学号,姓名,方式,时间\n'+list.map(x=>[x.student_no||x.no,x.name,x.method||'qr',x.checked_at||x.t].join(',')).join('\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    a.download=S.cls.code+'_签到.csv';a.click();URL.revokeObjectURL(a.href);
+    const csv='\ufeff学号,姓名,方式,备注,时间\n'+list.map(x=>[x.student_no||x.no,x.name,x.method||'qr',x.note||'',x.checked_at||x.t||''].join(',')).join('\n');
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download=S.cls.code+'_签到.csv'; a.click(); URL.revokeObjectURL(a.href);
   };
-  paint();
+
+  await paint();
+  busOn(()=>paint());   // 本机广播 / 云端 Realtime 事件 → 秒级刷新签到人数
+  S.tick=setInterval(()=>{
+    if(!document.querySelector('#ckCount')){ clearInterval(S.tick); clearInterval(S.signTimer); busOff(); return; }
+    paint();
+  },5000);
 }
 
 /* ---------- 随机点答 ---------- */
@@ -861,30 +1301,78 @@ async function panelAttend(body){
 }
 
 /* ---------- 讨论版 ---------- */
+/* 轻量中文分词：停用词切分 + 2-4 字词频统计（零依赖，投屏够用） */
+const WC_STOP = ('的 了 和 是 我 你 他 她 它 我们 你们 他们 这 那 这个 那个 在 有 就 都 也 要 会 能 可以 但 因为 所以 如果 虽然 然后 一个 一些 什么 怎么 为什么 觉得 认为 应该 可能 还是 或者 以及 对于 关于 通过 一样 这样 那样 而且 并且 不是 没有 就是 已经 现在 时候 大家 同学 老师 问题 答案 这个 那个 自己 其他 其实 只是 这样 吗 呢 吧 啊 哦 嗯 的 地 得 着 过 呀 嘛 啦 咯 哈 呀 把 被 让 给 从 到 向 往 用 以 及 与 或 且').split(/\s+/);
+function tokenize(text){
+  const s=String(text||'').toLowerCase().replace(/[^\u4e00-\u9fa5a-z0-9]+/g,' ');
+  const segs=s.split(/\s+/).filter(Boolean); const out=[];
+  const isStop=w=>WC_STOP.includes(w);
+  // 英文单词与数字直接计入
+  segs.forEach(seg=>{
+    if(/^[a-z]{2,}$/.test(seg)||/^\d{2,}$/.test(seg)){ if(!isStop(seg)) out.push(seg); return; }
+    if(/[\u4e00-\u9fa5]/.test(seg)){
+      // 对中文串做 2/3/4-gram；优先长词，去除被更长高频词包含的短词在后面处理
+      for(let n=2;n<=4;n++){
+        for(let i=0;i+n<=seg.length;i++){
+          const w=seg.slice(i,i+n);
+          if(!isStop(w) && /[\u4e00-\u9fa5]{2,}/.test(w)) out.push(w);
+        }
+      }
+    }
+  });
+  return out;
+}
+function buildCloud(list, maxWords){
+  const freq={};
+  list.forEach(p=>{ tokenize(p.content).forEach(w=>{ freq[w]=(freq[w]||0)+1; }); });
+  let arr=Object.entries(freq).filter(([w,n])=>n>=2).sort((a,b)=>b[1]-a[1]);
+  // 去掉被更长的更高频词包含的短词，避免"大学/大学生"重复
+  arr=arr.filter(([w,n])=>!arr.some(([w2,n2])=>w2!==w && w2.includes(w) && n2>=n));
+  return arr.slice(0,maxWords||30);
+}
+
 async function panelDiscussion(body){
   const isStu=S.cls.role==='student';
   let list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):(lget(LK.disc,{})[S.cls.code]||[]);
   const author=isStu?S.cls.student_name:(S.cls.owner||'老师');
+  let filterWord='';
   body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂讨论</h2>
     <div class="card" style="margin-bottom:16px">
       <div class="ai-row"><input id="dsText" placeholder="发表你的观点或提问…"><button class="btn primary" id="dsPost">发布</button></div>
     </div>
+    <div class="wordcloud" id="dsCloud"></div>
     <div id="dsList"></div>`;
-  function paint(){
+  function paintCloud(){
+    const arr=buildCloud(list,30);
+    const el=$('#dsCloud'); if(!el) return;
+    if(!arr.length){ el.innerHTML='<h4>☁️ 观点词云 <span class="hint" style="font-size:11px;font-weight:400">（讨论够多后自动生成）</span></h4>'; return; }
+    const max=arr[0][1];
+    el.innerHTML='<h4>☁️ 观点词云 <span class="wtools"><button id="wcClear">清除筛选</button><button id="wcRefresh">🔄 刷新</button></span></h4>'
+      +'<p class="hint" style="font-size:11px;margin:2px 0">字号代表被提及次数 · 点词筛选发言 · 可投屏</p>'
+      +'<div class="wc-words">'+arr.map(([w,n])=>{
+        const lv=n>=max*0.8?5:n>=max*0.6?4:n>=max*0.4?3:n>=max*0.2?2:1;
+        return `<span class="w${filterWord===w?' on':''}" data-w="${esc(w)}" data-n="${lv}" title="提及 ${n} 次">${esc(w)}</span>`;
+      }).join('')+'</div>';
+    el.querySelectorAll('.w').forEach(w=>w.onclick=()=>{ filterWord = (filterWord===w.dataset.w?'':w.dataset.w); paintCloud(); paintList(); });
+    const clr=$('#wcClear'); if(clr) clr.onclick=()=>{ filterWord=''; paintCloud(); paintList(); };
+    const rfr=$('#wcRefresh'); if(rfr) rfr.onclick=()=>{ paintCloud(); paintList(); toast('词云已刷新'); };
+  }
+  function paintList(){
     const roots=list.filter(x=>!x.parent_id);
-    $('#dsList').innerHTML=roots.length?roots.map(p=>`
+    const shown=filterWord?roots.filter(p=>p.content&&p.content.includes(filterWord)):roots;
+    $('#dsList').innerHTML=shown.length?shown.map(p=>`
       <div class="disc-item"><div><span class="who">${esc(p.author)}</span><span class="when">${esc(String(p.created_at||p.t||'').slice(0,16).replace('T',' '))}</span></div>
         <div class="txt">${esc(p.content)}</div>
         <div class="acts"><button data-like="${esc(p.id||p.t)}">👍 ${p.likes||0}</button><button data-reply="${esc(p.id||p.t)}">💬 回复</button>
           ${!isStu?`<button data-ddel="${esc(p.id||p.t)}">🗑 删除</button>`:''}</div></div>
       ${list.filter(r=>String(r.parent_id)===String(p.id||p.t)).map(r=>`<div class="disc-item reply"><span class="who">${esc(r.author)}</span>
         <span class="when">${esc(String(r.created_at||r.t||'').slice(0,16).replace('T',' '))}</span><div class="txt">${esc(r.content)}</div></div>`).join('')}
-    `).join(''):'<p class="hint">还没有讨论，来发第一条吧。</p>';
+    `).join(''):(filterWord?'<p class="hint">没有包含「'+esc(filterWord)+'」的发言。</p>':'<p class="hint">还没有讨论，来发第一条吧。</p>');
     $('#dsList').querySelectorAll('[data-like]').forEach(b=>b.onclick=async()=>{
       const id=b.dataset.like;
       if(S.cloud) await api('discussion-like',{code:S.cls.code,id});
       else{const p=list.find(x=>String(x.id||x.t)===id);if(p)p.likes=(p.likes||0)+1;saveLocal();}
-      paint();
+      paintList();
     });
     $('#dsList').querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{
       const pid=b.dataset.reply;
@@ -895,13 +1383,13 @@ async function panelDiscussion(body){
         const post={id:'d'+Date.now(),author,content:txt,parent_id:pid,likes:0,created_at:new Date().toISOString()};
         if(S.cloud) await api('discussion-post',{code:S.cls.code,author,content:txt,parent_id:isNaN(+pid)?null:+pid});
         else{list.push(post);saveLocal();}
-        closeModal();list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):list;paint();toast('已回复'); };
+        closeModal();list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):list;paintCloud();paintList();toast('已回复'); };
     });
     $('#dsList').querySelectorAll('[data-ddel]').forEach(b=>b.onclick=async()=>{
       const id=b.dataset.ddel;
       if(S.cloud) await api('discussion-del',{code:S.cls.code,key:S.cls.key,id});
       else{list=list.filter(x=>String(x.id||x.t)!==id);saveLocal();}
-      paint();toast('已删除');
+      paintCloud();paintList();toast('已删除');
     });
   }
   function saveLocal(){ const all=lget(LK.disc,{}); all[S.cls.code]=list; lset(LK.disc,all); }
@@ -910,9 +1398,12 @@ async function panelDiscussion(body){
     const post={id:'d'+Date.now(),author,content:txt,parent_id:null,likes:0,created_at:new Date().toISOString(),t:new Date().toISOString()};
     if(S.cloud) await api('discussion-post',{code:S.cls.code,author,content:txt});
     else{list.push(post);saveLocal();}
-    $('#dsText').value=''; list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):list; paint();toast('已发布');
+    $('#dsText').value=''; list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):list; paintCloud();paintList();toast('已发布');
   };
-  paint();
+  busOn(()=>{ // 实时：别人发言立即进入本机视图与词云
+    (async()=>{ list=S.cloud?((await api('discussion-list',{code:S.cls.code})).list||[]):(lget(LK.disc,{})[S.cls.code]||[]); paintCloud();paintList(); })();
+  });
+  paintCloud(); paintList();
 }
 
 /* ---------- 互评 ---------- */
@@ -997,6 +1488,806 @@ function panelAI(body){
   $('#aiStop').onclick=()=>{ if(aiCtrl)aiCtrl.abort(); $('#aiSt').textContent='已停止'; };
 }
 
+/* ============================================================
+   通用：云端优先取列表（云端出错提示，离线用本地兜底）
+   ============================================================ */
+async function pickList(action, extra, localGet){
+  if(S.cloud){
+    const r = await api(action, extra);
+    if(!r.__offline){
+      if(r.__err){ toast(r.error||'加载失败'); return []; }
+      return r.list || [];
+    }
+  }
+  return localGet ? localGet() : [];
+}
+
+/* ============================================================
+   ① 课堂答题
+   ============================================================ */
+async function panelQuiz(body,isStu){
+  if(isStu) return panelQuizStudent(body);
+
+  const list = await pickList('quiz-list',{code:S.cls.code,key:S.cls.key},
+    ()=>lbag(LK.quizzes,S.cls.code).slice().reverse());
+
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂答题</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px">
+      <div class="card">
+        <h3 style="margin:0 0 10px">✍️ 出题</h3>
+        <label class="fld">题干<textarea id="qzStem" style="min-height:78px" placeholder="如：He ___ to school every day."></textarea></label>
+        <div class="mode-row" id="qzKind" style="margin:10px 0">
+          <button class="on" data-k="choice">单选</button><button data-k="multi">多选</button>
+          <button data-k="tf">判断</button><button data-k="short">简答</button>
+        </div>
+        <div id="qzOpts"></div>
+        <label class="fld" style="margin-top:10px">正确答案<input id="qzAns" placeholder="A / AB / T / F"></label>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="qzGo">🚀 发布本题</button></div>
+        <div class="err" id="qzErr"></div>
+        <p class="hint" style="margin-top:8px">发布后学生端自动出现该题；发布新题会结束上一题。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px">📋 已出题目 <span class="pill">${list.length}</span></h3>
+        <div id="qzList"></div>
+      </div>
+    </div>`;
+
+  let kind='choice';
+  const optWrap=$('#qzOpts');
+  const paintOpts=()=>{
+    if(kind==='tf') optWrap.innerHTML='<p class="hint">判断题：正确答案填 T（正确）或 F（错误）</p>';
+    else if(kind==='short') optWrap.innerHTML='<p class="hint">简答题：学生输入文字，不自动判分</p>';
+    else optWrap.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      ${['A','B','C','D'].map(L=>`<label class="fld">${L}<input class="qzOpt" placeholder="选项 ${L}"></label>`).join('')}</div>`;
+  };
+  paintOpts();
+  $('#qzKind').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    kind=b.dataset.k;
+    $('#qzKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    paintOpts();
+  });
+
+  $('#qzGo').onclick=async()=>{
+    const stem=$('#qzStem').value.trim();
+    $('#qzErr').textContent='';
+    if(!stem){ $('#qzErr').textContent='请填写题干'; return; }
+    let options=[];
+    if(kind==='choice'||kind==='multi'){
+      options=[...optWrap.querySelectorAll('.qzOpt')].map(x=>x.value.trim()).filter(Boolean);
+      if(options.length<2){ $('#qzErr').textContent='选择题至少需要 2 个选项'; return; }
+    }
+    const answer=$('#qzAns').value.trim().toUpperCase();
+    if(!answer && kind!=='short'){ $('#qzErr').textContent='请填写正确答案'; return; }
+
+    if(S.cloud){
+      const r=await api('quiz-create',{code:S.cls.code,key:S.cls.key,kind,stem,options,answer});
+      if(r.__err){ $('#qzErr').textContent=r.error; return; }
+      if(!r.__offline){ toast('已发布，学生端即刻可见'); busEmit(); renderPanel(); return; }
+      toast('云端不可用，已存本机');
+    }
+    const all=lbag(LK.quizzes,S.cls.code);
+    all.forEach(q=>q.closed=true);
+    all.push({id:'q'+uid8(),kind,stem,options,answer,closed:false,created_at:new Date().toISOString()});
+    lbagSet(LK.quizzes,S.cls.code,all); busEmit();
+    toast('已发布（本机模式）'); renderPanel();
+  };
+
+  async function showResult(q){
+    let rows=[],dist={},right=0,total=0;
+    if(S.cloud){
+      const r=await api('quiz-results',{code:S.cls.code,key:S.cls.key,quiz_id:q.id});
+      if(r.__err){ toast(r.error); return; }
+      if(!r.__offline){ rows=r.list||[]; dist=r.dist||{}; right=r.right; total=r.total; }
+    }
+    if(!rows.length){
+      rows=lbag(LK.quizans,S.cls.code).filter(a=>a.quiz_id===q.id);
+      dist={}; rows.forEach(a=>{ const k=a.answer||'（空）'; dist[k]=(dist[k]||0)+1; });
+      right=rows.filter(a=>a.correct===true).length; total=rows.length;
+    }
+    const keys=Object.keys(dist);
+    openModal(`<h3>📊 作答结果</h3>
+      <div class="tip">${esc(q.stem)}</div>
+      <p style="margin:10px 0"><b>${total}</b> 人作答 · 正确 <b style="color:var(--good)">${right}</b>
+        · 正确率 <b>${total?Math.round(right/total*100):0}%</b>
+        · 答案 <span class="pill">${esc(q.answer||'—')}</span></p>
+      <div style="margin:12px 0">${keys.map(k=>`<div class="bar-row"><span class="pill">${esc(k)}</span>
+        <span class="bar-track"><span class="bar-fill" style="width:${Math.round(dist[k]/Math.max(1,total)*100)}%"></span></span>
+        <b>${dist[k]}</b></div>`).join('')||'<p class="hint">暂无作答</p>'}</div>
+      <div class="tbl-wrap" style="max-height:300px;overflow:auto"><table class="tbl">
+        <thead><tr><th>学号</th><th>姓名</th><th>作答</th><th>对错</th></tr></thead><tbody>
+        ${rows.map(a=>`<tr><td class="num">${esc(a.student_no||a.no)}</td><td>${esc(a.name)}</td>
+          <td>${esc(a.answer)}</td><td>${a.correct===true?'✅':a.correct===false?'❌':'—'}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="actions"><button class="btn primary" id="qsClose">关闭</button></div>`);
+    $('#qsClose').onclick=closeModal;
+  }
+
+  const paintList=()=>{
+    $('#qzList').innerHTML=list.length?list.map((q,i)=>`
+      <div class="res-item">
+        <div style="display:flex;gap:8px;align-items:center;font-size:12px">
+          <span class="pill ${q.closed?'':'ok'}">${q.closed?'已结束':'进行中'}</span>
+          <span class="hint">${{choice:'单选',multi:'多选',tf:'判断',short:'简答'}[q.kind]||'单选'}</span>
+          <span class="hint">${esc(String(q.created_at||q.t||'').slice(5,16).replace('T',' '))}</span>
+        </div>
+        <div style="margin:6px 0;font-weight:700">${esc(q.stem)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn" data-qres="${i}" style="padding:3px 10px">📊 结果</button>
+          ${!q.closed?`<button class="btn" data-qclose="${i}" style="padding:3px 10px">⏹ 结束</button>`:''}
+          <button class="btn danger" data-qdel="${i}" style="padding:3px 10px">🗑 删除</button>
+        </div>
+      </div>`).join(''):'<p class="hint">还没有题目，左侧出第一题。</p>';
+
+    $('#qzList').querySelectorAll('[data-qres]').forEach(b=>b.onclick=()=>showResult(list[+b.dataset.qres]));
+    $('#qzList').querySelectorAll('[data-qclose]').forEach(b=>b.onclick=async()=>{
+      const q=list[+b.dataset.qclose];
+      if(S.cloud) await api('quiz-close',{code:S.cls.code,key:S.cls.key,quiz_id:q.id});
+      else{ const all=lbag(LK.quizzes,S.cls.code); all.forEach(x=>{ if(x.id===q.id) x.closed=true; }); lbagSet(LK.quizzes,S.cls.code,all); }
+      toast('已结束'); busEmit(); renderPanel();
+    });
+    $('#qzList').querySelectorAll('[data-qdel]').forEach(b=>b.onclick=async()=>{
+      const q=list[+b.dataset.qdel];
+      if(!confirm('删除这道题及其作答记录？')) return;
+      if(S.cloud) await api('quiz-del',{code:S.cls.code,key:S.cls.key,quiz_id:q.id});
+      else{ lbagSet(LK.quizzes,S.cls.code,lbag(LK.quizzes,S.cls.code).filter(x=>x.id!==q.id)); }
+      toast('已删除'); renderPanel();
+    });
+  };
+  paintList();
+}
+
+async function panelQuizStudent(body){
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂答题</h2>
+    <p class="hint" id="qzTip">正在获取老师发布的题目…</p>
+    <div id="qzS"></div>`;
+  const load=async()=>{
+    let quiz=null,count=0,mine=null;
+    if(S.cloud){
+      const r=await api('quiz-active',{code:S.cls.code,student_no:S.cls.student_no});
+      if(!r.__offline && !r.__err){ quiz=r.quiz; count=r.count||0; mine=r.mine; }
+    }
+    if(!quiz){
+      const all=lbag(LK.quizzes,S.cls.code);
+      quiz=all.filter(q=>!q.closed).slice(-1)[0]||null;
+      if(quiz){
+        const ans=lbag(LK.quizans,S.cls.code).filter(a=>a.quiz_id===quiz.id);
+        count=ans.length; mine=ans.find(a=>a.no===S.cls.student_no)||null;
+      }
+    }
+    const host=$('#qzS'); if(!host) return;
+    if(!quiz){
+      $('#qzTip').textContent='等待老师出题（自动刷新）';
+      host.innerHTML='<div class="card"><p class="hint">老师还没有发布题目，请稍候…</p></div>';
+      return;
+    }
+    $('#qzTip').textContent='题目已发布 · 已有 '+count+' 人作答'+(mine?' · 你已作答':'');
+    const opts=quiz.options||[];
+    const letters='ABCDEFGH';
+    let picks=new Set(mine&&mine.answer?String(mine.answer).toUpperCase().split(''):[]);
+    const isMulti=quiz.kind==='multi';
+    host.innerHTML=`<div class="card" style="max-width:680px">
+      <h3 style="margin:0 0 12px;line-height:1.5">${esc(quiz.stem)}</h3>
+      ${quiz.kind==='tf'
+        ? `<div class="mode-row" id="qzPick">
+             <button data-v="T" class="${picks.has('T')?'on':''}">✅ 正确 T</button>
+             <button data-v="F" class="${picks.has('F')?'on':''}">❌ 错误 F</button></div>`
+        : quiz.kind==='short'
+        ? `<textarea id="qzShort" style="min-height:90px;width:100%" placeholder="输入你的答案…">${mine?esc(mine.answer||''):''}</textarea>`
+        : `<div id="qzPick" style="display:flex;flex-direction:column;gap:8px">
+             ${opts.map((o,i)=>`<button class="btn" data-v="${letters[i]}" style="justify-content:flex-start;text-align:left;${picks.has(letters[i])?'outline:2px solid var(--brand)':''}">
+               <b style="margin-right:8px">${letters[i]}.</b>${esc(o)}</button>`).join('')}
+           </div>${isMulti?'<p class="hint" style="margin-top:6px">可多选</p>':''}`}
+      <div class="row" style="margin-top:14px"><button class="btn primary" id="qzSubmit">提交答案</button></div>
+      <div class="hint" id="qzMsg" style="margin-top:8px">${mine?('你已提交：'+esc(mine.answer||'—')+(mine.correct===true?' ✅ 正确':mine.correct===false?' ❌ 错误':'')):''}</div>
+    </div>`;
+
+    host.querySelectorAll('#qzPick button').forEach(b=>b.onclick=()=>{
+      const v=b.dataset.v;
+      if(isMulti){
+        if(picks.has(v)) picks.delete(v); else picks.add(v);
+        b.classList.toggle('on',picks.has(v));
+        b.style.outline=picks.has(v)?'2px solid var(--brand)':'none';
+      }else{
+        picks=new Set([v]);
+        host.querySelectorAll('#qzPick button').forEach(x=>{ x.classList.remove('on'); x.style.outline='none'; });
+        b.classList.add('on'); b.style.outline='2px solid var(--brand)';
+      }
+    });
+
+    $('#qzSubmit').onclick=async()=>{
+      const st=$('#qzShort');
+      const ans = st ? st.value.trim() : [...picks].sort().join('');
+      if(!ans){ toast('请先选择或输入答案'); return; }
+      $('#qzMsg').textContent='提交中…';
+      if(S.cloud){
+        const r=await api('quiz-answer',{code:S.cls.code,quiz_id:quiz.id,student_no:S.cls.student_no,name:S.cls.student_name,answer:ans});
+        if(r.__err){ $('#qzMsg').textContent=r.error; return; }
+        if(!r.__offline){ busEmit(); await load(); toast('已提交'); return; }
+      }
+      const all=lbag(LK.quizans,S.cls.code);
+      const i=all.findIndex(a=>a.quiz_id===quiz.id&&a.no===S.cls.student_no);
+      const correct = quiz.kind==='short'?null:(String(ans).toUpperCase()===String(quiz.answer||'').toUpperCase());
+      const rec={quiz_id:quiz.id,no:S.cls.student_no,name:S.cls.student_name,answer:ans,correct,created_at:new Date().toISOString()};
+      if(i>=0) all[i]=rec; else all.push(rec);
+      lbagSet(LK.quizans,S.cls.code,all); busEmit();
+      await load(); toast('已提交');
+    };
+  };
+  await load();
+  clearInterval(S.tick);
+  S.tick=setInterval(()=>{ if(!document.querySelector('#qzS')) { clearInterval(S.tick); return; } load(); }, 3500);
+}
+
+/* ============================================================
+   ② 作业
+   ============================================================ */
+async function panelHomework(body,isStu){
+  if(isStu){
+    let list=null;
+    if(S.cloud){
+      const r=await api('hw-mine',{code:S.cls.code,student_no:S.cls.student_no});
+      if(!r.__offline && !r.__err) list=r.list||[];
+    }
+    if(!list){
+      const hs=lbag(LK.hw,S.cls.code), subs=lbag(LK.hwsub,S.cls.code);
+      list=hs.map(h=>Object.assign({},h,{mine:subs.find(s=>s.homework_id===h.id&&s.no===S.cls.student_no)||null}));
+    }
+    body.innerHTML=`<h2 class="sec"><span class="bar"></span>我的作业</h2>
+      ${list.length?list.map((h,i)=>`<div class="res-item">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <b>${esc(h.title)}</b>
+          ${h.due_at?`<span class="pill">截止 ${esc(String(h.due_at).slice(5,16).replace('T',' '))}</span>`:''}
+          ${h.mine?(h.mine.score!=null?'<span class="pill ok">已批改 '+esc(h.mine.score)+'</span>':'<span class="pill ok">已提交</span>'):'<span class="pill">未提交</span>'}
+        </div>
+        ${h.content?`<div class="hint" style="margin:6px 0;white-space:pre-wrap">${esc(h.content)}</div>`:''}
+        ${h.mine&&h.mine.comment?`<div class="hint">教师评语：${esc(h.mine.comment)}</div>`:''}
+        <div class="row" style="margin-top:8px"><button class="btn primary" data-hwdo="${i}" style="padding:4px 12px">${h.mine?'重新提交':'去提交'}</button></div>
+      </div>`).join(''):'<p class="hint">暂无作业。</p>'}`;
+
+    body.querySelectorAll('[data-hwdo]').forEach(b=>b.onclick=()=>{
+      const h=list[+b.dataset.hwdo];
+      openModal(`<h3>📝 ${esc(h.title)}</h3>
+        ${h.content?`<div class="tip" style="white-space:pre-wrap">${esc(h.content)}</div>`:''}
+        <textarea id="hwsText" style="width:100%;min-height:160px;margin-top:10px" placeholder="在此填写你的作业内容…">${h.mine?esc(h.mine.content||''):''}</textarea>
+        <div class="err" id="hwsErr"></div>
+        <div class="actions"><button class="btn" id="hwsCancel">取消</button><button class="btn primary" id="hwsGo">提交作业</button></div>`);
+      $('#hwsCancel').onclick=closeModal;
+      $('#hwsGo').onclick=async()=>{
+        const txt=$('#hwsText').value.trim();
+        if(!txt){ $('#hwsErr').textContent='请填写作业内容'; return; }
+        if(S.cloud){
+          const r=await api('hw-submit',{code:S.cls.code,homework_id:h.id,student_no:S.cls.student_no,name:S.cls.student_name,content:txt});
+          if(r.__err){ $('#hwsErr').textContent=r.error; return; }
+          if(!r.__offline){ closeModal(); busEmit(); toast('作业已提交'); renderPanel(); return; }
+        }
+        const all=lbag(LK.hwsub,S.cls.code);
+        const i=all.findIndex(s=>s.homework_id===h.id&&s.no===S.cls.student_no);
+        const rec={homework_id:h.id,no:S.cls.student_no,name:S.cls.student_name,content:txt,created_at:new Date().toISOString()};
+        if(i>=0) all[i]=Object.assign(all[i],rec); else all.push(rec);
+        lbagSet(LK.hwsub,S.cls.code,all); busEmit();
+        closeModal(); toast('作业已提交'); renderPanel();
+      };
+    });
+    return;
+  }
+
+  const members = await pickList('member-list',{code:S.cls.code,key:S.cls.key},()=>localMembersOf(S.cls.code));
+  const list = await pickList('hw-list',{code:S.cls.code,key:S.cls.key},()=>{
+    const hs=lbag(LK.hw,S.cls.code), subs=lbag(LK.hwsub,S.cls.code);
+    return hs.map(h=>Object.assign({},h,{submits:subs.filter(s=>s.homework_id===h.id).length}));
+  });
+
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>作业管理</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div class="row" style="align-items:end">
+        <label class="fld" style="flex:1;min-width:220px">作业标题<input id="hwTitle" placeholder="如：Unit 2 课文段落翻译"></label>
+        <label class="fld">截止时间<input id="hwDue" type="datetime-local"></label>
+        <button class="btn primary" id="hwGo">📝 发布作业</button>
+      </div>
+      <label class="fld" style="margin-top:10px">作业要求<textarea id="hwContent" style="min-height:76px" placeholder="具体要求、评分标准…"></textarea></label>
+    </div>
+    <div id="hwList"></div>`;
+
+  $('#hwGo').onclick=async()=>{
+    const title=$('#hwTitle').value.trim(), content=$('#hwContent').value.trim();
+    const due=$('#hwDue').value ? new Date($('#hwDue').value).toISOString() : null;
+    if(!title){ toast('请填写作业标题'); return; }
+    if(S.cloud){
+      const r=await api('hw-create',{code:S.cls.code,key:S.cls.key,title,content,due_at:due});
+      if(r.__err){ toast(r.error); return; }
+      if(!r.__offline){ busEmit(); toast('作业已发布'); renderPanel(); return; }
+    }
+    const all=lbag(LK.hw,S.cls.code);
+    all.push({id:'h'+uid8(),title,content,due_at:due,created_at:new Date().toISOString()});
+    lbagSet(LK.hw,S.cls.code,all); busEmit();
+    toast('作业已发布（本机）'); renderPanel();
+  };
+
+  const total=members.length;
+  $('#hwList').innerHTML=list.length?list.map((h,i)=>`
+    <div class="res-item">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <b>${esc(h.title)}</b>
+        <span class="pill ${h.submits>0?'ok':''}">提交 ${h.submits||0}/${total||'?'}</span>
+        ${h.due_at?`<span class="hint">截止 ${esc(String(h.due_at).slice(5,16).replace('T',' '))}</span>`:''}
+      </div>
+      ${h.content?`<div class="hint" style="margin:6px 0;white-space:pre-wrap">${esc(h.content)}</div>`:''}
+      <div class="row" style="margin-top:8px">
+        <button class="btn primary" data-hwgrade="${i}" style="padding:4px 12px">🧮 批改 / 查看提交</button>
+        <button class="btn danger" data-hwdel="${i}" style="padding:4px 12px">删除</button>
+      </div>
+    </div>`).join(''):'<p class="hint">还没有作业，先在上面发布一份。</p>';
+
+  body.querySelectorAll('[data-hwgrade]').forEach(b=>b.onclick=()=>openGrade(list[+b.dataset.hwgrade],members));
+  body.querySelectorAll('[data-hwdel]').forEach(b=>b.onclick=async()=>{
+    const h=list[+b.dataset.hwdel];
+    if(!confirm('删除该作业及其全部提交？')) return;
+    if(S.cloud) await api('hw-del',{code:S.cls.code,key:S.cls.key,homework_id:h.id});
+    else{
+      lbagSet(LK.hw,S.cls.code,lbag(LK.hw,S.cls.code).filter(x=>x.id!==h.id));
+      lbagSet(LK.hwsub,S.cls.code,lbag(LK.hwsub,S.cls.code).filter(x=>x.homework_id!==h.id));
+    }
+    toast('已删除'); renderPanel();
+  });
+}
+
+async function openGrade(h,members){
+  let subs=null;
+  if(S.cloud){
+    const r=await api('hw-submits',{code:S.cls.code,key:S.cls.key,homework_id:h.id});
+    if(r.__err){ toast(r.error); return; }
+    if(!r.__offline) subs=r.list||[];
+  }
+  if(!subs) subs=lbag(LK.hwsub,S.cls.code).filter(s=>s.homework_id===h.id);
+  const nameOf=no=>{ const m=(members||[]).find(x=>x.student_no===no); return m?m.name:''; };
+  openModal(`<h3>🧮 批改 · ${esc(h.title)}</h3>
+    <div class="tip">共 ${subs.length} 份提交；填写分数与评语后点保存。</div>
+    <div style="max-height:52vh;overflow:auto">
+      ${subs.length?subs.map((s,i)=>`<div class="res-item">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <b>${esc(s.name||nameOf(s.student_no))}</b><span class="hint">${esc(s.student_no)}</span>
+          <span class="hint">${esc(String(s.submitted_at||s.created_at||'').slice(5,16).replace('T',' '))}</span>
+        </div>
+        <div style="margin:6px 0;white-space:pre-wrap;background:#f7faf9;border-radius:8px;padding:8px 10px;max-height:120px;overflow:auto">${esc(s.content||'')}</div>
+        <div class="row" style="align-items:end">
+          <label class="fld" style="width:96px">分数<input class="gscore" data-i="${i}" type="number" value="${s.score!=null?esc(s.score):''}"></label>
+          <label class="fld" style="flex:1;min-width:160px">评语<input class="gcmt" data-i="${i}" value="${esc(s.comment||'')}"></label>
+        </div>
+      </div>`).join(''):'<p class="hint">还没有学生提交。</p>'}
+    </div>
+    <div class="actions"><button class="btn" id="gdCancel">关闭</button><button class="btn primary" id="gdSave">保存评分</button></div>`);
+  $('#gdCancel').onclick=closeModal;
+  $('#gdSave').onclick=async()=>{
+    const scores=[...document.querySelectorAll('.gscore')], cmts=[...document.querySelectorAll('.gcmt')];
+    for(let i=0;i<scores.length;i++){
+      const s=subs[i];
+      if(!s) continue;
+      const sc=scores[i].value, cm=cmts[i].value.trim();
+      if(sc==='') continue;
+      if(S.cloud) await api('hw-grade',{code:S.cls.code,key:S.cls.key,homework_id:h.id,student_no:s.student_no,score:+sc,comment:cm});
+      else{
+        const all=lbag(LK.hwsub,S.cls.code);
+        const t=all.find(x=>x.homework_id===h.id&&x.no===s.student_no);
+        if(t){ t.score=+sc; t.comment=cm; t.graded_at=new Date().toISOString(); }
+        lbagSet(LK.hwsub,S.cls.code,all);
+      }
+    }
+    busEmit(); closeModal(); toast('评分已保存'); renderPanel();
+  };
+}
+
+/* ============================================================
+   ③ 问答
+   ============================================================ */
+async function panelQA(body,isStu){
+  const list = await pickList('qa-list',{code:S.cls.code},()=>lbag(LK.qa,S.cls.code).slice().reverse());
+
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>${isStu?'我要提问':'问答墙'}</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div class="ai-row">
+        <input id="qaQ" placeholder="${isStu?'把你的疑问写在这里，老师会解答…':'以教师身份补充问题…'}">
+        <button class="btn primary" id="qaGo">提问</button>
+      </div>
+      <p class="hint" style="margin-top:8px">${isStu?'问题会实时出现在老师的问答墙上。':'学生提问后会出现在这里，点击「回答」即可解答。'}</p>
+    </div>
+    <div id="qaList"></div>`;
+
+  const author = isStu ? (S.cls.student_name||S.cls.student_no) : (S.cls.owner||'老师');
+  $('#qaGo').onclick=async()=>{
+    const q=$('#qaQ').value.trim();
+    if(!q){ toast('请填写问题'); return; }
+    if(S.cloud){
+      const r=await api('qa-ask',{code:S.cls.code,question:q,author});
+      if(r.__err){ toast(r.error); return; }
+      if(!r.__offline){ busEmit(); toast('已提问'); renderPanel(); return; }
+    }
+    const all=lbag(LK.qa,S.cls.code);
+    all.push({id:'a'+uid8(),author,question:q,answer:'',answered_by:'',resolved:false,created_at:new Date().toISOString()});
+    lbagSet(LK.qa,S.cls.code,all); busEmit();
+    toast('已提问（本机）'); renderPanel();
+  };
+
+  $('#qaList').innerHTML=list.length?list.map((x,i)=>`
+    <div class="res-item">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="pill ${x.resolved?'ok':''}">${x.resolved?'已回答':'待回答'}</span>
+        <b>${esc(x.author||'匿名')}</b>
+        <span class="hint">${esc(String(x.created_at||x.t||'').slice(5,16).replace('T',' '))}</span>
+      </div>
+      <div style="margin:8px 0;font-weight:600">❓ ${esc(x.question)}</div>
+      ${x.answer?`<div style="background:var(--brand-soft);border-radius:8px;padding:8px 10px">
+        <b style="color:var(--brand2)">${esc(x.answered_by||'老师')}：</b> <span style="white-space:pre-wrap">${esc(x.answer)}</span></div>`:''}
+      <div class="row" style="margin-top:8px">
+        ${!isStu?`<button class="btn primary" data-qaans="${i}" style="padding:4px 12px">${x.answer?'修改回答':'回答'}</button>`:''}
+        ${!isStu?`<button class="btn danger" data-qadel="${i}" style="padding:4px 12px">删除</button>`:''}
+      </div>
+    </div>`).join(''):'<p class="hint">还没有问题。</p>';
+
+  body.querySelectorAll('[data-qaans]').forEach(b=>b.onclick=()=>{
+    const x=list[+b.dataset.qaans];
+    openModal(`<h3>💬 回答问题</h3>
+      <div class="tip">${esc(x.question)}</div>
+      <textarea id="qasText" style="width:100%;min-height:150px;margin-top:10px" placeholder="写下你的解答…">${esc(x.answer||'')}</textarea>
+      <div class="actions"><button class="btn" id="qasCancel">取消</button><button class="btn primary" id="qasGo">保存回答</button></div>`);
+    $('#qasCancel').onclick=closeModal;
+    $('#qasGo').onclick=async()=>{
+      const txt=$('#qasText').value.trim();
+      if(!txt){ toast('请填写回答'); return; }
+      if(S.cloud){
+        const r=await api('qa-answer',{code:S.cls.code,key:S.cls.key,id:x.id,answer:txt,by:S.cls.owner||'老师'});
+        if(r.__err){ toast(r.error); return; }
+        if(!r.__offline){ closeModal(); busEmit(); toast('已回答'); renderPanel(); return; }
+      }
+      const all=lbag(LK.qa,S.cls.code);
+      const t=all.find(y=>y.id===x.id);
+      if(t){ t.answer=txt; t.answered_by=S.cls.owner||'老师'; t.resolved=true; }
+      lbagSet(LK.qa,S.cls.code,all); busEmit();
+      closeModal(); toast('已回答'); renderPanel();
+    };
+  });
+  body.querySelectorAll('[data-qadel]').forEach(b=>b.onclick=async()=>{
+    const x=list[+b.dataset.qadel];
+    if(!confirm('删除这个问题？')) return;
+    if(S.cloud) await api('qa-del',{code:S.cls.code,key:S.cls.key,id:x.id});
+    else lbagSet(LK.qa,S.cls.code,lbag(LK.qa,S.cls.code).filter(y=>y.id!==x.id));
+    toast('已删除'); renderPanel();
+  });
+}
+
+/* ============================================================
+   ④ 考试
+   ============================================================ */
+function parseExamText(txt){
+  return String(txt||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(line=>{
+    const p=line.split(/;;|；；/).map(x=>x.trim()).filter((x,i,arr)=>x!==''||i===0);
+    if(p.length<2) return null;
+    const answer=String(p[p.length-1]||'').toUpperCase();
+    const mid=p.slice(1,-1);
+    if(!mid.length) return { stem:p[0], options:[], answer, kind:'tf' };
+    return { stem:p[0], options:mid, answer, kind:'choice' };
+  }).filter(Boolean);
+}
+
+async function panelExam(body,isStu){
+  if(isStu) return examStudent(body);
+
+  const list = await pickList('exam-list',{code:S.cls.code,key:S.cls.key},()=>
+    lbag(LK.exams,S.cls.code).map(e=>({id:e.id,title:e.title,duration_min:e.duration_min,published:e.published,created_at:e.created_at,count:(e.questions||[]).length})));
+
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>考试管理</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div class="row" style="align-items:end">
+        <label class="fld" style="flex:1;min-width:220px">试卷名称<input id="exTitle" placeholder="如：Unit 2 单元测验"></label>
+        <label class="fld">时长（分钟）<input id="exDur" type="number" value="30" min="1" style="width:110px"></label>
+      </div>
+      <label class="fld" style="margin-top:10px">题目
+        <textarea id="exText" style="min-height:140px;font-family:ui-monospace,Consolas,monospace"
+          placeholder="每行一题，用 ;; 分隔：&#10;题干;;选项A;;选项B;;选项C;;选项D;;A&#10;判断题可只写两段：&#10;China is in Asia.;;T"></textarea>
+      </label>
+      <p class="hint">最后一段为正确答案（多选写 AB）。判断题只写题干与 T/F。</p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="exGo">📋 创建试卷</button>
+        <span class="pill" id="exCount">已识别 0 题</span></div>
+      <div class="err" id="exErr"></div>
+    </div>
+    <div id="exList"></div>`;
+
+  const cnt=()=>{ $('#exCount').textContent='已识别 '+parseExamText($('#exText').value).length+' 题'; };
+  $('#exText').oninput=cnt;
+
+  $('#exGo').onclick=async()=>{
+    const title=$('#exTitle').value.trim();
+    const dur=+$('#exDur').value||30;
+    const qs=parseExamText($('#exText').value);
+    $('#exErr').textContent='';
+    if(!title){ $('#exErr').textContent='请填写试卷名称'; return; }
+    if(!qs.length){ $('#exErr').textContent='未识别到题目，请检查格式'; return; }
+    if(S.cloud){
+      const r=await api('exam-create',{code:S.cls.code,key:S.cls.key,title,duration_min:dur,questions:qs});
+      if(r.__err){ $('#exErr').textContent=r.error; return; }
+      if(!r.__offline){ toast('试卷已创建，请在列表中发布'); renderPanel(); return; }
+    }
+    const all=lbag(LK.exams,S.cls.code);
+    all.push({id:'e'+uid8(),title,duration_min:dur,questions:qs,published:false,created_at:new Date().toISOString()});
+    lbagSet(LK.exams,S.cls.code,all);
+    toast('试卷已创建（本机）'); renderPanel();
+  };
+
+  $('#exList').innerHTML=list.length?list.map((e,i)=>`
+    <div class="res-item">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <b>${esc(e.title)}</b>
+        <span class="pill">${e.count||0} 题 · ${e.duration_min||30} 分钟</span>
+        <span class="pill ${e.published?'ok':''}">${e.published?'已发布':'未发布'}</span>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ${e.published?'':'primary'}" data-expub="${i}" style="padding:4px 12px">${e.published?'↩ 撤回':'🚀 发布'}</button>
+        <button class="btn" data-exrec="${i}" style="padding:4px 12px">📊 成绩</button>
+        <button class="btn danger" data-exdel="${i}" style="padding:4px 12px">删除</button>
+      </div>
+    </div>`).join(''):'<p class="hint">还没有试卷。</p>';
+
+  body.querySelectorAll('[data-expub]').forEach(b=>b.onclick=async()=>{
+    const e=list[+b.dataset.expub];
+    const pub=!e.published;
+    if(S.cloud) await api('exam-publish',{code:S.cls.code,key:S.cls.key,exam_id:e.id,published:pub});
+    else{ const all=lbag(LK.exams,S.cls.code); all.forEach(x=>{ if(x.id===e.id) x.published=pub; }); lbagSet(LK.exams,S.cls.code,all); }
+    busEmit(); toast(pub?'已发布':'已撤回'); renderPanel();
+  });
+  body.querySelectorAll('[data-exrec]').forEach(b=>b.onclick=async()=>{
+    const e=list[+b.dataset.exrec];
+    let rows=null;
+    if(S.cloud){
+      const r=await api('exam-records',{code:S.cls.code,key:S.cls.key,exam_id:e.id});
+      if(!r.__err && !r.__offline) rows=r.list||[];
+    }
+    if(!rows) rows=lbag(LK.examrec,S.cls.code).filter(x=>x.exam_id===e.id);
+    const avg=rows.length?Math.round(rows.reduce((s,x)=>s+(+x.score||0),0)/rows.length):0;
+    openModal(`<h3>📊 ${esc(e.title)} · 成绩</h3>
+      <p class="hint">${rows.length} 人提交 · 平均分 <b>${avg}</b></p>
+      <div class="tbl-wrap" style="max-height:50vh;overflow:auto"><table class="tbl">
+        <thead><tr><th>学号</th><th>姓名</th><th>得分</th><th>提交时间</th></tr></thead><tbody>
+        ${rows.length?rows.map(x=>`<tr><td class="num">${esc(x.student_no||x.no)}</td><td>${esc(x.name)}</td>
+          <td class="num"><b>${esc(x.score)}</b></td><td>${esc(String(x.submitted_at||x.t||'').slice(5,16).replace('T',' '))}</td></tr>`).join('')
+          :'<tr><td colspan="4" class="hint" style="text-align:center">还没有人提交</td></tr>'}
+      </tbody></table></div>
+      <div class="actions"><button class="btn primary" id="exrClose">关闭</button></div>`);
+    $('#exrClose').onclick=closeModal;
+  });
+  body.querySelectorAll('[data-exdel]').forEach(b=>b.onclick=async()=>{
+    const e=list[+b.dataset.exdel];
+    if(!confirm('删除该试卷及成绩记录？')) return;
+    if(S.cloud) await api('exam-del',{code:S.cls.code,key:S.cls.key,exam_id:e.id});
+    else{
+      lbagSet(LK.exams,S.cls.code,lbag(LK.exams,S.cls.code).filter(x=>x.id!==e.id));
+      lbagSet(LK.examrec,S.cls.code,lbag(LK.examrec,S.cls.code).filter(x=>x.exam_id!==e.id));
+    }
+    toast('已删除'); renderPanel();
+  });
+}
+
+async function examStudent(body){
+  let list=null;
+  if(S.cloud){
+    const r=await api('exam-list',{code:S.cls.code});
+    if(!r.__err && !r.__offline) list=(r.list||[]).filter(e=>e.published);
+  }
+  if(!list) list=lbag(LK.exams,S.cls.code).filter(e=>e.published);
+
+  const mine=lbag(LK.examrec,S.cls.code).filter(x=>x.no===S.cls.student_no);
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>我的考试</h2>
+    ${list.length?list.map((e,i)=>{
+      const done=mine.find(x=>x.exam_id===e.id);
+      return `<div class="res-item">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <b>${esc(e.title)}</b><span class="pill">${e.count||0} 题 · ${e.duration_min||30} 分钟</span>
+          ${done?`<span class="pill ok">已交卷 ${esc(done.score)} 分</span>`:''}
+        </div>
+        <div class="row" style="margin-top:8px"><button class="btn primary" data-exstart="${i}" style="padding:4px 12px">${done?'重做':'开始答题'}</button></div>
+      </div>`;
+    }).join(''):'<p class="hint">老师还没有发布考试。</p>'}`;
+
+  body.querySelectorAll('[data-exstart]').forEach(b=>b.onclick=()=>startExam(list[+b.dataset.exstart],body));
+}
+
+async function startExam(e,body){
+  let exam=null;
+  if(S.cloud){
+    const r=await api('exam-get',{code:S.cls.code,exam_id:e.id});
+    if(r.__err){ toast(r.error); return; }
+    if(!r.__offline) exam=r.exam;
+  }
+  if(!exam) exam=lbag(LK.exams,S.cls.code).find(x=>x.id===e.id);
+  if(!exam){ toast('试卷加载失败'); return; }
+  const qs=exam.questions||[];
+  const answers=new Array(qs.length).fill('');
+  const letters='ABCDEFGH';
+  let left=Math.max(1,(exam.duration_min||30))*60;
+
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>${esc(exam.title)}</h2>
+    <div class="card" style="margin-bottom:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <span class="count-num" id="exClock" style="font-size:28px">--:--</span>
+      <span class="hint">剩余时间（到点自动交卷）</span>
+      <span class="pill">共 ${qs.length} 题</span>
+    </div>
+    <div id="exBody">${qs.map((q,i)=>`
+      <div class="exam-q" data-q="${i}">
+        <h4>${i+1}. ${esc(q.stem)}</h4>
+        ${(q.options&&q.options.length)
+          ? `<div style="display:flex;flex-direction:column;gap:6px">${q.options.map((o,j)=>
+              `<button class="btn" data-q="${i}" data-v="${letters[j]}" style="justify-content:flex-start;text-align:left">
+                <b style="margin-right:8px">${letters[j]}.</b>${esc(o)}</button>`).join('')}</div>`
+          : `<div class="mode-row"><button class="btn" data-q="${i}" data-v="T">✅ 正确</button>
+             <button class="btn" data-q="${i}" data-v="F">❌ 错误</button></div>`}
+      </div>`).join('')}</div>
+    <div class="row" style="margin-top:16px"><button class="btn primary" id="exSubmit">📤 交卷</button>
+      <button class="btn" id="exCancel">放弃</button></div>`;
+
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('#exClock').textContent=fmt(left);
+  clearInterval(S.tick);
+  S.tick=setInterval(()=>{
+    left--;
+    const el=$('#exClock'); if(!el){ clearInterval(S.tick); return; }
+    el.textContent=fmt(Math.max(0,left));
+    if(left<=0){ clearInterval(S.tick); submit(true); }
+  },1000);
+
+  body.querySelectorAll('[data-q]').forEach(b=>{
+    if(!b.dataset.v) return;
+    b.onclick=()=>{
+      const qi=+b.dataset.q;
+      answers[qi]=b.dataset.v;
+      body.querySelectorAll('[data-q="'+qi+'"]').forEach(x=>{ x.classList.remove('on'); x.style.outline='none'; });
+      b.classList.add('on'); b.style.outline='2px solid var(--brand)';
+    };
+  });
+  $('#exCancel').onclick=()=>{ if(confirm('放弃本次答题？')){ clearInterval(S.tick); renderPanel(); } };
+  $('#exSubmit').onclick=()=>submit(false);
+
+  async function submit(auto){
+    clearInterval(S.tick);
+    if(!auto && !confirm('确定交卷？')) return;
+    if(S.cloud){
+      const r=await api('exam-submit',{code:S.cls.code,exam_id:e.id,student_no:S.cls.student_no,name:S.cls.student_name,answers});
+      if(r.__err){ toast(r.error); return; }
+      if(!r.__offline){ showScore(r.score,r.right,r.total,exam); return; }
+    }
+    let right=0;
+    qs.forEach((q,i)=>{ if(q.answer && String(answers[i]).toUpperCase()===String(q.answer).toUpperCase()) right++; });
+    const score=qs.length?Math.round(right/qs.length*100):0;
+    const all=lbag(LK.examrec,S.cls.code);
+    const idx=all.findIndex(x=>x.exam_id===e.id&&x.no===S.cls.student_no);
+    const rec={exam_id:e.id,no:S.cls.student_no,name:S.cls.student_name,answers,score,submitted_at:new Date().toISOString()};
+    if(idx>=0) all[idx]=rec; else all.push(rec);
+    lbagSet(LK.examrec,S.cls.code,all);
+    showScore(score,right,qs.length,exam);
+  }
+  function showScore(score,right,total,ex){
+    body.innerHTML=`<h2 class="sec"><span class="bar"></span>交卷完成</h2>
+      <div class="card" style="text-align:center;max-width:520px;margin:0 auto">
+        <div style="font-size:56px;font-weight:900;color:var(--brand)">${score}</div>
+        <p class="hint">共 ${total} 题，答对 ${right} 题</p>
+        <div class="row" style="justify-content:center;margin-top:14px">
+          <button class="btn primary" id="exBack">返回考试列表</button></div>
+      </div>`;
+    $('#exBack').onclick=()=>renderPanel();
+  }
+}
+
+/* ============================================================
+   ⑤ 课堂反馈
+   ============================================================ */
+async function panelFeedback(body,isStu){
+  if(isStu){
+    body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂反馈</h2>
+      <div class="card" style="max-width:560px">
+        <h3 style="margin:0 0 8px">这节课感觉怎么样？</h3>
+        <p class="hint">匿名提交，老师只能看到整体感受与建议。</p>
+        <div class="emo-row" id="fbMood" style="margin:14px 0">
+          ${['😞','😐','🙂','😃','🤩'].map((e,i)=>`<button data-m="${i+1}">${e}</button>`).join('')}
+        </div>
+        <textarea id="fbText" style="width:100%;min-height:90px" placeholder="想说点什么？（选填）"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="fbGo">提交反馈</button></div>
+        <div class="hint" id="fbMsg"></div>
+      </div>`;
+    let mood=0;
+    body.querySelectorAll('#fbMood button').forEach(b=>b.onclick=()=>{
+      mood=+b.dataset.m;
+      body.querySelectorAll('#fbMood button').forEach(x=>x.classList.toggle('on',x===b));
+    });
+    $('#fbGo').onclick=async()=>{
+      if(!mood){ toast('请先选择感受'); return; }
+      const text=$('#fbText').value.trim();
+      if(S.cloud){
+        const r=await api('fb-submit',{code:S.cls.code,student_no:S.cls.student_no,mood,text});
+        if(r.__err){ $('#fbMsg').textContent=r.error; return; }
+        if(!r.__offline){ busEmit(); $('#fbMsg').textContent='✅ 反馈已提交，谢谢！'; return; }
+      }
+      const all=lbag(LK.fb,S.cls.code);
+      all.push({no:S.cls.student_no,mood,text,created_at:new Date().toISOString()});
+      lbagSet(LK.fb,S.cls.code,all); busEmit();
+      $('#fbMsg').textContent='✅ 反馈已提交，谢谢！';
+    };
+    return;
+  }
+
+  let data=null;
+  if(S.cloud){
+    const r=await api('fb-list',{code:S.cls.code,key:S.cls.key});
+    if(!r.__err && !r.__offline) data={list:r.list||[],dist:r.dist||{},avg:r.avg||0,total:r.total||0};
+  }
+  if(!data){
+    const list=lbag(LK.fb,S.cls.code);
+    const dist={1:0,2:0,3:0,4:0,5:0};
+    list.forEach(x=>{ dist[x.mood]=(dist[x.mood]||0)+1; });
+    const avg=list.length?+(list.reduce((s,x)=>s+(+x.mood||0),0)/list.length).toFixed(2):0;
+    data={list:list.slice().reverse(),dist,avg,total:list.length};
+  }
+  const emo={1:'😞',2:'😐',3:'🙂',4:'😃',5:'🤩'};
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂反馈</h2>
+    <div class="card" style="margin-bottom:16px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+      <div><div class="count-num" style="font-size:34px">${data.avg||'—'}</div><div class="hint">平均感受（1-5）</div></div>
+      <div style="flex:1;min-width:240px">
+        ${[5,4,3,2,1].map(m=>`<div class="bar-row"><span style="width:28px">${emo[m]}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${data.total?Math.round((data.dist[m]||0)/data.total*100):0}%"></span></span>
+          <b style="width:34px;text-align:right">${data.dist[m]||0}</b></div>`).join('')}
+      </div>
+      <button class="btn" id="fbRefresh">🔄 刷新</button>
+    </div>
+    <div id="fbList">${data.list.length?data.list.slice(0,60).map(x=>`
+      <div class="res-item"><span style="font-size:20px">${emo[x.mood]||'🙂'}</span>
+        <span class="hint" style="margin-left:8px">${esc(String(x.created_at||x.t||'').slice(5,16).replace('T',' '))}</span>
+        ${x.text?`<div style="margin-top:6px">${esc(x.text)}</div>`:''}</div>`).join(''):'<p class="hint">还没有收到反馈。</p>'}</div>`;
+  $('#fbRefresh').onclick=()=>renderPanel();
+}
+
+/* ============================================================
+   ⑥ 课件资源
+   ============================================================ */
+async function panelCourse(body,isStu){
+  const BUILTIN=[
+    {t:'精读互动课件 · 教师版',d:'课文逐段英汉对照、生词点读、段落/题目 AI 讲课台、大屏工具箱',u:'/app/04-精读互动课件/'},
+    {t:'精读互动课件 · 学生版',d:'墨绿自学版：生词本、学习笔记、闪卡自测',u:'https://npce.netlify.app/'},
+    {t:'音标语音练习',d:'44 音标、听音辨词、音标配对、学习指南',u:'/app/06-音标语音练习/'},
+    {t:'TTS 配音坊',d:'多角色配音、停顿控制、导出 MP3/WAV/ZIP',u:'/app/AALTS/'},
+    {t:'CreativeLearner 主页',d:'全部在线学习工具入口',u:'/'}
+  ];
+  const custom=lget('cl_ai_res',[]);
+  const all=BUILTIN.concat(custom);
+
+  body.innerHTML=`<h2 class="sec"><span class="bar"></span>课件资源</h2>
+    ${!isStu?`<div class="card" style="margin-bottom:16px">
+      <div class="row" style="align-items:end">
+        <label class="fld" style="flex:1;min-width:200px">资源名称<input id="coName" placeholder="如：Unit 3 补充阅读"></label>
+        <label class="fld" style="flex:1.4;min-width:220px">链接<input id="coUrl" placeholder="https://…"></label>
+        <button class="btn primary" id="coAdd">＋ 添加</button>
+      </div>
+      <p class="hint" style="margin-top:8px">添加的链接会保存在本机，供课堂随时调取。</p>
+    </div>`:''}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px" id="coList">
+      ${all.map((r,i)=>`<a class="res-item" href="${esc(r.u)}" target="_blank" rel="noopener" style="display:block">
+        <b style="color:var(--brand2)">${esc(r.t)}</b>
+        <div class="hint" style="margin-top:4px">${esc(r.d||'')}</div>
+        <div class="hint" style="margin-top:8px;word-break:break-all">${esc(r.u)}</div>
+        ${i>=BUILTIN.length?`<button class="btn danger" data-codel="${i-BUILTIN.length}" style="margin-top:8px;padding:3px 10px">移除</button>`:''}
+      </a>`).join('')}
+    </div>`;
+  body.querySelectorAll('[data-codel]').forEach(b=>b.onclick=ev=>{
+    ev.preventDefault(); ev.stopPropagation();
+    const i=+b.dataset.codel;
+    const cur=lget('cl_ai_res',[]); cur.splice(i,1); lset('cl_ai_res',cur);
+    toast('已移除'); renderPanel();
+  });
+  if(!isStu){
+    $('#coAdd').onclick=()=>{
+      const t=$('#coName').value.trim(), u=$('#coUrl').value.trim();
+      if(!t||!u){ toast('请填写名称与链接'); return; }
+      const cur=lget('cl_ai_res',[]); cur.push({t,d:'',u}); lset('cl_ai_res',cur);
+      toast('已添加'); renderPanel();
+    };
+  }
+}
+
 /* ---------- 课堂设置 ---------- */
 function panelSettings(body){
   body.innerHTML=`<h2 class="sec"><span class="bar"></span>课堂设置</h2>
@@ -1039,8 +2330,18 @@ function panelTimer(body){
 }
 
 /* ---------- 启动 ---------- */
-loadSession();
-render();
+(async()=>{
+  loadSession();
+  await authBoot();
+  await probeCloud();
+  render();
+  initRealtime();
+  busOn(()=>{
+    if(!S.cls) return;
+    if(S.busy) return;
+    if(S.tab==='home') renderClass(); else renderPanel();
+  });
+})();
 
 </script>
 </body>

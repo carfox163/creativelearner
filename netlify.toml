@@ -51,3 +51,9 @@
   from = "/api/classroom"
   to = "/.netlify/functions/classroom"
   status = 200
+
+# 配音坊唤醒等待：沙箱休眠时由服务端轮询 /health，前端提示「正在唤醒…」
+[[redirects]]
+  from = "/api/tts-warm"
+  to = "/.netlify/functions/tts-warm"
+  status = 200
