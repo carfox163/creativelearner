@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.80</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.81</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -551,6 +551,22 @@ function wordCount(t){
 function detectLang(t){ return /[\u4e00-\u9fff]/.test(t)?"zh":"en"; }
 function containsHan(t){ return /[\u4e00-\u9fff]/.test(String(t||"")); }
 
+/* 剥离 markdown 标题前缀（##、### …）与残留代码围栏，避免标题符号直接显示在正文里 */
+function stripMdHeadings(text){
+  return String(text||"").split(/\r?\n/).map(line=>line.trim().replace(/^\s*#{1,6}\s+/,"").trim())
+    .map(line=>line.replace(/```[a-zA-Z]*\s*$/,"").trim()).filter(Boolean).join("\n");
+}
+/* 英文文章后置清洗：删除夹带的汉字与中文 / 全角标点；中文文章原样返回 */
+function purgeHanForEn(text, lang){
+  let s=String(text||"");
+  if(lang==="en") s=s.replace(/[一-鿿　-〿＀-￯]+/g,"").replace(/\s{2,}/g," ").trim();
+  return s;
+}
+/* 文章正文统一出口：先剥 markdown 标题，再按语言做后置 CJK 清洗 */
+function cleanArticleText(text, lv){
+  return purgeHanForEn(stripMdHeadings(text), lv&&lv.lang);
+}
+
 /* 多篇文章切分：按强标记（第N篇/部分、文章N、Passage One/1）/ 编号短行 / 分割线 / 连续三个以上空行 分隔；
    加固：正文列举编号、年份、纯数字行不算篇首，短块并入上一篇，避免一篇被误切成多篇。 */
 function splitPassages(raw){
@@ -700,6 +716,8 @@ async function processPassage(i){
     const made=await genPassage(lv,pl,i);
     if(made&&made.text) passages[i]=made;
   }
+  // 出口兜底：剥 markdown 标题前缀 + 按语言后置清洗夹带汉字（保留选词空位）
+  if(passages[i]&&passages[i].text) passages[i].text=cleanArticleText(passages[i].text, lv);
   normalizedArticle=passages.map(p=>p&&p.text||"").join("\n\n");
   appendPassageBlock(i);
   if(!materialUsable(pl,passages[i])){
@@ -737,7 +755,7 @@ async function normalizeTypedSingle(lv){
       {role:"system",content:`你是专业阅读理解教研写作编辑。成文语言纯净：英语难度输出纯英文，中文难度输出纯中文；只输出文章正文，不要解释、标题、序号或 markdown 标记。`},
       {role:"user",content:`原文：\n${article}\n\n要求：${langAsk}${sizeAsk}难度规则：${lv.brief}保持原意、段落连贯、表达自然。`}
     ],2200,{forceJson:false});
-    let cleaned=String(content||"").trim().replace(/```/g,"").trim();
+    let cleaned=cleanArticleText(content, lv);
     if(cleaned){ normalizedArticle=cleaned; passages=[{title:"",text:cleaned}]; }
   }catch(e){ setStatus("⚠ 文章处理失败："+e.message,"err"); }
 }
@@ -749,10 +767,15 @@ async function genPlain(lv,topic,pl){
   const user=`难度：${lv.name}。主题方向：${topic||"自选新鲜题材"}。请原创一篇 ${lv.min}–${lv.max} ${lv.unit} 的文章，题材具体、角度新鲜，避免说教套话与常见范文；${langPure}难度规则：${lv.brief}段落连贯、表达自然。`;
   try{
     const c=await callAI([{role:"system",content:sys},{role:"user",content:user}],1800,{forceJson:false});
-    let cleaned=String(c||"").trim().replace(/```/g,"").trim();
+    let cleaned=cleanArticleText(c, lv);
     if(cleaned&&wordCount(cleaned)>lv.max){
       const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干，保持原意：\n${cleaned}`}],1400,{forceJson:false});
-      const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2) cleaned=c2;
+      const c2=cleanArticleText(again, lv); if(c2) cleaned=c2;
+    }
+    // 过短扩写兜底：不足下限即回喂充实一轮，保留原意与要点
+    if(cleaned&&wordCount(cleaned)<lv.min){
+      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`在保持原意、段落要点不变的前提下，把文章扩写到 ${lv.min}–${lv.max} ${lv.unit}，补充具体细节、例子与衔接：\n${cleaned}`}],1600,{forceJson:false});
+      const c2=cleanArticleText(again, lv); if(c2) cleaned=c2;
     }
     if(cleaned) return {title:"",text:cleaned};
   }catch(e){ setStatus("⚠ 文章原创失败："+e.message,"err"); }
@@ -867,19 +890,20 @@ async function genBanked(lv,topic){
   while(text&&wordCount(text)>bankMax&&comp<2){
     comp++;
     const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`压缩到 ${bankMin}–${bankMax} ${lv.unit}，保留主干与 10 处空格，保持原意：\n${text}`}],1400,{forceJson:false});
-    const c2=String(again||"").trim().replace(/```/g,"").trim();
+    const c2=cleanArticleText(again, lv);
     if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
   }
-  // 过短则扩写一轮（保留 10 处空位，复查空位不被抹掉）
+  // 过短则扩写（放宽触发线到下限 0.9 倍、最多两轮，保留 10 处空位，复查空位不被抹掉）
   let ext=0;
-  while(text&&wordCount(text)<bankMin&&ext<1){
+  const bankFloor=Math.floor(bankMin*0.9);
+  while(text&&wordCount(text)<bankFloor&&ext<2){
     ext++;
     const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`在保持原意、人物观点与全部 ___ 空位不变的前提下，把文章扩写到 ${bankMin}–${bankMax} ${lv.unit}，补充具体细节、例子与衔接；不要改动空位、不要在空里填入答案词：\n${text}`}],1400,{forceJson:false});
-    const c2=String(again||"").trim().replace(/```/g,"").trim();
+    const c2=cleanArticleText(again, lv);
     if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
   }
   words=await padBankWords(words,lv);
-  return {title:"",text,words};
+  return {title:"",text:normalizeBlanks(text),words};
 }
 
 /* 长篇阅读：12–15 段长文，段落以 A. / B. / C. …… 标号开头，供段落匹配 */
@@ -893,25 +917,25 @@ async function genMatching(lv,topic){
     while(tries<2){
       tries++;
       const c=await callAI([{role:"system",content:sys},{role:"user",content:`难度：${lv.name}，主题方向：${topic}。${lv.brief}`}],2200,{forceJson:false});
-      cleaned=normalizeMatchCaps(String(c||"").trim().replace(/```/g,"").trim());
+      cleaned=normalizeMatchCaps(cleanArticleText(c, lv));
       let comp=0;
       while(cleaned&&wordCount(cleaned)>maxW&&comp<2){
         comp++;
         const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`压缩到 ${range}，保留 12–15 个标号段落、每段简短，保持原意：\n${cleaned}`}],1600,{forceJson:false});
-        const c2=String(again||"").trim().replace(/```/g,"").trim(); if(c2){ const t2=normalizeMatchCaps(c2); if(matchingLabels(t2).length>=6) cleaned=t2; }
+        const c2=normalizeMatchCaps(cleanArticleText(again, lv)); if(c2){ if(matchingLabels(c2).length>=6) cleaned=c2; }
       }
       if(matchingLabels(cleaned).length>=6) break;
     }
-    // 过短扩写兜底：补足到真题篇幅（四级约 1000 词、六级约 1200 词），保留各段标号与要点
-    const minW=is6?1000:800;
+    // 过短扩写兜底：补足到真题篇幅（四级约 1000 词、六级约 1200 词），保留各段标号与要点；触发线放宽到下限 0.9 倍
+    const minW=is6?1000:800, matchFloor=Math.floor(minW*0.9);
     let ext=0;
-    while(cleaned&&wordCount(cleaned)<minW&&ext<2){
+    while(cleaned&&wordCount(cleaned)<matchFloor&&ext<2){
       ext++;
       const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`在保持原意、各段信息点与 A./B./C. 标号不变的前提下，把文章扩写到 ${range}，每段补充具体细节、例子与衔接论述；不要合并段落、不要改动标号：\n${cleaned}`}],1800,{forceJson:false});
-      const c2=String(again||"").trim().replace(/```/g,"").trim();
-      if(c2){ const t2=normalizeMatchCaps(c2); if(matchingLabels(t2).length>=6) cleaned=t2; }
+      const c2=normalizeMatchCaps(cleanArticleText(again, lv));
+      if(c2){ if(matchingLabels(c2).length>=6) cleaned=c2; }
     }
-    return {title:"",text:cleaned};
+    return {title:"",text:cleanArticleText(cleaned, lv)};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
 }
 
