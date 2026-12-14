@@ -169,7 +169,7 @@
     </div>
     <div class="toolbar" id="qTypeBar" style="gap:10px;flex-wrap:wrap"></div>
     <div class="toolbar">
-      <button class="btn primary" onclick="startReading()">▶ 开始阅读并计时</button>
+      <button class="btn primary" id="btnStartRead" onclick="startReading()">▶ 开始阅读并计时</button>
       <button class="btn" onclick="resetAll()">🔄 重置</button>
       <span class="muted" id="timer">用时 0 秒</span>
     </div>
@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.81</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.82</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -505,6 +505,7 @@ const INTRO_NOTE="　　在此粘贴文章，或将 .txt 文件拖入此框；�
 const LS="cl_reading_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let readyCount=0;          // 已就位的篇数（全部就位后才开放提交）
+let genBusy=false;         // 生成锁：防止连点「开始阅读」发起多波 AI 请求导致数据错乱
 let warn35=false, warn40=false;  // 整套 35/40 分钟语音提醒标志（防重复）
 let aiQuiz=[], aiAnswers=[], submitted=false;
 let paragraphsData=[], analysisData=[], vocabData=[], compareGroups=[];
@@ -641,38 +642,47 @@ function setSettingsLocked(lock){
   if(bar) bar.querySelectorAll("input,select").forEach(el=>{ el.disabled=lock; });
 }
 async function startReading(){
-  const lv=curLevel();
-  const article=$("article").value.trim();
-  submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
-  readyCount=0; warn35=false; warn40=false;
-  passages=splitPassages(article);
-  plan=buildPlan();
-  if(!plan.length){ setStatus("⚠ 请至少勾选一个题型并设置篇数。","err"); return; }
-  if(plan.length>MAX_PASSAGES){ setStatus(`⚠ 总篇数不能超过 ${MAX_PASSAGES} 篇，当前 ${plan.length} 篇。`,"err"); return; }
-  setSettingsLocked(true);
-  normalizedArticle=passages.map(p=>p.text).join("\n\n");
-  clearInterval(timerInt); elapsedSec=0;
-  $("timer").textContent="用时 0 秒";
-  $("gradeResult").textContent="";
-  $("submitBtn").disabled=true;
-  setStatus("CreativeLearner正在准备材料中，请稍候…","info");
-  $("readingBody").innerHTML="";
-  $("vocabCard").style.display="none";
-  $("analysisCard").style.display="none";
-  $("compareCard").style.display="none";
-  $("drillCard").style.display="";
-  updateLevelTitle();
-  startTime=Date.now();
-  timerInt=setInterval(()=>{
-    elapsedSec=Math.floor((Date.now()-startTime)/1000);
-    $("timer").textContent="用时 "+elapsedSec+" 秒";
-    if(fullSet){
-      const at35=(FULLSET_MINUTES-5)*60, at40=FULLSET_MINUTES*60;
-      if(elapsedSec>=at35&&!warn35){ warn35=true; speakOne(`英语四六级阅读考试时间为${FULLSET_MINUTES}分钟，现在已${FULLSET_MINUTES-5}分钟，还剩5分钟。`,"zh","男声"); }
-      if(elapsedSec>=at40&&!warn40){ warn40=true; speakOne("阅读考试时间到，请考生交卷。","zh","男声"); }
-    }
-  },1000);
-  await runPipeline();
+  if(genBusy) return;              // 生成中连点直接忽略，避免多波请求互相覆盖
+  genBusy=true;
+  const _btn=$("btnStartRead");
+  if(_btn){ _btn.disabled=true; _btn.textContent="⏳ 正在生成…"; }
+  try{
+    const lv=curLevel();
+    const article=$("article").value.trim();
+    submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
+    readyCount=0; warn35=false; warn40=false;
+    passages=splitPassages(article);
+    plan=buildPlan();
+    if(!plan.length){ setStatus("⚠ 请至少勾选一个题型并设置篇数。","err"); return; }
+    if(plan.length>MAX_PASSAGES){ setStatus(`⚠ 总篇数不能超过 ${MAX_PASSAGES} 篇，当前 ${plan.length} 篇。`,"err"); return; }
+    setSettingsLocked(true);
+    normalizedArticle=passages.map(p=>p.text).join("\n\n");
+    clearInterval(timerInt); elapsedSec=0;
+    $("timer").textContent="用时 0 秒";
+    $("gradeResult").textContent="";
+    $("submitBtn").disabled=true;
+    setStatus(`CreativeLearner正在准备材料中（0/${plan.length}），请稍候…`,"info");
+    $("readingBody").innerHTML="";
+    $("vocabCard").style.display="none";
+    $("analysisCard").style.display="none";
+    $("compareCard").style.display="none";
+    $("drillCard").style.display="";
+    updateLevelTitle();
+    startTime=Date.now();
+    timerInt=setInterval(()=>{
+      elapsedSec=Math.floor((Date.now()-startTime)/1000);
+      $("timer").textContent="用时 "+elapsedSec+" 秒";
+      if(fullSet){
+        const at35=(FULLSET_MINUTES-5)*60, at40=FULLSET_MINUTES*60;
+        if(elapsedSec>=at35&&!warn35){ warn35=true; speakOne(`英语四六级阅读考试时间为${FULLSET_MINUTES}分钟，现在已${FULLSET_MINUTES-5}分钟，还剩5分钟。`,"zh","男声"); }
+        if(elapsedSec>=at40&&!warn40){ warn40=true; speakOne("阅读考试时间到，请考生交卷。","zh","男声"); }
+      }
+    },1000);
+    await runPipeline();
+  }finally{
+    genBusy=false;
+    if(_btn){ _btn.disabled=false; _btn.textContent="▶ 开始阅读并计时"; }
+  }
 }
 
 /* 逐篇串行流水线：第 i 篇文章→题目就位后，再后台续生成下一篇；上方已就位内容不被重绘 */
@@ -729,6 +739,7 @@ async function processPassage(i){
   quiz.forEach(q=>{q.pi=i; aiQuiz.push(q);});
   renderQuizSlot(i);
   readyCount++;
+  setStatus(`CreativeLearner正在准备材料中（${readyCount}/${plan.length}），请稍候…`,"info");
 }
 
 /* 文章生成：粘贴材料保留原文；空输入按板块类型原创（选词填空 / 长篇匹配 / 普通短文） */
@@ -1586,7 +1597,10 @@ async function callAI(messages, maxTokens, opts){
     });
   }catch(e){
     clearTimeout(timer);
-    throw new Error("网络异常或响应超时，无法连接本站 AI 代理："+e.message);
+    if(e.name==="AbortError"||/abort/i.test(e.message||"")){
+      throw new Error("响应超时（50 秒未返回），请检查网络后重试");
+    }
+    throw new Error("网络异常，无法连接本站 AI 代理，请重试");
   }
   if(!resp.ok){
     clearTimeout(timer);
