@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.86</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.87</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1994,11 +1994,14 @@ function sanitizeQuiz(list, forceObjective, planType, isEn){
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
     const rawOpts=(q.options||[]).map(stripPrefix).filter(Boolean);
     let options;
+    let keptIdx=[]; // 剔除汉字选项后，被保留项在原始 rawOpts 中的下标（用于 ans 重映射）
     if(isSubj){
       options=[]; // 主观题无选项，强制清空模型偶塞的内容，避免被渲染成选择题
     }else{
-      const kept=isEn?rawOpts.filter(o=>!/[一-龥]/.test(o)):rawOpts; // 英文题剔除夹带汉字的选项
-      options=kept.slice(0,4);
+      const paired=rawOpts.map((o,idx)=>({o,idx}));
+      const kept=isEn?paired.filter(p=>!/[一-龥]/.test(p.o)):paired; // 英文题剔除夹带汉字的选项
+      keptIdx=kept.map(p=>p.idx);
+      options=kept.map(p=>p.o).slice(0,4);
     }
     let ans;
     if(isSubj){
@@ -2006,11 +2009,20 @@ function sanitizeQuiz(list, forceObjective, planType, isEn){
     }else{
       let a=Array.isArray(q.ans)?q.ans[0]:q.ans;
       ans=Number.isInteger(a)?a:0;
-      if(options.length&&(ans<0||ans>=options.length)) ans=0; // 答案下标越界钳制到合法项
+      if(isEn){
+        const newIdx=keptIdx.indexOf(ans); // 按新选项数组重映射下标；正确项被剔除则为 -1
+        ans=newIdx;
+      }
+      if(options.length&&ans>=0&&ans>=options.length) ans=0; // 越界钳制到合法项；正确项被删(-1)保留，交由 filter 丢弃
     }
     return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0,
       secLabel:String(q.secLabel||""), score:Number.isInteger(q.score)?q.score:0 };
-  }).filter(q=>q.q&&(forceObjective? q.options.length>=2 : SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
+  }).filter(q=>{
+    if(!q.q) return false;
+    if(SUBJECTIVE_TYPES.includes(q.type)) return true;
+    if(q.options.length<2) return false;
+    return q.ans>=0; // 英文题正确项被剔除的题不保留，避免把干扰项当正确项
+  });
 }
 
 /* ================= 各模块提示词 ================= */
