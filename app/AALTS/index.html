@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.83</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.84</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -858,17 +858,19 @@ async function generateMaterial(){
       }
       const planNote=sec?secNote:sdNote;
       const ask=sec?`单选题（本篇须出 ${per} 道四选一单选，每道恰好 4 个选项，不得少出）`:`${typeName}（本篇须出 ${per} 道，不得少出）`;
-      return callAI([
+      const msgs=[
         {role:"system",content:MATERIAL_SYSTEM},
         {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${planNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述 / 问答）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
-      ],1600).then(content=>{
+      ];
+      const once=()=>callAI(msgs,1600).then(content=>{
         const data=extractJson(content);
         return {
           segs:sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))),
           quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec, plan?plan.type:"single"),
           directions:String(data.directions||"").trim()
         };
-      }).catch(()=>({segs:[],quiz:[],directions:""}));
+      });
+      return once().catch(()=>once()).catch(()=>({segs:[],quiz:[],directions:""}));
     };
     // 全部串行请求，逐篇等待，避免并发过高被限流导致整套报错
     const results=[];
@@ -907,6 +909,26 @@ async function generateMaterial(){
           allQuiz=allQuiz.concat(extra.slice(0,gap));
         }catch(e){ setStatus(`⚠ 板块「${sec.label}」补题未完成（不影响已出题目）：${e.message}`,"err"); }
       }
+    }
+    // 普通题型逐篇缺口回喂：板块补齐后，普通题型少出的部分按对应材料补到满额
+    for(let i=0;i<P;i++){
+      const plan=plans[i%plans.length];
+      if(!plan||plan.sec) continue;
+      const existing=allQuiz.filter(q=>q.pi===i).length;
+      const gap=plan.targetQ-existing;
+      if(gap<=0) continue;
+      const typeName=QTYPE_META[plan.type]?QTYPE_META[plan.type].label:plan.type;
+      const ctx=allSegs.filter(s=>s.pi===i).map(s=>s.text).join("\n");
+      setStatus(`正在为「${typeName}」补出缺口 ${gap} 道题…`,"info");
+      try{
+        const c=await callAI([
+          {role:"system",content:MATERIAL_SYSTEM},
+          {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}\n\n请仅补出 ${gap} 道本题型（${typeName}）题目，type 一律为 ${plan.type}；主观题须在 ans 给出参考答案、explain 列出评分要点；题目角度与现有题目不重复；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
+        ],1200);
+        const d=extractJson(c);
+        const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i})), false, plan.type);
+        allQuiz=allQuiz.concat(extra.slice(0,gap));
+      }catch(e){ setStatus(`⚠「${typeName}」补题未完成（不影响已出题目）：${e.message}`,"err"); }
     }
     segments=allSegs;
     aiQuiz=allQuiz;
