@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.87</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.88</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -2000,8 +2000,9 @@ function sanitizeQuiz(list, forceObjective, planType, isEn){
     }else{
       const paired=rawOpts.map((o,idx)=>({o,idx}));
       const kept=isEn?paired.filter(p=>!/[一-龥]/.test(p.o)):paired; // 英文题剔除夹带汉字的选项
-      keptIdx=kept.map(p=>p.idx);
-      options=kept.map(p=>p.o).slice(0,4);
+      const kept4=kept.slice(0,4); // 最多保留 4 项；超出部分连同下标一并截掉，避免 keptIdx 与 options 错位
+      keptIdx=kept4.map(p=>p.idx);
+      options=kept4.map(p=>p.o);
     }
     let ans;
     if(isSubj){
@@ -2010,10 +2011,11 @@ function sanitizeQuiz(list, forceObjective, planType, isEn){
       let a=Array.isArray(q.ans)?q.ans[0]:q.ans;
       ans=Number.isInteger(a)?a:0;
       if(isEn){
-        const newIdx=keptIdx.indexOf(ans); // 按新选项数组重映射下标；正确项被剔除则为 -1
-        ans=newIdx;
+        ans=keptIdx.indexOf(ans); // 按新选项数组重映射下标；正确项被剔除或被截断则为 -1
+      }else if(ans>=0&&ans<rawOpts.length&&keptIdx.indexOf(ans)<0){
+        ans=-1; // 正确项落在被截断的第 5+ 项，判整题无效，不钳到 0 误指干扰项
       }
-      if(options.length&&ans>=0&&ans>=options.length) ans=0; // 越界钳制到合法项；正确项被删(-1)保留，交由 filter 丢弃
+      if(options.length&&ans>=0&&ans>=options.length) ans=0; // 越界钳制到合法项；正确项被删/被截(-1)保留，交由 filter 丢弃
     }
     return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim(), pi:Number.isInteger(q.pi)?q.pi:0,
       secLabel:String(q.secLabel||""), score:Number.isInteger(q.score)?q.score:0 };
