@@ -78,35 +78,43 @@
   }
 
   // ---------- 唤醒等待（核心：把「白屏 + 手动刷新」变成自动等待） ----------
+  // 说明：服务端函数受 Netlify 执行时长上限约束（免费版约 10 秒），
+  // 因此每次请求只短等一会儿，没醒就由前端继续轮询，最长约 90 秒。
+  var WARM_TOTAL_MS = 90_000;
+  var WARM_ROUND_MAX = 12_000; // 单次请求最多等待时长（与服务端上限对齐）
+
+  function warmRound() {
+    return fetch(WARM_API + "?wait=1", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { return !!(d && d.ok); })
+      .catch(function () { return false; });
+  }
+
   function warm() {
     // 本站没有部署唤醒函数时（例如本地预览），退化为直接探测一次
     if (!/^https?:/.test(location.protocol) || !location.host) {
       return ping().then(function (info) { return !!(info && info.cloud); });
     }
-    var msg = "正在唤醒配音坊，请稍候…（首次约需几十秒）";
-    toast(msg, "info");
+    toast("正在唤醒配音坊，请稍候…（首次约需十几秒）", "info");
     var t0 = Date.now();
-    return fetch(WARM_API + "?wait=1", { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && d.ok) {
+
+    function attempt() {
+      var elapsed = Date.now() - t0;
+      if (elapsed > WARM_TOTAL_MS) {
+        toast("配音坊启动超时（" + Math.round(elapsed / 1000) + "s），请稍后再点一次。", "err");
+        return Promise.resolve(false);
+      }
+      return warmRound().then(function (ok) {
+        if (ok) {
           toast("配音坊已就绪，正在打开…", "ok");
           return true;
         }
-        toast("配音坊启动超时，请稍后再点一次。", "err");
-        return false;
-      })
-      .catch(function () {
-        // 本站函数不可用时，退回本地探测路径
-        return ping().then(function (info) {
-          if (info && info.cloud) {
-            toast("配音坊已就绪，正在打开…", "ok");
-            return true;
-          }
-          toast("配音坊暂时无法连接（" + Math.round((Date.now() - t0) / 1000) + "s），请稍后再试。", "err");
-          return false;
-        });
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 2500);
+        }).then(attempt);
       });
+    }
+    return attempt();
   }
 
   function buildUrl(base, text, title) {

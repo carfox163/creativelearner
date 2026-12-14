@@ -8,14 +8,18 @@
 // 前端据此给出「正在唤醒配音坊…」的提示，避免用户以为页面坏了。
 //
 //   GET /api/tts-warm          -> 立即探测一次，返回 { ok, status, waitedMs }
-//   GET /api/tts-warm?wait=1   -> 阻塞轮询直到就绪（最长约 60 秒）
+//   GET /api/tts-warm?wait=1   -> 阻塞轮询直到就绪（最多 10 秒）
+//
+// **重要**：Netlify Functions 有执行时长上限（免费版约 10 秒 / Pro 约 26 秒），
+// 服务端阻塞太久会被平台强制中断。因此服务端最多只等 10 秒，更长的等待交给
+// 前端轮询（见 assets/tts-studio.js 的 warm()），pending=true 表示让前端继续等。
 //
 // 无需鉴权、无副作用、纯只读探针。
 
 const TTS_BASE = process.env.TTS_STUDIO_BASE || "https://aalts-tts-studio.app.workbuddy.host";
 const SHARE_CODE = process.env.TTS_STUDIO_SHARECODE || "XMLV46MOHT";
-const MAX_WAIT_MS = 60_000;   // 最长等待 60 秒
-const POLL_MS = 3_000;         // 每 3 秒探一次
+const MAX_WAIT_MS = 10_000;   // 服务端最多阻塞 10 秒，留足余量不触发平台超时
+const POLL_MS = 2_000;         // 每 2 秒探一次
 
 function json(status, obj) {
   return new Response(JSON.stringify(obj), {
@@ -55,22 +59,23 @@ export default async (req) => {
   const started = Date.now();
   let last = await probe();
 
-  if (!last.ok && shouldWait) {
-    while (Date.now() - started < MAX_WAIT_MS) {
-      await sleep(POLL_MS);
-      last = await probe();
-      if (last.ok) break;
-    }
+  // 服务端只做短时轮询；超时则返回 pending=true，由前端继续轮询
+  while (!last.ok && shouldWait && Date.now() - started < MAX_WAIT_MS) {
+    await sleep(POLL_MS);
+    last = await probe();
   }
 
   const waitedMs = Date.now() - started;
+  const pending = !last.ok && shouldWait;
+
   return json(200, {
     ok: last.ok,
+    pending,
     status: last.status,
     waitedMs,
     base: TTS_BASE,
     message: last.ok
       ? "配音坊已就绪"
-      : "配音坊仍在启动中，请稍候再试一次"
+      : (pending ? "配音坊仍在启动中，请继续等待" : "配音坊暂时无法连接")
   });
 };
