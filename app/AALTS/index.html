@@ -804,7 +804,8 @@ async function generateMaterial(){
   const T=sectionTotalCount();    // 板块目标题数
   const dist=typeDist();
   const total=totalQ();
-  const usable=(hasSec?T:0)+total;
+  // 口径修正：total(=totalQ/typeDist) 已通过 countOf("single") 计入板块题数 T，此处不可再叠加 T
+  const usable=total;
   if(usable<=0){
     setStatus("请至少勾选一种题型并设置篇数。","err"); return;
   }
@@ -830,7 +831,10 @@ async function generateMaterial(){
   for(let k=0;k<fillCount;k++) items.push({title:"",text:"",fill:true});
   passages=items.map(x=>({title:x.title,text:x.text}));
   const P=items.length;
-  const expectTotal=T+total;
+  // 预期题数与面板同口径：total 已含板块题（板块难度下 countOf("single") 返回板块题数），
+  // 不能再 +T，否则板块3道+短对话4道=7 会被算成 10，误报「题未出全」并触发无效补题。
+  // 无板块难度 T=0，totalQ 口径不变，不受影响。
+  const expectTotal=total;
   setStatus("CreativeLearner 正在为你准备听力材料，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
