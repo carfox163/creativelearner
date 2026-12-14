@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.85</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.86</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -800,8 +800,7 @@ async function generateMaterial(){
   const secs=sectionDist();
   const active=sectionActiveList();
   const hasSec=secs.length>0;
-  const N=sectionTotalParts();    // 板块目标篇数
-  const T=sectionTotalCount();    // 板块目标题数
+  const isEn=lv.qLang==="en";
   const dist=typeDist();
   const total=totalQ();
   // 口径修正：total(=totalQ/typeDist) 已通过 countOf("single") 计入板块题数 T，此处不可再叠加 T
@@ -871,8 +870,8 @@ async function generateMaterial(){
       const parse=(content)=>{
         const data=extractJson(content);
         return {
-          segs:sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))),
-          quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec, plan?plan.type:"single"),
+          segs:sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i})), isEn),
+          quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec, plan?plan.type:"single", isEn),
           directions:String(data.directions||"").trim()
         };
       };
@@ -891,7 +890,7 @@ async function generateMaterial(){
                 {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx}${seen.length?`\n\n已出题干（不得重复或改写这些角度）：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请仅补出 ${gap} 道题，type 一律为 ${plan?plan.type:"single"}，主观题须在 ans 给出参考答案、explain 列出评分要点；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
               ],Math.min(4096,1200+gap*420));
               const d=extractJson(c);
-              const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i,secLabel:sec?sec.label:"",score:sec?sec.score:0})),!!sec,plan?plan.type:"single");
+              const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i,secLabel:sec?sec.label:"",score:sec?sec.score:0})),!!sec,plan?plan.type:"single",isEn);
               if(!extra.length) break;
               r.quiz=r.quiz.concat(extra.slice(0,gap));
             }catch(e){ break; }
@@ -901,10 +900,39 @@ async function generateMaterial(){
         .catch(()=>({segs:[],quiz:[],directions:""}));
     };
     // 全部串行请求，逐篇等待，避免并发过高被限流导致整套报错
+    // 事后验收：篇幅明显不足或英文稿夹带汉字时，连题回喂重生成一轮（替换本篇稿件与题目，避免单向补稿导致答案依据脱节）
+    async function verifyAndRefill(i, r){
+      const plan=plans[i%plans.length];
+      const sec=plan?plan.sec:null;
+      const segsText=r.segs.map(s=>s.text).join("\n");
+      const wc=wordCount(segsText);
+      const minWords=lv.min||0;
+      const tooShort=minWords>0 && wc < Math.floor(minWords*0.7);
+      const hanInEn=isEn && /[一-龥]/.test(segsText+" "+r.quiz.map(q=>q.q).join(" "));
+      if(!tooShort && !hanInEn) return r;
+      const seen=r.quiz.map(q=>q.q).filter(Boolean);
+      const reason=tooShort?`听力稿篇幅不足（当前 ${wc} ${lv.unit}，应达约 ${minWords}）`:"英文稿夹带汉字，语言不纯";
+      try{
+        setStatus(`CreativeLearner 正在复核第 ${i+1} 篇（${reason}）…`,"info");
+        const tok=Math.min(4096,1600+(plan?plan.targetQ:1)*420);
+        const c=await callAI([
+          {role:"system",content:MATERIAL_SYSTEM},
+          {role:"user",content:`难度：${lv.name}。${reason}。对应材料与已出题目：\n${segsText}${seen.length?`\n\n已出题干：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请连题一起重新生成本篇完整听力稿与对应题目，保证题目答案依据仍来自听力稿；${sec?`只能出四选一客观单选题，恰好 4 个选项`:`本篇题型按原计划`}；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
+        ],tok);
+        const d=extractJson(c);
+        const fixed={
+          segs:sanitizeSegments((d.segments||[]).map(s=>({...s,pi:i})), isEn),
+          quiz:sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i,secLabel:sec?sec.label:"",score:sec?sec.score:0})),!!sec,plan?plan.type:"single",isEn),
+          directions:String(d.directions||"").trim()
+        };
+        if(fixed.segs.length && fixed.quiz.length) return fixed;
+      }catch(e){ /* 回喂失败保留原篇 */ }
+      return r;
+    }
     const results=[];
     for(let i=0;i<P;i++){
       setStatus(`CreativeLearner 正在准备第 ${i+1}/${P} 篇听力材料，请稍后…`,"info");
-      results.push(await buildOne(i));
+      results.push(await verifyAndRefill(i, await buildOne(i)));
     }
     results.forEach(r=>{
       allSegs=allSegs.concat(r.segs);
@@ -936,7 +964,7 @@ async function generateMaterial(){
               {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}${seen.length?`\n\n已出题干（不得重复或改写这些角度）：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请仅补出 ${gap} 道与该材料对应的四选一客观单选题（type 一律为 single，每道恰好 4 个选项），角度与已出题目不重复；不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题；每条 segment、每题 pi 一律为 ${pi}。${langRule}`}
             ],Math.min(4096,1200+gap*420));
             const d=extractJson(c);
-            const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})), true);
+            const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})), true, null, isEn);
             if(!extra.length) break;
             allQuiz=allQuiz.concat(extra.slice(0,gap));
           }catch(e){ setStatus(`⚠ 板块「${sec.label}」补题未完成（不影响已出题目）：${e.message}`,"err"); break; }
@@ -961,7 +989,7 @@ async function generateMaterial(){
             {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}${seen.length?`\n\n已出题干（不得重复或改写这些角度）：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请仅补出 ${gap} 道本题型（${typeName}）题目，type 一律为 ${plan.type}；主观题须在 ans 给出参考答案、explain 列出评分要点；题目角度与已出题目不重复；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
           ],Math.min(4096,1200+gap*420));
           const d=extractJson(c);
-          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i})), false, plan.type);
+          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i})), false, plan.type, isEn);
           if(!extra.length) break;
           allQuiz=allQuiz.concat(extra.slice(0,gap));
         }catch(e){ setStatus(`⚠「${typeName}」补题未完成（不影响已出题目）：${e.message}`,"err"); break; }
@@ -1943,15 +1971,19 @@ function extractJson(text){
   return data;
 }
 
-function sanitizeSegments(list){
+function sanitizeSegments(list, isEn){
   return (list||[]).map(s=>({
     role:String(s.role||"独白").trim(),
     text:String(s.text||"").trim(),
     pi:Number.isInteger(s.pi)?s.pi:0
-  })).filter(s=>s.text);
+  })).filter(s=>{
+    if(!s.text) return false;
+    if(isEn && !/[A-Za-z]/.test(s.text)) return false; // 英文材料里混入的整段中文/无字母独白剔除
+    return true;
+  });
 }
 
-function sanitizeQuiz(list, forceObjective, planType){
+function sanitizeQuiz(list, forceObjective, planType, isEn){
   const forced=QTYPE_META[planType]?planType:null; // 普通题型归属由本篇计划决定；AI 回传 type 不可靠（短对话常被误标 single）
   return (list||[]).map(q=>{
     let type;
@@ -1961,7 +1993,13 @@ function sanitizeQuiz(list, forceObjective, planType){
     const isSubj=!forceObjective&&SUBJECTIVE_TYPES.includes(type);
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Da-d][.、．:：\)]\s*/,"");
     const rawOpts=(q.options||[]).map(stripPrefix).filter(Boolean);
-    const options=isSubj?rawOpts:rawOpts.slice(0,4); // 客观题固定四选一，超出选项截断
+    let options;
+    if(isSubj){
+      options=[]; // 主观题无选项，强制清空模型偶塞的内容，避免被渲染成选择题
+    }else{
+      const kept=isEn?rawOpts.filter(o=>!/[一-龥]/.test(o)):rawOpts; // 英文题剔除夹带汉字的选项
+      options=kept.slice(0,4);
+    }
     let ans;
     if(isSubj){
       ans=String(q.ans==null?"":q.ans).trim();
