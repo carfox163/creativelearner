@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.84</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.85</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -862,15 +862,39 @@ async function generateMaterial(){
         {role:"system",content:MATERIAL_SYSTEM},
         {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${planNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述 / 问答）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
       ];
-      const once=()=>callAI(msgs,1600).then(content=>{
+      // 按本篇题数动态放大输出上限：一篇要同时给听力稿+N道题（每题含解析），固定 1600 易被截断
+      const genTok=Math.min(4096,1600+per*420);
+      const parse=(content)=>{
         const data=extractJson(content);
         return {
           segs:sanitizeSegments((data.segments||[]).map(s=>({...s,pi:i}))),
           quiz:sanitizeQuiz((data.quiz||[]).map(q=>({...q,pi:i, secLabel:sec?sec.label:"", score:sec?sec.score:0})), !!sec, plan?plan.type:"single"),
           directions:String(data.directions||"").trim()
         };
-      });
-      return once().catch(()=>once()).catch(()=>({segs:[],quiz:[],directions:""}));
+      };
+      // 主请求：解析失败重试一次
+      return callAI(msgs,genTok).then(parse).catch(()=>callAI(msgs,genTok).then(parse))
+        .then(async r=>{
+          // 篇内题数不足：用本篇已生成的听力稿回喂补题，最多两轮，回传已出题干避免重复
+          let guard=0;
+          while(r.quiz.length<per && r.segs.length && guard++<2){
+            const gap=per-r.quiz.length;
+            const ctx=r.segs.map(s=>s.text).join("\n");
+            const seen=r.quiz.map(q=>q.q).filter(Boolean);
+            try{
+              const c=await callAI([
+                {role:"system",content:MATERIAL_SYSTEM},
+                {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx}${seen.length?`\n\n已出题干（不得重复或改写这些角度）：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请仅补出 ${gap} 道题，type 一律为 ${plan?plan.type:"single"}，主观题须在 ans 给出参考答案、explain 列出评分要点；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
+              ],Math.min(4096,1200+gap*420));
+              const d=extractJson(c);
+              const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i,secLabel:sec?sec.label:"",score:sec?sec.score:0})),!!sec,plan?plan.type:"single");
+              if(!extra.length) break;
+              r.quiz=r.quiz.concat(extra.slice(0,gap));
+            }catch(e){ break; }
+          }
+          return r;
+        })
+        .catch(()=>({segs:[],quiz:[],directions:""}));
     };
     // 全部串行请求，逐篇等待，避免并发过高被限流导致整套报错
     const results=[];
@@ -892,43 +916,52 @@ async function generateMaterial(){
           const drop=new Set(idxBySec.slice(sec.count));
           allQuiz=allQuiz.filter((_,i)=>!drop.has(i));
         }
-        const existing=allQuiz.filter(q=>q.secLabel===sec.label);
-        const gap=sec.count-existing.length;
-        if(gap<=0) continue;
         const planIdx=plans.findIndex(p=>p.sec.label===sec.label);
         const pi=planIdx>=0?planIdx:0;
         const ctx=allSegs.filter(s=>s.pi===pi).map(s=>s.text).join("\n");
-        setStatus(`CreativeLearner 正在为板块「${sec.label}」补出缺口 ${gap} 道题…`,"info");
-        try{
-          const c=await callAI([
-            {role:"system",content:MATERIAL_SYSTEM},
-            {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}\n\n请仅补出 ${gap} 道与该材料对应的四选一客观单选题（type 一律为 single，每道恰好 4 个选项），角度与现有题目不重复；不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题；每条 segment、每题 pi 一律为 ${pi}。${langRule}`}
-          ],1200);
-          const d=extractJson(c);
-          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})), true);
-          allQuiz=allQuiz.concat(extra.slice(0,gap));
-        }catch(e){ setStatus(`⚠ 板块「${sec.label}」补题未完成（不影响已出题目）：${e.message}`,"err"); }
+        // 最多两轮补齐，回传已出题干避免角度重复
+        for(let round=0;round<2;round++){
+          const existing=allQuiz.filter(q=>q.secLabel===sec.label);
+          const gap=sec.count-existing.length;
+          if(gap<=0) break;
+          const seen=existing.map(q=>q.q).filter(Boolean);
+          setStatus(`CreativeLearner 正在为板块「${sec.label}」补出缺口 ${gap} 道题（第 ${round+1}/2 轮）…`,"info");
+          try{
+            const c=await callAI([
+              {role:"system",content:MATERIAL_SYSTEM},
+              {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}${seen.length?`\n\n已出题干（不得重复或改写这些角度）：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请仅补出 ${gap} 道与该材料对应的四选一客观单选题（type 一律为 single，每道恰好 4 个选项），角度与已出题目不重复；不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题；每条 segment、每题 pi 一律为 ${pi}。${langRule}`}
+            ],Math.min(4096,1200+gap*420));
+            const d=extractJson(c);
+            const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi,secLabel:sec.label,score:sec.score})), true);
+            if(!extra.length) break;
+            allQuiz=allQuiz.concat(extra.slice(0,gap));
+          }catch(e){ setStatus(`⚠ 板块「${sec.label}」补题未完成（不影响已出题目）：${e.message}`,"err"); break; }
+        }
       }
     }
-    // 普通题型逐篇缺口回喂：板块补齐后，普通题型少出的部分按对应材料补到满额
+    // 普通题型逐篇缺口回喂：板块补齐后，普通题型少出的部分按对应材料补到满额（最多两轮）
     for(let i=0;i<P;i++){
       const plan=plans[i%plans.length];
       if(!plan||plan.sec) continue;
-      const existing=allQuiz.filter(q=>q.pi===i).length;
-      const gap=plan.targetQ-existing;
-      if(gap<=0) continue;
       const typeName=QTYPE_META[plan.type]?QTYPE_META[plan.type].label:plan.type;
       const ctx=allSegs.filter(s=>s.pi===i).map(s=>s.text).join("\n");
-      setStatus(`正在为「${typeName}」补出缺口 ${gap} 道题…`,"info");
-      try{
-        const c=await callAI([
-          {role:"system",content:MATERIAL_SYSTEM},
-          {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}\n\n请仅补出 ${gap} 道本题型（${typeName}）题目，type 一律为 ${plan.type}；主观题须在 ans 给出参考答案、explain 列出评分要点；题目角度与现有题目不重复；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
-        ],1200);
-        const d=extractJson(c);
-        const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i})), false, plan.type);
-        allQuiz=allQuiz.concat(extra.slice(0,gap));
-      }catch(e){ setStatus(`⚠「${typeName}」补题未完成（不影响已出题目）：${e.message}`,"err"); }
+      for(let round=0;round<2;round++){
+        const existing=allQuiz.filter(q=>q.pi===i);
+        const gap=plan.targetQ-existing.length;
+        if(gap<=0) break;
+        const seen=existing.map(q=>q.q).filter(Boolean);
+        setStatus(`正在为「${typeName}」补出缺口 ${gap} 道题（第 ${round+1}/2 轮）…`,"info");
+        try{
+          const c=await callAI([
+            {role:"system",content:MATERIAL_SYSTEM},
+            {role:"user",content:`难度：${lv.name}。对应材料：\n${ctx||"（请按难度原创一段同题材材料并命题）"}${seen.length?`\n\n已出题干（不得重复或改写这些角度）：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请仅补出 ${gap} 道本题型（${typeName}）题目，type 一律为 ${plan.type}；主观题须在 ans 给出参考答案、explain 列出评分要点；题目角度与已出题目不重复；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
+          ],Math.min(4096,1200+gap*420));
+          const d=extractJson(c);
+          const extra=sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i})), false, plan.type);
+          if(!extra.length) break;
+          allQuiz=allQuiz.concat(extra.slice(0,gap));
+        }catch(e){ setStatus(`⚠「${typeName}」补题未完成（不影响已出题目）：${e.message}`,"err"); break; }
+      }
     }
     segments=allSegs;
     aiQuiz=allQuiz;
@@ -939,7 +972,7 @@ async function generateMaterial(){
     renderQuiz(aiQuiz);
     $("segCount").textContent="听力稿 "+segments.length+" 段 · "+lv.unit+"数约 "+wordCount(segments.map(s=>s.text).join("\n"))+"（建议 "+lv.range+"）";
     if(aiQuiz.length<expectTotal){
-      setStatus(`⚠ 材料已准备好，但题目未出全（应为 ${expectTotal} 道，实得 ${aiQuiz.length} 道）；可重置后重新开始训练重试。点击「播放听力材料」开始朗读，先盲听作答。`,"err");
+      setStatus(`⚠ 材料已准备好，但题目仍未出全（应为 ${expectTotal} 道，实得 ${aiQuiz.length} 道）。可将「每篇题数」调低到 3–5 道后点「重做」重试；听力稿不受影响，点击「播放听力材料」即可先盲听作答。`,"err");
     }else{
       setStatus(`✅ 已准备好 ${segments.length} 段听力稿与 ${aiQuiz.length} 道听力题；点击「播放听力材料」开始朗读，先盲听作答，提交后显示文稿与复盘。`,"ok");
     }
