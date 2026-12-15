@@ -310,18 +310,19 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.89</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.90</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
 <script>
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
-/* 客观：single 单选 / tf 判断正误 / match 信息·标题匹配 / sdialog 传统短对话；主观：dictation 听写 / summary 摘要 / translation 翻译 / retelling 复述（一篇一题锁定）；short 问答题（一篇多题，题数可选 1–5） */
+/* 客观：single 单选 / tf 判断正误 / match 信息·标题匹配 / sdialog 传统短对话 / ldialog 长对话；主观：dictation 听写 / summary 摘要 / translation 翻译 / retelling 复述（一篇一题锁定）；short 问答题（一篇多题，题数可选 1–5） */
 const QTYPE_META={
   single:{label:"单选题",desc:"四选一客观题",kind:"objective"},
   tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective"},
   match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配",kind:"objective"},
   sdialog:{label:"短对话",desc:"传统短对话：一男一女简短交流，每段 1 道四选一",kind:"objective",fixedPer:1},
+  ldialog:{label:"长对话",desc:"两人长对话：一篇对话出 3–4 道四选一，男女声多轮交流",kind:"objective"},
   dictation:{label:"听写",desc:"听句默写，AI 批阅（一篇一题）",kind:"subjective",one:true},
   summary:{label:"摘要",desc:"概括主旨与要点，AI 批阅（一篇一题）",kind:"subjective",one:true},
   translation:{label:"翻译",desc:"听译 / 笔译，AI 批阅（一篇一题）",kind:"subjective",one:true},
@@ -416,7 +417,7 @@ function examTypesOf(lv){
 /* 某难度其他题型：free（篇×题开放：短对话/判断/单选/匹配/问答）与 one（一篇一题：听写/摘要/翻译/复述）两组 */
 function extraTypesOf(lv){
   const exam=new Set(Object.keys(LEVEL_EXAM_LT[lv.id]||{single:null}));
-  const FREE_EXTRA=["sdialog","tf","single","match","short"];
+  const FREE_EXTRA=["sdialog","ldialog","tf","single","match","short"];
   const ONE_EXTRA=["dictation","summary","translation","retelling"];
   return { free:FREE_EXTRA.filter(t=>!exam.has(t)), one:ONE_EXTRA.filter(t=>!exam.has(t)) };
 }
@@ -441,7 +442,7 @@ const SEC_GENRE={
 /* ---- 题型勾选配置：on 是否勾选，passages 篇数，per 每篇题数（开放题型 1–10） ---- */
 let typeConfig={};
 function ensureCfg(t){ if(!typeConfig[t]) typeConfig[t]={on:false,passages:0,per:3}; return typeConfig[t]; }
-function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,sdialog:4,dictation:0,summary:0,translation:0,retelling:0,short:0}, lv.defaults||{}); }
+function defaultsOf(lv){ return Object.assign({single:0,tf:0,match:0,sdialog:4,ldialog:1,dictation:0,summary:0,translation:0,retelling:0,short:0}, lv.defaults||{}); }
 function initTypeConfig(lv){
   typeConfig={};
   Object.keys(QTYPE_META).forEach(t=>{
@@ -858,6 +859,8 @@ async function generateMaterial(){
       let sdNote="";
       if(!sec && plan.type==="sdialog"){
         sdNote=`本材料是传统短对话（旧 CET 真题形态）：一名男声与一名女声围绕一个日常话题简短交流，各说一至两轮，篇幅短、信息点集中；听力稿 segment 用「男声」「女声」交替标注，独白不得写成单人长篇；本篇只出 1 道四选一客观单选题，恰好 4 个选项，不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题。`;
+      }else if(!sec && plan.type==="ldialog"){
+        sdNote=`本材料是两人长对话：一名男声与一名女声围绕同一话题多轮交流，各说三至五轮，篇幅中等，信息点分散在多轮对话中；听力稿 segment 用「男声」「女声」交替标注，不得写成单人长篇独白；本篇出 ${per} 道四选一客观单选题，每道恰好 4 个选项，题目角度覆盖对话不同回合，不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题。`;
       }
       const planNote=sec?secNote:sdNote;
       const ask=sec?`单选题（本篇须出 ${per} 道四选一单选，每道恰好 4 个选项，不得少出）`:`${typeName}（本篇须出 ${per} 道，不得少出）`;
@@ -1983,12 +1986,30 @@ function extractJson(text){
   return data;
 }
 
+/* 角色归一化：模型偶回传 W/M、Woman/Man、男/女，或把说话人前缀写进台词开头；
+   统一规整为「男声 / 女声 / 独白」，并从台词文本剥离前缀，供标签、朗读音色与音调复用。 */
+function normalizeRole(rawRole, rawText){
+  const stripPrefix=/^\s*(女声|男声|男童|女童|女|男|旁白|独白|独白者|woman|women|female|girl|her|she|man|male|boy|him|he|father|mother|spk1|spk2|spk|w|m|f|n)\s*[:：]\s*/i;
+  let text=String(rawText==null?"":rawText).trim();
+  let prefix=null;
+  const pm=text.match(stripPrefix);
+  if(pm){ prefix=pm[1]; text=text.slice(pm[0].length).trim(); }
+  const classify=(r)=>{
+    const s=String(r==null?"":r).trim().toLowerCase();
+    if(!s) return null;
+    if(/女|母|她|woman|women|female|girl|her|she|ms|mrs|miss|^f$|^w$|spk2/.test(s)) return "女声";
+    if(/男|父|他|man|male|boy|him|he|father|^m$|spk1/.test(s)) return "男声";
+    if(/独白|旁白|narrator|^n$|^spk$/.test(s)) return "独白";
+    return null;
+  };
+  const norm=classify(rawRole)||classify(prefix)||"独白";
+  return {role:norm, text};
+}
 function sanitizeSegments(list, isEn){
-  return (list||[]).map(s=>({
-    role:String(s.role||"独白").trim(),
-    text:String(s.text||"").trim(),
-    pi:Number.isInteger(s.pi)?s.pi:0
-  })).filter(s=>{
+  return (list||[]).map(s=>{
+    const n=normalizeRole(s.role, s.text);
+    return { role:n.role, text:n.text, pi:Number.isInteger(s.pi)?s.pi:0 };
+  }).filter(s=>{
     if(!s.text) return false;
     if(isEn && !/[A-Za-z]/.test(s.text)) return false; // 英文材料里混入的整段中文/无字母独白剔除
     return true;
@@ -2058,10 +2079,11 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 - 对话贴近真实场景，独白信息点清晰；段落数量与篇幅匹配档位要求。
 - 若参考素材含多篇材料，每条 segment 用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
 【quiz 规则】
-- type 取值为 single / tf / match / sdialog / dictation / summary / translation / retelling / short 之一。
+- type 取值为 single / tf / match / sdialog / ldialog / dictation / summary / translation / retelling / short 之一。
 - 若参考素材含多篇材料，每题用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
 - single 单选题：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - sdialog 短对话：听力稿为一男一女简短对话（男声 / 女声交替），恰好 1 道四选一单选，4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
+- ldialog 长对话：听力稿为一男一女多轮交流的长对话（男声 / 女声交替，各说三至五轮），一篇出 3–4 道四选一单选，4 个选项，ans 为正确选项下标（0–3）；题目分别对应对话不同回合，干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
 - match 匹配题：options 为打乱顺序的备选项（小标题 / 信息项），ans 为与题干匹配的【单个】备选项下标（0 起）；备选项可被多题复用。
 - dictation 听写：options 留空数组 []，ans 写应听写的句子原文（取自听力稿），explain 列出关键拼写 / 采分点。
@@ -2153,7 +2175,12 @@ const VOICE_PREFS={
     female:{ names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"], accents:["zh-CN","zh-HK","zh-TW"] }
   }
 };
-function voiceGender(role, lg){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
+function voiceGender(role, lg){
+  const s=String(role||"").toLowerCase();
+  if(/女|woman|women|female|girl|her|she|^w$|^f$/.test(s)) return "female";
+  if(/男|man|male|boy|him|he|^m$/.test(s)) return "male";
+  return "male";
+}
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
 function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
 function _onlineRank(v){ return /online|natural/i.test(v.name)?0:1; }
@@ -2233,7 +2260,7 @@ function highlightSpeak(it){
 }
 /* 朗读文本剥离行首角色标记（W:/M:/男:/女:/男声:/女声: 等），角色仅在文字稿显示，不读出 */
 function cleanSpeakText(text){
-  return String(text||"").replace(/^\s*(?:W|M|N|男|女|男声|女声|男童|女童|独白)\s*[:：]\s*/i,"").trim();
+  return String(text||"").replace(/^\s*(?:女声|男声|男童|女童|女|男|旁白|独白|woman|women|female|girl|her|she|man|male|boy|him|he|spk1|spk2|spk|W|M|N|F)\s*[:：]\s*/i,"").trim();
 }
 function updateSpeakProgress(kind,qi,total){
   const box=$("speakProgress");
@@ -2465,8 +2492,8 @@ function sectionsOfQuiz(){
 /* 兜底板块：无真题板块的难度（HSK/MHK/中考/高考等）用难度名拼一个通用 Section */
 function fbSection(){ const lv=curLevel(); return {label:lv.name, en:lv.name, parts:1}; }
 /* 普通题型 → 英文板块名 / 句子名词（短对话用 Short Conversation，不用 dialogue） */
-const KIND_EN={sdialog:"Short Conversation",single:"Passage",tf:"Passage",match:"Passage",dictation:"Dictation",summary:"Summary",translation:"Translation",retelling:"Retelling",short:"Question"};
-const KIND_NOUN={sdialog:"short conversation",single:"passage",tf:"passage",match:"passage",dictation:"dictation",summary:"summary",translation:"translation",retelling:"retelling",short:"question"};
+const KIND_EN={sdialog:"Short Conversation",ldialog:"Long Conversation",single:"Passage",tf:"Passage",match:"Passage",dictation:"Dictation",summary:"Summary",translation:"Translation",retelling:"Retelling",short:"Question"};
+const KIND_NOUN={sdialog:"short conversation",ldialog:"long conversation",single:"passage",tf:"passage",match:"passage",dictation:"dictation",summary:"summary",translation:"translation",retelling:"retelling",short:"question"};
 /* 生效分组：有板块用板块；否则按题型聚合兜底 Section，标题/Directions/分组喇叭与朗读名词按题型自适应 */
 function effectiveGroups(){
   const g=sectionsOfQuiz();
