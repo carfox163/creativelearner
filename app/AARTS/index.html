@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.84</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.85</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -962,7 +962,7 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     const bankNote=passage.words&&passage.words.length
       ? `本篇为选词填空，备选词库：${passage.words.join(" / ")}；options 必须且只能使用该词库全量词，ans 为正确词下标（0 起）；每题只对应文中一个空，题干只保留一个 ___，不得一句两空；题目按空位在短文中出现的先后顺序排列。`
       : (d.type==="matching" ? "本篇为段落匹配。材料含若干标号段落（A、B、C……直到最后一段）。请出对应题数的陈述句：① 每题对应材料中某一段，题干用同义替换/改写/概括表达，不要照抄原句；② 题目排列顺序必须打乱，**严禁按段落 A→B→C 的先后顺序出题**，题目先后与段落行文顺序无关；③ 允许同一段被多道题匹配（一段多配），也允许个别段落不被任何题匹配（漏配）；④ options 必须覆盖材料全部段落标号（A 到最后一段），ans 为该题匹配段落在 options 中的下标（0 起）；题干写成陈述性信息/观点句，不要写成疑问句。"
-        : d.type==="careful" ? "仔细阅读题须按考查层次搭配：细节定位、推理判断、主旨/标题、态度目的或词义猜测，不要全部出成回原文即可找到答案的细节题；题干做同义改写，推断题正确项须经一步推理。" : "");
+        : d.type==="careful" ? "仔细阅读题须按考查层次搭配：细节定位 detail、推理判断 infer、主旨/标题 mainidea、态度目的或词义猜测 attitude，不要全部出成回原文即可找到答案的细节题；每题在 layer 字段标注层次，5 题口径下非 detail 不少于 2 题且至少覆盖两类非细节层次；题干做同义改写，推断题正确项须经一步推理。" : "");
     // 选词题题干必须保留 ___ 空位；无空位的题目视为无效剔除
     const valid=q=>!(q.type==="banked"&&!/_{3,}/.test(q.q||""));
     let got=[]; let round=0;
@@ -1690,6 +1690,17 @@ function extractJson(text){
 }
 
 /* 确定性打乱选项顺序，ans 随选项同步重映射；种子来自题干，避免重复渲染时顺序变动 */
+/* 洗牌后把解析文本里写死的旧选项字母，按 原始下标→新位置 映射翻译成新字母；只处理选项指代语境，避免误伤英文单词 */
+function remapOptionLetters(text, idx){
+  if(!text||!idx.length) return text;
+  const map=r=>idx.indexOf(r);
+  const tr=ch=>{ const r=ch.charCodeAt(0)-65; return r>=0&&r<idx.length?String.fromCharCode(65+map(r)):ch; };
+  // 1) 「故选 X」正确项字母
+  text=text.replace(/故选\s*([A-P])/g,(m,L)=>"故选 "+tr(L));
+  // 2) 顿号列举的干扰项（至少含一个顿号，避免与单字母正确项二次映射）
+  text=text.replace(/(?<![A-Za-z])[A-P]、[A-P](?:、[A-P])*(?![A-Za-z])/g,m=>m.replace(/[A-P]/g,tr));
+  return text;
+}
 function shuffleOptions(q){
   const n=q.options.length;
   const idx=Array.from({length:n},(_,k)=>k);
@@ -1698,6 +1709,7 @@ function shuffleOptions(q){
   for(let i=n-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [idx[i],idx[j]]=[idx[j],idx[i]]; }
   q.options=idx.map(k=>q.options[k]);
   q.ans=idx.indexOf(q.ans);
+  q.explain=remapOptionLetters(q.explain,idx);
 }
 
 function sanitizeQuiz(list){
@@ -1722,7 +1734,9 @@ function sanitizeQuiz(list){
       if(options.length&&(ans<0||ans>=options.length)) ans=0;
     }
     const score=QTYPE_META[type]?QTYPE_META[type].score:1;
-    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(解析|评分要点)\s*[:：]\s*/,""), pi:Number.isInteger(q.pi)?q.pi:0, score };
+    const layerRaw=String(q.layer||"detail").trim().toLowerCase();
+    const layer=["detail","infer","mainidea","attitude"].includes(layerRaw)?layerRaw:"detail";
+    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(解析|评分要点)\s*[:：]\s*/,""), layer, pi:Number.isInteger(q.pi)?q.pi:0, score };
   }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
@@ -1732,10 +1746,10 @@ const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成�
 只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
 【硬性格式】最外层必须是单个对象，以 { 开头、以 } 结尾；只包含 quiz 一个键。每题必须带 type 字段，取值为 careful / tf / banked / matching / short / summary / conclude 之一：
 {
-  "quiz": [ {"type":"careful", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
+  "quiz": [ {"type":"careful", "layer":"detail", "q": "题干", "options": ["选项A","选项B","选项C","选项D"], "ans": 0, "explain": "解析"} ]
 }
 【各题型规则】
-- careful 仔细阅读单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。题目必须覆盖不同考查层次，不要全出「回原文找原句」的细节题。以每篇 5 题为例、按实际题数等比例调整层次分布：① 细节理解约 2 题（事实、因果、数字、人物行为等可定位信息）；② 推理判断约 1–2 题（infer / imply / suggest / conclude，正确项须经一步合理推断，不得是原文直接陈述）；③ 主旨或标题约 1 题（概括全篇或段落大意，不得以局部细节充当全文主旨）；④ 态度目的或词义句意猜测约 1 题（作者倾向、写作意图，或结合语境猜词 / 句意）。低难度可偏细节、少推断；高难度应加大推理、态度、篇章结构与词义猜测比例。命题反「所见即所得」：题干须同义改写，不得连续照抄原文多个原词；推断题答案不能在原文直接找到对应句；干扰项设置偷换概念、以偏概全、正反混淆、无中生有等迷惑类型，且看似合理。
+- careful 仔细阅读单选：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。题目必须覆盖不同考查层次，不要全出「回原文找原句」的细节题。以每篇 5 题为例、按实际题数等比例调整层次分布：① 细节理解约 2 题（事实、因果、数字、人物行为等可定位信息）；② 推理判断约 1–2 题（infer / imply / suggest / conclude，正确项须经一步合理推断，不得是原文直接陈述）；③ 主旨或标题约 1 题（概括全篇或段落大意，不得以局部细节充当全文主旨）；④ 态度目的或词义句意猜测约 1 题（作者倾向、写作意图，或结合语境猜词 / 句意）。每题须在 JSON 中带 layer 字段，取值仅限 detail（细节）/ infer（推理）/ mainidea（主旨标题）/ attitude（态度目的或词义）；出题前先按上述配比把各题 layer 分配好，一篇之内 detail 之外至少覆盖推断、主旨、态度词义中的两类，不得全部标 detail。低难度可偏细节、少推断；高难度应加大推理、态度、篇章结构与词义猜测比例。命题反「所见即所得」：题干须同义改写，不得连续照抄原文多个原词；推断题答案不能在原文直接找到对应句；干扰项设置偷换概念、以偏概全、正反混淆、无中生有等迷惑类型，且看似合理。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。
 - banked 选词填空：options 为给定的 15 个备选词（不得增删改写、不得重复），ans 为正确词下标（0 起）；题干 q 必须保留该空所在句中的 ___ 空格，不要把答案词填进空里；题目必须按空位在短文中出现的先后顺序排列，第一题对应文中第一个空，依次类推。
 - matching 段落匹配：题干 q 为对应某一段落的陈述性信息或观点句（不要写成 "What / Why / According to…" 式疑问句）；options 为原文段落标号（A、B、C……），ans 为匹配段落下标；一个段落可被多题复用，也可有段落未被匹配。
