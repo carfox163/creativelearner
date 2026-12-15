@@ -170,17 +170,24 @@
   function showGate(){panel.classList.add("hidden");gate.classList.remove("hidden");}
   function showPanel(){gate.classList.add("hidden");panel.classList.remove("hidden");}
 
-  loginBtn.addEventListener("click",function(){
+  loginBtn.addEventListener("click",async function(){
     gateMsg.className="msg";gateMsg.textContent="";
     var pass=adminPass.value.trim();
     if(!pass){gateMsg.className="msg err";gateMsg.textContent="请输入管理员口令。";return;}
-    // 先探一次接口，401 即口令错误
-    api("/api/papers-admin",{method:"GET"}).then(function(res){
-      if(res.status===401){gateMsg.className="msg err";gateMsg.textContent="口令不正确，请重试。";return;}
-      if(!res.ok){return res.json().then(function(d){throw new Error(d.error||"服务异常");});}
-      setPass(pass);showPanel();load();
-    }).catch(function(err){gateMsg.className="msg err";gateMsg.textContent="校验失败："+err.message;});
+    // 先把口令写入会话，再探测接口：401 即口令错误；其余状态（含库表未就绪的业务错误）视为口令通过，进入面板后由 load() 单独提示
+    setPass(pass);
+    loginBtn.disabled=true;
+    try{
+      var res=await api("/api/papers-admin",{method:"GET"});
+      if(res.status===401){clearPass();gateMsg.className="msg err";gateMsg.textContent="口令不正确，请重试。";return;}
+      showPanel();load();
+    }catch(err){
+      gateMsg.className="msg err";gateMsg.textContent="校验失败："+err.message;
+    }finally{
+      loginBtn.disabled=false;
+    }
   });
+  adminPass.addEventListener("keydown",function(e){if(e.key==="Enter"){loginBtn.click();}});
   logoutBtn.addEventListener("click",function(){clearPass();adminPass.value="";showGate();});
 
   // ---------- 论文条目渲染 ----------
