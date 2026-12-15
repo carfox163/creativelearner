@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.92</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.93</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1194,10 +1194,7 @@ function gradeQuiz(){
       const ok=sel===q.ans;
       if(ok) right++; else if(sel!==null&&sel!==undefined) opts[sel].classList.add("wrong");
       if(opts[q.ans]) opts[q.ans].classList.add("correct");
-      const selValid=sel!=null&&opts[sel];
-      const selL=selValid?String.fromCharCode(65+sel):"未作答";
-      const ansL=q.ans!=null&&opts[q.ans]?String.fromCharCode(65+q.ans):"-";
-      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${ok?"good":"warn"}">${ok?"回答正确":"回答错误"}</span> <span class="mine-answer">你的答案 ${selL} · 正确答案 ${ansL}</span>`;
+      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${ok?"good":"warn"}">${ok?"回答正确":"回答错误"}</span>`;
       detail.push({t:q.type, ok:ok?1:0});
       if(!ok) wrongQues.push(wrongSnapshot(q, String(aiAnswers[qi]!=null&&opts[sel]?String.fromCharCode(65+sel):""), sel==null?"blank":"wrong"));
     }
