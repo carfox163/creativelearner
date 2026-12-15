@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.87</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.88</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -508,6 +508,7 @@ let readyCount=0;          // 已就位的篇数（全部就位后才开放提�
 let genBusy=false;         // 生成锁：防止连点「开始阅读」发起多波 AI 请求导致数据错乱
 let warn35=false, warn40=false;  // 整套 35/40 分钟语音提醒标志（防重复）
 let aiQuiz=[], aiAnswers=[], submitted=false;
+let quizFailReason=null;   // 最近一次出题/材料失败原因（供全空时落显到提示）
 let paragraphsData=[], analysisData=[], vocabData=[], compareGroups=[];
 let normalizedArticle="";
 let passages=[];
@@ -650,6 +651,7 @@ async function startReading(){
     const lv=curLevel();
     const article=$("article").value.trim();
     submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
+    quizFailReason=null;
     readyCount=0; warn35=false; warn40=false;
     passages=splitPassages(article);
     plan=buildPlan();
@@ -690,7 +692,7 @@ async function runPipeline(){
   let failed=0;
   for(let i=0;i<plan.length;i++){
     try{ await processPassage(i); }
-    catch(e){ failed++; setStatus("⚠ 第 "+(i+1)+" 篇生成失败："+e.message,"err"); }
+    catch(e){ failed++; quizFailReason=e.message; setStatus("⚠ 第 "+(i+1)+" 篇生成失败："+e.message,"err"); }
   }
   finalizeQuiz(failed);
 }
@@ -731,6 +733,7 @@ async function processPassage(i){
   normalizedArticle=passages.map(p=>p&&p.text||"").join("\n\n");
   appendPassageBlock(i);
   if(!materialUsable(pl,passages[i])){
+    if(!quizFailReason) quizFailReason=`第 ${i+1} 篇材料未就绪（网络/超时或上游返回空）`;
     setStatus(`⚠ 第 ${i+1} 篇（${pl.label}）材料未就绪，已跳过该篇出题，可重置后重试。`,"err");
     return;
   }
@@ -980,9 +983,11 @@ async function buildQuizForPassage(lv,pl,passage,pi){
         got=got.concat(fresh);
       }catch(e){
         // 单轮解析/网络失败：重试下一轮，不中断本篇；已得到的题目保留
+        quizFailReason=e.message;
         if(round>=3) setStatus("⚠ 部分题目生成失败："+e.message,"err");
       }
     }
+    if(!got.length && !quizFailReason) quizFailReason="模型本次未返回有效题目（可能输出被截断或格式不符）";
     all=all.concat(got.slice(0,target));
   }
   /* 选项兜底：选词强制全量词库；匹配覆盖材料全部段落标号；ans 越界钳制 */
@@ -1023,7 +1028,10 @@ function finalizeQuiz(failed){
   $("exportBtn").disabled=!aiQuiz.length;
   $("submitBtn").disabled=false;
   const total=plan.reduce((s,p)=>s+p.count,0);
-  if(!aiQuiz.length){ setStatus("⚠ 本次未生成题目，可重置后重试。","err"); return; }
+  if(!aiQuiz.length){
+    const why=quizFailReason||"模型未返回有效题目";
+    setStatus(`⚠ 本次未生成题目：${why}。可重置后重试。`,"err"); return;
+  }
   if(aiQuiz.length<total){
     setStatus(`⚠ 题目未出全（应为 ${total} 道，实得 ${aiQuiz.length} 道）；可重置后重新开始阅读重试。`,"err");
   }else{
@@ -1521,6 +1529,7 @@ function resetAll(){
   clearInterval(timerInt);
   stopSpeech();
   submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
+  quizFailReason=null;
   normalizedArticle=""; passages=[]; plan=[];
   elapsedSec=0;
   $("exportBtn").disabled=true;
@@ -1589,63 +1598,75 @@ function setStatus(msg,type){
   el.textContent=msg;
 }
 
+const _aiSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function callAI(messages, maxTokens, opts){
   const eng=currentEngine();
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),50000);
+  const body=JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)});
+  let lastErr=null;
   const friendlyNet=(e)=>{ // 读取/中断阶段抛的原生 TypeError 统一转友好文案，不外露 network error / Failed to fetch 等底层原因
     if(e && (e.name==="AbortError"||/abort|timeout/i.test(e.message||"")))
       return new Error("响应超时（50 秒未返回），请检查网络后重试");
     return new Error("网络异常，无法连接本站 AI 代理，请检查网络后重试");
   };
-  let resp;
-  try{
-    resp=await fetch("/api/ai-proxy",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)}),
-      signal:ctrl.signal
-    });
-  }catch(e){
-    clearTimeout(timer);
-    throw friendlyNet(e);
-  }
-  if(!resp.ok){
-    clearTimeout(timer);
-    const tx=await resp.text().catch(()=>"");
-    throw new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));
-  }
-  // 读取上游 SSE 流，累积 delta.content（兼容非流式整段 JSON 兜底）
-  try{
-    const reader=resp.body.getReader();
-    const dec=new TextDecoder();
-    let buf="", content="";
-    while(true){
-      const {done,value}=await reader.read();
-      if(done) break;
-      buf+=dec.decode(value,{stream:true});
-      let idx;
-      while((idx=buf.indexOf("\n"))>=0){
-        const line=buf.slice(0,idx).trim(); buf=buf.slice(idx+1);
-        if(!line) continue;
-        const s=line.startsWith("data:")?line.slice(5).trim():line;
-        if(s==="[DONE]") continue;
-        try{
-          const j=JSON.parse(s);
-          const d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
-          if(d) content+=d;
-        }catch(e){}
+  for(let attempt=0;attempt<2;attempt++){ // 网络/超时/5xx/429 轻量重试一次；4xx（除 429）不重试
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),50000);
+    let resp;
+    try{
+      resp=await fetch("/api/ai-proxy",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body,
+        signal:ctrl.signal
+      });
+    }catch(e){
+      clearTimeout(timer);
+      lastErr=friendlyNet(e);
+      if(attempt===0){ await _aiSleep(800); continue; }
+      throw lastErr;
+    }
+    if(!resp.ok){
+      clearTimeout(timer);
+      const tx=await resp.text().catch(()=>"");
+      lastErr=new Error("接口返回 HTTP "+resp.status+"："+tx.slice(0,140));
+      if((resp.status>=500||resp.status===429) && attempt===0){ await _aiSleep(800); continue; }
+      throw lastErr;
+    }
+    // 读取上游 SSE 流，累积 delta.content（兼容非流式整段 JSON 兜底）
+    try{
+      const reader=resp.body.getReader();
+      const dec=new TextDecoder();
+      let buf="", content="";
+      while(true){
+        const {done,value}=await reader.read();
+        if(done) break;
+        buf+=dec.decode(value,{stream:true});
+        let idx;
+        while((idx=buf.indexOf("\n"))>=0){
+          const line=buf.slice(0,idx).trim(); buf=buf.slice(idx+1);
+          if(!line) continue;
+          const s=line.startsWith("data:")?line.slice(5).trim():line;
+          if(s==="[DONE]") continue;
+          try{
+            const j=JSON.parse(s);
+            const d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+            if(d) content+=d;
+          }catch(e){}
+        }
       }
+      clearTimeout(timer);
+      if(!content){
+        try{ const j=JSON.parse(buf||"{}"); content=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""; }catch(e){}
+      }
+      return content;
+    }catch(e){
+      clearTimeout(timer);
+      lastErr=friendlyNet(e);
+      if(attempt===0){ await _aiSleep(800); continue; }
+      throw lastErr;
     }
-    clearTimeout(timer);
-    if(!content){
-      try{ const j=JSON.parse(buf||"{}"); content=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""; }catch(e){}
-    }
-    return content;
-  }catch(e){
-    clearTimeout(timer);
-    throw friendlyNet(e);
   }
+  throw lastErr||new Error("AI 请求失败");
 }
 
 function tryParse(s){ try{ return JSON.parse(s); }catch(e){ return null; } }
