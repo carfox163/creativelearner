@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.91</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.92</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1055,7 +1055,8 @@ function renderQuiz(qs){
   if(groups.length){
     groups.forEach((g,n)=>{
       box.insertAdjacentHTML("beforeend",`<div class="quiz-section-title" data-sec="${n}"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`);
-      box.insertAdjacentHTML("beforeend",`<div class="quiz-dir" data-dirsec="${n}"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`);
+      const dirTxt=sectionDir(g.sec,n+1);
+      if(dirTxt) box.insertAdjacentHTML("beforeend",`<div class="quiz-dir" data-dirsec="${n}"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(dirTxt)}</div>`);
       g.pis.forEach((pi,gi2)=>{
         box.insertAdjacentHTML("beforeend",`<div class="quiz-group-title" data-pi="${pi}"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi2+1))}</div>`);
         const rng=quizRange(pi);
@@ -1129,8 +1130,9 @@ function startMaterialPlayback(){
   if(groups.length){
     groups.forEach((g,n)=>{
       enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"title",sec:n});
-      if($("playDirections").checked){
-        enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:n});
+      const dirTxt=sectionDir(g.sec,n+1);
+      if($("playDirections").checked && dirTxt){
+        enqueueSpeak(dirTxt,lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:n});
       }
       g.pis.forEach((pi,gi)=>{
         enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi});
@@ -1143,7 +1145,7 @@ function startMaterialPlayback(){
   }else{
     enqueueSpeak(titleText(),lv.qLang,{pauseAfter:1000,kind:"title"});
     if($("playDirections").checked && directions){
-      enqueueSpeak(lv.qLang==="zh"?"第一大题：":directions,lv.qLang,{pauseAfter:1000,kind:"dir"});
+      enqueueSpeak(directions,lv.qLang,{pauseAfter:1000,kind:"dir"});
     }
     emitSegs(segments.map((s,i)=>({s,i})));
     aiQuiz.forEach((q,qi)=>{ enqueueQuestion(qi,q,lv); });
@@ -1284,7 +1286,8 @@ function renderSegments(){
   if(groups.length){
     groups.forEach((g,n)=>{
       html+=`<div class="quiz-section-title" data-sec="${n}"><button class="a-tts" data-sec="${n}" title="朗读本 Section 全部内容">🔊</button> ${esc(sectionTitle(g.sec,n+1))}</div>`;
-      html+=`<div class="quiz-dir" data-dirsec="${n}"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(sectionDir(g.sec,n+1))}</div>`;
+      const dirTxt2=sectionDir(g.sec,n+1);
+      if(dirTxt2) html+=`<div class="quiz-dir" data-dirsec="${n}"><button class="a-tts" data-dirsec="${n}" title="朗读 Directions">🔊</button> ${esc(dirTxt2)}</div>`;
       g.pis.forEach((pi,gi)=>{
         html+=`<div class="quiz-group-title" data-pi="${pi}"><button class="a-tts" data-pi="${pi}" title="朗读本对话/篇章及问题">🔊</button> ${esc(sectionSubTitle(g.sec,gi+1))}</div>`;
         segments.forEach((s,i)=>{ if((s.pi||0)===pi) html+=segHtml(s,i); });
@@ -1539,7 +1542,7 @@ function exportScript(){
   if(groups.length){
     groups.forEach((g,n)=>{
       L.push(sectionTitle(g.sec,n+1));
-      L.push(sectionDir(g.sec,n+1));
+      const dirTxt=sectionDir(g.sec,n+1); if(dirTxt) L.push(dirTxt);
       g.pis.forEach((pi,gi)=>{
         L.push(sectionSubTitle(g.sec,gi+1));
         dumpSegs(pi);
@@ -2480,10 +2483,10 @@ function sectionSubTitle(sec,idx){
   if(lv.qLang==="zh") return fb?`第${cnNum(idx)}篇`:`${sec.label} ${idx}`;
   return fb?`Passage ${idx}`:`${en} ${idx}`;
 }
-/* 板块 Directions 朗读：英文读真题模板正文（篇数、一遍/两遍为变量）；中文读「第N大题：」 */
+/* 板块 Directions 朗读：英文读真题模板正文（篇数、一遍/两遍为变量）；中文无独立 Directions 模板句，返回空串，由调用方判空跳过 */
 function sectionDir(sec,n){
   const lv=curLevel();
-  if(lv.qLang==="zh") return `第${cnNum(n)}大题：`;
+  if(lv.qLang==="zh") return "";
   const en=sec.kind?(KIND_NOUN[sec.kind]||"material"):(sec.key?(sec.en||sec.label):"passage");
   const onceTwice=$("allowReplay").checked?"twice":"once";
   const pl=sec.parts>1?"s":"";
@@ -2564,7 +2567,7 @@ function readSection(gn){
   const lv=curLevel();
   stopSpeech(); activeKey="sec:"+gn;
   enqueueSpeak(sectionTitle(g.sec,gn+1),lv.qLang,{pauseAfter:1000,kind:"title",sec:gn});
-  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:gn});
+  const dirTxt=sectionDir(g.sec,gn+1); if(dirTxt) enqueueSpeak(dirTxt,lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:gn});
   g.pis.forEach((pi,gi)=>{
     enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi});
     const segs=segments.map((s,i)=>({s,i})).filter(x=>(x.s.pi||0)===pi);
@@ -2583,7 +2586,8 @@ function readDirSection(gn){
   const groups=effectiveGroups(); const g=groups[gn]; if(!g) return;
   const lv=curLevel();
   stopSpeech(); activeKey="dirsec:"+gn;
-  enqueueSpeak(sectionDir(g.sec,gn+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:gn});
+  const dirTxt=sectionDir(g.sec,gn+1);
+  if(dirTxt) enqueueSpeak(dirTxt,lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:gn});
   scheduleStart();
 }
 /* 朗读某一对话/篇章：小标题 + 材料稿 + 范围句 + 该篇问题 */
@@ -2613,8 +2617,9 @@ function readQuizSequence(){
   if(groups.length){
     groups.forEach((g,n)=>{
       enqueueSpeak(sectionTitle(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"title",sec:n});
-      if($("playDirections").checked){
-        enqueueSpeak(sectionDir(g.sec,n+1),lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:n});
+      const dirTxt=sectionDir(g.sec,n+1);
+      if($("playDirections").checked && dirTxt){
+        enqueueSpeak(dirTxt,lv.qLang,{pauseAfter:1000,kind:"dir",dirsec:n});
       }
       g.pis.forEach((pi,gi)=>{
         enqueueSpeak(sectionSubTitle(g.sec,gi+1),lv.qLang,{pauseAfter:1000,kind:"title",pi:pi});
@@ -2631,7 +2636,7 @@ function readQuizSequence(){
   }else{
     enqueueSpeak(titleText(),lv.qLang,{pauseAfter:1000});
     if($("playDirections").checked && directions){
-      enqueueSpeak(lv.qLang==="zh"?"第一大题：":directions,lv.qLang,{pauseAfter:1000});
+      enqueueSpeak(directions,lv.qLang,{pauseAfter:1000});
     }
     aiQuiz.forEach((q,qi)=>{ enqueueQuestion(qi,q,lv); });
   }
