@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.93</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.94</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -838,8 +838,8 @@ async function generateMaterial(){
   setStatus("CreativeLearner 正在为你准备听力材料，请稍候…","info");
   try{
     const langRule = lv.qLang==="en"
-      ? "听力稿台词 segment.text 与题干 q、选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
-      : "听力稿台词 segment.text、题干 q、选项 options 与解析 explain 均使用中文。";
+      ? "听力稿台词 segment.text 与题干 q、选项 options 必须使用纯英文，不得夹带汉字；解析 explain 必须使用中文，并以 A/B/C/D 字母指代选项，不得写成英文解析，也不得用 Option 1/2/3/4 这类数字编号指代选项。"
+      : "听力稿台词 segment.text、题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项。";
     const paceNote=(lv.wpm||lv.duration)?`语速 ${lv.wpm||""}，整套 ${lv.duration||""}；录音只播放一遍，卷面给出题干与选项。`:"";
     let allSegs=[], allQuiz=[], directions="";
 
@@ -1447,30 +1447,38 @@ function exportPaper(){
   L.push("CreativeLearner · AALTS 听力试卷复盘");
   L.push(`难度：${lv.name}${lv.wpm?`（语速 ${lv.wpm}，整套 ${lv.duration||""}）`:""}    生成时间：${new Date().toLocaleString()}`);
   L.push("");
-  // 【文章】听力文字稿
-  L.push("【文章】");
-  segments.forEach(s=>{ const tag=roleTag(s.role); L.push(`${tag?tag+" ":""}${s.text}`); });
-  L.push("");
-  // 【题目】
-  L.push("【题目】");
-  aiQuiz.forEach((q,qi)=>{
-    const sec=q.secLabel?`${q.secLabel} · `:"";
-    L.push(`${qi+1}. [${sec}${QTYPE_META[q.type].label}]${q.score?`（每题 ${q.score} 分）`:""} ${q.q}`);
-    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
+  // 按篇分组：每篇听力稿后紧跟该篇题目、答案与解析，避免题目脱离所属篇章
+  const piOrder=[];
+  segments.forEach(s=>{ const p=s.pi||0; if(!piOrder.includes(p)) piOrder.push(p); });
+  aiQuiz.forEach(q=>{ const p=q.pi||0; if(!piOrder.includes(p)) piOrder.push(p); });
+  piOrder.forEach(pi=>{
+    const segs=segments.filter(s=>(s.pi||0)===pi);
+    const qs=aiQuiz.map((q,qi)=>({q,qi})).filter(x=>(x.q.pi||0)===pi);
+    const sec=qs.length?qs[0].q.secLabel:"";
+    if(sec) L.push(`【${sec}】`);
+    segs.forEach(s=>{ const tag=roleTag(s.role); L.push(`${tag?tag+" ":""}${s.text}`); });
+    L.push("");
+    if(!qs.length) return;
+    L.push("【题目】");
+    qs.forEach(({q,qi})=>{
+      const sec2=q.secLabel?`${q.secLabel} · `:"";
+      L.push(`${qi+1}. [${sec2}${QTYPE_META[q.type].label}]${q.score?`（每题 ${q.score} 分）`:""} ${q.q}`);
+      if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(`   ${letters[oi]||String(oi+1)}. ${o}`)); }
+    });
+    L.push("");
+    // 【答案】客观题正确选项 + 主观题参考答案
+    L.push("【答案】");
+    qs.forEach(({q,qi})=>{
+      const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+      if(isSubj) L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`);
+      else L.push(`${qi+1}. 答案：${letters[q.ans]||String(q.ans+1)}`);
+    });
+    L.push("");
+    // 【解析】
+    L.push("【解析】");
+    qs.forEach(({q,qi})=>{ L.push(`${qi+1}. ${q.explain||"（无解析）"}`); });
+    L.push("");
   });
-  L.push("");
-  // 【答案】客观题正确选项 + 主观题参考答案
-  L.push("【答案】");
-  aiQuiz.forEach((q,qi)=>{
-    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-    if(isSubj) L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`);
-    else L.push(`${qi+1}. 答案：${letters[q.ans]||String(q.ans+1)}`);
-  });
-  L.push("");
-  // 【解析】
-  L.push("【解析】");
-  aiQuiz.forEach((q,qi)=>{ L.push(`${qi+1}. ${q.explain||"（无解析）"}`); });
-  L.push("");
   // 【重点词汇】
   L.push("【重点词汇】");
   if(vocabData.length){ vocabData.forEach((v,vi)=>{

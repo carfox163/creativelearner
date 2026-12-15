@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.86</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.87</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -779,14 +779,16 @@ async function genPlain(lv,topic,pl){
   try{
     const c=await callAI([{role:"system",content:sys},{role:"user",content:user}],1800,{forceJson:false});
     let cleaned=cleanArticleText(c, lv);
-    if(cleaned&&wordCount(cleaned)>lv.max){
-      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干，保持原意：\n${cleaned}`}],1400,{forceJson:false});
-      const c2=cleanArticleText(again, lv); if(c2) cleaned=c2;
-    }
-    // 过短扩写兜底：不足下限即回喂充实一轮，保留原意与要点
-    if(cleaned&&wordCount(cleaned)<lv.min){
-      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`在保持原意、段落要点不变的前提下，把文章扩写到 ${lv.min}–${lv.max} ${lv.unit}，补充具体细节、例子与衔接：\n${cleaned}`}],1600,{forceJson:false});
-      const c2=cleanArticleText(again, lv); if(c2) cleaned=c2;
+    // 篇幅双向复校：超上限压缩、不足下限扩写，每轮复校，最多两轮
+    for(let round=0; cleaned&&round<2; round++){
+      const wc=wordCount(cleaned);
+      if(wc>lv.max){
+        const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`压缩到 ${lv.min}–${lv.max} ${lv.unit}，保留主干，保持原意：\n${cleaned}`}],1400,{forceJson:false});
+        const c2=cleanArticleText(again, lv); if(c2) cleaned=c2; else break;
+      }else if(wc<lv.min){
+        const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的${lv.lang==="en"?"纯英文":"纯中文"}正文。`},{role:"user",content:`在保持原意、段落要点不变的前提下，把文章扩写到 ${lv.min}–${lv.max} ${lv.unit}，补充具体细节、例子与衔接：\n${cleaned}`}],1600,{forceJson:false});
+        const c2=cleanArticleText(again, lv); if(c2) cleaned=c2; else break;
+      }else break;
     }
     if(cleaned) return {title:"",text:cleaned};
   }catch(e){ setStatus("⚠ 文章原创失败："+e.message,"err"); }
@@ -953,8 +955,8 @@ async function genMatching(lv,topic){
 /* 按单篇题型分布出题；客观题 ans 为选项下标，主观题 ans 为参考答案；题量不足自动补题（最多两轮） */
 async function buildQuizForPassage(lv,pl,passage,pi){
   const langRule=lv.qLang==="en"
-    ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文。"
-    : "题干 q、选项 options 与解析 explain 均使用中文。";
+    ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文，并以 A/B/C/D 字母指代选项，不得写成英文解析，也不得用 Option 1/2/3/4 这类数字编号指代选项。"
+    : "题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项。";
   let all=[];
   for(const d of pl.dist){
     const target=d.count;
@@ -1404,35 +1406,38 @@ function exportTxt(){
   L.push("CreativeLearner · AARTS 阅读训练记录");
   L.push(`难度：${lv.name}${fullSet?" · 仿真整套":""}    客观满分：${objMax} 分    生成时间：${now.toLocaleString()}`);
   L.push("");
-  // 【文章】按篇列出，标注板块与备选词库
-  L.push("【文章】");
-  passages.forEach((p,pi)=>{
+  // 按篇分组：每篇文章后紧跟该篇题目、答案与解析，避免题目脱离所属篇章
+  const piOrder=passages.map((_,i)=>i);
+  aiQuiz.forEach(q=>{ const p=q.pi||0; if(!piOrder.includes(p)) piOrder.push(p); });
+  piOrder.forEach(pi=>{
+    const p=passages[pi]||{text:""};
     const pl=plan[pi]||{};
     L.push(`—— 第 ${pi+1} 篇${pl.label?`（${pl.label}）`:""} ——`);
     if(p.words&&p.words.length) L.push(`备选词库：${p.words.join(" / ")}`);
     L.push(p.text||"（无文章）");
     L.push("");
+    const qs=aiQuiz.map((q,qi)=>({q,qi})).filter(x=>(x.q.pi||0)===pi);
+    if(!qs.length) return;
+    L.push("【题目】");
+    qs.forEach(({q,qi})=>{
+      const wt=q.score?`（${q.score} 分）`:"";
+      L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`);
+      if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(q.type==="matching"?`   ${o}`:`   ${optLetter(oi)}. ${o}`)); }
+    });
+    L.push("");
+    // 【答案】：客观题正确选项 + 主观题参考答案
+    L.push("【答案】");
+    qs.forEach(({q,qi})=>{
+      const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+      if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`); }
+      else{ const ans=q.type==="matching"?(q.options[q.ans]||optLetter(q.ans)):optLetter(q.ans); L.push(`${qi+1}. 答案：${ans}`); }
+    });
+    L.push("");
+    // 【解析】（若有）
+    L.push("【解析】");
+    qs.forEach(({q,qi})=>{ L.push(`${qi+1}. ${q.explain||"（无解析）"}`); });
+    L.push("");
   });
-  // 【题目】按篇分组，标注分值
-  L.push("【题目】");
-  aiQuiz.forEach((q,qi)=>{
-    const wt=q.score?`（${q.score} 分）`:"";
-    L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`);
-    if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(q.type==="matching"?`   ${o}`:`   ${optLetter(oi)}. ${o}`)); }
-  });
-  L.push("");
-  // 【答案】：客观题正确选项 + 主观题参考答案
-  L.push("【答案】");
-  aiQuiz.forEach((q,qi)=>{
-    const isSubj=SUBJECTIVE_TYPES.includes(q.type);
-    if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`); }
-    else{ const ans=q.type==="matching"?(q.options[q.ans]||optLetter(q.ans)):optLetter(q.ans); L.push(`${qi+1}. 答案：${ans}`); }
-  });
-  L.push("");
-  // 【解析】（若有）
-  L.push("【解析】");
-  aiQuiz.forEach((q,qi)=>{ L.push(`${qi+1}. ${q.explain||"（无解析）"}`); });
-  L.push("");
   // 【重点词汇】
   L.push("【重点词汇】");
   if(vocabData.length){ vocabData.forEach((v,vi)=>{
@@ -1690,16 +1695,12 @@ function extractJson(text){
 }
 
 /* 确定性打乱选项顺序，ans 随选项同步重映射；种子来自题干，避免重复渲染时顺序变动 */
-/* 洗牌后把解析文本里写死的旧选项字母，按 原始下标→新位置 映射翻译成新字母；只处理选项指代语境，避免误伤英文单词 */
+/* 洗牌后把解析文本里写死的旧选项字母，按 原始下标→新位置 映射翻译成新字母；覆盖所有中文语境下的独立大写选项字母（故选 X / 选项 X / 干扰项 X / X 和 Y / X、Y、Z 等）；两侧非英文字母边界，避免误伤英文单词或缩写内部字母 */
 function remapOptionLetters(text, idx){
   if(!text||!idx.length) return text;
   const map=r=>idx.indexOf(r);
   const tr=ch=>{ const r=ch.charCodeAt(0)-65; return r>=0&&r<idx.length?String.fromCharCode(65+map(r)):ch; };
-  // 1) 「故选 X」正确项字母
-  text=text.replace(/故选\s*([A-P])/g,(m,L)=>"故选 "+tr(L));
-  // 2) 顿号列举的干扰项（至少含一个顿号，避免与单字母正确项二次映射）
-  text=text.replace(/(?<![A-Za-z])[A-P]、[A-P](?:、[A-P])*(?![A-Za-z])/g,m=>m.replace(/[A-P]/g,tr));
-  return text;
+  return text.replace(/(?<![A-Za-z])[A-P](?![A-Za-z])/g, tr);
 }
 function shuffleOptions(q){
   const n=q.options.length;
