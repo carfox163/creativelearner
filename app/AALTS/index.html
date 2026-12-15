@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.94</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.95</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -438,6 +438,18 @@ const SEC_GENRE={
   short:"简短日常对话",
   long:"长对话或独白"
 };
+/* 按体裁取篇幅区间：对话类天然短，不复用篇章档位 min–max；返回 {min,max}。
+ * 普通题型 sdialog/ldialog；板块 convo（长对话/校园对话）、short（短对话）按对话档；
+ * 板块 long（长对话/独白混合）、news/passage/lecture 保留档位口径。 */
+function planLenSpec(plan, lv){
+  const sec=plan?plan.sec:null;
+  const t=plan?plan.type:null;
+  if(!sec && t==="sdialog") return {min:35,max:80};
+  if(!sec && t==="ldialog") return {min:120,max:220};
+  if(sec && sec.key==="convo") return {min:120,max:220};
+  if(sec && sec.key==="short") return {min:35,max:80};
+  return {min:lv.min,max:lv.max};
+}
 
 /* ---- 题型勾选配置：on 是否勾选，passages 篇数，per 每篇题数（开放题型 1–10） ---- */
 let typeConfig={};
@@ -864,9 +876,8 @@ async function generateMaterial(){
       }
       const planNote=sec?secNote:sdNote;
       // 篇幅区间按体裁分流：对话体裁天然短，不复用篇章档位的 min–max
-      let lenMin=lv.min,lenMax=lv.max;
-      if(!sec && plan.type==="sdialog"){ lenMin=35; lenMax=80; }
-      else if(!sec && plan.type==="ldialog"){ lenMin=120; lenMax=220; }
+      const lenSpec=planLenSpec(plan,lv);
+      const lenMin=lenSpec.min,lenMax=lenSpec.max;
       const ask=sec?`单选题（本篇须出 ${per} 道四选一单选，每道恰好 4 个选项，不得少出）`:`${typeName}（本篇须出 ${per} 道，不得少出）`;
       const msgs=[
         {role:"system",content:MATERIAL_SYSTEM},
@@ -913,10 +924,9 @@ async function generateMaterial(){
       const sec=plan?plan.sec:null;
       const segsText=r.segs.map(s=>s.text).join("\n");
       const wc=wordCount(segsText);
-      // 篇幅下限按体裁分流：短对话/长对话天然短，不复用篇章档位下限
-      let minWords=lv.min||0;
-      if(plan && !plan.sec && plan.type==="sdialog") minWords=35;
-      else if(plan && !plan.sec && plan.type==="ldialog") minWords=120;
+      // 篇幅下限按体裁分流：短对话/长对话/板块长对话天然短，不复用篇章档位下限
+      const lenSpec=planLenSpec(plan,lv);
+      const minWords=lenSpec.min||0;
       const tooShort=minWords>0 && wc < Math.floor(minWords*0.7);
       const hanInEn=isEn && /[一-龥]/.test(segsText+" "+r.quiz.map(q=>q.q).join(" "));
       if(!tooShort && !hanInEn) return r;
@@ -927,7 +937,7 @@ async function generateMaterial(){
         const tok=Math.min(4096,1600+(plan?plan.targetQ:1)*420);
         const c=await callAI([
           {role:"system",content:MATERIAL_SYSTEM},
-          {role:"user",content:`难度：${lv.name}。${reason}。对应材料与已出题目：\n${segsText}${seen.length?`\n\n已出题干：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请连题一起重新生成本篇完整听力稿与对应题目，保证题目答案依据仍来自听力稿；${sec?`只能出四选一客观单选题，恰好 4 个选项`:`本篇题型按原计划`}；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
+          {role:"user",content:`难度：${lv.name}。${reason}。对应材料与已出题目：\n${segsText}${seen.length?`\n\n已出题干：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请连题一起重新生成本篇完整听力稿与对应题目，材料篇幅 ${lenSpec.min}–${lenSpec.max} ${lv.unit}，保证题目答案依据仍来自听力稿；${sec?`只能出四选一客观单选题，恰好 4 个选项`:`本篇题型按原计划`}；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
         ],tok);
         const d=extractJson(c);
         const fixed={
