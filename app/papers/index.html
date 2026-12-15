@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a8c">
+<title>教研成果论文 · CreativeLearner AI数字化语言研学空间</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
+    --brand:#1f7a8c; --brand-d:#155866; --accent:#e8a33d; --good:#2e9e6b; --bad:#c0392b;
+    --shadow:0 2px 12px rgba(20,60,70,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
+  .intro{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .filters button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .filters button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .paper-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .tag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;flex:none}
+  .tag.论文{color:var(--brand);background:#e6f2f4}
+  .tag.讲座{color:#7a5af8;background:#f0ecfb}
+  .tag.讲义{color:#a16207;background:#fdf3e3}
+  .tag.概念{color:#2b6a58;background:#e7f4ee}
+  .paper-title{font-size:16px;font-weight:800;color:var(--brand-d);flex:1;min-width:200px}
+  .paper-url{font-size:12px;color:var(--sub);word-break:break-all;margin-top:4px}
+  .paper-summary{font-size:14px;color:var(--ink);margin-top:10px;white-space:pre-wrap}
+  .paper-actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .comment-toggle{background:none;border:none;color:var(--brand);font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
+  .comments{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+  .comments h3{font-size:14px;font-weight:800;color:var(--brand-d);margin-bottom:10px}
+  .post{background:#f8fbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+  .post-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .post-name{font-weight:800;color:var(--brand-d);font-size:13px}
+  .post-time{font-size:12px;color:var(--sub)}
+  .post-body{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .empty{color:var(--sub);font-size:13px;padding:8px 0}
+  label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}
+  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:84px;resize:vertical}
+  .form-actions{margin-top:12px;display:flex;gap:10px;justify-content:flex-end}
+  .msg{margin-top:10px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)}
+  .msg.err{color:var(--bad)}
+  .foot{margin-top:30px;text-align:center;color:var(--sub);font-size:12px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../index.html">← 返回主页</a>
+    <h1>📄 教研成果论文</h1>
+  </div>
+  <p class="intro">汇集 AI 赋能语言教育方向的教研文章、讲座讲话、讲义与学习心得。点击标题可在新窗口阅读；欢迎在每篇文章下留言交流，评论经管理员审核后公开显示。</p>
+
+  <div class="filters" id="filters">
+    <button type="button" data-cat="全部" class="active">全部</button>
+    <button type="button" data-cat="论文">论文</button>
+    <button type="button" data-cat="讲座">讲座</button>
+    <button type="button" data-cat="讲义">讲义</button>
+    <button type="button" data-cat="概念">概念</button>
+  </div>
+
+  <div id="paperList"><div class="empty">加载中…</div></div>
+
+  <div class="foot">CreativeLearner AI数字化语言研学空间 · 文章与评论仅代表作者观点<br>
+  <a href="admin.html" style="color:var(--sub);text-decoration:underline">管理员入口</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var list=document.getElementById("paperList");
+  var filters=document.getElementById("filters");
+  var ALL=[];
+  var currentCat="全部";
+
+  function fmtTime(iso){
+    if(!iso) return "";
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    function p(n){return (n<10?"0":"")+n;}
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+  function esc(s){return String(s==null?"":s);}
+  function escUrl(u){return esc(u).replace(/"/g,"&quot;");}
+
+  function commentForm(paperId, anchor){
+    var wrap=document.createElement("div");
+    wrap.className="comments";
+    var head=document.createElement("h3");
+    head.textContent="评论（"+anchor.comments.length+"）";
+    wrap.appendChild(head);
+
+    var listBox=document.createElement("div");
+    anchor.comments.forEach(function(c){
+      var p=document.createElement("div");p.className="post";
+      var h=document.createElement("div");h.className="post-head";
+      var n=document.createElement("span");n.className="post-name";n.textContent=esc(c.guest_name);
+      var t=document.createElement("span");t.className="post-time";t.textContent=fmtTime(c.approved_at||c.created_at);
+      h.appendChild(n);h.appendChild(t);
+      var b=document.createElement("div");b.className="post-body";b.textContent=esc(c.content);
+      p.appendChild(h);p.appendChild(b);
+      listBox.appendChild(p);
+    });
+    if(!anchor.comments.length){
+      var e=document.createElement("div");e.className="empty";e.textContent="还没有评论，来写第一条吧。";
+      listBox.appendChild(e);
+    }
+    wrap.appendChild(listBox);
+
+    var form=document.createElement("form");
+    var nl=document.createElement("label");nl.textContent="昵称";
+    var ni=document.createElement("input");ni.type="text";ni.maxLength=20;ni.placeholder="怎么称呼你";ni.autocomplete="off";
+    var cl=document.createElement("label");cl.textContent="评论内容";
+    var ta=document.createElement("textarea");ta.maxLength=500;ta.placeholder="谈谈你的看法…";
+    var acts=document.createElement("div");acts.className="form-actions";
+    var btn=document.createElement("button");btn.className="btn btn-primary";btn.type="submit";btn.textContent="提交评论";
+    acts.appendChild(btn);
+    var msg=document.createElement("div");msg.className="msg";
+    form.appendChild(nl);form.appendChild(ni);form.appendChild(cl);form.appendChild(ta);form.appendChild(acts);form.appendChild(msg);
+    wrap.appendChild(form);
+
+    form.addEventListener("submit",async function(ev){
+      ev.preventDefault();
+      msg.className="msg";msg.textContent="";
+      var name=ni.value.trim(), txt=ta.value.trim();
+      if(!name){msg.className="msg err";msg.textContent="请填写昵称。";ni.focus();return;}
+      if(!txt){msg.className="msg err";msg.textContent="请填写评论内容。";ta.focus();return;}
+      btn.disabled=true;
+      try{
+        var res=await fetch("/api/papers-public",{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({paper_id:paperId,guest_name:name,content:txt})
+        });
+        var data=await res.json();
+        if(!res.ok) throw new Error(data.error||"提交失败");
+        msg.className="msg ok";msg.textContent=data.message||"评论已提交。";
+        form.reset();
+      }catch(err){
+        msg.className="msg err";msg.textContent="提交失败："+err.message;
+      }finally{btn.disabled=false;}
+    });
+
+    return wrap;
+  }
+
+  function render(){
+    list.innerHTML="";
+    var rows=ALL.filter(function(p){return currentCat==="全部"||p.category===currentCat;});
+    if(!rows.length){
+      var e=document.createElement("div");e.className="empty";e.textContent="该分类下暂无文章。";list.appendChild(e);return;
+    }
+    rows.forEach(function(p){
+      var card=document.createElement("div");card.className="card";
+
+      var head=document.createElement("div");head.className="paper-head";
+      var tag=document.createElement("span");tag.className="tag "+esc(p.category);tag.textContent=esc(p.category);
+      var title=document.createElement("span");title.className="paper-title";title.textContent=esc(p.title);
+      head.appendChild(tag);head.appendChild(title);
+      card.appendChild(head);
+
+      if(p.summary){
+        var sm=document.createElement("div");sm.className="paper-summary";sm.textContent=esc(p.summary);
+        card.appendChild(sm);
+      }
+
+      var acts=document.createElement("div");acts.className="paper-actions";
+      var link=document.createElement("a");link.className="btn btn-primary";link.href=esc(p.url);
+      link.target="_blank";link.rel="noopener noreferrer";link.textContent="阅读原文 ↗";
+      var toggle=document.createElement("button");toggle.className="comment-toggle";toggle.type="button";
+      toggle.textContent="💬 评论（"+(p.comments?p.comments.length:0)+"）";
+      acts.appendChild(link);acts.appendChild(toggle);
+      card.appendChild(acts);
+
+      var cmt=commentForm(p.id,p);cmt.classList.add("hidden");
+      toggle.addEventListener("click",function(){
+        var open=!cmt.classList.contains("hidden");
+        cmt.classList.toggle("hidden",open);
+        toggle.textContent=(open?"💬 评论":"💬 评论（"+(p.comments?p.comments.length:0)+"）");
+      });
+      card.appendChild(cmt);
+
+      list.appendChild(card);
+    });
+  }
+
+  filters.addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    var btns=filters.querySelectorAll("button");
+    btns.forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    currentCat=b.dataset.cat;
+    render();
+  });
+
+  async function load(){
+    try{
+      var res=await fetch("/api/papers-public",{method:"GET"});
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"加载失败");
+      ALL=data.papers||[];
+      render();
+      if(!ALL.length){list.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="暂无收录文章。";list.appendChild(e);}
+    }catch(err){
+      list.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="文章加载失败："+err.message;list.appendChild(e);
+    }
+  }
+
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<meta name="robots" content="noindex,nofollow">
+<title>论文管理 · CreativeLearner</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
+    --brand:#1f7a8c; --brand-d:#155866; --good:#2e9e6b; --bad:#c0392b; --warn:#e8a33d;
+    --shadow:0 2px 12px rgba(20,60,70,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input[type=password],input[type=text],input[type=number],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:72px;resize:vertical}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:160px}
+  .actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .btn-approve{background:var(--good);color:#fff}
+  .btn-reject{background:#eef3f5;color:var(--ink)}
+  .btn-delete{background:var(--bad);color:#fff}
+  .msg{margin-top:12px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)}
+  .msg.err{color:var(--bad)}
+  .meta{font-size:12px;color:var(--sub);margin-bottom:12px}
+  .section-title{font-size:16px;font-weight:800;color:var(--brand-d);margin:26px 0 12px}
+  .item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;background:#fff}
+  .item-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .item-title{font-weight:800;color:var(--brand-d);flex:1;min-width:180px}
+  .item-url{font-size:12px;color:var(--sub);word-break:break-all}
+  .item-summary{font-size:13px;color:var(--ink);margin-top:6px}
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px}
+  .badge.pending{color:var(--warn);background:#fdf3e3}
+  .badge.approved{color:var(--good);background:#e7f4ee}
+  .badge.rejected{color:var(--bad);background:#fbeae8}
+  .tag{display:inline-flex;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;background:#e6f2f4;color:var(--brand)}
+  .item-ops{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+  .post{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .post-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .post-name{font-weight:800;color:var(--brand-d);font-size:13px}
+  .post-time{font-size:12px;color:var(--sub)}
+  .post-paper{font-size:12px;color:var(--brand);margin-top:2px}
+  .post-body{font-size:14px;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+  .post-ops{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
+  .hidden{display:none}
+  .form-card{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px;background:#fbfcfd}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../index.html">← 返回主页</a>
+    <h1>🛠 论文板块管理后台</h1>
+  </div>
+
+  <!-- 口令门 -->
+  <section class="card" id="gate">
+    <div class="meta">本页面仅管理员可访问；口令与学生登录、留言板管理相互独立。</div>
+    <label for="adminPass">管理员口令</label>
+    <input type="password" id="adminPass" placeholder="请输入管理员口令" autocomplete="off" spellcheck="false">
+    <div class="msg" id="gateMsg"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" type="button" id="logoutBtn">退出</button>
+      <button class="btn btn-primary" type="button" id="loginBtn">进入后台</button>
+    </div>
+  </section>
+
+  <!-- 面板 -->
+  <section id="panel" class="hidden">
+    <div class="meta" id="countMeta"></div>
+
+    <div class="section-title">📄 论文条目管理</div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" id="newBtn">＋ 新增条目</button>
+    </div>
+
+    <div class="form-card hidden" id="paperForm">
+      <div class="meta" id="formHint">新增条目（保存后进入公开列表）</div>
+      <input type="hidden" id="fId" value="">
+      <div class="row">
+        <div><label for="fTitle">标题</label><input type="text" id="fTitle" maxlength="120" placeholder="文章标题"></div>
+        <div><label for="fCategory">分类</label>
+          <select id="fCategory">
+            <option value="论文">论文</option><option value="讲座">讲座</option>
+            <option value="讲义">讲义</option><option value="概念">概念</option>
+          </select>
+        </div>
+      </div>
+      <label for="fUrl">链接</label>
+      <input type="text" id="fUrl" maxlength="500" placeholder="https://…">
+      <label for="fSummary">摘要（可选）</label>
+      <textarea id="fSummary" maxlength="300" placeholder="一句话简介"></textarea>
+      <div class="row">
+        <div><label for="fSort">排序（越小越靠前）</label><input type="number" id="fSort" value="0"></div>
+        <div><label for="fStatus">状态</label>
+          <select id="fStatus">
+            <option value="approved">公开</option><option value="pending">待上架</option><option value="rejected">下架</option>
+          </select>
+        </div>
+      </div>
+      <div class="msg" id="formMsg"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="formCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="formSave">保存条目</button>
+      </div>
+    </div>
+
+    <div id="paperList"><div class="empty">加载中…</div></div>
+
+    <div class="section-title">💬 评论审核</div>
+    <div id="commentList"><div class="empty">加载中…</div></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var GATE_KEY="cl_papers_admin_pass_v1";
+  var gate=document.getElementById("gate");
+  var panel=document.getElementById("panel");
+  var adminPass=document.getElementById("adminPass");
+  var gateMsg=document.getElementById("gateMsg");
+  var loginBtn=document.getElementById("loginBtn");
+  var logoutBtn=document.getElementById("logoutBtn");
+  var paperList=document.getElementById("paperList");
+  var commentList=document.getElementById("commentList");
+  var countMeta=document.getElementById("countMeta");
+
+  var paperForm=document.getElementById("paperForm");
+  var fId=document.getElementById("fId"),fTitle=document.getElementById("fTitle"),fUrl=document.getElementById("fUrl"),
+      fSummary=document.getElementById("fSummary"),fCategory=document.getElementById("fCategory"),
+      fSort=document.getElementById("fSort"),fStatus=document.getElementById("fStatus"),formMsg=document.getElementById("formMsg"),
+      formHint=document.getElementById("formHint");
+
+  var STATUS_LABEL={pending:"待审核",approved:"已公开",rejected:"已驳回"};
+  var PAPER_STATUS={pending:"待上架",approved:"公开",rejected:"下架"};
+
+  function getPass(){try{return sessionStorage.getItem(GATE_KEY)||"";}catch(e){return"";}}
+  function setPass(p){try{sessionStorage.setItem(GATE_KEY,p);}catch(e){}}
+  function clearPass(){try{sessionStorage.removeItem(GATE_KEY);}catch(e){}}
+
+  function fmtTime(iso){
+    if(!iso) return "";
+    var d=new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    function p(n){return (n<10?"0":"")+n;}
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+  function esc(s){return String(s==null?"":s);}
+
+  function api(path, options){
+    var headers=Object.assign({"Content-Type":"application/json"}, (options&&options.headers)||{});
+    headers["x-admin-pass"]=getPass();
+    return fetch(path, Object.assign({}, options, {headers:headers}));
+  }
+
+  // ---------- 口令门 ----------
+  function showGate(){panel.classList.add("hidden");gate.classList.remove("hidden");}
+  function showPanel(){gate.classList.add("hidden");panel.classList.remove("hidden");}
+
+  loginBtn.addEventListener("click",function(){
+    gateMsg.className="msg";gateMsg.textContent="";
+    var pass=adminPass.value.trim();
+    if(!pass){gateMsg.className="msg err";gateMsg.textContent="请输入管理员口令。";return;}
+    // 先探一次接口，401 即口令错误
+    api("/api/papers-admin",{method:"GET"}).then(function(res){
+      if(res.status===401){gateMsg.className="msg err";gateMsg.textContent="口令不正确，请重试。";return;}
+      if(!res.ok){return res.json().then(function(d){throw new Error(d.error||"服务异常");});}
+      setPass(pass);showPanel();load();
+    }).catch(function(err){gateMsg.className="msg err";gateMsg.textContent="校验失败："+err.message;});
+  });
+  logoutBtn.addEventListener("click",function(){clearPass();adminPass.value="";showGate();});
+
+  // ---------- 论文条目渲染 ----------
+  function renderPapers(papers){
+    paperList.innerHTML="";
+    if(!papers.length){var e=document.createElement("div");e.className="empty";e.textContent="暂无论文条目。";paperList.appendChild(e);return;}
+    papers.forEach(function(p){
+      var item=document.createElement("div");item.className="item";
+      var head=document.createElement("div");head.className="item-head";
+      var title=document.createElement("span");title.className="item-title";title.textContent=esc(p.title);
+      var cat=document.createElement("span");cat.className="tag";cat.textContent=esc(p.category);
+      var st=document.createElement("span");st.className="badge "+p.status;st.textContent=PAPER_STATUS[p.status]||p.status;
+      head.appendChild(title);head.appendChild(cat);head.appendChild(st);
+      item.appendChild(head);
+      var url=document.createElement("div");url.className="item-url";url.textContent=esc(p.url);
+      item.appendChild(url);
+      if(p.summary){var sm=document.createElement("div");sm.className="item-summary";sm.textContent=esc(p.summary);item.appendChild(sm);}
+      var meta=document.createElement("div");meta.className="meta";meta.textContent="排序 "+(p.sort||0)+" · 录入 "+fmtTime(p.created_at);
+      item.appendChild(meta);
+
+      var ops=document.createElement("div");ops.className="item-ops";
+      var edit=document.createElement("button");edit.className="btn btn-ghost";edit.type="button";edit.textContent="编辑";
+      var del=document.createElement("button");del.className="btn btn-delete";del.type="button";del.textContent="删除";
+      var toggle=document.createElement("button");toggle.className="btn btn-ghost";toggle.type="button";
+      toggle.textContent=p.status==="approved"?"下架":"上架";
+      ops.appendChild(edit);ops.appendChild(toggle);ops.appendChild(del);
+      item.appendChild(ops);
+
+      edit.addEventListener("click",function(){openForm(p);});
+      toggle.addEventListener("click",function(){
+        var next=p.status==="approved"?"rejected":"approved";
+        mutate({action:"paper-update",id:p.id,title:p.title,url:p.url,summary:p.summary,category:p.category,sort:p.sort,status:next}, "条目已"+(next==="approved"?"上架":"下架"));
+      });
+      del.addEventListener("click",function(){
+        if(!confirm("确定删除这条条目？其下评论会一并删除。")) return;
+        mutate({action:"paper-delete",id:p.id}, "条目已删除");
+      });
+
+      paperList.appendChild(item);
+    });
+  }
+
+  // ---------- 评论渲染 ----------
+  function renderComments(comments){
+    commentList.innerHTML="";
+    if(!comments.length){var e=document.createElement("div");e.className="empty";e.textContent="暂无评论。";commentList.appendChild(e);return;}
+    comments.forEach(function(c){
+      var post=document.createElement("div");post.className="post";
+      var head=document.createElement("div");head.className="post-head";
+      var name=document.createElement("span");name.className="post-name";name.textContent=esc(c.guest_name);
+      var st=document.createElement("span");st.className="badge "+c.status;st.textContent=STATUS_LABEL[c.status]||c.status;
+      var time=document.createElement("span");time.className="post-time";time.textContent=fmtTime(c.created_at);
+      head.appendChild(name);head.appendChild(st);head.appendChild(time);
+      post.appendChild(head);
+      var paper=document.createElement("div");paper.className="post-paper";paper.textContent="📄 "+esc(c.paper_title);
+      post.appendChild(paper);
+      var body=document.createElement("div");body.className="post-body";body.textContent=esc(c.content);
+      post.appendChild(body);
+      var ops=document.createElement("div");ops.className="post-ops";
+      if(c.status!=="approved"){var ap=document.createElement("button");ap.className="btn btn-approve";ap.type="button";ap.textContent="通过";ops.appendChild(ap);}
+      if(c.status!=="rejected"){var rj=document.createElement("button");rj.className="btn btn-reject";rj.type="button";rj.textContent="驳回";ops.appendChild(rj);}
+      var dl=document.createElement("button");dl.className="btn btn-delete";dl.type="button";dl.textContent="删除";ops.appendChild(dl);
+      post.appendChild(ops);
+
+      ap&&ap.addEventListener("click",function(){mutate({action:"comment-approve",id:c.id},"已通过并公开");});
+      rj&&rj.addEventListener("click",function(){mutate({action:"comment-reject",id:c.id},"已驳回");});
+      dl.addEventListener("click",function(){mutate({action:"comment-delete",id:c.id},"评论已删除");});
+
+      commentList.appendChild(post);
+    });
+  }
+
+  // ---------- 数据 ----------
+  var DATA={papers:[],comments:[]};
+  async function load(){
+    try{
+      var res=await api("/api/papers-admin",{method:"GET"});
+      if(res.status===401){clearPass();showGate();return;}
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"加载失败");
+      DATA.papers=data.papers||[];DATA.comments=data.comments||[];
+      renderPapers(DATA.papers);renderComments(DATA.comments);
+      var pend=DATA.comments.filter(function(c){return c.status==="pending";}).length;
+      countMeta.textContent="共 "+DATA.papers.length+" 条条目 · 待审核评论 "+pend+" 条";
+    }catch(err){
+      paperList.innerHTML="";commentList.innerHTML="";
+      var e=document.createElement("div");e.className="empty";e.textContent="加载失败："+err.message;
+      paperList.appendChild(e);
+    }
+  }
+
+  async function mutate(payload, okMsg){
+    try{
+      var res=await api("/api/papers-admin",{method:"POST",body:JSON.stringify(payload)});
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"操作失败");
+      load();
+    }catch(err){
+      alert("操作失败："+err.message);
+    }
+  }
+
+  // ---------- 新增 / 编辑表单 ----------
+  function openForm(p){
+    paperForm.classList.remove("hidden");
+    if(p){
+      formHint.textContent="编辑条目";
+      fId.value=p.id;fTitle.value=p.title;fUrl.value=p.url;fSummary.value=p.summary||"";
+      fCategory.value=p.category;fSort.value=p.sort||0;fStatus.value=p.status;
+    }else{
+      formHint.textContent="新增条目（保存后进入公开列表）";
+      fId.value="";fTitle.value="";fUrl.value="";fSummary.value="";fCategory.value="论文";fSort.value=0;fStatus.value="approved";
+    }
+    formMsg.className="msg";formMsg.textContent="";
+    fTitle.focus();
+  }
+  document.getElementById("newBtn").addEventListener("click",function(){openForm(null);});
+  document.getElementById("formCancel").addEventListener("click",function(){paperForm.classList.add("hidden");});
+
+  document.getElementById("formSave").addEventListener("click",function(){
+    formMsg.className="msg";formMsg.textContent="";
+    var title=fTitle.value.trim(),url=fUrl.value.trim();
+    if(!title){formMsg.className="msg err";formMsg.textContent="请填写标题。";return;}
+    if(!url){formMsg.className="msg err";formMsg.textContent="请填写链接。";return;}
+    var payload={
+      action:fId.value?"paper-update":"paper-create",
+      title:title,url:url,summary:fSummary.value.trim(),
+      category:fCategory.value,sort:Number(fSort.value)||0,status:fStatus.value
+    };
+    if(fId.value) payload.id=Number(fId.value);
+    api("/api/papers-admin",{method:"POST",body:JSON.stringify(payload)}).then(function(res){
+      return res.json().then(function(data){
+        if(!res.ok) throw new Error(data.error||"保存失败");
+        paperForm.classList.add("hidden");load();
+      });
+    }).catch(function(err){formMsg.className="msg err";formMsg.textContent="保存失败："+err.message;});
+  });
+
+  // 已存口令则直接进入
+  if(getPass()){showPanel();load();}
+})();
+</script>
+</body>
+</html>
