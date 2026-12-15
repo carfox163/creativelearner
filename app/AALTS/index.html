@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.90</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.91</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -863,10 +863,14 @@ async function generateMaterial(){
         sdNote=`本材料是两人长对话：一名男声与一名女声围绕同一话题多轮交流，各说三至五轮，篇幅中等，信息点分散在多轮对话中；听力稿 segment 用「男声」「女声」交替标注，不得写成单人长篇独白；本篇出 ${per} 道四选一客观单选题，每道恰好 4 个选项，题目角度覆盖对话不同回合，不得出听写 / 摘要 / 翻译 / 复述 / 问答等主观题。`;
       }
       const planNote=sec?secNote:sdNote;
+      // 篇幅区间按体裁分流：对话体裁天然短，不复用篇章档位的 min–max
+      let lenMin=lv.min,lenMax=lv.max;
+      if(!sec && plan.type==="sdialog"){ lenMin=35; lenMax=80; }
+      else if(!sec && plan.type==="ldialog"){ lenMin=120; lenMax=220; }
       const ask=sec?`单选题（本篇须出 ${per} 道四选一单选，每道恰好 4 个选项，不得少出）`:`${typeName}（本篇须出 ${per} 道，不得少出）`;
       const msgs=[
         {role:"system",content:MATERIAL_SYSTEM},
-        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${planNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lv.min}–${lv.max} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述 / 问答）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
+        {role:"user",content:`参考素材：${passBlock}\n\n难度：${lv.name}。${planNote}请只为这一篇生成听力稿与题目：${ask}；每条 segment、每题的 pi 一律为 ${i}。材料篇幅 ${lenMin}–${lenMax} ${lv.unit}。${paceNote}命题规则：${lv.brief}语言要求：${langRule}主观题（听写 / 摘要 / 翻译 / 复述 / 问答）须在 ans 给出参考答案、explain 列出评分要点；directions 用一句简短答题说明（按题型自适应）。`}
       ];
       // 按本篇题数动态放大输出上限：一篇要同时给听力稿+N道题（每题含解析），固定 1600 易被截断
       const genTok=Math.min(4096,1600+per*420);
@@ -909,7 +913,10 @@ async function generateMaterial(){
       const sec=plan?plan.sec:null;
       const segsText=r.segs.map(s=>s.text).join("\n");
       const wc=wordCount(segsText);
-      const minWords=lv.min||0;
+      // 篇幅下限按体裁分流：短对话/长对话天然短，不复用篇章档位下限
+      let minWords=lv.min||0;
+      if(plan && !plan.sec && plan.type==="sdialog") minWords=35;
+      else if(plan && !plan.sec && plan.type==="ldialog") minWords=120;
       const tooShort=minWords>0 && wc < Math.floor(minWords*0.7);
       const hanInEn=isEn && /[一-龥]/.test(segsText+" "+r.quiz.map(q=>q.q).join(" "));
       if(!tooShort && !hanInEn) return r;
