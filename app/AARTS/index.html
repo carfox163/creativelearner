@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.88</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.89</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -959,7 +959,7 @@ async function genMatching(lv,topic){
 async function buildQuizForPassage(lv,pl,passage,pi){
   const langRule=lv.qLang==="en"
     ? "题干 q 与选项 options 必须使用纯英文，不得夹带汉字；解析 explain 使用中文，并以 A/B/C/D 字母指代选项，不得写成英文解析，也不得用 Option 1/2/3/4 这类数字编号指代选项。"
-    : "题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项。";
+    : "题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项，严禁用字母 X/Y/Z 或「某/该选项」等占位符指代，也禁止用数字 1/2/3/4 代替字母。";
   let all=[];
   for(const d of pl.dist){
     const target=d.count;
@@ -1603,14 +1603,15 @@ async function callAI(messages, maxTokens, opts){
   const eng=currentEngine();
   const body=JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)});
   let lastErr=null;
-  const friendlyNet=(e)=>{ // 读取/中断阶段抛的原生 TypeError 统一转友好文案，不外露 network error / Failed to fetch 等底层原因
+  const friendlyNet=(e,sec)=>{ // 读取/中断阶段抛的原生 TypeError 统一转友好文案，不外露 network error / Failed to fetch 等底层原因
     if(e && (e.name==="AbortError"||/abort|timeout/i.test(e.message||"")))
-      return new Error("响应超时（50 秒未返回），请检查网络后重试");
+      return new Error(`响应超时（${sec||50} 秒未返回），请检查网络后重试`);
     return new Error("网络异常，无法连接本站 AI 代理，请检查网络后重试");
   };
   for(let attempt=0;attempt<2;attempt++){ // 网络/超时/5xx/429 轻量重试一次；4xx（除 429）不重试
     const ctrl=new AbortController();
-    const timer=setTimeout(()=>ctrl.abort(),50000);
+    const timeoutMs=attempt===0?50000:30000; // 重试超时收紧到 30s，两次合计封顶约 80s，避免超时叠加体感过慢
+    const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
     let resp;
     try{
       resp=await fetch("/api/ai-proxy",{
@@ -1621,7 +1622,7 @@ async function callAI(messages, maxTokens, opts){
       });
     }catch(e){
       clearTimeout(timer);
-      lastErr=friendlyNet(e);
+      lastErr=friendlyNet(e, attempt===0?50:30);
       if(attempt===0){ await _aiSleep(800); continue; }
       throw lastErr;
     }
@@ -1661,7 +1662,7 @@ async function callAI(messages, maxTokens, opts){
       return content;
     }catch(e){
       clearTimeout(timer);
-      lastErr=friendlyNet(e);
+      lastErr=friendlyNet(e, attempt===0?50:30);
       if(attempt===0){ await _aiSleep(800); continue; }
       throw lastErr;
     }
@@ -1779,7 +1780,7 @@ const QUIZ_SYSTEM=`你是专业的中英文阅读理解训练内容专属生成�
 - summary 摘要：options 留空数组 []，ans 写一段概括全文主旨与关键要点的摘要（英文 100–150 词 / 中文 120–180 字），explain 列出必须覆盖的要点清单。
 - conclude 总结：options 留空数组 []，ans 写一段归纳全文结论、收获与启示的总结（英文 100–150 词 / 中文 120–180 字），侧重结论推断与个人收获，区别于概括段意的摘要；explain 列出必须覆盖的结论要点。
 【CET 口径】CET-4 / CET-6 阅读题均为客观选择题，不出简答、摘要、总结等主观题。
-【通用】explain 简要说明正确理由与排除理由；主观题（short / summary / conclude）给出参考答案与要点。
+【通用】explain 简要说明正确理由与排除理由；指代选项一律用 A/B/C/D 字母，严禁用 X/Y/Z、「某/该选项」占位符或数字 1/2/3/4 代替字母；主观题（short / summary / conclude）给出参考答案与要点。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。正例：他说「探索宇宙」；反例：他说"探索宇宙"。`;
 
 /* 主观题 AI 批阅口径：百分制 + 三维度 + 遗漏要点 + 评语 */

@@ -310,7 +310,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.95</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Listening Training System（AALTS）</a> · v1.96</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -851,7 +851,7 @@ async function generateMaterial(){
   try{
     const langRule = lv.qLang==="en"
       ? "听力稿台词 segment.text 与题干 q、选项 options 必须使用纯英文，不得夹带汉字；解析 explain 必须使用中文，并以 A/B/C/D 字母指代选项，不得写成英文解析，也不得用 Option 1/2/3/4 这类数字编号指代选项。"
-      : "听力稿台词 segment.text、题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项。";
+      : "听力稿台词 segment.text、题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项，严禁用字母 X/Y/Z 或「某/该选项」等占位符指代，也禁止用数字 1/2/3/4 代替字母。";
     const paceNote=(lv.wpm||lv.duration)?`语速 ${lv.wpm||""}，整套 ${lv.duration||""}；录音只播放一遍，卷面给出题干与选项。`:"";
     let allSegs=[], allQuiz=[], directions="";
 
@@ -918,35 +918,62 @@ async function generateMaterial(){
         .catch(()=>({segs:[],quiz:[],directions:""}));
     };
     // 全部串行请求，逐篇等待，避免并发过高被限流导致整套报错
-    // 事后验收：篇幅明显不足或英文稿夹带汉字时，连题回喂重生成一轮（替换本篇稿件与题目，避免单向补稿导致答案依据脱节）
+    // 事后验收：篇幅不足时分段续写（保留原稿与题目，只 append 新段，答案依据不脱节）；英文稿夹汉字则整篇连题重写
     async function verifyAndRefill(i, r){
       const plan=plans[i%plans.length];
       const sec=plan?plan.sec:null;
-      const segsText=r.segs.map(s=>s.text).join("\n");
-      const wc=wordCount(segsText);
-      // 篇幅下限按体裁分流：短对话/长对话/板块长对话天然短，不复用篇章档位下限
       const lenSpec=planLenSpec(plan,lv);
       const minWords=lenSpec.min||0;
+      const unit=lv.unit;
+      const textOf=x=>x.segs.map(s=>s.text).join("\n");
+      let wc=wordCount(textOf(r));
       const tooShort=minWords>0 && wc < Math.floor(minWords*0.7);
-      const hanInEn=isEn && /[一-龥]/.test(segsText+" "+r.quiz.map(q=>q.q).join(" "));
+      const hanInEn=isEn && /[一-龥]/.test(textOf(r)+" "+r.quiz.map(q=>q.q).join(" "));
       if(!tooShort && !hanInEn) return r;
       const seen=r.quiz.map(q=>q.q).filter(Boolean);
-      const reason=tooShort?`听力稿篇幅不足（当前 ${wc} ${lv.unit}，应达约 ${minWords}）`:"英文稿夹带汉字，语言不纯";
-      try{
-        setStatus(`CreativeLearner 正在复核第 ${i+1} 篇（${reason}）…`,"info");
-        const tok=Math.min(4096,1600+(plan?plan.targetQ:1)*420);
-        const c=await callAI([
-          {role:"system",content:MATERIAL_SYSTEM},
-          {role:"user",content:`难度：${lv.name}。${reason}。对应材料与已出题目：\n${segsText}${seen.length?`\n\n已出题干：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请连题一起重新生成本篇完整听力稿与对应题目，材料篇幅 ${lenSpec.min}–${lenSpec.max} ${lv.unit}，保证题目答案依据仍来自听力稿；${sec?`只能出四选一客观单选题，恰好 4 个选项`:`本篇题型按原计划`}；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
-        ],tok);
-        const d=extractJson(c);
-        const fixed={
-          segs:sanitizeSegments((d.segments||[]).map(s=>({...s,pi:i})), isEn),
-          quiz:sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i,secLabel:sec?sec.label:"",score:sec?sec.score:0})),!!sec,plan?plan.type:"single",isEn),
-          directions:String(d.directions||"").trim()
-        };
-        if(fixed.segs.length && fixed.quiz.length) return fixed;
-      }catch(e){ /* 回喂失败保留原篇 */ }
+
+      // 路径一：英文稿夹带汉字——语言不纯，整篇连题重写
+      if(hanInEn){
+        const reason="英文稿夹带汉字，语言不纯";
+        try{
+          setStatus(`CreativeLearner 正在复核第 ${i+1} 篇（${reason}）…`,"info");
+          const tok=Math.min(4096,1600+(plan?plan.targetQ:1)*420);
+          const c=await callAI([
+            {role:"system",content:MATERIAL_SYSTEM},
+            {role:"user",content:`难度：${lv.name}。${reason}。对应材料与已出题目：\n${textOf(r)}${seen.length?`\n\n已出题干：\n${seen.map((q,k)=>`${k+1}. ${q}`).join("\n")}`:""}\n\n请连题一起重新生成本篇完整听力稿与对应题目，材料篇幅 ${lenSpec.min}–${lenSpec.max} ${unit}，保证题目答案依据仍来自听力稿；${sec?`只能出四选一客观单选题，恰好 4 个选项`:`本篇题型按原计划`}；每条 segment、每题 pi 一律为 ${i}。${langRule}`}
+          ],tok);
+          const d=extractJson(c);
+          const fixed={
+            segs:sanitizeSegments((d.segments||[]).map(s=>({...s,pi:i})), isEn),
+            quiz:sanitizeQuiz((d.quiz||[]).map(q=>({...q,pi:i,secLabel:sec?sec.label:"",score:sec?sec.score:0})),!!sec,plan?plan.type:"single",isEn),
+            directions:String(d.directions||"").trim()
+          };
+          if(fixed.segs.length && fixed.quiz.length) return fixed;
+        }catch(e){ /* 回喂失败保留原篇 */ }
+        return r;
+      }
+
+      // 路径二：篇幅不足——分段续写，最多两轮；原文与题目不变，答案依据不会脱节
+      const genre=sec?`真题板块「${sec.label}」`:(plan&&plan.type==="ldialog"?"两人长对话":plan&&plan.type==="sdialog"?"两人短对话":"独白/短文");
+      let guard=0;
+      while(wc < minWords && guard++<2){
+        setStatus(`CreativeLearner 正在续写第 ${i+1} 篇（当前 ${wc} ${unit}，目标约 ${minWords} ${unit}，第 ${guard}/2 轮）…`,"info");
+        try{
+          const c=await callAI([
+            {role:"system",content:MATERIAL_SYSTEM},
+            {role:"user",content:`难度：${lv.name}。下面是一段尚未写完的听力稿（约 ${wc} ${unit}）：\n${textOf(r)}\n\n请接着上面的内容续写约 ${Math.max(30,minWords-wc)} ${unit}，使整篇累计达到约 ${minWords} ${unit} 即可（只补缺口，不要写太多、不要明显超过 ${lenSpec.max} ${unit}）。要求：①只续写新内容，严禁重复上文已有的句子和信息，须与上文的人物、场景、话题自然衔接；②本篇体裁为${genre}，role 标注方式须与上文一致（两人对话用「男声」「女声」交替，独白用「独白」）；③每条 segment 的 pi 一律为 ${i}；④围绕同一话题补充新的细节、例子或进展，不要写结束语。只输出一个 JSON 对象：{"segments":[{"role":"男声|女声|独白","text":"台词原文","pi":${i}}]}，不要输出 quiz 或 directions。${langRule}`}
+          ],Math.min(1024,Math.max(220,Math.round((minWords-wc)*2.4)+120)));
+          const d=extractJson(c);
+          const add=sanitizeSegments((d.segments||[]).map(s=>({...s,pi:i})),isEn);
+          if(!add.length) break;
+          const existing=new Set(r.segs.map(s=>s.text.replace(/\s/g,"")));
+          const fresh=add.filter(s=>s.text && !existing.has(s.text.replace(/\s/g,"")));
+          if(!fresh.length) break;
+          r.segs=r.segs.concat(fresh);
+          wc=wordCount(textOf(r));
+        }catch(e){ break; }
+      }
+      if(minWords>0 && wc < Math.floor(minWords*0.7)) r.shortFlag={now:wc,target:minWords,unit};
       return r;
     }
     const results=[];
@@ -954,10 +981,12 @@ async function generateMaterial(){
       setStatus(`CreativeLearner 正在准备第 ${i+1}/${P} 篇听力材料，请稍后…`,"info");
       results.push(await verifyAndRefill(i, await buildOne(i)));
     }
+    const shortNotes=[]; // 续写两轮后仍偏短的篇目，供卷面提示，避免 silently 交付偏短稿
     results.forEach(r=>{
       allSegs=allSegs.concat(r.segs);
       allQuiz=allQuiz.concat(r.quiz);
       if(!directions&&r.directions) directions=r.directions;
+      if(r.shortFlag) shortNotes.push(r.shortFlag);
     });
     // 板块题量对齐：超出设定 count 的部分截断，不足的缺口回喂材料补题（不重出听力稿）
     if(hasSec){
@@ -1026,7 +1055,8 @@ async function generateMaterial(){
     if(aiQuiz.length<expectTotal){
       setStatus(`⚠ 材料已准备好，但题目仍未出全（应为 ${expectTotal} 道，实得 ${aiQuiz.length} 道）。可将「每篇题数」调低到 3–5 道后点「重做」重试；听力稿不受影响，点击「播放听力材料」即可先盲听作答。`,"err");
     }else{
-      setStatus(`✅ 已准备好 ${segments.length} 段听力稿与 ${aiQuiz.length} 道听力题；点击「播放听力材料」开始朗读，先盲听作答，提交后显示文稿与复盘。`,"ok");
+      const shortTip=shortNotes.length?` ⚠ 其中 ${shortNotes.length} 篇材料经两轮续写仍短于目标（当前约 ${Math.max(...shortNotes.map(s=>s.now))} ${shortNotes[0].unit}，目标约 ${shortNotes[0].target}），已尽力扩充，不影响作答。`:"";
+      setStatus(`✅ 已准备好 ${segments.length} 段听力稿与 ${aiQuiz.length} 道听力题；点击「播放听力材料」开始朗读，先盲听作答，提交后显示文稿与复盘。${shortTip}`,"ok");
     }
   }catch(e){
     setStatus("⚠ 听力材料生成失败："+e.message,"err");
@@ -1878,14 +1908,15 @@ async function callAI(messages, maxTokens, opts){
   const eng=currentEngine();
   const body=JSON.stringify({model:eng.model,provider:eng.provider,messages,maxTokens:maxTokens||4000,forceJson:!(opts&&opts.forceJson===false)});
   let lastErr=null;
-  const friendlyNet=(e)=>{ // 读取/中断阶段抛的原生 TypeError 统一转友好文案，不外露 network error / Failed to fetch 等底层原因
+  const friendlyNet=(e,sec)=>{ // 读取/中断阶段抛的原生 TypeError 统一转友好文案，不外露 network error / Failed to fetch 等底层原因
     if(e && (e.name==="AbortError"||/abort|timeout/i.test(e.message||"")))
-      return new Error("响应超时（50 秒未返回），请检查网络后重试");
+      return new Error(`响应超时（${sec||50} 秒未返回），请检查网络后重试`);
     return new Error("网络异常，无法连接本站 AI 代理，请检查网络后重试");
   };
   for(let attempt=0;attempt<2;attempt++){ // 网络/超时/5xx 轻量重试一次；4xx 不重试
     const ctrl=new AbortController();
-    const timer=setTimeout(()=>ctrl.abort(),50000);
+    const timeoutMs=attempt===0?50000:30000; // 重试超时收紧到 30s，两次合计封顶约 80s，避免超时叠加体感过慢
+    const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
     let resp;
     try{
       resp=await fetch("/api/ai-proxy",{
@@ -1896,7 +1927,7 @@ async function callAI(messages, maxTokens, opts){
       });
     }catch(e){
       clearTimeout(timer);
-      lastErr=friendlyNet(e);
+      lastErr=friendlyNet(e, attempt===0?50:30);
       if(attempt===0){ await _aiSleep(800); continue; }
       throw lastErr;
     }
@@ -1936,7 +1967,7 @@ async function callAI(messages, maxTokens, opts){
       return content;
     }catch(e){
       clearTimeout(timer);
-      lastErr=friendlyNet(e);
+      lastErr=friendlyNet(e, attempt===0?50:30);
       if(attempt===0){ await _aiSleep(800); continue; }
       throw lastErr;
     }
@@ -2117,7 +2148,7 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 - retelling 复述：options 留空数组 []，ans 写复述应包含的要点参考答案，explain 列出信息点。
 - short 问答题：options 留空数组 []，ans 写分点作答的参考答案要点，explain 列出必须覆盖的信息点。
 - 真题板块（新闻 / 长对话 / 篇章 / 讲座）命题时，type 只能是 single，必须出四选一客观题，不得混入听写 / 摘要 / 翻译 / 复述 / 问答等任何主观题；听力稿体裁必须与所选板块一致。
-- explain 简要说明正确理由与排除理由，使用中文。
+- explain 简要说明正确理由与排除理由，使用中文；指代选项一律用 A/B/C/D 字母，严禁用 X/Y/Z、「某/该选项」占位符或数字 1/2/3/4 代替字母。
 【通用】题目答案必须能在听力稿中找到依据；不得出现听力稿未提及的信息。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用原话或词语一律用中文直角引号「」，英文短引用可用单引号 '。`;
 
