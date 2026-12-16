@@ -59,6 +59,12 @@
   .card .enter{margin-top:6px;align-self:flex-start;color:var(--brand);font-size:14px;font-weight:700}
   .card.product .enter::after{content:" ↗"}
 
+  /* 合并卡片内的选项卡（听力 / 阅读） */
+  .tabs{display:flex;gap:8px;background:#eef3f5;border-radius:10px;padding:4px;flex-wrap:wrap}
+  .tab{flex:1 1 90px;border:none;background:transparent;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s}
+  .tab.active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15)}
+  .card .enter{text-decoration:none}
+
   /* 在建模板卡片：弱化占位感 */
   .card.soon{background:#fbfcfd;border:1px dashed #cbd9df}
   .card.soon .icon{filter:grayscale(.5)}
@@ -120,20 +126,17 @@
         <p>注册或登录后，听力、阅读等练习记录会保存到云端，换设备登录即可取回；不登录也可在本机正常使用。</p>
         <span class="enter" id="accountEnter">登录 / 注册</span>
       </a>
-      <a class="card product" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer" style="--c:#6366f1">
+      <div class="card product" style="--c:#1f7a8c">
         <span class="badge">🔥</span>
-        <div class="icon">🎧</div>
-        <h3>AI 辅助听力训练系统（AALTS）</h3>
-        <p>中英文分级听力：汉语 HSK、MHK；英语中高考、四六级、考研、专四专八、雅思托福。盲听作答后显文稿与对照译文，客观题自动判分，主观题 AI 批阅，支持一键导出 TXT。</p>
-        <span class="enter">进入听力训练</span>
-      </a>
-      <a class="card product" href="app/AARTS/index.html" target="_blank" rel="noopener noreferrer" style="--c:#1f7a8c">
-        <span class="badge">🔥</span>
-        <div class="icon">📖</div>
-        <h3>AI 辅助阅读训练系统（AARTS）</h3>
-        <p>中英文分级阅读：汉语 HSK、MHK、中高考、大学语文、行测言语；英语中高考、四六级、考研、专四专八、雅思托福。单选/判断/匹配加简答/摘要，主观题 AI 百分制批阅，复盘词汇、长难句与对照阅读。</p>
-        <span class="enter">进入阅读训练</span>
-      </a>
+        <div class="icon">🎧📖</div>
+        <h3>AI 辅助训练系统（AALTS · AARTS）</h3>
+        <p>分级听力 + 分级阅读一体化：汉语 HSK、MHK；英语中高考、四六级、考研、专四专八、雅思托福。作答后显文稿与对照译文，客观题自动判分，主观题 AI 批阅，复盘词汇、长难句与对照阅读，支持一键导出 TXT。</p>
+        <div class="tabs" role="tablist" aria-label="选择训练板块">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-href="app/AALTS/index.html" data-enter="进入听力训练">🎧 听力训练</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-href="app/AARTS/index.html" data-enter="进入阅读训练">📖 阅读训练</button>
+        </div>
+        <a class="enter" id="trainEnter" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">进入听力训练</a>
+      </div>
       <a class="card product" href="app/QB/index.html" target="_blank" rel="noopener noreferrer" style="--c:#2b8a6f">
         <span class="badge">📚 题库版</span>
         <div class="icon">📚</div>
@@ -361,7 +364,7 @@
 </div>
 
 <div class="foot">
-  Creative<a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">Learner</a> AI数字化语言研学空间 <span class="ver">v1.58</span><br>
+  Creative<a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">Learner</a> AI数字化语言研学空间 <span class="ver">v1.59</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
@@ -428,6 +431,20 @@
     });
   }
   if(window.CLAuth){ CLAuth.onChange(refreshAcc); refreshAcc(); }
+
+  // 合并训练卡片：听力 / 阅读 选项卡切换
+  var trainTabs=document.querySelectorAll(".tabs .tab");
+  var trainEnter=document.getElementById("trainEnter");
+  if(trainTabs.length && trainEnter){
+    trainTabs.forEach(function(btn){
+      btn.addEventListener("click",function(){
+        trainTabs.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-selected","false");});
+        btn.classList.add("active");btn.setAttribute("aria-selected","true");
+        trainEnter.href=btn.getAttribute("data-href");
+        trainEnter.textContent=btn.getAttribute("data-enter");
+      });
+    });
+  }
 
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
