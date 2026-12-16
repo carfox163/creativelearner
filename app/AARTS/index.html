@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.89</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.90</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -711,7 +711,10 @@ function materialUsable(pl,p){
   const t=(p&&p.text)||"";
   if(!t.trim()) return false;
   const types=(pl.dist||[]).map(d=>d.type);
-  if(types.includes("banked")) return countBlanks(normalizeBlanks(t))>=1 && (p.words||[]).length>=1;
+  if(types.includes("banked")){
+    const need=(pl.dist&&pl.dist[0]&&pl.dist[0].count)||pl.count||10;
+    return countBlanks(normalizeBlanks(t))>=need && (p.words||[]).length>=1;
+  }
   if(types.includes("matching")) return matchingLabels(t).length>=3;
   return true;
 }
@@ -733,8 +736,15 @@ async function processPassage(i){
   normalizedArticle=passages.map(p=>p&&p.text||"").join("\n\n");
   appendPassageBlock(i);
   if(!materialUsable(pl,passages[i])){
-    if(!quizFailReason) quizFailReason=`第 ${i+1} 篇材料未就绪（网络/超时或上游返回空）`;
-    setStatus(`⚠ 第 ${i+1} 篇（${pl.label}）材料未就绪，已跳过该篇出题，可重置后重试。`,"err");
+    if(pl.type==="banked"){
+      const need=pl.count||10;
+      const got=countBlanks(normalizeBlanks((passages[i]&&passages[i].text)||""));
+      if(!quizFailReason) quizFailReason=`选词填空挖空失败（仅 ${got} 空/应 ${need} 空）`;
+      setStatus(`⚠ 第 ${i+1} 篇（${pl.label}）挖空不足（${got}/${need} 空），已跳过该篇出题，可重置后重试。`,"err");
+    }else{
+      if(!quizFailReason) quizFailReason=`第 ${i+1} 篇材料未就绪（网络/超时或上游返回空）`;
+      setStatus(`⚠ 第 ${i+1} 篇（${pl.label}）材料未就绪，已跳过该篇出题，可重置后重试。`,"err");
+    }
     return;
   }
   setStatus(`正在为第 ${i+1}/${plan.length} 篇（${pl.label}）出题…`,"info");
@@ -748,7 +758,7 @@ async function processPassage(i){
 /* 文章生成：粘贴材料保留原文；空输入按板块类型原创（选词填空 / 长篇匹配 / 普通短文） */
 async function genPassage(lv,pl,i){
   const topic=pickTopics(1)[0];
-  if(pl.type==="banked") return genBanked(lv,topic);
+  if(pl.type==="banked") return genBanked(lv,topic,pl.count||10);
   if(pl.type==="matching") return genMatching(lv,topic);
   return genPlain(lv,topic,pl);
 }
@@ -871,22 +881,23 @@ async function padBankWords(words,lv){
   return out.slice(0,15);
 }
 
-/* 选词填空：短文挖 10 空 + 15 个备选词（10 正确 + 5 干扰，字母序） */
-async function genBanked(lv,topic){
+/* 选词填空：短文挖 need 空（默认 10）+ 15 个备选词（正确词 + 干扰词，字母序） */
+async function genBanked(lv,topic,target=10){
   const is6=lv.id==="cet6";
   const range=is6?"250–300 词":"200–250 词";
   const bankMin=is6?250:200, bankMax=is6?300:250;
+  const need=Math.min(10,Math.max(1,target||10));
   const sys=`你是大学英语选词填空（Banked Cloze）题库出题编辑。只输出一个严格合法 JSON，不要 markdown 或多余文字：
-{"text":"短文正文，含恰好 10 个以 ___（三个下划线）表示的空","words":["第一个备选词","第二个备选词"]}
+{"text":"短文正文，含恰好 ${need} 个以 ___（三个下划线）表示的空","words":["第一个备选词","第二个备选词"]}
 硬性要求：
-1. 短文 ${range}，纯英文；正文必须保留恰好 10 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；空位一律写成纯三个下划线 ___，不要加数字编号（禁止写成 ___1___、__2__ 等）。
-2. 10 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分；每个空彼此独立，一句话内最多一个空，不得在同一句挖两个及以上空。
-3. words 必须是 JSON 数组，数组里每个元素只放一个单词（或一个固定搭配），共恰好 15 个、互不重复、词性多样；严禁把多个词用逗号连写后塞进同一个字符串元素；10 个为正确词，另 5 个为干扰词。
+1. 短文 ${range}，纯英文；正文必须保留恰好 ${need} 处 ___ 空格，严禁给出一篇完整无空的短文，也严禁在任何一处空格内填入答案词；空位一律写成纯三个下划线 ___，不要加数字编号（禁止写成 ___1___、__2__ 等）。
+2. ${need} 个空要均匀分布在短文开头、中段和结尾，不要集中堆在后半部分；每个空彼此独立，一句话内最多一个空，不得在同一句挖两个及以上空。
+3. words 必须是 JSON 数组，数组里每个元素只放一个单词（或一个固定搭配），共恰好 15 个、互不重复、词性多样；严禁把多个词用逗号连写后塞进同一个字符串元素；${need} 个为正确词，另 5 个以上为干扰词。
 4. 不得在正文给出答案词原形。`;
   let d=null, tries=0, text="", words=[], best=null;
   const blankOf=t=>countBlanks(normalizeBlanks(t||""));
-  // 评分：空位越接近 10 越优先，其次词库越长越好；分越小越优
-  const score=(t,w)=>Math.abs(blankOf(t)-10)*1000 - w.length;
+  // 评分：空位越接近 need 越优先，其次词库越长越好；分越小越优
+  const score=(t,w)=>Math.abs(blankOf(t)-need)*1000 - w.length;
   while(tries<3){
     tries++;
     try{
@@ -895,28 +906,46 @@ async function genBanked(lv,topic){
       const t=normalizeBlanks((d&&d.text)||"");
       const w=parseBankWords(d&&d.words);
       if(!best||score(t,w)<score(best.text,best.words)) best={text:t,words:w};
-      // 恰好 10 空、词库 ≥15、字数达标才采用
-      if(blankOf(t)===10 && w.length>=15 && wordCount(t)>=bankMin){ text=t; words=w; break; }
+      // 恰好 need 空、词库 ≥15、字数达标才采用
+      if(blankOf(t)===need && w.length>=15 && wordCount(t)>=bankMin){ text=t; words=w; break; }
       text=t; words=w;
-    }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[]}; }
+    }catch(e){ setStatus("⚠ 选词填空材料生成失败："+e.message,"err"); return {title:"",text:"",words:[],blankFailed:true}; }
   }
   if(best){ text=best.text; words=best.words; }
+  /* 材料侧空位兜底：三轮后空位仍不足，回喂一轮补挖到 need 空（保留原空、答案词不入正文） */
+  if(text && blankOf(text)<need){
+    try{
+      const c=await callAI([
+        {role:"system",content:`你是大学英语选词填空（Banked Cloze）挖空编辑。只输出一个严格合法 JSON：{"text":"补挖后的短文正文，含恰好 ${need} 个 ___","words":["备选词"]}。保留原有空位与句意，在实义词/连接词处额外挖空；被挖处答案词不得出现在正文；空位写成纯三个下划线 ___，不加编号；words 15 个互不重复、词性多样。`},
+        {role:"user",content:`现有短文（当前 ${blankOf(text)} 空，需补到 ${need} 空）：\n${text}\n\n要求：保留原意与原有空位，均匀补挖到恰好 ${need} 个 ___，一句话最多一个空；不得在空里填答案词；words 给出 15 个备选词（${need} 个正确 + 其余干扰）。`}
+      ],1600);
+      const d2=extractJson(c);
+      const t2=normalizeBlanks((d2&&d2.text)||"");
+      const w2=parseBankWords(d2&&d2.words);
+      if(blankOf(t2)>=need && w2.length>=15 && wordCount(t2)>=bankMin){ text=t2; words=w2; }
+      else if(blankOf(t2)>blankOf(text)){ text=t2; if(w2.length>words.length) words=w2; }
+    }catch(e){ setStatus("⚠ 选词填空补挖一轮未成功："+e.message,"err"); }
+  }
+  // 空位仍不足：判挖空失败，返回空材料，由上层跳过该篇，不带残卷进出题
+  if(blankOf(text)<need){
+    return {title:"",text:"",words:[],blankFailed:true,blankGot:blankOf(text),blankNeed:need};
+  }
   // 超长压缩到选词难度字数范围（最多两轮，复查空位不被压掉）
   let comp=0;
   while(text&&wordCount(text)>bankMax&&comp<2){
     comp++;
-    const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`压缩到 ${bankMin}–${bankMax} ${lv.unit}，保留主干与 10 处空格，保持原意：\n${text}`}],1400,{forceJson:false});
+    const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`压缩到 ${bankMin}–${bankMax} ${lv.unit}，保留主干与 ${need} 处空格，保持原意：\n${text}`}],1400,{forceJson:false});
     const c2=cleanArticleText(again, lv);
-    if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
+    if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=need) text=t2; }
   }
-  // 过短则扩写（放宽触发线到下限 0.9 倍、最多两轮，保留 10 处空位，复查空位不被抹掉）
+  // 过短则扩写（放宽触发线到下限 0.9 倍、最多两轮，保留 need 处空位，复查空位不被抹掉）
   let ext=0;
   const bankFloor=Math.floor(bankMin*0.9);
   while(text&&wordCount(text)<bankFloor&&ext<2){
     ext++;
     const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的纯英文正文，保留 ___ 空格不变。`},{role:"user",content:`在保持原意、人物观点与全部 ___ 空位不变的前提下，把文章扩写到 ${bankMin}–${bankMax} ${lv.unit}，补充具体细节、例子与衔接；不要改动空位、不要在空里填入答案词：\n${text}`}],1400,{forceJson:false});
     const c2=cleanArticleText(again, lv);
-    if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=10) text=t2; }
+    if(c2){ const t2=normalizeBlanks(c2); if(countBlanks(t2)>=need) text=t2; }
   }
   words=await padBankWords(words,lv);
   return {title:"",text:normalizeBlanks(text),words};
