@@ -201,13 +201,13 @@ function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).fo
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
-  banked:{label:"词汇理解·选词填空",kind:"objective",score:0.5},
-  matching:{label:"长篇阅读·段落匹配",kind:"objective",score:1},
-  careful:{label:"仔细阅读·单选",kind:"objective",score:2},
-  tf:{label:"判断正误",kind:"objective",score:1},
-  short:{label:"简答",kind:"subjective",score:0},
-  summary:{label:"摘要",kind:"subjective",score:0},
-  conclude:{label:"总结",kind:"subjective",score:0}
+  banked:{label:"词汇理解·选词填空",kind:"objective",score:0.5,group:"cet"},
+  matching:{label:"长篇阅读·段落匹配",kind:"objective",score:1,group:"cet"},
+  careful:{label:"仔细阅读·单选",kind:"objective",score:2,group:"cet"},
+  tf:{label:"判断正误",kind:"objective",score:1,group:"cet"},
+  short:{label:"简答",kind:"subjective",score:0,group:"extra"},
+  summary:{label:"摘要",kind:"subjective",score:0,group:"extra"},
+  conclude:{label:"总结",kind:"subjective",score:0,group:"extra"}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
@@ -324,20 +324,46 @@ async function loadBank(){
     setBankStatus("题库清单加载失败："+(e.message||""),"err");
   }
 }
+/* 某难度下各题型的库存套数 */
+function typeStock(level){
+  const stock={};
+  bankItems.filter(it=>it.level===level).forEach(it=>{ stock[it.type]=(stock[it.type]||0)+1; });
+  return stock;
+}
 function renderBankPanel(){
   const lv=$("bankLevel");
   const levels=[...new Set(bankItems.map(it=>it.level).filter(Boolean))];
   lv.innerHTML=levels.map(l=>`<option value="${esc(l)}">${esc(LEVEL_NAME[l]||l)}</option>`).join("");
-  const types=[...new Set(bankItems.map(it=>it.type).filter(Boolean))];
+  renderTypeBar();
+  refreshBankHint();
+}
+function renderTypeBar(){
+  const lv=$("bankLevel").value;
+  const stock=typeStock(lv);
+  const types=Object.keys(stock).sort();
+  const prevChecked=new Set(selectedTypes());
   const bar=$("bankTypeBar");
   bar.innerHTML=types.map(t=>{
     const meta=QTYPE_META[t]||{label:t,group:"cet"};
-    return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" checked> <span class="qt-name">${esc(meta.label||t)}</span></label>`;
-  }).join("");
-  $("bankHint").textContent=`当前库存 ${bankItems.length} 套现成题目，题库持续扩充中`;
+    const checked=(prevChecked.size===0||prevChecked.has(t))?"checked":"";
+    return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" ${checked} onchange="refreshBankHint()"> <span class="qt-name">${esc(meta.label||t)}</span><span class="muted" style="margin-left:4px">· ${stock[t]} 套</span></label>`;
+  }).join("") || `<span class="muted">该难度暂无现成题目，题库持续扩充中。</span>`;
 }
 function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
-function onBankLevelChange(){ setBankStatus(""); }
+/* 当前选择可抽套数 / 预估题量 */
+function bankSelection(){
+  const lv=$("bankLevel").value; const types=selectedTypes();
+  const pool=bankItems.filter(it=>it.level===lv&&(!types.length||types.includes(it.type)));
+  const fresh=pool.filter(it=>!usedFiles.has(it.file));
+  return { lv, types, pool, fresh, quiz: pool.reduce((n,i)=>n+(i.count||0),0) };
+}
+function refreshBankHint(){
+  const sel=bankSelection();
+  if(!bankItems.length){ $("bankHint").textContent="题库暂为空，导入题目后即可抽题。"; return; }
+  if(!sel.types.length){ $("bankHint").textContent=`当前难度共 ${sel.pool.length} 套现成题目，题库持续扩充中`; return; }
+  $("bankHint").textContent=`已勾 ${sel.types.length} 类题型，可抽 ${sel.fresh.length} 套（未抽过），预估 ${sel.quiz} 题`;
+}
+function onBankLevelChange(){ setBankStatus(""); renderTypeBar(); refreshBankHint(); }
 function resetSettings(){
   stopSpeech();
   $("drillCard").style.display="none";
@@ -347,40 +373,56 @@ function resetSettings(){
   setBankStatus("");
 }
 function startFromBank(){
-  const lv=$("bankLevel").value; const types=selectedTypes();
+  const sel=bankSelection();
   if(!bankItems.length){ setBankStatus("题库暂为空，导入题目后即可抽题。","err"); return; }
-  if(!types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
-  const pool=bankItems.filter(it=>it.level===lv&&types.includes(it.type));
-  if(!pool.length){ setBankStatus("该难度 / 题型暂无现成题库，敬请期待。","err"); return; }
-  const fresh=pool.filter(it=>!usedFiles.has(it.file));
-  const cand=fresh.length?fresh:pool;
-  const it=cand[Math.floor(Math.random()*cand.length)];
-  usedFiles.add(it.file);
-  loadPaper(it.file);
+  if(!sel.types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
+  /* 按勾选题型分别随机抽一套：每种题型独立子池，优先本轮未抽过的套 */
+  const picked=[], skipped=[];
+  sel.types.forEach(t=>{
+    const pool=sel.pool.filter(it=>it.type===t);
+    if(!pool.length){ skipped.push(QTYPE_META[t]?QTYPE_META[t].label:t); return; }
+    const fresh=pool.filter(it=>!usedFiles.has(it.file));
+    const cand=fresh.length?fresh:pool;
+    const it=cand[Math.floor(Math.random()*cand.length)];
+    if(!picked.includes(it.file)) picked.push(it.file);
+    usedFiles.add(it.file);
+  });
+  if(!picked.length){ setBankStatus("该难度 / 题型暂无现成题库，敬请期待。","err"); return; }
+  const btn=$("btnStartBank"); btn.disabled=true;
+  loadPapers(picked).then(()=>{
+    btn.disabled=false;
+    if(skipped.length) setBankStatus("已抽题；「"+skipped.join("、")+"」当前难度暂无库存，已跳过。","info");
+  }).catch(e=>{ btn.disabled=false; setStatus("题目载入失败："+(e.message||e),"err"); });
 }
 
-async function loadPaper(file){
+/* 载入一套或多套（多题型合并成卷），篇序 pi 按累计偏移 */
+async function loadPapers(files){
   setBankStatus("");
   setStatus("正在载入题目…","info");
-  try{
+  const filesArr=Array.isArray(files)?files:[files];
+  current=null; passages=[]; plan=[]; aiQuiz=[];
+  let basePi=0;
+  for(const file of filesArr){
     const r=await fetch("data/"+file); if(!r.ok) throw new Error("HTTP "+r.status);
     const data=await r.json();
-    current=data;
-    passages=data.passages||[];
-    plan=[]; aiQuiz=[];
-    passages.forEach((p,pi)=>{
-      const qs=sanitizeQuiz((p.quiz||[]).map(q=>({...q,pi})));
+    if(!current) current=data;
+    (data.passages||[]).forEach((p,piLocal)=>{
+      const qs=sanitizeQuiz((p.quiz||[]).map(q=>({...q,pi:basePi+piLocal})));
       p.quiz=qs;
       qs.forEach(q=>aiQuiz.push(q));
       plan.push({label:QTYPE_META[p.type]?QTYPE_META[p.type].label:"", count:qs.length, type:p.type});
+      passages.push(p);
     });
-    aiAnswers=aiQuiz.map(()=>null);
-    submitted=false;
-    paragraphsData=[]; analysisData=[]; vocabData=[]; compareGroups=[];
-    renderDrill();
-    setStatus("");
-  }catch(e){ setStatus("题目载入失败："+e.message,"err"); }
+    basePi+=(data.passages||[]).length;
+  }
+  aiAnswers=aiQuiz.map(()=>null);
+  submitted=false;
+  paragraphsData=[]; analysisData=[]; vocabData=[]; compareGroups=[];
+  renderDrill();
+  setStatus("");
 }
+/* 兼容单文件调用 */
+async function loadPaper(file){ return loadPapers([file]); }
 
 function backToSettings(){
   resetSettings();
