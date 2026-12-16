@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.94</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.95</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1164,6 +1164,28 @@ async function fetchReview(){
   };
 
   // ③ 逐段对照阅读：按篇并发（限 3 路），篇内段落对齐，避免跨篇错位缺译
+  // v2.95：译文残留程序级校验——中文译文不得夹英文词（≥3 个连续英文字母，括号注释除外）；英文译文不得夹汉字；检出残留的段落单独重译，最多 2 次
+  const hasEnResidue=s=>String(s||"").replace(/[（(][^（）()]*[）)]/g,"").match(/[A-Za-z]{3,}/);
+  const hasZhResidue=s=>String(s||"").match(/[\u4e00-\u9fff]/);
+  const RETRY_EN_SYSTEM=`你是专业的英汉翻译助手。只输出中文译文本身，不要任何解释、引号或标记。译文必须为纯中文，不得保留、夹杂任何英文单词或词组（专有名词可保留原文并在括号内加中文注释）。`;
+  const RETRY_ZH_SYSTEM=`你是专业的汉英翻译助手。只输出英文译文本身，不要任何解释、引号或标记。译文使用规范英语，不得夹杂任何中文。`;
+  const fixTranslateResidue=async(pairs,isEn)=>{
+    const bad=isEn?hasEnResidue:hasZhResidue;
+    const sys=isEn?RETRY_EN_SYSTEM:RETRY_ZH_SYSTEM;
+    for(const p of pairs){
+      if(!p.zh||p.zh==="（本段暂无对照）"||!bad(p.zh)) continue;
+      for(let t=0;t<2;t++){
+        let txt="";
+        try{
+          txt=String(await callAI([
+            {role:"system",content:sys},
+            {role:"user",content:String(p.en)}
+          ],600)).trim().replace(/^["“”']+|["“”']+$/g,"");
+        }catch(e){ continue; }
+        if(txt&&!bad(txt)){ p.zh=txt; break; }
+      }
+    }
+  };
   const jobCompare=async()=>{
     try{
       const groups=passages.map((p,pi)=>{
@@ -1186,6 +1208,7 @@ async function fetchReview(){
             z=d1.translations||(d1.paragraphs||[]).map(x=>(x&&typeof x==="object")?x.zh:x);
           }catch(err){ z=[]; }
           g.pairs=g.enParas.map((en,i)=>({en, zh:(z[i]&&(typeof z[i]==="string"?z[i]:z[i].zh))||"（本段暂无对照）"}));
+          await fixTranslateResidue(g.pairs, lv.lang==="en");
         }
       });
       await Promise.all(workers);
