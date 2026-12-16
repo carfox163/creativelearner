@@ -95,6 +95,28 @@
   #drawer .pb{overflow:auto;padding:12px 16px}
   #drawer .pb table{font-size:12px}
   #drawer .pb td{text-align:left}
+  /* 接口 / 格式 / 入库规范 */
+  .doc{display:none}
+  .doc.on{display:block}
+  .doc h3{font-size:13.5px;margin:15px 0 6px;color:#1b4f58}
+  .doc h3:first-child{margin-top:0}
+  .doc p{margin:6px 0}
+  .doc ol,.doc ul{margin:6px 0 6px 20px;padding:0}
+  .doc li{margin:4px 0}
+  .doc code,p code,td code,li code{background:#f1f7f8;border:1px solid #e0edee;border-radius:5px;
+    padding:0 4px;font-size:12px;font-family:ui-monospace,Consolas,"Courier New",monospace;color:#0d5a61}
+  table.spec{font-size:12.5px}
+  table.spec th,table.spec td{white-space:normal;text-align:left;vertical-align:top;padding:7px 9px}
+  table.spec thead th{background:#f0f7f8}
+  table.spec tbody th{text-align:left;font-weight:700;white-space:nowrap;background:#fbfdfd}
+  pre.code{background:#0f2b30;color:#dff3f4;border-radius:10px;padding:12px 14px;overflow:auto;
+    font-size:12px;line-height:1.6;margin:8px 0;
+    font-family:ui-monospace,Consolas,"Courier New",monospace}
+  pre.code code{background:none;border:0;color:inherit;padding:0;font-size:inherit}
+  .copybar{display:flex;justify-content:flex-end;margin:8px 0 0}
+  .chklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2px 16px;margin-top:6px}
+  .chklist div{font-size:12.5px}
+  .chklist div::before{content:"☐ ";color:var(--teal);font-weight:700}
   @media print{
     header,footer,.tabs,button,select{display:none!important}
     body{background:#fff}.card{box-shadow:none}
@@ -172,6 +194,204 @@
     </div>
     <div class="bd flush gapwrap">
       <table id="gapTable"></table>
+    </div>
+  </section>
+  <section class="card" id="docsCard">
+    <div class="hd">
+      <h2>题库接口 · 试题格式 · 开放入库规范</h2>
+      <span class="hint">给后来的人与大模型看的接入说明：接口怎么读、七种题型怎么写、什么算合格</span>
+      <div class="grow"></div>
+      <div class="tabs" id="docTabs">
+        <button data-doc="api" class="on">① 题库接口</button>
+        <button data-doc="schema">② 七种题型格式</button>
+        <button data-doc="rule">③ 开放入库规范</button>
+        <button data-doc="prompt">④ 大模型提示词</button>
+      </div>
+    </div>
+    <div class="bd">
+
+      <!-- ① 接口 -->
+      <div class="doc on" id="doc-api">
+        <p>题库是纯静态文件，挂在 Netlify CDN 上，<strong>无需鉴权、无跨域限制</strong>，任何页面、脚本或外部大模型工具都可以直接读。组卷页与本站这套看板读的是同一份清单，所以“入库＝登记清单”，登记完本页 60 秒内自动统计到。</p>
+
+        <h3>1. 三个入口</h3>
+        <table class="spec">
+          <thead><tr><th>用途</th><th>方法与地址</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><th>题库清单</th><td><code>GET https://creativelearner.org/app/aarts-qb/data/index.json</code></td><td>全部卷的登记表（当前 386 条），统计与组卷都以它为准</td></tr>
+            <tr><th>单卷内容</th><td><code>GET https://creativelearner.org/app/aarts-qb/data/{file}</code></td><td><code>file</code> 取自清单条目的 <code>file</code> 字段，如 <code>cet4-tf-201.json</code></td></tr>
+            <tr><th>本看板 / 组卷页</th><td><code>/app/aarts-qb/bank</code> · <code>/app/aarts-qb/</code></td><td>看板用于观测缺口，组卷页用于真实抽题答题</td></tr>
+          </tbody>
+        </table>
+
+        <h3>2. 清单条目字段（data/index.json → items[]）</h3>
+        <table class="spec">
+          <thead><tr><th>字段</th><th>类型</th><th>必填</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><th>file</th><td>字符串</td><td>是</td><td>单卷文件名，如 <code>cet4-tf-201.json</code>，全局不可重复</td></tr>
+            <tr><th>level</th><td>字符串</td><td>是</td><td>18 个难度 id 之一：<code>hsk4 hsk5 hsk6 mhk3 mhk4 zhongkao_zh gaokao_zh daxue_zh xingce_zh zhongkao_en gaokao_en cet4 cet6 kaoyan_en tem4 tem8 ielts toefl</code></td></tr>
+            <tr><th>type / types</th><td>字符串 / 数组</td><td>二选一</td><td>单题型卷写 <code>type</code>；一份文件含多种题型时写 <code>types:["banked","matching"]</code></td></tr>
+            <tr><th>title</th><td>字符串</td><td>是</td><td>卷名，会显示在抽题清单里</td></tr>
+            <tr><th>tags</th><td>字符串数组</td><td>否</td><td>主题标签，如 <code>["校园","健康"]</code></td></tr>
+            <tr><th>count</th><td>整数</td><td>是</td><td><strong>本卷小题总数</strong>（多篇、多题型合计），看板的“题量”列按它累加</td></tr>
+            <tr><th>source</th><td>字符串</td><td>否</td><td>来源说明：自编、公版材料出处、或原题库名</td></tr>
+          </tbody>
+        </table>
+
+        <h3>3. 单卷文件结构</h3>
+        <pre class="code"><code>{
+  "meta": {
+    "id": "cet4-tf-201",              // 必须等于文件名（去掉 .json），全局唯一
+    "level": "cet4",                  // 与清单里的 level 一致
+    "lang": "en",                     // en 英文 / zh 中文
+    "title": "The Saturday Flea Market（自编 · 校园二手市集）",
+    "source": "自编练习",              // 引用公版材料时写明出处
+    "tags": ["校园", "二手交易"],
+    "year": "",
+    "note": "自编判断正误练习，未引用特定公开篇目。"
+  },
+  "passages": [
+    {
+      "type": "tf",                   // 题型代码，见 ②
+      "title": "判断正误",
+      "text": "正文……段落之间空一行……",
+      "words": [],                    // 仅 banked 用：15 词词库
+      "answers": [],                  // 仅 banked 用：按空顺序的正确词
+      "quiz": [
+        { "type": "tf", "q": "题干……", "options": ["正确","错误"],
+          "ans": 0, "explain": "中文解析，给出原文依据", "score": 1 }
+      ]
+    }
+  ]
+}</code></pre>
+
+        <h3>4. 组卷调用示例（可直接抄）</h3>
+        <pre class="code"><code>const BASE = "https://creativelearner.org/app/aarts-qb/data/";
+const idx  = await (await fetch(BASE + "index.json?ts=" + Date.now(),
+                  { cache: "no-store" })).json();
+
+// 1) 按难度 + 题型过滤出候选池（多题型卷用 types 判断）
+const pool = idx.items.filter(it =&gt; it.level === "cet4"
+              &amp;&amp; (it.type === "tf" || (it.types || []).includes("tf")));
+
+// 2) 随机抽 1 卷
+const [pick] = pool.sort(() =&gt; Math.random() - 0.5);
+
+// 3) 取卷，多题型卷要按 type 挑 passages
+const doc = await (await fetch(BASE + pick.file, { cache: "no-store" })).json();
+const p = doc.passages.find(x =&gt; x.type === "tf") || doc.passages[0];
+
+// 4) p.text 是正文，p.quiz 是小题目，p.quiz[i].ans 是答案下标
+console.log(p.text, p.quiz.length);</code></pre>
+
+        <h3>5. 四个容易踩的点</h3>
+        <ul>
+          <li><strong>加时间戳防缓存</strong>：浏览器和 CDN 都会缓存 JSON，请求时统一加 <code>?ts=Date.now()</code> 并配 <code>cache:"no-store"</code>。</li>
+          <li><strong>“套数”与“题量”不是一回事</strong>：套数＝含该题型的卷数（多题型卷会在多列各计一次），题量＝各卷 <code>count</code> 之和。</li>
+          <li><strong>向后兼容</strong>：调用方必须忽略不认识的字段（以后可能加 <code>difficulty</code>、<code>license</code> 等），缺 <code>type</code> 时读 <code>types</code>。</li>
+          <li><strong>主观题不在前端判分</strong>：<code>short / summary / conclude</code> 的 <code>score</code> 恒为 0，由 AI 按 100 分制批阅（要点 / 语言 / 连贯三维）。</li>
+        </ul>
+      </div>
+
+      <!-- ② 题型格式 -->
+      <div class="doc" id="doc-schema">
+        <p>七种题型共用一套 <code>passages[] → quiz[]</code> 结构，差异只在小题数量、选项写法与 <code>ans</code> 的类型。<strong>分值由组卷页按题型自动给</strong>，文件里写不写都不影响判分，但建议按右列基准写，方便其他调用方复用。</p>
+
+        <table class="spec">
+          <thead><tr><th>题型</th><th>代码</th><th>每篇题数</th><th>分值</th><th>ans / options 写法</th><th>可参考样例</th></tr></thead>
+          <tbody>
+            <tr><th>词汇理解·选词填空</th><td><code>banked</code></td><td>10</td><td>0.5 / 题</td><td><code>ans</code>=整数，指向 <code>passage.words</code> 的下标（页面自动标 A–O）</td><td><code>cet4-201.json</code></td></tr>
+            <tr><th>长篇阅读·段落匹配</th><td><code>matching</code></td><td>10</td><td>1 / 题</td><td><code>options</code>=<code>["A"…"L"]</code>，<code>ans</code>=目标段落下标（0=A）</td><td><code>cet4-202.json</code></td></tr>
+            <tr><th>仔细阅读·单选</th><td><code>careful</code></td><td>5（每篇）</td><td>2 / 题</td><td><code>options</code>=4 个选项原文（页面自动加 A/B/C/D），<code>ans</code>=0–3</td><td><code>cet4-02.json</code>（4 篇 × 5 题）</td></tr>
+            <tr><th>判断正误</th><td><code>tf</code></td><td>5</td><td>1 / 题</td><td><code>options</code> 固定 <code>["正确","错误"]</code>，<code>ans</code>=0 正确 / 1 错误</td><td><code>cet4-tf-201.json</code></td></tr>
+            <tr><th>简答</th><td><code>short</code></td><td>3</td><td>AI 100 分制</td><td><code>ans</code>=参考答案文本，<code>options:[]</code>，<code>score:0</code></td><td><code>cet4-342.json</code></td></tr>
+            <tr><th>摘要</th><td><code>summary</code></td><td>1</td><td>AI 100 分制</td><td>同上，参考答案写成一段合格的摘要</td><td><code>cet4-343.json</code></td></tr>
+            <tr><th>总结</th><td><code>conclude</code></td><td>1</td><td>AI 100 分制</td><td>同上，参考答案写成结论／启示</td><td><code>cet4-344.json</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>各题的硬性写法</h3>
+        <ul>
+          <li><strong>banked</strong>：<code>passage.words</code> 放 15 个备选词（不重复，原形或题干所需词形）；<code>passage.answers</code> 按空 1→10 的顺序放正确词；<code>quiz[i].q</code> 用 <code>___</code> 表示空；<code>quiz[i].ans</code> 必须让 <code>words[ans] === answers[i]</code>。</li>
+          <li><strong>matching</strong>：<code>passage.text</code> 以 <code>A. …</code>、<code>B. …</code> 分段（建议 10–12 段，段间空一行），<code>quiz</code> 10 条信息句，<code>ans</code> 指向所在段落的下标。</li>
+          <li><strong>careful</strong>：一份文件可含多篇（如 4 篇 × 5 题）。<code>options</code> 存四个选项全文，不要在文本里手写 “A.” 前缀；<code>ans</code> 为 0–3 的整数。</li>
+          <li><strong>tf</strong>：<code>options</code> 必须恰好是 <code>["正确","错误"]</code>，不要写成 True/False 或 T/F；题干以陈述句结尾，不要用问句。</li>
+          <li><strong>short / summary / conclude</strong>：<code>ans</code> 是参考答案（字符串），<code>score</code> 写 0；<code>explain</code> 写评分要点（要覆盖哪几点算合格）。</li>
+          <li><strong>多题型卷</strong>：一个文件里可以放不同 <code>type</code> 的 passages，登记时用 <code>types</code> 数组；调用方按 <code>type</code> 挑 passage，不要默认取 <code>passages[0]</code>。</li>
+        </ul>
+      </div>
+
+      <!-- ③ 入库规范 -->
+      <div class="doc" id="doc-rule">
+        <h3>1. 命名与唯一性</h3>
+        <ul>
+          <li>文件名：<code>&lt;难度&gt;-&lt;题型&gt;-&lt;三位序号&gt;.json</code>，如 <code>cet4-tf-201.json</code>；多题型卷用 <code>&lt;难度&gt;-&lt;编号&gt;.json</code>（如 <code>cet4-341.json</code>）。</li>
+          <li><code>meta.id</code> 必须等于文件名去扩展名；已删除的编号不复用，避免浏览器缓存串卷。</li>
+          <li>同一难度、同一题型成批提交（建议一次 5–10 套），避免风格雷同；同一批内主题不重复。</li>
+        </ul>
+
+        <h3>2. 内容底线</h3>
+        <ul>
+          <li><strong>版权</strong>：用自编文本，或公版／已获授权的材料；<strong>不得整段照搬受版权保护的真题原文</strong>。引用公版材料时在 <code>meta.note</code> 写明出处。</li>
+          <li><strong>篇幅</strong>：英文 200–350 词（判断正误 200+，仔细阅读 300 左右），3–5 段；中文难度 400–600 字。</li>
+          <li><strong>事实</strong>：数字、时间、人名前后一致（调查人数 × 百分比要能对上）；不使用真实可识别的个人隐私。</li>
+          <li><strong>敏感内容</strong>：不涉政治、暴力、歧视、医疗与投资建议；不写真实机构负面指控。</li>
+          <li><strong>解析</strong>：每题必须有中文 <code>explain</code>；客观题给出原文依据并说明干扰项为什么错，主观题给出评分要点。</li>
+        </ul>
+
+        <h3>3. 难度与题型适配</h3>
+        <ul>
+          <li>中文 9 个难度（HSK4/5/6、MHK 三级/四级、中考语文、高考语文、大学语文、行测·言语理解）<strong>不设 <code>banked</code>（选词填空）与 <code>matching</code>（段落匹配）</strong>，只写 <code>careful / tf / short / summary / conclude</code>。</li>
+          <li>题量目标：每个“难度 × 题型”格 <strong>≥ 20 套为最低可用</strong>（低于这个数抽题重复率明显偏高），基线 30 / 30 / 30 / 20 / 20 / 15 / 15（banked / matching / careful / tf / short / summary / conclude），加厚档见上方口径下拉。</li>
+          <li>先补“已有难度”（CET-4、CET-6、考研英语、HSK5）的空白格，再开新难度；批次划分见上方缺口清单的 P0 / P1 / P2。</li>
+        </ul>
+
+        <h3>4. 登记与发布</h3>
+        <ol>
+          <li>把新 JSON 放进 <code>app/AARTS-QB/data/</code>；</li>
+          <li>在 <code>data/index.json</code> 的 <code>items[]</code> 追加一条（<code>file / level / type 或 types / title / tags / count / source</code>，<code>count</code> 写小题总数）；</li>
+          <li>向 GitHub 仓库 <code>carfox163/creativelearner</code> 提 PR（或把 JSON 交给维护者代传）；</li>
+          <li>合并后 Netlify 约 1 分钟部署完成，本页 60 秒内自动统计到，缺口数字随之下降。</li>
+        </ol>
+
+        <h3>5. 交付前自检清单</h3>
+        <div class="chklist">
+          <div>JSON 能 <code>JSON.parse</code>，UTF-8 无 BOM</div>
+          <div><code>meta.id</code> 与文件名一致，全局唯一</div>
+          <div>已在 <code>index.json</code> 登记，<code>count</code> = 小题总数</div>
+          <div>题型与题数符合 ② 表基准</div>
+          <div>每题都有中文 <code>explain</code></div>
+          <div>客观题 <code>ans</code> 合法（tf 0/1，careful 0–3，banked/matching 不越界）</div>
+          <div>中文难度没有写 banked / matching</div>
+          <div>不含真题原文、不含敏感与隐私内容</div>
+          <div>已在组卷页实测能抽到新卷</div>
+        </div>
+      </div>
+
+      <!-- ④ 大模型提示词 -->
+      <div class="doc" id="doc-prompt">
+        <p>把下面这段直接交给任意大模型（改难度、题型、数量即可），产出就能拿去入库。前提是让它<strong>只输出 JSON</strong>，不要解释文字和代码围栏。</p>
+        <div class="copybar"><button class="btn primary" id="btnCopyPrompt">📋 复制提示词</button></div>
+        <pre class="code" id="promptBox"><code>你是 CreativeLearner 阅读题库的命题员。请严格按规范产出可直接入库的 JSON。
+
+【本次任务】难度：CET-4（cet4）｜题型：判断正误（tf）｜数量：5 套
+
+【每套的硬性要求】
+1. 一篇 220–300 词英文短文，3–5 段，段间空一行；题材贴近 CET-4：校园、科技、健康、环保、职场、城市生活，不要重复。
+2. 5 道判断正误题，options 固定 ["正确","错误"]，ans 用 0（正确）/ 1（错误），正确答案与错误答案大致各半。
+3. 每题配中文 explain：给出原文依据，并说明干扰点；不要写“见原文”这种空话。
+4. 题干必须是陈述句，且能仅凭文章判定真假，不依赖常识。
+5. 全文数字、时间、人名前后一致；不得使用真题原文，不得出现政治、暴力、歧视内容。
+
+【输出格式】只输出一个 JSON 数组，不要代码围栏、不要注释、不要解释性文字。每个元素形如：
+{"id":"cet4-tf-301","title":"英文标题（自编 · 中文主题）","tags":["标签1","标签2"],
+ "text":"正文……","quiz":[{"q":"题干……","ans":0,"explain":"中文解析……"}]}
+
+【换题型时】按 banked(10 题) / matching(10 题) / careful(5 题/篇) / short(3 题) / summary(1 题) / conclude(1 题) 调整题数；banked 需额外给 15 词词库与按空顺序的答案；主观题 ans 写参考答案文本、score 写 0。
+【禁止】输出讲解、总结、Markdown 代码围栏、多于要求的套数。</code></pre>
+        <div class="note">提示词产出的题稿建议先跑一遍校验（题数、ans 范围、explain 是否为空），再写文件与登记 index，避免把脏数据带上线。</div>
+      </div>
+
     </div>
   </section>
 </main>
@@ -474,6 +694,27 @@ function startTimer(){
 $("auto").addEventListener("change",startTimer);
 document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible"&&$("auto").checked) loadBank();
+});
+
+/* ================= 文档页签（接口 / 格式 / 规范 / 提示词） ================= */
+$("docTabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-doc]"); if(!b) return;
+  [...$("docTabs").children].forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("#docsCard .doc").forEach(d=>d.classList.toggle("on",d.id==="doc-"+b.dataset.doc));
+});
+$("btnCopyPrompt").addEventListener("click",async e=>{
+  const txt=$("promptBox").innerText;
+  const btn=e.currentTarget;
+  try{
+    await navigator.clipboard.writeText(txt);
+  }catch(err){
+    const ta=document.createElement("textarea");
+    ta.value=txt; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  const old=btn.textContent;
+  btn.textContent="✓ 已复制";
+  setTimeout(()=>btn.textContent=old,1600);
 });
 
 loadBank();
