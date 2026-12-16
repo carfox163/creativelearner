@@ -53,6 +53,23 @@
   .msg.err{color:var(--bad)}
   .foot{margin-top:30px;text-align:center;color:var(--sub);font-size:12px}
   .hidden{display:none}
+  .submit-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .form-card label{margin-top:10px}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:160px}
+  .form-actions{margin-top:14px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+  .decl{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.6}
+  .mine-item{background:#f8fbfc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .mine-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .mine-title{font-weight:800;color:var(--brand-d);flex:1;min-width:180px}
+  .mine-meta{font-size:12px;color:var(--sub)}
+  .mine-feedback{font-size:13px;color:var(--ink);margin-top:6px;white-space:pre-wrap}
+  .st{display:inline-flex;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px}
+  .st.pending{color:var(--accent);background:#fdf3e3}
+  .st.approved{color:var(--good);background:#e7f4ee}
+  .st.rejected{color:var(--bad);background:#fbeae8}
+  .st.reviewing{color:var(--brand);background:#e6f2f4}
 </style>
 </head>
 <body>
@@ -71,6 +88,48 @@
     <button type="button" data-cat="概念">概念</button>
   </div>
 
+  <div class="submit-bar">
+    <button type="button" class="btn btn-primary" id="submitBtn">✍️ 我要投稿</button>
+    <button type="button" class="btn btn-ghost" id="mineBtn">📋 我的投稿</button>
+  </div>
+
+  <div class="form-card hidden" id="submitForm">
+    <h3>投稿科研成果</h3>
+    <form id="paperForm">
+      <label for="fTitle">标题 *</label>
+      <input type="text" id="fTitle" maxlength="120" placeholder="文章标题">
+      <label for="fUrl">文章链接 *（https:// 开头，飞书文档 / 网盘链接）</label>
+      <input type="text" id="fUrl" maxlength="500" placeholder="https://…">
+      <label for="fSummary">摘要（可选）</label>
+      <textarea id="fSummary" maxlength="300" placeholder="一句话简介"></textarea>
+      <div class="row">
+        <div>
+          <label for="fCategory">分类</label>
+          <select id="fCategory">
+            <option value="论文">论文</option><option value="讲座">讲座</option>
+            <option value="讲义">讲义</option><option value="概念">概念</option>
+          </select>
+        </div>
+        <div><label for="fAuthor">署名</label><input type="text" id="fAuthor" maxlength="30" placeholder="展示昵称"></div>
+      </div>
+      <div class="row">
+        <div><label for="fOrg">单位（仅后台可见）</label><input type="text" id="fOrg" maxlength="60" placeholder="单位 / 学校（选填）"></div>
+        <div><label for="fContact">联系方式（邮箱 / 微信，仅后台可见）</label><input type="text" id="fContact" maxlength="60" placeholder="选填"></div>
+      </div>
+      <div class="decl">投稿即表示你确认内容为原创或已取得转载授权；文章仅代表作者观点，AI 辅助审核，不代表平台立场。</div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="formCancel">取消</button>
+        <button type="submit" class="btn btn-primary" id="formSave">提交投稿</button>
+      </div>
+      <div class="msg" id="formMsg"></div>
+    </form>
+  </div>
+
+  <div class="hidden" id="mineBox">
+    <h3 style="font-size:15px;font-weight:800;color:var(--brand-d);margin-bottom:10px">我的投稿</h3>
+    <div id="mineList"><div class="empty">加载中…</div></div>
+  </div>
+
   <div id="paperList"><div class="empty">加载中…</div></div>
 
   <div class="foot">CreativeLearner AI数字化语言研学空间 · 文章与评论仅代表作者观点<br>
@@ -78,6 +137,7 @@
   </div>
 </div>
 
+<script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
   var list=document.getElementById("paperList");
@@ -203,6 +263,112 @@
     b.classList.add("active");
     currentCat=b.dataset.cat;
     render();
+  });
+
+  // ---------- 在线投稿 / 我的投稿 ----------
+  var submitBtn=document.getElementById("submitBtn");
+  var mineBtn=document.getElementById("mineBtn");
+  var submitForm=document.getElementById("submitForm");
+  var paperForm=document.getElementById("paperForm");
+  var mineBox=document.getElementById("mineBox");
+  var mineList=document.getElementById("mineList");
+  var formMsg=document.getElementById("formMsg");
+  var fTitle=document.getElementById("fTitle"),fUrl=document.getElementById("fUrl"),
+      fSummary=document.getElementById("fSummary"),fCategory=document.getElementById("fCategory"),
+      fAuthor=document.getElementById("fAuthor"),fOrg=document.getElementById("fOrg"),fContact=document.getElementById("fContact");
+
+  function msg(cls,text){formMsg.className="msg "+cls;formMsg.textContent=text;}
+  async function getSession(){
+    if(!window.CLAuth) return null;
+    return await CLAuth.getSession();
+  }
+  function statusView(p){
+    if(p.status==="approved") return {cls:"approved",text:"已上线"};
+    if(p.status==="rejected") return {cls:"rejected",text:"已驳回"};
+    if(p.ai_status==="reviewing") return {cls:"reviewing",text:"AI 审核中"};
+    if(p.ai_status==="rejected") return {cls:"rejected",text:"AI 未通过"};
+    return {cls:"pending",text:"待人工复核"};
+  }
+
+  async function requireSession(){
+    var s=await getSession();
+    if(!s){ location.href="../00-账号登录/index.html"; return null; }
+    return s;
+  }
+
+  submitBtn.addEventListener("click",async function(){
+    var s=await requireSession(); if(!s) return;
+    if(!fAuthor.value.trim()){
+      var prof=await CLAuth.getProfile().catch(function(){return null;});
+      if(prof&&prof.nickname) fAuthor.value=prof.nickname;
+    }
+    submitForm.classList.remove("hidden");
+    mineBox.classList.add("hidden");
+    fTitle.focus();
+  });
+  document.getElementById("formCancel").addEventListener("click",function(){
+    submitForm.classList.add("hidden");msg("","");
+  });
+
+  paperForm.addEventListener("submit",async function(ev){
+    ev.preventDefault();
+    var s=await requireSession(); if(!s) return;
+    var title=fTitle.value.trim(),url=fUrl.value.trim();
+    if(!title){msg("err","请填写文章标题。");fTitle.focus();return;}
+    if(!url){msg("err","请填写文章链接。");fUrl.focus();return;}
+    msg("","提交中…");
+    try{
+      var res=await fetch("/api/papers-submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token},
+        body:JSON.stringify({
+          title:title,url:url,summary:fSummary.value.trim(),category:fCategory.value,
+          author_name:fAuthor.value.trim(),org:fOrg.value.trim(),contact:fContact.value.trim()
+        })
+      });
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"投稿失败");
+      msg("ok",data.message||"投稿已提交。");
+      paperForm.reset();
+      submitForm.classList.add("hidden");
+      loadMine();
+      mineBox.classList.remove("hidden");
+    }catch(err){msg("err","提交失败："+err.message);}
+  });
+
+  function renderMine(rows){
+    mineList.innerHTML="";
+    if(!rows.length){var e=document.createElement("div");e.className="empty";e.textContent="还没有投稿记录。";mineList.appendChild(e);return;}
+    rows.forEach(function(p){
+      var item=document.createElement("div");item.className="mine-item";
+      var head=document.createElement("div");head.className="mine-head";
+      var t=document.createElement("span");t.className="mine-title";t.textContent=esc(p.title);
+      var st=statusView(p);
+      var badge=document.createElement("span");badge.className="st "+st.cls;badge.textContent=st.text;
+      head.appendChild(t);head.appendChild(badge);item.appendChild(head);
+      var meta=document.createElement("div");meta.className="mine-meta";
+      meta.textContent=esc(p.category)+" · 投稿于 "+fmtTime(p.created_at);
+      if(p.ai_score!=null) meta.textContent+=" · AI 评分 "+p.ai_score;
+      item.appendChild(meta);
+      if(p.ai_feedback){var fb=document.createElement("div");fb.className="mine-feedback";fb.textContent="审核意见："+esc(p.ai_feedback);item.appendChild(fb);}
+      mineList.appendChild(item);
+    });
+  }
+
+  async function loadMine(){
+    var s=await getSession();
+    if(!s){mineList.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="请先登录后查看我的投稿。";mineList.appendChild(e);return;}
+    try{
+      var res=await fetch("/api/papers-submit",{headers:{Authorization:"Bearer "+s.access_token}});
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"加载失败");
+      renderMine(data.papers||[]);
+    }catch(err){mineList.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="加载失败："+err.message;mineList.appendChild(e);}
+  }
+  mineBtn.addEventListener("click",function(){
+    submitForm.classList.add("hidden");
+    mineBox.classList.remove("hidden");
+    loadMine();
   });
 
   async function load(){

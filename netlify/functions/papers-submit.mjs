@@ -1,0 +1,271 @@
+// =============================================================
+// 科研成果论文板块 · 在线投稿（serverless function）
+// 浏览器 → 本站 /api/papers-submit → Supabase（service_role key 只存 Netlify 环境变量）
+//
+// 鉴权：请求头 Authorization: Bearer <Supabase access_token>，服务端调 /auth/v1/user 验签；
+//   未登录 / 令牌失效一律 401。投稿人身份取自登录态，昵称兜底取 profiles。
+//
+// 接口：
+//   GET  : 返回本人（author_id = 当前用户）投稿列表，含审核状态与 AI 反馈；不返回他人稿件。
+//   POST : 投稿 → 写库 status='pending'、ai_status='reviewing' → 服务端调 AI 初审：
+//            通过 → ai_status='approved'，status 仍 pending（待人工复核）；
+//            驳回 → ai_status='rejected'，status='rejected'，ai_feedback 记理由。
+//          AI 不可用时不自动驳回，留待人工复核。
+// 人工复核由 papers-admin.mjs 持管理员口令处理（通过 → approved，驳回 → rejected）。
+// =============================================================
+
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY;
+
+const CATEGORIES = ["论文", "讲座", "讲义", "概念"];
+const DAILY_LIMIT = 3; // 每人每日投稿上限（风控防刷）
+
+const PROVIDERS = {
+  siliconflow: {
+    url: "https://api.siliconflow.cn/v1/chat/completions",
+    envKey: "SILICONFLOW_API_KEY",
+    defaultModel: "THUDM/GLM-4-9B-0414"
+  },
+  zhipu: {
+    url: "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    envKey: "ZHIPU_API_KEY",
+    defaultModel: "glm-4-plus"
+  },
+  volcengine: {
+    url: "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    envKey: "ARK_API_KEY",
+    defaultModel: "doubao-seed-2-1-lite-260915"
+  }
+};
+
+function json(status, obj) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8" }
+  });
+}
+function sbHeaders(extra) {
+  return {
+    "Content-Type": "application/json",
+    apikey: SUPABASE_KEY,
+    Authorization: "Bearer " + SUPABASE_KEY,
+    Prefer: "return=representation",
+    ...(extra || {})
+  };
+}
+function clean(s, max) {
+  return String(s == null ? "" : s).trim().slice(0, max);
+}
+function normUrl(u) {
+  try {
+    const x = new URL(u);
+    return (x.protocol + "//" + x.host.toLowerCase() + x.pathname.replace(/\/+$/, "")).toLowerCase();
+  } catch (e) {
+    return String(u || "").trim();
+  }
+}
+
+// ---------- 登录态校验：返回 { ok, user, profile, error, status } ----------
+async function authenticate(req) {
+  const h = req.headers.get("Authorization") || "";
+  const m = h.match(/^Bearer\s+(.+)$/i);
+  if (!m) return { ok: false, status: 401, error: "请先登录后再投稿" };
+  const token = m[1].trim();
+  let authUp;
+  try {
+    authUp = await fetch(SUPABASE_URL + "/auth/v1/user", {
+      headers: { Authorization: "Bearer " + token, apikey: SUPABASE_KEY }
+    });
+  } catch (e) {
+    return { ok: false, status: 502, error: "登录校验失败：" + e.message };
+  }
+  if (!authUp.ok) return { ok: false, status: 401, error: "登录状态已失效，请重新登录" };
+  const user = await authUp.json().catch(() => ({}));
+  if (!user || !user.id) return { ok: false, status: 401, error: "登录状态已失效，请重新登录" };
+
+  // 取档案（昵称 / 封禁状态）
+  let profile = null;
+  const profUp = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + user.id +
+    "&select=nickname,role,banned,banned_reason", { headers: sbHeaders() });
+  if (profUp.ok) {
+    const rows = await profUp.json().catch(() => []);
+    if (Array.isArray(rows) && rows[0]) profile = rows[0];
+  }
+  if (profile && profile.banned) {
+    return { ok: false, status: 403, error: "该账号已被禁用，无法投稿" };
+  }
+  return { ok: true, user, profile };
+}
+
+// ---------- AI 初审：返回 { pass, score, reason }；不可用时返回 null 转人工 ----------
+async function aiReview({ title, url, summary, category }) {
+  const name = process.env.AI_PROVIDER || "siliconflow";
+  const prov = PROVIDERS[name] || PROVIDERS.siliconflow;
+  const key = process.env[prov.envKey];
+  if (!key) return null;
+
+  const system = [
+    "你是外语教育网站的稿件审核编辑。只审核投稿是否适合收录到「AI 赋能语言教育 / 外语教学 / 学习方法 / 讲座讲义 / 学习心得」栏目。",
+    "判定标准：主题相关、内容非广告与违规、非纯链接导航、表述基本完整。",
+    "严格输出 JSON：{\"pass\": true|false, \"score\": 0到100的数字, \"reason\": \"不超过80字的中文理由\"}。",
+    "跑题、广告、违规、内容空洞或纯引流链接判 pass=false。"
+  ].join(" ");
+
+  let upstream;
+  try {
+    upstream = await fetch(prov.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+      body: JSON.stringify({
+        model: prov.defaultModel,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: JSON.stringify({ title, url, summary, category }) }
+        ],
+        temperature: 0.2,
+        max_tokens: 300,
+        response_format: { type: "json_object" }
+      })
+    });
+  } catch (e) {
+    return null;
+  }
+  if (!upstream.ok) return null;
+  const data = await upstream.json().catch(() => ({}));
+  const content = data.choices && data.choices[0] && data.choices[0].message
+    ? data.choices[0].message.content : "";
+  if (!content) return null;
+  try {
+    const j = JSON.parse(content);
+    return {
+      pass: !!j.pass,
+      score: Math.max(0, Math.min(100, Number(j.score) || 0)),
+      reason: clean(j.reason, 200)
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+export default async (req) => {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
+  }
+
+  const auth = await authenticate(req);
+  if (!auth.ok) return json(auth.status, { error: auth.error });
+  const { user, profile } = auth;
+
+  // ---------- GET：本人投稿列表 ----------
+  if (req.method === "GET") {
+    const up = await fetch(
+      SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id +
+      "&select=id,title,url,summary,category,status,ai_status,ai_score,ai_feedback,author_name,org,contact,sort,created_at,reviewed_at" +
+      "&order=created_at.desc",
+      { headers: sbHeaders() }
+    );
+    if (!up.ok) {
+      const data = await up.json().catch(() => ({}));
+      return json(up.status, { error: "读取投稿失败", detail: data });
+    }
+    const papers = await up.json().catch(() => []);
+    return json(200, { papers, me: { id: user.id, nickname: (profile && profile.nickname) || "" } });
+  }
+
+  // ---------- POST：投稿 ----------
+  if (req.method !== "POST") return json(405, { error: "仅支持 GET / POST 请求" });
+
+  let body = {};
+  try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
+
+  const title = clean(body.title, 120);
+  const url = clean(body.url, 500);
+  const summary = clean(body.summary, 300);
+  const category = CATEGORIES.includes(body.category) ? body.category : "论文";
+  const org = clean(body.org, 60);
+  const contact = clean(body.contact, 60);
+  const authorName = clean(body.author_name, 30) || (profile && profile.nickname) || "匿名作者";
+
+  if (!title) return json(400, { error: "请填写文章标题" });
+  if (!url) return json(400, { error: "请填写文章链接" });
+  if (!/^https:\/\//i.test(url)) return json(400, { error: "链接需以 https:// 开头" });
+  let parsedUrl;
+  try { parsedUrl = new URL(url); } catch (e) { return json(400, { error: "链接格式不正确" }); }
+  if (!parsedUrl.hostname) return json(400, { error: "链接格式不正确" });
+
+  // 查重：同标题或同链接，且未被驳回
+  const norm = normUrl(url);
+  const dupUp = await fetch(
+    SUPABASE_URL + "/rest/v1/papers?select=id,title,url,status",
+    { headers: sbHeaders() }
+  );
+  if (dupUp.ok) {
+    const rows = await dupUp.json().catch(() => []);
+    const dup = (Array.isArray(rows) ? rows : []).find((p) =>
+      p.status !== "rejected" &&
+      (normUrl(p.url) === norm || clean(p.title, 120).replace(/\s+/g, "") === title.replace(/\s+/g, ""))
+    );
+    if (dup) return json(409, { error: "该文章或链接已收录，请勿重复投稿" });
+  }
+
+  // 风控：当日投稿上限
+  const since = encodeURIComponent(new Date(Date.now() - 24 * 3600 * 1000).toISOString());
+  const dayUp = await fetch(
+    SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id + "&created_at=gte." + since + "&select=id",
+    { headers: sbHeaders() }
+  );
+  if (dayUp.ok) {
+    const today = await dayUp.json().catch(() => []);
+    if (Array.isArray(today) && today.length >= DAILY_LIMIT) {
+      return json(429, { error: "今日投稿已达上限（" + DAILY_LIMIT + " 篇），请明天再投" });
+    }
+  }
+
+  // 写库：待人工复核
+  const record = {
+    title, url, summary, category, org, contact,
+    author_id: user.id,
+    author_name: authorName,
+    status: "pending",
+    ai_status: "reviewing",
+    sort: 0
+  };
+  const insertUp = await fetch(SUPABASE_URL + "/rest/v1/papers", {
+    method: "POST",
+    headers: sbHeaders(),
+    body: JSON.stringify(record)
+  });
+  if (!insertUp.ok) {
+    const data = await insertUp.json().catch(() => ({}));
+    return json(insertUp.status, { error: "投稿失败", detail: data });
+  }
+  const inserted = await insertUp.json().catch(() => []);
+  const row = Array.isArray(inserted) ? inserted[0] : inserted;
+  if (!row || !row.id) return json(500, { error: "投稿失败：未取得条目编号" });
+
+  // AI 初审（不可用则留待人工复核）
+  const review = await aiReview({ title, url, summary, category });
+  let patch;
+  if (review) {
+    if (review.pass) {
+      patch = { ai_status: "approved", ai_score: review.score, ai_feedback: review.reason, status: "pending" };
+    } else {
+      patch = { ai_status: "rejected", ai_score: review.score, ai_feedback: review.reason, status: "rejected" };
+    }
+  } else {
+    patch = { ai_status: "reviewing", ai_feedback: "AI 初审暂不可用，转人工复核" };
+  }
+  await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + row.id, {
+    method: "PATCH",
+    headers: sbHeaders(),
+    body: JSON.stringify(patch)
+  });
+
+  return json(200, {
+    ok: true,
+    message: review
+      ? (review.pass ? "AI 初审通过，已提交人工复核。" : "AI 初审未通过：" + review.reason)
+      : "已提交，转人工复核。",
+    paper: { id: row.id, status: patch.status, ai_status: patch.ai_status, ai_feedback: patch.ai_feedback }
+  });
+};

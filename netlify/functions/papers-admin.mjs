@@ -1,4 +1,4 @@
-// 教研成果论文板块 · 管理员端（serverless function）
+// 科研成果论文板块 · 管理员端（serverless function）
 // 浏览器 → 本站 /api/papers-admin → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
 // 鉴权：请求头 x-admin-pass 与环境变量 ADMIN_PASS 比对，不通过一律 401。
 //   GET    : 列出全部论文（含待上架 / 已下架）+ 全部评论（含待审 / 已公开 / 已驳回）
@@ -54,7 +54,7 @@ export default async (req) => {
     try {
       papersUp = await fetch(
         SUPABASE_URL +
-          "/rest/v1/papers?select=id,title,url,summary,category,sort,status,created_at,updated_at" +
+          "/rest/v1/papers?select=id,title,url,summary,category,sort,status,author_id,author_name,org,contact,ai_status,ai_score,ai_feedback,reviewer,reviewed_at,created_at,updated_at" +
           "&order=sort.asc,id.asc",
         { headers: supabaseHeaders() }
       );
@@ -124,6 +124,30 @@ export default async (req) => {
         return json(upstream.status, { error: "操作失败", detail: data });
       }
       return json(200, { ok: true, message: action === "comment-approve" ? "已通过并公开" : "已驳回" });
+    }
+
+    // ---- 条目：人工复核（通过上线 / 驳回） ----
+    if (["paper-approve", "paper-reject"].includes(action)) {
+      const id = Number(body.id);
+      if (!id) return json(400, { error: "缺少条目标识" });
+      const approved = action === "paper-approve";
+      const feedback = clean(body.feedback, 300);
+      const patch = {
+        status: approved ? "approved" : "rejected",
+        reviewer: "admin",
+        reviewed_at: new Date().toISOString()
+      };
+      if (feedback) patch.ai_feedback = feedback;
+      const upstream = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id, {
+        method: "PATCH",
+        headers: supabaseHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify(patch)
+      });
+      if (!upstream.ok) {
+        const data = await upstream.json().catch(() => ({}));
+        return json(upstream.status, { error: "复核失败", detail: data });
+      }
+      return json(200, { ok: true, message: approved ? "已通过并公开" : "已驳回" });
     }
 
     // ---- 条目：新增 ----

@@ -1,4 +1,4 @@
-// 教研成果论文板块 · 公开端（serverless function）
+// 科研成果论文板块 · 公开端（serverless function）
 // 浏览器 → 本站 /api/papers-public → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
 //   GET  : 返回已公开（status=approved）的论文条目，按 sort、id 升序；并附带每篇已公开评论
 //   POST : 访客对某篇论文提交评论，强制写入 status = pending（先审核后公开）

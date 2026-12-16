@@ -191,6 +191,7 @@
   logoutBtn.addEventListener("click",function(){clearPass();adminPass.value="";showGate();});
 
   // ---------- 论文条目渲染 ----------
+  var AI_STATUS={reviewing:"AI 审核中",approved:"AI 初审通过",rejected:"AI 初审驳回"};
   function renderPapers(papers){
     paperList.innerHTML="";
     if(!papers.length){var e=document.createElement("div");e.className="empty";e.textContent="暂无论文条目。";paperList.appendChild(e);return;}
@@ -205,7 +206,30 @@
       var url=document.createElement("div");url.className="item-url";url.textContent=esc(p.url);
       item.appendChild(url);
       if(p.summary){var sm=document.createElement("div");sm.className="item-summary";sm.textContent=esc(p.summary);item.appendChild(sm);}
-      var meta=document.createElement("div");meta.className="meta";meta.textContent="排序 "+(p.sort||0)+" · 录入 "+fmtTime(p.created_at);
+
+      // 投稿人信息（仅后台可见）
+      if(p.author_id||p.author_name){
+        var who=document.createElement("div");who.className="meta";
+        var whoLine="投稿人："+esc(p.author_name||"匿名");
+        if(p.org) whoLine+=" · 单位："+esc(p.org);
+        if(p.contact) whoLine+=" · 联系方式："+esc(p.contact);
+        who.textContent=whoLine;
+        item.appendChild(who);
+      }
+      // AI 初审结论
+      if(p.ai_status){
+        var ai=document.createElement("div");ai.className="meta";
+        var aiLine="AI："+(AI_STATUS[p.ai_status]||p.ai_status);
+        if(p.ai_score!=null) aiLine+="（评分 "+p.ai_score+"）";
+        ai.textContent=aiLine;
+        item.appendChild(ai);
+        if(p.ai_feedback){var fb=document.createElement("div");fb.className="item-summary";fb.textContent="审核意见："+esc(p.ai_feedback);item.appendChild(fb);}
+      }
+
+      var meta=document.createElement("div");meta.className="meta";
+      var metaLine="排序 "+(p.sort||0)+" · 录入 "+fmtTime(p.created_at);
+      if(p.reviewer) metaLine+=" · 复核人 "+esc(p.reviewer)+" "+fmtTime(p.reviewed_at);
+      meta.textContent=metaLine;
       item.appendChild(meta);
 
       var ops=document.createElement("div");ops.className="item-ops";
@@ -213,6 +237,18 @@
       var del=document.createElement("button");del.className="btn btn-delete";del.type="button";del.textContent="删除";
       var toggle=document.createElement("button");toggle.className="btn btn-ghost";toggle.type="button";
       toggle.textContent=p.status==="approved"?"下架":"上架";
+
+      // 人工复核：待复核条目显示 通过 / 驳回
+      if(p.status==="pending"){
+        var ap=document.createElement("button");ap.className="btn btn-approve";ap.type="button";ap.textContent="✓ 通过上线";
+        var rj=document.createElement("button");rj.className="btn btn-reject";rj.type="button";rj.textContent="✕ 驳回";
+        ops.appendChild(ap);ops.appendChild(rj);
+        ap.addEventListener("click",function(){mutate({action:"paper-approve",id:p.id},"已通过并公开");});
+        rj.addEventListener("click",function(){
+          var reason=prompt("驳回理由（可留空）：","");
+          mutate({action:"paper-reject",id:p.id,feedback:reason||""},"已驳回");
+        });
+      }
       ops.appendChild(edit);ops.appendChild(toggle);ops.appendChild(del);
       item.appendChild(ops);
 
