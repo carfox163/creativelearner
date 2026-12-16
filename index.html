@@ -137,13 +137,17 @@
         </div>
         <a class="enter" id="trainEnter" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">进入听力训练</a>
       </div>
-      <a class="card product" href="app/QB/index.html" target="_blank" rel="noopener noreferrer" style="--c:#2b8a6f">
+      <div class="card product" style="--c:#2b8a6f">
         <span class="badge">📚 题库版</span>
         <div class="icon">📚</div>
         <h3>题库精练 · 后台现成题库（QB）</h3>
         <p>文章、题目、答案与解析来自后台现成题库，不在现场生成；复盘词汇、长难句、逐段对照与主观题批阅由 AI 生成，朗读用本地语音。阅读题库已开放，听力题库陆续上线。</p>
-        <span class="enter">进入题库精练</span>
-      </a>
+        <div class="tabs" role="tablist" aria-label="选择题库板块">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-href="app/AARTS-QB/index.html" data-enter="进入阅读题库">📖 阅读题库</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-href="app/AALTS-QB/index.html" data-enter="进入听力题库">🎧 听力题库</button>
+        </div>
+        <a class="enter" id="qbEnter" href="app/AARTS-QB/index.html" target="_blank" rel="noopener noreferrer">进入阅读题库</a>
+      </div>
       <a class="card product" id="ttsStudioLink" href="#tts-studio" data-tts-console="1" style="--c:#7a5af8">
         <span class="badge">🎙</span>
         <div class="icon">🎙️</div>
@@ -364,7 +368,7 @@
 </div>
 
 <div class="foot">
-  Creative<a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">Learner</a> AI数字化语言研学空间 <span class="ver">v1.59</span><br>
+  Creative<a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">Learner</a> AI数字化语言研学空间 <span class="ver">v1.60</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
@@ -432,19 +436,20 @@
   }
   if(window.CLAuth){ CLAuth.onChange(refreshAcc); refreshAcc(); }
 
-  // 合并训练卡片：听力 / 阅读 选项卡切换
-  var trainTabs=document.querySelectorAll(".tabs .tab");
-  var trainEnter=document.getElementById("trainEnter");
-  if(trainTabs.length && trainEnter){
-    trainTabs.forEach(function(btn){
+  // 合并卡片：AI 训练（听力/阅读）与 QB 题库（阅读/听力）选项卡切换，各自入口联动
+  document.querySelectorAll(".tabs").forEach(function(box){
+    var tabs=box.querySelectorAll(".tab");
+    var enter=box.closest(".card") && box.closest(".card").querySelector(".enter");
+    if(!enter) return;
+    tabs.forEach(function(btn){
       btn.addEventListener("click",function(){
-        trainTabs.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-selected","false");});
+        tabs.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-selected","false");});
         btn.classList.add("active");btn.setAttribute("aria-selected","true");
-        trainEnter.href=btn.getAttribute("data-href");
-        trainEnter.textContent=btn.getAttribute("data-enter");
+        enter.href=btn.getAttribute("data-href");
+        enter.textContent=btn.getAttribute("data-enter");
       });
     });
-  }
+  });
 
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
