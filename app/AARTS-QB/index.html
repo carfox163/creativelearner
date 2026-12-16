@@ -496,8 +496,12 @@ async function startFromBank(){
       return;
     }
     applyPaper(built, sel.lv);
-    if(built.skipped.length) setBankStatus("已抽题；「"+built.skipped.join("、")+"」题库尚未接入或篇数不足，本次按已有题目出卷。","info");
-    else setBankStatus("");
+    const planned=sel.types.reduce((n,t)=>n+typeCfg[t].pages*typeCfg[t].pp,0);
+    const short=planned>built.quiz.length;
+    const msgs=[];
+    if(built.skipped.length) msgs.push("「"+built.skipped.join("、")+"」题库尚未接入或篇数不足，本次按已有题目出卷");
+    if(short) msgs.push("题库该题型篇内题量少于设定，实际出 "+built.quiz.length+" 小题");
+    setBankStatus(msgs.length?"已抽题："+msgs.join("；")+"。":"",msgs.length?"info":"");
   }catch(e){
     setSettingsLocked(false);
     setBankStatus("题目载入失败："+(e.message||e),"err");
