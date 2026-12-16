@@ -94,8 +94,8 @@
   .lib-card .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
   .lib-card .tags span{font-size:11px;background:#eef6f7;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
   .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#f3f9fa}
-  .qtype-item.cet{background:#eef6f7;border-color:#c7e3e8}
-  .qtype-item.extra{background:#fff7ef;border-color:#f0d9b8}
+  .qtype-item.objective{background:#eef6f7;border-color:#c7e3e8}
+  .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item .qt-lbl{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
   .qtype-item .qt-name{font-size:13px}
   .qtype-item input[type=checkbox]{margin:0}
@@ -241,13 +241,13 @@ function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).fo
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
-  banked:{label:"词汇理解·选词填空",desc:"短文挖空，15 个备选词选词补全",kind:"objective",score:0.5,group:"cet",pp:10},
-  matching:{label:"长篇阅读·段落匹配",desc:"题干信息匹配原文段落",kind:"objective",score:1,group:"cet",pp:10},
-  careful:{label:"仔细阅读·单选",desc:"四选一，深度理解细节/主旨/推理",kind:"objective",score:2,group:"cet",pp:5},
-  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective",score:1,group:"extra",pp:5,ppRange:true},
-  short:{label:"简答",desc:"按要点分题作答，AI 批阅",kind:"subjective",score:0,group:"extra",pp:3,ppRange:true},
-  summary:{label:"摘要",desc:"概括段落与文章要点，写成摘要（一篇一题）",kind:"subjective",score:0,group:"extra",one:true,pp:1},
-  conclude:{label:"总结",desc:"归纳全文结论、收获与启示，写成总结（一篇一题）",kind:"subjective",score:0,group:"extra",one:true,pp:1}
+  banked:{label:"词汇理解·选词填空",desc:"短文挖空，15 个备选词选词补全",kind:"objective",score:0.5,pp:10},
+  matching:{label:"长篇阅读·段落匹配",desc:"题干信息匹配原文段落",kind:"objective",score:1,pp:10},
+  careful:{label:"仔细阅读·单选",desc:"四选一，深度理解细节/主旨/推理",kind:"objective",score:2,pp:5},
+  tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective",score:1,pp:5,ppRange:true},
+  short:{label:"简答",desc:"按要点分题作答，AI 批阅",kind:"subjective",score:0,pp:3,ppRange:true},
+  summary:{label:"摘要",desc:"概括段落与文章要点，写成摘要（一篇一题）",kind:"subjective",score:0,one:true,pp:1},
+  conclude:{label:"总结",desc:"归纳全文结论、收获与启示，写成总结（一篇一题）",kind:"subjective",score:0,one:true,pp:1}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
@@ -400,12 +400,12 @@ function renderBankPanel(){
   renderTypeBar();
   refreshBankHint();
 }
-const GROUPS=[["cet","真题题型"],["extra","其他题型"]];
+const GROUPS=[["objective","客观题（选择题）"],["subjective","主观题（AI 批阅）"]];
 function renderTypeBar(){
   const bar=$("bankTypeBar");
   let html="";
   GROUPS.forEach(([g,title])=>{
-    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].group===g);
+    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind===g);
     const items=types.map(t=>{
       const meta=QTYPE_META[t]; const c=ensureCfg(t);
       const off=c.on?"":"disabled";

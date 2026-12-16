@@ -89,8 +89,8 @@
   .lib-card .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
   .lib-card .tags span{font-size:11px;background:#eef6f7;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
   .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#f3f9fa;cursor:pointer}
-  .qtype-item.cet{background:#eef6f7;border-color:#c7e3e8}
-  .qtype-item.extra{background:#fff7ef;border-color:#f0d9b8}
+  .qtype-item.objective{background:#eef6f7;border-color:#c7e3e8}
+  .qtype-item.subjective{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item .qt-name{font-size:13px}
   .qtype-item input[type=checkbox]{margin:0}
   .qt-group{margin:6px 0}
@@ -210,16 +210,16 @@ function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).fo
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
-  sdialog:{label:"短对话",kind:"objective",score:1,group:"cet"},
-  ldialog:{label:"长对话",kind:"objective",score:1,group:"cet"},
-  single:{label:"单选题",kind:"objective",score:1,group:"cet"},
-  match:{label:"匹配题",kind:"objective",score:1,group:"cet"},
-  tf:{label:"判断正误",kind:"objective",score:1,group:"cet"},
-  dictation:{label:"听写",kind:"subjective",score:0,group:"extra"},
-  summary:{label:"摘要",kind:"subjective",score:0,group:"extra"},
-  translation:{label:"翻译",kind:"subjective",score:0,group:"extra"},
-  retelling:{label:"复述",kind:"subjective",score:0,group:"extra"},
-  short:{label:"问答题",kind:"subjective",score:0,group:"extra"}
+  sdialog:{label:"短对话",kind:"objective",score:1},
+  ldialog:{label:"长对话",kind:"objective",score:1},
+  single:{label:"单选题",kind:"objective",score:1},
+  match:{label:"匹配题",kind:"objective",score:1},
+  tf:{label:"判断正误",kind:"objective",score:1},
+  dictation:{label:"听写",kind:"subjective",score:0},
+  summary:{label:"摘要",kind:"subjective",score:0},
+  translation:{label:"翻译",kind:"subjective",score:0},
+  retelling:{label:"复述",kind:"subjective",score:0},
+  short:{label:"问答题",kind:"subjective",score:0}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
@@ -380,12 +380,12 @@ function renderBankPanel(){
   renderTypeBar();
   refreshBankHint();
 }
-const GROUPS=[["cet","真题题型"],["extra","其他题型"]];
+const GROUPS=[["objective","客观题（选择题）"],["subjective","主观题（AI 批阅）"]];
 function renderTypeBar(){
   const bar=$("bankTypeBar");
   let html="";
   GROUPS.forEach(([g,title])=>{
-    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].group===g);
+    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind===g);
     if(!types.length) return;
     const items=types.map(t=>{
       const meta=QTYPE_META[t]; const c=ensureCfg(t);
