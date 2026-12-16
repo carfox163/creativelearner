@@ -12,9 +12,13 @@
 -- 1. 档案表（关联 Supabase Auth 用户）
 create table if not exists public.profiles (
   id            uuid primary key references auth.users(id) on delete cascade,
-  student_no    text unique not null,          -- 学号（登录标识）
-  nickname      text not null,                  -- 昵称
+  student_no    text unique not null,          -- 账号标识（学号/工号/手机号/邮箱）
+  real_name     text not null default '',      -- 实名（必填展示）
+  nickname      text,                          -- 昵称（可选称呼，留空显示实名）
   class_name    text,                           -- 班级（可选）
+  phone         text not null default '',      -- 手机（必填）
+  email         text not null default '',      -- 邮箱（必填）
+  qq            text not null default '',      -- QQ（选填）
   role          text not null default 'student' check (role in ('student','admin')),
   created_at    timestamptz not null default now(),
   last_login_at timestamptz
@@ -83,12 +87,16 @@ language plpgsql
 security definer set search_path = public
 as $$
 begin
-  insert into public.profiles (id, student_no, nickname, class_name, role)
+  insert into public.profiles (id, student_no, real_name, nickname, class_name, phone, email, qq, role)
   values (
     new.id,
     coalesce(new.raw_user_meta_data->>'student_no', split_part(new.email, '@', 1)),
-    coalesce(nullif(new.raw_user_meta_data->>'nickname', ''), '同学'),
+    coalesce(new.raw_user_meta_data->>'real_name', ''),
+    nullif(new.raw_user_meta_data->>'nickname', ''),
     new.raw_user_meta_data->>'class_name',
+    coalesce(new.raw_user_meta_data->>'phone', ''),
+    coalesce(new.raw_user_meta_data->>'email', ''),
+    coalesce(new.raw_user_meta_data->>'qq', ''),
     'student'
   );
   return new;
@@ -161,4 +169,10 @@ alter table public.admins enable row level security;
 
 grant select, insert, update, delete on public.admins to service_role;
 create index if not exists idx_profiles_class on public.profiles(class_name);
+
+-- 手机 / 邮箱部分唯一索引（空串不查重）
+create unique index if not exists idx_profiles_phone_unique
+  on public.profiles (lower(phone)) where phone <> '';
+create unique index if not exists idx_profiles_email_unique
+  on public.profiles (lower(email)) where email <> '';
 

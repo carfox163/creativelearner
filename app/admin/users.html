@@ -37,7 +37,7 @@
   .msg.ok{color:var(--good)}
   .msg.err{color:var(--bad)}
   .table-scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:1080px}
   th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
   th{color:var(--sub);font-size:12px;font-weight:700}
   td .sub{color:var(--sub);font-size:12px}
@@ -87,7 +87,7 @@
   <section id="panel" class="hidden">
     <div class="card">
       <div class="toolbar">
-        <input type="text" id="searchBox" placeholder="搜学号 / 昵称 / 班级">
+        <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 昵称 / 手机 / 邮箱 / QQ / 班级">
         <select id="classFilter"><option value="">全部班级</option></select>
         <span class="spacer"></span>
         <button class="btn btn-ghost" type="button" id="exportListBtn">导出名单 CSV</button>
@@ -97,11 +97,12 @@
         <table>
           <thead>
             <tr>
-              <th>学号</th><th>昵称</th><th>班级</th><th>身份</th><th>状态</th>
+              <th>账号</th><th>实名</th><th>昵称</th><th>手机</th><th>邮箱</th><th>QQ</th>
+              <th>班级</th><th>身份</th><th>状态</th>
               <th>练习条数</th><th>平均</th><th>最近登录</th><th>操作</th>
             </tr>
           </thead>
-          <tbody id="studentBody"><tr><td colspan="9" class="empty">加载中…</td></tr></tbody>
+          <tbody id="studentBody"><tr><td colspan="13" class="empty">加载中…</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -209,7 +210,7 @@
   function renderStudents(){
     var body = document.getElementById("studentBody");
     body.innerHTML = "";
-    if(!students.length){ body.innerHTML = '<tr><td colspan="9" class="empty">暂无学生。</td></tr>'; return; }
+    if(!students.length){ body.innerHTML = '<tr><td colspan="13" class="empty">暂无学生。</td></tr>'; return; }
     students.forEach(function(s){
       var tr = document.createElement("tr");
       var banBadge = s.banned ? '<span class="badge ban">禁用</span>' : '<span class="badge ok">正常</span>';
@@ -236,9 +237,14 @@
       dl.addEventListener("click", function(){ delStudent(s); });
       ops.appendChild(dl);
 
+      var name = s.nickname || s.real_name || s.student_no || "未命名";
       tr.innerHTML =
         "<td>"+esc(s.student_no)+"</td>"+
-        "<td>"+esc(s.nickname)+"</td>"+
+        "<td>"+esc(s.real_name||"未填写")+"</td>"+
+        "<td>"+esc(name)+"</td>"+
+        "<td>"+esc(s.phone||"未填写")+"</td>"+
+        "<td>"+esc(s.email||"未填写")+"</td>"+
+        "<td>"+esc(s.qq||"未填写")+"</td>"+
         "<td>"+esc(s.class_name||"未填写")+"</td>"+
         "<td>"+roleBadge+"</td>"+
         "<td>"+banBadge+"</td>"+
@@ -273,7 +279,7 @@
   // ---------- 明细 ----------
   async function openRecords(s){
     var list = document.getElementById("recList");
-    document.getElementById("recTitle").textContent = "练习明细 · " + s.nickname + "（" + s.student_no + "）";
+    document.getElementById("recTitle").textContent = "练习明细 · " + (s.nickname || s.real_name || s.student_no) + "（" + s.student_no + "）";
     list.innerHTML = '<div class="empty">加载中…</div>';
     document.getElementById("recModal").classList.remove("hidden");
     var res = await api("records", { query:"id="+encodeURIComponent(s.id) });
@@ -331,7 +337,8 @@
   }
 
   async function resetPwd(s){
-    var pwd = prompt("为 "+s.nickname+" 设置新密码（至少 6 位）：","");
+    var name = s.nickname || s.real_name || s.student_no;
+    var pwd = prompt("为 "+name+" 设置新密码（至少 6 位）：","");
     if(pwd===null) return;
     if(pwd.length<6){ alert("密码至少 6 位"); return; }
     var r = await postStudent("reset-password", s.id, { password:pwd });
@@ -339,7 +346,8 @@
   }
 
   async function delStudent(s){
-    if(!confirm("确认删除学生 "+s.nickname+"（"+s.student_no+"）？\n其档案与全部练习记录将一并清除，此操作不可恢复。")) return;
+    var name = s.nickname || s.real_name || s.student_no;
+    if(!confirm("确认删除学生 "+name+"（"+s.student_no+"）？\n其档案与全部练习记录将一并清除，此操作不可恢复。")) return;
     var r = await postStudent("delete", s.id);
     if(r){ alert(r.message||"已删除"); loadStudents(); }
   }
@@ -469,11 +477,11 @@
     var rows = students.filter(function(s){
       if(cls && s.class_name!==cls) return false;
       if(!q) return true;
-      return [s.student_no,s.nickname,s.class_name].some(function(f){ return String(f||"").toLowerCase().includes(q); });
+      return [s.student_no,s.real_name,s.nickname,s.phone,s.email,s.qq,s.class_name].some(function(f){ return String(f||"").toLowerCase().includes(q); });
     });
     var body = document.getElementById("studentBody");
     body.innerHTML="";
-    if(!rows.length){ body.innerHTML='<tr><td colspan="9" class="empty">无匹配学生。</td></tr>'; return; }
+    if(!rows.length){ body.innerHTML='<tr><td colspan="13" class="empty">无匹配学生。</td></tr>'; return; }
     // 临时复用渲染：直接按 rows 重绘
     var backup = students; students = rows; renderStudents(); students = backup;
   });

@@ -583,25 +583,24 @@ function openAuthModal(mode){
   function paintBody(){
     const isUp = at==='up';
     $('#atBody').innerHTML=`
-      <label class="fld" style="margin-bottom:10px">学号 / 工号<input id="atNo" placeholder="如：2024001" value="${esc((AUTH.profile&&AUTH.profile.student_no)||'')}"></label>
+      <label class="fld" style="margin-bottom:10px">账号<input id="atNo" placeholder="学号 / 工号 / 手机号 / 邮箱" value="${esc((AUTH.profile&&AUTH.profile.student_no)||'')}"></label>
       ${isUp?`<label class="fld" style="margin-bottom:10px">昵称 / 姓名<input id="atNick" placeholder="显示名称"></label>`:''}
       <label class="fld" style="margin-bottom:10px">密码<input id="atPwd" type="password" placeholder="${isUp?'至少 6 位':'你的登录密码'}"></label>
-      <div class="row"><button class="btn primary" id="atGo">${isUp?'注册并登录':'登录'}</button></div>
+      <div class="row"><button class="btn primary" id="atGo">${isUp?'去注册账号':'登录'}</button></div>
       ${isUp?'':'<p class="hint" style="margin-top:8px">教师登录后可直接找回自己创建的班级；学生登录后自动填入学号姓名。</p>'}`;
     $('#atGo').onclick=async()=>{
       const no=$('#atNo').value.trim(), pwd=$('#atPwd').value;
       $('#atErr').textContent='';
       if(!window.CLAuth){ $('#atErr').textContent='账号服务不可用，请检查网络'; return; }
-      if(!no||!pwd){ $('#atErr').textContent='请填写学号与密码'; return; }
+      if(isUp){
+        // 完整注册（实名 / 手机 / 邮箱必填）统一到主账号注册页，避免两套表单
+        location.href="../../00-账号登录/index.html";
+        return;
+      }
+      if(!no||!pwd){ $('#atErr').textContent='请填写账号与密码'; return; }
       $('#atGo').disabled=true; $('#atGo').textContent='处理中…';
       let r;
-      if(isUp){
-        const nick=$('#atNick').value.trim();
-        if(!nick){ $('#atErr').textContent='请填写昵称'; $('#atGo').disabled=false; $('#atGo').textContent='注册并登录'; return; }
-        r = await CLAuth.signUp(no, nick, '', pwd);
-      } else {
-        r = await CLAuth.signIn(no, pwd);
-      }
+      r = await CLAuth.signIn(no, pwd);
       $('#atGo').disabled=false; $('#atGo').textContent=isUp?'注册并登录':'登录';
       if(!r.ok){ $('#atErr').textContent=r.error||'操作失败'; return; }
       const s = await CLAuth.getSession().catch(()=>null);
@@ -612,7 +611,7 @@ function openAuthModal(mode){
       else{
         const noEl=$('#ejNo'), nmEl=$('#ejName');
         if(noEl && !noEl.value) noEl.value = no;
-        if(nmEl && !nmEl.value) nmEl.value = (AUTH.profile&&(AUTH.profile.nickname||''))||'';
+        if(nmEl && !nmEl.value) nmEl.value = (AUTH.profile&&(AUTH.profile.nickname||AUTH.profile.real_name||''))||'';
         closeModal(); toast('已登录，请填写班级码加入课堂');
       }
     };

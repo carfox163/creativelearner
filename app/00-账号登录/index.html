@@ -54,8 +54,8 @@
 
     <!-- 登录表单 -->
     <form id="loginForm" novalidate>
-      <label for="loginNo">学号</label>
-      <input id="loginNo" type="text" autocomplete="username" placeholder="请输入学号" spellcheck="false">
+      <label for="loginNo">账号</label>
+      <input id="loginNo" type="text" autocomplete="username" placeholder="学号 / 工号 / 手机号 / 邮箱" spellcheck="false">
       <label for="loginPwd">密码</label>
       <input id="loginPwd" type="password" autocomplete="current-password" placeholder="请输入密码">
       <div class="err" id="loginErr"></div>
@@ -64,10 +64,18 @@
 
     <!-- 注册表单 -->
     <form id="regForm" novalidate style="display:none">
-      <label for="regNo">学号 <span class="hint">（登录标识，唯一）</span></label>
-      <input id="regNo" type="text" autocomplete="username" placeholder="请输入学号" spellcheck="false">
-      <label for="regNick">昵称</label>
+      <label for="regNo">账号 <span class="hint">（登录标识，唯一；可填学号 / 工号 / 手机号 / 邮箱）</span></label>
+      <input id="regNo" type="text" autocomplete="username" placeholder="请设置账号" spellcheck="false">
+      <label for="regReal">实名姓名 <span class="hint">（必填）</span></label>
+      <input id="regReal" type="text" placeholder="请输入真实姓名" maxlength="30">
+      <label for="regPhone">手机号 <span class="hint">（必填）</span></label>
+      <input id="regPhone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11">
+      <label for="regEmail">邮箱 <span class="hint">（必填）</span></label>
+      <input id="regEmail" type="email" placeholder="name@example.com" maxlength="100">
+      <label for="regNick">昵称 <span class="hint">（选填，留空则显示实名姓名）</span></label>
       <input id="regNick" type="text" placeholder="怎么称呼你" maxlength="20">
+      <label for="regQq">QQ 号 <span class="hint">（选填）</span></label>
+      <input id="regQq" type="text" inputmode="numeric" placeholder="5–12 位数字" maxlength="12">
       <label for="regClass">班级 <span class="hint">（选填）</span></label>
       <input id="regClass" type="text" placeholder="如 2026 级 1 班" maxlength="30">
       <label for="regPwd">密码 <span class="hint">（至少 6 位）</span></label>
@@ -83,8 +91,12 @@
   <div class="card" id="meCard" style="display:none;margin-top:18px">
     <h1>我的账号</h1>
     <div class="me" style="margin-top:14px">
+      <div class="row"><b>账号</b><span id="meNo">—</span></div>
+      <div class="row"><b>实名</b><span id="meReal">—</span></div>
       <div class="row"><b>昵称</b><span id="meNick">—</span></div>
-      <div class="row"><b>学号</b><span id="meNo">—</span></div>
+      <div class="row"><b>手机</b><span id="mePhone">—</span></div>
+      <div class="row"><b>邮箱</b><span id="meEmail">—</span></div>
+      <div class="row"><b>QQ</b><span id="meQq">—</span></div>
       <div class="row"><b>班级</b><span id="meClass">—</span></div>
       <div class="row"><b>身份</b><span id="meRole">—</span></div>
       <div><span class="badge">● 已登录 · 记录云端同步中</span></div>
@@ -92,7 +104,7 @@
     <button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>
   </div>
 
-  <p class="foot-tip">仅保存学号、昵称、班级与学习练习记录，不收集手机号、身份证等敏感信息；密码由服务端加密托管。如有问题请通过留言板反馈。</p>
+  <p class="foot-tip">仅保存账号、实名、手机、邮箱，以及昵称 / QQ / 班级（选填）与学习练习记录；密码由服务端加密托管。如有问题请通过留言板反馈。</p>
   <p class="foot-tip" style="margin-top:10px">教师 / 管理员入口：<a href="../admin/users.html" style="color:var(--brand)">用户管理后台</a>（凭口令进入）</p>
 </div>
 
@@ -117,8 +129,12 @@
 
   function showMe(profile){
     authCard.style.display="none"; meCard.style.display="block";
-    $("meNick").textContent=profile.nickname||"—";
     $("meNo").textContent=profile.student_no||"—";
+    $("meReal").textContent=profile.real_name||"—";
+    $("meNick").textContent=profile.nickname||profile.real_name||"未填写";
+    $("mePhone").textContent=profile.phone||"未填写";
+    $("meEmail").textContent=profile.email||"未填写";
+    $("meQq").textContent=profile.qq||"未填写";
     $("meClass").textContent=profile.class_name||"未填写";
     $("meRole").textContent=profile.role==="admin"?"管理员":"学生";
   }
@@ -155,7 +171,16 @@
     var p1=$("regPwd").value, p2=$("regPwd2").value;
     if(p1!==p2){ $("regErr").textContent="两次输入的密码不一致"; return; }
     var btn=$("regBtn"); btn.disabled=true; btn.textContent="注册中…";
-    var r=await CLAuth.signUp($("regNo").value, $("regNick").value, $("regClass").value, p1);
+    var r=await CLAuth.signUp({
+      account: $("regNo").value,
+      real_name: $("regReal").value,
+      phone: $("regPhone").value,
+      email: $("regEmail").value,
+      nickname: $("regNick").value,
+      qq: $("regQq").value,
+      class_name: $("regClass").value,
+      password: p1
+    });
     btn.disabled=false; btn.textContent="注册并登录";
     if(!r.ok){ $("regErr").textContent=r.error; return; }
     await refresh();

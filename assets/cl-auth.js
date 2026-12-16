@@ -59,8 +59,15 @@
     return client;
   }
 
-  function normalizeStudentNo(no) {
-    return String(no == null ? "" : no).trim().toLowerCase();
+  // 账号 → 内部伪邮箱 slug（与后端 users-signup 保持同一字符映射）
+  function slugAccount(account) {
+    return String(account == null ? "" : account).trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+  }
+
+  // 展示称呼：昵称优先，留空则用实名
+  function displayName(profile) {
+    if (!profile) return "";
+    return profile.nickname || profile.real_name || profile.student_no || "未命名";
   }
 
   // 读取当前会话；未登录 / SDK 不可用时返回 null
@@ -78,54 +85,62 @@
     if (profileCache && !force) return profileCache;
     var session = await getSession();
     if (!session) return null;
-    var res = await c.from("profiles").select("id,student_no,nickname,class_name,role,banned,banned_reason").eq("id", session.user.id).single();
+    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,phone,email,qq,role,banned,banned_reason").eq("id", session.user.id).single();
     if (res && res.data) { profileCache = res.data; return profileCache; }
     return null;
   }
 
-  // 注册：学号 + 昵称 + 班级(可选) + 密码。伪邮箱由学号内部拼接，学生无感。
-  // 返回 { ok:boolean, error:string, user:object|null }
-  async function signUp(studentNo, nickname, className, password) {
-    var no = normalizeStudentNo(studentNo);
-    var nick = String(nickname == null ? "" : nickname).trim();
-    var cls = String(className == null ? "" : className).trim() || null;
-    var pwd = String(password == null ? "" : password);
+  // 注册：账号 + 实名(必填) + 手机(必填) + 邮箱(必填) + 昵称/QQ/班级(选填) + 密码。
+  // 查重与建档由服务端 /api/users-signup 完成；成功后自动登录。
+  // fields: { account, real_name, nickname, class_name, phone, email, qq, password }
+  async function signUp(fields) {
+    var f = fields || {};
+    var account = String(f.account == null ? "" : f.account).trim();
+    var pwd = String(f.password == null ? "" : f.password);
 
-    if (!no) return { ok: false, error: "请填写学号" };
-    if (!nick) return { ok: false, error: "请填写昵称" };
+    if (!account) return { ok: false, error: "请填写账号" };
+    if (!String(f.real_name || "").trim()) return { ok: false, error: "请填写实名姓名" };
+    if (!String(f.phone || "").trim()) return { ok: false, error: "请填写手机号" };
+    if (!String(f.email || "").trim()) return { ok: false, error: "请填写邮箱" };
     if (pwd.length < 6) return { ok: false, error: "密码至少 6 位" };
 
-    var c = await ensureClient();
-    if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
-
-    var email = no + "@student.local";
-    var meta = { student_no: no, nickname: nick, class_name: cls };
-    var res = await c.auth.signUp({
-      email: email,
-      password: pwd,
-      options: { data: meta }
-    });
-
-    if (res.error) return { ok: false, error: friendlyError(res.error), user: null };
-    // 关闭邮箱确认后通常直接带 session；若仍需确认，session 为 null，提示用户
-    if (!res.data.session) {
-      return { ok: false, error: "账号已创建，需完成邮箱确认后才能登录（如已关闭确认请重试）", user: res.data.user };
+    var up;
+    try {
+      up = await fetch("/api/users-signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          account: account,
+          real_name: f.real_name,
+          nickname: f.nickname,
+          class_name: f.class_name,
+          phone: f.phone,
+          email: f.email,
+          qq: f.qq,
+          password: pwd
+        })
+      });
+    } catch (e) {
+      return { ok: false, error: "注册服务暂不可用，请检查网络后重试" };
     }
-    profileCache = null;
-    return { ok: true, error: "", user: res.data.user };
+    var data = await up.json().catch(() => ({}));
+    if (!up.ok) return { ok: false, error: data.error || "注册失败", user: null };
+
+    // 建档完成，直接登录
+    return signIn(account, pwd);
   }
 
-  // 登录：学号 + 密码
-  async function signIn(studentNo, password) {
-    var no = normalizeStudentNo(studentNo);
+  // 登录：账号 + 密码（内部伪邮箱 slug 映射）
+  async function signIn(account, password) {
+    var acc = String(account == null ? "" : account).trim();
     var pwd = String(password == null ? "" : password);
-    if (!no) return { ok: false, error: "请填写学号" };
+    if (!acc) return { ok: false, error: "请填写账号" };
     if (!pwd) return { ok: false, error: "请填写密码" };
 
     var c = await ensureClient();
     if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
 
-    var res = await c.auth.signInWithPassword({ email: no + "@student.local", password: pwd });
+    var res = await c.auth.signInWithPassword({ email: slugAccount(acc) + "@student.local", password: pwd });
     if (res.error) return { ok: false, error: friendlyError(res.error), user: null };
     profileCache = null;
     // 禁用账号拦截：拉取档案，若已被禁用则立即登出并提示
@@ -192,8 +207,8 @@
   function friendlyError(err) {
     if (!err) return "操作失败";
     var msg = err.message || String(err);
-    if (/invalid login credentials/i.test(msg)) return "学号或密码不正确";
-    if (/already registered|already exists|duplicate/i.test(msg)) return "该学号已被注册";
+    if (/invalid login credentials/i.test(msg)) return "账号或密码不正确";
+    if (/already registered|already exists|duplicate/i.test(msg)) return "该账号已被注册";
     if (/email/i.test(msg) && /confirmed|confirm/i.test(msg)) return "账号需邮箱确认后登录";
     return msg;
   }
@@ -202,6 +217,7 @@
     ensureClient: ensureClient,
     getSession: getSession,
     getProfile: getProfile,
+    displayName: displayName,
     signUp: signUp,
     signIn: signIn,
     signOut: signOut,

@@ -86,7 +86,7 @@ function buildCsv(rows, columns) {
 }
 
 async function fetchAllProfiles(actor) {
-  let url = SUPABASE_URL + "/rest/v1/profiles?select=id,student_no,nickname,class_name,role,banned,banned_reason,created_at,last_login_at";
+  let url = SUPABASE_URL + "/rest/v1/profiles?select=*";
   if (actor.role === "teacher" && actor.scope.length) {
     const inList = actor.scope.map(encodeURIComponent).join(",");
     url += "&class_name=in.(" + inList + ")";
@@ -149,7 +149,11 @@ export default async (req) => {
       return {
         id: p.id,
         student_no: p.student_no,
+        real_name: p.real_name || "",
         nickname: p.nickname,
+        phone: p.phone || "",
+        email: p.email || "",
+        qq: p.qq || "",
         class_name: p.class_name || "",
         role: p.role,
         banned: !!p.banned,
@@ -162,7 +166,7 @@ export default async (req) => {
     }).filter(function (r) {
       if (classFilter && r.class_name !== classFilter) return false;
       if (!q) return true;
-      return [r.student_no, r.nickname, r.class_name].some(function (f) {
+      return [r.student_no, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name].some(function (f) {
         return String(f || "").toLowerCase().includes(q);
       });
     });
@@ -206,7 +210,8 @@ export default async (req) => {
     let rows = profiles.map(function (p) {
       const agg = recordMap.get(p.id) || { count: 0, avg: null };
       return {
-        student_no: p.student_no, nickname: p.nickname, class_name: p.class_name || "",
+        student_no: p.student_no, real_name: p.real_name || "", nickname: p.nickname,
+        phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
         role: p.role, banned: p.banned ? "禁用" : "正常",
         created_at: p.created_at || "", last_login_at: p.last_login_at || "",
         record_count: agg.count, avg_score: agg.avg == null ? "" : agg.avg
@@ -233,13 +238,16 @@ export default async (req) => {
           }).join("; ");
         }
         return {
-          student_no: p.student_no, nickname: p.nickname, class_name: p.class_name || "",
+          student_no: p.student_no, real_name: p.real_name || "", nickname: p.nickname,
+          phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
           tool: r.tool, score: r.score == null ? "" : r.score, duration_sec: r.duration_sec == null ? "" : r.duration_sec,
           created_at: r.created_at || "", detail: payloadSummary
         };
       });
       columns = [
-        { key: "student_no", label: "学号" }, { key: "nickname", label: "昵称" },
+        { key: "student_no", label: "账号" }, { key: "real_name", label: "实名" },
+        { key: "nickname", label: "昵称" }, { key: "phone", label: "手机" },
+        { key: "email", label: "邮箱" }, { key: "qq", label: "QQ" },
         { key: "class_name", label: "班级" }, { key: "tool", label: "工具" },
         { key: "score", label: "正确率/主指标" }, { key: "duration_sec", label: "用时(秒)" },
         { key: "created_at", label: "时间" }, { key: "detail", label: "明细" }
@@ -247,7 +255,9 @@ export default async (req) => {
       filename = "creativelearn-成绩表.csv";
     } else {
       columns = [
-        { key: "student_no", label: "学号" }, { key: "nickname", label: "昵称" },
+        { key: "student_no", label: "账号" }, { key: "real_name", label: "实名" },
+        { key: "nickname", label: "昵称" }, { key: "phone", label: "手机" },
+        { key: "email", label: "邮箱" }, { key: "qq", label: "QQ" },
         { key: "class_name", label: "班级" }, { key: "role", label: "身份" },
         { key: "banned", label: "状态" }, { key: "record_count", label: "练习条数" },
         { key: "avg_score", label: "平均主指标" }, { key: "created_at", label: "注册时间" },

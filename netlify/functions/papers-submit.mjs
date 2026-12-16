@@ -86,7 +86,7 @@ async function authenticate(req) {
   // 取档案（昵称 / 封禁状态）
   let profile = null;
   const profUp = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + user.id +
-    "&select=nickname,role,banned,banned_reason", { headers: sbHeaders() });
+    "&select=nickname,real_name,role,banned,banned_reason", { headers: sbHeaders() });
   if (profUp.ok) {
     const rows = await profUp.json().catch(() => []);
     if (Array.isArray(rows) && rows[0]) profile = rows[0];
@@ -169,7 +169,7 @@ export default async (req) => {
       return json(up.status, { error: "读取投稿失败", detail: data });
     }
     const papers = await up.json().catch(() => []);
-    return json(200, { papers, me: { id: user.id, nickname: (profile && profile.nickname) || "" } });
+    return json(200, { papers, me: { id: user.id, nickname: (profile && (profile.nickname || profile.real_name)) || "" } });
   }
 
   // ---------- POST：投稿 ----------
@@ -184,7 +184,7 @@ export default async (req) => {
   const category = CATEGORIES.includes(body.category) ? body.category : "论文";
   const org = clean(body.org, 60);
   const contact = clean(body.contact, 60);
-  const authorName = clean(body.author_name, 30) || (profile && profile.nickname) || "匿名作者";
+  const authorName = clean(body.author_name, 30) || (profile && (profile.nickname || profile.real_name)) || "匿名作者";
 
   if (!title) return json(400, { error: "请填写文章标题" });
   if (!url) return json(400, { error: "请填写文章链接" });
