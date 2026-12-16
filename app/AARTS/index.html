@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.92</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.93</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -983,6 +983,7 @@ async function genMatching(lv,topic){
   const is6=lv.id==="cet6";
   const range=is6?"约 1200 词":"约 1000 词";
   const maxW=is6?1400:1200;
+  const MIN_SEG=10, MAX_AVG=130;
   const sys=`你是大学英语长篇阅读（段落匹配）出题编辑。输出一篇 ${range}、12–15 段的纯英文长文；每段单独一行、约 80–120 词，以大写字母标号开头，形如 "A. 段落内容"、"B. 段落内容"，依次 A、B、C……。正文按正常英文大小写书写，除句首和专有名词外不要大写，严禁把整段全部写成大写字母。题材具体、角度新鲜，段落之间信息点可区分。只输出文章正文，不要解释、标题或 markdown。`;
   let cleaned="", tries=0;
   try{
@@ -994,9 +995,9 @@ async function genMatching(lv,topic){
       while(cleaned&&wordCount(cleaned)>maxW&&comp<2){
         comp++;
         const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出精简后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`压缩到 ${range}，保留 12–15 个标号段落、每段简短，保持原意：\n${cleaned}`}],1600,{forceJson:false});
-        const c2=normalizeMatchCaps(cleanArticleText(again, lv)); if(c2){ if(matchingLabels(c2).length>=6) cleaned=c2; }
+        const c2=normalizeMatchCaps(cleanArticleText(again, lv)); if(c2){ if(matchSegCount(c2)>=MIN_SEG) cleaned=c2; }
       }
-      if(matchingLabels(cleaned).length>=6) break;
+      if(matchSegCount(cleaned)>=MIN_SEG) break;
     }
     // 过短扩写兜底：补足到真题篇幅（四级约 1000 词、六级约 1200 词），保留各段标号与要点；触发线放宽到下限 0.9 倍
     const minW=is6?1000:800, matchFloor=Math.floor(minW*0.9);
@@ -1005,7 +1006,23 @@ async function genMatching(lv,topic){
       ext++;
       const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出充实后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`在保持原意、各段信息点与 A./B./C. 标号不变的前提下，把文章扩写到 ${range}，每段补充具体细节、例子与衔接论述；不要合并段落、不要改动标号：\n${cleaned}`}],1800,{forceJson:false});
       const c2=normalizeMatchCaps(cleanArticleText(again, lv));
-      if(c2){ if(matchingLabels(c2).length>=6) cleaned=c2; }
+      if(c2){ if(matchSegCount(c2)>=MIN_SEG) cleaned=c2; }
+    }
+    // 结构兜底：段数偏少或段均过长 → 回喂拆分成 12–15 段、每段 80–120 词，最多 2 轮
+    let rst=0;
+    while(cleaned&&(matchSegCount(cleaned)<MIN_SEG||matchAvgSegWords(cleaned)>MAX_AVG)&&rst<2){
+      rst++;
+      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出拆分后的纯英文长文，保留各段 A./B./C. 标号与段落要点。`},{role:"user",content:`在保持原意与各段信息点不变的前提下，把长文拆成 12–15 个标号段落，每段 80–120 词、信息点可区分；不要合并段落、不要遗漏要点，标号依次 A、B、C……：\n${cleaned}`}],1800,{forceJson:false});
+      const c2=normalizeMatchCaps(cleanArticleText(again, lv));
+      if(c2&&matchSegCount(c2)>=MIN_SEG) cleaned=c2;
+    }
+    // 末段补全兜底：末段被截断（无句末标点）→ 回喂补全末段，最多 1 轮；保留前面所有段与标号
+    let segs=matchSegments(cleaned);
+    if(cleaned&&segs.length&&!segBodyComplete(segs[segs.length-1].body)){
+      const again=await callAI([{role:"system",content:`你是阅读理解教研编辑，只输出补全后的纯英文长文，保留各段 A./B./C. 标号。`},{role:"user",content:`以下长文最后一段写到一半被截断。请保留前面所有段落与标号原样，仅把最后一段补写成完整、以句末标点收尾的段落，不要新增标号段、不要改动其他段：\n${cleaned}`}],1800,{forceJson:false});
+      const c2=normalizeMatchCaps(cleanArticleText(again, lv));
+      if(c2&&matchSegCount(c2)>=MIN_SEG) cleaned=c2;
+      segs=matchSegments(cleaned);
     }
     return {title:"",text:cleanArticleText(trimMatchTruncated(cleaned), lv)};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
@@ -1280,17 +1297,39 @@ function reconcileMatching(quiz, passage){
   });
 }
 
-/* 剔除匹配长文尾部被截断的残段：最后一个标号段若无句末标点且词数过少，视为输出中断残留 */
+/* 提取标号段落：返回 [{label, body, line}]，按行文顺序 */
+function matchSegments(text){
+  const segs=[];
+  String(text||"").split(/\r?\n+/).forEach(line=>{
+    const m=line.match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
+    if(m) segs.push({label:m[1], body:m[2].trim(), line});
+  });
+  return segs;
+}
+/* 段体是否以句末标点收尾（允许收尾引号/括号） */
+function segBodyComplete(body){
+  return /[.!?]["'”’)\]]?$/.test(String(body||"").trim());
+}
+/* 标号段数 */
+function matchSegCount(text){ return matchSegments(text).length; }
+/* 段均词数（英文按空格分词）；无段返回 Infinity */
+function matchAvgSegWords(text){
+  const segs=matchSegments(text);
+  if(!segs.length) return Infinity;
+  const wc=segs.reduce((s,x)=>s+x.body.split(/\s+/).filter(Boolean).length,0);
+  return wc/segs.length;
+}
+/* 剔除匹配长文尾部被截断的残段：末段无句末标点即视为输出中断残留，循环剔除直到末段完整或无标号段 */
 function trimMatchTruncated(text){
-  const lines=String(text||"").split(/\r?\n+/);
-  let lastLabel=-1;
-  lines.forEach((l,i)=>{ if(/^\s*[A-P]\s*[.、．:：-]/.test(l)) lastLabel=i; });
-  if(lastLabel<0) return text;
-  const m=lines[lastLabel].match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
-  if(m){
-    const body=m[2].trim();
-    const wc=body.split(/\s+/).filter(Boolean).length;
-    if(!/[.!?]["'”’]?$/.test(body)&&wc<15) lines.splice(lastLabel,1);
+  let lines=String(text||"").split(/\r?\n+/);
+  let guard=0;
+  while(guard++<20){
+    let lastLabel=-1;
+    lines.forEach((l,i)=>{ if(/^\s*[A-P]\s*[.、．:：-]/.test(l)) lastLabel=i; });
+    if(lastLabel<0) break;
+    const m=lines[lastLabel].match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
+    if(m&&!segBodyComplete(m[2].trim())){ lines.splice(lastLabel,1); continue; }
+    break;
   }
   return lines.join("\n");
 }
@@ -1584,7 +1623,7 @@ function exportTxt(){
     L.push("");
     // 【解析】（若有）
     L.push("【解析】");
-    qs.forEach(({q,qi})=>{ L.push(`${qi+1}. ${q.explain||"（无解析）"}`); });
+    qs.forEach(({q,qi})=>{ L.push(`${qi+1}. ${q.explain||""}`); });
     L.push("");
   });
   // 【重点词汇】
