@@ -160,7 +160,7 @@ export default async (req) => {
   if (req.method === "GET") {
     const up = await fetch(
       SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id +
-      "&select=id,title,url,summary,category,status,ai_status,ai_score,ai_feedback,author_name,org,contact,sort,created_at,reviewed_at" +
+      "&select=*" +
       "&order=created_at.desc",
       { headers: sbHeaders() }
     );

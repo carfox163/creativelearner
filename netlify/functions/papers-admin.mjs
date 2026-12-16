@@ -54,7 +54,7 @@ export default async (req) => {
     try {
       papersUp = await fetch(
         SUPABASE_URL +
-          "/rest/v1/papers?select=id,title,url,summary,category,sort,status,author_id,author_name,org,contact,ai_status,ai_score,ai_feedback,reviewer,reviewed_at,created_at,updated_at" +
+          "/rest/v1/papers?select=*" +
           "&order=sort.asc,id.asc",
         { headers: supabaseHeaders() }
       );
