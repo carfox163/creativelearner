@@ -14,6 +14,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const lib = require('./dedup-lib');
 
 const dir = __dirname;
 const TYPES = ['banked', 'matching', 'careful', 'tf', 'short', 'summary', 'conclude'];
@@ -147,8 +148,21 @@ function main() {
       if (typeof cnt === 'number') total += cnt;
     });
     console.log('清单条目 ' + items.length + ' 条，题目总数 ' + total + ' 道。');
+    runDedup(items);
   }
   finish();
+}
+
+/* 入库查重：file / 跨文件正文重复为硬错误，其余为提醒 */
+function runDedup(items) {
+  const r = lib.detect(items, dir);
+  r.fileDup.forEach(f => errors.push('清单 file 重复: ' + f));
+  r.textDup.forEach(g => errors.push('跨文件篇目正文重复: ' + g.entries.map(e => e.file + '#p' + e.pi).join('， ')));
+  r.qDup.forEach(g => warns.push('跨文件题干重复(' + g.entries.length + '): ' + g.entries[0].q.slice(0, 40) + ' ↔ ' + g.entries.map(e => e.file).slice(0, 3).join('， ')));
+  r.qSelfDup.forEach(g => g.self.forEach(s => warns.push('同文件内题干自重复(' + s.count + '): ' + s.file + '：' + g.entries[0].q.slice(0, 30))));
+  r.skeletons.forEach(s => warns.push('空骨架占位卷: ' + s.file + '#p' + s.pi + '（' + s.type + '）'));
+  const disk = fs.readdirSync(dir).filter(f => f.endsWith('.json') && !['index.json', 'template.json', 'sample-cet4-01.json'].includes(f));
+  disk.filter(f => !r.fileSet.has(f)).forEach(f => warns.push('磁盘存在但未登记 index.json: ' + f));
 }
 
 function finish() {

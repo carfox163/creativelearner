@@ -119,7 +119,7 @@
     <a class="home-link" href="bank.html">📊 听力题库一览</a>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：听力材料、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
+  <div class="edge-note">💡 本题库为 <b>CreativeLearner 自建题库</b>：听力材料、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
 </div></header>
 
 <div class="wrap">
@@ -457,7 +457,7 @@ function startFromBank(){
     }
     take.forEach(it=>{ if(!picked.includes(it.file)){ picked.push(it.file); usedFiles.add(it.file); } });
   });
-  if(!picked.length){ setBankStatus("该难度 / 题型暂无现成题库，敬请期待。","err"); return; }
+  if(!picked.length){ setBankStatus("该难度 / 题型暂未收录题目，敬请期待。","err"); return; }
   const btn=$("btnStartBank"); btn.disabled=true;
   loadPapers(picked).then(()=>{
     btn.disabled=false;

@@ -172,7 +172,16 @@ node app/AARTS-QB/data/validate-qb.js
 node app/AARTS-QB/data/validate-qb.js cet4-23.json
 ```
 
-脚本自动检查：JSON 合法、`meta.id` 对齐文件名、`level/type` 合法、客观题 `ans` 下标落在选项范围内、主观题 `ans` 为参考答案字符串、选项重复、banked 选项与词库等长、清单 `count` 与实际题数一致。
+脚本自动检查：JSON 合法、`meta.id` 对齐文件名、`level/type` 合法、客观题 `ans` 下标落在选项范围内、主观题 `ans` 为参考答案字符串、选项重复、banked 选项与词库等长、清单 `count` 与实际题数一致；并内置入库查重（见下）。
+
+**查重脚本**（校验脚本已自动调用，也可单独跑）：
+
+```bash
+node app/AARTS-QB/data/dedup-check.js                # 全库查重报告
+node app/AARTS-QB/data/dedup-check.js cet4-23.json   # 单文件预检：与库内现有篇目/题干比对
+```
+
+查重维度：清单 `file` 重复、跨文件篇目正文重复（硬错误）；跨文件题干雷同、同文件内题干自重复、空骨架占位卷、磁盘未登记文件（提醒）。通用题型套话题干（推断 / 主旨固定句式、主观题统一指令）已自动降噪。新批次入库前先跑单文件预检，命中重复的篇目或题干应跳过或重写，不得照搬已有篇目。
 
 出题质量规则（参考通用 quiz 出题质量清单）：
 - 每题必须有 `explain` 解析 / 评分要点；解析过薄（不足 6 个有效字）会提醒补充干扰项为何错或评分要点。
