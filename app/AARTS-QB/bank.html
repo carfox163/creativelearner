@@ -63,6 +63,8 @@
   .cell{font-variant-numeric:tabular-nums;font-weight:600;cursor:pointer}
   .cell .g{display:block;font-size:11px;font-weight:500;opacity:.85}
   .cell:hover{outline:2px solid rgba(15,110,116,.45);outline-offset:-2px}
+  .cell.na{background:#f7f9fa;color:#c2c9cd;cursor:default;font-weight:500}
+  .cell.na:hover{outline:none}
   .st0{background:#fdeaea;color:#a12f22}
   .st1{background:#fdf0e2;color:#9a6410}
   .st2{background:#fdf6dd;color:#8a6d0b}
@@ -120,9 +122,9 @@
       <span class="hint">目标基线决定“缺口”的算法</span>
       <div class="grow"></div>
       <select id="preset" title="目标基线">
-        <option value="min">最低可用（每题型 4 套）</option>
-        <option value="std" selected>基线（10/10/10/5/5/3/3）</option>
-        <option value="rich">加厚（15/15/15/8/8/5/5）</option>
+        <option value="min">最低可用（每题型 20 套）</option>
+        <option value="std" selected>基线（30/30/30/20/20/15/15）</option>
+        <option value="rich">加厚（40/40/40/30/30/20/20）</option>
       </select>
       <button class="btn primary" id="btnRefresh">↻ 立即刷新</button>
       <label class="hint" style="display:flex;align-items:center;gap:5px">
@@ -141,7 +143,7 @@
   <section class="card">
     <div class="hd">
       <h2>难度 × 题型 覆盖矩阵</h2>
-      <span class="hint">格内＝现有套数 / 目标套数，下方小字为缺口；点击格子查看该难度题库清单</span>
+      <span class="hint">格内＝现有套数 / 目标套数，下方小字为缺口；点击格子查看该难度题库清单。中文难度不设“选词填空 / 段落匹配”，标为“不适用”</span>
       <div class="grow"></div>
       <div class="tabs" id="sortTabs">
         <button data-sort="fixed" class="on">按考试顺序</button>
@@ -156,7 +158,7 @@
   <section class="card">
     <div class="hd">
       <h2>题型维度汇总</h2>
-      <span class="hint">每条＝该题型在 18 个难度上的现有量与目标量</span>
+      <span class="hint">每条＝该题型在其适用难度上的现有量与目标量（英语 9 个难度 × 7 题型；中文 9 个难度 × 5 题型）</span>
     </div>
     <div class="bd"><div class="typegrid" id="typeGrid"></div></div>
   </section>
@@ -211,10 +213,15 @@ const TYPES=[
   {code:"conclude",label:"总结",group:"其他题型"}
 ];
 const PRESETS={
-  min:{name:"最低可用（每题型 4 套）",t:{banked:4,matching:4,careful:4,tf:4,short:4,summary:4,conclude:4}},
-  std:{name:"基线（10/10/10/5/5/3/3）",t:{banked:10,matching:10,careful:10,tf:5,short:5,summary:3,conclude:3}},
-  rich:{name:"加厚（15/15/15/8/8/5/5）",t:{banked:15,matching:15,careful:15,tf:8,short:8,summary:5,conclude:5}}
+  min:{name:"最低可用（每题型 20 套）",t:{banked:20,matching:20,careful:20,tf:20,short:20,summary:20,conclude:20}},
+  std:{name:"基线（30/30/30/20/20/15/15）",t:{banked:30,matching:30,careful:30,tf:20,short:20,summary:15,conclude:15}},
+  rich:{name:"加厚（40/40/40/30/30/20/20）",t:{banked:40,matching:40,careful:40,tf:30,short:30,summary:20,conclude:20}}
 };
+/* 中文难度不设“词汇理解·选词填空 / 长篇阅读·段落匹配”两类题型 */
+const NA_TYPES={zh:["banked","matching"],en:[]};
+function lvOf(id){ return LEVELS.find(l=>l.id===id); }
+function isNA(lvId,code){ const l=lvOf(lvId); return !!l && NA_TYPES[l.g].includes(code); }
+function typesOf(lvId){ return TYPES.filter(t=>!isNA(lvId,t.code)); }
 function priority(lv){
   if(["cet4","cet6","kaoyan_en","hsk5"].includes(lv)) return "P0";
   if(["zhongkao_en","gaokao_en","tem4","tem8","ielts","toefl"].includes(lv)) return "P1";
@@ -274,21 +281,22 @@ function recompute(){
 
 /* ================= 计算 ================= */
 function targetOf(type){ return PRESETS[preset].t[type]; }
-function targetPerLevel(){ return TYPES.reduce((n,t)=>n+targetOf(t.code),0); }
-function cellGap(lv,type){ return Math.max(0,targetOf(type)-counters[lv][type]); }
-function levelGap(lv){ return TYPES.reduce((n,t)=>n+cellGap(lv,t.code),0); }
-function levelHave(lv){ return TYPES.reduce((n,t)=>n+counters[lv][t.code],0); }
+function levelTarget(lvId){ return typesOf(lvId).reduce((n,t)=>n+targetOf(t.code),0); }
+function cellGap(lvId,type){ return Math.max(0,targetOf(type)-counters[lvId][type]); }
+function levelGap(lvId){ return typesOf(lvId).reduce((n,t)=>n+cellGap(lvId,t.code),0); }
+function levelHave(lvId){ return typesOf(lvId).reduce((n,t)=>n+counters[lvId][t.code],0); }
 function allStats(){
-  let sets=0,quiz=0,cells=0,total=0,gap=0;
+  let sets=0,quiz=0,cells=0,total=0,targetSets=0,gap=0;
   LEVELS.forEach(lv=>{
     sets+=levelStats[lv.id].sets; quiz+=levelStats[lv.id].quiz;
-    TYPES.forEach(t=>{
+    targetSets+=levelTarget(lv.id);
+    typesOf(lv.id).forEach(t=>{
       total++;
       if(counters[lv.id][t.code]>0) cells++;
       gap+=cellGap(lv.id,t.code);
     });
   });
-  return {sets,quiz,cells,total,gap};
+  return {sets,quiz,cells,total,targetSets,gap};
 }
 function stateClass(have,target){
   if(!have) return "st0";
@@ -301,13 +309,13 @@ function renderKpis(){
   const s=allStats();
   const cellPct=Math.round(s.cells/s.total*1000)/10;
   const covered=LEVELS.filter(lv=>levelStats[lv.id].sets>0);
-  const targetSets=LEVELS.length*targetPerLevel();
+  const targetSets=s.targetSets;
   const pct=Math.round((targetSets-s.gap)/targetSets*1000)/10;
   const cards=[
     ["题库总量",s.sets+" 套",s.quiz.toLocaleString("zh-CN")+" 题 · "+bankItems.length+" 条索引",""],
     ["覆盖难度",covered.length+" / "+LEVELS.length,covered.length?covered.map(l=>l.name).join("、"):"暂无",""],
-    ["难度×题型覆盖格",s.cells+" / "+s.total,cellPct+"% 的组合点开有题",cellPct<30?"warn":"good"],
-    ["当前缺口",s.gap+" 套","口径 "+PRESETS[preset].name+" · 满配 "+targetSets+" 套，达成 "+pct+"%",s.gap?"warn":"good"]
+    ["难度×题型覆盖格",s.cells+" / "+s.total,cellPct+"% 的组合点开有题（中文难度不含选词填空/段落匹配）",""],
+    ["当前缺口",s.gap.toLocaleString("zh-CN")+" 套","口径 "+PRESETS[preset].name+" · 满配 "+targetSets.toLocaleString("zh-CN")+" 套，达成 "+pct+"%",s.gap?"warn":"good"]
   ];
   $("kpis").innerHTML=cards.map(([k,v,n,cls])=>`
     <div class="kpi ${cls}">
@@ -330,11 +338,16 @@ function renderMatrix(){
       shown[lv.g]=true;
       html+=`<tr class="group"><td colspan="${TYPES.length+4}">${lv.g==="zh"?"中文阅读（9 个难度）":"英语阅读（9 个难度）"}</td></tr>`;
     }
-    const have=levelHave(lv.id), gap=levelGap(lv.id), tgt=targetPerLevel();
-    const okCells=TYPES.filter(t=>counters[lv.id][t.code]>=targetOf(t.code)).length;
-    const rate=Math.round(okCells/TYPES.length*100);
+    const have=levelHave(lv.id), gap=levelGap(lv.id), tgt=levelTarget(lv.id);
+    const own=typesOf(lv.id);
+    const okCells=own.filter(t=>counters[lv.id][t.code]>=targetOf(t.code)).length;
+    const rate=Math.round(okCells/own.length*100);
     html+=`<tr><th class="lv">${lv.name}<br><small style="font-weight:400;color:var(--sub)">${levelStats[lv.id].sets} 套 · ${levelStats[lv.id].quiz} 题</small></th>`;
     TYPES.forEach(t=>{
+      if(isNA(lv.id,t.code)){
+        html+=`<td class="cell na" title="${lv.name} 不设此题型">—<span class="g">不适用</span></td>`;
+        return;
+      }
       const c=counters[lv.id][t.code], g=Math.max(0,targetOf(t.code)-c);
       html+=`<td class="cell ${stateClass(c,targetOf(t.code))}" data-lv="${lv.id}" data-t="${t.code}" title="${lv.name} · ${t.label}">
         ${c} / ${targetOf(t.code)}<span class="g">${g?"缺 "+g:"达标"}</span>
@@ -342,7 +355,7 @@ function renderMatrix(){
     });
     html+=`<td>${have} / ${tgt}</td>
       <td class="${gap?"rowgap":"rowok"}">${gap||"达标"}</td>
-      <td><div style="display:flex;align-items:center;gap:6px" title="该难度已达标题型 ${okCells}/${TYPES.length}"><div class="bar" style="flex:1"><i style="width:${rate}%"></i></div><span style="font-size:12px">${okCells}/${TYPES.length}</span></div></td></tr>`;
+      <td><div style="display:flex;align-items:center;gap:6px" title="该难度已达标题型 ${okCells}/${own.length}"><div class="bar" style="flex:1"><i style="width:${rate}%"></i></div><span style="font-size:12px">${okCells}/${own.length}</span></div></td></tr>`;
   });
   html+=`</tbody>`;
   $("matrix").innerHTML=html;
@@ -352,14 +365,15 @@ function renderMatrix(){
 /* ================= 渲染：题型汇总 ================= */
 function renderTypes(){
   $("typeGrid").innerHTML=TYPES.map(t=>{
-    const have=LEVELS.reduce((n,lv)=>n+counters[lv.id][t.code],0);
-    const tgt=targetOf(t.code)*LEVELS.length;
+    const lvs=LEVELS.filter(lv=>!isNA(lv.id,t.code));
+    const have=lvs.reduce((n,lv)=>n+counters[lv.id][t.code],0);
+    const tgt=targetOf(t.code)*lvs.length;
     const pct=Math.min(100,Math.round(have/tgt*100));
-    const levelCnt=LEVELS.filter(lv=>counters[lv.id][t.code]>0).length;
+    const levelCnt=lvs.filter(lv=>counters[lv.id][t.code]>0).length;
     const color=have>=tgt?"var(--green)":have?"var(--amber)":"var(--red)";
     return `<div class="typebox">
       <div class="t"><span>${t.label}</span><span style="color:${color}">${have} / ${tgt}</span></div>
-      <div class="meta"><span>覆盖 ${levelCnt} / ${LEVELS.length} 个难度 · ${t.group}</span><span>每难度目标 ${targetOf(t.code)} 套</span></div>
+      <div class="meta"><span>覆盖 ${levelCnt} / ${lvs.length} 个难度 · ${t.group}${lvs.length<LEVELS.length?" · 仅英语难度":""}</span><span>每难度目标 ${targetOf(t.code)} 套</span></div>
       <div class="bar"><i style="width:${pct}%"></i></div>
     </div>`;
   }).join("");
@@ -368,7 +382,7 @@ function renderTypes(){
 /* ================= 渲染：缺口清单 ================= */
 function renderGaps(){
   const rows=[];
-  LEVELS.forEach(lv=>TYPES.forEach(t=>{
+  LEVELS.forEach(lv=>typesOf(lv.id).forEach(t=>{
     const gap=cellGap(lv.id,t.code);
     if(gap>0) rows.push({lv:lv.name,lvId:lv.id,t:t,have:counters[lv.id][t.code],gap});
   }));
@@ -391,6 +405,12 @@ function renderGaps(){
 /* ================= 抽屉：某难度某题型的卷子清单 ================= */
 function openDrawer(lv,type){
   const lvObj=LEVELS.find(l=>l.id===lv), tObj=TYPES.find(t=>t.code===type);
+  if(isNA(lv,type)){
+    $("drawerTitle").textContent=`${lvObj.name} · ${tObj.label}`;
+    $("drawerBody").innerHTML=`<div class="note">按 2026-12 口径，中文难度（HSK / MHK / 中高考语文 / 大学语文 / 行测）不设「${tObj.label}」题型，不计入目标与缺口。</div>`;
+    $("drawer").classList.add("on");
+    return;
+  }
   const list=bankItems.filter(it=>{
     if(it.level!==lv) return false;
     const ts=(Array.isArray(it.types)&&it.types.length)?it.types:[it.type];
@@ -418,7 +438,8 @@ function exportCsv(){
   const lines=[head.join(",")];
   LEVELS.forEach(lv=>{
     const row=[lv.name,lv.g==="zh"?"中文":"英文",levelStats[lv.id].sets,levelStats[lv.id].quiz,
-      ...TYPES.map(t=>counters[lv.id][t.code]),...TYPES.map(t=>targetOf(t.code)),levelGap(lv.id)];
+      ...TYPES.map(t=>isNA(lv.id,t.code)?"—":counters[lv.id][t.code]),
+      ...TYPES.map(t=>isNA(lv.id,t.code)?"—":targetOf(t.code)),levelGap(lv.id)];
     lines.push(row.join(","));
   });
   const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
