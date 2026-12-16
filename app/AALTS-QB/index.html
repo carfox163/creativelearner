@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>题库精练 · 听力 AALTS-QB | CreativeLearner</title>
+<style>
+  :root{--bg:#f2f8f6;--card:#fff;--ink:#1d2b2e;--sub:#5c7074;--line:#dfecea;--brand:#2b8a6f;--brand-d:#1c6350;--accent:#e8a33d;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(20,70,60,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1000px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  a.brand-logo-link{display:inline-flex;flex:none;text-decoration:none}
+  img.logo{height:42px;width:auto;border-radius:10px;background:#fff;padding:4px;flex:none;box-shadow:var(--shadow)}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  a.home-link{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;flex:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
+  h2.sec{font-size:17px;margin-bottom:12px}.muted{color:var(--sub);font-size:13px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+  select{width:auto}
+  .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#f3f9f7;cursor:pointer}
+  .qtype-item .qt-name{font-size:13px}
+  .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
+  .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
+  .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
+  .status.info{display:block;background:#e3f1ee;color:var(--brand-d);border:1px solid #c7e3dc;font-size:15px;font-weight:700;line-height:1.7;padding:14px 16px;border-radius:12px}
+  .empty{padding:18px;text-align:center;color:var(--sub);font-size:14px;line-height:1.9}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  .foot a{color:var(--sub);text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row">
+    <a class="brand-logo-link" href="../../index.html" aria-label="返回 CreativeLearner 主页">
+      <img class="logo" src="../../assets/creativelearner-logo.webp" alt="CreativeLearner 品牌 Logo">
+    </a>
+    <div><div class="brand-title">题库精练 · 听力训练</div><div class="brand-sub">Question Bank · AALTS-QB · By CreativeLearner</div></div>
+    <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
+  </div>
+  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：听力材料、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度与题型，点「生成试题（题库抽题）」从听力题库抽一套；提交后展示的复盘材料由 AI 生成，朗读使用浏览器本地语音。</div>
+</div></header>
+
+<div class="wrap">
+  <!-- ① 选择难度与题型（题库抽题） -->
+  <div class="card" id="settingsCard">
+    <h2 class="sec">① 选择难度与题型</h2>
+    <div class="toolbar">
+      <label class="muted">难度</label>
+      <select id="bankLevel"></select>
+    </div>
+    <div class="toolbar" id="bankTypeBar"></div>
+    <div class="toolbar">
+      <button class="btn primary" id="btnStartBank" onclick="startFromBank()">▶ 生成试题（题库抽题）</button>
+      <button class="btn" onclick="resetSettings()">🔄 重置</button>
+      <span class="muted" id="bankHint"></span>
+    </div>
+    <div class="status" id="bankStatus"></div>
+  </div>
+
+  <!-- ② 空库存提示 -->
+  <div class="card" id="emptyCard">
+    <div class="empty">🎧 听力题库正在建设中，随后开放。<br>题库入库后，本页将与阅读版一致：选择难度与题型即可从现成听力题库抽题，客观题自动判分，主观题 AI 批阅，复盘材料由 AI 生成。</div>
+  </div>
+</div>
+
+<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练听力版（AALTS-QB）· v1.0</div>
+
+<script>
+/* ================= 基础工具 ================= */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* 难度 / 题型标签（与在线听力版口径一致；库存入库后以前端聚合为准） */
+const LEVEL_NAME={
+  hsk3:"HSK3 汉语",hsk4:"HSK4 汉语",hsk5:"HSK5 汉语",hsk6:"HSK6 汉语",hsk7_9:"HSK 七—九级",
+  mhk3:"MHK 三级",mhk4:"MHK 四级",
+  zhongkao_en:"中考英语",gaokao_en:"高考英语",cet4:"CET-4 四级",cet6:"CET-6 六级",
+  kaoyan_en:"考研英语 / 复试",tem4:"TEM-4 专四",tem8:"TEM-8 专八",ielts:"雅思听力",toefl:"托福听力"
+};
+const TYPE_LABEL={
+  sdialog:"短对话",ldialog:"长对话",single:"单选",tf:"判断正误",matching:"段落匹配",
+  dictation:"听写",summary:"摘要",translation:"翻译",retelling:"复述",qa:"问答"
+};
+
+/* ================= 状态 ================= */
+let bankItems=[];
+let usedFiles=new Set();
+
+function setBankStatus(msg,type){ const el=$("bankStatus"); if(!msg){ el.className="status"; el.textContent=""; return; } el.className="status "+(type||"info"); el.textContent=msg; }
+
+async function loadBank(){
+  try{
+    const r=await fetch("data/index.json"); const d=await r.json();
+    bankItems=d.items||[]; renderPanel();
+  }catch(e){
+    setBankStatus("题库清单加载失败："+(e.message||""),"err");
+  }
+}
+function renderPanel(){
+  const lv=$("bankLevel");
+  const levels=[...new Set(bankItems.map(it=>it.level).filter(Boolean))];
+  lv.innerHTML=levels.length
+    ? levels.map(l=>`<option value="${esc(l)}">${esc(LEVEL_NAME[l]||l)}</option>`).join("")
+    : `<option value="">（题库建设中）</option>`;
+  const types=[...new Set(bankItems.map(it=>it.type).filter(Boolean))];
+  const bar=$("bankTypeBar");
+  bar.innerHTML=types.length
+    ? types.map(t=>`<label class="qtype-item"><input type="checkbox" class="bt-on" value="${esc(t)}" checked> <span class="qt-name">${esc(TYPE_LABEL[t]||t)}</span></label>`).join("")
+    : `<span class="muted">题型将随听力题库入库后在此勾选。</span>`;
+  $("bankHint").textContent=bankItems.length?`当前库存 ${bankItems.length} 套现成题目`:"听力题库暂未开放";
+}
+function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
+function resetSettings(){ usedFiles=new Set(); setBankStatus(""); }
+function startFromBank(){
+  if(!bankItems.length){ setBankStatus("听力题库建设中，暂无现成题目，敬请期待。","err"); return; }
+  const lv=$("bankLevel").value; const types=selectedTypes();
+  if(!types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
+  const pool=bankItems.filter(it=>it.level===lv&&types.includes(it.type));
+  if(!pool.length){ setBankStatus("该难度 / 题型暂无现成题库，敬请期待。","err"); return; }
+  // 后续接入：按阅读版同款载入套题 JSON、作答判分与 AI 复盘。
+  setBankStatus("题库命中 "+pool.length+" 套；作答界面随听力题库接入后开放。","info");
+}
+
+loadBank();
+</script>
+</body>
+</html>

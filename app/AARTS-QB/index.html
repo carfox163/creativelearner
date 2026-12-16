@@ -88,6 +88,11 @@
   .lib-card .meta{font-size:12.5px;color:var(--sub);line-height:1.7}
   .lib-card .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
   .lib-card .tags span{font-size:11px;background:#eef6f7;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .qtype-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#f3f9fa;cursor:pointer}
+  .qtype-item.cet{background:#eef6f7;border-color:#c7e3e8}
+  .qtype-item.extra{background:#fff7ef;border-color:#f0d9b8}
+  .qtype-item .qt-name{font-size:13px}
+  .bank-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
   .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
@@ -105,14 +110,24 @@
     <div><div class="brand-title">题库精练 · 阅读训练</div><div class="brand-sub">Question Bank · AARTS-QB · By CreativeLearner</div></div>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为<b>预制真题 / 人工精选</b>：文章与题目由题库静态录入，不依赖实时生成，稳定不跑题。保留生词释义、长难句解析、逐段对照与主观题 AI 批阅；朗读使用浏览器本地 Edge 语音。选择下方一套题目即可开始作答，提交后显示判分、解析与复盘内容。</div>
+  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：文章、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度与题型，点「生成试题（题库抽题）」从题库抽一套；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
 </div></header>
 
 <div class="wrap">
-  <!-- ① 题库目录 -->
-  <div class="card" id="libraryCard">
-    <h2 class="sec">📚 题库目录</h2>
-    <div class="lib-grid" id="libBox"></div>
+  <!-- ① 选择难度与题型（题库抽题） -->
+  <div class="card" id="settingsCard">
+    <h2 class="sec">① 选择难度与题型</h2>
+    <div class="toolbar">
+      <label class="muted">难度</label>
+      <select id="bankLevel" style="width:auto" onchange="onBankLevelChange()"></select>
+    </div>
+    <div class="toolbar bank-filter" id="bankTypeBar"></div>
+    <div class="toolbar">
+      <button class="btn primary" id="btnStartBank" onclick="startFromBank()">▶ 生成试题（题库抽题）</button>
+      <button class="btn" onclick="resetSettings()">🔄 重置</button>
+      <span class="muted" id="bankHint"></span>
+    </div>
+    <div class="status" id="bankStatus"></div>
   </div>
 
   <!-- ② 通读 + 答题（载入题目后出现） -->
@@ -138,7 +153,7 @@
       <button class="btn primary" id="submitBtn" onclick="gradeQuiz()" disabled>✅ 提交答案并判分</button>
       <button class="btn" onclick="redoQuiz()">↩ 重做</button>
       <button class="btn" id="exportBtn" onclick="exportTxt()" disabled>⬇ 导出 TXT</button>
-      <button class="btn" onclick="backToLibrary()">← 返回题库目录</button>
+      <button class="btn" onclick="backToSettings()">← 返回设置</button>
       <span class="muted" id="gradeResult"></span>
     </div>
     <div id="aiStatus" class="status"></div>
@@ -172,7 +187,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练阅读版（AARTS-QB）· v1.0</div>
+<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练阅读版（AARTS-QB）· v1.1</div>
 
 <script>
 /* ================= 基础工具 ================= */
@@ -198,11 +213,12 @@ const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="ob
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
 
 /* ================= 状态 ================= */
-let library=[];
+let bankItems=[];
 let current=null;
 let passages=[], plan=[], aiQuiz=[], aiAnswers=[];
 let submitted=false;
 let paragraphsData=[], analysisData=[], vocabData=[], compareGroups=[];
+let usedFiles=new Set();
 
 /* ================= AI 调用（经本站代理，Key 不进前端） ================= */
 const AI_ENGINES={
@@ -291,27 +307,60 @@ const COMPARE_ZH_SYSTEM=`你是中文—英文双语翻译教研助手。根据�
 要求：按原文自然段落顺序逐段翻译成通顺、准确、自然的英文，不要复述中文原文，段数与原文段落一一对应；译文使用规范英语，不夹带中文。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
 
-/* ================= 题库目录载入 ================= */
-async function loadLibrary(){
+/* ================= 题库清单与设置面板 ================= */
+const LEVEL_NAME={
+  zhongkao_en:"中考英语",gaokao_en:"高考英语",cet4:"CET-4 四级",cet6:"CET-6 六级",
+  kaoyan_en:"考研英语",tem4:"TEM-4 专四",tem8:"TEM-8 专八",ielts:"雅思阅读",toefl:"托福阅读",
+  hsk4:"HSK4 汉语",hsk5:"HSK5 汉语",hsk6:"HSK6 汉语",mhk3:"MHK 三级",mhk4:"MHK 四级",
+  zhongkao_zh:"中考语文",gaokao_zh:"高考语文",daxue_zh:"大学语文",xingce_zh:"行测·言语理解"
+};
+function setBankStatus(msg,type){ const el=$("bankStatus"); if(!msg){ el.className="status"; el.textContent=""; return; } el.className="status "+(type||"info"); el.textContent=msg; }
+
+async function loadBank(){
   try{
     const r=await fetch("data/index.json"); const d=await r.json();
-    library=d.items||[]; renderLibrary();
+    bankItems=d.items||[]; renderBankPanel();
   }catch(e){
-    $("libBox").innerHTML=`<span class="muted">题库清单加载失败：${esc(e.message||"")}</span>`;
+    setBankStatus("题库清单加载失败："+(e.message||""),"err");
   }
 }
-function renderLibrary(){
-  if(!library.length){ $("libBox").innerHTML='<span class="muted">题库暂为空，导入题目后将在此列出。</span>'; return; }
-  $("libBox").innerHTML=library.map((it,i)=>`
-    <button class="lib-card" data-file="${esc(it.file)}" data-i="${i}">
-      <h3>${esc(it.title||it.file)}</h3>
-      <div class="meta">难度：${esc(it.level||"—")} · 题数：${it.count||0} 题${it.source?` · 出处：${esc(it.source)}`:""}</div>
-      ${(it.tags&&it.tags.length)?`<div class="tags">${it.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
-    </button>`).join("");
-  $("libBox").querySelectorAll(".lib-card").forEach(c=>c.addEventListener("click",()=>loadPaper(c.dataset.file)));
+function renderBankPanel(){
+  const lv=$("bankLevel");
+  const levels=[...new Set(bankItems.map(it=>it.level).filter(Boolean))];
+  lv.innerHTML=levels.map(l=>`<option value="${esc(l)}">${esc(LEVEL_NAME[l]||l)}</option>`).join("");
+  const types=[...new Set(bankItems.map(it=>it.type).filter(Boolean))];
+  const bar=$("bankTypeBar");
+  bar.innerHTML=types.map(t=>{
+    const meta=QTYPE_META[t]||{label:t,group:"cet"};
+    return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" checked> <span class="qt-name">${esc(meta.label||t)}</span></label>`;
+  }).join("");
+  $("bankHint").textContent=`当前库存 ${bankItems.length} 套现成题目`;
+}
+function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
+function onBankLevelChange(){ setBankStatus(""); }
+function resetSettings(){
+  stopSpeech();
+  $("drillCard").style.display="none";
+  $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none";
+  $("settingsCard").style.display="";
+  usedFiles=new Set();
+  setBankStatus("");
+}
+function startFromBank(){
+  const lv=$("bankLevel").value; const types=selectedTypes();
+  if(!bankItems.length){ setBankStatus("题库暂为空，导入题目后即可抽题。","err"); return; }
+  if(!types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
+  const pool=bankItems.filter(it=>it.level===lv&&types.includes(it.type));
+  if(!pool.length){ setBankStatus("该难度 / 题型暂无现成题库，敬请期待。","err"); return; }
+  const fresh=pool.filter(it=>!usedFiles.has(it.file));
+  const cand=fresh.length?fresh:pool;
+  const it=cand[Math.floor(Math.random()*cand.length)];
+  usedFiles.add(it.file);
+  loadPaper(it.file);
 }
 
 async function loadPaper(file){
+  setBankStatus("");
   setStatus("正在载入题目…","info");
   try{
     const r=await fetch("data/"+file); if(!r.ok) throw new Error("HTTP "+r.status);
@@ -333,17 +382,13 @@ async function loadPaper(file){
   }catch(e){ setStatus("题目载入失败："+e.message,"err"); }
 }
 
-function backToLibrary(){
-  stopSpeech();
-  $("drillCard").style.display="none";
-  $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none";
-  $("libraryCard").style.display="";
-  loadLibrary();
+function backToSettings(){
+  resetSettings();
 }
 
 /* ================= 渲染答题区 ================= */
 function renderDrill(){
-  $("libraryCard").style.display="none";
+  $("settingsCard").style.display="none";
   $("drillCard").style.display="";
   $("paperTitle").textContent="📝 "+(current.meta.title||"阅读理解");
   $("gradeResult").textContent="";
@@ -749,7 +794,7 @@ document.addEventListener("click",e=>{
   fn();
 });
 
-loadLibrary();
+loadBank();
 </script>
 </body>
 </html>
