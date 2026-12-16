@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.91</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.92</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -1007,7 +1007,7 @@ async function genMatching(lv,topic){
       const c2=normalizeMatchCaps(cleanArticleText(again, lv));
       if(c2){ if(matchingLabels(c2).length>=6) cleaned=c2; }
     }
-    return {title:"",text:cleanArticleText(cleaned, lv)};
+    return {title:"",text:cleanArticleText(trimMatchTruncated(cleaned), lv)};
   }catch(e){ setStatus("⚠ 长篇阅读材料生成失败："+e.message,"err"); return {title:"",text:""}; }
 }
 
@@ -1018,6 +1018,11 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     : "题干 q、选项 options 与解析 explain 均使用中文；解析以 A/B/C/D 字母指代选项，严禁用字母 X/Y/Z 或「某/该选项」等占位符指代，也禁止用数字 1/2/3/4 代替字母。";
   let all=[];
   for(const d of pl.dist){
+    if(d.type==="banked"){
+      // A2：选词填空题干由程序直出（被挖句 + 词库下标），不再调模型出题，保证空位/词库/答案确定性对齐
+      all=all.concat(buildBankedQuiz(passage,pi));
+      continue;
+    }
     const target=d.count;
     const ask=`${QTYPE_META[d.type].label} ${target} 道（必须输出恰好 ${target} 道独立题目，每题对应一个空/一个段落，不得合并、不得少于目标数量）`;
     const bankNote=passage.words&&passage.words.length
@@ -1065,6 +1070,8 @@ async function buildQuizForPassage(lv,pl,passage,pi){
     // 仔细阅读 / 判断：打乱选项顺序，使正确答案位置分散（选词词库与匹配标号不参与洗牌）
     if((q.type==="careful"||q.type==="tf")&&q.options.length>=2) shuffleOptions(q);
   });
+  /* 段落匹配答案对位复核：题干与模型所标段落零重合时回退到重合度最高段，纠正对错段 */
+  reconcileMatching(all, passage);
   /* 段落匹配：题目显示顺序确定性打乱，使题序与段落行文顺序解耦（每题保留各自正确段落，不改动答案） */
   const mIdx=all.map((q,i)=>q.type==="matching"?i:-1).filter(i=>i>-1);
   if(mIdx.length>1){
@@ -1098,7 +1105,7 @@ function finalizeQuiz(failed){
 /* 提交判分后再懒加载复盘：词汇 / 长难句 / 对照三项并发请求，各自容错、互不阻塞 */
 async function fetchReview(){
   const lv=curLevel();
-  const article=normalizedArticle||$("article").value.trim();
+  const article=normalizedArticle||$("article").value.trim()||passages.map(p=>p&&p.text||"").join("\n\n");
   if(!article) return;
   let reviewErr=false;
   const t0=performance.now();
@@ -1213,6 +1220,81 @@ function _contentWords(s){
 }
 function _lastSentence(s){ const m=String(s||"").match(/[^.!?]*[.!?]\s*$/); return m?m[0]:String(s||""); }
 function _firstSentence(s){ const m=String(s||"").match(/^[^.!?]*[.!?]/); return m?m[0]:String(s||""); }
+/* A2 程序化直出选词填空题：材料 / 词库 / 正确词均由 autoBankCloze 确定，题干取被挖句、ans 取正确词在词库下标，不再调模型出题 */
+function buildBankedQuiz(passage, pi){
+  const words=(passage&&passage.words)||[];
+  const answersLower=(passage&&passage.answers)||[];
+  const text=String((passage&&passage.text)||"");
+  const blanks=(text.match(/_{3,}/g)||[]).length;
+  if(blanks<=0||!words.length) return [];
+  const sentences=text.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);
+  const blankSent=[];
+  let b=0;
+  sentences.forEach((sent,si)=>{
+    const cnt=(sent.match(/_{3,}/g)||[]).length;
+    for(let k=0;k<cnt;k++){ blankSent[b]=si; b++; }
+  });
+  const quiz=[];
+  for(let n=0;n<blanks;n++){
+    const si=blankSent[n];
+    let sent=sentences[si]||"";
+    const inSent=blankSent.map((v,k)=>v===si?k:-1).filter(k=>k>-1);
+    let k=0;
+    sent=sent.replace(/_{3,}/g,()=>{
+      const other=inSent[k++];
+      if(other===n) return "___";
+      const w=words[other];
+      return w!=null?String(w):"___";
+    });
+    const ansLower=String(answersLower[n]||"").toLowerCase();
+    let ans=words.findIndex(w=>String(w).toLowerCase()===ansLower);
+    if(ans<0) ans=n; // 兜底：正确词排在词库前 need 位
+    const right=words[ans]!=null?String(words[ans]):"";
+    quiz.push({
+      type:"banked", pi, layer:"detail", score:QTYPE_META.banked.score,
+      q:sent.trim(), options:words.slice(), ans,
+      explain:`根据原文语境，空格处应填入「${right}」。`
+    });
+  }
+  return quiz;
+}
+
+/* 段落匹配答案对位复核：模型 ans 段与题干实词零重合、而他段有重合时，回退到重合度最高段，避免对错段 */
+function reconcileMatching(quiz, passage){
+  const labels=matchingLabels(passage.text||"");
+  if(labels.length<2) return;
+  const segMap={};
+  String(passage.text||"").split(/\n+/).forEach(line=>{
+    const m=line.match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
+    if(m) segMap[m[1]]=_contentWords(m[2]);
+  });
+  const segKw=labels.map(L=>new Set(segMap[L]||[]));
+  quiz.forEach(q=>{
+    if(q.type!=="matching") return;
+    const qKw=new Set(_contentWords(q.q||""));
+    if(!qKw.size) return;
+    const score=segKw.map(seg=>{ let s=0; qKw.forEach(w=>{ if(seg.has(w)) s++; }); return s; });
+    const cur=q.ans;
+    const best=score.indexOf(Math.max.apply(null,score));
+    if((cur<0||score[cur]===0)&&score[best]>0) q.ans=best;
+  });
+}
+
+/* 剔除匹配长文尾部被截断的残段：最后一个标号段若无句末标点且词数过少，视为输出中断残留 */
+function trimMatchTruncated(text){
+  const lines=String(text||"").split(/\r?\n+/);
+  let lastLabel=-1;
+  lines.forEach((l,i)=>{ if(/^\s*[A-P]\s*[.、．:：-]/.test(l)) lastLabel=i; });
+  if(lastLabel<0) return text;
+  const m=lines[lastLabel].match(/^\s*([A-P])\s*[.、．:：-]\s*(.*)$/);
+  if(m){
+    const body=m[2].trim();
+    const wc=body.split(/\s+/).filter(Boolean).length;
+    if(!/[.!?]["'”’]?$/.test(body)&&wc<15) lines.splice(lastLabel,1);
+  }
+  return lines.join("\n");
+}
+
 function orderBankedByPosition(text, idxs){
   const parts=String(text||"").split(/_{3,}/);
   const blanks=parts.length-1;
@@ -1478,6 +1560,8 @@ function exportTxt(){
     const pl=plan[pi]||{};
     L.push(`—— 第 ${pi+1} 篇${pl.label?`（${pl.label}）`:""} ——`);
     if(p.words&&p.words.length) L.push(`备选词库：${p.words.join(" / ")}`);
+    const matchLabels=matchingLabels(p.text||"");
+    if(matchLabels.length) L.push(`选项 ${matchLabels.join("")}`);
     L.push(p.text||"（无文章）");
     L.push("");
     const qs=aiQuiz.map((q,qi)=>({q,qi})).filter(x=>(x.q.pi||0)===pi);
@@ -1486,7 +1570,8 @@ function exportTxt(){
     qs.forEach(({q,qi})=>{
       const wt=q.score?`（${q.score} 分）`:"";
       L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`);
-      if(q.options&&q.options.length){ q.options.forEach((o,oi)=>L.push(q.type==="matching"?`   ${o}`:`   ${optLetter(oi)}. ${o}`)); }
+      // 选词词库 / 匹配标号已在篇首列出一次，题目下不再重复；仅仔细阅读等保留逐题选项
+      if(q.options&&q.options.length&&q.type!=="banked"&&q.type!=="matching"){ q.options.forEach((o,oi)=>L.push(`   ${optLetter(oi)}. ${o}`)); }
     });
     L.push("");
     // 【答案】：客观题正确选项 + 主观题参考答案
@@ -1508,7 +1593,7 @@ function exportTxt(){
     L.push(`${vi+1}. ${v.term}${v.pos?`（${v.pos}）`:""} 释义：${v.meaning||""}`);
     if(v.note) L.push(`   讲解：${v.note}`);
     if(v.example) L.push(`   例句：${v.example}`);
-  }); } else L.push("（本次未生成）");
+  }); } else L.push("");
   L.push("");
   // 【长难句】
   L.push("【长难句】");
@@ -1517,11 +1602,11 @@ function exportTxt(){
     if(a.structure) L.push(`   结构：${a.structure}`);
     if(a.translation) L.push(`   译文：${a.translation}`);
     if(a.note) L.push(`   要点：${a.note}`);
-  }); } else L.push("（本次未生成）");
+  }); } else L.push("");
   L.push("");
   // 【对照译文】
   L.push("【对照译文】");
-  if(paragraphsData.length){ paragraphsData.forEach(p=>{ L.push(`[原文] ${p.en}`); L.push(`[译文] ${p.zh}`); }); } else L.push("（本次未生成）");
+  if(paragraphsData.length){ paragraphsData.forEach(p=>{ L.push(`[原文] ${p.en}`); L.push(`[译文] ${p.zh}`); }); } else L.push("");
   L.push("");
   // 【作答记录】（若有）
   const hasRecord=aiQuiz.some((q,qi)=>String(aiAnswers[qi]||"").trim()||q._grade);
