@@ -110,16 +110,22 @@
     <div><div class="brand-title">题库精练 · 听力训练</div><div class="brand-sub">Question Bank · AALTS-QB · By CreativeLearner</div></div>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：听力材料、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度与题型，点「生成试题（题库抽题）」从题库抽一套；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
+  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：听力材料、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度、题型与数量，点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
 </div></header>
 
 <div class="wrap">
-  <!-- ① 选择难度与题型（题库抽题） -->
+  <!-- ① 选择难度、题型与数量（题库抽题） -->
   <div class="card" id="settingsCard">
-    <h2 class="sec">① 选择难度与题型</h2>
+    <h2 class="sec">① 选择难度、题型与数量</h2>
     <div class="toolbar">
       <label class="muted">难度</label>
       <select id="bankLevel" style="width:auto" onchange="onBankLevelChange()"></select>
+      <label class="muted" style="margin-left:14px">数量</label>
+      <select id="bankCount" style="width:auto" onchange="refreshBankHint()">
+        <option value="1">1 套 / 类</option>
+        <option value="2">2 套 / 类</option>
+        <option value="3">3 套 / 类</option>
+      </select>
     </div>
     <div class="toolbar bank-filter" id="bankTypeBar"></div>
     <div class="toolbar">
@@ -348,22 +354,21 @@ function renderTypeBar(){
   bar.innerHTML=types.map(t=>{
     const meta=QTYPE_META[t]||{label:t,group:"cet"};
     const checked=(prevChecked.size===0||prevChecked.has(t))?"checked":"";
-    return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" ${checked} onchange="refreshBankHint()"> <span class="qt-name">${esc(meta.label||t)}</span><span class="muted" style="margin-left:4px">· ${stock[t]} 套</span></label>`;
+    return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" ${checked} onchange="refreshBankHint()"> <span class="qt-name">${esc(meta.label||t)}</span></label>`;
   }).join("") || `<span class="muted">该难度暂无现成题目，题库持续扩充中。</span>`;
 }
 function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
-/* 当前选择可抽套数 / 预估题量 */
+/* 当前选择对应的题库子池（pool：所选难度+题型；fresh：本轮未抽过） */
 function bankSelection(){
   const lv=$("bankLevel").value; const types=selectedTypes();
   const pool=bankItems.filter(it=>it.level===lv&&(!types.length||types.includes(it.type)));
   const fresh=pool.filter(it=>!usedFiles.has(it.file));
-  return { lv, types, pool, fresh, quiz: pool.reduce((n,i)=>n+(i.count||0),0) };
+  return { lv, types, pool, fresh };
 }
 function refreshBankHint(){
-  const sel=bankSelection();
   if(!bankItems.length){ $("bankHint").textContent="题库暂为空，导入题目后即可抽题。"; return; }
-  if(!sel.types.length){ $("bankHint").textContent=`当前难度共 ${sel.pool.length} 套现成题目，题库持续扩充中`; return; }
-  $("bankHint").textContent=`已勾 ${sel.types.length} 类题型，可抽 ${sel.fresh.length} 套（未抽过），预估 ${sel.quiz} 题`;
+  if(!selectedTypes().length){ $("bankHint").textContent="请勾选要练习的题型，可多选。"; return; }
+  $("bankHint").textContent="已勾选题型，点上方按钮开始抽题组卷。";
 }
 function onBankLevelChange(){ setBankStatus(""); renderTypeBar(); refreshBankHint(); }
 function resetSettings(){
@@ -378,16 +383,22 @@ function startFromBank(){
   const sel=bankSelection();
   if(!bankItems.length){ setBankStatus("题库暂为空，导入题目后即可抽题。","err"); return; }
   if(!sel.types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
-  /* 按勾选题型分别随机抽一套：每种题型独立子池，优先本轮未抽过的套 */
+  /* 按勾选题型分别随机抽 N 套：每种题型独立子池，优先本轮未抽过的套 */
+  const N=Math.max(1,Math.min(3,parseInt($("bankCount").value,10)||1));
   const picked=[], skipped=[];
   sel.types.forEach(t=>{
     const pool=sel.pool.filter(it=>it.type===t);
     if(!pool.length){ skipped.push(QTYPE_META[t]?QTYPE_META[t].label:t); return; }
     const fresh=pool.filter(it=>!usedFiles.has(it.file));
-    const cand=fresh.length?fresh:pool;
-    const it=cand[Math.floor(Math.random()*cand.length)];
-    if(!picked.includes(it.file)) picked.push(it.file);
-    usedFiles.add(it.file);
+    const base=fresh.length?fresh:pool;
+    const shuffled=[...base].sort(()=>Math.random()-0.5);
+    const take=shuffled.slice(0,N);
+    if(fresh.length<N){
+      const rest=pool.filter(it=>!take.includes(it)&&!usedFiles.has(it.file)&&!picked.includes(it.file));
+      rest.sort(()=>Math.random()-0.5);
+      take.push(...rest.slice(0,N-take.length));
+    }
+    take.forEach(it=>{ if(!picked.includes(it.file)){ picked.push(it.file); usedFiles.add(it.file); } });
   });
   if(!picked.length){ setBankStatus("该难度 / 题型暂无现成题库，敬请期待。","err"); return; }
   const btn=$("btnStartBank"); btn.disabled=true;
