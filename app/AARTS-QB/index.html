@@ -334,7 +334,7 @@ function renderBankPanel(){
     const meta=QTYPE_META[t]||{label:t,group:"cet"};
     return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" checked> <span class="qt-name">${esc(meta.label||t)}</span></label>`;
   }).join("");
-  $("bankHint").textContent=`当前库存 ${bankItems.length} 套现成题目`;
+  $("bankHint").textContent=`当前库存 ${bankItems.length} 套现成题目，题库持续扩充中`;
 }
 function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
 function onBankLevelChange(){ setBankStatus(""); }

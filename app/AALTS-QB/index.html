@@ -114,7 +114,7 @@ function renderPanel(){
   bar.innerHTML=types.length
     ? types.map(t=>`<label class="qtype-item"><input type="checkbox" class="bt-on" value="${esc(t)}" checked> <span class="qt-name">${esc(TYPE_LABEL[t]||t)}</span></label>`).join("")
     : `<span class="muted">题型将随听力题库入库后在此勾选。</span>`;
-  $("bankHint").textContent=bankItems.length?`当前库存 ${bankItems.length} 套现成题目`:"听力题库暂未开放";
+  $("bankHint").textContent=bankItems.length?`当前库存 ${bankItems.length} 套现成题目，题库持续扩充中`:"听力题库暂未开放";
 }
 function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
 function resetSettings(){ usedFiles=new Set(); setBankStatus(""); }
