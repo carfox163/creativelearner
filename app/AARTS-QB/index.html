@@ -92,7 +92,15 @@
   .qtype-item.cet{background:#eef6f7;border-color:#c7e3e8}
   .qtype-item.extra{background:#fff7ef;border-color:#f0d9b8}
   .qtype-item .qt-name{font-size:13px}
-  .bank-filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .qtype-item input[type=checkbox]{margin:0}
+  .qt-group{margin:6px 0}
+  .qt-group-title{font-size:12px;color:var(--sub);font-weight:700;margin:4px 0}
+  .qt-items{display:flex;flex-wrap:wrap;gap:8px}
+  .qt-mini{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub)}
+  .qt-mini select{width:auto;padding:3px 6px;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  .qt-mini select:disabled{opacity:.4;cursor:not-allowed;background:#f2f4f5}
+  .qt-fixed{font-size:12px;color:var(--sub)}
+  .qt-total{margin-top:8px}
   .status{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;display:none}
   .status.ok{display:block;background:#e7f6ef;color:#1f6b47;border:1px solid #b7e6cf}
   .status.err{display:block;background:#fdecec;color:#8a2b28;border:1px solid #f3c2c1}
@@ -110,24 +118,18 @@
     <div><div class="brand-title">题库精练 · 阅读训练</div><div class="brand-sub">Question Bank · AARTS-QB · By CreativeLearner</div></div>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：文章、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度、题型与数量，点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
+  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：文章、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度与题型（含各类抽取套数），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
 </div></header>
 
 <div class="wrap">
-  <!-- ① 选择难度、题型与数量（题库抽题） -->
+  <!-- ① 选择难度与题型（题库抽题） -->
   <div class="card" id="settingsCard">
-    <h2 class="sec">① 选择难度、题型与数量</h2>
+    <h2 class="sec">① 选择难度与题型</h2>
     <div class="toolbar">
       <label class="muted">难度</label>
       <select id="bankLevel" style="width:auto" onchange="onBankLevelChange()"></select>
-      <label class="muted" style="margin-left:14px">数量</label>
-      <select id="bankCount" style="width:auto" onchange="refreshBankHint()">
-        <option value="1">1 套 / 类</option>
-        <option value="2">2 套 / 类</option>
-        <option value="3">3 套 / 类</option>
-      </select>
     </div>
-    <div class="toolbar bank-filter" id="bankTypeBar"></div>
+    <div class="toolbar" id="bankTypeBar" style="gap:10px;flex-wrap:wrap"></div>
     <div class="toolbar">
       <button class="btn primary" id="btnStartBank" onclick="startFromBank()">▶ 生成试题（题库抽题）</button>
       <button class="btn" onclick="resetSettings()">🔄 重置</button>
@@ -325,76 +327,120 @@ function setBankStatus(msg,type){ const el=$("bankStatus"); if(!msg){ el.classNa
 async function loadBank(){
   try{
     const r=await fetch("data/index.json"); const d=await r.json();
-    bankItems=d.items||[]; renderBankPanel();
+    bankItems=d.items||[]; initCfg(); renderBankPanel();
   }catch(e){
     setBankStatus("题库清单加载失败："+(e.message||""),"err");
   }
 }
-/* 某难度下各题型的库存套数 */
+/* 题型勾选配置：on 是否勾选，count 抽取套数（0–3） */
+let typeCfg={};
+function ensureCfg(t){ if(!typeCfg[t]) typeCfg[t]={on:false,count:1}; return typeCfg[t]; }
+function initCfg(){
+  typeCfg={};
+  Object.keys(QTYPE_META).forEach(t=>ensureCfg(t));
+}
+/* 按当前难度库存，默认勾选第一个客观题型 1 套 */
+function pickDefault(){
+  const lv=$("bankLevel").value;
+  const pool=bankItems.filter(it=>it.level===lv);
+  const first=OBJECTIVE_TYPES.find(t=>pool.some(i=>i.type===t))||Object.keys(QTYPE_META)[0];
+  if(first){ ensureCfg(first).on=true; ensureCfg(first).count=1; }
+}
+/* 某难度下各题型的库存套数（仅判断该难度有无该题型） */
 function typeStock(level){
   const stock={};
   bankItems.filter(it=>it.level===level).forEach(it=>{ stock[it.type]=(stock[it.type]||0)+1; });
   return stock;
 }
+const LEVEL_GROUP={
+  zh:["hsk4","hsk5","hsk6","mhk3","mhk4","zhongkao_zh","gaokao_zh","daxue_zh","xingce_zh"],
+  en:["zhongkao_en","gaokao_en","cet4","cet6","kaoyan_en","tem4","tem8","ielts","toefl"]
+};
 function renderBankPanel(){
   const lv=$("bankLevel");
   const levels=[...new Set(bankItems.map(it=>it.level).filter(Boolean))];
-  lv.innerHTML=levels.map(l=>`<option value="${esc(l)}">${esc(LEVEL_NAME[l]||l)}</option>`).join("");
+  const optgroup=(label,arr)=>{ const ls=arr.filter(l=>levels.includes(l)); if(!ls.length) return ""; return `<optgroup label="${label}">`+ls.map(l=>`<option value="${esc(l)}">${esc(LEVEL_NAME[l]||l)}</option>`).join("")+`</optgroup>`; };
+  lv.innerHTML=optgroup("中文阅读",LEVEL_GROUP.zh)+optgroup("英语阅读",LEVEL_GROUP.en);
+  pickDefault();
   renderTypeBar();
   refreshBankHint();
 }
+const GROUPS=[["cet","真题题型"],["extra","其他题型"]];
 function renderTypeBar(){
   const lv=$("bankLevel").value;
   const stock=typeStock(lv);
-  const types=Object.keys(stock).sort();
-  const prevChecked=new Set(selectedTypes());
   const bar=$("bankTypeBar");
-  bar.innerHTML=types.map(t=>{
-    const meta=QTYPE_META[t]||{label:t,group:"cet"};
-    const checked=(prevChecked.size===0||prevChecked.has(t))?"checked":"";
-    return `<label class="qtype-item ${meta.group||"cet"}"><input type="checkbox" class="bt-on" value="${esc(t)}" ${checked} onchange="refreshBankHint()"> <span class="qt-name">${esc(meta.label||t)}</span></label>`;
-  }).join("") || `<span class="muted">该难度暂无现成题目，题库持续扩充中。</span>`;
+  let html="";
+  GROUPS.forEach(([g,title])=>{
+    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].group===g&&stock[t]);
+    if(!types.length) return;
+    const items=types.map(t=>{
+      const meta=QTYPE_META[t]; const c=ensureCfg(t);
+      const off=c.on?"":"disabled";
+      const countSel=`<label class="qt-mini"><select class="qt-count" data-t="${t}" ${off}>${[0,1,2,3].map(n=>`<option value="${n}" ${c.count===n?"selected":""}>${n}</option>`).join("")}</select> 套</label>`;
+      return `<label class="qtype-item ${g}">
+        <input type="checkbox" class="qt-on" value="${esc(t)}" ${c.on?"checked":""}>
+        <span class="qt-name">${esc(meta.label||t)}</span>
+        ${countSel}
+        <span class="qt-fixed">题库成套</span>
+      </label>`;
+    }).join("");
+    html+=`<div class="qt-group"><span class="qt-group-title">${title}</span><div class="qt-items">${items}</div></div>`;
+  });
+  bar.innerHTML=html || `<span class="muted">该难度暂无现成题目，题库持续扩充中。</span>`;
+  bar.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
+    const c=ensureCfg(cb.value); c.on=cb.checked;
+    if(cb.checked&&c.count<1) c.count=1; if(!cb.checked) c.count=0;
+    renderTypeBar();
+  }));
+  bar.querySelectorAll(".qt-count").forEach(s=>s.addEventListener("change",()=>{
+    const c=ensureCfg(s.dataset.t); c.count=parseInt(s.value,10)||0; c.on=c.count>0; renderTypeBar();
+  }));
+  refreshBankHint();
 }
-function selectedTypes(){ return [...document.querySelectorAll(".bt-on:checked")].map(c=>c.value); }
-/* 当前选择对应的题库子池（pool：所选难度+题型；fresh：本轮未抽过） */
+/* 当前勾选的题型及套数 */
+function selectedTypes(){ return Object.keys(typeCfg).filter(t=>typeCfg[t].on&&typeCfg[t].count>0); }
 function bankSelection(){
   const lv=$("bankLevel").value; const types=selectedTypes();
-  const pool=bankItems.filter(it=>it.level===lv&&(!types.length||types.includes(it.type)));
+  const pool=bankItems.filter(it=>it.level===lv&&types.includes(it.type));
   const fresh=pool.filter(it=>!usedFiles.has(it.file));
   return { lv, types, pool, fresh };
 }
 function refreshBankHint(){
   if(!bankItems.length){ $("bankHint").textContent="题库暂为空，导入题目后即可抽题。"; return; }
-  if(!selectedTypes().length){ $("bankHint").textContent="请勾选要练习的题型，可多选。"; return; }
-  $("bankHint").textContent="已勾选题型，点上方按钮开始抽题组卷。";
+  const types=selectedTypes();
+  if(!types.length){ $("bankHint").textContent="请勾选要练习的题型，可多选。"; return; }
+  const sets=types.reduce((n,t)=>n+ensureCfg(t).count,0);
+  $("bankHint").textContent=`已勾选 ${types.length} 类题型 · 计划 ${sets} 套`;
 }
-function onBankLevelChange(){ setBankStatus(""); renderTypeBar(); refreshBankHint(); }
+function onBankLevelChange(){ setBankStatus(""); initCfg(); pickDefault(); renderTypeBar(); refreshBankHint(); }
 function resetSettings(){
   stopSpeech();
   $("drillCard").style.display="none";
   $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none";
   $("settingsCard").style.display="";
   usedFiles=new Set();
+  initCfg(); renderBankPanel();
   setBankStatus("");
 }
 function startFromBank(){
   const sel=bankSelection();
   if(!bankItems.length){ setBankStatus("题库暂为空，导入题目后即可抽题。","err"); return; }
   if(!sel.types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
-  /* 按勾选题型分别随机抽 N 套：每种题型独立子池，优先本轮未抽过的套 */
-  const N=Math.max(1,Math.min(3,parseInt($("bankCount").value,10)||1));
+  /* 按勾选题型分别随机抽对应套数：每种题型独立子池，优先本轮未抽过的套 */
   const picked=[], skipped=[];
   sel.types.forEach(t=>{
+    const c=ensureCfg(t);
     const pool=sel.pool.filter(it=>it.type===t);
     if(!pool.length){ skipped.push(QTYPE_META[t]?QTYPE_META[t].label:t); return; }
     const fresh=pool.filter(it=>!usedFiles.has(it.file));
     const base=fresh.length?fresh:pool;
     const shuffled=[...base].sort(()=>Math.random()-0.5);
-    const take=shuffled.slice(0,N);
-    if(fresh.length<N){
+    const take=shuffled.slice(0,c.count);
+    if(fresh.length<c.count){
       const rest=pool.filter(it=>!take.includes(it)&&!usedFiles.has(it.file)&&!picked.includes(it.file));
       rest.sort(()=>Math.random()-0.5);
-      take.push(...rest.slice(0,N-take.length));
+      take.push(...rest.slice(0,c.count-take.length));
     }
     take.forEach(it=>{ if(!picked.includes(it.file)){ picked.push(it.file); usedFiles.add(it.file); } });
   });
@@ -443,7 +489,13 @@ function backToSettings(){
 function renderDrill(){
   $("settingsCard").style.display="none";
   $("drillCard").style.display="";
-  $("paperTitle").textContent="📝 "+(current.meta.title||"阅读理解");
+  const meta=current.meta||{};
+  const typeLabels=[...new Set(plan.map(p=>p.label).filter(Boolean))];
+  const lvName=LEVEL_NAME[meta.level]||"";
+  let title;
+  if(passages.length<=1&&typeLabels.length<=1){ title=meta.title||"阅读理解"; }
+  else{ title=(lvName||meta.title||"阅读理解")+(typeLabels.length?" · "+typeLabels.join("/"):""); }
+  $("paperTitle").textContent="📝 "+title;
   $("gradeResult").textContent="";
   $("exportBtn").disabled=true; $("submitBtn").disabled=false;
   const body=$("readingBody"); body.innerHTML="";
