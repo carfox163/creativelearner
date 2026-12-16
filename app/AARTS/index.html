@@ -247,7 +247,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.93</div>
+<div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · <a href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer">AI-Assisted Reading Training System（AARTS）</a> · v2.94</div>
 
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
@@ -351,9 +351,9 @@ const LEVELS={
   gaokao_en:{id:"gaokao_en",lang:"en",qLang:"en",name:"高考英语",range:"300–350 词",min:300,max:350,unit:"词",
     brief:"以高考 3500 大纲词为核心，可适当加入熟词僻义与派生词；包含少量基础定语、状语从句；题型覆盖主旨概括、简单推理。"},
   cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"300–350 词/篇",min:300,max:350,unit:"词",
-    brief:"四级阅读：核心词与常用词组，题材含科普说明文、新闻报道、议论文；长难句约 20%。真题三段式篇幅——选词填空短文 200–250 词；长篇匹配约 1000 词、12–15 段；仔细阅读每篇 300–350 词。题型考察信息定位细节、推理与段落主旨归纳。CET 阅读题均为客观选择题。"},
+    brief:"四级阅读：词汇严格限于 CET-4 大纲核心词与常用词组，超纲词不超过 3 个；题材含科普说明文、新闻报道、议论文；长难句约 20%。真题三段式篇幅——选词填空短文 200–250 词；长篇匹配约 1000 词、12–15 段；仔细阅读每篇 300–350 词。题型考察信息定位细节、推理与段落主旨归纳。CET 阅读题均为客观选择题。"},
   cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"400–450 词/篇",min:400,max:450,unit:"词",
-    brief:"六级阅读：覆盖六级核心词与常用词组，加入社科、文化类专业词汇；长难句约 35%，文本更长、逻辑分析要求更高。真题三段式篇幅——选词填空短文 250–300 词；长篇匹配约 1200 词、12–15 段；仔细阅读每篇 400–450 词。题型考察态度判断、推理与跨段信息整合。CET 阅读题均为客观选择题。"},
+    brief:"六级阅读：词汇以 CET-6 大纲为限，超纲词不超过 5 个；在四级核心词基础上加入社科、文化类专业词汇；长难句约 35%，文本更长、逻辑分析要求更高。真题三段式篇幅——选词填空短文 250–300 词；长篇匹配约 1200 词、12–15 段；仔细阅读每篇 400–450 词。题型考察态度判断、推理与跨段信息整合。CET 阅读题均为客观选择题。"},
   kaoyan_en:{id:"kaoyan_en",lang:"en",qLang:"en",name:"考研英语",range:"400–460 词",min:400,max:460,unit:"词",
     brief:"以考研核心词为主，重点考察熟词僻义；允许少量无注释的超纲派生词；大量出现从句嵌套、插入语类长难句；以科学说明文、议论文为主；配套覆盖深层逻辑推理、干扰选项辨析。"},
   tem4:{id:"tem4",lang:"en",qLang:"en",name:"TEM-4 专四",range:"450–700 词",min:450,max:700,unit:"词",
@@ -932,10 +932,13 @@ function autoBankCloze(text,need){
     });
   });
   const outText=normalizeBlanks(outSentences.join(" "));
-  // 词库：正确词 + 干扰词（同篇未挖候选 → 内置表兜底，跨词性混排），共 15
+  // 词库：正确词 + 干扰词（优先内置 CET 词表且不在本文出现，不足再取同篇未挖候选；避免干扰词在文中原位可见而被直接排除，跨词性混排），共 15
   const distract=[]; const dSeen=new Set(correctLower);
-  candidates.filter(c=>!correctLower.has(c.lower)).forEach(c=>{ if(distract.length<15-need&&!dSeen.has(c.lower)){dSeen.add(c.lower);distract.push(c.raw);} });
-  for(const w of BANK_FILLERS){ if(distract.length>=15-need) break; const k=w.toLowerCase(); if(!dSeen.has(k)){dSeen.add(k);distract.push(w);} }
+  const artWords=new Set((raw.toLowerCase().match(/[a-z][a-z'-]*/g)||[]));
+  for(const w of BANK_FILLERS){ if(distract.length>=15-need) break; const k=w.toLowerCase(); if(dSeen.has(k)||artWords.has(k)) continue; dSeen.add(k);distract.push(w); }
+  if(distract.length<15-need){
+    candidates.filter(c=>!correctLower.has(c.lower)).forEach(c=>{ if(distract.length<15-need&&!dSeen.has(c.lower)){dSeen.add(c.lower);distract.push(c.raw);} });
+  }
   const words=correct.concat(distract).slice(0,15);
   return {text:outText,words,answers:[...correctLower]};
 }
@@ -1451,7 +1454,8 @@ function gradeQuiz(){
         if(selEl){ selEl.classList.add(sel===q.ans?"correct":"wrong"); }
         if(ansEl){ ansEl.hidden=false; ansEl.textContent="✓ "+optLetter(q.ans)+". "+rightWord; ansEl.classList.toggle("wrong",sel!==q.ans); }
       }
-      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${sel===q.ans?"good":"warn"}">${sel===q.ans?"回答正确":"回答错误"}</span>`;
+      const answered=sel!==null&&sel!==undefined;
+      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.explain||"","zh")} <span class="badge ${sel===q.ans?"good":"warn"}">${sel===q.ans?"回答正确":(answered?"回答错误":"未作答")}</span>`;
     }
     ex.classList.add("show");
   });
@@ -1459,7 +1463,7 @@ function gradeQuiz(){
   $("exportBtn").disabled=false;
   const acc=objective?Math.round(right/objective*100):0;
   const score=Math.round(objScore*10)/10, maxScore=Math.round(objMax*10)/10;
-  $("gradeResult").textContent=`答题用时 ${sec} 秒 · 客观 ${right}/${objective}（${acc}%） · 得分 ${score}/${maxScore} 分`;
+  $("gradeResult").textContent=`答题用时 ${sec} 秒 · 答对 ${right}/${objective} 题（${acc}%） · 得分 ${score}/${maxScore} 分`;
   // 提交后异步生成并展示复盘教学内容（词汇、长难句、对照），不阻塞判分
   fetchReview();
   // 记录历史（主观均分待批阅回填）
@@ -1979,13 +1983,13 @@ const ANALYSIS_SYSTEM=`你是专业的阅读理解教研助手。从给定文章
 {
   "analysis": [ {"sentence": "句子原文", "structure": "主干、从句或修辞成分拆解", "translation": "译文", "note": "学习要点"} ]
 }
-要求：拆解主干、从句与修饰成分，给出译文和学习要点；中文文章侧重关键句的句间逻辑与表达作用。
+要求：拆解主干、从句与修饰成分，给出译文和学习要点；拆解须符合真实语法层次，准确区分主句、从句、被动语态与修饰成分，by 引导的施动者短语不是宾语，不得误标语法成分；没有把握的结构宁可从简说明，不得编造或误用语法术语；中文文章侧重关键句的句间逻辑与表达作用。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
 
 const COMPARE_EN_SYSTEM=`你是大学 / 应试英语阅读教研助手。根据用户提供的英文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
 【硬性格式】最外层单个对象，以 { 开头、以 } 结尾；只含 translations 一个键，是中文译文数组：
 { "translations": ["第一段中文译文", "第二段中文译文", "..."] }
-要求：按原文自然段落顺序逐段翻译，只输出中文译文，不要复述英文原文，段数与原文段落一一对应；译文通顺准确。
+要求：按原文自然段落顺序逐段翻译，只输出中文译文，不要复述英文原文，段数与原文段落一一对应；译文必须为纯中文，不得保留、夹杂任何英文单词或词组（专有名词可保留原文并在括号内加中文注释），不得漏译、跳译或机翻腔；译文通顺准确、符合中文表达习惯。
 【引号禁令】除包裹整个字符串的外层引号外，字符串内部严禁再出现英文直双引号 "；引用一律用中文直角引号「」或单引号 '。`;
 
 const COMPARE_ZH_SYSTEM=`你是中文—英文双语翻译教研助手。根据用户提供的中文文章，只输出一个严格合法的 JSON 对象（不要多余文字、不要 markdown 代码块、不要在 JSON 外附加说明）。
