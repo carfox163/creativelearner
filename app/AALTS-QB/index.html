@@ -116,9 +116,10 @@
       <img class="logo" src="../../assets/creativelearner-logo.webp" alt="CreativeLearner 品牌 Logo">
     </a>
     <div><div class="brand-title">题库精练 · 听力训练</div><div class="brand-sub">Question Bank · AALTS-QB · By CreativeLearner</div></div>
+    <a class="home-link" href="bank.html">📊 听力题库一览</a>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：听力材料、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选择难度与题型（含各类抽取套数），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
+  <div class="edge-note">💡 本题库为<b>后台预制现成题库</b>：听力材料、题目、答案与解析均来自建好的题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
 </div></header>
 
 <div class="wrap">
@@ -195,7 +196,7 @@
   </div>
 </div>
 
-<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练听力版（AALTS-QB）· v1.0</div>
+<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练听力版（AALTS-QB）· v1.1</div>
 
 <script>
 /* ================= 基础工具 ================= */
@@ -211,13 +212,14 @@ function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).fo
 const QTYPE_META={
   sdialog:{label:"短对话",kind:"objective",score:1,group:"cet"},
   ldialog:{label:"长对话",kind:"objective",score:1,group:"cet"},
-  single:{label:"单选",kind:"objective",score:1,group:"cet"},
-  matching:{label:"段落匹配",kind:"objective",score:1,group:"cet"},
+  single:{label:"单选题",kind:"objective",score:1,group:"cet"},
+  match:{label:"匹配题",kind:"objective",score:1,group:"cet"},
   tf:{label:"判断正误",kind:"objective",score:1,group:"cet"},
+  dictation:{label:"听写",kind:"subjective",score:0,group:"extra"},
   summary:{label:"摘要",kind:"subjective",score:0,group:"extra"},
   translation:{label:"翻译",kind:"subjective",score:0,group:"extra"},
   retelling:{label:"复述",kind:"subjective",score:0,group:"extra"},
-  qa:{label:"问答",kind:"subjective",score:0,group:"extra"}
+  short:{label:"问答题",kind:"subjective",score:0,group:"extra"}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
@@ -279,7 +281,7 @@ function extractJson(text){
 }
 function sanitizeQuiz(list){
   return (list||[]).map(q=>{
-    let type=QTYPE_META[q.type]?q.type:"careful";
+    let type=QTYPE_META[normType(q.type)]?normType(q.type):"single";
     const stripPrefix=o=>String(o==null?"":o).trim().replace(/^[A-Pa-p][.、．:：\)]\s*/,"");
     const seen=new Set();
     const options=(q.options||[]).map(stripPrefix).filter(Boolean).filter(o=>{ const k=o.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
@@ -324,6 +326,15 @@ const LEVEL_NAME={
   zhongkao_en:"中考英语",gaokao_en:"高考英语",cet4:"CET-4 四级",cet6:"CET-6 六级",
   kaoyan_en:"考研英语 / 复试",tem4:"TEM-4 专四",tem8:"TEM-8 专八",ielts:"雅思听力",toefl:"托福听力"
 };
+const LEVEL_LIST=[
+  ["hsk3","HSK3 汉语"],["hsk4","HSK4 汉语"],["hsk5","HSK5 汉语"],["hsk6","HSK6 汉语"],["hsk7_9","HSK 七—九级"],
+  ["mhk3","MHK 三级"],["mhk4","MHK 四级"],
+  ["zhongkao_en","中考英语"],["gaokao_en","高考英语"],["cet4","CET-4 四级"],["cet6","CET-6 六级"],
+  ["kaoyan_en","考研英语 / 复试"],["tem4","TEM-4 专四"],["tem8","TEM-8 专八"],["ielts","雅思听力"],["toefl","托福听力"]
+];
+/* 旧题库题型别名：matching→match、qa→short；阅读遗留代码的 banked/careful 也归到 single */
+const TYPE_ALIAS={matching:"match",qa:"short",banked:"single",careful:"single"};
+function normType(t){ return TYPE_ALIAS[t]||t; }
 function setBankStatus(msg,type){ const el=$("bankStatus"); if(!msg){ el.className="status"; el.textContent=""; return; } el.className="status "+(type||"info"); el.textContent=msg; }
 
 async function loadBank(){
@@ -343,10 +354,8 @@ function initCfg(){
 }
 /* 按当前难度库存，默认勾选第一个客观题型 1 套 */
 function pickDefault(){
-  const lv=$("bankLevel").value;
-  const pool=bankItems.filter(it=>it.level===lv);
-  const first=OBJECTIVE_TYPES.find(t=>pool.some(i=>itemHasType(i,t)))||Object.keys(QTYPE_META)[0];
-  if(first){ ensureCfg(first).on=true; ensureCfg(first).count=1; }
+  Object.keys(typeCfg).forEach(t=>{ typeCfg[t].on=false; typeCfg[t].count=0; });
+  const c=ensureCfg("sdialog"); c.on=true; c.count=1;
 }
 /* 一套卷可含单题型（type）或多题型（types[]），统一取出题型数组 */
 function itemTypes(it){ return (Array.isArray(it.types)&&it.types.length)?it.types:(it.type?[it.type]:[]); }
@@ -363,36 +372,35 @@ const LEVEL_GROUP={
 };
 function renderBankPanel(){
   const lv=$("bankLevel");
-  const levels=[...new Set(bankItems.map(it=>it.level).filter(Boolean))];
-  const optgroup=(label,arr)=>{ const ls=arr.filter(l=>levels.includes(l)); if(!ls.length) return ""; return `<optgroup label="${label}">`+ls.map(l=>`<option value="${esc(l)}">${esc(LEVEL_NAME[l]||l)}</option>`).join("")+`</optgroup>`; };
+  const prev=lv.value||"cet4";
+  const optgroup=(label,arr)=>`<optgroup label="${label}">`+arr.map(id=>`<option value="${id}">${esc(LEVEL_NAME[id]||id)}</option>`).join("")+`</optgroup>`;
   lv.innerHTML=optgroup("汉语听力",LEVEL_GROUP.zh)+optgroup("英语听力",LEVEL_GROUP.en);
+  lv.value=LEVEL_LIST.some(([id])=>id===prev)?prev:"cet4";
   pickDefault();
   renderTypeBar();
   refreshBankHint();
 }
 const GROUPS=[["cet","真题题型"],["extra","其他题型"]];
 function renderTypeBar(){
-  const lv=$("bankLevel").value;
-  const stock=typeStock(lv);
   const bar=$("bankTypeBar");
   let html="";
   GROUPS.forEach(([g,title])=>{
-    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].group===g&&stock[t]);
+    const types=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].group===g);
     if(!types.length) return;
     const items=types.map(t=>{
       const meta=QTYPE_META[t]; const c=ensureCfg(t);
       const off=c.on?"":"disabled";
-      const countSel=`<label class="qt-mini"><select class="qt-count" data-t="${t}" ${off}>${[0,1,2,3].map(n=>`<option value="${n}" ${c.count===n?"selected":""}>${n}</option>`).join("")}</select> 套</label>`;
+      const countSel=`<label class="qt-mini"><select class="qt-count" data-t="${t}" ${off}>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${c.count===n?"selected":""}>${n}</option>`).join("")}</select> 套</label>`;
       return `<label class="qtype-item ${g}">
         <input type="checkbox" class="qt-on" value="${esc(t)}" ${c.on?"checked":""}>
         <span class="qt-name">${esc(meta.label||t)}</span>
         ${countSel}
-        <span class="qt-fixed">题库成套</span>
+        <span class="qt-fixed">${meta.kind==="subjective"?"AI 批阅":"题库成套"}</span>
       </label>`;
     }).join("");
     html+=`<div class="qt-group"><span class="qt-group-title">${title}</span><div class="qt-items">${items}</div></div>`;
   });
-  bar.innerHTML=html || `<span class="muted">该难度暂无现成题目，题库持续扩充中。</span>`;
+  bar.innerHTML=html;
   bar.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
     const c=ensureCfg(cb.value); c.on=cb.checked;
     if(cb.checked&&c.count<1) c.count=1; if(!cb.checked) c.count=0;
@@ -453,7 +461,7 @@ function startFromBank(){
   const btn=$("btnStartBank"); btn.disabled=true;
   loadPapers(picked).then(()=>{
     btn.disabled=false;
-    if(skipped.length) setBankStatus("已抽题；「"+skipped.join("、")+"」当前难度暂无库存，已跳过。","info");
+    if(skipped.length) setBankStatus("已抽题；「"+skipped.join("、")+"」在该难度还没有题，题库正在扩充，已跳过。","info");
   }).catch(e=>{ btn.disabled=false; setStatus("题目载入失败："+(e.message||e),"err"); });
 }
 
@@ -469,6 +477,7 @@ async function loadPapers(files){
     const data=await r.json();
     if(!current) current=data;
     (data.passages||[]).forEach((p,piLocal)=>{
+      p.type=normType(p.type);
       const qs=sanitizeQuiz((p.quiz||[]).map(q=>({...q,pi:basePi+piLocal})));
       p.quiz=qs;
       qs.forEach(q=>aiQuiz.push(q));
