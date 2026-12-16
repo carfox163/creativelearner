@@ -212,7 +212,7 @@
 
       <!-- ① 接口 -->
       <div class="doc on" id="doc-api">
-        <p>题库是纯静态文件，挂在 Netlify CDN 上，<strong>无需鉴权、无跨域限制</strong>，任何页面、脚本或外部大模型工具都可以直接读。组卷页与本站这套看板读的是同一份清单，所以“入库＝登记清单”，登记完本页 60 秒内自动统计到。</p>
+        <p>题库是纯静态文件，挂在 Netlify CDN 上，<strong>无需鉴权、不需要任何 API key</strong>，同域页面、脚本、命令行或服务端都能直接读。注意：站上<strong>没有开 CORS 头</strong>，所以在别的域名里用浏览器 <code>fetch</code> 会被同源策略拦下——要跨域就得走自己的后端代理，或把页面放在同域下。组卷页与本站这套看板读的是同一份清单，所以“入库＝登记清单”，登记完本页 60 秒内自动统计到。</p>
 
         <h3>1. 三个入口</h3>
         <table class="spec">
@@ -284,8 +284,9 @@ const p = doc.passages.find(x =&gt; x.type === "tf") || doc.passages[0];
 // 4) p.text 是正文，p.quiz 是小题目，p.quiz[i].ans 是答案下标
 console.log(p.text, p.quiz.length);</code></pre>
 
-        <h3>5. 四个容易踩的点</h3>
+        <h3>5. 五个容易踩的点</h3>
         <ul>
+          <li><strong>同源才能直接在浏览器里 fetch</strong>：<code>data/</code> 没有 CORS 头，跨域页面会被拦；要么把工具页部署到同一域名下，要么用自己的后端代理转发。</li>
           <li><strong>加时间戳防缓存</strong>：浏览器和 CDN 都会缓存 JSON，请求时统一加 <code>?ts=Date.now()</code> 并配 <code>cache:"no-store"</code>。</li>
           <li><strong>“套数”与“题量”不是一回事</strong>：套数＝含该题型的卷数（多题型卷会在多列各计一次），题量＝各卷 <code>count</code> 之和。</li>
           <li><strong>向后兼容</strong>：调用方必须忽略不认识的字段（以后可能加 <code>difficulty</code>、<code>license</code> 等），缺 <code>type</code> 时读 <code>types</code>。</li>
