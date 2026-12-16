@@ -25,6 +25,11 @@ const LEVELS = ['zhongkao_en','gaokao_en','cet4','cet6','kaoyan_en','tem4','tem8
 const errors = [];
 const warns = [];
 
+// 兜底项：不建议出现「以上都对 / 都不对 / 以上全部 / all of the above / none of the above」等泄题式选项
+const BANK_RE = /以上都对|以上都不对|以上全部|以上皆是|两者皆是|all of the above|none of the above|both A and B|both B and A/i;
+// 常规四选一（客观）固定 4 个选项
+const FOUR_CHOICE = ['careful'];
+
 function quizAnsIndex(q) {
   let a = Array.isArray(q.ans) ? q.ans[0] : q.ans;
   if (typeof a === 'string') {
@@ -67,6 +72,20 @@ function checkQuiz(q, where) {
     errors.push(where + ' layer 非法: ' + q.layer + '（可取 detail/infer/mainidea/attitude）');
   }
   if (q.score != null && !(Number(q.score) >= 0)) errors.push(where + ' score 非法: ' + q.score);
+
+  // —— 出题质量规则（参考 quiz-generator 质量清单）——
+  // 1. 每题应有解析 / 评分要点；过薄时提醒逐项说明干扰项为何错
+  const explain = q.explain == null ? '' : String(q.explain).trim();
+  if (!explain) warns.push(where + ' 缺解析 explain（客观题应逐项说明，主观题写评分要点）');
+  else if (explain.replace(/[，。、；：！？\s\.\,\;\:\!\?\(\)（）]/g, '').length < 6) {
+    warns.push(where + ' 解析偏薄，建议补充干扰项为何错 / 评分要点');
+  }
+  // 2. 禁用泄题式兜底选项
+  opts.forEach(o => { if (BANK_RE.test(o)) warns.push(where + ' 兜底项不建议使用: ' + o); });
+  // 3. 常规四选一固定 4 个选项
+  if (!subj && FOUR_CHOICE.includes(q.type) && opts.length !== 4) {
+    errors.push(where + ' 四选一选项应为 4 项，当前 ' + opts.length + ' 项');
+  }
 }
 
 function checkPaper(fp, entry) {
