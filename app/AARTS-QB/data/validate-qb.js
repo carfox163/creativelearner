@@ -7,7 +7,7 @@
  *   node app/AARTS-QB/data/validate-qb.js cet4-23.json   单独校验 data 目录下某个题目文件
  *
  * 校验口径与前端 AARTS-QB/index.html 的读取字段一一对应：
- *   - 清单接口 data/index.json：items[] 的 file / level / type / title / tags / count / source
+ *   - 清单接口 data/index.json：items[] 的 file / level / type（单题型）或 types[]（多题型）/ title / tags / count / source
  *   - 题目接口 data/<file>：meta + passages[]，passage.type/title/text/words/answers/quiz[]
  *   - quiz[]：type / q / options / ans / explain / layer / score（pi 由前端自动补，不需录入）
  */
@@ -119,7 +119,9 @@ function main() {
     items.forEach(it => {
       if (!it.file) { errors.push('清单条目缺 file: ' + JSON.stringify(it)); return; }
       if (!LEVELS.includes(it.level)) warns.push(it.file + ' level 不在常用表内: ' + it.level);
-      if (!TYPES.includes(it.type)) warns.push(it.file + ' type 不在题型表内: ' + it.type);
+      const itTypes = (Array.isArray(it.types) && it.types.length) ? it.types : (it.type ? [it.type] : []);
+      if (!itTypes.length) errors.push(it.file + ' 缺 type / types 题型字段');
+      itTypes.forEach(t => { if (!TYPES.includes(t)) warns.push(it.file + ' 题型不在题型表内: ' + t); });
       const fp = path.join(dir, it.file);
       if (!fs.existsSync(fp)) { errors.push(it.file + ' 清单登记但文件不存在'); return; }
       const cnt = checkPaper(fp, it);

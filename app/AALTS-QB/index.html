@@ -345,13 +345,16 @@ function initCfg(){
 function pickDefault(){
   const lv=$("bankLevel").value;
   const pool=bankItems.filter(it=>it.level===lv);
-  const first=OBJECTIVE_TYPES.find(t=>pool.some(i=>i.type===t))||Object.keys(QTYPE_META)[0];
+  const first=OBJECTIVE_TYPES.find(t=>pool.some(i=>itemHasType(i,t)))||Object.keys(QTYPE_META)[0];
   if(first){ ensureCfg(first).on=true; ensureCfg(first).count=1; }
 }
+/* 一套卷可含单题型（type）或多题型（types[]），统一取出题型数组 */
+function itemTypes(it){ return (Array.isArray(it.types)&&it.types.length)?it.types:(it.type?[it.type]:[]); }
+function itemHasType(it,t){ return itemTypes(it).includes(t); }
 /* 某难度下各题型的库存套数（仅判断该难度有无该题型） */
 function typeStock(level){
   const stock={};
-  bankItems.filter(it=>it.level===level).forEach(it=>{ stock[it.type]=(stock[it.type]||0)+1; });
+  bankItems.filter(it=>it.level===level).forEach(it=>{ itemTypes(it).forEach(t=>{ stock[t]=(stock[t]||0)+1; }); });
   return stock;
 }
 const LEVEL_GROUP={
@@ -404,7 +407,7 @@ function renderTypeBar(){
 function selectedTypes(){ return Object.keys(typeCfg).filter(t=>typeCfg[t].on&&typeCfg[t].count>0); }
 function bankSelection(){
   const lv=$("bankLevel").value; const types=selectedTypes();
-  const pool=bankItems.filter(it=>it.level===lv&&types.includes(it.type));
+  const pool=bankItems.filter(it=>it.level===lv&&types.some(t=>itemHasType(it,t)));
   const fresh=pool.filter(it=>!usedFiles.has(it.file));
   return { lv, types, pool, fresh };
 }
@@ -433,7 +436,7 @@ function startFromBank(){
   const picked=[], skipped=[];
   sel.types.forEach(t=>{
     const c=ensureCfg(t);
-    const pool=sel.pool.filter(it=>it.type===t);
+    const pool=sel.pool.filter(it=>itemHasType(it,t));
     if(!pool.length){ skipped.push(QTYPE_META[t]?QTYPE_META[t].label:t); return; }
     const fresh=pool.filter(it=>!usedFiles.has(it.file));
     const base=fresh.length?fresh:pool;
