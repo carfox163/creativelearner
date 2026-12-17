@@ -30,9 +30,33 @@
   .card.product .enter::after{content:" ↗"}
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
   .foot a{color:var(--sub);text-decoration:underline}
+  /* 口令门 */
+  .qb-gate{position:fixed;inset:0;background:rgba(20,40,48,.5);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}
+  .qb-gate.hidden{display:none}
+  .qb-modal{background:#fff;border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:360px;padding:22px}
+  .qb-modal h3{font-size:16px;font-weight:800;margin-bottom:6px}
+  .qb-modal .tip{font-size:12px;color:var(--sub);margin-bottom:12px}
+  .qb-modal input[type=password]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:10px}
+  .qb-modal .err{color:#c0392b;font-size:12px;margin-bottom:8px;min-height:16px}
+  .qb-modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+  .qb-modal .btn{border:none;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .qb-modal .btn-primary{background:var(--brand);color:#fff}
 </style>
 </head>
 <body>
+<!-- 口令门：口令与大模型管理一致 -->
+<div class="qb-gate" id="qbGate">
+  <div class="qb-modal" role="dialog" aria-label="题库访问验证">
+    <h3>题库精练 · 访问验证</h3>
+    <div class="tip">本题库为内部练习使用，请输入口令进入。</div>
+    <input type="password" id="qbPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <div class="err" id="qbPwdErr"></div>
+    <div class="actions">
+      <button class="btn btn-primary" type="button" id="qbPwdOk">确认</button>
+    </div>
+  </div>
+</div>
+<div id="qbMain" style="display:none">
 <header class="top"><div class="top-inner">
   <div class="brand-row">
     <a class="brand-logo-link" href="../../index.html" aria-label="返回 CreativeLearner 主页">
@@ -64,6 +88,32 @@
   </div>
 </div>
 
-<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练（QB）· v1.1</div>
+<div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练（QB）· v1.2</div>
+</div>
+
+<script>
+(function(){
+  var QB_PWD="aaaaaa";   // 与主页「AI 模型管理」口令一致
+  var GATE_KEY="cl_qb_gate";
+  var gate=document.getElementById("qbGate");
+  var main=document.getElementById("qbMain");
+  var pwd=document.getElementById("qbPwd");
+  var err=document.getElementById("qbPwdErr");
+  function unlock(){main.style.display="block";gate.classList.add("hidden");}
+  try{if(sessionStorage.getItem(GATE_KEY)==="1"){unlock();return;}}catch(e){}
+  setTimeout(function(){pwd.focus();},50);
+  function submit(){
+    if(pwd.value===QB_PWD){
+      try{sessionStorage.setItem(GATE_KEY,"1");}catch(e){}
+      unlock();
+    }else{
+      err.textContent="口令不正确，请重试。";
+      pwd.select();
+    }
+  }
+  document.getElementById("qbPwdOk").addEventListener("click",submit);
+  pwd.addEventListener("keydown",function(e){if(e.key==="Enter"){submit();}});
+})();
+</script>
 </body>
 </html>
