@@ -159,6 +159,13 @@
     <div class="toolbar">
       <button class="btn" id="speakToggleBtn" onclick="speakToggle()">⏸ 暂停/继续</button>
       <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
+        <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px" oninput="onRateChange()">
+        <span id="speakRateLabel">1.00×</span>
+      </label>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
+        <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
+      </label>
       <span class="muted">先盲听材料，再选择答案；听力稿默认隐藏，点篇头 👁 可查看；提交答案后才显示判分、解析与复盘内容。</span>
     </div>
     <div id="readingBody"></div>
