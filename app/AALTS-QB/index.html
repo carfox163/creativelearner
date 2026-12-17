@@ -241,6 +241,20 @@ function isPlaceholderAnswer(ans,type){
   const a=String(ans==null?"":ans).trim();
   return a===""||/^[\d\.\s]+$/.test(a)||a.length<3;
 }
+/* 一套卷的客观题是否全部选项占位（无可作答选择题）；纯主观卷不算空壳 */
+function shellSetQuiz(data){
+  const qs=(data.passages||[]).flatMap(p=>p.quiz||[]);
+  const obj=qs.filter(q=>OBJECTIVE_TYPES.includes(normType(q.type)));
+  if(!obj.length) return false;
+  return obj.every(q=>isPlaceholderOptions(q.options));
+}
+const shellCache=new Map();
+async function shellFlag(file){
+  if(shellCache.has(file)) return shellCache.get(file);
+  let s=false;
+  try{ const r=await fetch("data/"+file); if(r.ok) s=shellSetQuiz(await r.json()); }catch(e){ s=false; }
+  shellCache.set(file,s); return s;
+}
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
@@ -484,37 +498,42 @@ function resetSettings(){
   $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none";
   $("settingsCard").style.display="";
   usedFiles=new Set();
+  shellCache.clear();
   setSettingsLocked(false);
   initCfg(); renderBankPanel();
   setBankStatus("");
 }
-function startFromBank(){
+async function startFromBank(){
   const sel=bankSelection();
   if(!bankItems.length){ setBankStatus("题库暂为空，导入题目后即可抽题。","err"); return; }
   if(!sel.types.length){ setBankStatus("请至少勾选一个题型。","err"); return; }
-  /* 按勾选题型分别随机抽对应套数：每种题型独立子池，优先本轮未抽过的套 */
+  /* 按勾选题型分别随机抽对应套数：每种题型独立子池，优先未抽过、且选项非全空壳的套 */
   const picked=[], skipped=[];
-  sel.types.forEach(t=>{
+  await Promise.all(sel.types.map(async t=>{
     const c=ensureCfg(t);
+    const label=QTYPE_META[t]?QTYPE_META[t].label:t;
     const pool=sel.pool.filter(it=>itemHasType(it,t));
-    if(!pool.length){ skipped.push(QTYPE_META[t]?QTYPE_META[t].label:t); return; }
-    const fresh=pool.filter(it=>!usedFiles.has(it.file));
-    const base=fresh.length?fresh:pool;
+    if(!pool.length){ skipped.push(label); return; }
+    const flags=await Promise.all(pool.map(async it=>({it, shell:await shellFlag(it.file)})));
+    const avail=flags.filter(f=>!f.shell).map(f=>f.it);
+    const shell=flags.filter(f=>f.shell).map(f=>f.it);
+    const availFresh=avail.filter(it=>!usedFiles.has(it.file));
+    const base=(availFresh.length?availFresh:avail);
     const shuffled=[...base].sort(()=>Math.random()-0.5);
     const take=shuffled.slice(0,c.count);
-    if(fresh.length<c.count){
-      const rest=pool.filter(it=>!take.includes(it)&&!usedFiles.has(it.file)&&!picked.includes(it.file));
-      rest.sort(()=>Math.random()-0.5);
+    if(take.length<c.count){
+      const rest=[...shell].filter(it=>!usedFiles.has(it.file)&&!picked.includes(it.file)&&!take.includes(it.file)).sort(()=>Math.random()-0.5);
       take.push(...rest.slice(0,c.count-take.length));
     }
     take.forEach(it=>{ if(!picked.includes(it.file)){ picked.push(it.file); usedFiles.add(it.file); } });
-  });
+    if(!avail.length) skipped.push(label+"（选项待补全）");
+  }));
   if(!picked.length){ setBankStatus("该难度 / 题型暂未收录题目，敬请期待。","err"); return; }
   setSettingsLocked(true);
   setBankStatus("正在从题库抽题组卷…","info");
   loadPapers(picked).then(()=>{
     setSettingsLocked(false);
-    if(skipped.length) setBankStatus("已抽题；「"+skipped.join("、")+"」在该难度还没有题，题库正在扩充，已跳过。","info");
+    if(skipped.length) setBankStatus("已抽题；「"+skipped.join("、")+"」在该难度还没有可用题，题库正在扩充，已跳过。","info");
   }).catch(e=>{ setSettingsLocked(false); setStatus("题目载入失败："+(e.message||e),"err"); });
 }
 

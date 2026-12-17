@@ -19,6 +19,10 @@ const lib = require('./dedup-lib');
 const dir = __dirname;
 const TYPES = ['banked', 'matching', 'careful', 'tf', 'short', 'summary', 'conclude'];
 const SUBJ = ['short', 'summary', 'conclude'];
+/* 基线标配（题型口径，旧标配 +10）：各题型目标套卷数；低于此记缺口提醒 */
+const TARGET = { careful: 40, banked: 40, matching: 40, tf: 30, short: 30, summary: 25, conclude: 25 };
+/* 中文档不设选词填空 / 段落匹配，缺口矩阵跳过这两项 */
+const ZH_NO_BANK = new Set(['zhongkao_zh', 'gaokao_zh', 'daxue_zh', 'hsk4', 'hsk5', 'hsk6', 'mhk3', 'mhk4', 'xingce_zh']);
 const LAYERS = ['detail', 'infer', 'mainidea', 'attitude'];
 const LEVELS = ['zhongkao_en','gaokao_en','cet4','cet6','kaoyan_en','tem4','tem8','ielts','toefl',
   'hsk4','hsk5','hsk6','mhk3','mhk4','zhongkao_zh','gaokao_zh','daxue_zh','xingce_zh'];
@@ -148,12 +152,29 @@ function main() {
       if (typeof cnt === 'number') total += cnt;
     });
     console.log('清单条目 ' + items.length + ' 条，题目总数 ' + total + ' 道。');
+    reportGap(items);
     runDedup(items);
   }
   finish();
 }
 
 /* 入库查重：file / 跨文件正文重复为硬错误，其余为提醒 */
+/* 基线缺口矩阵：按题型口径标配统计各档套卷缺口（提醒级，不阻断校验） */
+function reportGap(items) {
+  const by = {};
+  items.forEach(it => { if (it.level && it.type) { (by[it.level] = by[it.level] || {})[it.type] = (by[it.level][it.type] || 0) + 1; } });
+  let miss = 0;
+  Object.keys(by).sort().forEach(lv => {
+    const row = by[lv];
+    Object.entries(TARGET).forEach(([t, goal]) => {
+      if (ZH_NO_BANK.has(lv) && (t === 'banked' || t === 'matching')) return;
+      const n = row[t] || 0;
+      if (n < goal) { miss += goal - n; warns.push('基线缺口 ' + lv + '/' + t + ': ' + n + '/' + goal + '（缺 ' + (goal - n) + ' 套）'); }
+    });
+  });
+  console.log('基线目标（题型口径）：' + JSON.stringify(TARGET) + '；合计缺口 ' + miss + ' 套。');
+}
+
 function runDedup(items) {
   const r = lib.detect(items, dir);
   r.fileDup.forEach(f => errors.push('清单 file 重复: ' + f));

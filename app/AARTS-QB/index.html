@@ -243,6 +243,13 @@ function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).fo
 /* 占位检测：客观题选项全为单字母 A-D；主观题参考答案为纯数字/过短 */
 function isPlaceholderOptions(options){ const o=options||[]; return o.length>0&&o.length<=4&&o.every(x=>/^[A-P]$/.test(String(x).trim())); }
 function isPlaceholderAnswer(ans,type){ if(!SUBJECTIVE_TYPES.includes(type||"")) return false; const a=String(ans==null?"":ans).trim(); return a===""||/^[\d\.\s]+$/.test(a)||a.length<3; }
+/* 一套卷的客观题是否全部选项占位（无可作答选择题）；纯主观卷不算空壳 */
+function shellSetQuiz(data){
+  const qs=(data.passages||[]).flatMap(p=>p.quiz||[]);
+  const obj=qs.filter(q=>OBJECTIVE_TYPES.includes(q.type));
+  if(!obj.length) return false;
+  return obj.every(q=>isPlaceholderOptions(q.options));
+}
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
@@ -538,29 +545,39 @@ async function buildPaperFromBank(sel){
     const label=QTYPE_META[t]?QTYPE_META[t].label:t;
     const pool=sel.pool.filter(it=>itemHasType(it,t));
     if(!pool.length){ skipped.push(label+"（题库未接入）"); continue; }
-    const fresh=pool.filter(it=>!usedFiles.has(it.file));
-    const order=(fresh.length?fresh:pool).slice().sort(()=>Math.random()-0.5);
-    let got=0;
-    for(const item of order){
-      if(got>=needPages) break;
+    const flags=await Promise.all(pool.map(async it=>{
       let data=null;
-      try{ const r=await fetch("data/"+item.file); if(!r.ok) continue; data=await r.json(); }catch(e){ continue; }
-      usedFiles.add(item.file);
-      for(const p of (data.passages||[])){
+      try{ const r=await fetch("data/"+it.file); if(r.ok) data=await r.json(); }catch(e){}
+      return {it, data, shell:data?shellSetQuiz(data):true};
+    }));
+    const avail=flags.filter(f=>!f.shell);
+    const shell=flags.filter(f=>f.shell);
+    let got=0;
+    const drawFrom=async group=>{
+      const order=group.filter(f=>!usedFiles.has(f.it.file)).concat(group.filter(f=>usedFiles.has(f.it.file)));
+      for(const f of order){
         if(got>=needPages) break;
-        const qsAll=(p.quiz||[]).filter(q=>q.type===t);
-        if(!qsAll.length) continue;
-        const take=Math.min(perPage, qsAll.length);
-        const piPassage=passages.length;
-        const qs=sanitizeQuiz(qsAll.slice(0,take).map(q=>({...q,pi:piPassage})));
-        if(!qs.length) continue;
-        passages.push({type:t,title:p.title||"",text:p.text||"",words:p.words||[],quiz:qs});
-        plan.push({label, count:qs.length, type:t});
-        qs.forEach(q=>quiz.push(q));
-        got++;
+        if(!f.data) continue;
+        usedFiles.add(f.it.file);
+        for(const p of (f.data.passages||[])){
+          if(got>=needPages) break;
+          const qsAll=(p.quiz||[]).filter(q=>q.type===t);
+          if(!qsAll.length) continue;
+          const take=Math.min(perPage, qsAll.length);
+          const piPassage=passages.length;
+          const qs=sanitizeQuiz(qsAll.slice(0,take).map(q=>({...q,pi:piPassage})));
+          if(!qs.length) continue;
+          passages.push({type:t,title:p.title||"",text:p.text||"",words:p.words||[],quiz:qs});
+          plan.push({label, count:qs.length, type:t});
+          qs.forEach(q=>quiz.push(q));
+          got++;
+        }
       }
-    }
-    if(got<needPages) skipped.push(label+(got?"（需 "+needPages+" 篇，仅出 "+got+" 篇）":"（题库未接入）"));
+    };
+    await drawFrom(avail);
+    if(got<needPages) await drawFrom(shell);
+    if(!avail.length) skipped.push(label+"（选项待补全）");
+    else if(got<needPages) skipped.push(label+"（需 "+needPages+" 篇，仅出 "+got+" 篇）");
   }
   return {passages, plan, quiz, skipped};
 }

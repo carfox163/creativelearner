@@ -23,6 +23,8 @@ const lib = require('./dedup-lib');
 const dir = __dirname;
 const TYPES = ['sdialog', 'ldialog', 'single', 'match', 'tf', 'dictation', 'summary', 'translation', 'retelling', 'short'];
 const SUBJ = ['dictation', 'summary', 'translation', 'retelling', 'short'];
+/* 基线标配（题型口径，旧标配 +10）：各题型目标套卷数；低于此记缺口提醒 */
+const TARGET = { sdialog: 40, ldialog: 40, single: 40, match: 30, tf: 30, short: 25, summary: 25, translation: 25, retelling: 25, dictation: 25 };
 const FOUR_CHOICE = ['sdialog', 'ldialog', 'single'];
 const LEVELS = ['hsk3', 'hsk4', 'hsk5', 'hsk6', 'hsk7_9', 'zhongkao_en', 'gaokao_en', 'cet4', 'cet6', 'kaoyan_en', 'tem4', 'tem8', 'ielts', 'toefl', 'mhk3', 'mhk4'];
 
@@ -137,9 +139,25 @@ function main() {
       if (typeof cnt === 'number') total += cnt;
     });
     console.log('清单条目 ' + items.length + ' 条，题目总数 ' + total + ' 道。');
+    reportGap(items);
     runDedup(items);
   }
   finish();
+}
+
+/* 基线缺口矩阵：按题型口径标配统计各档套卷缺口（提醒级，不阻断校验） */
+function reportGap(items) {
+  const by = {};
+  items.forEach(it => { if (it.level && it.type) { (by[it.level] = by[it.level] || {})[it.type] = (by[it.level][it.type] || 0) + 1; } });
+  let miss = 0;
+  Object.keys(by).sort().forEach(lv => {
+    const row = by[lv];
+    Object.entries(TARGET).forEach(([t, goal]) => {
+      const n = row[t] || 0;
+      if (n < goal) { miss += goal - n; warns.push('基线缺口 ' + lv + '/' + t + ': ' + n + '/' + goal + '（缺 ' + (goal - n) + ' 套）'); }
+    });
+  });
+  console.log('基线目标（题型口径）：' + JSON.stringify(TARGET) + '；合计缺口 ' + miss + ' 套。');
 }
 
 /* 入库查重：file / 跨文件正文重复为硬错误，其余为提醒 */
