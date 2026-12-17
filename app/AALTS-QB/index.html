@@ -166,6 +166,9 @@
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
         <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
       </label>
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center" title="勾选后在材料前朗读总 Directions，默认不朗读">
+        <input type="checkbox" id="dirSpeak"> 朗读 Directions
+      </label>
       <span class="muted">先盲听材料，再选择答案；听力稿默认隐藏，点篇头 👁 可查看；提交答案后才显示判分、解析与复盘内容。</span>
     </div>
     <div id="readingBody"></div>
@@ -276,6 +279,13 @@ const QTYPE_META={
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
+
+/* 篇目标题：按题型分组内序号，不显示材料原文标题 */
+const OBJ_HEADING={sdialog:"Short Conversation",ldialog:"Long Conversation",single:"Passage"};
+function passageHeading(p){
+  const base=OBJ_HEADING[p.type]||(QTYPE_META[p.type]&&QTYPE_META[p.type].en)||"Question";
+  return `${base} ${p._seq||1}`;
+}
 
 /* ================= 状态 ================= */
 let bankItems=[];
@@ -590,10 +600,12 @@ function renderDrill(){
   $("gradeResult").textContent="";
   $("exportBtn").disabled=true; $("submitBtn").disabled=false;
   const body=$("readingBody"); body.innerHTML="";
+  const typeSeq={};
+  passages.forEach((p,pi)=>{ typeSeq[p.type]=(typeSeq[p.type]||0)+1; p._seq=typeSeq[p.type]; });
   passages.forEach((p,pi)=>{
     const block=document.createElement("div"); block.className="passage-block"; block.dataset.pi=pi;
     const head=document.createElement("div"); head.className="passage-head";
-    head.innerHTML=`<h3 class="passage-title">${esc(p.title||(plan[pi].label||"第 "+(pi+1)+" 篇"))}</h3>`+
+    head.innerHTML=`<h3 class="passage-title">${esc(passageHeading(p))}</h3>`+
       `<button class="eye-btn off" data-eye="${pi}" title="查看 / 隐藏材料">👁 显示材料</button>`+
       ` <button class="a-tts" data-passage="${pi}">🔊 本篇朗读</button>`;
     block.appendChild(head);
@@ -927,25 +939,38 @@ const FEMALE_NAME=/woman|female|sonia|jenny|aria|zira|sara|susan|michelle|ava|ol
 let VOICES=[]; let manualVoice=null; let voiceOptions=[];
 function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); populateVoiceSelect(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
+/* 朗读人白名单：仅保留简体/繁体中文、英语主流口音与多语种女声；其余口音不进列表 */
+const VOICE_ALLOW_LANG=["zh-cn","zh-hk","en-us","en-gb","en-ca","en-au"];
+function _voiceAllowed(v){
+  const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase();
+  if(l==="en-multilingual") return true;
+  if(/multilingual/.test(n)) return true;
+  return VOICE_ALLOW_LANG.includes(l);
+}
 function populateVoiceSelect(){
   const sel=$("voiceSelect"); if(!sel) return; const keep=sel.value;
-  voiceOptions=VOICES.filter(v=>{ const lg=(v.lang||"").toLowerCase(); return lg==="en"||lg.startsWith("en-")||lg==="zh"||lg.startsWith("zh-"); });
+  voiceOptions=VOICES.filter(_voiceAllowed);
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
   voiceOptions.forEach((v,i)=>{ const g=FEMALE_NAME.test(v.name||"")?"女":"男"; const opt=document.createElement("option"); opt.value=String(i); opt.textContent=`${v.name}（${v.lang}·${g}）`; sel.appendChild(opt); });
   sel.value=keep||"-1";
 }
 function onVoiceChange(){ const sel=$("voiceSelect"); if(!sel) return; const i=+sel.value; manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null; }
 const VOICE_PREFS={
-  en:{ male:{names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"],accents:["en-US","en-GB","en-AU","en-CA"]}, female:{names:["sonia","jenny","aria","zira","sara","susan","michelle","ava","woman","female"],accents:["en-US","en-GB","en-AU","en-CA"]} },
-  zh:{ male:{names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","云扬","云希","康康"],accents:["zh-CN","zh-HK","zh-TW"]}, female:{names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"],accents:["zh-CN","zh-HK","zh-TW"]} }
+  en:{ male:{names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"],accents:["en-US","en-GB","en-AU","en-CA"]}, female:{names:["sonia","jenny","aria","zira","sara","susan","michelle","woman","female"],accents:["en-US","en-GB","en-AU","en-CA"]} },
+  zh:{ male:{names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","云扬","云希","康康"],accents:["zh-CN","zh-HK"]}, female:{names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"],accents:["zh-CN","zh-HK"]} },
+  mix:{ male:{names:["yunyang","yangyang","云扬","云希"],accents:["zh-CN","en-US"]}, female:{names:["ava multilingual","multilingual","ava","sonia","xiaoxiao"],accents:["en-US","zh-CN"]} }
 };
 function voiceGender(role){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
 function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
 function _onlineRank(v){ return /online|natural/i.test(v.name)?0:1; }
-function voiceFor(role,lang){
-  const lg=lang==="zh"?"zh":"en"; const gender=voiceGender(role); const pref=VOICE_PREFS[lg][gender];
-  const pool=VOICES.filter(v=>(v.lang||"").toLowerCase().slice(0,2)===lg);
+/* 中英混排判定：同一段文字同时含中文与拉丁字母 */
+function detectMix(t){ return /[\u4e00-\u9fff]/.test(t)&&/[A-Za-z]/.test(t); }
+function voiceFor(role,lang,text){
+  const gender=voiceGender(role);
+  const lg=(lang==="zh"||lang==="en")?lang:(detectMix(text||"")?"mix":lang==="zh"?"zh":"en");
+  const pref=VOICE_PREFS[lg]?VOICE_PREFS[lg][gender]:VOICE_PREFS.en[gender];
+  const pool=VOICES.filter(v=>{ const l=(v.lang||"").toLowerCase(); if(lg==="mix") return true; return l.slice(0,2)===lg; });
   if(!pool.length) return null;
   for(const kw of pref.names){ const hits=pool.filter(v=>v.name.toLowerCase().includes(kw)); if(hits.length){ hits.sort((a,b)=>_onlineRank(a)-_onlineRank(b)); return hits[0]; } }
   const sorted=[...pool].sort((a,b)=>_accentRank(a,pref)-_accentRank(b,pref)||_onlineRank(a)-_onlineRank(b));
@@ -974,7 +999,7 @@ function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en"; const myGen=generation;
   const u=new SpeechSynthesisUtterance(text);
-  let v=voiceFor(role||"男声",l); if(manualVoice&&(manualVoice.lang||"").slice(0,2)===l) v=manualVoice;
+  let v=voiceFor(role||"男声",l,text); if(manualVoice){ const ml=(manualVoice.lang||"").slice(0,2); if(ml==="zh"||ml==="en"||/multilingual/i.test(manualVoice.name||"")) v=manualVoice; }
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
   const basePace=l==="zh"?0.95:0.9; u.rate=+(basePace*rateMul).toFixed(3); u.pitch=role==="女声"?1.1:role==="男声"?0.92:1.0;
   u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; if(onstartCb) onstartCb(); };
@@ -1001,10 +1026,28 @@ function enqueueArticleText(text,lang,isBanked,pi){
   });
 }
 function enTitleOf(type){ return (QTYPE_META[type]&&QTYPE_META[type].en)||"Question"; }
+/* 客观题 Section 分组顺序与篇名前缀 */
+const OBJ_GROUPS=[
+  {type:"sdialog",section:"Short Conversations",heading:"Conversation"},
+  {type:"ldialog",section:"Long Conversations",heading:"Conversation"},
+  {type:"single",section:"Passages",heading:"Passage"}
+];
+function objDirections(nS,nL,nP){
+  const parts=[];
+  if(nS) parts.push(`${nS} short conversation${nS>1?"s":""}`);
+  if(nL) parts.push(`${nL} long conversation${nL>1?"s":""}`);
+  if(nP) parts.push(`${nP} passage${nP>1?"s":""}`);
+  const hear=parts.length?parts.join(", "):"several recordings";
+  return `In this section, you will hear ${hear} followed by questions. The recordings and the questions will be spoken only once. After each question, choose the best answer from the four choices marked A), B), C), and D).`;
+}
+function subjDirections(labels){
+  const list=(labels&&labels.length)?labels.join(", "):"subjective tasks";
+  return `This section contains the following tasks: ${list}. Listen to the recording and complete each task as required.`;
+}
 function readPassage(pi){
   const p=passages[pi]; if(!p||!p.text) return; const lv=curLevel(); const pl=plan[pi]||{}; const isBanked=pl.type==="banked";
   stopSpeech(); activeKey="p:"+pi;
-  enqueueSpeak(enTitleOf(pl.type),"en",{pauseAfter:600,kind:"title",pi});
+  enqueueSpeak(passageHeading(p),"en",{pauseAfter:600,kind:"title",pi});
   enqueueArticleText(p.text,lv.lang,isBanked,pi);
   aiQuiz.forEach((q,qi)=>{ if((q.pi||0)!==pi) return; if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); });
   scheduleStart();
@@ -1013,7 +1056,57 @@ function readBank(pi){ const p=passages[pi]; if(!p||!p.words||!p.words.length) r
 function readOneVocab(vi){ const v=vocabData[vi]; if(!v) return; stopSpeech(); activeKey="v:"+vi; enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi}); enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi}); scheduleStart(); }
 function readOneAnalysis(ai){ const a=analysisData[ai]; if(!a) return; stopSpeech(); activeKey="a:"+ai; enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai}); enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai}); scheduleStart(); }
 function readOneQuiz(qi){ const q=aiQuiz[qi]; if(!q) return; const lv=curLevel(); stopSpeech(); activeKey="q:"+qi; enqueueSpeak(enTitleOf(q.type),"en",{pauseAfter:600,kind:"title"}); enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); scheduleStart(); }
-function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练习后再连续朗读。"); return; } const lv=curLevel(); stopSpeech(); activeKey="aq"; const used=new Set(); passages.forEach((p,pi)=>{ const pl=plan[pi]||{}; enqueueSpeak(enTitleOf(pl.type),"en",{pauseAfter:600,kind:"title",pi}); enqueueArticleText((p&&p.text)||"",lv.lang,pl.type==="banked",pi); aiQuiz.forEach((q,qi)=>{ if((q.pi||0)!==pi) return; used.add(qi); if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); }); }); aiQuiz.forEach((q,qi)=>{ if(used.has(qi)) return; if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); }); scheduleStart(); }
+function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练习后再连续朗读。"); return; } const lv=curLevel(); stopSpeech(); activeKey="aq";
+  const speakDir=!!($("dirSpeak")&&$("dirSpeak").checked);
+  const byType={}; passages.forEach((p,pi)=>{ (byType[p.type]=byType[p.type]||[]).push(pi); });
+  const objPis=passages.map((p,pi)=>OBJECTIVE_TYPES.includes(p.type)?pi:-1).filter(x=>x>=0);
+  const subjPis=passages.map((p,pi)=>SUBJECTIVE_TYPES.includes(p.type)?pi:-1).filter(x=>x>=0);
+  const speakQuestions=(pi)=>{ aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi){ if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); } }); };
+  // 卷首：听力理解
+  enqueueSpeak("Listening comprehension","en",{pauseAfter:700,kind:"title"});
+  // Directions（默认不勾选、不朗读）
+  if(speakDir){
+    if(objPis.length){
+      const nS=(byType.sdialog||[]).length, nL=(byType.ldialog||[]).length, nP=(byType.single||[]).length;
+      enqueueSpeak(objDirections(nS,nL,nP),"en",{pauseAfter:900});
+    }
+    if(subjPis.length){
+      const labels=[...new Set(subjPis.map(pi=>QTYPE_META[passages[pi].type]&&QTYPE_META[passages[pi].type].en).filter(Boolean))];
+      enqueueSpeak(subjDirections(labels),lv.lang,{pauseAfter:900});
+    }
+  }
+  // 客观题：Section 1 Short Conversations / Section 2 Long Conversations / Section 3 Passages
+  let secNo=1;
+  OBJ_GROUPS.forEach(g=>{
+    const pis=byType[g.type]||[]; if(!pis.length) return;
+    enqueueSpeak(`Section ${secNo}. ${g.section}`,"en",{pauseAfter:800,kind:"section"}); secNo++;
+    pis.forEach((pi,idx)=>{
+      enqueueSpeak(`${g.heading} ${idx+1}.`,"en",{pauseAfter:600,kind:"title",pi});
+      enqueueArticleText(passages[pi].text,lv.lang,passages[pi].type==="banked",pi);
+      speakQuestions(pi);
+    });
+  });
+  // 其余客观题（匹配 / 判断正误）
+  const restPis=objPis.filter(pi=>!OBJ_GROUPS.some(g=>g.type===passages[pi].type));
+  if(restPis.length){
+    enqueueSpeak(`Section ${secNo}. Other Questions`,"en",{pauseAfter:800,kind:"section"}); secNo++;
+    restPis.forEach((pi,idx)=>{
+      enqueueSpeak(`${enTitleOf(passages[pi].type)} ${idx+1}.`,"en",{pauseAfter:600,kind:"title",pi});
+      enqueueArticleText(passages[pi].text,lv.lang,passages[pi].type==="banked",pi);
+      speakQuestions(pi);
+    });
+  }
+  // 主观题：按题型顺序朗读材料与题干（不读选项）
+  if(subjPis.length){
+    subjPis.forEach((pi,idx)=>{
+      const p=passages[pi];
+      enqueueSpeak(`${enTitleOf(p.type)} ${idx+1}.`,"en",{pauseAfter:600,kind:"title",pi});
+      enqueueArticleText(p.text,lv.lang,p.type==="banked",pi);
+      speakQuestions(pi);
+    });
+  }
+  scheduleStart();
+}
 function readAllVocab(){ if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; } stopSpeech(); activeKey="av"; vocabData.forEach((v,vi)=>{ enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi}); enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi}); }); scheduleStart(); }
 function readAllAnalysis(){ if(!analysisData.length){ alert("暂无长难句解析。"); return; } stopSpeech(); activeKey="aa"; analysisData.forEach((a,ai)=>{ enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai}); enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai}); }); scheduleStart(); }
 function readAllCompare(){ if(!paragraphsData.length){ alert("暂无对照材料。"); return; } stopSpeech(); activeKey="ac"; paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en),{kind:"compare",rid:p.rid}); enqueueSpeak(p.zh,detectLang(p.zh),{kind:"compare",rid:p.rid}); }); scheduleStart(); }

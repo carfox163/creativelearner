@@ -124,6 +124,28 @@
 </style>
 </head>
 <body>
+<style>
+  .qb-gate{position:fixed;inset:0;background:rgba(20,40,48,.55);display:flex;align-items:center;justify-content:center;z-index:999;padding:16px}
+  .qb-gate.hidden{display:none}
+  .qb-modal{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);width:100%;max-width:360px;padding:22px}
+  .qb-modal h3{font-size:16px;font-weight:800;margin-bottom:6px}
+  .qb-modal .tip{font-size:12px;color:#5d7680;margin-bottom:12px}
+  .qb-modal input[type=password]{width:100%;padding:9px 11px;border:1px solid #dbe7e8;border-radius:10px;font-size:14px;margin-bottom:10px}
+  .qb-modal .err{color:#c0392b;font-size:12px;margin-bottom:8px;min-height:16px}
+  .qb-modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+  .qb-modal .btn{border:none;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .qb-modal .btn-primary{background:#0f6e74;color:#fff}
+  body.locked header,body.locked main{visibility:hidden}
+</style>
+<div class="qb-gate" id="qbGate">
+  <div class="qb-modal" role="dialog" aria-label="题库一览访问验证">
+    <h3>题库一览 · 访问验证</h3>
+    <div class="tip">本题库一览为内部教研使用，请输入口令进入。</div>
+    <input type="password" id="qbPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <div class="err" id="qbPwdErr"></div>
+    <div class="actions"><button class="btn btn-primary" type="button" id="qbPwdOk">确认</button></div>
+  </div>
+</div>
 <header>
   <div class="logo">CL</div>
   <div>
@@ -720,6 +742,22 @@ $("btnCopyPrompt").addEventListener("click",async e=>{
 
 loadBank();
 startTimer();
+</script>
+<script>
+(function(){
+  var QB_PWD="aaaaaa", GATE_KEY="cl_qb_gate";
+  var gate=document.getElementById("qbGate"), pwd=document.getElementById("qbPwd"), err=document.getElementById("qbPwdErr");
+  document.body.classList.add("locked");
+  function unlock(){ document.body.classList.remove("locked"); gate.classList.add("hidden"); }
+  try{ if(sessionStorage.getItem(GATE_KEY)==="1"){ unlock(); return; } }catch(e){}
+  setTimeout(function(){ pwd.focus(); },50);
+  function submit(){
+    if(pwd.value===QB_PWD){ try{sessionStorage.setItem(GATE_KEY,"1");}catch(e){} unlock(); }
+    else { err.textContent="口令不正确，请重试。"; pwd.select(); }
+  }
+  document.getElementById("qbPwdOk").addEventListener("click",submit);
+  pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+})();
 </script>
 </body>
 </html>

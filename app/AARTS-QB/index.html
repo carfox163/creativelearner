@@ -969,25 +969,37 @@ const FEMALE_NAME=/woman|female|sonia|jenny|aria|zira|sara|susan|michelle|ava|ol
 let VOICES=[]; let manualVoice=null; let voiceOptions=[];
 function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); populateVoiceSelect(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
+/* 朗读人白名单：仅保留简体/繁体中文、英语主流口音与多语种女声；其余口音不进列表 */
+const VOICE_ALLOW_LANG=["zh-cn","zh-hk","en-us","en-gb","en-ca","en-au"];
+function _voiceAllowed(v){
+  const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase();
+  if(l==="en-multilingual") return true;
+  if(/multilingual/.test(n)) return true;
+  return VOICE_ALLOW_LANG.includes(l);
+}
 function populateVoiceSelect(){
   const sel=$("voiceSelect"); if(!sel) return; const keep=sel.value;
-  voiceOptions=VOICES.filter(v=>{ const lg=(v.lang||"").toLowerCase(); return lg==="en"||lg.startsWith("en-")||lg==="zh"||lg.startsWith("zh-"); });
+  voiceOptions=VOICES.filter(_voiceAllowed);
   sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
   voiceOptions.forEach((v,i)=>{ const g=FEMALE_NAME.test(v.name||"")?"女":"男"; const opt=document.createElement("option"); opt.value=String(i); opt.textContent=`${v.name}（${v.lang}·${g}）`; sel.appendChild(opt); });
   sel.value=keep||"-1";
 }
 function onVoiceChange(){ const sel=$("voiceSelect"); if(!sel) return; const i=+sel.value; manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null; }
 const VOICE_PREFS={
-  en:{ male:{names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"],accents:["en-US","en-GB","en-AU","en-CA"]}, female:{names:["sonia","jenny","aria","zira","sara","susan","michelle","ava","woman","female"],accents:["en-US","en-GB","en-AU","en-CA"]} },
-  zh:{ male:{names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","云扬","云希","康康"],accents:["zh-CN","zh-HK","zh-TW"]}, female:{names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"],accents:["zh-CN","zh-HK","zh-TW"]} }
+  en:{ male:{names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"],accents:["en-US","en-GB","en-AU","en-CA"]}, female:{names:["sonia","jenny","aria","zira","sara","susan","michelle","woman","female"],accents:["en-US","en-GB","en-AU","en-CA"]} },
+  zh:{ male:{names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","云扬","云希","康康"],accents:["zh-CN","zh-HK"]}, female:{names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"],accents:["zh-CN","zh-HK"]} },
+  mix:{ male:{names:["yunyang","yangyang","云扬","云希"],accents:["zh-CN","en-US"]}, female:{names:["ava multilingual","multilingual","ava","sonia","xiaoxiao"],accents:["en-US","zh-CN"]} }
 };
 function voiceGender(role){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
 function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
 function _onlineRank(v){ return /online|natural/i.test(v.name)?0:1; }
-function voiceFor(role,lang){
-  const lg=lang==="zh"?"zh":"en"; const gender=voiceGender(role); const pref=VOICE_PREFS[lg][gender];
-  const pool=VOICES.filter(v=>(v.lang||"").toLowerCase().slice(0,2)===lg);
+function detectMix(t){ return /[\u4e00-\u9fff]/.test(t)&&/[A-Za-z]/.test(t); }
+function voiceFor(role,lang,text){
+  const gender=voiceGender(role);
+  const lg=(lang==="zh"||lang==="en")?lang:(detectMix(text||"")?"mix":lang==="zh"?"zh":"en");
+  const pref=VOICE_PREFS[lg]?VOICE_PREFS[lg][gender]:VOICE_PREFS.en[gender];
+  const pool=VOICES.filter(v=>{ const l=(v.lang||"").toLowerCase(); if(lg==="mix") return true; return l.slice(0,2)===lg; });
   if(!pool.length) return null;
   for(const kw of pref.names){ const hits=pool.filter(v=>v.name.toLowerCase().includes(kw)); if(hits.length){ hits.sort((a,b)=>_onlineRank(a)-_onlineRank(b)); return hits[0]; } }
   const sorted=[...pool].sort((a,b)=>_accentRank(a,pref)-_accentRank(b,pref)||_onlineRank(a)-_onlineRank(b));
@@ -1016,7 +1028,7 @@ function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en"; const myGen=generation;
   const u=new SpeechSynthesisUtterance(text);
-  let v=voiceFor(role||"男声",l); if(manualVoice&&(manualVoice.lang||"").slice(0,2)===l) v=manualVoice;
+  let v=voiceFor(role||"男声",l,text); if(manualVoice){ const ml=(manualVoice.lang||"").slice(0,2); if(ml==="zh"||ml==="en"||/multilingual/i.test(manualVoice.name||"")) v=manualVoice; }
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
   const basePace=l==="zh"?0.95:0.9; u.rate=+(basePace*rateMul).toFixed(3); u.pitch=role==="女声"?1.1:role==="男声"?0.92:1.0;
   u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; if(onstartCb) onstartCb(); };
