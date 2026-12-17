@@ -140,7 +140,7 @@
     <div><div class="brand-title">AI辅助听力训练系统</div><div class="brand-sub">AI-Assisted Listening Training System（AALTS）· By CreativeLearner</div></div>
     <a class="home-link" href="../../index.html">← 返回主页</a>
   </div>
-  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文/英语难度后生成听力材料，先<b>盲听作答</b>：默认只听材料、不显示听力稿；提交后再显文稿与对照译文。题型含客观短对话 / 单选 / 判断 / 匹配与主观听写 / 摘要 / 翻译 / 复述 / 问答；主观题提交后由 AI 按百分制批阅并给出要点、语言、连贯三维度得分与评语。材料默认播一遍，勾选「精听模式」可听两遍；开头可选择朗读 Directions；听写题逐句朗读两遍、小题间10秒间隔作答时间；任意单句可单独重听，不计入遍数。成绩暂保存在本机，待后续部署 Supabase 后提供在线储存服务。</div>
+  <div class="edge-note">💡 若要使用朗读功能，须使用 Microsoft Edge 浏览器。选择中文/英语难度后生成听力材料，先<b>盲听作答</b>：默认只听材料、不显示听力稿；提交后再显文稿与对照译文。题型含客观短对话 / 长对话 / 篇章听力 / 判断 / 匹配与主观听写 / 摘要 / 翻译 / 复述 / 问答；主观题提交后由 AI 按百分制批阅并给出要点、语言、连贯三维度得分与评语。材料默认播一遍，勾选「精听模式」可听两遍；开头可选择朗读 Directions；听写题逐句朗读两遍、小题间10秒间隔作答时间；任意单句可单独重听，不计入遍数。成绩暂保存在本机，待后续部署 Supabase 后提供在线储存服务。</div>
 </div></header>
 
 <div class="wrap">
@@ -318,7 +318,7 @@
 /* ================= 难度体系：汉语 7 档 + 英语 9 档 ================= */
 /* 客观：single 单选 / tf 判断正误 / match 信息·标题匹配 / sdialog 传统短对话 / ldialog 长对话；主观：dictation 听写 / summary 摘要 / translation 翻译 / retelling 复述（一篇一题锁定）；short 问答题（一篇多题，题数可选 1–5） */
 const QTYPE_META={
-  single:{label:"单选题",desc:"四选一客观题",kind:"objective"},
+  single:{label:"篇章听力",desc:"四选一，基于一篇短文 / 独白",kind:"objective"},
   tf:{label:"判断正误",desc:"正确 / 错误 二选一",kind:"objective"},
   match:{label:"匹配题",desc:"信息匹配 / 段落标题匹配",kind:"objective"},
   sdialog:{label:"短对话",desc:"传统短对话：一男一女简短交流，每段 1 道四选一",kind:"objective",fixedPer:1},
@@ -2137,7 +2137,7 @@ const MATERIAL_SYSTEM=`你是专业的中英文听力理解训练内容专属生
 【quiz 规则】
 - type 取值为 single / tf / match / sdialog / ldialog / dictation / summary / translation / retelling / short 之一。
 - 若参考素材含多篇材料，每题用整数 pi 标注所属篇序号（第 1 篇 pi=0，第 2 篇 pi=1，依此类推）；单篇材料 pi 一律为 0。
-- single 单选题：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
+- single 篇章听力：恰好 4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - sdialog 短对话：听力稿为一男一女简短对话（男声 / 女声交替），恰好 1 道四选一单选，4 个选项，ans 为正确选项下标（0–3）；干扰项要有合理性但不能成立。
 - ldialog 长对话：听力稿为一男一女多轮交流的长对话（男声 / 女声交替，各说三至五轮），一篇出 3–4 道四选一单选，4 个选项，ans 为正确选项下标（0–3）；题目分别对应对话不同回合，干扰项要有合理性但不能成立。
 - tf 判断正误：options 固定为 ["正确","错误"]，ans 为 0（正确）或 1（错误）。

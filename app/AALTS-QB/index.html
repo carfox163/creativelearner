@@ -63,6 +63,11 @@
   .passage-head .a-tts{margin-left:0}
   .passage-title{margin:0;font-size:16px;font-weight:700;color:var(--ink,#1f2937)}
   .quiz-slot{margin-top:14px}
+  .material-hidden{display:none !important}
+  .eye-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;margin-left:2px}
+  .eye-btn.off{background:#fff7ef}
+  .blind-hint{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#eef6f7;border:1px dashed var(--line);border-radius:10px;color:var(--sub);font-size:13px;margin:6px 0}
+  .blind-hint .muted{color:var(--sub)}
   .quiz-slot-title{font-size:14px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px;margin:6px 0 10px}
   .bank-words{margin-top:10px;padding:10px 12px;background:#fff7ef;border:1px dashed #f0d9b8;border-radius:10px;line-height:2}
   .bank-word{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:#fff;border:1px solid #f0d9b8;border-radius:8px;font-size:13px;font-weight:600}
@@ -154,14 +159,7 @@
     <div class="toolbar">
       <button class="btn" id="speakToggleBtn" onclick="speakToggle()">⏸ 暂停/继续</button>
       <button class="btn" id="speakStopBtn" onclick="speakStop()">⏹ 停止</button>
-      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">语速
-        <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px" oninput="onRateChange()">
-        <span id="speakRateLabel">1.00×</span>
-      </label>
-      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
-        <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
-      </label>
-      <span class="muted">先读文章，再选择答案；提交答案后才显示判分、解析与复盘内容。</span>
+      <span class="muted">先盲听材料，再选择答案；听力稿默认隐藏，点篇头 👁 可查看；提交答案后才显示判分、解析与复盘内容。</span>
     </div>
     <div id="readingBody"></div>
     <div class="toolbar">
@@ -258,16 +256,16 @@ async function shellFlag(file){
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
-  sdialog:{label:"短对话",kind:"objective",score:1},
-  ldialog:{label:"长对话",kind:"objective",score:1},
-  single:{label:"单选题",kind:"objective",score:1},
-  match:{label:"匹配题",kind:"objective",score:1},
-  tf:{label:"判断正误",kind:"objective",score:1},
-  dictation:{label:"听写",kind:"subjective",score:0},
-  summary:{label:"摘要",kind:"subjective",score:0},
-  translation:{label:"翻译",kind:"subjective",score:0},
-  retelling:{label:"复述",kind:"subjective",score:0},
-  short:{label:"问答题",kind:"subjective",score:0}
+  sdialog:{label:"短对话",en:"Short Conversation",kind:"objective",score:1},
+  ldialog:{label:"长对话",en:"Long Conversation",kind:"objective",score:1},
+  single:{label:"篇章听力",en:"Passage",kind:"objective",score:1},
+  match:{label:"匹配题",en:"Matching",kind:"objective",score:1},
+  tf:{label:"判断正误",en:"True / False",kind:"objective",score:1},
+  dictation:{label:"听写",en:"Dictation",kind:"subjective",score:0},
+  summary:{label:"摘要",en:"Summary",kind:"subjective",score:0},
+  translation:{label:"翻译",en:"Translation",kind:"subjective",score:0},
+  retelling:{label:"复述",en:"Retelling",kind:"subjective",score:0},
+  short:{label:"问答题",en:"Q & A",kind:"subjective",score:0}
 };
 const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="objective");
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
@@ -588,25 +586,48 @@ function renderDrill(){
   passages.forEach((p,pi)=>{
     const block=document.createElement("div"); block.className="passage-block"; block.dataset.pi=pi;
     const head=document.createElement("div"); head.className="passage-head";
-    head.innerHTML=`<h3 class="passage-title">${esc(p.title||(plan[pi].label||"第 "+(pi+1)+" 篇"))}</h3> <button class="a-tts" data-passage="${pi}">🔊 本篇朗读</button>`;
+    head.innerHTML=`<h3 class="passage-title">${esc(p.title||(plan[pi].label||"第 "+(pi+1)+" 篇"))}</h3>`+
+      `<button class="eye-btn off" data-eye="${pi}" title="查看 / 隐藏材料">👁 显示材料</button>`+
+      ` <button class="a-tts" data-passage="${pi}">🔊 本篇朗读</button>`;
     block.appendChild(head);
 
+    const hint=document.createElement("div"); hint.className="blind-hint"; hint.dataset.blindHint=pi;
+    hint.innerHTML=`👂 <span class="muted">盲听中，听力稿已隐藏；点 👁 查看材料。</span>`;
+    block.appendChild(hint);
+
+    const mat=document.createElement("div"); mat.dataset.material=pi; mat.className="material-hidden";
     const isBanked=p.type==="banked";
     const passageEl=document.createElement("div"); passageEl.className="passage";
     passageEl.innerHTML=isBanked?renderBankedParagraphs(p.text):renderDialogParagraphs(p.text);
-    block.appendChild(passageEl);
-
+    mat.appendChild(passageEl);
     if(p.words&&p.words.length){
       const w=document.createElement("div"); w.className="bank-words";
       w.innerHTML=`<div class="muted" style="margin-bottom:4px">备选词库</div>`+p.words.map(x=>`<span class="bank-word">${esc(x)}</span>`).join(" ");
-      block.appendChild(w);
+      mat.appendChild(w);
     }
+    block.appendChild(mat);
+
     const slot=document.createElement("div"); slot.className="quiz-slot"; slot.id="quizSlot-"+pi;
     block.appendChild(slot);
     body.appendChild(block);
   });
   passages.forEach((p,pi)=>renderQuizSlot(pi));
 }
+
+/* 盲听材料显隐：默认隐藏听力稿，眼睛按钮切换；提交后自动展开，重做后恢复盲听 */
+function materialBlock(pi){ return document.querySelector(`.passage-block[data-pi="${pi}"]`); }
+function setMaterialVisible(pi,visible){
+  const blk=materialBlock(pi); if(!blk) return;
+  const mat=blk.querySelector(`[data-material="${pi}"]`);
+  const hint=blk.querySelector(`[data-blind-hint="${pi}"]`);
+  const eye=blk.querySelector(`[data-eye="${pi}"]`);
+  if(mat) mat.classList.toggle("material-hidden",!visible);
+  if(hint) hint.style.display=visible?"none":"";
+  if(eye){ eye.classList.toggle("off",!visible); eye.textContent=visible?"🙈 隐藏材料":"👁 显示材料"; }
+}
+function toggleMaterial(pi){ const blk=materialBlock(pi); const mat=blk&&blk.querySelector(`[data-material="${pi}"]`); if(mat) setMaterialVisible(pi,mat.classList.contains("material-hidden")); }
+function revealAllMaterials(){ passages.forEach((_,pi)=>setMaterialVisible(pi,true)); }
+function hideAllMaterials(){ passages.forEach((_,pi)=>setMaterialVisible(pi,false)); }
 
 function renderDialogParagraphs(text){
   return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,si)=>{
@@ -684,6 +705,8 @@ function renderQuizSlot(pi){
 (function bindQuizEvents(){
   const body=$("readingBody"); if(!body) return;
   body.addEventListener("click",e=>{
+    const eye=e.target.closest("[data-eye]");
+    if(eye){ e.stopPropagation(); toggleMaterial(+eye.dataset.eye); return; }
     const opt=e.target.closest(".opt");
     if(opt&&!submitted){ const qi=+opt.dataset.aq; body.querySelectorAll(`.opt[data-aq="${qi}"]`).forEach(x=>x.classList.remove("sel")); opt.classList.add("sel"); aiAnswers[qi]=+opt.dataset.ao; }
   });
@@ -729,6 +752,7 @@ function gradeQuiz(){
     ex.classList.add("show");
   });
   submitted=true;
+  revealAllMaterials();
   $("exportBtn").disabled=false;
   const acc=objective?Math.round(right/objective*100):0;
   const score=Math.round(objScore*10)/10, maxScore=Math.round(objMax*10)/10;
@@ -834,7 +858,8 @@ function redoQuiz(){
   $("gradeResult").textContent="";
   paragraphsData=[]; analysisData=[]; vocabData=[];
   $("vocabCard").style.display="none"; $("analysisCard").style.display="none"; $("compareCard").style.display="none";
-  setStatus("已重置作答，可重新选择答案后提交。","info");
+  hideAllMaterials();
+  setStatus("已重置作答，恢复盲听，可重新选择答案后提交。","info");
 }
 
 /* ================= 导出 TXT ================= */
@@ -968,18 +993,20 @@ function enqueueArticleText(text,lang,isBanked,pi){
     parts.forEach((seg,idx)=>{ const segT=seg.replace(/_{2,}/g,"").trim(); if(segT) enqueueSpeak(segT,lang,{pauseAfter:400,kind:"material",pi,si}); if(idx<parts.length-1) enqueueSpeak("",lang,{pauseAfter:3000}); });
   });
 }
+function enTitleOf(type){ return (QTYPE_META[type]&&QTYPE_META[type].en)||"Question"; }
 function readPassage(pi){
   const p=passages[pi]; if(!p||!p.text) return; const lv=curLevel(); const pl=plan[pi]||{}; const isBanked=pl.type==="banked";
   stopSpeech(); activeKey="p:"+pi;
+  enqueueSpeak(enTitleOf(pl.type),"en",{pauseAfter:600,kind:"title",pi});
   enqueueArticleText(p.text,lv.lang,isBanked,pi);
-  aiQuiz.forEach((q,qi)=>{ if((q.pi||0)!==pi) return; if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.lang,{pauseAfter:1000,kind:"question",qi})); });
+  aiQuiz.forEach((q,qi)=>{ if((q.pi||0)!==pi) return; if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); });
   scheduleStart();
 }
 function readBank(pi){ const p=passages[pi]; if(!p||!p.words||!p.words.length) return; stopSpeech(); activeKey="b:"+pi; p.words.forEach((w,oi)=>enqueueSpeak(`${optLetter(oi)}. ${w}`,"en",{pauseAfter:700})); scheduleStart(); }
 function readOneVocab(vi){ const v=vocabData[vi]; if(!v) return; stopSpeech(); activeKey="v:"+vi; enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi}); enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi}); scheduleStart(); }
 function readOneAnalysis(ai){ const a=analysisData[ai]; if(!a) return; stopSpeech(); activeKey="a:"+ai; enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai}); enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai}); scheduleStart(); }
-function readOneQuiz(qi){ const q=aiQuiz[qi]; if(!q) return; const lv=curLevel(); stopSpeech(); activeKey="q:"+qi; enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.lang,{pauseAfter:1000,kind:"question",qi})); scheduleStart(); }
-function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练习后再连续朗读。"); return; } const lv=curLevel(); stopSpeech(); activeKey="aq"; passages.forEach((p,pi)=>{ const pl=plan[pi]||{}; enqueueArticleText((p&&p.text)||"",lv.lang,pl.type==="banked",pi); }); aiQuiz.forEach((q,qi)=>{ enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.lang,{pauseAfter:1000,kind:"question",qi})); }); scheduleStart(); }
+function readOneQuiz(qi){ const q=aiQuiz[qi]; if(!q) return; const lv=curLevel(); stopSpeech(); activeKey="q:"+qi; enqueueSpeak(enTitleOf(q.type),"en",{pauseAfter:600,kind:"title"}); enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); scheduleStart(); }
+function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练习后再连续朗读。"); return; } const lv=curLevel(); stopSpeech(); activeKey="aq"; passages.forEach((p,pi)=>{ const pl=plan[pi]||{}; enqueueSpeak(enTitleOf(pl.type),"en",{pauseAfter:600,kind:"title",pi}); enqueueArticleText((p&&p.text)||"",lv.lang,pl.type==="banked",pi); }); aiQuiz.forEach((q,qi)=>{ enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); }); scheduleStart(); }
 function readAllVocab(){ if(!vocabData.length){ alert("暂无重点词汇讲解。"); return; } stopSpeech(); activeKey="av"; vocabData.forEach((v,vi)=>{ enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi}); enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi}); }); scheduleStart(); }
 function readAllAnalysis(){ if(!analysisData.length){ alert("暂无长难句解析。"); return; } stopSpeech(); activeKey="aa"; analysisData.forEach((a,ai)=>{ enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai}); enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai}); }); scheduleStart(); }
 function readAllCompare(){ if(!paragraphsData.length){ alert("暂无对照材料。"); return; } stopSpeech(); activeKey="ac"; paragraphsData.forEach(p=>{ enqueueSpeak(p.en,detectLang(p.en),{kind:"compare",rid:p.rid}); enqueueSpeak(p.zh,detectLang(p.zh),{kind:"compare",rid:p.rid}); }); scheduleStart(); }

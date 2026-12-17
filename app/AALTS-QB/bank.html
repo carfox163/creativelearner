@@ -308,7 +308,7 @@ console.log(doc.passages[0].text, doc.passages[0].quiz);</code></pre>
           <tbody>
             <tr><th>短对话</th><td><code>sdialog</code></td><td>1</td><td>1 / 题</td><td>四选一，<code>ans</code> 0–3；一段对话 1 题</td><td><code>cet4-l01.json</code></td></tr>
             <tr><th>长对话</th><td><code>ldialog</code></td><td>3–4</td><td>1 / 题</td><td>四选一，<code>ans</code> 0–3；一段对话多题</td><td><code>cet4-l02.json</code></td></tr>
-            <tr><th>单选题</th><td><code>single</code></td><td>3–5</td><td>1 / 题</td><td>四选一，用于短文/新闻/讲座类听力</td><td><code>cet4-l03.json</code></td></tr>
+            <tr><th>篇章听力</th><td><code>single</code></td><td>3–5</td><td>1 / 题</td><td>四选一，用于短文/新闻/讲座类听力</td><td><code>cet4-l03.json</code></td></tr>
             <tr><th>匹配题</th><td><code>match</code></td><td>3–5</td><td>1 / 题</td><td><code>options</code> 为段落/选项标签，<code>ans</code> 指向下标；旧代码 <code>matching</code> 自动兼容</td><td><code>cet4-l05.json</code>、<code>hsk5-l02.json</code></td></tr>
             <tr><th>判断正误</th><td><code>tf</code></td><td>3–5</td><td>1 / 题</td><td><code>options</code> 固定 <code>["正确","错误"]</code>，<code>ans</code> 0/1</td><td><code>hsk5-l01.json</code></td></tr>
             <tr><th>听写</th><td><code>dictation</code></td><td>1</td><td>AI 100 分制</td><td><code>ans</code> 为参考原文，<code>options:[]</code>，<code>score:0</code></td><td><code>cet4-l06.json</code>、<code>hsk5-l03.json</code></td></tr>
@@ -398,7 +398,7 @@ console.log(doc.passages[0].text, doc.passages[0].quiz);</code></pre>
    "text":"M: ...\nW: ...\nM: ...",
    "quiz":[{"type":"sdialog","q":"...","options":["...","...","...","..."],"ans":1,"explain":"中文解析"}]}]}
 
-【换题型时】长对话（ldialog）一段 3–4 题；单选（single）短文 3–5 题；匹配（match）/判断正误（tf）3–5 题；听写/摘要/翻译/复述/问答为主观题，ans 写参考答案文本、score 写 0。
+【换题型时】长对话（ldialog）一段 3–4 题；篇章听力（single）短文 3–5 题；匹配（match）/判断正误（tf）3–5 题；听写/摘要/翻译/复述/问答为主观题，ans 写参考答案文本、score 写 0。
 【禁止】输出讲解、总结、Markdown 代码围栏、多于要求的套数。</code></pre>
         <div class="note">提示词产出后先校验：套数、每套题数、<code>ans</code> 范围、<code>explain</code> 是否为空、说话人标记是否齐全。</div>
       </div>
@@ -436,7 +436,7 @@ const LEVELS=[
 const TYPES=[
   {code:"sdialog",label:"短对话",group:"客观题"},
   {code:"ldialog",label:"长对话",group:"客观题"},
-  {code:"single",label:"单选题",group:"客观题"},
+  {code:"single",label:"篇章听力",group:"客观题"},
   {code:"match",label:"匹配题",group:"客观题"},
   {code:"tf",label:"判断正误",group:"客观题"},
   {code:"dictation",label:"听写",group:"主观题"},
