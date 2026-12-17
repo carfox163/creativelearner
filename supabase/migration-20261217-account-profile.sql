@@ -17,11 +17,11 @@ alter table public.profiles add column if not exists email text not null default
 alter table public.profiles add column if not exists qq   text not null default '';
 
 -- 2. 手机 / 邮箱部分唯一索引（空串不查重）
-drop index if not exists idx_profiles_phone_unique;
+drop index if exists idx_profiles_phone_unique;
 create unique index if not exists idx_profiles_phone_unique
   on public.profiles (lower(phone)) where phone <> '';
 
-drop index if not exists idx_profiles_email_unique;
+drop index if exists idx_profiles_email_unique;
 create unique index if not exists idx_profiles_email_unique
   on public.profiles (lower(email)) where email <> '';
 
