@@ -80,6 +80,8 @@
   .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px}
   .badge.good{background:#e7f6ef;color:var(--good)}
   .badge.warn{background:#fdecec;color:var(--warn)}
+  .ph-warn{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border:1px dashed #f0d9b8;background:#fff7ef;border-radius:10px;color:#9a6410;font-size:13px}
+  .ph-warn .badge{margin-left:0}
   .short-ans{width:100%;min-height:54px;resize:vertical}
   .subj-box{margin-top:6px}
   .mine-answer{margin-top:8px;padding:10px 12px;background:#e3f1f3;border:1px solid var(--line);border-radius:10px;font-size:13px}
@@ -238,6 +240,9 @@ function detectLang(t){ return /[\u4e00-\u9fff]/.test(t)?"zh":"en"; }
 const OPT_LETTERS=["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P"];
 function optLetter(i){ return OPT_LETTERS[i]||String(i+1); }
 function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).forEach(line=>{ const m=line.match(/^\s*([A-P])\s*[.、．:：-]/); if(m&&!labels.includes(m[1])) labels.push(m[1]); }); return labels; }
+/* 占位检测：客观题选项全为单字母 A-D；主观题参考答案为纯数字/过短 */
+function isPlaceholderOptions(options){ const o=options||[]; return o.length>0&&o.length<=4&&o.every(x=>/^[A-P]$/.test(String(x).trim())); }
+function isPlaceholderAnswer(ans,type){ if(!SUBJECTIVE_TYPES.includes(type||"")) return false; const a=String(ans==null?"":ans).trim(); return a===""||/^[\d\.\s]+$/.test(a)||a.length<3; }
 
 /* ================= 题型元数据 ================= */
 const QTYPE_META={
@@ -324,7 +329,7 @@ function sanitizeQuiz(list){
     const score=QTYPE_META[type]?QTYPE_META[type].score:1;
     const layerRaw=String(q.layer||"detail").trim().toLowerCase();
     const layer=["detail","infer","mainidea","attitude"].includes(layerRaw)?layerRaw:"detail";
-    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(解析|评分要点)\s*[:：]\s*/,""), layer, pi:Number.isInteger(q.pi)?q.pi:0, score };
+    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(解析|评分要点)\s*[:：]\s*/,""), layer, pi:Number.isInteger(q.pi)?q.pi:0, score, ph:isPlaceholderOptions(options), ansPh:isPlaceholderAnswer(ans,type) };
   }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
@@ -424,20 +429,37 @@ function renderTypeBar(){
   const sel=Object.keys(typeCfg).filter(t=>typeCfg[t].on&&typeCfg[t].pages>0);
   const total=sel.reduce((n,t)=>n+typeCfg[t].pages*typeCfg[t].pp,0);
   const pages=sel.reduce((n,t)=>n+typeCfg[t].pages,0);
-  html+=`<div class="qt-total"><span class="muted">总题量 <b id="bankTotal">${total}</b> 题 · 共 <b>${pages}</b> 篇</span></div>`;
+  html+=`<div class="qt-total"><span class="muted">总题量 <b id="bankTotal">${total}</b> 题 · 共 <b id="bankPages">${pages}</b> 篇</span></div>`;
   bar.innerHTML=html;
   bar.querySelectorAll(".qt-on").forEach(cb=>cb.addEventListener("change",()=>{
     const c=ensureCfg(cb.value); c.on=cb.checked;
     if(cb.checked&&!(c.pages>0)) c.pages=1;
     if(!cb.checked) c.pages=0;
-    renderTypeBar();
+    syncTypeBar();
   }));
   bar.querySelectorAll(".qt-pages").forEach(s=>s.addEventListener("change",()=>{
-    const c=ensureCfg(s.dataset.t); c.pages=parseInt(s.value,10)||0; c.on=c.pages>0; renderTypeBar();
+    const c=ensureCfg(s.dataset.t); c.pages=parseInt(s.value,10)||0; c.on=c.pages>0; syncTypeBar();
   }));
   bar.querySelectorAll(".qt-pp").forEach(s=>s.addEventListener("change",()=>{
-    const c=ensureCfg(s.dataset.t); c.pp=parseInt(s.value,10)||1; renderTypeBar();
+    const c=ensureCfg(s.dataset.t); c.pp=parseInt(s.value,10)||1; syncTypeBar();
   }));
+  refreshBankHint();
+}
+/* 局部同步题型控件，不重建整栏，避免焦点与连续点击丢失 */
+function syncTypeBar(){
+  const bar=$("bankTypeBar"); if(!bar) return;
+  bar.querySelectorAll(".qtype-item").forEach(item=>{
+    const cb=item.querySelector(".qt-on"); const pg=item.querySelector(".qt-pages"); const pp=item.querySelector(".qt-pp"); if(!cb) return;
+    const c=ensureCfg(cb.value);
+    if(pg){ pg.disabled=!c.on; pg.value=String(c.pages); }
+    if(pp){ pp.disabled=!c.on; pp.value=String(c.pp); }
+    cb.checked=c.on;
+  });
+  const sel=Object.keys(typeCfg).filter(t=>typeCfg[t].on&&typeCfg[t].pages>0);
+  const total=sel.reduce((n,t)=>n+typeCfg[t].pages*typeCfg[t].pp,0);
+  const pages=sel.reduce((n,t)=>n+typeCfg[t].pages,0);
+  const bt=$("bankTotal"), bp=$("bankPages");
+  if(bt) bt.textContent=total; if(bp) bp.textContent=pages;
   refreshBankHint();
 }
 /* 当前勾选的题型 */
@@ -620,9 +642,13 @@ function renderBankedParagraphs(text){
 function buildQuestionEl(q,gi){
   const d=document.createElement("div"); d.className="ai-q"; d.dataset.aq=gi-1;
   const isSubj=SUBJECTIVE_TYPES.includes(q.type);
+  if(q.ph){ d.dataset.ph="1"; }
   let qbody="";
   if(isSubj){
-    qbody=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="在此作答（提交后由 AI 批阅并打分）"></textarea></div>`;
+    const ph=q.ansPh?"本题参考答案待补全（暂以材料要点为准批阅）":"在此作答（提交后由 AI 批阅并打分）";
+    qbody=`<div class="subj-box"><textarea class="short-ans" data-aq="${gi-1}" rows="${q.type==="summary"?3:2}" placeholder="${esc(ph)}"></textarea></div>`;
+  }else if(q.ph){
+    qbody=`<div class="ph-warn">⚠ 本题选项待补全，暂不可作答，请等待题库更新。</div>`;
   }else if(q.type==="banked"){
     qbody=`<select class="bank-select" data-aq="${gi-1}">
       <option value="-1" selected>请从上方词库选择…</option>
@@ -697,9 +723,12 @@ function gradeQuiz(){
     let ex=$("explain"+qi);
     const qEl=document.querySelector(`.ai-q[data-aq="${qi}"]`)||document.querySelector(`.bank-select[data-aq="${qi}"]`);
     if(!ex){ ex=document.createElement("div"); ex.id="explain"+qi; ex.className="explain"; (qEl||$("readingBody")).appendChild(ex); }
-    if(SUBJECTIVE_TYPES.includes(q.type)){
+    if(q.ph){
+      ex.innerHTML=`<b>解析：</b>${esc(q.explain||"（本题未提供解析）")} <span class="badge warn">选项待补全，暂不计入判分</span>`;
+    }else if(SUBJECTIVE_TYPES.includes(q.type)){
       const mine=String(aiAnswers[qi]||"").trim()||"（未作答）";
-      ex.innerHTML=`<b>参考答案：</b>${esc(q.ans||"（本题未提供参考答案）")}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="mine-answer"><b>我的作答：</b><div class="mine-text">${esc(mine)}</div></div><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
+      const ansTxt=q.ansPh?"（本题参考答案待补全）":(q.ans||"（本题未提供参考答案）");
+      ex.innerHTML=`<b>参考答案：</b>${esc(ansTxt)}<br><b>评分要点：</b>${esc(q.explain||"（本题未提供解析）")} ${ttsBtn(q.ansPh?"":q.ans||q.explain||"","zh")} <span class="badge">${QTYPE_META[q.type].label}</span><div class="mine-answer"><b>我的作答：</b><div class="mine-text">${esc(mine)}</div></div><div class="subj-grade" id="subjG${qi}">⏳ AI 批阅中…</div>`;
       subjIdx.push(qi);
     }else{
       objective++;
@@ -742,7 +771,7 @@ function dimHtml(d){ if(!d) return ""; return `<span class="dim">要点 ${d.poin
 async function gradeSubjective(lv,article,q,answer){
   const content=await callAI([
     {role:"system",content:GRADE_SYSTEM},
-    {role:"user",content:`难度：${lv.name}\n材料：\n${article}\n\n题目：${esc(q.q)}\n参考答案 / 要点：${q.ans||""} ${q.explain||""}\n\n学生作答：\n${answer}`}
+    {role:"user",content:`难度：${lv.name}\n材料：\n${article}\n\n题目：${esc(q.q)}\n参考答案 / 要点：${q.ansPh?"":q.ans||""} ${q.explain||""}\n\n学生作答：\n${answer}`}
   ],1200);
   const d=extractJson(content);
   const score=Math.min(100,Math.max(0,Math.round(Number(d.score)||0)));
@@ -889,10 +918,10 @@ function exportTxt(){
     const qs=aiQuiz.map((q,qi)=>({q,qi})).filter(x=>(x.q.pi||0)===pi);
     if(!qs.length) return;
     L.push("【题目】");
-    qs.forEach(({q,qi})=>{ const wt=q.score?`（${q.score} 分）`:""; L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`); if(q.options&&q.options.length&&q.type!=="banked"&&q.type!=="matching"){ q.options.forEach((o,oi)=>L.push(`   ${optLetter(oi)}. ${o}`)); } });
+    qs.forEach(({q,qi})=>{ const wt=q.score?`（${q.score} 分）`:""; L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`); if(q.ph){ L.push("   （选项待补全）"); } else if(q.options&&q.options.length&&q.type!=="banked"&&q.type!=="matching"){ q.options.forEach((o,oi)=>L.push(`   ${optLetter(oi)}. ${o}`)); } });
     L.push("");
     L.push("【答案】");
-    qs.forEach(({q,qi})=>{ const isSubj=SUBJECTIVE_TYPES.includes(q.type); if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ans||"（无）"}`); } else{ const ans=q.type==="matching"?(q.options[q.ans]||optLetter(q.ans)):optLetter(q.ans); L.push(`${qi+1}. 答案：${ans}`); } });
+    qs.forEach(({q,qi})=>{ const isSubj=SUBJECTIVE_TYPES.includes(q.type); if(q.ph){ L.push(`${qi+1}. 答案：（选项待补全）`); } else if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ansPh?"（待补全）":(q.ans||"（无）")}`); } else{ const ans=q.type==="matching"?(q.options[q.ans]||optLetter(q.ans)):optLetter(q.ans); L.push(`${qi+1}. 答案：${ans}`); } });
     L.push("");
     L.push("【解析】");
     qs.forEach(({q,qi})=>{ L.push(`${qi+1}. ${q.explain||""}`); });
