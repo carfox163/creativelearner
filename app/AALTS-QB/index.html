@@ -934,16 +934,15 @@ function exportTxt(){
 }
 
 /* ================= 双语点读 / 语音 ================= */
-const MALE_NAME=/ryan|guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|云扬|云希|康康/i;
-const FEMALE_NAME=/woman|female|sonia|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧|晓一|晓涵|晓梦/i;
+const MALE_NAME=/guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|steffan|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|云扬|云希|康康/i;
+const FEMALE_NAME=/woman|female|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧|晓一|晓涵|晓梦/i;
 let VOICES=[]; let manualVoice=null; let voiceOptions=[];
 function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); populateVoiceSelect(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
-/* 朗读人白名单：仅保留简体/繁体中文、英语主流口音与多语种女声；其余口音不进列表 */
-const VOICE_ALLOW_LANG=["zh-cn","zh-hk","en-us","en-gb","en-ca","en-au"];
+/* 朗读人白名单：仅保留标准普通话 zh-CN、美式 en-US、英式 en-GB 与多语种语音；印度/港/台/方言及其他非考试口音不进列表 */
+const VOICE_ALLOW_LANG=["zh-cn","en-us","en-gb"];
 function _voiceAllowed(v){
   const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase();
-  if(l==="en-multilingual") return true;
   if(/multilingual/.test(n)) return true;
   return VOICE_ALLOW_LANG.includes(l);
 }
@@ -956,13 +955,13 @@ function populateVoiceSelect(){
 }
 function onVoiceChange(){ const sel=$("voiceSelect"); if(!sel) return; const i=+sel.value; manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null; }
 const VOICE_PREFS={
-  en:{ male:{names:["ryan","guy","david","alex","christopher","eric","george","daniel","james","andrew","brian"],accents:["en-US","en-GB","en-AU","en-CA"]}, female:{names:["sonia","jenny","aria","zira","sara","susan","michelle","woman","female"],accents:["en-US","en-GB","en-AU","en-CA"]} },
-  zh:{ male:{names:["yunyang","yangyang","yunxi","yunjian","yunye","yunfeng","kangkang","云扬","云希","康康"],accents:["zh-CN","zh-HK"]}, female:{names:["xiaoxiao","xiaomei","xiaoyi","xiaohan","xiaomeng","huihui","yaoyao","晓晓","晓梅","慧慧"],accents:["zh-CN","zh-HK"]} },
-  mix:{ male:{names:["yunyang","yangyang","云扬","云希"],accents:["zh-CN","en-US"]}, female:{names:["ava multilingual","multilingual","ava","sonia","xiaoxiao"],accents:["en-US","zh-CN"]} }
+  en:{ male:{names:["guy","christopher","eric","roger","steffan","andrew","brian","david","mark"],accents:["en-US","en-GB"]}, female:{names:["aria","michelle","jenny","ava","emma","zira","woman","female"],accents:["en-US","en-GB"]} },
+  zh:{ male:{names:["yunyang","yunjian","yunxi","kangkang","云扬","云希","康康"],accents:["zh-CN"]}, female:{names:["xiaoxiao","huihui","yaoyao","晓晓","慧慧"],accents:["zh-CN"]} },
+  mix:{ male:{names:["andrewmultilingual","brianmultilingual","andrew","brian","yunyang"],accents:["en-US","zh-CN"]}, female:{names:["avamultilingual","emmamultilingual","ava","emma","aria","xiaoxiao"],accents:["en-US","zh-CN"]} }
 };
 function voiceGender(role){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
-function _excludedVoice(v){ return /^en-in\b/i.test(v.lang||""); }
+function _excludedVoice(v){ const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase(); if(/multilingual/.test(n)) return false; return !VOICE_ALLOW_LANG.includes(l); }
 function _onlineRank(v){ return /online|natural/i.test(v.name)?0:1; }
 /* 中英混排判定：同一段文字同时含中文与拉丁字母 */
 function detectMix(t){ return /[\u4e00-\u9fff]/.test(t)&&/[A-Za-z]/.test(t); }

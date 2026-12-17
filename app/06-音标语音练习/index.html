@@ -121,7 +121,7 @@
         <div class="brand-sub">IPA Chart · Minimal Pairs · Listening Drill · By CreativeLearner</div>
       </div>
     </div>
-    <div class="edge-note">💡 44 个国际音标（BBC 版）按语音学分类，点音标或例词听标准发音（Edge 在线神经语音，男声 Ryan / 女声 Sonia，自动回退本地语音）。用「听音辨词」「音标配对」巩固，进度自动保存。</div>
+    <div class="edge-note">💡 44 个国际音标（BBC 版）按语音学分类，点音标或例词听标准发音（Edge 在线神经语音，男声 Guy / 女声 Aria，自动回退本地语音）。用「听音辨词」「音标配对」巩固，进度自动保存。</div>
     <a class="home-link" href="../../index.html">← 返回主页</a>
   </div>
 </header>
@@ -144,8 +144,8 @@
       <div class="toolrow">
         <span class="muted">发音音色：</span>
         <div class="seg" id="voiceSeg">
-          <button data-v="m" class="on">♂ 男声 Ryan</button>
-          <button data-v="f">♀ 女声 Sonia</button>
+          <button data-v="m" class="on">♂ 男声 Guy</button>
+          <button data-v="f">♀ 女声 Aria</button>
         </div>
         <span class="muted" id="voiceStep" style="margin-left:auto">语速：0.85×</span>
       </div>
@@ -260,7 +260,7 @@
       <p>英语母语儿童通常靠自然拼读（Phonics）习得读写，不必单独学音标；但中国学习者缺少数千词汇的听说基础，自然拼读规则多达 200+ 条，学习成本更高。对已有汉语拼音经验的学习者（尤其成年人），先掌握音标能更快分清相近音、读准单词并辅助记忆拼写。</p>
 
       <h3>五、发音引擎说明</h3>
-      <p>本页发音优先使用 CreativeLearner TTS 配音坊的 Edge 在线神经语音（英音男声 Ryan / 女声 Sonia，跨浏览器一致、音质稳定）；在线服务不可用时自动回退浏览器本地语音，页面底部会显示当前所用引擎。</p>
+      <p>本页发音优先使用 CreativeLearner TTS 配音坊的 Edge 在线神经语音（美式男声 Guy / 女声 Aria，跨浏览器一致、音质稳定）；在线服务不可用时自动回退浏览器本地语音，页面底部会显示当前所用引擎。</p>
       <p class="muted" style="margin-top:14px">学习要点整理参考公开音标教学资料；音标表分类与例词参照 BBC 44 音标体系。</p>
     </div>
   </section>
@@ -414,14 +414,14 @@ const MATCH=ALL_PHON.map(p=>{
 /* ================= TTS：配音坊 edge-tts 优先，本地回退 ================= */
 const TTS_BASE="https://aalts-tts-studio.app.workbuddy.host";
 const SHARE="XMLV46MOHT";
-const VOICES={m:"edge:en-GB-RyanNeural", f:"edge:en-GB-SoniaNeural"};
+const VOICES={m:"edge:en-US-GuyNeural", f:"edge:en-US-AriaNeural"};
 let voiceGender="m";
 const audioCache=new Map();
 let usingCloud=null, curAudio=null;
 
 function $(id){ return document.getElementById(id); }
 function setSrcTip(){
-  const el=$("srcTip"); const who=voiceGender==="m"?"Ryan":"Sonia";
+  const el=$("srcTip"); const who=voiceGender==="m"?"Guy":"Aria";
   if(usingCloud===true) el.innerHTML='<span class="dot"></span>发音引擎：Edge 在线神经语音（'+who+'）· 跨浏览器一致';
   else if(usingCloud===false) el.innerHTML='<span class="dot local"></span>发音引擎：本地浏览器语音（在线服务暂不可用，已自动回退）';
   else el.innerHTML='<span class="dot local"></span>发音引擎检测中…';

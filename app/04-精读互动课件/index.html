@@ -384,7 +384,7 @@ body.show-exzh .exinstr .zh{display:block}
   vertical-align:baseline;height:1em}
 .q u{text-decoration:none;border-bottom:1.5px solid #b9b09a;padding-bottom:1px}
 .q.cn{font-family:var(--sans);font-size:15px;line-height:1.95;color:var(--ink2)}
-/* 题干点读（点击英文句子用 Ryan 语音朗读） */
+/* 题干点读（点击英文句子用 Guy 语音朗读） */
 .spkable,.sspk{cursor:pointer;border-radius:7px;transition:background .15s,box-shadow .15s}
 .spkable:hover,.sspk:hover{background:#fdf8ec;box-shadow:0 0 0 4px #fdf8ec}
 .spkable.speaking,.sspk.speaking{background:var(--accent-soft);
@@ -789,10 +789,10 @@ function homeHTML(){
     <div class="tipgrid">
       <div class="tip"><b>三个开关（右上角）</b><p>「英汉对照」逐段显示译文；「中文对照」显示练习题干译文；
         「答案」显示参考答案，判断题与选择题会即时判对错。</p></div>
-      <div class="tip"><b>课文朗读</b><p>每篇课文指定 Sonia 或 Ryan 一人整篇在线朗读，可一键切换（播放中切换即时生效）；
+      <div class="tip"><b>课文朗读</b><p>每篇课文指定 Aria 或 Guy 一人整篇在线朗读，可一键切换（播放中切换即时生效）；
         标题下可「整篇连播」（先读标题）或「逐段跟读」，段落右侧点 ▶ 可单段复听，段落自动高亮跟随；
         单元导览可「连读」，课文标题、词汇例句与题干均可单击点读。</p></div>
-      <div class="tip"><b>重点词汇朗读</b><p>词汇区标题右侧「连续朗读」用微软 Ryan 语音依次朗读全表单词，
+      <div class="tip"><b>重点词汇朗读</b><p>词汇区标题右侧「连续朗读」用微软 Guy 语音依次朗读全表单词，
         单击任意单词或例句也能发音；课文中的重点词已用蓝色加粗标出，单击即可发音。</p></div>
       <div class="tip"><b>快捷键</b><p><kbd>Z</kbd> 英汉对照 · <kbd>X</kbd> 练习中文 · <kbd>A</kbd> 答案 ·
         <kbd>空格</kbd> 播放/暂停；右上角 A− / A+ 调整字号。</p></div>
@@ -883,7 +883,7 @@ function render(){
         <button class="pill" data-playall="${u.id}:${p.id}"><svg viewBox="0 0 24 24"><path d="M4 6h3v12H4zM10 6h3v12h-3zM16 6h3v12h-3z"/></svg>逐段跟读</button>
         <button class="pill" data-playall="${u.id}:${p.id}" data-mode="stop">停止</button>
         <button class="pill" data-reshuffle="${u.id}:${p.id}">切换朗读者</button>
-        <span class="note">共 ${p.paras.length} 段 · 整篇由 <b class="passvoice" data-pv="${u.id}|${p.id}">在线朗读</b> 一人朗读 · 语音可切换（<span class="ttsvoices">Sonia / Ryan</span>）</span>
+        <span class="note">共 ${p.paras.length} 段 · 整篇由 <b class="passvoice" data-pv="${u.id}|${p.id}">在线朗读</b> 一人朗读 · 语音可切换（<span class="ttsvoices">Aria / Guy</span>）</span>
       </div>`;
     s.appendChild(head);
 
@@ -954,7 +954,7 @@ function render(){
   /* footer */
   const ft = el('div','footer');
   ft.innerHTML = `内容依据《全新版大学进阶英语 综合教程》（第二版）第三、四册教师手册与配套课件整理；课文英汉对照、词汇与练习答案均取自原文件。<br>
-    课文朗读由浏览器在线语音合成（Microsoft Sonia / Ryan）实时生成，每篇课文随机由其中一人整篇朗读，无需任何音频文件；需联网且推荐使用 Edge / Chrome。`;
+    课文朗读由浏览器在线语音合成（Microsoft Aria / Guy）实时生成，每篇课文随机由其中一人整篇朗读，无需任何音频文件；需联网且推荐使用 Edge / Chrome。`;
   w.appendChild(ft);
 
   bindUnit(u);
@@ -966,11 +966,11 @@ function render(){
 }
 
 /* ---------- 词汇区 ---------- */
-/* 用微软 Ryan 等英文语音朗读单词：只念词形，不念释义与词性 */
+/* 用微软 Guy 等英文语音朗读单词：只念词形，不念释义与词性 */
 const SPEAK_OK = typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined';
 const ICON_SPEAK = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
 const ICON_STOPP = '<svg viewBox="0 0 10 12" aria-hidden="true"><rect x="0" y="1" width="10" height="10" rx="1.5"/></svg>';
-/* 语音池统一由 TTS 管理：initTTS 已按 Sonia / Ryan / 最佳英语语音打分选好 */
+/* 语音池统一由 TTS 管理：initTTS 已按 Aria / Guy / 最佳英语语音打分选好 */
 function ensureVoice(){
   if (!SPEAK_OK) return null;
   return TTS.ryan || TTS.en || null;
@@ -1161,7 +1161,7 @@ function startVocab(vs, btn){ startSeq(Array.from(vs.querySelectorAll('.vitem .v
 function vocabBlock(list, id, titleZh, titleEn, withSearch){
   const vs = el('section','block'); vs.id = id;
   vs.innerHTML = `<div class="blockhead"><h3>${esc(titleZh)}<span>${esc(titleEn)}</span></h3>
-    ${SPEAK_OK ? `<button class="pill vrepeat" title="每词朗读两遍（跟读模式），点击切换为读一遍">跟读×2</button><button class="pill vplay" title="用微软 Ryan 语音依次朗读本表单词（只读词形，不读释义）">${ICON_SPEAK}<span>连续朗读</span></button>` : ''}</div>
+    ${SPEAK_OK ? `<button class="pill vrepeat" title="每词朗读两遍（跟读模式），点击切换为读一遍">跟读×2</button><button class="pill vplay" title="用微软 Guy 语音依次朗读本表单词（只读词形，不读释义）">${ICON_SPEAK}<span>连续朗读</span></button>` : ''}</div>
     ${withSearch?`<div class="vsearch"><input class="vq" placeholder="搜索单词、短语或中文释义…" autocomplete="off">
       <span class="note vcount"></span></div>`:''}
     <div class="vlist"></div>`;
@@ -1370,7 +1370,7 @@ function markExSpeak(card){
   btn.className = 'pill explay';
   btn.dataset.label = '依次朗读';
   btn.innerHTML = ICON_SPEAK + '<span>依次朗读</span>';
-  btn.title = '用微软 Ryan 语音依次朗读本组英文题干（只读题干，不读答案）';
+  btn.title = '用微软 Guy 语音依次朗读本组英文题干（只读题干，不读答案）';
   btn.onclick = () => { vseq && vseq.btn === btn ? stopSpeak() : startSeq(nodes, btn); };
   head.appendChild(btn);
 }
@@ -1473,8 +1473,8 @@ function paintTF(){
   });
 }
 
-/* ---------- 课文在线朗读（Microsoft Sonia / Ryan 随机分配） ---------- */
-/* 语音打分：优先 Sonia / Ryan，其次 natural/online、en-US、Microsoft 的英语语音 */
+/* ---------- 课文在线朗读（Microsoft Aria / Guy 随机分配） ---------- */
+/* 语音打分：优先 Aria / Guy，其次 natural/online、en-US、Microsoft 的英语语音 */
 function voiceScore(v){
   const n = (v.name || '').toLowerCase(), l = (v.lang || '').toLowerCase().replace('_','-');
   return (l === 'en-us' ? 40 : /^en/.test(l) ? 22 : 0)
@@ -1491,8 +1491,8 @@ function initTTS(){
   const vs = speechSynthesis.getVoices() || [];
   if (!vs.length) return;
   const en = vs.filter(v => /^en/i.test(v.lang || ''));
-  TTS.sonia = bestVoice(en.filter(v => /sonia/i.test(v.name || '')));
-  TTS.ryan  = bestVoice(en.filter(v => /ryan/i.test(v.name || '')));
+  TTS.sonia = bestVoice(en.filter(v => /aria|michelle|jenny|ava|emma/i.test(v.name || '')));
+  TTS.ryan  = bestVoice(en.filter(v => /guy|christopher|eric|roger|steffan|andrew|brian/i.test(v.name || '')));
   TTS.en    = bestVoice(en);
   TTS.ready = true;
   paintVoices();
@@ -1522,14 +1522,14 @@ if (SPEAK_OK){
   /* Edge 首次 getVoices() 可能为空，稍后再取一次 */
   setTimeout(initTTS, 400);
 }
-const SPK = { sonia: 'Sonia', ryan: 'Ryan' };
+const SPK = { sonia: 'Aria', ryan: 'Guy' };
 function voiceOf(name){
   if (name === 'sonia') return TTS.sonia || TTS.en;
   if (name === 'ryan')  return TTS.ryan  || TTS.en;
   return TTS.en;
 }
 function speakerLabel(name){ return SPK[name] || '默认'; }
-/* 每篇课文随机指定一位朗读者（Sonia / Ryan），整篇由同一人读完，不逐段交替 */
+/* 每篇课文随机指定一位朗读者（Aria / Guy），整篇由同一人读完，不逐段交替 */
 const speakerMap = {};
 function randSpeaker(){
   const hasS = !!TTS.sonia, hasR = !!TTS.ryan;
@@ -1637,7 +1637,7 @@ function playFullTTS(uid, pid, btn){
   }
   runTTS(jobs, { gap: 300, scroll: true, btn: btn });
 }
-/* 在 Microsoft Sonia Online / Microsoft Ryan Online 之间切换本篇朗读者 */
+/* 在 Microsoft Aria Online / Microsoft Guy Online 之间切换本篇朗读者 */
 function toggleSpeaker(uid, pid){
   const u = unitById(uid), p = u.passages.find(x => x.id === pid);
   const cur = speakerMap[uid+'|'+pid+'|0'];
@@ -1675,7 +1675,7 @@ function paintPassageVoice(uid, pid){
   document.querySelectorAll(`[data-pv="${uid}|${pid}"] .spkable`).forEach(h => { h.dataset.voice = who; });
   /* 切换按钮提示当前与目标语音 */
   document.querySelectorAll(`[data-reshuffle="${uid}:${pid}"]`).forEach(b => {
-    if (who === 'auto') b.title = '未检测到 Sonia / Ryan 在线语音';
+    if (who === 'auto') b.title = '未检测到 Aria / Guy 在线语音';
     else if (TTS.sonia && TTS.ryan) b.title = '当前 ' + speakerLabel(who) + ' Online，点击切换为 ' + speakerLabel(who === 'sonia' ? 'ryan' : 'sonia') + ' Online';
     else b.title = '当前 ' + speakerLabel(who) + ' Online（仅检测到该语音）';
   });
