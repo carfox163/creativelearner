@@ -184,7 +184,7 @@
     <div class="toolbar">
       <button class="btn primary" id="submitBtn" onclick="gradeQuiz()" disabled>✅ 提交答案并判分</button>
       <button class="btn" onclick="redoQuiz()">↩ 重做</button>
-      <button class="btn" id="exportBtn" onclick="exportTxt()" disabled>⬇ 导出 TXT</button>
+      <button class="btn" id="exportPaperBtn" onclick="exportPaper()" disabled>⬇ 导出试卷</button>
       <button class="btn" onclick="backToSettings()">← 返回设置</button>
       <span class="muted" id="gradeResult"></span>
     </div>
@@ -504,7 +504,7 @@ function resetSettings(){
   $("settingsCard").style.display="";
   $("readingBody").innerHTML="";
   $("gradeResult").textContent="";
-  $("submitBtn").disabled=true; $("exportBtn").disabled=true;
+  $("submitBtn").disabled=true; $("exportPaperBtn").disabled=true;
   usedFiles=new Set();
   setStatus("");
   setSettingsLocked(false);
@@ -620,7 +620,7 @@ function renderDrill(){
   $("passageTts").textContent=meta.lang==="en"?"🔊 朗读全文（英文 · Guy）":"🔊 朗读全文（中文 · Yunyang）";
   $("compareTitle").textContent=meta.lang==="en"?"📖 逐段英汉对照":"📖 逐段中英对照（原文 + 英文译文）";
   $("gradeResult").textContent="";
-  $("exportBtn").disabled=true; $("submitBtn").disabled=false;
+  $("exportPaperBtn").disabled=true; $("submitBtn").disabled=false;
   $("readingBody").innerHTML="";
   passages.forEach((p,pi)=>appendPassageBlock(pi));
   passages.forEach((p,pi)=>renderQuizSlot(pi));
@@ -766,7 +766,7 @@ function gradeQuiz(){
   });
   submitted=true;
   clearInterval(timerInt);
-  $("exportBtn").disabled=false;
+  $("exportPaperBtn").disabled=false;
   const acc=objective?Math.round(right/objective*100):0;
   const score=Math.round(objScore*10)/10, maxScore=Math.round(objMax*10)/10;
   $("gradeResult").textContent=`答题用时 ${elapsedSec} 秒 · 答对 ${right}/${objective} 题（${acc}%） · 得分 ${score}/${maxScore} 分`;
@@ -870,7 +870,7 @@ async function fetchReview(){
 function redoQuiz(){
   if(!aiQuiz.length){ alert("还没有题目，无法重做。"); return; }
   submitted=false;
-  $("exportBtn").disabled=true;
+  $("exportPaperBtn").disabled=true;
   aiAnswers=aiQuiz.map(()=>null);
   aiQuiz.forEach(q=>{delete q._grade});
   document.querySelectorAll(".short-ans").forEach(t=>{t.value="";});
@@ -911,18 +911,13 @@ function clearHistory(){
   renderHistory();
 }
 
-/* ================= 导出 TXT ================= */
-function exportTxt(){
+/* ================= 导出：试卷（卷面，不含答案/解析/作答记录） ================= */
+function _stampR(){ const now=new Date(); const pad=n=>String(n).padStart(2,"0"); return {now,stamp:`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`}; }
+function exportPaper(){
   if(!aiQuiz.length){ alert("暂无题目可导出。"); return; }
-  const lv=curLevel();
-  const pad=n=>String(n).padStart(2,"0");
-  const now=new Date();
-  const stamp=`${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
-  const L=[];
+  const lv=curLevel(); const {now,stamp}=_stampR();
   const objMax=aiQuiz.filter(q=>!SUBJECTIVE_TYPES.includes(q.type)).reduce((s,q)=>s+(q.score||1),0);
-  L.push("CreativeLearner · 题库精练阅读记录");
-  L.push(`套题：${lv.name}    客观满分：${objMax} 分    导出时间：${now.toLocaleString()}`);
-  L.push("");
+  const L=["CreativeLearner · 阅读试卷",`套题：${lv.name}    客观满分：${objMax} 分    导出时间：${now.toLocaleString()}`,""];
   const piOrder=passages.map((_,i)=>i);
   aiQuiz.forEach(q=>{ const p=q.pi||0; if(!piOrder.includes(p)) piOrder.push(p); });
   piOrder.forEach(pi=>{
@@ -937,41 +932,27 @@ function exportTxt(){
     L.push("【题目】");
     qs.forEach(({q,qi})=>{ const wt=q.score?`（${q.score} 分）`:""; L.push(`${qi+1}. [${QTYPE_META[q.type].label}]${wt} ${q.q}`); if(q.ph){ L.push("   （选项待补全）"); } else if(q.options&&q.options.length&&q.type!=="banked"&&q.type!=="matching"){ q.options.forEach((o,oi)=>L.push(`   ${optLetter(oi)}. ${o}`)); } });
     L.push("");
-    L.push("【答案】");
-    qs.forEach(({q,qi})=>{ const isSubj=SUBJECTIVE_TYPES.includes(q.type); if(q.ph){ L.push(`${qi+1}. 答案：（选项待补全）`); } else if(isSubj){ L.push(`${qi+1}. 参考答案：${q.ansPh?"（待补全）":(q.ans||"（无）")}`); } else{ const ans=q.type==="matching"?(q.options[q.ans]||optLetter(q.ans)):optLetter(q.ans); L.push(`${qi+1}. 答案：${ans}`); } });
-    L.push("");
-    L.push("【解析】");
-    qs.forEach(({q,qi})=>{ L.push(`${qi+1}. ${q.explain||""}`); });
-    L.push("");
   });
-  L.push("【重点词汇】");
-  if(vocabData.length){ vocabData.forEach((v,vi)=>{ L.push(`${vi+1}. ${v.term}${v.pos?`（${v.pos}）`:""} 释义：${v.meaning||""}`); if(v.note) L.push(`   讲解：${v.note}`); if(v.example) L.push(`   例句：${v.example}`); }); } else L.push("");
-  L.push("");
-  L.push("【长难句】");
-  if(analysisData.length){ analysisData.forEach((a,ai)=>{ L.push(`${ai+1}. ${a.sentence}`); if(a.structure) L.push(`   结构：${a.structure}`); if(a.translation) L.push(`   译文：${a.translation}`); if(a.note) L.push(`   要点：${a.note}`); }); } else L.push("");
-  L.push("");
-  L.push("【对照译文】");
-  if(paragraphsData.length){ paragraphsData.forEach(p=>{ L.push(`[原文] ${p.en}`); L.push(`[译文] ${p.zh}`); }); } else L.push("");
-  L.push("");
-  const hasRecord=aiQuiz.some((q,qi)=>String(aiAnswers[qi]||"").trim()||q._grade);
-  L.push("【作答记录】");
-  if(hasRecord){ aiQuiz.forEach((q,qi)=>{ let mine=String(aiAnswers[qi]??"").trim()||"（未作答）"; if(mine!=="（未作答）"&&!SUBJECTIVE_TYPES.includes(q.type)){ const idx=+mine; if(!Number.isNaN(idx)&&q.options&&q.options[idx]!=null){ mine=q.type==="matching"?q.options[idx]:`${optLetter(idx)}. ${q.options[idx]}`; } } L.push(`${qi+1}. [${QTYPE_META[q.type].label}] 我的作答：${mine}`); const g=q._grade; if(g){ L.push(`   AI 批阅：${g.score} 分（要点 ${g.dims.point} / 语言 ${g.dims.language} / 连贯 ${g.dims.coherence}）`); if(g.feedback) L.push(`   评语：${g.feedback}`); if(g.missing&&g.missing.length) L.push(`   未覆盖要点：${g.missing.join("；")}`); } }); } else L.push("（本次未作答）");
   const blob=new Blob(["﻿"+L.join("\r\n")],{type:"text/plain;charset=utf-8"});
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob); a.download=`AARTS-QB_${lv.name}_${stamp}.txt`;
+  a.href=URL.createObjectURL(blob); a.download=`AARTS-QB_${lv.name}_${stamp}_试卷.txt`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 
 /* ================= 双语点读 / 语音 ================= */
-const MALE_NAME=/guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|steffan|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng|kangkang|云扬|云希|康康/i;
-const FEMALE_NAME=/woman|female|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|xiaomei|xiaoyi|xiaohan|xiaomeng|huihui|yaoyao|晓晓|晓梅|慧慧|晓一|晓涵|晓梦/i;
+const MALE_NAME=/guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|steffan|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng/i;
+const FEMALE_NAME=/woman|female|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|晓晓/i;
 let VOICES=[]; let manualVoice=null; let voiceOptions=[];
 function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); populateVoiceSelect(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
 /* 朗读人白名单：仅保留标准普通话 zh-CN、美式 en-US、英式 en-GB 与多语种语音；印度/港/台/方言及其他非考试口音不进列表 */
 const VOICE_ALLOW_LANG=["zh-cn","en-us","en-gb"];
+/* 剔除 Windows 自带的本地旧音色（非标准考试语音），不进下拉、也不作为自动匹配回退 */
+const EXCLUDE_VOICE_NAMES=["kangkang","yaoyao","huihui","xiaomei","xiaoyi","xiaohan","xiaomeng","xiaomo","xiaorui","康康","慧慧","瑶瑶","晓梅","晓一","晓涵","晓梦"];
+function _voiceExcludedByName(v){ const n=(v.name||"").toLowerCase(); return EXCLUDE_VOICE_NAMES.some(k=>n.includes(k.toLowerCase())); }
 function _voiceAllowed(v){
+  if(_voiceExcludedByName(v)) return false;
   const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase();
   if(/multilingual/.test(n)) return true;
   return VOICE_ALLOW_LANG.includes(l);
@@ -985,13 +966,13 @@ function populateVoiceSelect(){
 }
 function onVoiceChange(){ const sel=$("voiceSelect"); if(!sel) return; const i=+sel.value; manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null; }
 const VOICE_PREFS={
-  en:{ male:{names:["guy","christopher","eric","roger","steffan","andrew","brian","david","mark"],accents:["en-US","en-GB"]}, female:{names:["aria","michelle","jenny","ava","emma","zira","woman","female"],accents:["en-US","en-GB"]} },
-  zh:{ male:{names:["yunyang","yunjian","yunxi","kangkang","云扬","云希","康康"],accents:["zh-CN"]}, female:{names:["xiaoxiao","huihui","yaoyao","晓晓","慧慧"],accents:["zh-CN"]} },
-  mix:{ male:{names:["andrewmultilingual","brianmultilingual","andrew","brian","yunyang"],accents:["en-US","zh-CN"]}, female:{names:["avamultilingual","emmamultilingual","ava","emma","aria","xiaoxiao"],accents:["en-US","zh-CN"]} }
+  en:{ male:{names:["andrew","guy","christopher","eric","roger","steffan","brian","david","mark"],accents:["en-US","en-GB"]}, female:{names:["emma","aria","michelle","jenny","ava","zira","woman","female"],accents:["en-US","en-GB"]} },
+  zh:{ male:{names:["yunyang","yunjian","yunxi","云扬","云希"],accents:["zh-CN"]}, female:{names:["xiaoxiao","晓晓"],accents:["zh-CN"]} },
+  mix:{ male:{names:["andrewmultilingual","brianmultilingual","andrew","brian","yunyang"],accents:["en-US","zh-CN"]}, female:{names:["emmamultilingual","avamultilingual","emma","ava","aria","xiaoxiao"],accents:["en-US","zh-CN"]} }
 };
 function voiceGender(role){ return role==="女声"?"female":(role==="男声"?"male":"male"); }
 function _accentRank(v,pref){ const l=(v.lang||"").toLowerCase(); const i=pref.accents.findIndex(a=>l.startsWith(a.toLowerCase())); return i<0?99:i; }
-function _excludedVoice(v){ const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase(); if(/multilingual/.test(n)) return false; return !VOICE_ALLOW_LANG.includes(l); }
+function _excludedVoice(v){ if(_voiceExcludedByName(v)) return true; const l=(v.lang||"").toLowerCase(), n=(v.name||"").toLowerCase(); if(/multilingual/.test(n)) return false; return !VOICE_ALLOW_LANG.includes(l); }
 function _onlineRank(v){ return /online|natural/i.test(v.name)?0:1; }
 function detectMix(t){ return /[\u4e00-\u9fff]/.test(t)&&/[A-Za-z]/.test(t); }
 function voiceFor(role,lang,text){
