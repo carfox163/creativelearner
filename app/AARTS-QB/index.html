@@ -124,6 +124,21 @@
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
   .foot a{color:var(--sub);text-decoration:underline}
   .foot a:hover{color:var(--brand)}
+  .voice-overlay{position:fixed;inset:0;background:rgba(20,40,45,.45);display:flex;align-items:center;justify-content:center;z-index:2000;padding:16px}
+  .voice-panel{background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.2);max-width:560px;width:100%;max-height:82vh;display:flex;flex-direction:column;overflow:hidden}
+  .voice-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+  .voice-head b{font-size:16px}
+  .voice-x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--sub);line-height:1}
+  .voice-tabs{display:flex;gap:8px;padding:14px 18px 0;flex-wrap:wrap}
+  .voice-tab{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:13px}
+  .voice-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .voice-groups{padding:8px 18px 16px;overflow-y:auto}
+  .voice-group{margin-top:14px}
+  .voice-group-title{font-size:13px;font-weight:800;margin-bottom:8px;color:var(--brand-d)}
+  .voice-opt{display:flex;gap:8px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;font-size:13.5px}
+  .voice-opt.sel{border-color:var(--brand);background:#e3f1f3}
+  .voice-opt .meta{margin-left:auto;color:var(--sub);font-size:12px;flex:none}
+  .voice-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -168,9 +183,8 @@
         <input type="range" id="speakRate" min="0.6" max="1.5" step="0.05" value="1" style="width:110px" oninput="onRateChange()">
         <span id="speakRateLabel">1.00×</span>
       </label>
-      <label class="muted" style="display:inline-flex;gap:6px;align-items:center">音色
-        <select id="voiceSelect" onchange="onVoiceChange()" style="max-width:220px"></select>
-      </label>
+      <button class="btn" id="voiceBtn" onclick="openVoicePanel()">🎙 选择音色</button>
+      <span class="muted" id="voiceSummary"></span>
       <span class="muted">先读文章，再选择答案；提交答案后才显示判分、解析与复盘内容。</span>
     </div>
     <div id="readingBody"></div>
@@ -943,8 +957,11 @@ function exportPaper(){
 /* ================= 双语点读 / 语音 ================= */
 const MALE_NAME=/guy|david|alex|christopher|eric|george|daniel|james|andrew|brian|davis|lewis|ian|henry|jeff|jason|leo|liam|nathan|oliver|thomas|william|brendan|eliot|damon|keith|roger|steffan|stefan|boris|pavel|dmitry|ivan|nikita|vladimir|max|conrad|lars|markus|viggo|diego|javier|alonso|rodrigo|jorge|pablo|juan|carlos|luis|mateo|emilio|jose|fernando|andres|nicolas|hugo|alexandre|antoine|benjamin|henri|maxime|pierre|renaud|yunyang|yangyang|yunxi|yunjian|yunye|yunfeng/i;
 const FEMALE_NAME=/woman|female|jenny|aria|zira|sara|susan|michelle|ava|olivia|emma|mia|nancy|naomi|elizabeth|kate|mary|patricia|jessica|karen|lisa|amy|anna|laura|nicole|sofia|camila|victoria|amelia|charlotte|harper|evelyn|abigail|mila|ella|avery|scarlett|madison|angela|brenda|pamela|donna|melissa|deborah|stephanie|rebecca|sharon|cynthia|carol|amanda|dorothy|barbara|jennifer|linda|betty|margaret|sandra|ashley|kimberly|emily|heather|monica|tracy|valerie|emilia|camille|colette|eloise|denise|paulina|ximena|ana|marisol|carmen|rosa|elsa|katja|alina|seraphina|ayane|nanami|haruka|moona|gwyneth|megan|ruth|katrin|beatrice|daisy|felicity|grace|hazel|iris|julia|june|kylie|lily|lucy|nora|poppy|ruby|sophie|stella|violet|chloe|claire|diana|elena|fiona|hope|jasmine|leah|rachel|sage|zoe|xiaoxiao|晓晓/i;
-let VOICES=[]; let manualVoice=null; let voiceOptions=[];
-function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); populateVoiceSelect(); }
+let VOICES=[];
+/* 分组手动指定音色：manualVoices[语言][性别] = 音色键(name|lang)；null 表示自动按推荐匹配 */
+let manualVoices={en:{male:null,female:null},zh:{male:null,female:null},mix:{male:null,female:null}};
+let voiceTab="en";
+function refreshVoices(){ if("speechSynthesis" in window) VOICES=speechSynthesis.getVoices(); updateVoiceSummary(); }
 if("speechSynthesis" in window){ refreshVoices(); speechSynthesis.onvoiceschanged=refreshVoices; }
 /* 朗读人白名单：仅保留标准普通话 zh-CN、美式 en-US、英式 en-GB 与多语种语音；印度/港/台/方言及其他非考试口音不进列表 */
 const VOICE_ALLOW_LANG=["zh-cn","en-us","en-gb"];
@@ -957,14 +974,30 @@ function _voiceAllowed(v){
   if(/multilingual/.test(n)) return true;
   return VOICE_ALLOW_LANG.includes(l);
 }
-function populateVoiceSelect(){
-  const sel=$("voiceSelect"); if(!sel) return; const keep=sel.value;
-  voiceOptions=VOICES.filter(_voiceAllowed);
-  sel.innerHTML='<option value="-1">🔤 自动（按角色匹配）</option>';
-  voiceOptions.forEach((v,i)=>{ const g=FEMALE_NAME.test(v.name||"")?"女":"男"; const opt=document.createElement("option"); opt.value=String(i); opt.textContent=`${v.name}（${v.lang}·${g}）`; sel.appendChild(opt); });
-  sel.value=keep||"-1";
+const VOICE_TABS=[{k:"en",label:"英文"},{k:"zh",label:"中文"},{k:"mix",label:"中英混排"}];
+function _vKey(v){ return (v.name||"")+"|"+(v.lang||""); }
+function _findVoiceByKey(key){ return VOICES.find(v=>_vKey(v)===key)||null; }
+function _voiceGroup(v){ const n=(v.name||"").toLowerCase(), l=(v.lang||"").toLowerCase(); if(/multilingual/.test(n)) return "mix"; if(l.startsWith("zh")) return "zh"; if(l.startsWith("en")) return "en"; return null; }
+function _voiceGender(v){ return FEMALE_NAME.test(v.name||"")?"female":"male"; }
+function openVoicePanel(){ if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; } refreshVoices(); renderVoicePanel(); $("voiceOverlay").style.display="flex"; }
+function closeVoicePanel(){ $("voiceOverlay").style.display="none"; }
+function resetManualVoices(){ manualVoices={en:{male:null,female:null},zh:{male:null,female:null},mix:{male:null,female:null}}; renderVoicePanel(); updateVoiceSummary(); }
+function renderVoicePanel(){
+  const tabs=$("voiceTabs"); tabs.innerHTML="";
+  VOICE_TABS.forEach(t=>{ const b=document.createElement("button"); b.className="voice-tab"+(voiceTab===t.k?" active":""); b.textContent=t.label; b.onclick=()=>{voiceTab=t.k;renderVoicePanel();}; tabs.appendChild(b); });
+  const groups=$("voiceGroups"); groups.innerHTML="";
+  ["male","female"].forEach(g=>{
+    const allowed=VOICES.filter(_voiceAllowed).filter(v=>_voiceGroup(v)===voiceTab&&_voiceGender(v)===g);
+    const sec=document.createElement("div"); sec.className="voice-group";
+    const h=document.createElement("div"); h.className="voice-group-title"; h.textContent=g==="male"?"男声":"女声"; sec.appendChild(h);
+    const auto=document.createElement("div"); auto.className="voice-opt"+(manualVoices[voiceTab][g]?"":" sel"); auto.textContent="🤖 自动（按推荐音色）";
+    auto.onclick=()=>{ manualVoices[voiceTab][g]=null; renderVoicePanel(); updateVoiceSummary(); };
+    sec.appendChild(auto);
+    allowed.forEach(v=>{ const key=_vKey(v); const sel=manualVoices[voiceTab][g]===key; const opt=document.createElement("div"); opt.className="voice-opt"+(sel?" sel":""); const nm=document.createElement("span"); nm.textContent=v.name; opt.appendChild(nm); const meta=document.createElement("span"); meta.className="meta"; meta.textContent=`${v.lang}${/online|natural/i.test(v.name)?" · 在线":" · 本地"}`; opt.appendChild(meta); opt.onclick=()=>{ manualVoices[voiceTab][g]=key; renderVoicePanel(); updateVoiceSummary(); }; sec.appendChild(opt); });
+    groups.appendChild(sec);
+  });
 }
-function onVoiceChange(){ const sel=$("voiceSelect"); if(!sel) return; const i=+sel.value; manualVoice=(i>=0&&voiceOptions[i])?voiceOptions[i]:null; }
+function updateVoiceSummary(){ const el=$("voiceSummary"); if(!el) return; const parts=[]; const L={en:"英文",zh:"中文",mix:"混排"}, G={male:"男",female:"女"}; ["en","zh","mix"].forEach(lg=>{ ["male","female"].forEach(g=>{ const k=manualVoices[lg][g]; if(k){ const v=_findVoiceByKey(k); parts.push(`${L[lg]}${G[g]}·${v?v.name:k.split("|")[0]}`); } }); }); el.textContent=parts.length?("已选："+parts.join(" / ")):"自动（按角色推荐）"; }
 const VOICE_PREFS={
   en:{ male:{names:["andrew","guy","christopher","eric","roger","steffan","brian","david","mark"],accents:["en-US","en-GB"]}, female:{names:["emma","aria","michelle","jenny","ava","zira","woman","female"],accents:["en-US","en-GB"]} },
   zh:{ male:{names:["yunyang","yunjian","yunxi","云扬","云希"],accents:["zh-CN"]}, female:{names:["xiaoxiao","晓晓"],accents:["zh-CN"]} },
@@ -978,6 +1011,8 @@ function detectMix(t){ return /[\u4e00-\u9fff]/.test(t)&&/[A-Za-z]/.test(t); }
 function voiceFor(role,lang,text){
   const gender=voiceGender(role);
   const lg=(lang==="zh"||lang==="en")?lang:(detectMix(text||"")?"mix":lang==="zh"?"zh":"en");
+  const manualKey=manualVoices[lg]&&manualVoices[lg][gender];
+  if(manualKey){ const mv=_findVoiceByKey(manualKey); if(mv) return mv; }
   const pref=VOICE_PREFS[lg]?VOICE_PREFS[lg][gender]:VOICE_PREFS.en[gender];
   const pool=VOICES.filter(v=>{ const l=(v.lang||"").toLowerCase(); if(lg==="mix") return true; return l.slice(0,2)===lg; });
   if(!pool.length) return null;
@@ -1008,7 +1043,7 @@ function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
   const l=detectLang(text)||lang||"en"; const myGen=generation;
   const u=new SpeechSynthesisUtterance(text);
-  let v=voiceFor(role||"男声",l,text); if(manualVoice){ const ml=(manualVoice.lang||"").slice(0,2); if(ml==="zh"||ml==="en"||/multilingual/i.test(manualVoice.name||"")) v=manualVoice; }
+  let v=voiceFor(role||"男声",l,text);
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
   const basePace=l==="zh"?0.95:0.9; u.rate=+(basePace*rateMul).toFixed(3); u.pitch=role==="女声"?1.1:role==="男声"?0.92:1.0;
   u.onstart=()=>{ if(myGen!==generation) return; speaking=true; paused=false; currentUtt=u; if(onstartCb) onstartCb(); };
@@ -1068,5 +1103,16 @@ document.addEventListener("click",e=>{
 loadBank();
 renderHistory();
 </script>
+<div id="voiceOverlay" class="voice-overlay" style="display:none" onclick="closeVoicePanel()">
+  <div class="voice-panel" role="dialog" aria-label="朗读人选择" onclick="event.stopPropagation()">
+    <div class="voice-head"><b>🎙 朗读人选择</b><button class="voice-x" onclick="closeVoicePanel()" aria-label="关闭">✕</button></div>
+    <div class="voice-tabs" id="voiceTabs"></div>
+    <div class="voice-groups" id="voiceGroups"></div>
+    <div class="voice-foot">
+      <button class="btn" onclick="resetManualVoices()">恢复默认（自动）</button>
+      <button class="btn primary" onclick="closeVoicePanel()">完成</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
