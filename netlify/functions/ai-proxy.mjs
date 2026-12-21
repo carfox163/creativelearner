@@ -42,6 +42,77 @@ function json(status, obj) {
   });
 }
 
+
+// ───────────────────────────── 结果缓存（省额度） ─────────────────────────────
+// 目的：同一份材料重复"解析/对照/出题"时不再调用上游模型，直接回放上次的 SSE。
+// 存储：优先 Netlify Blobs（同站点内置，无需额外账号）；不可用时自动降级为仅进程内缓存。
+// 开关：请求体 cache:false 可绕过缓存；temperature 固定 0.4，故同输入即同结果，语义安全。
+const CACHE_STORE = "ai-cache";
+const CACHE_TTL_MS = 7 * 24 * 3600 * 1000;   // 7 天
+const CACHE_MAX_CHARS = 400000;               // 单条上限 ~400KB，超出不缓存
+const L1_MAX = 40;                            // 进程内一级缓存条数
+const l1 = new Map();
+
+let storePromise;
+function getStore() {
+  if (!storePromise) {
+    storePromise = import("@netlify/blobs")
+      .then(m => m.getStore(CACHE_STORE))
+      .catch(() => null);
+  }
+  return storePromise;
+}
+
+function cacheKey(parts) {
+  // 轻量哈希：FNV-1a 32 位 + 长度，避免引入 crypto 依赖，键冲突概率对缓存场景足够低
+  const str = JSON.stringify(parts);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+  }
+  return "k" + h.toString(16) + "-" + str.length;
+}
+
+async function cacheGet(key) {
+  const hit = l1.get(key);
+  if (hit && Date.now() - hit.t < CACHE_TTL_MS) return hit.body;
+  const store = await getStore();
+  if (!store) return null;
+  try {
+    const r = await store.getWithMetadata(key);
+    if (!r || !r.data) return null;
+    const t = Number((r.metadata && r.metadata.t) || 0);
+    if (!t || Date.now() - t > CACHE_TTL_MS) { store.delete(key).catch(() => {}); return null; }
+    l1.set(key, { body: r.data, t });
+    if (l1.size > L1_MAX) l1.delete(l1.keys().next().value);
+    return r.data;
+  } catch (e) {
+    return null;
+  }
+}
+
+function cachePut(key, body) {
+  if (!body || body.length > CACHE_MAX_CHARS) return;
+  const t = Date.now();
+  l1.set(key, { body, t });
+  if (l1.size > L1_MAX) l1.delete(l1.keys().next().value);
+  getStore().then(store => {
+    if (store) store.set(key, body, { metadata: { t } }).catch(() => {});
+  }).catch(() => {});
+}
+
+function sseResponse(body, cacheState) {
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Accel-Buffering": "no",
+      "X-AI-Cache": cacheState
+    }
+  });
+}
+
 export default async (req) => {
   if (req.method !== "POST") {
     return json(405, { error: "仅支持 POST 请求" });
@@ -72,6 +143,16 @@ export default async (req) => {
   const model = incomingModel && incomingModel.includes(provider.modelPrefix)
     ? incomingModel
     : provider.defaultModel;
+
+  // —— 命中缓存则直接回放，零上游调用、零算力消耗 ——
+  const useCache = payload.cache !== false;
+  const cKey = useCache
+    ? cacheKey([providerName, model, payload.messages || [], payload.maxTokens || 4000, payload.forceJson !== false])
+    : "";
+  if (useCache) {
+    const cached = await cacheGet(cKey);
+    if (cached) return sseResponse(cached, "hit");
+  }
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 50000);
@@ -109,12 +190,27 @@ export default async (req) => {
     });
   }
 
-  // 正常：逐字节流式透传上游 SSE。
-  return new Response(upstream.body, {
+  // 正常：逐字节流式透传上游 SSE；同时把全文攒下来写入缓存，供下次直接回放。
+  let acc = "";
+  const tap = new TransformStream({
+    transform(chunk, controller) {
+      controller.enqueue(chunk);
+      if (useCache && acc.length <= CACHE_MAX_CHARS) {
+        try { acc += new TextDecoder().decode(chunk, { stream: true }); } catch (e) { acc = ""; }
+      }
+    },
+    flush() {
+      clearTimeout(timer);
+      if (useCache && acc) cachePut(cKey, acc);
+    }
+  });
+
+  return new Response(upstream.body.pipeThrough(tap), {
     headers: {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
-      "X-Accel-Buffering": "no"
+      "X-Accel-Buffering": "no",
+      "X-AI-Cache": useCache ? "miss" : "off"
     }
   });
 };
