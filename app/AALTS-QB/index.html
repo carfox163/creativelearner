@@ -68,6 +68,9 @@
   .eye-btn.off{background:#fff7ef}
   .blind-hint{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#eef6f7;border:1px dashed var(--line);border-radius:10px;color:var(--sub);font-size:13px;margin:6px 0}
   .blind-hint .muted{color:var(--sub)}
+  .dictation-dir{margin:8px 0 10px;padding:10px 14px;background:#f4f8ff;border:1px solid #d9e4f5;border-left:4px solid #5b8def;border-radius:10px;font-size:13.5px;line-height:1.75}
+  .dictation-dir .dir-en{color:#2c3e50;margin-bottom:4px}
+  .dictation-dir .dir-zh{color:#5a6b7c}
   .quiz-slot-title{font-size:14px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px;margin:6px 0 10px}
   .bank-words{margin-top:10px;padding:10px 12px;background:#fff7ef;border:1px dashed #f0d9b8;border-radius:10px;line-height:2}
   .bank-word{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:#fff;border:1px solid #f0d9b8;border-radius:8px;font-size:13px;font-weight:600}
@@ -238,6 +241,14 @@ function optLetter(i){ return OPT_LETTERS[i]||String(i+1); }
 function matchingLabels(text){ const labels=[]; String(text||"").split(/\n+/).forEach(line=>{ const m=line.match(/^\s*([A-P])\s*[.、．:：-]/); if(m&&!labels.includes(m[1])) labels.push(m[1]); }); return labels; }
 
 /* 对话行首角色解析：兼容 M:/W:/男：/女:/男声/女声/独白；返回 {role,text,tag} */
+/* 材料里混入的 /W: /M: 之类角色标记：既不显示也不朗读 */
+function stripRoleJunk(s){
+  return String(s||"")
+    .replace(/[\/／]\s*[WwMmNn]\s*[:：]/g,"")
+    .replace(/[\/／]\s*[SsPp]\s*[0-9]{1,2}\s*[:：]/g,"")
+    .replace(/\s{2,}/g," ")
+    .trim();
+}
 function parseRoleLine(line){
   const s=String(line||"");
   let m=s.match(/^\s*(男声|女声|男童|女童|独白|旁白|男|女|woman|women|female|girl|her|she|man|male|boy|him|he|spk1|spk2|spk|M|W|N|F)\s*[:：]\s*/i);
@@ -248,7 +259,7 @@ function parseRoleLine(line){
     else if(/独白|旁白|^n$/.test(r)) role="独白";
     else role="男声";
   }
-  const text=m?s.slice(m[0].length):s;
+  const text=stripRoleJunk(m?s.slice(m[0].length):s);
   const tag=role==="女声"?"女":role==="男声"?"男":role==="独白"?"旁白":"";
   return {role,text:text.trim(),tag};
 }
@@ -625,6 +636,12 @@ function renderDrill(){
       ` <button class="a-tts" data-passage="${pi}">🔊 本篇朗读</button>`;
     block.appendChild(head);
 
+    if(p.type==="dictation"){
+      const dirBox=document.createElement("div"); dirBox.className="dictation-dir"; dirBox.dataset.dictationDir=pi;
+      dirBox.innerHTML=`<div class="dir-en">📝 ${esc(DICTATION_DIR_EN)}</div><div class="dir-zh">${esc(DICTATION_DIR_ZH)}</div>`;
+      block.appendChild(dirBox);
+    }
+
     const hint=document.createElement("div"); hint.className="blind-hint"; hint.dataset.blindHint=pi;
     hint.innerHTML=`👂 <span class="muted">盲听中，听力稿已隐藏；点 👁 查看材料。</span>`;
     block.appendChild(hint);
@@ -666,6 +683,7 @@ function hideAllMaterials(){ passages.forEach((_,pi)=>setMaterialVisible(pi,fals
 function renderDialogParagraphs(text){
   return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,si)=>{
     const {role,text,tag}=parseRoleLine(s);
+    if(!text) return "";
     const tagHtml=tag?`<span class="role-tag ${roleTagClass(role)}">${esc(tag)}</span>`:"";
     return `<p data-seg="${si}" data-role="${role||""}">${tagHtml}${esc(text)}</p>`;
   }).join("");
@@ -946,6 +964,11 @@ function exportScript(){
       const clean=text.replace(/_{2,}/g,"").trim();
       if(clean) L.push(`${tag?`[${tag}] `:""}${clean}`);
     });
+    if(p.type==="dictation"){
+      L.push("[听写播放顺序：第一遍通读全篇 → 第二遍逐句朗读，每句读两遍，每遍后停顿 15 秒 → 最后再通读一遍]");
+      L.push("[本段逐句清单]");
+      dictationSentences(p.text).forEach((sn,i)=>L.push(`  句 ${i+1}：${sn}　（读两遍，每遍后停顿 15 秒）`));
+    }
     L.push("[停顿 3 秒]");
     const qs=aiQuiz.map((q,qi)=>({q,qi})).filter(x=>(x.q.pi||0)===pi);
     qs.forEach(({q,qi})=>{
@@ -1067,13 +1090,46 @@ function enqueueArticleText(text,lang,isBanked,pi){
   lines.forEach((line,si)=>{
     if(!isBanked){
       const {role,text}=parseRoleLine(line);
-      enqueueSpeak(text.replace(/_{2,}/g,"").trim(),lang,{role:role||"男声",pauseAfter:800,kind:"material",pi,si}); return;
+      const seg=text.replace(/_{2,}/g,"").trim();
+      if(seg) enqueueSpeak(seg,lang,{role:role||"男声",pauseAfter:800,kind:"material",pi,si});
+      return;
     }
     const parts=line.split(/_{2,}/);
     parts.forEach((seg,idx)=>{ const segT=seg.replace(/_{2,}/g,"").trim(); if(segT) enqueueSpeak(segT,lang,{pauseAfter:400,kind:"material",pi,si}); if(idx<parts.length-1) enqueueSpeak("",lang,{pauseAfter:3000}); });
   });
 }
+/* 听写：第一遍通读 → 第二遍逐句两遍（每遍后 15 秒）→ 最后再通读一遍 */
+function dictationLines(text){
+  return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean)
+    .map(s=>parseRoleLine(s).text.replace(/_{2,}/g,"").trim()).filter(Boolean);
+}
+function dictationSentences(text){
+  const joined=dictationLines(text).join(" ");
+  const raw=joined.split(/(?<=[。！？!?；;])\s*/).map(s=>s.trim()).filter(Boolean);
+  const out=[];
+  raw.forEach(s=>{
+    if(out.length && s.length<8) out[out.length-1]+=s;   // 极短片段并入上一句
+    else out.push(s);
+  });
+  return out;
+}
+function enqueueDictation(text,lang,pi){
+  const lines=dictationLines(text);
+  if(!lines.length) return;
+  lines.forEach(l=>enqueueSpeak(l,lang,{role:"男声",pauseAfter:600,kind:"material",pi}));
+  enqueueSpeak("",lang,{pauseAfter:2500});
+  const sents=dictationSentences(text);
+  sents.forEach(s=>{
+    enqueueSpeak(s,lang,{role:"男声",pauseAfter:15000,kind:"material",pi});
+    enqueueSpeak(s,lang,{role:"男声",pauseAfter:15000,kind:"material",pi});
+  });
+  enqueueSpeak("",lang,{pauseAfter:2500});
+  lines.forEach(l=>enqueueSpeak(l,lang,{role:"男声",pauseAfter:600,kind:"material",pi}));
+}
 function enTitleOf(type){ return (QTYPE_META[type]&&QTYPE_META[type].en)||"Question"; }
+/* 听写题 Directions（页面常显，勾选「朗读 Directions」时朗读） */
+const DICTATION_DIR_EN="Dictation exercise: First reading: Read through the entire passage at normal speed. Second reading: Read each sentence twice, with a 15-second interval after each reading. Finally, read through the entire passage again at normal speed.";
+const DICTATION_DIR_ZH="听写要求：第一遍朗读，先以正常速度通读全篇；第二遍逐句朗读，每句读两遍，每遍后有 15 秒间隔；最后再以正常速度通读全文一遍。";
 /* 客观题 Section 分组顺序与篇名前缀 */
 const OBJ_GROUPS=[
   {type:"sdialog",section:"Short Conversations",heading:"Conversation"},
@@ -1096,6 +1152,12 @@ function readPassage(pi){
   const p=passages[pi]; if(!p||!p.text) return; const lv=curLevel(); const pl=plan[pi]||{}; const isBanked=pl.type==="banked";
   stopSpeech(); activeKey="p:"+pi;
   enqueueSpeak(passageHeading(p),"en",{pauseAfter:600,kind:"title",pi});
+  if(p.type==="dictation"){
+    const speakQ=(q,qi)=>{ enqueueSpeak(q.q,lv.lang,{pauseAfter:1500,kind:"question",qi}); };
+    aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) speakQ(q,qi); });
+    enqueueDictation(p.text,lv.lang,pi);
+    scheduleStart(); return;
+  }
   enqueueArticleText(p.text,lv.lang,isBanked,pi);
   aiQuiz.forEach((q,qi)=>{ if((q.pi||0)!==pi) return; if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:10000,kind:"question",qi}); });
   scheduleStart();
@@ -1119,8 +1181,10 @@ function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练�
       enqueueSpeak(objDirections(nS,nL,nP),"en",{pauseAfter:900});
     }
     if(subjPis.length){
+      const hasDict=subjPis.some(pi=>passages[pi].type==="dictation");
       const labels=[...new Set(subjPis.map(pi=>QTYPE_META[passages[pi].type]&&QTYPE_META[passages[pi].type].en).filter(Boolean))];
       enqueueSpeak(subjDirections(labels),lv.lang,{pauseAfter:900});
+      if(hasDict) enqueueSpeak(lv.lang==="zh"?DICTATION_DIR_ZH:DICTATION_DIR_EN,lv.lang,{pauseAfter:900});
     }
   }
   // 客观题：Section 1 Short Conversations / Section 2 Long Conversations / Section 3 Passages
@@ -1149,8 +1213,11 @@ function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练�
     subjPis.forEach((pi,idx)=>{
       const p=passages[pi];
       enqueueSpeak(`${enTitleOf(p.type)} ${idx+1}.`,"en",{pauseAfter:600,kind:"title",pi});
-      enqueueArticleText(p.text,lv.lang,p.type==="banked",pi);
-      speakQuestions(pi);
+      if(p.type==="dictation"){
+        aiQuiz.forEach((q,qi)=>{ if((q.pi||0)===pi) enqueueSpeak(q.q,lv.lang,{pauseAfter:1200,kind:"question",qi}); });
+        enqueueDictation(p.text,lv.lang,pi);
+      }
+      else{ enqueueArticleText(p.text,lv.lang,p.type==="banked",pi); speakQuestions(pi); }
     });
   }
   scheduleStart();
