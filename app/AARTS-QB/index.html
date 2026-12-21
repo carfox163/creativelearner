@@ -63,6 +63,8 @@
   .slot-sec-title .a-tts{margin-left:0}
   .quiz-slot{margin-top:14px}
   .quiz-slot-title{font-size:14px;font-weight:700;color:var(--accent,#0f766e);border-left:3px solid var(--accent,#0f766e);padding-left:8px;margin:6px 0 10px}
+  .bank-words{margin-top:10px;padding:10px 12px;background:#fff7ef;border:1px dashed #f0d9b8;border-radius:10px;line-height:2}
+  .bank-word{display:inline-block;margin:2px 6px 2px 0;padding:2px 9px;background:#fff;border:1px solid #f0d9b8;border-radius:8px;font-size:13px;font-weight:600}
   .bank-select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;color:var(--ink);margin-top:6px}
   .bank-select.correct{background:#e7f6ef;border-color:var(--good)}
   .bank-select.wrong{background:#fdecec;border-color:var(--warn)}
@@ -646,10 +648,11 @@ function appendPassageBlock(pi){
   const isBanked=pl.type==="banked";
   const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,si)=>`<p data-seg="${si}">${esc(s)}</p>`).join("");
   const head=`<div class="passage-head">${title}</div>`;
+  const words=(p.words&&p.words.length)?`<div class="bank-words"><button class="a-tts" data-bank="${pi}" title="朗读备选词库">🔊</button> <span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
   const secLabel=pl.label?`<div class="slot-sec-title"><button class="a-tts" data-passage="${pi}" title="朗读本篇文章与题目">🔊</button> ${esc(pl.label)}</div>`:"";
   const block=document.createElement("div");
   block.className="passage-block"; block.dataset.pi=pi;
-  block.innerHTML=`<div class="passage">${secLabel}${head}${paras}</div>
+  block.innerHTML=`<div class="passage">${secLabel}${head}${paras}${words}</div>
     <div class="quiz-slot" id="quizSlot-${pi}"></div>`;
   body.appendChild(block);
   const all=passages.map(x=>x&&x.text||"").join("\n\n");
@@ -679,7 +682,7 @@ function buildQuestionEl(q,gi){
     qbody=`<div class="ph-warn">⚠ 本题选项待补全，暂不可作答，请等待题库更新。</div>`;
   }else if(q.type==="banked"){
     qbody=`<select class="bank-select" data-aq="${gi-1}">
-      <option value="-1" selected>请选择备选词…</option>
+      <option value="-1" selected>请从上方词库选择…</option>
       ${(q.options||[]).map((o,oi)=>`<option value="${oi}">${optLetter(oi)}</option>`).join("")}
     </select>`;
   }else if(q.type==="matching"){
@@ -1070,6 +1073,7 @@ function readPassage(pi){
   aiQuiz.forEach((q,qi)=>{ if((q.pi||0)!==pi) return; if(q.type==="banked"){ enqueueArticleText(q.q,lv.lang,true); return; } enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.lang,{pauseAfter:1000,kind:"question",qi})); });
   scheduleStart();
 }
+function readBank(pi){ const p=passages[pi]; if(!p||!p.words||!p.words.length) return; stopSpeech(); activeKey="b:"+pi; p.words.forEach((w,oi)=>enqueueSpeak(`${optLetter(oi)}. ${w}`,"en",{pauseAfter:700})); scheduleStart(); }
 function readOneVocab(vi){ const v=vocabData[vi]; if(!v) return; stopSpeech(); activeKey="v:"+vi; enqueueSpeak(v.term,detectLang(v.term),{kind:"vocab",vc:vi}); enqueueSpeak(v.meaning,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.note,"zh",{kind:"vocab",vc:vi}); enqueueSpeak(v.example,detectLang(v.example),{kind:"vocab",vc:vi}); scheduleStart(); }
 function readOneAnalysis(ai){ const a=analysisData[ai]; if(!a) return; stopSpeech(); activeKey="a:"+ai; enqueueSpeak(a.sentence,detectLang(a.sentence),{kind:"analysis",ac:ai}); enqueueSpeak(a.structure,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.translation,"zh",{kind:"analysis",ac:ai}); enqueueSpeak(a.note,"zh",{kind:"analysis",ac:ai}); scheduleStart(); }
 function readOneQuiz(qi){ const q=aiQuiz[qi]; if(!q) return; const lv=curLevel(); stopSpeech(); activeKey="q:"+qi; enqueueSpeak(`${qi+1}. ${q.q}`,lv.lang,{pauseAfter:1000,kind:"question",qi}); q.options.forEach((o,oi)=>enqueueSpeak(q.type==="matching"?`${o}`:`${optLetter(oi)}. ${o}`,lv.lang,{pauseAfter:1000,kind:"question",qi})); scheduleStart(); }
@@ -1081,12 +1085,13 @@ function readOneCompareGroup(gi){ const g=compareGroups[gi]; if(!g||!g.pairs) re
 function ttsBtn(text,lang){ if(!text) return ""; return `<button class="a-tts" data-tts="${esc(text)}" data-lang="${lang||detectLang(text)}">🔊</button>`; }
 document.addEventListener("click",e=>{
   const vi=e.target.closest("[data-vocab]"); const ai=e.target.closest("[data-ai]"); const qb=e.target.closest("[data-quiz]");
-  const pb=e.target.closest("[data-passage]"); const cg=e.target.closest("[data-cmpgroup]"); const b=e.target.closest("[data-tts]");
+  const pb=e.target.closest("[data-passage]"); const bb=e.target.closest("[data-bank]"); const cg=e.target.closest("[data-cmpgroup]"); const b=e.target.closest("[data-tts]");
   let key=null,fn=null;
   if(vi){ key="v:"+vi.dataset.vocab; fn=()=>readOneVocab(+vi.dataset.vocab); }
   else if(ai){ key="a:"+ai.dataset.ai; fn=()=>readOneAnalysis(+ai.dataset.ai); }
   else if(qb){ key="q:"+qb.dataset.quiz; fn=()=>readOneQuiz(+qb.dataset.quiz); }
   else if(pb){ key="p:"+pb.dataset.passage; fn=()=>readPassage(+pb.dataset.passage); }
+  else if(bb){ key="b:"+bb.dataset.bank; fn=()=>readBank(+bb.dataset.bank); }
   else if(cg){ key="cg:"+cg.dataset.cmpgroup; fn=()=>readOneCompareGroup(+cg.dataset.cmpgroup); }
   else if(b){ key="t:"+b.dataset.tts; fn=()=>speakText(b.dataset.tts,b.dataset.lang); }
   else return;
