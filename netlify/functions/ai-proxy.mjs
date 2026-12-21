@@ -53,14 +53,22 @@ const CACHE_MAX_CHARS = 400000;               // 单条上限 ~400KB，超出不
 const L1_MAX = 40;                            // 进程内一级缓存条数
 const l1 = new Map();
 
+// 用变量形式做 import()，避免打包到 Cloudflare Workers 时被静态解析（那边没有这个包）；
+// 运行期 Netlify 上正常拿到 Blobs，Workers 上抛错 → 走上面的 __AI_CACHE_BACKEND。
+const BLOBS_SPEC = "@netlify/blobs";
 let storePromise;
 function getStore() {
   if (!storePromise) {
-    storePromise = import("@netlify/blobs")
+    storePromise = import(BLOBS_SPEC)
       .then(m => m.getStore(CACHE_STORE))
       .catch(() => null);
   }
   return storePromise;
+}
+
+function l1Set(key, body, t) {
+  l1.set(key, { body, t });
+  if (l1.size > L1_MAX) l1.delete(l1.keys().next().value);
 }
 
 function cacheKey(parts) {
@@ -77,6 +85,19 @@ function cacheKey(parts) {
 async function cacheGet(key) {
   const hit = l1.get(key);
   if (hit && Date.now() - hit.t < CACHE_TTL_MS) return hit.body;
+
+  // 外部后端（Cloudflare Workers 用 Cache API，见 workers/ai-cache.mjs）
+  const backend = globalThis.__AI_CACHE_BACKEND;
+  if (backend && typeof backend.get === "function") {
+    try {
+      const body = await backend.get(key, CACHE_TTL_MS);
+      if (body) l1Set(key, body, Date.now());
+      return body || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   const store = await getStore();
   if (!store) return null;
   try {
@@ -84,8 +105,7 @@ async function cacheGet(key) {
     if (!r || !r.data) return null;
     const t = Number((r.metadata && r.metadata.t) || 0);
     if (!t || Date.now() - t > CACHE_TTL_MS) { store.delete(key).catch(() => {}); return null; }
-    l1.set(key, { body: r.data, t });
-    if (l1.size > L1_MAX) l1.delete(l1.keys().next().value);
+    l1Set(key, r.data, t);
     return r.data;
   } catch (e) {
     return null;
@@ -95,8 +115,14 @@ async function cacheGet(key) {
 function cachePut(key, body) {
   if (!body || body.length > CACHE_MAX_CHARS) return;
   const t = Date.now();
-  l1.set(key, { body, t });
-  if (l1.size > L1_MAX) l1.delete(l1.keys().next().value);
+  l1Set(key, body, t);
+
+  const backend = globalThis.__AI_CACHE_BACKEND;
+  if (backend && typeof backend.put === "function") {
+    try { backend.put(key, body, t); } catch (e) { /* 缓存失败不影响主流程 */ }
+    return;
+  }
+
   getStore().then(store => {
     if (store) store.set(key, body, { metadata: { t } }).catch(() => {});
   }).catch(() => {});

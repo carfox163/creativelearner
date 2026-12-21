@@ -1,0 +1,30 @@
+# Cloudflare Workers 静态资源排除清单（构建时生效，不会写进仓库的文件）
+# 目的：只把「站点本身」发给 CDN，源码/文档/工具/函数实现都不对外暴露，也少传几百个文件。
+
+# 版本库与本地环境
+.git
+.gitignore
+.gitattributes
+
+# 依赖与缓存
+node_modules
+
+# 源码与工程文件（不属于站点内容）
+docs
+tools
+supabase
+netlify
+workers
+wrangler.jsonc
+README.md
+release.json
+local-server.js
+package.json
+package-lock.json
+
+# 编辑器/系统杂项
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.log
