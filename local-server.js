@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const { Readable } = require("stream");
 
-const ROOT = __dirname;
+const ROOT = process.env.SITE_ROOT ? path.resolve(process.env.SITE_ROOT) : __dirname;
 const PORT = process.env.PORT || 8000;
 const DEFAULT_PROVIDER = "siliconflow";
 
@@ -128,6 +128,12 @@ async function proxyAI(req, res) {
   });
 }
 
+function sendFile(filePath, res) {
+  const ext = path.extname(filePath).toLowerCase();
+  res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": "no-cache" });
+  fs.createReadStream(filePath).pipe(res);
+}
+
 function serveStatic(req, res) {
   let urlPath = decodeURIComponent(req.url.split("?")[0]);
   if (urlPath === "/") urlPath = "/index.html";
@@ -135,10 +141,13 @@ function serveStatic(req, res) {
   if (!filePath.startsWith(ROOT)) { res.writeHead(403); return res.end("Forbidden"); }
 
   fs.stat(filePath, (err, stat) => {
+    // 目录索引：/app/aalts-qb/ 这类以目录结尾的地址回退到目录内 index.html
+    if (!err && stat.isDirectory()) {
+      const idx = path.join(filePath, "index.html");
+      if (fs.existsSync(idx)) return sendFile(idx, res);
+    }
     if (err || !stat.isFile()) { res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }); return res.end("404 Not Found"); }
-    const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
-    fs.createReadStream(filePath).pipe(res);
+    sendFile(filePath, res);
   });
 }
 
