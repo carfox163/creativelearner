@@ -22,6 +22,32 @@ CreativeLearner AI 数字化语言研学空间是一套面向教师与学生的�
 
 建议使用 **Microsoft Edge / Chrome** 浏览器访问，发音依赖浏览器在线语音合成。
 
+## 本地绿色便携版（Windows）
+
+不装 Node、不写注册表、不需要管理员权限，整个文件夹可拷到 U 盘或任意 Windows 电脑双击运行。
+
+| 文件 | 作用 |
+|------|------|
+| `启动预览.bat` | 双击即用：先对齐云端最新版本，再起本地服务并打开 http://localhost:8000/ |
+| `停止预览.bat` | 释放 8000 端口 |
+| `检查更新.bat` | 单独查看本机与云端版本，必要时手动升级 |
+| `使用说明.txt` | 给使用者看的完整说明 |
+| `node\node.exe` | 内置运行时（Node 20 LTS win-x64） |
+| `site\` | 站点文件，与线上同一套代码 |
+| `local.env` | 可选，AI 代理密钥（`SILICONFLOW_API_KEY=...`），升级不会覆盖 |
+
+**三端版本对齐规则**：仓库根目录的 `release.json` 是唯一权威版本号，含版本、提交号、下载地址与 sha256。
+任一机器启动或手动检查时——本机版本低则自动下载（校验 sha256）→ 停服务 → 备份 `site.bak` → 替换 `site\` → 写入新版本号；版本相同提示已最新；本机版本高则只提示不降级（说明该机有未发布改动）。
+
+**发布一个新版本**（在云主机上执行）：
+
+```bash
+./tools/portable/build-release.sh 1.63.0      # 打包 + 输出 sha256/size
+# 上传 zip 拿到 CDN 地址后，更新 release.json 的 version/download/sha256/size，提交推送即可
+```
+
+脚本与模板都在 `tools/portable/`，`local-server.js` 支持 `SITE_ROOT` 与目录索引，可直接被便携包复用。
+
 ## 在线访问
 
 | 用途 | 地址 |
