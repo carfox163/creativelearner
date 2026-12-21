@@ -1,0 +1,30 @@
+// Cloudflare Workers 配置（静态站点 + /api 函数共用一个 Worker）
+// 部署：Cloudflare 控制台 Workers Builds（Deploy command = npx wrangler deploy），
+//       或本机 `npx wrangler deploy`（需 CLOUDFLARE_API_TOKEN）。
+//
+// 为什么写死在仓库里：不提交时 wrangler 会在构建容器里自动脚手架生成一份
+// （assets.directory="." + 自动改 .gitignore/.assetsignore），每次构建配置都靠猜，不可复现。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "creativelearner",
+  "main": "workers/index.mjs",
+
+  // nodejs_compat 让 process.env 自动由绑定（含加密变量）填充，原 Netlify 函数可原样跑
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // auto-trailing-slash：/app/aalts-qb → 307 到 /app/aalts-qb/ 并回该目录 index.html
+    "html_handling": "auto-trailing-slash",
+    // none：未命中就 404，不做 SPA 兜底（本站是多页静态站，兜底会掩盖错链）
+    "not_found_handling": "none"
+  },
+
+  "observability": { "enabled": true },
+
+  // workers.dev 子域保留（自己调试用）；国内直连被墙，正式访问一律走自定义域名
+  "workers_dev": true,
+  "preview_urls": false
+}
