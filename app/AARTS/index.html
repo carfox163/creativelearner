@@ -600,6 +600,20 @@ function splitPassages(raw){
 
 /* ================= 逐篇渐进渲染：文章与题目逐篇就位，后台续生成不打断上方作答 ================= */
 /* 选词篇：正文每个空位插入内嵌下拉占位，顺序与材料空号一致 */
+function stripEmbeddedBankText(text,words){
+  if(!words||!words.length) return text;
+  const t=String(text||"");
+  const norm=s=>String(s||"").replace(/\s+/g,"");
+  const mk=norm(words.map((w,i)=>String.fromCharCode(65+i)+")"+w).join(""));
+  const tailStart=Math.max(0,t.length-900), tail=t.slice(tailStart);
+  for(let k=0;k<tail.length;k++){
+    if(tail[k]!=="A") continue;
+    const nx=tail[k+1];
+    if(nx!==")"&&nx!==".") continue;
+    if(norm(tail.slice(k))===mk) return t.slice(0,tailStart+k).replace(/\s+\.$/,".").trim();
+  }
+  return t;
+}
 function renderBankedParagraphs(text){
   let order=0;
   return String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((line,si)=>{
@@ -614,7 +628,7 @@ function appendPassageBlock(pi){
   const pl=plan[pi]||{}, p=passages[pi]||{};
   const title=p.title?`<h3 class="passage-title">${esc(p.title)}</h3>`:"";
   const isBanked=pl.dist&&pl.dist.some(d=>d.type==="banked");
-  const paras=isBanked?renderBankedParagraphs(p.text):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,si)=>`<p data-seg="${si}">${esc(s)}</p>`).join("");
+  const paras=isBanked?renderBankedParagraphs(stripEmbeddedBankText(p.text,p.words)):String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean).map((s,si)=>`<p data-seg="${si}">${esc(s)}</p>`).join("");
   const head=`<div class="passage-head">${title}</div>`;
   const words=(p.words&&p.words.length)?`<div class="bank-words"><button class="a-tts" data-bank="${pi}" title="朗读备选词库">🔊</button> <span class="muted">备选词库：</span>${p.words.map((w,oi)=>`<span class="bank-word">${optLetter(oi)}. ${esc(w)}</span>`).join(" ")}</div>`:"";
   const secLabel=pl.label?`<div class="slot-sec-title"><button class="a-tts" data-passage="${pi}" title="朗读本篇文章与题目">🔊</button> ${esc(pl.label)}</div>`:"";
