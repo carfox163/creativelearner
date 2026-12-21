@@ -1,6 +1,10 @@
 # Netlify 静态站点配置（纯静态前端 + 服务端函数代理）
 [build]
   publish = "."
+  # 构建闸门：只有改动 app/ assets/ index.html netlify.toml netlify/functions 才生产部署；
+  # 文档、脚本、题库校验等提交会被跳过（跳过不产生生产部署，不消耗月度部署额度）。
+  # 提交信息里写 [skip] 可强制跳过，写 [deploy] 无效但会因文件变更而正常构建。
+  ignore = "bash netlify/ignore-build.sh"
 
 # 密钥扫描豁免：SUPABASE_URL 为公开项目地址、publishable key 本就下发前端；
 # 真正的 service_role / secret key 只在服务端函数运行时从环境变量读取，不进仓库。
@@ -21,6 +25,24 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
+
+# 题库 JSON：1 小时缓存 + 允许 stale，减少重复下发（题库按版本号更新，1 小时足够新鲜）
+[[headers]]
+  for = "/app/*-QB/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+
+# 静态资源（图片/字体/样式）：30 天缓存，降带宽
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# HTML 不缓存，保证改版即时生效
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 # 前端同源路径 /api/ai-proxy 重写到服务端函数（rewrite，状态 200，不跳转）
 [[redirects]]
