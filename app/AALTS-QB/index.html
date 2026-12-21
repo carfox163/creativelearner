@@ -958,16 +958,24 @@ function exportScript(){
   piOrder.forEach(pi=>{
     const p=passages[pi]||{text:""};
     L.push(passageHeading(p)+".");
-    const lines=String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
-    lines.forEach(line=>{
-      const {text,tag}=parseRoleLine(line);
-      const clean=text.replace(/_{2,}/g,"").trim();
-      if(clean) L.push(`${tag?`[${tag}] `:""}${clean}`);
-    });
     if(p.type==="dictation"){
-      L.push("[听写播放顺序：第一遍通读全篇 → 第二遍逐句朗读，每句读两遍，每遍后停顿 15 秒 → 最后再通读一遍]");
-      L.push("[本段逐句清单]");
-      dictationSentences(p.text).forEach((sn,i)=>L.push(`  句 ${i+1}：${sn}　（读两遍，每遍后停顿 15 秒）`));
+      const zhD=lv.lang==="zh";
+      const dLines=dictationLines(p.text);
+      L.push(zhD?"[第1遍通篇朗读 · 正常速度]":"[First reading · normal speed]");
+      dLines.forEach(l=>L.push(`  ${l}`));
+      L.push("[停顿 2.5 秒]");
+      L.push(zhD?"[第2遍逐句朗读 · 每句读两遍，每遍后停顿 15 秒]":"[Second reading · sentence-by-sentence: each sentence twice, 15 s after each reading]");
+      dictationSentences(p.text).forEach((sn,i)=>L.push(`  句 ${i+1}：${sn}　（×2，每遍后 15 秒）`));
+      L.push("[停顿 2.5 秒]");
+      L.push(zhD?"[第3遍通篇朗读 · 正常速度]":"[Third reading · normal speed]");
+      dLines.forEach(l=>L.push(`  ${l}`));
+    } else {
+      const lines=String(p.text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+      lines.forEach(line=>{
+        const {text,tag}=parseRoleLine(line);
+        const clean=text.replace(/_{2,}/g,"").trim();
+        if(clean) L.push(`${tag?`[${tag}] `:""}${clean}`);
+      });
     }
     L.push("[停顿 3 秒]");
     const qs=aiQuiz.map((q,qi)=>({q,qi})).filter(x=>(x.q.pi||0)===pi);
@@ -1116,15 +1124,24 @@ function dictationSentences(text){
 function enqueueDictation(text,lang,pi){
   const lines=dictationLines(text);
   if(!lines.length) return;
-  lines.forEach(l=>enqueueSpeak(l,lang,{role:"男声",pauseAfter:600,kind:"material",pi}));
+  const zh=lang==="zh";
+  const label1=zh?"第1遍通篇朗读":"First reading";
+  const label2=zh?"第2遍逐句朗读":"Second reading: sentence-by-sentence";
+  const label3=zh?"第3遍通篇朗读":"Third reading";
+  const sayLabel=t=>enqueueSpeak(t,zh?"zh":"en",{pauseAfter:900,kind:"title",pi});
+  const readLines=()=>lines.forEach(l=>enqueueSpeak(l,lang,{role:"男声",pauseAfter:600,kind:"material",pi}));
+  // 第1遍：通篇朗读
+  sayLabel(label1); readLines();
   enqueueSpeak("",lang,{pauseAfter:2500});
-  const sents=dictationSentences(text);
-  sents.forEach(s=>{
+  // 第2遍：逐句朗读——每句读两遍，每遍读完都停 15 秒
+  sayLabel(label2);
+  dictationSentences(text).forEach(s=>{
     enqueueSpeak(s,lang,{role:"男声",pauseAfter:15000,kind:"material",pi});
     enqueueSpeak(s,lang,{role:"男声",pauseAfter:15000,kind:"material",pi});
   });
   enqueueSpeak("",lang,{pauseAfter:2500});
-  lines.forEach(l=>enqueueSpeak(l,lang,{role:"男声",pauseAfter:600,kind:"material",pi}));
+  // 第3遍：再通篇朗读
+  sayLabel(label3); readLines();
 }
 function enTitleOf(type){ return (QTYPE_META[type]&&QTYPE_META[type].en)||"Question"; }
 /* 听写题 Directions（页面常显，勾选「朗读 Directions」时朗读） */
