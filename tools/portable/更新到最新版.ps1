@@ -42,7 +42,7 @@ $local = Get-LocalVersion
 Write-Step "本机版本：$local" 'Cyan'
 $remote = Get-RemoteRelease
 if (-not $remote) {
-  Write-Step '⚠ 连不上版本服务器（API / raw / jsDelivr 都不通），本次跳过更新检查。' 'Yellow'
+  Write-Step '【注意】 连不上版本服务器（API / raw / jsDelivr 都不通），本次跳过更新检查。' 'Yellow'
   exit 0
 }
 $rv = [version]$remote.version
@@ -81,12 +81,12 @@ if ($rv -gt $local) {
   }
   Remove-Item $zip -Force -ErrorAction SilentlyContinue
   Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
-  Write-Host ("✅ 已升级到 " + $rv + "（旧版本备份在 site.bak，可删）") -ForegroundColor Green
+  Write-Host ("【完成】 已升级到 " + $rv + "（旧版本备份在 site.bak，可删）") -ForegroundColor Green
 }
 elseif ($rv -lt $local) {
   Write-Step "本机版本（$local）高于云端（$rv），说明本机有尚未发布的改动，不做降级。" 'Yellow'
   Write-Step "如需把本机改动发布为最新版，请让助手打包发布。" 'Yellow'
 }
 else {
-  Write-Step "✅ 已是最新版本（$local）。" 'Green'
+  Write-Step "【完成】 已是最新版本（$local）。" 'Green'
 }

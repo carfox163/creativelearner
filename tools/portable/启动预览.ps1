@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 if (-not $NoUpdate) {
-  try { & (Join-Path $root '更新到最新版.ps1') -Quiet } catch { Write-Host "⚠ 更新检查出错（不影响使用）：$($_.Exception.Message)" -ForegroundColor Yellow }
+  try { & (Join-Path $root '更新到最新版.ps1') -Quiet } catch { Write-Host "【注意】 更新检查出错（不影响使用）：$($_.Exception.Message)" -ForegroundColor Yellow }
 }
 
 $url = 'http://localhost:8000/'
