@@ -1113,11 +1113,16 @@ function dictationLines(text){
 }
 function dictationSentences(text){
   const joined=dictationLines(text).join(" ");
-  const raw=joined.split(/(?<=[。！？!?；;])\s*/).map(s=>s.trim()).filter(Boolean);
+  /* 中文按 。！？； 断句；英文按句末 . ! ? （后接空白）断句，保留句号；小数、缩写不会被切开 */
+  const raw=joined
+    .split(/(?<=[。！？；])|(?<=[.!?]["'”’)\]]?)\s+/)
+    .map(s=>s.trim()).filter(Boolean);
   const out=[];
   raw.forEach(s=>{
-    if(out.length && s.length<8) out[out.length-1]+=s;   // 极短片段并入上一句
-    else out.push(s);
+    if(out.length && s.length<8){
+      const prev=out[out.length-1];
+      out[out.length-1]=/[。！？；]$/.test(prev)?prev+s:prev+" "+s;   // 极短片段并入上一句
+    } else out.push(s);
   });
   return out;
 }
