@@ -912,8 +912,8 @@ async function fetchReview(){
         }
         return "";
       };
-      const groups=passages.map((p,pi)=>{ const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean); return {label:plan[pi].label||("第 "+(pi+1)+" 篇"), enParas, fromLib:null}; }).filter(g=>g.enParas.length);
-      passages.forEach((p,pi)=>{ const g=groups.find(x=>x.label===(plan[pi].label||("第 "+(pi+1)+" 篇"))); if(g&&g.fromLib===null){ const lib=libOf(p); if(lib&&lib.some(Boolean)) g.fromLib=lib; } });
+      /* 组与篇目按序号一一对应（同题型多篇时标题会重名，不能用 label 匹配） */
+      const groups=passages.map((p,pi)=>{ const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean); const lib=libOf(p); return {label:(plan[pi]&&plan[pi].label)||("第 "+(pi+1)+" 篇"), enParas, fromLib:(lib&&lib.some(Boolean))?lib:null}; }).filter(g=>g.enParas.length);
       const CONCURRENCY=3; let gi=0;
       const workers=Array.from({length:Math.min(CONCURRENCY,groups.length)},async()=>{
         while(gi<groups.length){ const g=groups[gi++]; const lib=g.fromLib;
