@@ -6,3 +6,7 @@
 - `template.json`、`sample-cet4-01.json`：模板/占位样例，非真实套卷。
 
 `app/AARTS-QB/data/index.json` 已不含上述文件（登记 3601 卷）。
+
+## 2026-12-24 追加：cet4-banked-real-91.json
+与 `cet4-261.json` 正文同源（2026年6月第3套选词填空），重复卷，已下架不再参与抽题。
+下架前先把它更好的段落结构（8 段完整分行）与 `layer/score` 字段回填给 `cet4-261`，保留 261 的详解解析，因此并入后信息无损失。
