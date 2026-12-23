@@ -401,18 +401,6 @@
   </div>
 </div>
 
-<div class="ai-mask" id="jpMask">
-  <div class="ai-modal" role="dialog" aria-label="金考帮访问验证">
-    <h3>🔒 金考帮 · 访问验证</h3>
-    <div class="tip">请输入口令以查看金考系统使用帮助手册。</div>
-    <input type="text" id="jpPwd" placeholder="口令" autocomplete="off" spellcheck="false">
-    <div class="err" id="jpErr"></div>
-    <div class="actions">
-      <button class="btn btn-ghost" type="button" id="jpCancel">取消</button>
-      <button class="btn btn-primary" type="button" id="jpOk">进入</button>
-    </div>
-  </div>
-</div>
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
 <script>
@@ -491,22 +479,9 @@
   pwdInput.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("aiPwdOk").click();}});
   refreshBtn();
 
-  // ===== 金考帮口令弹窗（宽松匹配：忽略大小写/空格/标点，含 ilove 与 creativelearner 即可）=====
-  var jpMask=document.getElementById("jpMask");
-  var jpPwd=document.getElementById("jpPwd");
-  var jpErr=document.getElementById("jpErr");
-  function jpNormalize(s){return (s||"").toLowerCase().replace(/[^a-z]/g,"");}
-  function jpPass(s){var n=jpNormalize(s);return n.indexOf("ilove")>=0 && n.indexOf("creativelearner")>=0;}
-  function jpOpen(){jpPwd.value="";jpErr.textContent="";jpMask.style.display="flex";setTimeout(function(){jpPwd.focus();},50);}
-  function jpClose(){jpMask.style.display="none";}
-  document.getElementById("jinbangBtn").addEventListener("click",jpOpen);
-  document.getElementById("jpCancel").addEventListener("click",jpClose);
-  document.getElementById("jpOk").addEventListener("click",function(){
-    if(jpPass(jpPwd.value)){location.href="app/jinbang/";}
-    else{jpErr.textContent="口令不正确，请重试。";}
-  });
-  jpPwd.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("jpOk").click();}});
-  jpMask.addEventListener("click",function(e){if(e.target===jpMask){jpClose();}});
+  // ===== 金考帮入口：直接跳转手册页，口令统一在那里输入一次 =====
+  // （旧版在首页先弹一次口令、进去又弹一次，已去掉首页这一道）
+  document.getElementById("jinbangBtn").addEventListener("click",function(){location.href="app/jinbang/";});
 
   // ===== TTS 云端工坊：冷启动唤醒 =====
   // 首选：服务端 /api/tts-warm?wait=1 轮询等待沙箱真正就绪（最可靠，无白屏）；

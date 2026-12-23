@@ -126,8 +126,8 @@
     }
   }
 
-  async function enter(){
-    if(!passCheck(pwd.value)){err.textContent='口令不正确，请重试。';return;}
+  async function enter(skipCheck){
+    if(!skipCheck && !passCheck(pwd.value)){err.textContent='口令不正确，请重试。';return;}
     err.textContent='';
     try{
       var html=await decrypt();
@@ -136,6 +136,7 @@
       frame.style.display='block';
       frame.onload=function(){hardenFrame(frame.contentDocument);};
       frame.srcdoc=html;
+      try{sessionStorage.setItem('jb-unlocked','1');}catch(e){}
     }catch(e){
       err.textContent='解密失败，资源可能已损坏。';
     }
@@ -144,7 +145,10 @@
   document.getElementById('jpOk').addEventListener('click',enter);
   document.getElementById('jpCancel').addEventListener('click',function(){location.href='../../index.html';});
   pwd.addEventListener('keydown',function(e){if(e.key==='Enter'){enter();}});
-  setTimeout(function(){pwd.focus();},60);
+  // 本次会话内已验证过：直接解密渲染，不再重复要口令
+  var remembered=false;
+  try{remembered=sessionStorage.getItem('jb-unlocked')==='1';}catch(e){}
+  if(remembered){enter(true);}else{setTimeout(function(){pwd.focus();},60);}
 })();
 </script>
 </body>
