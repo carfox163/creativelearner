@@ -15,13 +15,13 @@
   analysis:    {sentence,structure,translation,note}[]
 
 用法：
-  python3 tools/apply_review_batch.py tools/review_batches/batch-001.json [--dry]
+  python3 tools/apply_review_batch.py tools/review_batches/batch-001.json [--dry] [--root app/AARTS-QB/data]
 """
 import json
 import os
 import sys
 
-ROOT = "app/AALTS-QB/data"
+ROOT = "app/AALTS-QB/data"   # 默认听力库；AARTS 阅读库用 --root app/AARTS-QB/data
 
 
 def check(passage, item):
@@ -50,6 +50,9 @@ def main():
         raise SystemExit("用法: apply_review_batch.py <batch.json> [--dry]")
     batch_path = sys.argv[1]
     dry = "--dry" in sys.argv
+    global ROOT
+    if "--root" in sys.argv:
+        ROOT = sys.argv[sys.argv.index("--root") + 1]
     with open(batch_path, encoding="utf-8") as fh:
         batch = json.load(fh)
 
