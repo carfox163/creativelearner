@@ -63,6 +63,8 @@
   .tabs{display:flex;gap:8px;background:#eef3f5;border-radius:10px;padding:4px;flex-wrap:wrap}
   .tab{flex:1 1 90px;border:none;background:transparent;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s}
   .tab.active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15)}
+  a.tab{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15);border:1px solid rgba(20,60,70,.08)}
+  a.tab:hover,a.tab:focus-visible{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(20,60,70,.28);text-decoration:none}
   .card .enter{text-decoration:none}
 
   /* 在建模板卡片：弱化占位感 */
@@ -131,11 +133,10 @@
         <div class="icon">📚</div>
         <h3>AI 辅助题库精练 · CreativeLearner 自建题库（QB）</h3>
         <p>文章、题目、答案与解析均出自 CreativeLearner 自建题库，不在现场生成；复盘词汇、长难句、逐段对照与主观题批阅由 AI 生成，朗读用本地语音。阅读题库已开放，听力题库陆续上线。</p>
-        <div class="tabs" role="tablist" aria-label="选择题库板块">
-          <button type="button" class="tab active" role="tab" aria-selected="true" data-href="app/AARTS-QB/index.html" data-enter="进入阅读题库">📖 阅读题库</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-href="app/AALTS-QB/index.html" data-enter="进入听力题库">🎧 听力题库</button>
+        <div class="tabs" aria-label="选择题库板块">
+          <a class="tab" href="app/AARTS-QB/index.html" target="_blank" rel="noopener noreferrer">📖 阅读题库 ↗</a>
+          <a class="tab" href="app/AALTS-QB/index.html" target="_blank" rel="noopener noreferrer">🎧 听力题库 ↗</a>
         </div>
-        <a class="enter" id="qbEnter" href="app/AARTS-QB/index.html" target="_blank" rel="noopener noreferrer">进入阅读题库</a>
       </div>
       <a class="card product" href="app/papers/index.html" target="_blank" rel="noopener noreferrer" style="--c:#9a3412">
         <span class="badge">📄</span>
@@ -149,11 +150,10 @@
         <div class="icon">🎧📖</div>
         <h3>AI 辅助训练系统（AALTS · AARTS）</h3>
         <p>分级听力 + 分级阅读一体化：汉语 HSK、MHK；英语中高考、四六级、考研、专四专八、雅思托福。作答后显文稿与对照译文，客观题自动判分，主观题 AI 批阅，复盘词汇、长难句与对照阅读，支持一键导出 TXT。</p>
-        <div class="tabs" role="tablist" aria-label="选择训练板块">
-          <button type="button" class="tab active" role="tab" aria-selected="true" data-href="app/AALTS/index.html" data-enter="进入听力训练">🎧 听力训练</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-href="app/AARTS/index.html" data-enter="进入阅读训练">📖 阅读训练</button>
+        <div class="tabs" aria-label="选择训练板块">
+          <a class="tab" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">🎧 听力训练 ↗</a>
+          <a class="tab" href="app/AARTS/index.html" target="_blank" rel="noopener noreferrer">📖 阅读训练 ↗</a>
         </div>
-        <a class="enter" id="trainEnter" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">进入听力训练</a>
       </div>
       <a class="card product" id="ttsStudioLink" href="#tts-studio" data-tts-console="1" style="--c:#7a5af8">
         <span class="badge">🎙</span>
@@ -331,12 +331,6 @@
         <p>登记学生提问与教研需求，按频次、优先级、处理状态排序跟踪。</p>
         <span class="soon-tag">在建</span>
       </a>
-      <a class="card soon" href="app/21-离线音频导出/index.html" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🎙</div>
-        <h3>离线音频批量生成</h3>
-        <p>词表 / 句子批量生成带停顿标记的配音文案，逐句试听，可复制下载到配音工具。</p>
-        <span class="soon-tag">在建</span>
-      </a>
       <a class="card soon" href="app/09-移动端PWA样板/index.html" target="_blank" rel="noopener noreferrer">
         <div class="icon">📱</div>
         <h3>移动端适配 · PWA 样板</h3>
@@ -435,21 +429,6 @@
     });
   }
   if(window.CLAuth){ CLAuth.onChange(refreshAcc); refreshAcc(); }
-
-  // 合并卡片：AI 训练（听力/阅读）与 QB 题库（阅读/听力）选项卡切换，各自入口联动
-  document.querySelectorAll(".tabs").forEach(function(box){
-    var tabs=box.querySelectorAll(".tab");
-    var enter=box.closest(".card") && box.closest(".card").querySelector(".enter");
-    if(!enter) return;
-    tabs.forEach(function(btn){
-      btn.addEventListener("click",function(){
-        tabs.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-selected","false");});
-        btn.classList.add("active");btn.setAttribute("aria-selected","true");
-        enter.href=btn.getAttribute("data-href");
-        enter.textContent=btn.getAttribute("data-enter");
-      });
-    });
-  });
 
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
