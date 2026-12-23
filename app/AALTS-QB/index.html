@@ -1112,9 +1112,11 @@ let speakQueue=[], speakIdx=0, speaking=false, paused=false, activeKey="", rateM
 function enqueueSpeak(text,lang,opts){ if(text) speakQueue.push({text,lang,...(opts||{})}); }
 /* 题号与题干分开入队：题号后停顿 NUM_PAUSE_MS，题干后留作答停顿 ANSWER_PAUSE_MS；每题只读一遍 */
 function enqueueQuestion(qi,stem,lang,pauseAfter){
-  const l=lang||((current&&current.meta&&current.meta.lang)||"en");
-  enqueueSpeak(`${qi+1}.`,l,{kind:"question",qi,pauseAfter:NUM_PAUSE_MS});
   const s=String(stem||"").trim();
+  /* 音色跟着「题干实际语种」走：英文材料配中文判断题（如 True/False 题干）时用中文音色，
+     避免用英文音色读中文；题干无中文时仍按套题语种 */
+  const l=detectLang(s)||lang||((current&&current.meta&&current.meta.lang)||"en");
+  enqueueSpeak(`${qi+1}.`,l,{kind:"question",qi,pauseAfter:NUM_PAUSE_MS});
   if(s) enqueueSpeak(s,l,{kind:"question",qi,pauseAfter:(pauseAfter||ANSWER_PAUSE_MS)});
 }
 function clearSpeakHighlight(){ document.querySelectorAll(".speaking").forEach(el=>el.classList.remove("speaking")); }
