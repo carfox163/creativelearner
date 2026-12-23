@@ -32,22 +32,24 @@
 | batch-r020 | cet6 banked 8 篇（67/69/71/73/75/77/79/81） | 8 |
 | batch-r021 | cet6 banked 收尾 8 篇（83/86/88/90/92/94/96/98） | 8 |
 | batch-r022 | cet6 matching 2 篇（101/103） | 2 |
-| **合计** | 阅读复盘材料 | **145 篇** |
+| batch-r023 | cet6 matching 2 篇（105/107） | 2 |
+| batch-r024 | daxue_zh careful 8 篇（中文档首批，英文译文口径） | 8 |
+| **合计** | 阅读复盘材料 | **155 篇** |
 
-累计（含此前批次）：阅读库 3651 篇中 **545 篇已补**，**3106 篇待补**。cet6 仅剩 matching 62 篇。
+累计（含此前批次）：阅读库 3651 篇中 **555 篇已补**，**3096 篇待补**。cet6 仅剩 matching 60 篇。
 
 ## 缺口矩阵（剩余）
 
 | 档位 | 缺口 |
 |---|---|
-| cet6 | matching 62（careful/banked/conclude/short/summary/tf 全部清零） |
+| cet6 | matching 60（其余题型全部清零） |
 | cet4 | matching 47 |
 | kaoyan_en | banked 40、careful 75、conclude 25、matching 42、short 30、summary 25、tf 30 |
 | gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 每档 230 篇（banked/careful/conclude/matching/short/summary/tf 全缺） |
 | 中文类（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 每档 150 篇 |
 
 ## 跑批顺序（既定优先级）
-1. cet6 收尾：仅剩 matching 62
+1. cet6 收尾：仅剩 matching 60
 2. cet4 matching 47（四级清零）
 3. kaoyan_en 全档 → gaokao_en → ielts/tem4/tem8/toefl/zhongkao_en
 4. 中文类各档 150 篇
@@ -57,3 +59,7 @@
 - 部分源文里混有中文词（如「老师们」「故宫」），译文按语义处理，不改原文。
 - 每批写完立刻 `--dry` 试跑，通过才正式写入；每批提交一次 git，push 前 `git pull --rebase`。
 - 线上发布不在本流程内：Cloudflare / Netlify 自动构建均为停止状态，需用户手动触发。
+
+## 中文档译文口径（2026-12-24 用户拍板）
+
+中文类档位（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh，共 1050 篇）的 `translation` 字段填**英文译文**（双语对照）。`vocab` 取中文词语，`meaning` 给中文释义，`analysis` 的 `sentence` 为中文原句、`translation` 给该句英文对应表达。首批样例见 batch-r024。
