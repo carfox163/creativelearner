@@ -877,8 +877,11 @@ async function fetchReview(){
   const article=passages.map(p=>p&&p.text||"").join("\n\n");
   if(!article) return;
   setStatus("CreativeLearner 正在并行准备复盘材料…","info");
-  const jobVocab=async()=>{ try{ const c0=await callAI([{role:"system",content:VOCAB_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief||""}`}],1500); const d0=extractJson(c0); vocabData=d0.words||[]; renderVocab(vocabData); }catch(e){ setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err"); } };
-  const jobAnalysis=async()=>{ try{ const c2=await callAI([{role:"system",content:ANALYSIS_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}`}],1500); const d2=extractJson(c2); analysisData=d2.analysis||[]; renderAnalysis(analysisData); }catch(e){ setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err"); } };
+  /* 题库自带复盘材料优先：passage.vocab / passage.analysis 齐全时零请求、离线可用 */
+  const libAllVocab=passages.length&&passages.every(p=>Array.isArray(p&&p.vocab)&&p.vocab.length);
+  const libAllAnalysis=passages.length&&passages.every(p=>Array.isArray(p&&p.analysis)&&p.analysis.length);
+  const jobVocab=async()=>{ if(libAllVocab){ vocabData=passages.flatMap(p=>p.vocab); renderVocab(vocabData); return; } try{ const c0=await callAI([{role:"system",content:VOCAB_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief||""}`}],1500); const d0=extractJson(c0); vocabData=d0.words||[]; renderVocab(vocabData); }catch(e){ setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err"); } };
+  const jobAnalysis=async()=>{ if(libAllAnalysis){ analysisData=passages.flatMap(p=>p.analysis); renderAnalysis(analysisData); return; } try{ const c2=await callAI([{role:"system",content:ANALYSIS_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}`}],1500); const d2=extractJson(c2); analysisData=d2.analysis||[]; renderAnalysis(analysisData); }catch(e){ setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err"); } };
   const hasEnResidue=s=>String(s||"").replace(/[（(][^（）()]*[）)]/g,"").match(/[A-Za-z]{3,}/);
   const hasZhResidue=s=>String(s||"").match(/[\u4e00-\u9fff]/);
   const RETRY_EN_SYSTEM=`你是专业的英汉翻译助手。只输出中文译文本身，不要任何解释、引号或标记。译文必须为纯中文，不得保留、夹杂任何英文单词或词组（专有名词可保留原文并在括号内加中文注释）。`;

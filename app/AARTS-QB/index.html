@@ -634,7 +634,7 @@ function renderDrill(){
   const lvName=LEVEL_NAME[meta.level]||"";
   $("quizTitle").textContent=`📝 题库精练（${lvName||"阅读"}${typeLabels.length?" · "+typeLabels.join("/"):""}）`;
   $("passageTts").textContent=meta.lang==="en"?"🔊 朗读全文（英文 · Guy）":"🔊 朗读全文（中文 · Yunyang）";
-  $("compareTitle").textContent=meta.lang==="en"?"📖 逐段英汉对照":"📖 逐段中英对照（原文 + 英文译文）";
+  $("compareTitle").textContent=meta.lang==="en"?"📖 逐段英汉对照":"📖 逐段汉英对照";
   $("gradeResult").textContent="";
   $("exportPaperBtn").disabled=true; $("submitBtn").disabled=false;
   $("readingBody").innerHTML="";
@@ -869,8 +869,11 @@ async function fetchReview(){
   const article=passages.map(p=>p&&p.text||"").join("\n\n");
   if(!article) return;
   setStatus("CreativeLearner 正在并行准备复盘材料…","info");
-  const jobVocab=async()=>{ try{ const c0=await callAI([{role:"system",content:VOCAB_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief||""}`}],1500); const d0=extractJson(c0); vocabData=d0.words||[]; renderVocab(vocabData); }catch(e){ setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err"); } };
-  const jobAnalysis=async()=>{ try{ const c2=await callAI([{role:"system",content:ANALYSIS_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}`}],1500); const d2=extractJson(c2); analysisData=d2.analysis||[]; renderAnalysis(analysisData); }catch(e){ setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err"); } };
+  /* 题库自带复盘材料优先：passage.vocab / passage.analysis 齐全时零请求、离线可用 */
+  const libAllVocab=passages.length&&passages.every(p=>Array.isArray(p&&p.vocab)&&p.vocab.length);
+  const libAllAnalysis=passages.length&&passages.every(p=>Array.isArray(p&&p.analysis)&&p.analysis.length);
+  const jobVocab=async()=>{ if(libAllVocab){ vocabData=passages.flatMap(p=>p.vocab); renderVocab(vocabData); return; } try{ const c0=await callAI([{role:"system",content:VOCAB_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief||""}`}],1500); const d0=extractJson(c0); vocabData=d0.words||[]; renderVocab(vocabData); }catch(e){ setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err"); } };
+  const jobAnalysis=async()=>{ if(libAllAnalysis){ analysisData=passages.flatMap(p=>p.analysis); renderAnalysis(analysisData); return; } try{ const c2=await callAI([{role:"system",content:ANALYSIS_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}`}],1500); const d2=extractJson(c2); analysisData=d2.analysis||[]; renderAnalysis(analysisData); }catch(e){ setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err"); } };
   const hasEnResidue=s=>String(s||"").replace(/[（(][^（）()]*[）)]/g,"").match(/[A-Za-z]{3,}/);
   const hasZhResidue=s=>String(s||"").match(/[\u4e00-\u9fff]/);
   const RETRY_EN_SYSTEM=`你是专业的英汉翻译助手。只输出中文译文本身，不要任何解释、引号或标记。译文必须为纯中文，不得保留、夹杂任何英文单词或词组（专有名词可保留原文并在括号内加中文注释）。`;
@@ -878,17 +881,43 @@ async function fetchReview(){
   const fixTranslateResidue=async(pairs,isEn)=>{ const bad=isEn?hasEnResidue:hasZhResidue; const sys=isEn?RETRY_EN_SYSTEM:RETRY_ZH_SYSTEM; for(const p of pairs){ if(!p.zh||p.zh==="（本段暂无对照）"||!bad(p.zh)) continue; for(let t=0;t<2;t++){ let txt=""; try{ txt=String(await callAI([{role:"system",content:sys},{role:"user",content:String(p.en)}],600)).trim().replace(/^["“”']+|["“”']+$/g,""); }catch(e){ continue; } if(txt&&!bad(txt)){ p.zh=txt; break; } } } };
   const jobCompare=async()=>{
     try{
-      const groups=passages.map((p,pi)=>{ const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean); return {label:plan[pi].label||("第 "+(pi+1)+" 篇"), enParas}; }).filter(g=>g.enParas.length);
+      const zhSrc=lv.lang!=="en";   /* 中文材料 → 汉英对照；英文材料 → 英汉对照 */
+      const ct=$("compareTitle"); if(ct) ct.textContent=zhSrc?"📖 逐段汉英对照":"📖 逐段英汉对照";
+      const COMPARE_SYS=zhSrc?COMPARE_ZH_SYSTEM:COMPARE_EN_SYSTEM;
+      /* 题库自带译文优先：passage.translation 为逐段译文（数组或换行分隔字符串），有则完全不调 AI */
+      const libOf=p=>{
+        const raw=p&&(p.translation||p.translations); if(!raw) return null;
+        const paras=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+        const arr=Array.isArray(raw)?raw.map(x=>typeof x==="string"?x:((x&&(x.text||x.zh||x.en))||"")):String(raw).split(/\n+/).map(s=>s.trim()).filter(Boolean);
+        if(!arr.length) return null;
+        return paras.map((_,i)=>String(arr[i]||"").trim());
+      };
+      /* 单段翻译：一次只翻一段，避免长材料 JSON 被截断导致大部分段落拿不到译文；失败重试 2 次 */
+      const translateOne=async(txt)=>{
+        for(let t=0;t<3;t++){
+          try{
+            const c=await callAI([{role:"system",content:COMPARE_SYS},{role:"user",content:String(txt)}],700);
+            const d=extractJson(c); const arr=Array.isArray(d.translations)?d.translations:[];
+            const t1=String((arr[0]&&(typeof arr[0]==="string"?arr[0]:(arr[0].zh||arr[0].text||"")))||"").trim().replace(/^["“”']+|["“”']+$/g,"");
+            if(t1) return t1;
+          }catch(e){}
+        }
+        return "";
+      };
+      const groups=passages.map((p,pi)=>{ const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean); return {label:plan[pi].label||("第 "+(pi+1)+" 篇"), enParas, fromLib:null}; }).filter(g=>g.enParas.length);
+      passages.forEach((p,pi)=>{ const g=groups.find(x=>x.label===(plan[pi].label||("第 "+(pi+1)+" 篇"))); if(g&&g.fromLib===null){ const lib=libOf(p); if(lib&&lib.some(Boolean)) g.fromLib=lib; } });
       const CONCURRENCY=3; let gi=0;
       const workers=Array.from({length:Math.min(CONCURRENCY,groups.length)},async()=>{
-        while(gi<groups.length){ const g=groups[gi++]; let z=[];
-          try{ const c1=await callAI([{role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},{role:"user",content:g.enParas.join("\n")}],1400); const d1=extractJson(c1); z=Array.isArray(d1.translations)?d1.translations:[]; }catch(e){ z=g.enParas.map(()=>"（本段暂无对照）"); }
-          g.pairs=g.enParas.map((en,i)=>({en, zh:(z[i]&&(typeof z[i]==="string"?z[i]:z[i].zh))||"（本段暂无对照）"}));
+        while(gi<groups.length){ const g=groups[gi++]; const lib=g.fromLib;
+          if(lib){ g.pairs=g.enParas.map((en,i)=>({en, zh:lib[i]||"（本段译文暂缺）", lib:true})); continue; }
+          const z=[];
+          for(const para of g.enParas){ z.push(await translateOne(para)); }
+          g.pairs=g.enParas.map((en,i)=>({en, zh:z[i]||"（本段译文暂缺）"}));
         }
       });
       await Promise.all(workers);
       paragraphsData=[]; groups.forEach(g=>g.pairs.forEach(p=>{ p.rid=paragraphsData.length; paragraphsData.push(p); }));
-      await fixTranslateResidue(paragraphsData, lv.lang==="en");
+      await fixTranslateResidue(paragraphsData.filter(p=>!p.lib), lv.lang==="en");
       renderCompareGroups(groups);
     }catch(e){ setStatus("⚠ 对照阅读生成失败（不影响本次判分）："+e.message,"err"); }
   };
