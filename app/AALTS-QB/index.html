@@ -194,6 +194,7 @@
       <button class="btn" onclick="redoQuiz()">↩ 重做</button>
       <button class="btn" id="exportPaperBtn" onclick="exportPaper()" disabled>⬇ 导出试卷</button>
       <button class="btn" id="exportScriptBtn" onclick="exportScript()" disabled>🔊 导出听力稿</button>
+      <button class="btn" id="ttsStudioBtn" onclick="sendToTtsStudio()" title="把当前听力稿（含停顿标记）发到在线 TTS 配音坊，生成 mp3">🎙 发到 TTS 配音坊</button>
       <button class="btn" onclick="backToSettings()">← 返回设置</button>
       <span class="muted" id="gradeResult"></span>
     </div>
@@ -230,6 +231,7 @@
 
 <div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练听力版（AALTS-QB）· v1.3</div>
 
+<script src="/assets/tts-studio.js"></script>
 <script>
 /* ================= 基础工具 ================= */
 const $=id=>document.getElementById(id);
@@ -884,17 +886,43 @@ async function fetchReview(){
   const fixTranslateResidue=async(pairs,isEn)=>{ const bad=isEn?hasEnResidue:hasZhResidue; const sys=isEn?RETRY_EN_SYSTEM:RETRY_ZH_SYSTEM; for(const p of pairs){ if(!p.zh||p.zh==="（本段暂无对照）"||!bad(p.zh)) continue; for(let t=0;t<2;t++){ let txt=""; try{ txt=String(await callAI([{role:"system",content:sys},{role:"user",content:String(p.en)}],600)).trim().replace(/^["“”']+|["“”']+$/g,""); }catch(e){ continue; } if(txt&&!bad(txt)){ p.zh=txt; break; } } } };
   const jobCompare=async()=>{
     try{
-      const groups=passages.map((p,pi)=>{ const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean); return {label:plan[pi].label||("第 "+(pi+1)+" 篇"), enParas}; }).filter(g=>g.enParas.length);
+      const zhSrc=lv.lang!=="en";   /* 中文材料 → 汉英对照；英文材料 → 英汉对照 */
+      const ct=$("compareTitle"); if(ct) ct.textContent=zhSrc?"📖 逐段汉英对照":"📖 逐段英汉对照";
+      const COMPARE_SYS=zhSrc?COMPARE_ZH_SYSTEM:COMPARE_EN_SYSTEM;
+      /* 题库自带译文优先：passage.translation 为逐段译文（数组或换行分隔字符串），有则完全不调 AI */
+      const libOf=p=>{
+        const raw=p&&(p.translation||p.translations); if(!raw) return null;
+        const paras=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+        const arr=Array.isArray(raw)?raw.map(x=>typeof x==="string"?x:((x&&(x.text||x.zh||x.en))||"")):String(raw).split(/\n+/).map(s=>s.trim()).filter(Boolean);
+        if(!arr.length) return null;
+        return paras.map((_,i)=>String(arr[i]||"").trim());
+      };
+      /* 单段翻译：一次只翻一段，避免长材料 JSON 被截断导致大部分段落拿不到译文；失败重试 2 次 */
+      const translateOne=async(txt)=>{
+        for(let t=0;t<3;t++){
+          try{
+            const c=await callAI([{role:"system",content:COMPARE_SYS},{role:"user",content:String(txt)}],700);
+            const d=extractJson(c); const arr=Array.isArray(d.translations)?d.translations:[];
+            const s=String((arr[0]&&(typeof arr[0]==="string"?arr[0]:(arr[0].zh||arr[0].text||"")))||"").trim().replace(/^["“”']+|["“”']+$/g,"");
+            if(s) return s;
+          }catch(e){}
+        }
+        return "";
+      };
+      const groups=passages.map((p,pi)=>{ const enParas=String((p&&p.text)||"").split(/\n+/).map(s=>s.trim()).filter(Boolean); return {label:plan[pi].label||("第 "+(pi+1)+" 篇"), enParas, fromLib:null}; }).filter(g=>g.enParas.length);
+      passages.forEach((p,pi)=>{ const g=groups.find(x=>x.label===(plan[pi].label||("第 "+(pi+1)+" 篇"))); if(g&&g.fromLib===null){ const lib=libOf(p); if(lib&&lib.some(Boolean)) g.fromLib=lib; } });
       const CONCURRENCY=3; let gi=0;
       const workers=Array.from({length:Math.min(CONCURRENCY,groups.length)},async()=>{
-        while(gi<groups.length){ const g=groups[gi++]; let z=[];
-          try{ const c1=await callAI([{role:"system",content:lv.lang==="en"?COMPARE_EN_SYSTEM:COMPARE_ZH_SYSTEM},{role:"user",content:g.enParas.join("\n")}],1400); const d1=extractJson(c1); z=Array.isArray(d1.translations)?d1.translations:[]; }catch(e){ z=g.enParas.map(()=>"（本段暂无对照）"); }
-          g.pairs=g.enParas.map((en,i)=>({en, zh:(z[i]&&(typeof z[i]==="string"?z[i]:z[i].zh))||"（本段暂无对照）"}));
+        while(gi<groups.length){ const g=groups[gi++]; const lib=g.fromLib;
+          if(lib){ g.pairs=g.enParas.map((en,i)=>({en, zh:lib[i]||"（本段译文暂缺）", lib:true})); continue; }
+          const z=[];
+          for(const para of g.enParas){ z.push(await translateOne(para)); }
+          g.pairs=g.enParas.map((en,i)=>({en, zh:z[i]||"（本段译文暂缺）"}));
         }
       });
       await Promise.all(workers);
       paragraphsData=[]; groups.forEach(g=>g.pairs.forEach(p=>{ p.rid=paragraphsData.length; paragraphsData.push(p); }));
-      await fixTranslateResidue(paragraphsData, lv.lang==="en");
+      await fixTranslateResidue(paragraphsData.filter(p=>!p.lib), lv.lang==="en");
       renderCompareGroups(groups);
     }catch(e){ setStatus("⚠ 对照材料生成失败（不影响本次判分）："+e.message,"err"); }
   };
@@ -954,9 +982,9 @@ function exportPaper(){
   _downloadTxt(`AALTS-QB_${lv.name}_${stamp}_试卷.txt`, L);
 }
 
-/* 听力文字稿：材料角色台词 + 题干，含停顿标记，不含选项 */
-function exportScript(){
-  if(!aiQuiz.length){ alert("暂无题目可导出。"); return; }
+/* 听力文字稿：材料角色台词 + 题干，含停顿标记，不含选项（导出 txt 与发到 TTS 配音坊共用） */
+function buildScriptLines(){
+  if(!aiQuiz.length) return null;
   const lv=curLevel(); const {now,stamp}=_stamp();
   const L=["CreativeLearner · 听力录音文字稿",`套题：${lv.name}    导出时间：${now.toLocaleString()}`,""];
   L.push("说明：[男]/[女]/[旁白] 为说话角色；[停顿 N 秒] 为录音间隔；题目仅列题干，不含选项。");
@@ -992,7 +1020,20 @@ function exportScript(){
     });
     L.push("");
   });
-  _downloadTxt(`AALTS-QB_${lv.name}_${stamp}_录音稿.txt`, L);
+  return {L, name:`AALTS-QB_${lv.name}_${stamp}_录音稿.txt`, title:`CreativeLearner 听力录音文字稿 · ${lv.name}`};
+}
+function exportScript(){
+  const r=buildScriptLines();
+  if(!r){ alert("暂无题目可导出。"); return; }
+  _downloadTxt(r.name, r.L);
+}
+/* 发到在线 TTS 配音坊（AALTS-TTS-Studio），沿用文字稿口径，含停顿标记 */
+function sendToTtsStudio(){
+  const r=buildScriptLines();
+  if(!r){ alert("暂无题目可导出，请先生成试题。"); return; }
+  const text=r.L.join("\n").replace(/^CreativeLearner · 听力录音文字稿$/,"").trim();
+  if(window.clTtsStudio){ clTtsStudio.open(text, "AALTS-QB 听力稿"); }
+  else{ alert("TTS 配音坊组件未加载，请刷新页面重试。"); }
 }
 
 /* ================= 双语点读 / 语音 ================= */
@@ -1176,11 +1217,14 @@ const OBJ_GROUPS=[
 const ANSWER_PAUSE_MS=10000;   /* 每道小题读完后的作答停顿 */
 const NUM_PAUSE_MS=550;        /* 题号与题干之间的停顿 */
 const DICT_PAUSE_MS=3000;      /* 听写题任务说明后的停顿 */
+/* 多音字规避：浏览器中文语音在「X 段长对话」「第2部分 长对话」里会把「长」读成 zhǎng，
+   朗读文案改写为「较长的对话」即稳定读 cháng；篇目标题「长对话 1」实测读音正确，保持原样 */
+function zhSpeak(s){ return String(s||"").replace(/长对话/g,"较长的对话"); }
 function objDirections(nS,nL,nP,lang){
   if(lang==="zh"){
     const parts=[];
     if(nS) parts.push(`${nS} 段短对话`);
-    if(nL) parts.push(`${nL} 段长对话`);
+    if(nL) parts.push(`${nL} 段较长的对话`);
     if(nP) parts.push(`${nP} 篇短文`);
     const hear=parts.length?parts.join("、"):"几段录音";
     return `本部分你将听到 ${hear}。每段材料后有一个或几个问题，材料和问题只朗读一遍。每个问题后有 10 秒作答时间，请从 A、B、C、D 四个选项中选出最佳答案。`;
@@ -1244,7 +1288,7 @@ function readAllQuiz(){ if(!aiQuiz.length){ alert("还没有题目，开始练�
   let secNo=1;
   OBJ_GROUPS.forEach(g=>{
     const pis=byType[g.type]||[]; if(!pis.length) return;
-    enqueueSpeak(zh?`第${secNo}部分 ${g.sectionZh}`:`Section ${secNo}. ${g.section}`,tl,{pauseAfter:800,kind:"section"}); secNo++;
+    enqueueSpeak(zh?`第${secNo}部分 ${zhSpeak(g.sectionZh)}`:`Section ${secNo}. ${g.section}`,tl,{pauseAfter:800,kind:"section"}); secNo++;
     pis.forEach(pi=>{
       enqueueSpeak(passageHeading(passages[pi],lv.lang)+".",tl,{pauseAfter:600,kind:"title",pi});
       enqueueArticleText(passages[pi].text,lv.lang,passages[pi].type==="banked",pi);
