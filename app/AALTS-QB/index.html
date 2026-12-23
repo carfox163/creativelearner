@@ -880,13 +880,33 @@ async function fetchReview(){
   /* 题库自带复盘材料优先：passage.vocab / passage.analysis 齐全时零请求、离线可用 */
   const libAllVocab=passages.length&&passages.every(p=>Array.isArray(p&&p.vocab)&&p.vocab.length);
   const libAllAnalysis=passages.length&&passages.every(p=>Array.isArray(p&&p.analysis)&&p.analysis.length);
-  const jobVocab=async()=>{ if(libAllVocab){ vocabData=passages.flatMap(p=>p.vocab); renderVocab(vocabData); return; } try{ const c0=await callAI([{role:"system",content:VOCAB_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief||""}`}],1500); const d0=extractJson(c0); vocabData=d0.words||[]; renderVocab(vocabData); }catch(e){ setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err"); } };
-  const jobAnalysis=async()=>{ if(libAllAnalysis){ analysisData=passages.flatMap(p=>p.analysis); renderAnalysis(analysisData); return; } try{ const c2=await callAI([{role:"system",content:ANALYSIS_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}`}],1500); const d2=extractJson(c2); analysisData=d2.analysis||[]; renderAnalysis(analysisData); }catch(e){ setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err"); } };
+  /* 429 限流兜底：命中后 60 秒内不再自动发 AI 请求，避免三个任务连续撞上限刷屏 */
+  const aiCooldown={until:0, on(){ return Date.now()<this.until; }, fail(){ this.until=Date.now()+60000; }, left(){ return Math.ceil((this.until-Date.now())/1000); }};
+  const is429=e=>/429|RPM|rate.?limit/i.test(String((e&&e.message)||""));
+  const jobVocab=async()=>{
+    if(libAllVocab){ vocabData=passages.flatMap(p=>p.vocab); renderVocab(vocabData); return; }
+    /* 部分内置也能用：先展示题库已有词汇，不再为了补少数几篇去撞在线额度 */
+    const libV=passages.flatMap(p=>Array.isArray(p&&p.vocab)?p.vocab:[]);
+    const missN=passages.filter(p=>!(Array.isArray(p&&p.vocab)&&p.vocab.length)).length;
+    if(libV.length){ vocabData=libV; renderVocab(vocabData); setStatus(`ℹ 词汇讲解来自题库：${libV.length} 条${missN?`（另 ${missN} 篇未内置，已跳过在线生成）`:""}。`,"info"); return; }
+    if(aiCooldown.on()){ setStatus(`ℹ 本套题未内置词汇讲解；在线 AI 刚被限流（HTTP 429 / 每分钟次数上限），约 ${aiCooldown.left()} 秒后可刷新页面重试，不影响判分。`,"info"); return; }
+    try{ const c0=await callAI([{role:"system",content:VOCAB_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}\n\n难度规则：${lv.brief||""}`}],1500); const d0=extractJson(c0); vocabData=d0.words||[]; renderVocab(vocabData); }
+    catch(e){ if(is429(e)){ aiCooldown.fail(); setStatus("ℹ 词汇讲解：本套题题库未内置，在线 AI 已达每分钟上限（429），约 60 秒后刷新重试；不影响判分。","info"); } else setStatus("⚠ 词汇讲解生成失败（不影响本次判分）："+e.message,"err"); }
+  };
+  const jobAnalysis=async()=>{
+    if(libAllAnalysis){ analysisData=passages.flatMap(p=>p.analysis); renderAnalysis(analysisData); return; }
+    const libA=passages.flatMap(p=>Array.isArray(p&&p.analysis)?p.analysis:[]);
+    const missN=passages.filter(p=>!(Array.isArray(p&&p.analysis)&&p.analysis.length)).length;
+    if(libA.length){ analysisData=libA; renderAnalysis(analysisData); setStatus(`ℹ 长难句解析来自题库：${libA.length} 条${missN?`（另 ${missN} 篇未内置，已跳过在线生成）`:""}。`,"info"); return; }
+    if(aiCooldown.on()){ setStatus(`ℹ 本套题未内置长难句解析；在线 AI 刚被限流（HTTP 429），约 ${aiCooldown.left()} 秒后可刷新重试，不影响判分。`,"info"); return; }
+    try{ const c2=await callAI([{role:"system",content:ANALYSIS_SYSTEM},{role:"user",content:`文章（${lv.name}）：\n${article}`}],1500); const d2=extractJson(c2); analysisData=d2.analysis||[]; renderAnalysis(analysisData); }
+    catch(e){ if(is429(e)){ aiCooldown.fail(); setStatus("ℹ 长难句解析：本套题题库未内置，在线 AI 已达每分钟上限（429），约 60 秒后刷新重试；不影响判分。","info"); } else setStatus("⚠ 长难句解析生成失败（不影响本次判分）："+e.message,"err"); }
+  };
   const hasEnResidue=s=>String(s||"").replace(/[（(][^（）()]*[）)]/g,"").match(/[A-Za-z]{3,}/);
   const hasZhResidue=s=>String(s||"").match(/[\u4e00-\u9fff]/);
   const RETRY_EN_SYSTEM=`你是专业的英汉翻译助手。只输出中文译文本身，不要任何解释、引号或标记。译文必须为纯中文，不得保留、夹杂任何英文单词或词组（专有名词可保留原文并在括号内加中文注释）。`;
   const RETRY_ZH_SYSTEM=`你是专业的汉英翻译助手。只输出英文译文本身，不要任何解释、引号或标记。译文使用规范英语，不得夹杂任何中文。`;
-  const fixTranslateResidue=async(pairs,isEn)=>{ const bad=isEn?hasEnResidue:hasZhResidue; const sys=isEn?RETRY_EN_SYSTEM:RETRY_ZH_SYSTEM; for(const p of pairs){ if(!p.zh||p.zh==="（本段暂无对照）"||!bad(p.zh)) continue; for(let t=0;t<2;t++){ let txt=""; try{ txt=String(await callAI([{role:"system",content:sys},{role:"user",content:String(p.en)}],600)).trim().replace(/^["“”']+|["“”']+$/g,""); }catch(e){ continue; } if(txt&&!bad(txt)){ p.zh=txt; break; } } } };
+  const fixTranslateResidue=async(pairs,isEn)=>{ const bad=isEn?hasEnResidue:hasZhResidue; const sys=isEn?RETRY_EN_SYSTEM:RETRY_ZH_SYSTEM; for(const p of pairs){ if(aiCooldown.on()) break; if(!p.zh||p.zh==="（本段暂无对照）"||!bad(p.zh)) continue; for(let t=0;t<2;t++){ if(aiCooldown.on()) break; let txt=""; try{ txt=String(await callAI([{role:"system",content:sys},{role:"user",content:String(p.en)}],600)).trim().replace(/^["“”']+|["“”']+$/g,""); }catch(e){ if(is429(e)){ aiCooldown.fail(); break; } continue; } if(txt&&!bad(txt)){ p.zh=txt; break; } } } };
   const jobCompare=async()=>{
     try{
       const zhSrc=lv.lang!=="en";   /* 中文材料 → 汉英对照；英文材料 → 英汉对照 */
@@ -903,12 +923,13 @@ async function fetchReview(){
       /* 单段翻译：一次只翻一段，避免长材料 JSON 被截断导致大部分段落拿不到译文；失败重试 2 次 */
       const translateOne=async(txt)=>{
         for(let t=0;t<3;t++){
+          if(aiCooldown.on()) return "";
           try{
             const c=await callAI([{role:"system",content:COMPARE_SYS},{role:"user",content:String(txt)}],700);
             const d=extractJson(c); const arr=Array.isArray(d.translations)?d.translations:[];
             const s=String((arr[0]&&(typeof arr[0]==="string"?arr[0]:(arr[0].zh||arr[0].text||"")))||"").trim().replace(/^["“”']+|["“”']+$/g,"");
             if(s) return s;
-          }catch(e){}
+          }catch(e){ if(is429(e)){ aiCooldown.fail(); return ""; } }
         }
         return "";
       };
