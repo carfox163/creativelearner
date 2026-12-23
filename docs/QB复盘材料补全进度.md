@@ -17,22 +17,33 @@
 | batch-r003 / r004 | cet6 short 全 22 篇 | 22 |
 | batch-r005 / r006 | cet6 summary 全 22 篇 | 22 |
 | batch-r007 | cet6 careful 短篇 5 篇（10/18/19/20/21） | 5 |
-| **合计** | 阅读复盘材料 | **63 篇** |
+| batch-r008 | cet6 careful 长篇真题式 5 篇（124-2/130-1/140-1/141-2/145-1） | 5 |
+| batch-r009 | cet6 careful 多段 3 篇（124-1/130-2/132-1） | 3 |
+| batch-r010 | cet6 careful 多段 3 篇（132-2/136-1/136-2） | 3 |
+| batch-r011 | cet6 careful 多段 3 篇（137-1/137-2/140-2） | 3 |
+| batch-r012 | cet6 careful 收尾 4 篇（141-1/144-1/144-2/145-2） | 4 |
+| batch-r013 | cet6 banked 5 篇（100/102/104/106/108） | 5 |
+| batch-r014 | cet6 banked 5 篇（110/112/114/116/118） | 5 |
+| batch-r015 | cet6 banked 8 篇（120/122/124/126/128/13/130/132） | 8 |
+| batch-r016 | cet6 banked 6 篇（134/135/137/139/15/17） | 6 |
+| batch-r017 | cet6 banked 8 篇（19/21/23/25/27/29/31/33） | 8 |
+| batch-r018 | cet6 banked 8 篇（35/37/39/41/43/45/47/49） | 8 |
+| **合计** | 阅读复盘材料 | **119 篇** |
 
-累计（含此前批次）：阅读库 3651 篇中 **461 篇已补**，**3190 篇待补**。
+累计（含此前批次）：阅读库 3651 篇中 **517 篇已补**，**3134 篇待补**。cet6 careful 已全档清零。
 
 ## 缺口矩阵（剩余）
 
 | 档位 | 缺口 |
 |---|---|
-| cet6 | banked 64、matching 64、careful 18（均为长篇真题式，单篇 440–1200 词） |
+| cet6 | banked 24、matching 64（careful 已清零） |
 | cet4 | matching 47 |
 | kaoyan_en | banked 40、careful 75、conclude 25、matching 42、short 30、summary 25、tf 30 |
 | gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 每档 230 篇（banked/careful/conclude/matching/short/summary/tf 全缺） |
 | 中文类（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 每档 150 篇 |
 
 ## 跑批顺序（既定优先级）
-1. cet6 收尾：careful 18 → banked 64 → matching 64
+1. cet6 收尾：careful 已清零 → banked 余 24 → matching 64
 2. cet4 matching 47（四级清零）
 3. kaoyan_en 全档 → gaokao_en → ielts/tem4/tem8/toefl/zhongkao_en
 4. 中文类各档 150 篇
