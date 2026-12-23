@@ -390,7 +390,7 @@ function sanitizeQuiz(list){
     const score=QTYPE_META[type]?QTYPE_META[type].score:1;
     const layerRaw=String(q.layer||"detail").trim().toLowerCase();
     const layer=["detail","infer","mainidea","attitude"].includes(layerRaw)?layerRaw:"detail";
-    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(解析|评分要点)\s*[:：]\s*/,""), layer, pi:Number.isInteger(q.pi)?q.pi:0, score, ph:isPlaceholderOptions(options), ansPh:isPlaceholderAnswer(ans,type) };
+    return { type, q:String(q.q||"").trim(), options, ans, explain:String(q.explain||"（本题未提供解析）").trim().replace(/^(中文解析|英文解析|解析|参考解析|评分要点)\s*[:：]\s*/,""), layer, pi:Number.isInteger(q.pi)?q.pi:0, score, ph:isPlaceholderOptions(options), ansPh:isPlaceholderAnswer(ans,type) };
   }).filter(q=>q.q&&(SUBJECTIVE_TYPES.includes(q.type)||q.options.length>=2));
 }
 
