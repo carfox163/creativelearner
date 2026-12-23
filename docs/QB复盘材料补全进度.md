@@ -28,22 +28,26 @@
 | batch-r016 | cet6 banked 6 篇（134/135/137/139/15/17） | 6 |
 | batch-r017 | cet6 banked 8 篇（19/21/23/25/27/29/31/33） | 8 |
 | batch-r018 | cet6 banked 8 篇（35/37/39/41/43/45/47/49） | 8 |
-| **合计** | 阅读复盘材料 | **119 篇** |
+| batch-r019 | cet6 banked 8 篇（51/53/55/57/59/61/63/65） | 8 |
+| batch-r020 | cet6 banked 8 篇（67/69/71/73/75/77/79/81） | 8 |
+| batch-r021 | cet6 banked 收尾 8 篇（83/86/88/90/92/94/96/98） | 8 |
+| batch-r022 | cet6 matching 2 篇（101/103） | 2 |
+| **合计** | 阅读复盘材料 | **145 篇** |
 
-累计（含此前批次）：阅读库 3651 篇中 **517 篇已补**，**3134 篇待补**。cet6 careful 已全档清零。
+累计（含此前批次）：阅读库 3651 篇中 **545 篇已补**，**3106 篇待补**。cet6 仅剩 matching 62 篇。
 
 ## 缺口矩阵（剩余）
 
 | 档位 | 缺口 |
 |---|---|
-| cet6 | banked 24、matching 64（careful 已清零） |
+| cet6 | matching 62（careful/banked/conclude/short/summary/tf 全部清零） |
 | cet4 | matching 47 |
 | kaoyan_en | banked 40、careful 75、conclude 25、matching 42、short 30、summary 25、tf 30 |
 | gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 每档 230 篇（banked/careful/conclude/matching/short/summary/tf 全缺） |
 | 中文类（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 每档 150 篇 |
 
 ## 跑批顺序（既定优先级）
-1. cet6 收尾：careful 已清零 → banked 余 24 → matching 64
+1. cet6 收尾：仅剩 matching 62
 2. cet4 matching 47（四级清零）
 3. kaoyan_en 全档 → gaokao_en → ielts/tem4/tem8/toefl/zhongkao_en
 4. 中文类各档 150 篇
