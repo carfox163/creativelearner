@@ -1115,8 +1115,10 @@ function enqueueQuestion(qi,stem,lang,pauseAfter){
   const s=String(stem||"").trim();
   /* 音色跟着「题干实际语种」走：英文材料配中文判断题（如 True/False 题干）时用中文音色，
      避免用英文音色读中文；题干无中文时仍按套题语种 */
-  const l=detectLang(s)||lang||((current&&current.meta&&current.meta.lang)||"en");
-  enqueueSpeak(`${qi+1}.`,l,{kind:"question",qi,pauseAfter:NUM_PAUSE_MS});
+  const l=(/[\u4e00-\u9fff]/.test(s)?"zh":/[A-Za-z]/.test(s)?"en":(lang||((current&&current.meta&&current.meta.lang)||"en")));
+  /* 中文类考试：题号用中文读法「第X题」，与中文题干一起用中文音色朗读 */
+  const numText=l==="zh"?`第${qi+1}题`:`${qi+1}.`;
+  enqueueSpeak(numText,l,{kind:"question",qi,pauseAfter:NUM_PAUSE_MS});
   if(s) enqueueSpeak(s,l,{kind:"question",qi,pauseAfter:(pauseAfter||ANSWER_PAUSE_MS)});
 }
 function clearSpeakHighlight(){ document.querySelectorAll(".speaking").forEach(el=>el.classList.remove("speaking")); }
@@ -1136,7 +1138,8 @@ function speakStop(){ stopSpeech(); }
 function onRateChange(){ const r=$("speakRate"); if(!r) return; rateMul=+r.value; const lab=$("speakRateLabel"); if(lab) lab.textContent=rateMul.toFixed(2)+"×"; }
 function speakOne(text,lang,role,onend,onstartCb){
   if(!("speechSynthesis" in window)){ alert("当前浏览器不支持语音合成，请用 Edge 打开。"); return; }
-  const l=detectLang(text)||lang||"en"; const myGen=generation;
+  /* 纯数字/标点（如题号 "1."）无语种特征，沿用队列传入的 lang，避免被误判成英文音色 */
+  const l=(/[\u4e00-\u9fff]/.test(text)||/[A-Za-z]/.test(text))?detectLang(text):(lang||"en"); const myGen=generation;
   const u=new SpeechSynthesisUtterance(text);
   let v=voiceFor(role||"男声",l,text);
   if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=l==="zh"?"zh-CN":"en-US"; }
