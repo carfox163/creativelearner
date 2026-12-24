@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1408** 篇，待补 **4605** 篇，分布：gaokao_en 135、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog、ldialog、short、single、dictation 已清零；剩余 match 30、retelling 25、summary 25、tf 30、translation 25）。
+- 三字段齐全 **1693** 篇，待补 **4320** 篇。已清零档位：cet4 387、cet6 385、kaoyan_en 386、gaokao_en 385。剩余分布：hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 210、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 当前推进 ielts：sdialog 120 已清零；ldialog 剩 10 篇；其余题型 match 30、single 40、dictation 20、retelling 20、short 20、summary 20、tf 30、translation 20 待补。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -214,6 +214,13 @@
 | batch-r764 | gaokao_en/dictation（l110 三段） | 1 |
 | batch-r765 | gaokao_en/dictation（l256/l257/l258/l259/l301/l302/l303/l304/l305） | 9 |
 | batch-r766 | gaokao_en/dictation（l260 五段），**dictation 已清零** | 1 |
+| batch-r767–r785 | gaokao_en/match 收尾（match 已清零） | 30 |
+| batch-r786–r793 | gaokao_en/retelling 收尾（retelling 已清零） | 25 |
+| batch-r794–r801 | gaokao_en/summary 收尾（summary 已清零） | 25 |
+| batch-r802–r810 | gaokao_en/tf 收尾（tf 已清零） | 30 |
+| batch-r811–r818 | gaokao_en/translation 收尾（**gaokao_en 全题型清零**） | 25 |
+| batch-r819–r830 | ielts/sdialog（120 篇，sdialog 已清零） | 120 |
+| batch-r831–r838 | ielts/ldialog 30 篇（剩 10 篇，转下一轮） | 30 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
