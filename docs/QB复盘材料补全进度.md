@@ -280,8 +280,11 @@
 | batch-r919 | tem4/tf 6 篇（l82/l83/l84/l85/l86/l87） | 6 |
 | batch-r920 | tem4/tf 6 篇（l88/l89/l90/l91/l92/l93） | 6 |
 | batch-r921 | tem4/tf 6 篇（l94/l95/l96/l97/l98/l99，**tf 已清零**） | 6 |
+| batch-r922 | tem4/short 8 篇（l131-l138） | 8 |
+| batch-r923 | tem4/short 8 篇（l139-l145/l266） | 8 |
+| batch-r924 | tem4/short 4 篇（l267/l268/l269/l270，**short 已清零**） | 4 |
 
-> 本轮实测（r921 后）：AALTS 三字段齐全 2093、待补 3920、总 6013；ielts 已清零；tem4 的 sdialog/ldialog/tf 已清零，当前剩余 dictation 20、match 30、retelling 20、short 20、single 42、summary 20、translation 20；其后转 tem8/toefl/zhongkao_en 及中文档。
+> 本轮实测（r924 后）：AALTS 三字段齐全 2113、待补 3900、总 6013；ielts 已清零；tem4 的 sdialog/ldialog/tf/short 已清零，当前剩余 dictation 20、match 30、retelling 20、single 42、summary 20、translation 20；其后转 tem8/toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
