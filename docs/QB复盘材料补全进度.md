@@ -92,7 +92,7 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **904** 篇，待补 **5109** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 254、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 三字段齐全 **920** 篇，待补 **5093** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 238、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -111,6 +111,10 @@
 | batch-r662 | kaoyan_en/ldialog（l01/l02/l03/l04） | 4 |
 | batch-r663 | kaoyan_en/ldialog（l05/l06/l07/l08） | 4 |
 | batch-r664 | kaoyan_en/ldialog（l09/l10/l11/l12） | 4 |
+| batch-r665 | kaoyan_en/ldialog（l13/l14/l15/l16） | 4 |
+| batch-r666 | kaoyan_en/ldialog（l17/l176/l177/l178） | 4 |
+| batch-r667 | kaoyan_en/ldialog（l179/l18/l180/l181） | 4 |
+| batch-r668 | kaoyan_en/ldialog（l182/l183/l184/l185） | 4 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
