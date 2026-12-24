@@ -101,6 +101,7 @@
 | batch-r652 | kaoyan_en/sdialog（l186–l189） | 12 |
 | batch-r653 | kaoyan_en/sdialog（l190–l193） | 12 |
 | batch-r654 | kaoyan_en/sdialog（l194/l195/l21/l22） | 12 |
+| batch-r655 | kaoyan_en/sdialog（l226/l227/l228/l229） | 12 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
