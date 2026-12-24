@@ -269,8 +269,19 @@
 | batch-r908 | tem4/ldialog 2 篇（l180/l181） | 2 |
 | batch-r909 | tem4/ldialog 2 篇（l182/l183） | 2 |
 | batch-r910 | tem4/ldialog 2 篇（l184/l185） | 2 |
+| batch-r911 | tem4/ldialog 2 篇（l19/l20） | 2 |
+| batch-r912 | tem4/ldialog 2 篇（l206/l207） | 2 |
+| batch-r913 | tem4/ldialog 2 篇（l208/l209） | 2 |
+| batch-r914 | tem4/ldialog 2 篇（l210/l211） | 2 |
+| batch-r915 | tem4/ldialog 2 篇（l212/l213） | 2 |
+| batch-r916 | tem4/ldialog 2 篇（l214/l215，**ldialog 已清零**） | 2 |
+| batch-r917 | tem4/tf 6 篇（l100/l246/l247/l248/l249/l250） | 6 |
+| batch-r918 | tem4/tf 6 篇（l251/l252/l253/l254/l255/l81） | 6 |
+| batch-r919 | tem4/tf 6 篇（l82/l83/l84/l85/l86/l87） | 6 |
+| batch-r920 | tem4/tf 6 篇（l88/l89/l90/l91/l92/l93） | 6 |
+| batch-r921 | tem4/tf 6 篇（l94/l95/l96/l97/l98/l99，**tf 已清零**） | 6 |
 
-> 本轮实测（r910 后）：AALTS 三字段齐全 2051、待补 3962、总 6013；ielts 已清零；当前推进 tem4/ldialog（sdialog 已清零，ldialog 剩 12 篇；其后 tf/dictation/retelling/short/summary/translation/single/match），再转 tem8/toefl/zhongkao_en 及中文档。
+> 本轮实测（r921 后）：AALTS 三字段齐全 2093、待补 3920、总 6013；ielts 已清零；tem4 的 sdialog/ldialog/tf 已清零，当前剩余 dictation 20、match 30、retelling 20、short 20、single 42、summary 20、translation 20；其后转 tem8/toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
