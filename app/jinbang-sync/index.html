@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金考帮 · 群消息消化台 | CreativeLearner</title>
+<style>
+  :root{--bg:#f2f8f9;--card:#fff;--ink:#1d2b2e;--sub:#5c7074;--line:#dfecef;--brand:#1f7a8c;--brand-d:#135564;--warn:#d9534f;--ok:#2e9e6b;--amber:#c2410c;--shadow:0 2px 10px rgba(20,70,80,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  header h1{font-size:21px;font-weight:800}
+  header .spacer{flex:1}
+  .btn{border:1px solid var(--line);border-radius:9px;padding:8px 15px;font-size:13.5px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink);font-family:inherit}
+  .btn:hover{border-color:var(--brand);color:var(--brand)}
+  .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-d);color:#fff}
+  .btn-sm{padding:5px 11px;font-size:12.5px;border-radius:7px}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .tip{font-size:12.5px;color:var(--sub);margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
+  .card h2{font-size:15.5px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{font-size:12px;font-weight:700;color:var(--sub);background:#eef3f5;padding:1px 8px;border-radius:20px}
+  .card .desc{font-size:12.5px;color:var(--sub);margin-bottom:12px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=file]{font-size:13px}
+  textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;font-family:ui-monospace,Consolas,monospace;resize:vertical;outline:none}
+  textarea:focus{border-color:var(--brand)}
+  input[type=text],input[type=password]{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:13.5px;outline:none;font-family:inherit}
+  input:focus{border-color:var(--brand)}
+  .msg{font-size:13px;margin-top:10px;min-height:20px}
+  .msg.ok{color:var(--ok)}.msg.err{color:var(--warn)}.msg.info{color:var(--sub)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
+  .stat{background:#f7fbfc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat b{display:block;font-size:20px;font-weight:800;line-height:1.25}
+  .stat span{font-size:11.5px;color:var(--sub)}
+  .stat.warn b{color:var(--amber)}.stat.ok b{color:var(--ok)}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 13px;font-size:13px;cursor:pointer;font-weight:700;color:var(--sub);font-family:inherit}
+  .tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+  .item.pending{border-left:4px solid var(--brand)}
+  .item.adopted{border-left:4px solid var(--ok);background:#f7fdfa}
+  .item.rejected{border-left:4px solid #c9d4d8;opacity:.62}
+  .item.merged{border-left:4px solid var(--amber);background:#fdfaf6}
+  .item h3{font-size:14.5px;font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;padding:1.5px 7px;border-radius:20px;background:#eef3f5;color:var(--sub)}
+  .badge.conf{background:#fdecea;color:var(--warn)}
+  .badge.q{background:#e8f4f8;color:var(--brand)}
+  .badge.chap{background:#eaf5ee;color:var(--ok)}
+  .meta{font-size:12.5px;color:var(--sub);margin-bottom:8px}
+  .sum{font-size:13.5px;margin-bottom:9px}
+  .frag{background:#f7fbfc;border:1px dashed var(--line);border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:9px;overflow-x:auto}
+  .frag .lbl{font-size:11px;color:var(--sub);font-weight:700;margin-bottom:4px}
+  .conflict{background:#fdecea;border:1px solid #f5c6c2;border-radius:9px;padding:9px 12px;font-size:12.5px;color:#8a2b28;margin-bottom:9px}
+  .quote{background:#fffdf5;border-left:3px solid #e8d9a0;padding:8px 11px;font-size:12.5px;color:#5a5340;border-radius:0 8px 8px 0;margin-bottom:9px;white-space:pre-wrap}
+  .quote .lbl{font-size:11px;font-weight:700;color:#9a8f6e;margin-bottom:3px}
+  .acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .empty{text-align:center;color:var(--sub);font-size:13.5px;padding:26px 10px}
+  .msglist{max-height:440px;overflow:auto;font-size:13px}
+  .msglist .m{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .msglist .m .t{font-size:11.5px;color:var(--sub)}
+  .msglist .m .w{font-weight:700;color:var(--brand)}
+  .hint{font-size:12px;color:var(--sub);background:#f7fbfc;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:10px}
+  .hint code{background:#eef3f5;padding:1px 5px;border-radius:4px;font-size:11.5px}
+  .login{max-width:400px;margin:60px auto}
+  .login .card{margin-bottom:0}
+  .login input{width:100%;margin:10px 0}
+  .hidden{display:none !important}
+  .flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-bottom:14px}
+  .flow b{color:var(--ink)}
+  .flow .arw{color:var(--brand);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- 登录 -->
+  <div class="login" id="loginBox">
+    <div class="card">
+      <h2>🔑 金考帮 · 群消息消化台</h2>
+      <div class="desc">用管理员口令登录。口令同时用于调用 AI 消化与读取群消息池。</div>
+      <input type="password" id="pass" placeholder="ADMIN_PASS" autocomplete="off">
+      <div class="msg" id="loginMsg"></div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn" id="backBtn" type="button">返回主页</button>
+        <button class="btn btn-primary" id="loginBtn" type="button">进入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="mainBox" class="hidden">
+    <header>
+      <h1>📥 金考帮 · 群消息消化台</h1>
+      <span class="spacer"></span>
+      <button class="btn btn-sm" id="exportBtn" type="button">⬇ 导出 Markdown</button>
+      <button class="btn btn-sm" id="refreshBtn" type="button">🔄 刷新</button>
+    </header>
+    <div class="tip">
+      把 QQ 群聊天记录导出文件丢进来 → AI 自动提炼出「值得写进手册」的增量 → 你只审阅候选 → 采纳后手册页自动显示。
+      <b>不需要你自己读群记录，也不需要每天重新加密发布。</b>
+    </div>
+
+    <div class="flow">
+      <b>① 上传导出文件</b><span class="arw">→</span>
+      <b>② AI 批量消化</b><span class="arw">→</span>
+      <b>③ 审阅候选</b><span class="arw">→</span>
+      <b>④ 采纳</b><span class="arw">→</span>
+      <b>⑤ 手册页自动显示</b>
+    </div>
+
+    <!-- 统计 -->
+    <div class="card">
+      <h2>📊 流水线状态</h2>
+      <div class="stats" id="stats"></div>
+    </div>
+
+    <!-- 上传 -->
+    <div class="card">
+      <h2>① 摄入群消息</h2>
+      <div class="desc">支持「QQ 聊天记录导出器」导出的 <b>CSV（推荐，保留老师昵称）</b> / TXT / HTML，也可直接粘贴文本。</div>
+      <div class="row">
+        <input type="file" id="fileInput" accept=".csv,.txt,.html,.htm">
+        <button class="btn btn-primary btn-sm" id="uploadBtn" type="button">上传并入库</button>
+        <span style="font-size:12.5px;color:var(--sub)">或</span>
+        <button class="btn btn-sm" id="pasteToggle" type="button">📋 粘贴文本</button>
+      </div>
+      <div id="pasteArea" class="hidden" style="margin-top:10px">
+        <textarea id="pasteBox" placeholder="把 QQ 导出的聊天记录文本粘贴到这里…"></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-primary btn-sm" id="pasteBtn" type="button">入库</button>
+        </div>
+      </div>
+      <div class="msg" id="ingestMsg"></div>
+      <div class="hint">
+        <b>推荐操作</b>：用「QQ 聊天记录导出器」导出该群的 <code>CSV</code> 格式 → 上传。
+        同一份文件重复上传不会重复入库（按 群+时间+发送人+内容 生成指纹去重）。<br>
+        <b>为什么推荐 CSV</b>：TXT 格式只有「我 / 成员」，看不出是谁说的；CSV 额外保留「发送者」列的真实昵称，
+        AI 判断「谁在什么时候发现了什么」会准得多。
+      </div>
+    </div>
+
+    <!-- 消化 -->
+    <div class="card">
+      <h2>② AI 批量消化</h2>
+      <div class="desc">AI 读取消息池 + 手册各章节要点，挑出<b>值得写进手册</b>的内容，判定归属章节、给出质量分，并检查是否与手册现有条款矛盾。</div>
+      <div class="row">
+        <button class="btn btn-primary" id="digestBtn" type="button">🤖 开始消化</button>
+        <span style="font-size:12.5px;color:var(--sub)" id="digestHint"></span>
+      </div>
+      <div class="msg" id="digestMsg"></div>
+    </div>
+
+    <!-- 候选 -->
+    <div class="card">
+      <h2>③ 增量候选审阅</h2>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-st="pending" type="button">待审阅</button>
+        <button class="tab" data-st="adopted" type="button">已采纳</button>
+        <button class="tab" data-st="merged" type="button">已并入手册</button>
+        <button class="tab" data-st="rejected" type="button">已驳回</button>
+        <button class="tab" data-st="all" type="button">全部</button>
+      </div>
+      <div id="digestList"><div class="empty">加载中…</div></div>
+    </div>
+
+    <!-- 语料搜索 -->
+    <div class="card">
+      <h2>🔍 群消息语料检索 <span class="n" id="hitCount">0</span></h2>
+      <div class="desc">
+        搜群里老师<b>已经问过、也已经答过</b>的内容——哪怕它还没写进手册。
+        期末遇到熟悉的问题，先搜这里，答案可能就在群消息里。
+      </div>
+      <div class="row">
+        <input type="text" id="q" placeholder="输入症状 / 按钮名 / 参数，如：扫描 300dpi、教学班同步" style="flex:1;min-width:220px">
+        <button class="btn btn-primary" id="searchBtn" type="button">搜索</button>
+      </div>
+      <div class="msg" id="searchMsg"></div>
+      <div id="searchResult"></div>
+    </div>
+
+    <!-- 消息池 -->
+    <div class="card">
+      <h2>④ 消息池 <span class="n" id="msgCount">0</span></h2>
+      <div class="desc">已入库的原始群消息。AI 消化只针对这里的内容。</div>
+      <div class="msglist" id="msgList"><div class="empty">加载中…</div></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn-sm" id="resetBtn" type="button">🗑 清空消息池</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var pass = '';
+  var ALL = [];
+  var curStatus = 'pending';
+  var TABS = { pending:'待审阅', adopted:'已采纳', merged:'已并入手册', rejected:'已驳回', all:'全部' };
+
+  var loginBox=document.getElementById('loginBox'), mainBox=document.getElementById('mainBox');
+  var passEl=document.getElementById('pass'), loginMsg=document.getElementById('loginMsg');
+
+  function apiBase(){ return location.origin+'/api/qq-sync'; }
+  function H(extra){ return Object.assign({'Accept':'application/json','x-admin-pass':pass}, extra||{}); }
+
+  function setMsg(el, text, kind){
+    if(!el) return;
+    el.textContent = text||'';
+    el.className = 'msg'+(kind?' '+kind:'');
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function api(action){
+    return fetch(apiBase()+'?action='+action, { headers: H() });
+  }
+  function post(action, body){
+    return fetch(apiBase()+'?action='+action, {
+      method:'POST',
+      headers: H({'Content-Type':'application/json'}),
+      body: JSON.stringify(body||{})
+    });
+  }
+
+  // ── 登录 ──
+  function doLogin(){
+    pass = (passEl.value||'').trim();
+    if(!pass){ setMsg(loginMsg,'请输入管理员口令','err'); return; }
+    api('stats').then(function(r){
+      if(r.status===401){ setMsg(loginMsg,'口令不正确','err'); return; }
+      if(!r.ok){ setMsg(loginMsg,'服务暂不可用（'+r.status+'）','err'); return; }
+      setMsg(loginMsg,'');
+      loginBox.classList.add('hidden');
+      mainBox.classList.remove('hidden');
+      loadAll();
+    }).catch(function(e){ setMsg(loginMsg,'网络错误：'+(e&&e.message||e),'err'); });
+  }
+  document.getElementById('loginBtn').addEventListener('click', doLogin);
+  passEl.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+  document.getElementById('backBtn').addEventListener('click', function(){ location.href='../../index.html'; });
+
+  // ── 统计 ──
+  function loadStats(){
+    return api('stats').then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok) return;
+      var s = document.getElementById('stats');
+      s.innerHTML =
+        stat(j.messages,'已入库消息') +
+        stat(j.pending,'待审阅候选','warn') +
+        stat(j.adopted,'已采纳') +
+        stat(j.merged,'已并入手册','ok') +
+        stat(j.conflicts,'有冲突提醒','warn') +
+        stat(j.avg_quality,'平均质量分');
+      var hint=document.getElementById('digestHint');
+      hint.textContent = j.messages ? ('消息池 '+j.messages+' 条待消化') : '消息池为空，请先上传导出文件';
+      document.getElementById('digestBtn').disabled = !j.messages;
+    });
+  }
+  function stat(v, label, cls){
+    return '<div class="stat '+(cls||'')+'"><b>'+esc(v)+'</b><span>'+esc(label)+'</span></div>';
+  }
+
+  // ── 候选列表 ──
+  function loadDigests(){
+    return api('digests&status='+encodeURIComponent(curStatus)).then(function(r){ return r.json(); }).then(function(j){
+      var el=document.getElementById('digestList');
+      if(!j.ok){ el.innerHTML='<div class="empty">加载失败</div>'; return; }
+      ALL = j.items||[];
+      if(!ALL.length){ el.innerHTML='<div class="empty">这里还没有「'+TABS[curStatus]+'」的条目</div>'; return; }
+      el.innerHTML = ALL.map(renderItem).join('');
+    });
+  }
+  function renderItem(d){
+    var badges =
+      '<span class="badge chap">'+esc(d.chapter_title||d.chapter_ref||'未归位')+'</span>' +
+      '<span class="badge q">质量分 '+esc(d.quality_score||0)+'/10</span>' +
+      (d.action==='new_section'?'<span class="badge">建议独立成节</span>':'<span class="badge">合并进已有章节</span>') +
+      (d.conflict_flag?'<span class="badge conf">⚠️ 与手册可能矛盾</span>':'');
+    var html =
+      '<div class="item '+esc(d.status)+'">' +
+        '<h3>'+esc(d.title||'（无标题）')+' '+badges+'</h3>' +
+        '<div class="meta">'+esc(String(d.created_at||'').slice(0,16).replace('T',' '))+
+          (d.adopted_at?' · 采纳于 '+esc(String(d.adopted_at).slice(0,16).replace('T',' ')):'')+
+          (d.merged_at?' · 并入手册于 '+esc(String(d.merged_at).slice(0,16).replace('T',' ')):'')+
+        '</div>' +
+        (d.summary?'<div class="sum">'+esc(d.summary)+'</div>':'') +
+        (d.conflict_flag?'<div class="conflict"><b>⚠️ 与手册现有条款可能矛盾</b><br>'+esc(d.conflict_note||'')+'</div>':'') +
+        (d.content_html?'<div class="frag"><div class="lbl">可并入手册的 HTML 片段</div>'+d.content_html+'</div>':'') +
+        (d.quality_note?'<div class="meta">评分说明：'+esc(d.quality_note)+'</div>':'') +
+        (d.source_quote?'<div class="quote"><div class="lbl">群聊出处</div>'+esc(d.source_quote)+'</div>':'') +
+        '<div class="acts" data-id="'+esc(d.id)+'">' +
+          (d.status==='pending'
+            ? '<button class="btn btn-sm btn-primary" data-act="adopt">✅ 采纳</button>'+
+              '<button class="btn btn-sm" data-act="reject">✖ 驳回</button>'
+            : '')+
+          (d.status==='adopted'
+            ? '<button class="btn btn-sm btn-primary" data-act="merged">📌 标记为已并入手册正文</button>'+
+              '<button class="btn btn-sm" data-act="reject">✖ 撤回</button>'
+            : '')+
+          (d.content_html?'<button class="btn btn-sm" data-act="copy">📋 复制 HTML</button>':'')+
+        '</div>' +
+      '</div>';
+    return html;
+  }
+
+  document.getElementById('digestList').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if(!btn) return;
+    var wrap = btn.closest('.acts');
+    var id = wrap && wrap.getAttribute('data-id');
+    var act = btn.getAttribute('data-act');
+    if(act==='copy'){
+      var d = ALL.find(function(x){ return String(x.id)===String(id); });
+      if(!d) return;
+      copyText(d.content_html||'');
+      return;
+    }
+    btn.disabled=true;
+    post(act, {id:Number(id)}).then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok){ setMsg(document.getElementById('digestMsg'), (j.error||'操作失败'),'err'); btn.disabled=false; return; }
+      setMsg(document.getElementById('digestMsg'),
+        act==='adopt' ? '✅ 已采纳，手册页会立即显示这条增量'
+        : act==='reject' ? '已驳回'
+        : '📌 已标记为并入手册正文', 'ok');
+      loadStats(); loadDigests();
+    }).catch(function(err){
+      setMsg(document.getElementById('digestMsg'),'操作失败：'+(err&&err.message||err),'err');
+      btn.disabled=false;
+    });
+  });
+
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){
+        setMsg(document.getElementById('digestMsg'),'📋 已复制到剪贴板','ok');
+      }).catch(function(){ fallbackCopy(t); });
+    } else fallbackCopy(t);
+  }
+  function fallbackCopy(t){
+    var ta=document.createElement('textarea');
+    ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); setMsg(document.getElementById('digestMsg'),'📋 已复制到剪贴板','ok'); }
+    catch(e){ setMsg(document.getElementById('digestMsg'),'复制失败，请手动选择','err'); }
+    document.body.removeChild(ta);
+  }
+
+  // ── 摄入 ──
+  function ingestText(text, label){
+    setMsg(document.getElementById('ingestMsg'),'正在解析并入库…','info');
+    return post('ingest', {text:text}).then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok){ setMsg(document.getElementById('ingestMsg'), j.error||'摄入失败','err'); return; }
+      setMsg(document.getElementById('ingestMsg'),
+        '✅ '+(label||'文件')+'：解析 '+j.parsed+' 条（格式 '+esc(j.format||'?')+'），新增 '+j.inserted+' 条，重复跳过 '+j.skipped+' 条',
+        'ok');
+      loadStats(); loadMsgPool();
+    }).catch(function(e){
+      setMsg(document.getElementById('ingestMsg'),'摄入失败：'+(e&&e.message||e),'err');
+    });
+  }
+
+  document.getElementById('uploadBtn').addEventListener('click', function(){
+    var f = document.getElementById('fileInput').files[0];
+    if(!f){ setMsg(document.getElementById('ingestMsg'),'请先选择文件','err'); return; }
+    var fr = new FileReader();
+    fr.onload = function(){ ingestText(String(fr.result||''), f.name); };
+    fr.onerror = function(){ setMsg(document.getElementById('ingestMsg'),'读取文件失败','err'); };
+    fr.readAsText(f, 'utf-8');
+  });
+
+  document.getElementById('pasteToggle').addEventListener('click', function(){
+    var a=document.getElementById('pasteArea');
+    a.classList.toggle('hidden');
+    if(!a.classList.contains('hidden')) document.getElementById('pasteBox').focus();
+  });
+  document.getElementById('pasteBtn').addEventListener('click', function(){
+    var t = document.getElementById('pasteBox').value;
+    if(!t.trim()){ setMsg(document.getElementById('ingestMsg'),'请先粘贴内容','err'); return; }
+    ingestText(t, '粘贴文本');
+  });
+
+  // ── 消化 ──
+  document.getElementById('digestBtn').addEventListener('click', function(){
+    var btn=this;
+    btn.disabled=true;
+    setMsg(document.getElementById('digestMsg'),'AI 正在读消息池与手册要点，请稍候（通常 10-40 秒）…','info');
+    post('digest', {limit:200}).then(function(r){ return r.json(); }).then(function(j){
+      btn.disabled=false;
+      if(!j.ok){ setMsg(document.getElementById('digestMsg'), j.error||'消化失败','err'); return; }
+      if(!j.created){
+        setMsg(document.getElementById('digestMsg'),'ℹ️ '+(j.note||'这批消息里没有值得写入手册的增量'),'info');
+      } else {
+        setMsg(document.getElementById('digestMsg'),
+          '✅ 消化完成：产出 '+j.created+' 条增量候选'+(j.conflicts?('，其中 '+j.conflicts+' 条与手册可能矛盾'):'')+'，请在下方审阅',
+          j.conflicts?'err':'ok');
+      }
+      curStatus='pending';
+      syncTabs();
+      loadStats(); loadDigests();
+    }).catch(function(e){
+      btn.disabled=false;
+      setMsg(document.getElementById('digestMsg'),'消化失败：'+(e&&e.message||e),'err');
+    });
+  });
+
+  // ── 语料搜索 ──
+  function runSearch(){
+    var q = (document.getElementById('q').value||'').trim();
+    var box = document.getElementById('searchResult');
+    if(!q){ box.innerHTML=''; document.getElementById('hitCount').textContent='0'; return; }
+    setMsg(document.getElementById('searchMsg'),'搜索中…','info');
+    api('search&q='+encodeURIComponent(q)).then(function(r){ return r.json(); }).then(function(j){
+      setMsg(document.getElementById('searchMsg'),'');
+      if(!j.ok){ box.innerHTML='<div class="empty">搜索失败</div>'; return; }
+      document.getElementById('hitCount').textContent = j.count;
+      if(!j.items.length){
+        box.innerHTML='<div class="empty">群里没有匹配「'+esc(q)+'」的消息。<br>这条很可能就是新的——可以直接去群里问，或点上方「🤖 开始消化」让 AI 看看现有消息里有没有线索。</div>';
+        return;
+      }
+      box.innerHTML = '<div class="msglist">'+j.items.map(function(m){
+        var hl = esc(m.content).split(esc(q)).join('<mark style="background:#fff2a8;padding:0 2px;border-radius:3px">'+esc(q)+'</mark>');
+        return '<div class="m"><span class="t">'+esc(String(m.posted_at||'').slice(5,16).replace('T',' '))+
+          '</span> <span class="w">'+esc(m.sender_name||'匿名')+'</span>：'+hl+'</div>';
+      }).join('')+'</div>';
+    }).catch(function(e){
+      setMsg(document.getElementById('searchMsg'),'搜索失败：'+(e&&e.message||e),'err');
+    });
+  }
+  document.getElementById('searchBtn').addEventListener('click', runSearch);
+  document.getElementById('q').addEventListener('keydown', function(e){ if(e.key==='Enter') runSearch(); });
+
+  // ── 消息池 ──
+  function loadMsgPool(){
+    return api('messages&limit=200').then(function(r){ return r.json(); }).then(function(j){
+      var el=document.getElementById('msgList');
+      document.getElementById('msgCount').textContent = (j.items||[]).length;
+      if(!j.items||!j.items.length){ el.innerHTML='<div class="empty">消息池是空的，先在上面上传导出文件</div>'; return; }
+      el.innerHTML = j.items.map(function(m){
+        return '<div class="m"><span class="t">'+esc(String(m.posted_at||'').slice(5,16).replace('T',' '))+
+          '</span> <span class="w">'+esc(m.sender_name||'匿名')+'</span>：'+esc(m.content)+
+          (m.source==='onebot'?' <span class="badge">bot</span>':'')+'</div>';
+      }).join('');
+    });
+  }
+
+  // ── 导出 ──
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    fetch(apiBase()+'?action=export', {headers:H()}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.text();
+    }).then(function(md){
+      var blob=new Blob([md],{type:'text/markdown;charset=utf-8'});
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='jinbang-qq-sync.md';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },1000);
+      setMsg(document.getElementById('digestMsg'),'⬇ 已导出 Markdown','ok');
+    }).catch(function(e){
+      setMsg(document.getElementById('digestMsg'),'导出失败：'+(e&&e.message||e),'err');
+    });
+  });
+
+  // ── 清空 ──
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!confirm('确定清空消息池？\n\n只清空原始群消息，已产出的增量候选不受影响。')) return;
+    post('reset',{}).then(function(r){ return r.json(); }).then(function(j){
+      if(!j.ok){ setMsg(document.getElementById('digestMsg'),'清空失败','err'); return; }
+      setMsg(document.getElementById('ingestMsg'),'🗑 消息池已清空','ok');
+      loadStats(); loadMsgPool();
+    });
+  });
+
+  // ── 标签切换 ──
+  function syncTabs(){
+    var ts=document.querySelectorAll('#tabs .tab');
+    for(var i=0;i<ts.length;i++){
+      ts[i].className = 'tab'+(ts[i].getAttribute('data-st')===curStatus?' on':'');
+    }
+  }
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var t=e.target.closest('.tab');
+    if(!t) return;
+    curStatus=t.getAttribute('data-st');
+    syncTabs();
+    loadDigests();
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', function(){ loadAll(); });
+
+  function loadAll(){
+    loadStats(); loadDigests(); loadMsgPool();
+  }
+})();
+</script>
+</body>
+</html>

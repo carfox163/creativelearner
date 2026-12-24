@@ -46,6 +46,7 @@
 <div class="topbar" id="topbar">
   <a href="../../index.html">← 返回主页</a>
   <span class="spacer"></span>
+  <span id="jbBadge" style="display:none;font-size:12px;opacity:.9"></span>
   <a href="../../index.html">CreativeLearner</a>
 </div>
 <iframe id="helpFrame" title="金考系统使用帮助系统"></iframe>
@@ -58,6 +59,7 @@
   var ITER   = 100000;
   var ENC_URL = '../../assets/jinbang-help.enc';
 
+  var jbPass='';              // 解锁时的口令（内存保存，用于换取增量读取令牌）
   var gate=document.getElementById('gate');
   var pwd=document.getElementById('jpPwd');
   var err=document.getElementById('jpErr');
@@ -126,29 +128,209 @@
     }
   }
 
+  /* ==== JB-INC-END ==== */
+  /* ==== JB-INC-BEGIN ==== */
+  /* ==== JB-INC-BEGIN ==== */
+  // ── 群消息增量：运行时注入手册（无需重新加密发布）────────────────────────
+  // 采纳后的增量条目在这里出现：按 chapter_ref 插到对应章节末尾。
+  // 取不到增量时静默降级，手册照常显示。
+  var jbInjected = {};
+  var jbToken = '';
+  var jbPanel = null;
+
+  function jbInjectCss(doc){
+    if(!doc || doc.getElementById('jb-inject-css')) return;
+    var st=doc.createElement('style');
+    st.id='jb-inject-css';
+    st.textContent='.jb-incr{margin:14px 0 4px;padding:10px 13px;border:1px solid #bfe0e6;border-left:4px solid #1f7a8c;border-radius:9px;background:#f3fbfc;font-size:13.5px}'
+      +'.jb-incr>.jb-incr-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:700;color:#135564;margin-bottom:6px}'
+      +'.jb-incr>.jb-incr-h .jb-tag{background:#1f7a8c;color:#fff;border-radius:20px;padding:1px 8px;font-size:11px}'
+      +'.jb-incr>.jb-incr-h .jb-tag.q{background:#e8f4f8;color:#1f7a8c}'
+      +'.jb-incr>.jb-incr-h .jb-tag.warn{background:#fdecea;color:#d9534f}'
+      +'.jb-incr .callout{margin:0!important}'
+      +'.jb-incr .jb-incr-src{margin-top:6px;font-size:11.5px;color:#7a8b8e}';
+    if(doc.head) doc.head.appendChild(st);
+  }
+
+  function jbEscape(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function jbInjectIncrements(doc, items){
+    if(!doc || !doc.body || !items || !items.length) return 0;
+    jbInjectCss(doc);
+    var n=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(!it || !it.content_html) continue;
+      var key='d'+it.id;
+      if(jbInjected[key]) continue;
+      // 找归属章节；找不到就挂到「高频坑全集」
+      var sec=null;
+      if(it.chapter_ref){ sec=doc.getElementById(it.chapter_ref); }
+      if(!sec){ sec=doc.getElementById('pitfall'); }
+      if(!sec) continue;
+      var box=doc.createElement('div');
+      box.className='jb-incr';
+      box.setAttribute('data-jb-digest-id', String(it.id));
+      var tags='<span class="jb-tag">群消息增量</span>';
+      if(it.quality_score){ tags+='<span class="jb-tag q">质量分 '+jbEscape(it.quality_score)+'/10</span>'; }
+      if(it.conflict_flag){ tags+='<span class="jb-tag warn">⚠️ 可能与手册旧条款矛盾</span>'; }
+      var head='<div class="jb-incr-h">'+tags+
+        '<span>'+jbEscape(it.title||'')+'</span>'+
+        '<span style="font-weight:400;color:#7a8b8e">'+
+        jbEscape(it.chapter_title||'')+(it.adopted_at?(' · '+jbEscape(String(it.adopted_at).slice(0,10))):'')+
+        '</span></div>';
+      box.innerHTML=head+it.content_html;
+      if(it.conflict_note){
+        var c=doc.createElement('div');
+        c.className='jb-incr-src';
+        c.style.color='#8a2b28';
+        c.textContent='冲突提示：'+it.conflict_note;
+        box.appendChild(c);
+      }
+      sec.appendChild(box);
+      jbInjected[key]=1;
+      n++;
+    }
+    return n;
+  }
+
+  function jbBase(){
+    return (location.protocol.indexOf('http')===0)?location.origin:'https://creativelearner.dpdns.org';
+  }
+
+  // 用口令换一枚 30 分钟有效的令牌
+  function jbGetToken(){
+    if(jbToken) return Promise.resolve(jbToken);
+    return fetch(jbBase()+'/api/qq-sync?action=token&pass='+encodeURIComponent(jbPass||''),{cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ jbToken=(j&&j.token)||''; return jbToken; })
+      .catch(function(){ return ''; });
+  }
+
+  // ── 群消息语料检索：手册页右下角「群聊速查」面板 ───────────────────────
+  // 解决「群里已经有人问过、也答过了，但手册还没收录」的场景。
+  function jbEnsurePanel(doc){
+    if(jbPanel && jbPanel.isConnected) return jbPanel;
+    var host = doc.querySelector('body');
+    if(!host) return null;
+    var box = doc.createElement('div');
+    box.id = 'jbCorpusPanel';
+    box.setAttribute('style','position:fixed;right:14px;bottom:14px;width:330px;max-width:82vw;'
+      +'background:#fff;border:1px solid #bfe0e6;border-radius:12px;box-shadow:0 6px 22px rgba(20,70,80,.16);'
+      +'font-size:13px;z-index:99999;overflow:hidden');
+    box.innerHTML =
+      '<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:#135564;color:#fff;cursor:pointer" id="jbPanelHead">'
+      +'<b style="font-size:13px">🔍 群聊速查</b>'
+      +'<span style="font-size:11px;opacity:.85">搜群里已答过的问题</span>'
+      +'<span style="flex:1"></span><span id="jbPanelToggle" style="font-size:12px">－</span></div>'
+      +'<div id="jbPanelBody" style="padding:10px 12px">'
+      +'<div style="display:flex;gap:6px">'
+      +'<input id="jbCorpusQ" placeholder="输入症状 / 按钮名 / 参数…" style="flex:1;min-width:0;border:1px solid #dfecef;border-radius:7px;padding:6px 9px;font-size:12.5px">'
+      +'<button id="jbCorpusBtn" style="border:none;background:#1f7a8c;color:#fff;border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer">搜</button>'
+      +'</div>'
+      +'<div id="jbCorpusRes" style="margin-top:8px;max-height:250px;overflow:auto"></div></div>';
+    host.appendChild(box);
+    jbPanel = box;
+
+    box.querySelector('#jbPanelHead').addEventListener('click', function(){
+      var b = box.querySelector('#jbPanelBody');
+      var open = b.style.display !== 'none';
+      b.style.display = open ? 'none' : '';
+      box.querySelector('#jbPanelToggle').textContent = open ? '＋' : '－';
+    });
+
+    var doSearch = function(){
+      var q = (box.querySelector('#jbCorpusQ').value||'').trim();
+      var res = box.querySelector('#jbCorpusRes');
+      if(!q){ res.innerHTML=''; return; }
+      res.innerHTML = '<div style="color:#7a8b8e;font-size:12px">搜索中…</div>';
+      jbGetToken().then(function(tok){
+        if(!tok) return [];
+        return fetch(jbBase()+'/api/qq-sync?action=search&q='+encodeURIComponent(q),
+          {headers:{'x-jb-token':tok},cache:'no-store'})
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(j){ return (j&&j.items)||[]; });
+      }).then(function(items){
+        if(!items.length){
+          res.innerHTML = '<div style="color:#7a8b8e;font-size:12px;line-height:1.6">群里没有匹配「'+jbEscape(q)+'」的消息。<br>这很可能是个新问题——记下来，下次消化时补进手册。</div>';
+          return;
+        }
+        res.innerHTML = items.map(function(m){
+          return '<div style="padding:6px 0;border-bottom:1px dashed #dfecef">'
+            +'<span style="font-size:11px;color:#7a8b8e">'+jbEscape(String(m.posted_at||'').slice(5,16).replace('T',' '))+'</span> '
+            +'<b style="color:#1f7a8c">'+jbEscape(m.sender_name||'匿名')+'</b>：'+jbEscape(m.content)+'</div>';
+        }).join('');
+      }).catch(function(){
+        res.innerHTML = '<div style="color:#d9534f;font-size:12px">搜索失败</div>';
+      });
+    };
+    box.querySelector('#jbCorpusBtn').addEventListener('click', doSearch);
+    box.querySelector('#jbCorpusQ').addEventListener('keydown', function(e){ if(e.key==='Enter') doSearch(); });
+    return box;
+  }
+
+  // 换取令牌 → 拉增量 → 注入
+  async function jbLoadIncrements(pass){
+    try{
+      var tRes=await fetch(jbBase()+'/api/qq-sync?action=token&pass='+encodeURIComponent(pass||''),{cache:'no-store'});
+      if(!tRes.ok) return;
+      var tJson=await tRes.json();
+      if(!tJson||!tJson.token) return;
+      jbToken = tJson.token;
+      var pRes=await fetch(jbBase()+'/api/qq-sync?action=published',{headers:{'x-jb-token':jbToken},cache:'no-store'});
+      if(!pRes.ok) return;
+      var pJson=await pRes.json();
+      var doc=frame.contentDocument;
+      if(!doc||!doc.body) return;
+      if(pJson&&pJson.items&&pJson.items.length){
+        var n=jbInjectIncrements(doc, pJson.items);
+        if(n){ try{ jbNote(n); }catch(e){} }
+      }
+      // 挂载「群聊速查」侧边面板（群消息语料检索）
+      try{ jbEnsurePanel(doc); }catch(e){}
+    }catch(e){ /* 静默降级：取不到增量不影响手册 */ }
+  }
+
+  function jbNote(n){
+    var el=document.getElementById('jbBadge');
+    if(!el){ return; }
+    el.textContent='含 '+n+' 条群消息增量';
+    el.style.display='inline-block';
+  }
+  /* ==== JB-INC-END ==== */
+  /* ==== JB-INC-END ==== */
   async function enter(skipCheck){
     if(!skipCheck && !passCheck(pwd.value)){err.textContent='口令不正确，请重试。';return;}
     err.textContent='';
     try{
       var html=await decrypt();
+      if(pwd.value) jbPass=pwd.value;      // 记住口令，供群消息增量读取令牌使用
       gate.style.display='none';
       topbar.style.display='flex';
       frame.style.display='block';
       frame.onload=function(){hardenFrame(frame.contentDocument);};
       frame.srcdoc=html;
-      try{sessionStorage.setItem('jb-unlocked','1');}catch(e){}
+      // 群消息增量：解密成功后异步拉取并注入（取不到就静默降级）
+      try{ jbLoadIncrements(jbPass); }catch(e){}
+      try{sessionStorage.setItem('jb-unlocked','1');sessionStorage.setItem('jb-pass',jbPass);}catch(e){}
     }catch(e){
       err.textContent='解密失败，资源可能已损坏。';
     }
   }
 
-  document.getElementById('jpOk').addEventListener('click',enter);
+  // 注意：不能直接把 enter 挂在 click 上——事件对象会被当作 skipCheck 传进来（truthy），
+  // 导致口令校验被跳过、任何口令都能解锁手册。这里用无参包装函数。
+  document.getElementById('jpOk').addEventListener('click',function(){enter();});
   document.getElementById('jpCancel').addEventListener('click',function(){location.href='../../index.html';});
   pwd.addEventListener('keydown',function(e){if(e.key==='Enter'){enter();}});
   // 本次会话内已验证过：直接解密渲染，不再重复要口令
   var remembered=false;
   try{remembered=sessionStorage.getItem('jb-unlocked')==='1';}catch(e){}
-  if(remembered){enter(true);}else{setTimeout(function(){pwd.focus();},60);}
+  if(remembered){try{jbPass=sessionStorage.getItem('jb-pass')||'';}catch(e){}enter(true);}
+  else{setTimeout(function(){pwd.focus();},60);}
 })();
 </script>
 </body>
