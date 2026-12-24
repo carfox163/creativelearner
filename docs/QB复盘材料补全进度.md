@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1001** 篇，待补 **5012** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 157、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 剩余分题型：dictation 22、match 30、retelling 25、summary 25、tf 30、translation 25（sdialog/ldialog/short/single 已清零）。
+- 三字段齐全 **1023** 篇，待补 **4990** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 135、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- kaoyan_en 剩余分题型：match 30、retelling 25、summary 25、tf 30、translation 25（sdialog/ldialog/short/single/dictation 已清零）。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -134,6 +134,10 @@
 | batch-r684 | kaoyan_en/single（l52/l53/l54/l55/l56） | 5 |
 | batch-r685 | kaoyan_en/single（l57/l58/l59/l60），**single 已清零** | 4 |
 | batch-r686 | kaoyan_en/dictation（l101/l102/l103） | 3 |
+| batch-r687 | kaoyan_en/dictation（l105/l106/l107/l108/l111） | 5 |
+| batch-r688 | kaoyan_en/dictation（l112/l113/l115/l256/l257/l258） | 6 |
+| batch-r689 | kaoyan_en/dictation（l259/l301/l302/l303/l304/l305） | 6 |
+| batch-r690 | kaoyan_en/dictation（l104/l109/l110/l114/l260），**dictation 已清零** | 5 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
