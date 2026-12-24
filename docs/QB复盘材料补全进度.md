@@ -36,17 +36,19 @@
 | batch-r024 | daxue_zh careful 8 篇（中文档首批，英文译文口径） | 8 |
 | **合计** | 阅读复盘材料 | **155 篇** |
 
-累计（含此前批次）：阅读库 3651 篇中 **555 篇已补**，**3096 篇待补**。cet6 仅剩 matching 60 篇。
+累计（2026-12-24 定时任务轮次，脚本实测）：阅读库 3651 篇中 **3289 篇已补**，**362 篇待补**。六档英文尾部与中文九档已由并发代理清零；剩余集中在 cet6 / cet4 / kaoyan_en。
+
+### 本轮定时任务批次（r509–r518，cet6 matching 10 篇：113/115/117/119/121/123/125/127/129/131）
 
 ## 缺口矩阵（剩余）
 
 | 档位 | 缺口 |
 |---|---|
-| cet6 | matching 60（其余题型全部清零） |
+| cet6 | matching 48（其余题型全部清零） |
 | cet4 | matching 47 |
 | kaoyan_en | banked 40、careful 75、conclude 25、matching 42、short 30、summary 25、tf 30 |
-| gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 每档 230 篇（banked/careful/conclude/matching/short/summary/tf 全缺） |
-| 中文类（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 每档 150 篇 |
+| gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 已全部清零（各 230 篇） |
+| 中文类九档（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 已全部清零（各 150 篇） |
 
 ## 跑批顺序（既定优先级）
 1. cet6 收尾：仅剩 matching 60
