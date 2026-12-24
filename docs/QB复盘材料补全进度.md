@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1131** 篇，待补 **4882** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 27、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 剩余分题型：tf 2、translation 25（sdialog/ldialog/short/single/dictation/match/retelling/summary 已清零）。
+- 三字段齐全 **1158** 篇，待补 **4855** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- kaoyan_en 已全题型清零（sdialog/ldialog/short/single/dictation/match/retelling/summary/tf/translation 386 篇）；下一档 gaokao_en 385。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -166,6 +166,11 @@
 | batch-r716 | kaoyan_en/tf（l86/l87/l88/l89） | 4 |
 | batch-r717 | kaoyan_en/tf（l90/l91/l92/l93） | 4 |
 | batch-r718 | kaoyan_en/tf（l94/l95/l96/l97） | 4 |
+| batch-r719 | kaoyan_en/tf（l98/l99），**tf 已清零** | 2 |
+| batch-r720 | kaoyan_en/translation（l161/l162/l163/l164/l165/l166） | 6 |
+| batch-r721 | kaoyan_en/translation（l167/l168/l169/l170/l171/l172） | 6 |
+| batch-r722 | kaoyan_en/translation（l173/l174/l175/l276/l277/l278） | 6 |
+| batch-r723 | kaoyan_en/translation（l279/l280/l291/l292/l293/l294/l295），**kaoyan_en 已清零** | 7 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
