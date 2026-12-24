@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1215** 篇，待补 **4798** 篇，分布：gaokao_en 328、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog 进行中，已补 57/385）。
+- 三字段齐全 **1306** 篇，待补 **4707** 篇，分布：gaokao_en 237、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog 已清零，ldialog 进行中，剩余 12 篇）。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -176,6 +176,19 @@
 | batch-r726 | gaokao_en/sdialog（l193/l194/l195/l21） | 12 |
 | batch-r727 | gaokao_en/sdialog（l22/l226/l227/l228） | 12 |
 | batch-r728 | gaokao_en/sdialog（l229/l23/l230/l231） | 12 |
+| batch-r729 | gaokao_en/sdialog（l232/l233/l234/l235 各 pid0/1/2） | 12 |
+| batch-r730 | gaokao_en/sdialog（l24/l25/l26/l27 各 pid0/1/2） | 12 |
+| batch-r731 | gaokao_en/sdialog（l28/l29/l30/l31 各 pid0/1/2） | 12 |
+| batch-r732 | gaokao_en/sdialog（l32/l33/l34/l35 各 pid0/1/2） | 12 |
+| batch-r733 | gaokao_en/sdialog（l36/l37/l38/l39 各 pid0/1/2） | 12 |
+| batch-r734 | gaokao_en/sdialog（l40 各 pid0/1/2），**sdialog 已清零** | 3 |
+| batch-r735 | gaokao_en/ldialog（l01/l02/l03/l04） | 4 |
+| batch-r736 | gaokao_en/ldialog（l05/l06/l07/l08） | 4 |
+| batch-r737 | gaokao_en/ldialog（l09/l10/l11/l12） | 4 |
+| batch-r738 | gaokao_en/ldialog（l13/l14/l15/l16） | 4 |
+| batch-r739 | gaokao_en/ldialog（l17/l176/l177/l178） | 4 |
+| batch-r740 | gaokao_en/ldialog（l179/l18/l180/l181） | 4 |
+| batch-r741 | gaokao_en/ldialog（l182/l183/l184/l185） | 4 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
