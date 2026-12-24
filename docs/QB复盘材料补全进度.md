@@ -314,8 +314,14 @@
 | batch-r953 | tem4/single 3 篇（l55/l57/l58） | 3 |
 | batch-r954 | tem4/single 3 篇（l59/l201/l46） | 3 |
 | batch-r955 | tem4/single 3 篇（l47/l205/l202） | 3 |
+| batch-r956 | tem4/single 3 篇（l198/l203/l240） | 3 |
+| batch-r957 | tem4/single 4 篇（l241 双篇/l51 双篇） | 4 |
+| batch-r958 | tem4/single 3 篇（l53/l56/l60） | 3 |
+| batch-r959 | tem4/single 2 篇（l41/l238） | 2 |
+| batch-r960 | tem4/single 2 篇（l197/l52） | 2 |
+| batch-r961 | tem4/single 1 篇（l239，**tem4 已清零**） | 1 |
 
-> 本轮实测（r955 后）：AALTS 三字段齐全 2250、待补 3763、总 6013；ielts 已清零；tem4 的 sdialog/ldialog/tf/short/summary/dictation/retelling/translation/match 已清零，当前剩余 single 15；其后转 tem8/toefl/zhongkao_en 及中文档。
+> 本轮实测（r961 后）：AALTS 三字段齐全 2265、待补 3748、总 6013；tem4 已全部清零；当前缺口为 tem8/toefl/zhongkao_en（英文档）及 hsk3/hsk4/hsk5/hsk6/hsk7_9/mhk3/mhk4（中文档）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
