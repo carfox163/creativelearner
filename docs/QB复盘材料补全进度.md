@@ -227,6 +227,15 @@
 | batch-r842 | ielts/match 3 篇（l219/l220/l221） | 3 |
 | batch-r843 | ielts/match 3 篇（l222/l223/l224） | 3 |
 | batch-r844 | ielts/match 2 篇（l61/l62；l225 超长篇转下一轮） | 2 |
+| batch-r845 | ielts/match 1 篇（l225 28 段长对话） | 1 |
+| batch-r846–r850 | ielts/match 收尾 17 篇（l63–l80，**match 已清零**） | 17 |
+| batch-r851–r861 | ielts/tf 收尾 30 篇（l81–l100/l246–l255，**tf 已清零**） | 30 |
+| batch-r862–r864 | ielts/dictation 20 篇（l101–l115/l256–l260，**dictation 已清零**） | 20 |
+| batch-r865–r869 | ielts/retelling 20 篇（l116–l130/l261–l265，**retelling 已清零**） | 20 |
+| batch-r870–r873 | ielts/short 20 篇（l131–l145/l266–l270，**short 已清零**） | 20 |
+| batch-r874–r875 | ielts/summary 12 篇（l146–l157，剩 8 篇转下一轮） | 12 |
+
+> 本轮实测（r875 后）：AALTS 三字段齐全 1835、待补 4178、总 6013；ielts 剩 summary 8、translation 20、single 40。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
