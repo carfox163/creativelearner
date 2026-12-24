@@ -328,8 +328,9 @@
 | batch-r967 | tem8/sdialog 10 篇（l23/l230/l231/l232） | 10 |
 | batch-r968 | tem8/sdialog 10 篇（l233/l234/l235/l24） | 10 |
 | batch-r969 | tem8/sdialog 10 篇（l24/l25/l26/l27） | 10 |
+| batch-r970 | tem8/sdialog 10 篇（l27/l28/l29/l30） | 10 |
 
-> 本轮实测（r969 后）：AALTS 三字段齐全 2345、待补 3668、总 6013；tem4 已清零；当前推进 tem8/sdialog，其后转 toefl/zhongkao_en 及中文档。
+> 本轮实测（r970 后）：AALTS 三字段齐全 2355、待补 3658、总 6013；tem4 已清零；当前推进 tem8/sdialog，其后转 toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
