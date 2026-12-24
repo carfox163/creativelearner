@@ -345,8 +345,15 @@
 | batch-r983 | tem8/single 3 篇（l205/l236/l237） | 3 |
 | batch-r984 | tem8/single 3 篇（l238/l239/l240） | 3 |
 | batch-r985 | tem8/single 3 篇（l241/l242/l243） | 3 |
+| batch-r986 | tem8/single 3 篇（l244/l245/l41） | 3 |
+| batch-r987 | tem8/single 3 篇（l42/l43/l44） | 3 |
+| batch-r988 | tem8/single 4 篇（l45/l46/l47/l48） | 4 |
+| batch-r989 | tem8/single 4 篇（l49/l50/l51/l52） | 4 |
+| batch-r990 | tem8/single 3 篇（l53/l54/l55） | 3 |
+| batch-r991 | tem8/single 2 篇（l56/l57） | 2 |
+| batch-r992 | tem8/single 4 篇（l57p1/l58/l59/l60） | 4 |
 
-> 本轮实测（r985 后）：AALTS 三字段齐全 2443、待补 3570、总 6013；当前推进 tem8/single（剩 23），其后转 ldialog/tf/match/dictation/retelling/translation 及 toefl/zhongkao_en、中文档。
+> 本轮实测（r992 后）：AALTS 三字段齐全 2466、待补 3547、总 6013；tem8/single 已清零，当前推进 tem8/ldialog，其后转 tf/match/dictation/retelling/translation 及 toefl/zhongkao_en、中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
