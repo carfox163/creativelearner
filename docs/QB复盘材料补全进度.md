@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1693** 篇，待补 **4320** 篇。已清零档位：cet4 387、cet6 385、kaoyan_en 386、gaokao_en 385。剩余分布：hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 210、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- 当前推进 ielts：sdialog 120 已清零；ldialog 剩 10 篇；其余题型 match 30、single 40、dictation 20、retelling 20、short 20、summary 20、tf 30、translation 20 待补。
+- 三字段齐全 **1714** 篇，待补 **4299** 篇。已清零档位：cet4 387、cet6 385、kaoyan_en 386、gaokao_en 385。剩余分布：hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 189、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 当前推进 ielts：sdialog、ldialog 已清零；剩余 match 19、single 40、dictation 20、retelling 20、short 20、summary 20、tf 30、translation 20 待补。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -221,6 +221,12 @@
 | batch-r811–r818 | gaokao_en/translation 收尾（**gaokao_en 全题型清零**） | 25 |
 | batch-r819–r830 | ielts/sdialog（120 篇，sdialog 已清零） | 120 |
 | batch-r831–r838 | ielts/ldialog 30 篇（剩 10 篇，转下一轮） | 30 |
+| batch-r839 | ielts/ldialog 4 篇（l177/l178/l182/l183） | 4 |
+| batch-r840 | ielts/ldialog 6 篇（l184/l185/l208/l209/l210/l211，**ldialog 已清零**） | 6 |
+| batch-r841 | ielts/match 3 篇（l216/l217/l218） | 3 |
+| batch-r842 | ielts/match 3 篇（l219/l220/l221） | 3 |
+| batch-r843 | ielts/match 3 篇（l222/l223/l224） | 3 |
+| batch-r844 | ielts/match 2 篇（l61/l62；l225 超长篇转下一轮） | 2 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
