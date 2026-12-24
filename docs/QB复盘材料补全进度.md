@@ -375,8 +375,13 @@
 | batch-r1013 | tem8/match 3 篇（l78-l80） | 3 |
 | batch-r1014 | tem8/dictation 3 篇（l101-l103） | 3 |
 | batch-r1015 | tem8/dictation 3 篇（l104-l106） | 3 |
+| batch-r1016 | tem8/dictation 3 篇（l107-l109） | 3 |
+| batch-r1017 | tem8/dictation 3 篇（l110-l112） | 3 |
+| batch-r1018 | tem8/dictation 3 篇（l113-l115） | 3 |
+| batch-r1019 | tem8/dictation 3 篇（l256-l258） | 3 |
+| batch-r1020 | tem8/dictation 2 篇（l259-l260） | 2 |
 
-> 本轮实测（r1015 后）：AALTS 三字段齐全 2572、待补 3441、总 6013；tem8/ldialog、tf、match 已清零，剩 dictation 14、retelling 20、translation 20；其后转 toefl/zhongkao_en、中文档。
+> 本轮实测（r1020 后）：AALTS 三字段齐全 2586、待补 3427、总 6013；tem8/ldialog、tf、match、dictation 已清零，剩 retelling 20、translation 20；其后转 toefl/zhongkao_en、中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
