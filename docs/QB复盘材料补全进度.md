@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1306** 篇，待补 **4707** 篇，分布：gaokao_en 237、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog 已清零，ldialog 进行中，剩余 12 篇）。
+- 三字段齐全 **1318** 篇，待补 **4695** 篇，分布：gaokao_en 225、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog、ldialog 已清零，short 待启动）。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -189,6 +189,9 @@
 | batch-r739 | gaokao_en/ldialog（l17/l176/l177/l178） | 4 |
 | batch-r740 | gaokao_en/ldialog（l179/l18/l180/l181） | 4 |
 | batch-r741 | gaokao_en/ldialog（l182/l183/l184/l185） | 4 |
+| batch-r742 | gaokao_en/ldialog（l19/l20/l206/l207） | 4 |
+| batch-r743 | gaokao_en/ldialog（l208/l209/l210/l211） | 4 |
+| batch-r744 | gaokao_en/ldialog（l212/l213/l214/l215），**ldialog 已清零** | 4 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
