@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1041** 篇，待补 **4972** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 117、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 剩余分题型：match 12、retelling 25、summary 25、tf 30、translation 25（sdialog/ldialog/short/single/dictation 已清零）。
+- 三字段齐全 **1107** 篇，待补 **4906** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 51、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- kaoyan_en 剩余分题型：tf 26、translation 25（sdialog/ldialog/short/single/dictation/match/retelling/summary 已清零）。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -143,6 +143,23 @@
 | batch-r693 | kaoyan_en/match（l61/l62/l224） | 3 |
 | batch-r694 | kaoyan_en/match（l71/l74/l68/l77） | 4 |
 | batch-r695 | kaoyan_en/match（l63/l64/l65） | 3 |
+| batch-r696 | kaoyan_en/match（l225/l72） | 2 |
+| batch-r697 | kaoyan_en/match（l66/l67/l69/l70） | 4 |
+| batch-r698 | kaoyan_en/match（l73/l75/l79/l80） | 4 |
+| batch-r699 | kaoyan_en/match（l76/l78），**match 已清零** | 2 |
+| batch-r700 | kaoyan_en/retelling（l116/l117/l118/l119） | 4 |
+| batch-r701 | kaoyan_en/retelling（l120/l121/l122/l123） | 4 |
+| batch-r702 | kaoyan_en/retelling（l124/l125/l126/l127） | 4 |
+| batch-r703 | kaoyan_en/retelling（l128/l129/l130/l261） | 4 |
+| batch-r704 | kaoyan_en/retelling（l262/l263/l264/l265） | 4 |
+| batch-r705 | kaoyan_en/retelling（l296/l297/l298/l299/l300），**retelling 已清零** | 5 |
+| batch-r706 | kaoyan_en/summary（l146/l147/l148/l149） | 4 |
+| batch-r707 | kaoyan_en/summary（l150/l151/l152/l153） | 4 |
+| batch-r708 | kaoyan_en/summary（l154/l155/l156/l157） | 4 |
+| batch-r709 | kaoyan_en/summary（l158/l159/l160/l271） | 4 |
+| batch-r710 | kaoyan_en/summary（l272/l273/l274/l275） | 4 |
+| batch-r711 | kaoyan_en/summary（l286/l287/l288/l289/l290），**summary 已清零** | 5 |
+| batch-r712 | kaoyan_en/tf（l100/l246/l247/l248） | 4 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
