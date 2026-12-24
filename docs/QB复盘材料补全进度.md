@@ -299,8 +299,23 @@
 | batch-r938 | tem4/match 3 篇（l219-l221） | 3 |
 | batch-r939 | tem4/match 3 篇（l222-l224） | 3 |
 | batch-r940 | tem4/match 3 篇（l225/l61/l62） | 3 |
+| batch-r941 | tem4/match 3 篇（l63-l65） | 3 |
+| batch-r942 | tem4/match 3 篇（l66-l68） | 3 |
+| batch-r943 | tem4/match 3 篇（l69-l71） | 3 |
+| batch-r944 | tem4/match 3 篇（l72-l74） | 3 |
+| batch-r945 | tem4/match 3 篇（l75-l77） | 3 |
+| batch-r946 | tem4/match 3 篇（l78-l80，**match 已清零**） | 3 |
+| batch-r947 | tem4/single 3 篇（l196/l199/l200） | 3 |
+| batch-r948 | tem4/single 3 篇（l204/l236/l237） | 3 |
+| batch-r949 | tem4/single 3 篇（l242-l244） | 3 |
+| batch-r950 | tem4/single 3 篇（l245/l42/l43） | 3 |
+| batch-r951 | tem4/single 3 篇（l44/l45/l48） | 3 |
+| batch-r952 | tem4/single 3 篇（l49/l50/l54） | 3 |
+| batch-r953 | tem4/single 3 篇（l55/l57/l58） | 3 |
+| batch-r954 | tem4/single 3 篇（l59/l201/l46） | 3 |
+| batch-r955 | tem4/single 3 篇（l47/l205/l202） | 3 |
 
-> 本轮实测（r940 后）：AALTS 三字段齐全 2205、待补 3808、总 6013；ielts 已清零；tem4 的 sdialog/ldialog/tf/short/summary/dictation/retelling/translation 已清零，当前剩余 match 18、single 42；其后转 tem8/toefl/zhongkao_en 及中文档。
+> 本轮实测（r955 后）：AALTS 三字段齐全 2250、待补 3763、总 6013；ielts 已清零；tem4 的 sdialog/ldialog/tf/short/summary/dictation/retelling/translation/match 已清零，当前剩余 single 15；其后转 tem8/toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
