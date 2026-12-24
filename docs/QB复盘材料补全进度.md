@@ -92,7 +92,7 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段全空待补 5205 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 350、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 三字段齐全 **868** 篇，待补 **5145** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 290、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -102,6 +102,10 @@
 | batch-r653 | kaoyan_en/sdialog（l190–l193） | 12 |
 | batch-r654 | kaoyan_en/sdialog（l194/l195/l21/l22） | 12 |
 | batch-r655 | kaoyan_en/sdialog（l226/l227/l228/l229） | 12 |
+| batch-r656 | kaoyan_en/sdialog（l23/l230/l231/l232） | 12 |
+| batch-r657 | kaoyan_en/sdialog（l233/l234/l235/l24） | 12 |
+| batch-r658 | kaoyan_en/sdialog（l25/l26/l27/l28） | 12 |
+| batch-r659 | kaoyan_en/sdialog（l29/l30/l31/l32） | 12 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
