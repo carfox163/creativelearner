@@ -504,11 +504,14 @@ function parseOneBotEvents(events) {
 const TOPIC_CHAPTERS = [
   [/扫描|识别|灰度|拍照|拍照仪|分辨率|dpi/i, "scan"],
   [/题库|试题导入|导入题|excel|Excel/i, "tiku"],
-  [/命题|出题|组卷|审核|驳回/i, "mingti"],
+  // 「成绩录入 / 送审 / 录入教学班」是强特征词，必须排在「命题/审核」之前——
+  // 否则教务处这类含「审核」二字的通知会被误判进命题组卷章节。
+  [/期末成绩|成绩录入|录入成绩|录入教学班|送审|审核课程成绩|成绩汇总|成绩与归档|正考|补考/i, "chengji"],
+  [/OBE.*成绩|达成度|达成率|支撑矩阵/i, "obe"],
+  [/命题|出题|组卷|试卷审核|驳回试卷/i, "mingti"],
   [/答题卡|答题卡设计|卡号/i, "dtk"],
   [/评分标准|标答|标准答案/i, "biaozhun"],
   [/阅卷|改分|阅卷监控|异常卷/i, "yuejuan"],
-  [/成绩|归档|正考|补考/i, "chengji"],
   [/OBE|达成度|达成率|支撑/i, "obe"],
   [/权限|角色|负责人|管理员|看不到/i, "roles"],
   [/教学班|课程|考务|教务同步/i, "kaowu"]
@@ -933,8 +936,23 @@ export default async (req, context) => {
       if (!items.length) return json(200, { ok: true, created: 0, note: "AI 认为这批消息没有值得写入手册的增量" });
 
       const batchId = "b-" + Date.now().toString(36);
-      const rows = items.map((it) => Object.assign({}, it, { batch_id: batchId, status: "pending" }));
+      // 注意：via（ai / local）只放进表里的 via 列，不要混进其它字段。
+      // 这里显式挑出列，避免把模型返回的临时字段（source_indexes 等）写进库里。
+      const COLS = ["batch_id", "title", "chapter_ref", "chapter_title", "action",
+        "content_html", "summary", "source_msg_ids", "source_quote",
+        "quality_score", "quality_note", "conflict_flag", "conflict_note",
+        "via", "status", "created_at", "updated_at"];
+      const rows = items.map((it) => {
+        const row = { batch_id: batchId, status: "pending" };
+        for (const c of COLS) if (c in row) continue; else if (c in it) row[c] = it[c];
+        row.created_at = row.created_at || new Date().toISOString();
+        row.updated_at = row.updated_at || new Date().toISOString();
+        return row;
+      });
       const ins = await sb("qq_digests", { method: "POST", headers: { Prefer: "return=minimal" }, body: rows });
+      if (!ins.ok) {
+        return json(500, { ok: false, error: "候选落库失败：" + (ins.text || ins.status), hint: "请确认已执行 migration-20261224-qq-sync.sql（含 via 列）" });
+      }
       return json(200, {
         ok: true,
         created: rows.length,

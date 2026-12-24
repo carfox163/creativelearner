@@ -178,7 +178,8 @@ const mock = http.createServer(async (req, res) => {
 });
 
 // ───────────────────────────── 载入被测函数 ─────────────────────────────
-const PORT = 8891;
+// 端口可用环境变量覆盖，避免与本机其它服务（如本地 PostgREST 兼容层）冲突
+const PORT = Number(process.env.QQSYNC_TEST_PORT || 8891);
 process.env.SUPABASE_URL = "http://127.0.0.1:" + PORT;   // 与线上一致：裸地址，函数内部拼 /rest/v1
 process.env.SUPABASE_SECRET_KEY = "test-key";
 process.env.ADMIN_PASS = "admin-pw";

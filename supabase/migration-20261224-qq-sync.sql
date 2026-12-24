@@ -31,6 +31,13 @@ create table if not exists public.qq_messages (
 create index if not exists qq_messages_posted_at_idx on public.qq_messages (posted_at desc);
 create index if not exists qq_messages_source_idx   on public.qq_messages (source, posted_at desc);
 
+-- 补列（create table if not exists 不会给已存在的表加列，这里补齐）
+alter table public.qq_messages add column if not exists reply_to text not null default '';
+alter table public.qq_messages add column if not exists raw text not null default '';
+alter table public.qq_messages add column if not exists sender_name text not null default '';
+alter table public.qq_messages add column if not exists msg_type text not null default 'text';
+alter table public.qq_messages add column if not exists source text not null default 'manual';
+
 -- ---------- ② AI 消化出的增量候选 ----------
 create table if not exists public.qq_digests (
   id              bigint generated always as identity primary key,
@@ -47,6 +54,7 @@ create table if not exists public.qq_digests (
   quality_note    text not null default '',
   conflict_flag   boolean not null default false,  -- 与手册现有条款是否矛盾
   conflict_note   text not null default '',
+  via             text not null default 'ai',       -- ai（模型消化）| local（本地启发式降级）
   status          text not null default 'pending', -- pending | adopted | rejected | merged
   adopted_at      timestamptz,
   merged_at       timestamptz,
@@ -56,6 +64,17 @@ create table if not exists public.qq_digests (
 
 create index if not exists qq_digests_status_idx   on public.qq_digests (status, created_at desc);
 create index if not exists qq_digests_chapter_idx  on public.qq_digests (chapter_ref, status);
+
+-- 补列（create table if not exists 不会给已存在的表加列，这里补齐）
+alter table public.qq_digests add column if not exists via text not null default 'ai';
+alter table public.qq_digests add column if not exists chapter_title text not null default '';
+alter table public.qq_digests add column if not exists source_quote text not null default '';
+alter table public.qq_digests add column if not exists conflict_note text not null default '';
+alter table public.qq_digests add column if not exists quality_note text not null default '';
+alter table public.qq_digests add column if not exists adopted_at timestamptz;
+alter table public.qq_digests add column if not exists merged_at timestamptz;
+alter table public.qq_digests add column if not exists batch_id text not null default '';
+alter table public.qq_digests add column if not exists source_msg_ids text not null default '';
 
 -- ---------- ③ 增量同步水位 ----------
 -- 记录「哪些已采纳候选已经并进加密手册正文」。运行时注入只发水位之后的增量，
@@ -125,7 +144,7 @@ begin
     from (values ('batch_id'),('title'),('chapter_ref'),('chapter_title'),('action'),
                  ('content_html'),('summary'),('source_msg_ids'),('source_quote'),
                  ('quality_score'),('quality_note'),('conflict_flag'),('conflict_note'),
-                 ('status'),('adopted_at'),('merged_at'))
+                 ('via'),('status'),('adopted_at'),('merged_at'))
          as c(column_name)
    where not exists (
      select 1 from information_schema.columns col
