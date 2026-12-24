@@ -92,8 +92,8 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **1353** 篇，待补 **4660** 篇，分布：gaokao_en 190、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
-- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog、ldialog、short 已清零，single 进行中，剩 30 篇）。
+- 三字段齐全 **1408** 篇，待补 **4605** 篇，分布：gaokao_en 135、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- kaoyan_en 已全题型清零（386 篇）；当前推进 gaokao_en（sdialog、ldialog、short、single、dictation 已清零；剩余 match 30、retelling 25、summary 25、tf 30、translation 25）。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -198,6 +198,22 @@
 | batch-r748 | gaokao_en/single（l197/l198/l199/l200/l201） | 5 |
 | batch-r749 | gaokao_en/single（l196 长对话） | 1 |
 | batch-r750 | gaokao_en/single（l202/l203/l204/l238） | 4 |
+| batch-r751 | gaokao_en/single（l205/l237/l239） | 3 |
+| batch-r752 | gaokao_en/single（l236 长对话） | 1 |
+| batch-r753 | gaokao_en/single（l240/l242 长对话） | 2 |
+| batch-r754 | gaokao_en/single（l241/l243/l244/l245） | 4 |
+| batch-r755 | gaokao_en/single（l41 长对话） | 1 |
+| batch-r756 | gaokao_en/single（l42/l43/l44/l45/l46） | 5 |
+| batch-r757 | gaokao_en/single（l48 长对话） | 1 |
+| batch-r758 | gaokao_en/single（l47/l49/l50/l51/l52/l53） | 6 |
+| batch-r759 | gaokao_en/single（l57 长对话） | 1 |
+| batch-r760 | gaokao_en/single（l54/l55/l56/l58/l59/l60），**single 已清零** | 6 |
+| batch-r761 | gaokao_en/dictation（l101/l102/l105/l106/l107/l108） | 6 |
+| batch-r762 | gaokao_en/dictation（l103/l104 三段） | 2 |
+| batch-r763 | gaokao_en/dictation（l109/l111/l112/l113/l114/l115） | 6 |
+| batch-r764 | gaokao_en/dictation（l110 三段） | 1 |
+| batch-r765 | gaokao_en/dictation（l256/l257/l258/l259/l301/l302/l303/l304/l305） | 9 |
+| batch-r766 | gaokao_en/dictation（l260 五段），**dictation 已清零** | 1 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
