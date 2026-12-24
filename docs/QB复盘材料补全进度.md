@@ -234,8 +234,18 @@
 | batch-r865–r869 | ielts/retelling 20 篇（l116–l130/l261–l265，**retelling 已清零**） | 20 |
 | batch-r870–r873 | ielts/short 20 篇（l131–l145/l266–l270，**short 已清零**） | 20 |
 | batch-r874–r875 | ielts/summary 12 篇（l146–l157，剩 8 篇转下一轮） | 12 |
+| batch-r876 | ielts/summary 3 篇（l158/l159/l160） | 3 |
+| batch-r877 | ielts/summary 5 篇（l271–l275，**summary 已清零**） | 5 |
+| batch-r878 | ielts/translation 10 篇（l161–l170） | 10 |
+| batch-r879 | ielts/translation 10 篇（l171–l175/l276–l280，**translation 已清零**） | 10 |
+| batch-r880 | ielts/single 10 篇（l196–l205） | 10 |
+| batch-r881 | ielts/single 10 篇（l236–l245） | 10 |
+| batch-r882 | ielts/single 10 篇（l41–l50） | 10 |
+| batch-r883 | ielts/single 10 篇（l51–l60，**single 已清零；ielts 全题型清零**） | 10 |
+| batch-r884 | tem4/sdialog 10 篇（l186–l189） | 10 |
+| batch-r885 | tem4/sdialog 10 篇（l189–l192） | 10 |
 
-> 本轮实测（r875 后）：AALTS 三字段齐全 1835、待补 4178、总 6013；ielts 剩 summary 8、translation 20、single 40。
+> 本轮实测（r885 后）：AALTS 三字段齐全 1923、待补 4090、总 6013；ielts 已清零；当前推进 tem4/sdialog（剩 100 篇），其后 tem8/toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
