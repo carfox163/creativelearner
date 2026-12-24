@@ -36,7 +36,7 @@
 | batch-r024 | daxue_zh careful 8 篇（中文档首批，英文译文口径） | 8 |
 | **合计** | 阅读复盘材料 | **155 篇** |
 
-累计（2026-12-24 定时任务轮次，脚本实测）：阅读库 3651 篇中 **3486 篇已补**，**165 篇待补**。六档英文尾部与中文九档已由并发代理清零；cet4 matching、kaoyan_en careful 已清零，剩余集中在 kaoyan_en matching/banked/short/tf/conclude/summary。
+累计（2026-12-24 定时任务轮次，脚本实测）：阅读库 3651 篇中 **3541 篇已补**，**110 篇待补**。六档英文尾部与中文九档已由并发代理清零；cet4 matching、kaoyan_en careful/matching/banked 已清零，剩余集中在 kaoyan_en short/tf/conclude/summary。
 
 ### 定时任务批次
 - r509–r528：cet6 matching 20 篇（113/115/117/119/121/123/125/127/129/131/133/136/138/14/140/16/18/20/22/24）
@@ -49,7 +49,8 @@
 - r605–r610：kaoyan_en careful 18 篇（kaoyan_en-31…48）
 - r611–r617：kaoyan_en careful 21 篇（kaoyan_en-49…54、careful-1/2/3/4/5/6/7/8/9、real 真题卷），**careful 已清零**
 - r618–r621：kaoyan_en matching 12 篇（kaoyan_en-55/56/57/58/59、matching-1/10/11/12/13/14/15）
-- r622–r626：kaoyan_en matching 15 篇（matching-16/17/18/19/2/20/21/22/23/24/25/26/27/28/29），进行中
+- r622–r631：kaoyan_en matching 18 篇（matching-16…37），**matching 已清零**
+- r632–r637：kaoyan_en banked 31 篇（banked-11…50/8/9），**banked 已清零**，转入 short 档
 
 ## 缺口矩阵（剩余）
 
@@ -57,7 +58,7 @@
 |---|---|
 | cet6 | 已全部清零 |
 | cet4 | 已全部清零（matching 收尾 real-91） |
-| kaoyan_en | banked 40、conclude 25、matching 15、short 30、summary 25、tf 30（careful 已清零） |
+| kaoyan_en | conclude 25、short 30、summary 25、tf 30（careful/matching/banked 已清零） |
 | gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 已全部清零（各 230 篇） |
 | 中文类九档（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 已全部清零（各 150 篇） |
 
