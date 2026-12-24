@@ -81,3 +81,28 @@
 ## 中文档译文口径（2026-12-24 用户拍板）
 
 中文类档位（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh，共 1050 篇）的 `translation` 字段填**英文译文**（双语对照）。`vocab` 取中文词语，`meaning` 给中文释义，`analysis` 的 `sentence` 为中文原句、`translation` 给该句英文对应表达。首批样例见 batch-r024。
+
+---
+
+# AALTS 听力题库 · 复盘材料补全进度（2026-12-24 起）
+
+> 机制同阅读库：Agent 直写三字段（translation/vocab/analysis），dry 校验→写入→本地 commit，中途不 push。
+> 取数脚本：`/tmp/aalts_next.py`（三字段任一为空即待补；AARTS 用 `tools/qb_review_next.py`）。
+> 口径：英文档（cet4/cet6/gaokao_en/ielts/kaoyan_en/tem4/tem8/toefl/zhongkao_en）译文填中文；中文档（hsk3/4/5/6/7_9、mhk3/4）译文填英文。
+
+## 现状（脚本实测）
+- AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
+- 三字段全空待补 5205 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 350、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
+
+## 本轮批次
+| 批次 | 内容 | 篇数 |
+|---|---|---|
+| batch-r652 | kaoyan_en/sdialog（l186–l189） | 12 |
+| batch-r653 | kaoyan_en/sdialog（l190–l193） | 12 |
+| batch-r654 | kaoyan_en/sdialog（l194/l195/l21/l22） | 12 |
+
+## 遗留质量项（历史篇目，未回改，待确认）
+- cet6-l131、cet6-l146：analysis 句与原文逐字不符。
+- cet6-l178：3 条 analysis 的 translation 为空串，句子/结构被截断。
+- cet4-l209、l227、cet6-l198：归一撇号后可命中，为误报，非缺陷。
