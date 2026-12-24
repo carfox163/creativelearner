@@ -335,7 +335,13 @@
 | batch-r974 | tem8/short 8 篇（l131-l138） | 8 |
 | batch-r975 | tem8/summary 8 篇（l146-l153） | 8 |
 
-> 本轮实测（r975 后）：AALTS 三字段齐全 2401、待补 3612、总 6013；tem8/sdialog 已清零，当前推进 tem8/short、summary，其后转 toefl/zhongkao_en 及中文档。
+| batch-r976 | tem8/short 6 篇（l139-l144） | 6 |
+| batch-r977 | tem8/short 6 篇（l145/l266-l270） | 6 |
+| batch-r978 | tem8/summary 6 篇（l154-l159） | 6 |
+| batch-r979 | tem8/summary 6 篇（l160/l271-l275） | 6 |
+| batch-r980 | tem8/single 3 篇（l196/l197/l199） | 3 |
+
+> 本轮实测（r980 后）：AALTS 三字段齐全 2428、待补 3585、总 6013；tem8/short、summary 已清零，当前推进 tem8/single，其后转 ldialog/tf/match/dictation/retelling/translation 及 toefl/zhongkao_en、中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
