@@ -244,8 +244,13 @@
 | batch-r883 | ielts/single 10 篇（l51–l60，**single 已清零；ielts 全题型清零**） | 10 |
 | batch-r884 | tem4/sdialog 10 篇（l186–l189） | 10 |
 | batch-r885 | tem4/sdialog 10 篇（l189–l192） | 10 |
+| batch-r886 | tem4/sdialog 10 篇（l192–l195） | 10 |
+| batch-r887 | tem4/sdialog 10 篇（l21/l226/l227/l228） | 10 |
+| batch-r888 | tem4/sdialog 8 篇（l22 长对话/l228/l229） | 8 |
+| batch-r889 | tem4/sdialog 10 篇（l23/l230/l231/l232） | 10 |
+| batch-r890 | tem4/sdialog 10 篇（l232/l233/l234/l235） | 10 |
 
-> 本轮实测（r885 后）：AALTS 三字段齐全 1923、待补 4090、总 6013；ielts 已清零；当前推进 tem4/sdialog（剩 100 篇），其后 tem8/toefl/zhongkao_en 及中文档。
+> 本轮实测（r890 后）：AALTS 三字段齐全 1971、待补 4042、总 6013；ielts 已清零；当前推进 tem4/sdialog（剩 62 篇），其后 tem8/toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
