@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ad4e00">
+<title>金考帮 · 经验分享墙（免口令公开）</title>
+<style>
+  :root{
+    --bg:#fdf8f2; --card:#fff; --ink:#2b2118; --sub:#7a6a5c; --line:#f0e2d4;
+    --brand:#ad4e00; --brand-d:#8a3d00; --accent:#e8a33d; --good:#2e9e6b; --bad:#c0392b;
+    --shadow:0 2px 12px rgba(120,70,20,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:21px;font-weight:900;color:var(--brand-d)}
+  .lead{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:18px}
+  .lead p{font-size:14px;color:var(--sub)}
+  .lead b{color:var(--ink)}
+  .notice{background:#fff8ec;border:1px dashed var(--accent);border-radius:12px;padding:10px 14px;font-size:13px;color:#8a5a10;margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .tip{font-size:13px;color:var(--sub);margin-bottom:14px}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:110px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:600px){.row2{grid-template-columns:1fr}}
+  .actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+  .btn{border:none;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+  .btn-ghost{background:#f6efe8;color:var(--ink)}
+  .msg{margin-top:12px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)}
+  .msg.err{color:var(--bad)}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar input{flex:1 1 240px;width:auto}
+  .toolbar select{width:auto;min-width:130px}
+  .count{font-size:13px;color:var(--sub);margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .sc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:15px 16px;display:flex;flex-direction:column;gap:8px}
+  .sc .t{font-weight:800;font-size:15px;line-height:1.45}
+  .sc .m{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+  .sc .tag{background:#fdf0e0;color:var(--brand-d);border:1px solid #f5d9b8;border-radius:999px;padding:1px 9px;font-weight:700}
+  .sc .chap{font-size:12px;color:var(--brand-d);background:#fff6ec;border:1px solid #f3e0c8;border-radius:8px;padding:4px 8px}
+  .sc .chap a{color:var(--brand-d);text-decoration:none;font-weight:700}
+  .sc .c{font-size:14px;white-space:pre-wrap;word-break:break-word}
+  .sc .c.more{max-height:76px;overflow:hidden;mask-image:linear-gradient(180deg,#000 60%,transparent)}
+  .sc .more-btn{align-self:flex-start;background:none;border:none;color:var(--brand);font-size:13px;font-weight:700;cursor:pointer;padding:0}
+  .sc .foot{display:flex;gap:10px;align-items:center;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub)}
+  .vote{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--ink);font-family:inherit}
+  .vote:hover{border-color:var(--accent)}
+  .vote.done{background:#fdf0e0;border-color:var(--accent);color:var(--brand-d);font-weight:700}
+  .qscore{color:var(--accent);font-weight:700}
+  .adopted{font-size:12px;color:var(--good);font-weight:700}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:34px 0}
+  .foot{margin-top:30px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../index.html">← 返回主页</a>
+    <h1>💡 金考帮 · 经验分享墙</h1>
+  </div>
+
+  <section class="lead">
+    <p><b>这里是老师们的真实实战经验</b>——踩过的坑、验证过的操作路径、绕开系统限制的巧办法。<b>可以署名，也可以匿名。</b></p>
+    <p style="margin-top:6px">你分享的经验会被喂给「🤖 问 AI」，让它回答问题时优先引用同行的做法；被站长采纳后，会整理成金考帮手册的增量章节。</p>
+    <div class="notice">💡 本页<b>免口令公开</b>，方便随时查看和投稿；<b>深度操作手册</b>（26 个专题章节、585 条问题索引）仍需口令保护，不受影响。</div>
+  </section>
+
+  <section class="card">
+    <div class="tip">写清三件事最有用：① 在哪里操作；② 为什么会这样；③ 怎么规避 / 解决。</div>
+    <form id="shareForm">
+      <label for="title">经验标题 <span style="font-weight:400">（一句话概括）</span></label>
+      <input id="title" type="text" maxlength="60" placeholder="如：判重误判 → 把被判重的题拆成单独文件分批上传" autocomplete="off">
+      <div class="row2">
+        <div>
+          <label for="topic">所属环节</label>
+          <select id="topic"></select>
+        </div>
+        <div>
+          <label for="chapter">对应手册章节 <span style="font-weight:400">（选填，填了可一键跳回手册）</span></label>
+          <select id="chapter"></select>
+        </div>
+      </div>
+      <label for="content">经验内容 <span style="font-weight:400">（操作路径、前提条件、注意事项）</span></label>
+      <textarea id="content" maxlength="2000" placeholder="① 在哪里操作；&#10;② 为什么会这样；&#10;③ 怎么规避 / 解决。"></textarea>
+      <div class="row2">
+        <div>
+          <label for="name">署名 <span style="font-weight:400">（留空即匿名）</span></label>
+          <input id="name" type="text" maxlength="20" placeholder="选填" autocomplete="off">
+        </div>
+        <div>
+          <label for="contact">联系方式 <span style="font-weight:400">（选填）</span></label>
+          <input id="contact" type="text" maxlength="60" placeholder="选填" autocomplete="off">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" id="clearBtn">清空</button>
+        <button class="btn btn-primary" type="submit" id="submitBtn">发布分享</button>
+      </div>
+      <div class="msg" id="formMsg"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="搜索经验标题或内容（如：判重 / 分批上传 / 答题卡）" autocomplete="off">
+      <select id="filterTopic"><option value="">全部环节</option></select>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list" class="grid"><div class="empty">加载中…</div></div>
+  </section>
+
+  <div class="foot">CreativeLearner AI数字化语言研学空间 · 分享内容仅代表分享者个人实践，操作前请以自己环境的实测结果为准</div>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('shareForm'),
+      titleEl=document.getElementById('title'),
+      contentEl=document.getElementById('content'),
+      nameEl=document.getElementById('name'),
+      contactEl=document.getElementById('contact'),
+      topicEl=document.getElementById('topic'),
+      chapterEl=document.getElementById('chapter'),
+      filterTopic=document.getElementById('filterTopic'),
+      searchEl=document.getElementById('search'),
+      listEl=document.getElementById('list'),
+      countEl=document.getElementById('count'),
+      msgEl=document.getElementById('formMsg'),
+      submitBtn=document.getElementById('submitBtn'),
+      clearBtn=document.getElementById('clearBtn');
+
+  var TOPICS=['题库导入','命题审核','答题卡','阅卷','评分标准','扫描识别','成绩归档','OBE','系统权限','其他'];
+  var LOCAL_KEY='jb.shares.local';
+  var SHARES=[];
+  var VOTED={};
+
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function apiBase(){
+    if(/^https?:/.test(location.protocol))return location.origin+'/api/shares-public';
+    return 'https://creativelearner.dpdns.org/api/shares-public';
+  }
+  function fmtDate(s){
+    if(!s)return '';
+    var d=new Date(s); if(isNaN(d.getTime()))return '';
+    function p(n){return n<10?'0'+n:''+n}
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }
+  function readLocal(){try{var a=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function writeLocal(a){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(a.slice(0,60)))}catch(e){}}
+  function setMsg(t,cls){msgEl.textContent=t||'';msgEl.className=cls||''}
+
+  function cardHtml(s){
+    var who=(s.guest_name&&String(s.guest_name).trim())?esc(s.guest_name):'匿名老师';
+    var body=esc(s.content||'');
+    var long=body.length>150;
+    var chap='';
+    if(s.chapter_ref){
+      chap='<div class="chap">📎 对应手册章节：<a href="../jinbang/index.html#'+esc(s.chapter_ref)+'">'+esc(s.chapter_title||'手册')+'</a></div>';
+    }
+    var votes=Number(s.vote_up||0);
+    var voted=VOTED[s.id]?' done':'';
+    var score=Number(s.quality_score||0);
+    return '<div class="sc">'+
+      '<div class="t">'+esc(s.title||'')+'</div>'+
+      '<div class="m"><span class="tag">'+esc(s.topic||'其他')+'</span><span>'+who+'</span><span>'+fmtDate(s.created_at)+'</span>'+
+      (s.adopted?'<span class="adopted">✅ 已被采纳</span>':'')+'</div>'+
+      chap+
+      '<div class="c'+(long?' more':'')+'">'+body+'</div>'+
+      (long?'<button class="more-btn" type="button">展开全文 ▾</button>':'')+
+      '<div class="foot">'+
+        '<button class="vote'+voted+'" type="button" data-id="'+esc(String(s.id))+'">👍 有用 '+votes+'</button>'+
+        (score?'<span class="qscore">质量分 '+score+'/10</span>':'')+
+      '</div>'+
+    '</div>';
+  }
+  function filtered(){
+    var kw=(searchEl.value||'').toLowerCase().trim();
+    var tp=filterTopic.value||'';
+    return SHARES.filter(function(s){
+      if(tp&&(s.topic||'其他')!==tp)return false;
+      if(!kw)return true;
+      var hay=((s.title||'')+' '+(s.content||'')+' '+(s.guest_name||'')+' '+(s.topic||'')+' '+(s.chapter_title||'')).toLowerCase();
+      return hay.indexOf(kw)>=0;
+    });
+  }
+  function render(){
+    var rows=filtered();
+    if(!SHARES.length){listEl.innerHTML='<div class="empty">还没有人分享经验。<b>你可以是第一个</b> —— 写一条试试。</div>';}
+    else if(!rows.length){listEl.innerHTML='<div class="empty">没有匹配的经验，换个关键词试试。</div>';}
+    else{listEl.innerHTML=rows.map(cardHtml).join('');}
+    countEl.textContent=SHARES.length?('共 '+SHARES.length+' 条 · 当前显示 '+rows.length+' 条'):'';
+  }
+  listEl.addEventListener('click',function(e){
+    var b=e.target;
+    if(b&&b.classList&&b.classList.contains('more-btn')){
+      var c=b.parentNode.querySelector('.c');
+      if(c){c.classList.remove('more');b.textContent='收起 ▴';}
+      return;
+    }
+    if(b&&b.classList&&b.classList.contains('vote')){
+      var id=b.getAttribute('data-id');
+      if(!id||id.indexOf('local')===0){return;}
+      if(VOTED[id]){return;}
+      b.disabled=true;
+      fetch(apiBase()+'?action=vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:Number(id)})})
+        .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});})
+        .then(function(x){
+          if(!x.ok||!x.j||!x.j.ok)throw new Error((x.j&&x.j.error)||'投票失败');
+          VOTED[id]=true;
+          for(var i=0;i<SHARES.length;i++){if(String(SHARES[i].id)===String(id))SHARES[i].vote_up=Number(SHARES[i].vote_up||0)+1;}
+          render();
+        })
+        .catch(function(e){b.disabled=false;alert('投票失败：'+((e&&e.message)||e));});
+    }
+  });
+
+  function load(){
+    return fetch(apiBase(),{headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});})
+      .then(function(x){
+        if(!x.ok||!x.j||!Array.isArray(x.j.shares))throw new Error((x.j&&x.j.error)||'服务不可用');
+        SHARES.length=0; SHARES.push.apply(SHARES,x.j.shares);
+        if(Array.isArray(x.j.chapters)){
+          x.j.chapters.forEach(function(c){
+            var o=document.createElement('option');o.value=c.id;o.textContent=c.title;
+            chapterEl.appendChild(o);
+          });
+        }
+        render();
+      })
+      .catch(function(e){
+        SHARES.length=0; SHARES.push.apply(SHARES,readLocal());
+        render();
+        listEl.insertAdjacentHTML('afterbegin','<div class="empty" style="color:var(--bad)">分享服务暂不可用（'+esc(e.message||'未知错误')+'），当前仅显示本机暂存的内容；你提交的内容会先存在本机。</div>');
+      });
+  }
+
+  TOPICS.forEach(function(t){
+    var o1=document.createElement('option');o1.value=t;o1.textContent=t;topicEl.appendChild(o1);
+    var o2=document.createElement('option');o2.value=t;o2.textContent=t;filterTopic.appendChild(o2);
+  });
+  var noneOpt=document.createElement('option');noneOpt.value='';noneOpt.textContent='（不指定）';chapterEl.appendChild(noneOpt);
+
+  searchEl.addEventListener('input',render);
+  filterTopic.addEventListener('change',render);
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var title=(titleEl.value||'').trim(),
+        content=(contentEl.value||'').trim(),
+        name=(nameEl.value||'').trim(),
+        contact=(contactEl.value||'').trim(),
+        topic=topicEl.value||'其他',
+        chapter=chapterEl.value||'';
+    if(title.length<4){setMsg('标题太短了（至少 4 个字）','err');titleEl.focus();return;}
+    if(content.length<10){setMsg('经验内容太短了（至少 10 个字）','err');contentEl.focus();return;}
+    submitBtn.disabled=true; setMsg('正在发布…');
+    fetch(apiBase(),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({title:title,content:content,guest_name:name,contact:contact,topic:topic,chapter_ref:chapter})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});})
+      .then(function(x){
+        if(!x.ok||!x.j||!x.j.ok)throw new Error((x.j&&x.j.error)||'发布失败');
+        var s=x.j.share||{id:'s'+Date.now(),title:title,content:content,guest_name:name,topic:topic,chapter_ref:chapter,created_at:new Date().toISOString()};
+        SHARES.unshift(s); render();
+        titleEl.value='';contentEl.value='';contactEl.value='';
+        try{var loc=readLocal();loc.unshift(s);writeLocal(loc);}catch(e){}
+        setMsg((x.j.message||'发布成功')+' · 已置顶显示','ok');
+        setTimeout(function(){setMsg('');},7000);
+      })
+      .catch(function(e){
+        var msg=String((e&&e.message)||e);
+        var s={id:'local'+Date.now(),title:title,content:content,guest_name:name,topic:topic,chapter_ref:chapter,created_at:new Date().toISOString()};
+        try{var loc=readLocal();loc.unshift(s);writeLocal(loc);}catch(e2){}
+        SHARES.unshift(s); render();
+        setMsg('⚠️ '+msg+'（内容已暂存本机，可在服务恢复后重新发布）','err');
+      })
+      .then(function(){submitBtn.disabled=false;});
+  });
+  clearBtn.addEventListener('click',function(){
+    titleEl.value='';contentEl.value='';contactEl.value='';nameEl.value='';
+    setMsg('已清空','ok');setTimeout(function(){setMsg('');},2500);
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

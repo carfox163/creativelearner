@@ -92,10 +92,16 @@
   to = "/.netlify/functions/papers-admin"
   status = 200
 
-# 金考帮经验分享墙：公开端（读取已公开分享 / 提交新分享）
+# 金考帮经验分享墙：公开端（读取已公开分享 / 提交新分享 / 点赞 / 导出 Markdown）
 [[redirects]]
   from = "/api/shares-public"
   to = "/.netlify/functions/shares-public"
+  status = 200
+
+# 金考帮经验分享墙：管理员端（采纳闭环 / AI 消化 + 冲突检测 / 质量评分）
+[[redirects]]
+  from = "/api/shares-admin"
+  to = "/.netlify/functions/shares-admin"
   status = 200
 
 # 科研成果论文：在线投稿（登录投稿 / AI 初审 / 我的投稿）
