@@ -365,8 +365,11 @@
 | batch-r1003 | tem8/tf 8 篇（l253-l255/l81-l85） | 8 |
 | batch-r1004 | tem8/tf 8 篇（l86-l93） | 8 |
 | batch-r1005 | tem8/tf 6 篇（l94-l99） | 6 |
+| batch-r1006 | tem8/match 4 篇（l216-l219） | 4 |
+| batch-r1007 | tem8/match 4 篇（l220-l223） | 4 |
+| batch-r1008 | tem8/match 4 篇（l224/l225/l61/l62） | 4 |
 
-> 本轮实测（r1005 后）：AALTS 三字段齐全 2536、待补 3477、总 6013；tem8/ldialog 与 tf 已清零，剩 dictation 20、match 30、retelling 20、translation 20；其后转 toefl/zhongkao_en、中文档。
+> 本轮实测（r1008 后）：AALTS 三字段齐全 2548、待补 3465、总 6013；tem8/ldialog、tf 已清零，剩 match 18、dictation 20、retelling 20、translation 20；其后转 toefl/zhongkao_en、中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
