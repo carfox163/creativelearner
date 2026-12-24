@@ -249,8 +249,17 @@
 | batch-r888 | tem4/sdialog 8 篇（l22 长对话/l228/l229） | 8 |
 | batch-r889 | tem4/sdialog 10 篇（l23/l230/l231/l232） | 10 |
 | batch-r890 | tem4/sdialog 10 篇（l232/l233/l234/l235） | 10 |
+| batch-r891 | tem4/sdialog 10 篇（l235/l24/l25/l26） | 10 |
+| batch-r892 | tem4/sdialog 9 篇（l27/l28/l29） | 9 |
+| batch-r893 | tem4/sdialog 9 篇（l30/l31/l32） | 9 |
+| batch-r894 | tem4/sdialog 9 篇（l33/l34/l35） | 9 |
+| batch-r895 | tem4/sdialog 9 篇（l36/l37/l38） | 9 |
+| batch-r896 | tem4/sdialog 6 篇（l39/l40，**sdialog 已清零**） | 6 |
+| batch-r897 | tem4/ldialog 2 篇（l01/l02） | 2 |
+| batch-r898 | tem4/ldialog 2 篇（l03/l04） | 2 |
+| batch-r899 | tem4/ldialog 2 篇（l05/l06） | 2 |
 
-> 本轮实测（r890 后）：AALTS 三字段齐全 1971、待补 4042、总 6013；ielts 已清零；当前推进 tem4/sdialog（剩 62 篇），其后 tem8/toefl/zhongkao_en 及中文档。
+> 本轮实测（r899 后）：AALTS 三字段齐全 2029、待补 3984、总 6013；ielts 已清零；当前推进 tem4/ldialog（sdialog 已清零，剩 ldialog 及 tf/dictation/retelling/short/summary/translation/single/match），其后 tem8/toefl/zhongkao_en 及中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
