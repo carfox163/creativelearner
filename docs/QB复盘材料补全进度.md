@@ -357,8 +357,11 @@
 | batch-r995 | tem8/ldialog 4 篇（l09-l12） | 4 |
 | batch-r996 | tem8/ldialog 4 篇（l13-l16） | 4 |
 | batch-r997 | tem8/ldialog 4 篇（l17/l176-l178） | 4 |
+| batch-r998 | tem8/ldialog 4 篇（l179/l18/l180/l181） | 4 |
+| batch-r999 | tem8/ldialog 4 篇（l182-l185） | 4 |
+| batch-r1000 | tem8/ldialog 4 篇（l19/l20/l206/l207） | 4 |
 
-> 本轮实测（r997 后）：AALTS 三字段齐全 2486、待补 3527、总 6013；当前推进 tem8/ldialog（剩 20），其后转 tf/match/dictation/retelling/translation 及 toefl/zhongkao_en、中文档。
+> 本轮实测（r1000 后）：AALTS 三字段齐全 2498、待补 3515、总 6013；当前推进 tem8/ldialog（剩 8），其后转 tf/match/dictation/retelling/translation 及 toefl/zhongkao_en、中文档。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
