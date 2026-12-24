@@ -24,6 +24,12 @@
 
   "observability": { "enabled": true },
 
+  // 普通非密变量（Secret 仍在 Workers 控制台/`wrangler secret` 管理，不写进本文件）
+  "vars": {
+    "AI_PROVIDER": "siliconflow",
+    "SUPABASE_URL": "https://svjhgnjldbnxhzgarahn.supabase.co"
+  },
+
   // workers.dev 子域保留（自己调试用）；国内直连被墙，正式访问一律走自定义域名
   "workers_dev": true,
   "preview_urls": false
