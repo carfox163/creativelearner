@@ -92,7 +92,7 @@
 
 ## 现状（脚本实测）
 - AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
-- 三字段齐全 **932** 篇，待补 **5081** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 226、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 三字段齐全 **957** 篇，待补 **5056** 篇，分布：gaokao_en 385、hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 360、kaoyan_en 201、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
 - 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
 
 ## 本轮批次
@@ -118,6 +118,9 @@
 | batch-r669 | kaoyan_en/ldialog（l19/l20/l206/l207） | 4 |
 | batch-r670 | kaoyan_en/ldialog（l208/l209/l210/l211） | 4 |
 | batch-r671 | kaoyan_en/ldialog（l212/l213/l214/l215），**ldialog 已清零** | 4 |
+| batch-r672 | kaoyan_en/short（l131–l138） | 8 |
+| batch-r673 | kaoyan_en/short（l139–l145/l266） | 8 |
+| batch-r674 | kaoyan_en/short（l267/l268/l269/l270/l281–l285），**short 已清零** | 9 |
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
