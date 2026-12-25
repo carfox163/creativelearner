@@ -477,8 +477,17 @@
 | batch-r1115 | toefl/match 2 篇（l220/l221） | 2 |
 | batch-r1116 | toefl/match 2 篇（l222/l223） | 2 |
 | batch-r1117 | toefl/match 2 篇（l224/l225） | 2 |
+| batch-r1118–r1124 | toefl/match 14 篇（l61/l62 … l73/l74） | 14 |
+| batch-r1125 | toefl/match 3 篇（l75-l77） | 3 |
+| batch-r1126 | toefl/match 3 篇（l78-l80，**match 清零，toefl 档全题型清零**） | 3 |
+| batch-r1127–r1141 | zhongkao_en/sdialog 120 篇（l186-l195/l21-l40，**sdialog 清零**） | 120 |
+| batch-r1142–r1146 | zhongkao_en/tf 30 篇（l100/l246-l255/l81-l99，**tf 清零**） | 30 |
+| batch-r1147–r1149 | zhongkao_en/dictation 20 篇（l101-l115/l256-l260，**dictation 清零**） | 20 |
+| batch-r1150–r1152 | zhongkao_en/short 20 篇（l131-l145/l266-l270，**short 清零**） | 20 |
+| batch-r1153–r1155 | zhongkao_en/retelling 20 篇（l116-l130/l261-l265，**retelling 清零**） | 20 |
+| batch-r1156–r1157 | zhongkao_en/summary 16 篇（l146-l160/l271，剩 4 篇转下一轮） | 16 |
 
-> 本轮实测（r1117 后）：AALTS 三字段齐全 **2967**、待补 **3046**、总 6013。toefl 档剩余：match 20；其后 zhongkao_en 360 全题型，最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
+> 本轮实测（r1157 后）：AALTS 三字段齐全 **3213**、待补 **2800**、总 6013。zhongkao_en 剩余：ldialog 40、summary 4、translation 20、single 40、match 30；其后最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
