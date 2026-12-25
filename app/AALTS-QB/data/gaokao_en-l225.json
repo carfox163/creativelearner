@@ -24,9 +24,9 @@
           "type": "match",
           "q": "What is the purpose of the call?",
           "options": [
-            "Making a new appointment",
-            "Confirming an existing appointment",
             "Canceling an appointment",
+            "Confirming an existing appointment",
+            "Making a new appointment",
             "Discussing a medical bill"
           ],
           "ans": 1,
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What time is the appointment scheduled?",
           "options": [
-            "9:00 AM",
             "10:00 AM",
-            "11:00 AM",
-            "12:00 PM"
+            "12:00 PM",
+            "9:00 AM",
+            "11:00 AM"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The conversation confirms the appointment is at 10 AM.",
           "score": 1
         },
@@ -52,10 +52,10 @@
           "options": [
             "He has a medical emergency",
             "He needs a prescription refill",
-            "He hasn't been to the clinic for a while",
-            "He is following up on a previous issue"
+            "He is following up on a previous issue",
+            "He hasn't been to the clinic for a while"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "David mentions it's a routine check-up, indicating he hasn't been for a while.",
           "score": 1
         },
@@ -64,11 +64,11 @@
           "q": "What instruction does the receptionist give?",
           "options": [
             "Arrive 10 minutes late",
-            "No need to arrive early",
             "Arrive 15 minutes early",
+            "No need to arrive early",
             "Bring a referral letter"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The receptionist advises David to arrive 15 minutes early for his appointment.",
           "score": 1
         }

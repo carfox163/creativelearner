@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "What is the main reason for the call?",
           "options": [
-            "A problem with a flight ticket",
-            "A dispute over a hotel reservation",
             "An issue with a train ticket purchase",
-            "A complaint about a lost wallet"
+            "A problem with a flight ticket",
+            "A complaint about a lost wallet",
+            "A dispute over a hotel reservation"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "John calls to report a problem with his train ticket purchase, specifically that it was invalid at the station.",
           "score": 1
         },
@@ -39,11 +39,11 @@
           "q": "What was the problem with John's ticket?",
           "options": [
             "The ticket was lost",
-            "The ticket was stolen",
             "The ticket was invalid without a secondary boarding pass",
+            "The ticket was stolen",
             "The ticket had incorrect travel dates"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The representative explains that John needed a secondary boarding pass, which he didn't have, making the ticket invalid.",
           "score": 1
         },
@@ -64,10 +64,10 @@
           "type": "ldialog",
           "q": "How long will it take for the refund to be processed?",
           "options": [
-            "1-3 business days",
             "3-5 business days",
+            "14-21 business days",
             "7-10 business days",
-            "14-21 business days"
+            "1-3 business days"
           ],
           "ans": 2,
           "explain": "The representative mentions that the refund will take about 7-10 business days to reflect in John's account.",

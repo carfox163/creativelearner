@@ -24,12 +24,12 @@
           "type": "match",
           "q": "What time is the appointment?",
           "options": [
-            "1:00 PM",
-            "2:00 PM",
             "3:00 PM",
-            "4:00 PM"
+            "4:00 PM",
+            "1:00 PM",
+            "2:00 PM"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "The appointment is scheduled for 2:00 PM.",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "Where is the clinic located?",
           "options": [
-            "123 Health Street",
             "Main Bus Station",
-            "Next to the supermarket",
-            "City Center"
+            "123 Health Street",
+            "City Center",
+            "Next to the supermarket"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "The clinic is located at 123 Health Street.",
           "score": 1
         },
@@ -52,8 +52,8 @@
           "options": [
             "Bus Station",
             "Parking Lot",
-            "Supermarket",
-            "Hospital"
+            "Hospital",
+            "Supermarket"
           ],
           "ans": 0,
           "explain": "The nearest landmark is the main bus station, which is a five-minute walk from the clinic.",
@@ -63,12 +63,12 @@
           "type": "match",
           "q": "What time does the call end?",
           "options": [
-            "1:00 PM",
-            "2:00 PM",
             "2:05 PM",
-            "5:00 PM"
+            "5:00 PM",
+            "2:00 PM",
+            "1:00 PM"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "The call ends at 2:05 PM when the caller and the receptionist say goodbye.",
           "score": 1
         },
@@ -77,9 +77,9 @@
           "q": "What is the entrance to the parking lot?",
           "options": [
             "Next to the main entrance",
-            "Behind the building",
+            "Next to the bus station",
             "Above the clinic",
-            "Next to the bus station"
+            "Behind the building"
           ],
           "ans": 0,
           "explain": "The entrance to the parking lot is right next to the main entrance of the building.",

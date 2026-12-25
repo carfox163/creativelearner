@@ -25,8 +25,8 @@
           "options": [
             "Passenger A",
             "Passenger B",
-            "Passenger C",
-            "Passenger D"
+            "Passenger D",
+            "Passenger C"
           ],
           "ans": 1,
           "explain": "乘客B正在办理前往巴黎的航班LH123的登机手续。",
@@ -36,52 +36,52 @@
           "type": "match",
           "q": "What does Passenger A need to declare at check-in?",
           "options": [
+            "Laptop",
             "Liquids",
             "Books",
-            "Laptop",
             "Nothing"
           ],
-          "ans": 0,
-          "explain": "乘客A需要申报液体物品，因为国际航班需要检查限制物品。",
+          "ans": 1,
+          "explain": "乘客B需要申报液体物品，因为国际航班需要检查限制物品。",
           "score": 1
         },
         {
           "type": "match",
           "q": "Which flight does Passenger C have?",
           "options": [
-            "BA456",
             "LH123",
             "EK345",
-            "None of the above"
+            "None of the above",
+            "BA456"
           ],
-          "ans": 2,
-          "explain": "乘客C的航班是EK345前往迪拜。",
+          "ans": 1,
+          "explain": "乘客B的航班是EK345前往迪拜。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the boarding time for Passenger B?",
           "options": [
+            "11:30 AM",
             "10:30 AM",
-            "11:00 AM",
             "10:00 AM",
-            "11:30 AM"
+            "11:00 AM"
           ],
-          "ans": 0,
-          "explain": "乘客B的登机时间是上午10:30。",
+          "ans": 1,
+          "explain": "乘客D的登机时间是上午10:30。",
           "score": 1
         },
         {
           "type": "match",
           "q": "Does Passenger D need to go through security again?",
           "options": [
-            "Yes",
             "No",
-            "Maybe",
-            "Depends"
+            "Depends",
+            "Yes",
+            "Maybe"
           ],
-          "ans": 1,
-          "explain": "乘客D不需要再次通过安检，因为他在到达机场时已经通过了。",
+          "ans": 0,
+          "explain": "乘客B不需要再次通过安检，因为他在到达机场时已经通过了。",
           "score": 1
         }
       ],
