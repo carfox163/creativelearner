@@ -697,8 +697,24 @@
 | batch-r1401 | hsk5/dictation 6 篇（l126/l127/l128/l129/l130/l131） | 6 |
 | batch-r1402 | hsk5/dictation 6 篇（l132/l133/l134/l256/l257/l258） | 6 |
 | batch-r1403 | hsk5/dictation 7 篇（l259/l260/l301/l302/l303/l304/l305） | 7 |
+| batch-r1404 | hsk5/summary 6 篇（l04/l163/l164/l165/l166/l167） | 6 |
+| batch-r1405 | hsk5/summary 6 篇（l168/l169/l170/l171/l172/l173） | 6 |
+| batch-r1406 | hsk5/summary 6 篇（l174/l175/l176/l271/l272/l273） | 6 |
+| batch-r1407 | hsk5/summary 7 篇（l274/l275/l286/l287/l288/l289/l290） | 7 |
+| batch-r1408 | hsk5/translation 6 篇（l05/l177/l178/l179/l180/l181） | 6 |
+| batch-r1409 | hsk5/translation 6 篇（l182/l183/l184/l185/l186/l187） | 6 |
+| batch-r1410 | hsk5/translation 7 篇（l188/l189/l190/l276/l277/l278/l279） | 7 |
+| batch-r1411 | hsk5/translation 6 篇（l280/l291/l292/l293/l294/l295） | 6 |
+| batch-r1412 | hsk5/retelling 6 篇（l06/l135/l136/l137/l138/l139） | 6 |
+| batch-r1413 | hsk5/retelling 7 篇（l140/l141/l142/l143/l144/l145/l146） | 7 |
+| batch-r1414 | hsk5/retelling 6 篇（l147/l148/l261/l262/l263/l264） | 6 |
+| batch-r1415 | hsk5/retelling 6 篇（l265/l296/l297/l298/l299/l300） | 6 |
+| batch-r1416 | hsk5/short 6 篇（l07/l149/l150/l151/l152/l153） | 6 |
+| batch-r1417 | hsk5/short 7 篇（l154/l155/l156/l157/l158/l159/l160） | 7 |
+| batch-r1418 | hsk5/short 6 篇（l161/l162/l266/l267/l268/l269） | 6 |
+| batch-r1419 | hsk5/short 6 篇（l270/l281/l282/l283/l284/l285） | 6 |
 
-> 本轮实测（r1403 后）：AALTS 三字段齐全 **4431**、待补 **1582**、总 6013；**hsk4 整档已清零**。hsk5 已补 241、待补 100（sdialog/single/ldialog/tf/match/dictation 已清零；r1385–r1403 自检 0 问题）；其后待补 hsk6 389、hsk7_9 366、mhk4 365、mhk3 362（中文档填英文译文）；句不匹配均为 cet4 历史遗留（撇号归一误报/旧篇目），不在本轮范围。待补数以脚本实测为准。
+> 本轮实测（r1419 后）：AALTS 三字段齐全 **4531**、待补 **1482**、总 6013；**hsk5 整档 391 篇已清零**（r1385–r1419 自检 0 问题）。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；其后待补 hsk6 389、hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）；句不匹配均为 cet4 历史遗留（撇号归一误报/旧篇目），不在本轮范围。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
