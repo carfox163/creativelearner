@@ -494,8 +494,9 @@
 | batch-r1175–r1178 | zhongkao_en/ldialog 8 篇（l01-l08，剩 32 篇） | 8 |
 | batch-r1179–r1182 | zhongkao_en/ldialog 8 篇（l09-l16，剩 24 篇） | 8 |
 | batch-r1183–r1186 | zhongkao_en/ldialog 8 篇（l17-l18/l176-l181，剩 16 篇） | 8 |
+| batch-r1187–r1189 | zhongkao_en/ldialog 6 篇（l182-l185/l19-l20，剩 10 篇） | 6 |
 
-> 本轮实测（r1186 后）：AALTS 三字段齐全 **3301**、待补 **2712**、总 6013。zhongkao_en 剩余：ldialog 16、match 30；其后最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
+> 本轮实测（r1189 后）：AALTS 三字段齐全 **3307**、待补 **2706**、总 6013。zhongkao_en 剩余：ldialog 10、match 30；其后最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
