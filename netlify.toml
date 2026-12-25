@@ -38,6 +38,13 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# 金考帮加密手册：固定路径频繁升级，不能被 /assets/* 的 30 天强缓存拦截；
+# 单独缩短为 5 分钟，并允许 1 天 stale-while-revalidate 兜底（workbuddy v1.8.2 优化）
+[[headers]]
+  for = "/assets/jinbang-help.enc"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+
 # HTML 不缓存，保证改版即时生效
 [[headers]]
   for = "/*.html"
