@@ -433,8 +433,25 @@
 | batch-r1071 | toefl/ldialog 2 篇（l209/l211） | 2 |
 | batch-r1072 | toefl/ldialog 2 篇（l212/l215） | 2 |
 | batch-r1073 | toefl/ldialog 2 篇（l213-l214，**ldialog 已清零**） | 2 |
+| batch-r1074 | toefl/tf 3 篇（l100/l246/l249） | 3 |
+| batch-r1075 | toefl/tf 3 篇（l247/l248/l250） | 3 |
+| batch-r1076 | toefl/tf 6 篇（l251-l255/l81） | 6 |
+| batch-r1077 | toefl/tf 4 篇（l82-l85） | 4 |
+| batch-r1078 | toefl/tf 4 篇（l86-l89） | 4 |
+| batch-r1079 | toefl/tf 6 篇（l90-l95，**tf 已清零**） | 6 |
+| batch-r1080 | toefl/dictation 6 篇（l101-l106） | 6 |
+| batch-r1081 | toefl/dictation 7 篇（l107-l113） | 7 |
+| batch-r1082 | toefl/dictation 7 篇（l114/l115/l256-l260，**dictation 已清零**） | 7 |
+| batch-r1083 | toefl/retelling 3 篇（l116-l118） | 3 |
+| batch-r1084 | toefl/retelling 3 篇（l119-l121，**retelling 已清零**） | 3 |
+| batch-r1085 | toefl/short 6 篇（l131-l136） | 6 |
+| batch-r1086 | toefl/short 6 篇（l137-l142） | 6 |
+| batch-r1087 | toefl/short 4 篇（l143-l145/l266） | 4 |
+| batch-r1088 | toefl/short 4 篇（l267-l270，**short 已清零**） | 4 |
+| batch-r1089 | toefl/summary 6 篇（l146-l151） | 6 |
+| batch-r1090 | toefl/summary 6 篇（l152-l157） | 6 |
 
-> 本轮实测（r1073 后）：AALTS 三字段齐全 **2786**、待补 **3227**、总 6013；**tem8 全题型清零**；toefl 档 **sdialog、ldialog 已清零**，剩余 tf 30、dictation 20、retelling 20、short 20、summary 20、translation 20、single 41、match 30；其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
+> 本轮实测（r1090 后）：AALTS 三字段齐全 **2870**、待补 **3143**、总 6013；**tem8 全题型清零**；toefl 档 **sdialog、ldialog、tf、dictation、retelling、short 已清零**，剩余 summary 14、translation 20、single 41、match 30；其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
