@@ -898,10 +898,11 @@
 - **未纳入（另案）**：**1271** 道四选一选项仅 A-D 字母占位、真实选项文本缺失，未参与打乱；需另案从源文/解析补选项后再纳入均衡。banked/matching 备选词后段（编号13–16）空位问题另案。
 - **提交状态**：均衡写盘与脚本/台账共 6 个本地 commit，**未 push、未触发 Cloudflare/Netlify 构建**；按约定攒批，待用户统一构建前一次性推送 main。
 
-### 占位题选项补全进展（2026-12-25，ph-001~006）
+### 占位题选项补全进展（2026-12-25，ph-001~018）
 
 - **范围**：AALTS 听力库四选一选项仅 A-D 字母占位、真实文本缺失的题；AARTS 阅读库占位 0。
-- **已闭环**：cet4 49 题、cet6 90 题，合计 **139 题**；落盘后复核：选项重复 0、空选项 0、ans 越界 0、占位残留 1132。
+- **已闭环**：cet4 49、cet6 90、gaokao_en 154（本档清零）、kaoyan_en 首批 47，合计 **340 题**；落盘后复核：选项重复 0、空选项 0、四选一 ans 越界 0、坏 JSON 0、占位残留 **931**。
 - **口径**：正确项据解析/源文提炼，干扰项取源文其他细节或同类近义项；英文档选项英文，中文档（hsk/mhk）待办按中文；源文/解析瑕疵如实保留，不改题干与解析。
 - **落盘脚本** `tools/fill_placeholder_options.py`；批次包 `tools/placeholder_batches/ph-*.json`；校验：4 选项非空、无重复、ans 合法且与原值一致。
-- **剩余待办（1132 题）**：gaokao_en 154、kaoyan_en 174、tem4 172、tem8 156、zhongkao_en 118、ielts 87、toefl 76、mhk3 60、mhk4 48、hsk6 21、hsk7_9 17、hsk4 17、hsk3 16、hsk5 16、mhk4 48 等；补全后再统一跑 `shuffle_qb_options.py` 均衡。
+- **剩余待办（931 题）**：kaoyan_en 127、tem4 172、tem8 156、zhongkao_en 118、ielts 87、toefl 76、mhk3 60、mhk4 48、hsk6 21、hsk4 17、hsk7_9 17、hsk3 16、hsk5 16；补全后再统一跑 `shuffle_qb_options.py` 把新选项纳入均衡。
+- **提交纪律**：批次本地 commit 攒批，本轮未 push、未触发 Cloudflare/Netlify 构建；全部占位补完后一次性推 main。
