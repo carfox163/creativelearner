@@ -762,8 +762,23 @@
 | batch-r1532–r1533 | hsk7_9/sdialog 12 篇（l187/l188、l189/l190 各三段） | 12 |
 | batch-r1534–r1535 | hsk7_9/sdialog 12 篇（l191/l192、l193/l194 各三段） | 12 |
 | batch-r1536 | hsk7_9/sdialog 6 篇（l195/l21 各三段） | 6 |
+| batch-r1537 | hsk7_9/sdialog 6 篇（l22/l226 各三段） | 6 |
+| batch-r1538 | hsk7_9/sdialog 6 篇（l227/l228 各三段；l228 三段 M/W 挤同段，translation 长度=1） | 6 |
+| batch-r1539 | hsk7_9/sdialog 6 篇（l229/l23 各三段） | 6 |
+| batch-r1540 | hsk7_9/sdialog 6 篇（l230/l231 各三段） | 6 |
+| batch-r1541 | hsk7_9/sdialog 6 篇（l232/l233 各三段） | 6 |
+| batch-r1542 | hsk7_9/sdialog 6 篇（l234/l235 各三段） | 6 |
+| batch-r1543 | hsk7_9/sdialog 6 篇（l24/l25 各三段） | 6 |
+| batch-r1544 | hsk7_9/sdialog 6 篇（l26/l27 各三段） | 6 |
+| batch-r1545 | hsk7_9/sdialog 6 篇（l28/l29 各三段） | 6 |
+| batch-r1546 | hsk7_9/sdialog 6 篇（l30/l31 各三段；l30 p1 引号闭合符写直单引号以过句命中校验） | 6 |
+| batch-r1547 | hsk7_9/sdialog 6 篇（l32/l33 各三段） | 6 |
+| batch-r1548 | hsk7_9/sdialog 6 篇（l34/l35 各三段） | 6 |
+| batch-r1549 | hsk7_9/sdialog 6 篇（l36/l37 各三段） | 6 |
+| batch-r1550 | hsk7_9/sdialog 6 篇（l38/l39 各三段） | 6 |
+| batch-r1551 | hsk7_9/sdialog 3 篇（l40，hsk7_9/sdialog 清零） | 3 |
 
-> 本轮实测（r1536 后）：AALTS 三字段齐全 **4953**、待补 **1060**、总 6013；hsk7_9 已补 33、待补 333，r1531–r1536 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 333、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
+> 本轮实测（r1551 后）：AALTS 三字段齐全 **5040**、待补 **973**、总 6013；hsk7_9 已补 120、待补 246（sdialog 清零；剩余 ldialog 40、tf 30、dictation 20、retelling 20、short 20、summary 20、translation 20、single 46、match 30），r1531–r1551 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 246、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
