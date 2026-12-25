@@ -1054,3 +1054,12 @@
   - zhongkao_en 另 **2 条原文依据不足保留占位**（`zhongkao_en-l131` q0 工作日闭馆时间、`zhongkao_en-l135` q1 对话地点），不编造答案。
 - **剩余主观占位 1321 条**：short **724**、summary **313**、retelling **284**；后续按 ielts→kaoyan_en→tem4→tem8→toefl→gaokao_en→中文档 顺序分批生成、逐条对照校验。
 - **校验**：双库 `validate-qb.js` 退出 **0**；批次均本地 commit 后推送 main，**未触发 Cloudflare/Netlify 构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第三批 short 英文档，已推送 main、未构建）
+
+> 口径不变：答案语言随题目；short 给要点完整句；原文依据不足或低置信的题保留占位、不编造；合法数字答案（年份/价格/线路号）保留原值。
+
+- **short 简答本轮回填 218 条**：kaoyan_en **50**、tem4 **53**、tem8 **56**、toefl **59**；批次清单 `tools/question_batches/short_kaoyan.json`、`short_tem4.json`、`short_tem8.json`、`short_toefl.json`。
+- **保留占位（低置信，未编造）**：kaoyan_en 1 条（`kaoyan_en-l141` q2 雪豹濒危原因，原文未说明）、tem4 1 条（`tem4-l141` q2 图书馆拥挤原因）、tem8 1 条（`tem8-l131` q2 对话地点，原文未交代）、toefl 1 条（`toefl-l269` q2 Mr. Harrison 身份，上下文暗示未明确）；另 kaoyan_en 2 条真实价格（`l134` q1/q2，35/50）保留原值。
+- **剩余主观占位 1055 条**：short **458**、summary **313**、retelling **284**；short 剩余档位 gaokao_en 67、hsk3 54、hsk4 69、hsk5 51、hsk6 51、hsk7_9 49、mhk3 54、mhk4 51，及 ielts/zhongkao_en/kaoyan_en/tem4/tem8 各少量残留。
+- **校验**：双库 `validate-qb.js` 退出 **0**；本轮各批次本地 commit 后一次性 `git push origin main`，**未触发任何 Cloudflare/Netlify 构建**。
