@@ -1111,3 +1111,12 @@
 - **恢复被误清主观答案 204 条 / 169 卷**（全部 `options` 为空的纯主观题）：short **52**、summary **117**、retelling **35**；分档 cet4 20、cet6 15、gaokao_en 48、hsk3 25、hsk4 26、hsk5 19、mhk4 51；明细 `tools/question_batches/restore_subjective.json`。dictation 361、translation 360 未受影响。
 - **遗留观察（非合并引入，远端原状）**：`cet6-l72 p0q2`、`zhongkao_en-l14 p0q2` 选项含 `None/None.`，系数量题的"零个"语义干扰项，非"以上都不对"兜底项，暂保留；另 250 条 banked 题干损坏题仍在 `banked_residual.json` 另案。
 - **校验**：双库 `validate-qb.js` 退出 **0**；合并后本地 commit，**未推送 main、未触发任何 Cloudflare/Netlify 构建**。
+
+### summary 范文续跑（2026-12-26，hsk6 / hsk7_9 / ielts / kaoyan_en / mhk3 / mhk4 共 116 条，本地 commit、未推送）
+
+> 口径不变：答案语言随题目（英文档英文、中文档中文）；summary 给 60–80 词参考范文、覆盖 explain 要点；低置信/依据不足保留占位不编造。
+
+- **本批回填 summary 116 条**：hsk6 **18**、hsk7_9 **19**、ielts **19**、kaoyan_en **20**、mhk3 **20**、mhk4 **20**；批次清单 `summary_hsk6.json`、`summary_hsk7_9.json`、`summary_ielts.json`、`summary_kaoyan_en.json`、`summary_mhk3.json`、`summary_mhk4.json`。
+- **剩余主观占位 367 条**：summary **80**（tem4 20、tem8 20、toefl 20、zhongkao_en 20）、retelling **249**、short **18**（低置信/合法数字保留项，不再回填）。
+- **下一轮断点**：summary tem4 起，按 summary→retelling 逐档推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
+- **校验**：双库 `validate-qb.js` 退出 **0**。
