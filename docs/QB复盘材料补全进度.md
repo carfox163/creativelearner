@@ -904,5 +904,5 @@
 - **已闭环**：cet4 49、cet6 90、gaokao_en 154（清零）、kaoyan_en 174（清零）、tem4 172（清零）、tem8 156（清零）、zhongkao_en 106（清零）、ielts 69（清零）、toefl 76（清零）、mhk3 60（清零）、mhk4 48（清零）、hsk6 21（清零）、hsk4 17（清零）、hsk7_9 17（清零）、hsk3 16（清零）、hsk5 16（清零），合计 **1271 题**；英文档占位已全部清零；落盘后复核：四选一 13010 题，选项重复 0、空选项 0、四选一 ans 越界 0、坏 JSON 0、占位残留 **0**（全部闭环）。
 - **口径**：正确项据解析/源文提炼，干扰项取源文其他细节或同类近义项；英文档选项英文，中文档（hsk/mhk）待办按中文；源文/解析瑕疵如实保留，不改题干与解析。
 - **落盘脚本** `tools/fill_placeholder_options.py`；批次包 `tools/placeholder_batches/ph-*.json`；校验：4 选项非空、无重复、ans 合法且与原值一致。
-- **剩余待办**：占位题 1271 题已全部清零，且新补题已用 `tools/balance_new_placeholder.py` 单独纳入答案位置均衡（仅打乱批次包内题，不二次置换已均衡题；内置正确项文本/选项集合/无重复保真校验）。写盘后全量复核：AALTS 8955 题 A24/B25/C25/D24、AARTS 4055 题 A24/B24/C25/D24，占位 0、空选项 0、重复 0、ans 越界 0、坏 JSON 0。
+- **剩余待办**：占位题 1271 题已全部清零，且新补题已用 `tools/balance_new_placeholder.py` 单独纳入答案位置均衡（仅打乱批次包内题，不二次置换已均衡题；内置正确项文本/选项集合/无重复保真校验）；另用 `tools/fill_quiz_type.py` 补齐 1271 道新补题缺失的 quiz.type（继承 passage.type，合法类型校验，已有类型题不动）。写盘后全量复核：AALTS 8955 题 A24/B25/C25/D24、AARTS 4055 题 A24/B24/C25/D24，占位 0、空选项 0、重复 0、ans 越界 0、type 缺失 0、坏 JSON 0。
 - **提交纪律**：批次本地 commit 攒批，本轮未 push、未触发 Cloudflare/Netlify 构建；全部占位补完后一次性推 main。
