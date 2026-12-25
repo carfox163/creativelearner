@@ -782,9 +782,9 @@
 | batch-r1572–r1583 | hsk7_9/single 46 篇（l41–l60、l196–l205、l236–l245、l281，含多段文件；single 清零） | 46 |
 | batch-r1584–r1588 | hsk7_9/short 20 篇（l131–l145、l266–l270，short 清零） | 20 |
 | batch-r1589–r1593 | hsk7_9/dictation 20 篇（l101–l115、l256–l260，dictation 清零） | 20 |
-| batch-r1594–r1606 | hsk7_9/retelling 20 篇、tf 30 篇、summary 20 篇（l116–l130、l261–l265、l81–l100、l246–l255、l146–l160、l271–l275；retelling、tf、summary 清零） | 70 |
+| batch-r1594–r1609 | hsk7_9/retelling 20、tf 30、summary 20、translation 20（l116–l130、l261–l265、l81–l100、l246–l255、l146–l160、l271–l275、l161–l175、l276–l280；retelling、tf、summary、translation 清零） | 90 |
 
-> 本轮实测（r1606 后）：AALTS 三字段齐全 **5236**、待补 **777**、总 6013；hsk7_9 已补 308、待补 50（sdialog、ldialog、single、short、dictation、retelling、tf、summary 清零；剩余 translation 20、match 30），r1531–r1606 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 50、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
+> 本轮实测（r1609 后）：AALTS 三字段齐全 **5256**、待补 **757**、总 6013；hsk7_9 已补 328、待补 30（sdialog、ldialog、single、short、dictation、retelling、tf、summary、translation 清零；仅剩 match 30），r1531–r1609 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 30、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
