@@ -758,8 +758,12 @@
 | batch-r1526–r1527 | hsk6/translation 6 篇（l173/l174/l175、l276/l277/l278） | 6 |
 | batch-r1528 | hsk6/translation 3 篇（l279/l280/l291） | 3 |
 | batch-r1529–r1530 | hsk6/translation 4 篇（l292/l293/l294/l295，hsk6 闭环） | 4 |
+| batch-r1531 | hsk7_9/sdialog 3 篇（l186 p0/p1/p2） | 3 |
+| batch-r1532–r1533 | hsk7_9/sdialog 12 篇（l187/l188、l189/l190 各三段） | 12 |
+| batch-r1534–r1535 | hsk7_9/sdialog 12 篇（l191/l192、l193/l194 各三段） | 12 |
+| batch-r1536 | hsk7_9/sdialog 6 篇（l195/l21 各三段） | 6 |
 
-> 本轮实测（r1530 后）：AALTS 三字段齐全 **4920**、待补 **1093**、总 6013；**hsk6 389/389 已闭环**，r1451–r1530 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 366、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
+> 本轮实测（r1536 后）：AALTS 三字段齐全 **4953**、待补 **1060**、总 6013；hsk7_9 已补 33、待补 333，r1531–r1536 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 333、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
