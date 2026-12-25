@@ -450,8 +450,20 @@
 | batch-r1088 | toefl/short 4 篇（l267-l270，**short 已清零**） | 4 |
 | batch-r1089 | toefl/summary 6 篇（l146-l151） | 6 |
 | batch-r1090 | toefl/summary 6 篇（l152-l157） | 6 |
+| batch-r1091 | toefl/summary 4 篇（l158/l159/l160/l271） | 4 |
+| batch-r1092 | toefl/summary 4 篇（l272-l275，**summary 已清零**） | 4 |
+| batch-r1093 | toefl/translation 6 篇（l161-l166） | 6 |
+| batch-r1094 | toefl/translation 6 篇（l167-l172） | 6 |
+| batch-r1095 | toefl/translation 4 篇（l173-l175/l276） | 4 |
+| batch-r1096 | toefl/translation 4 篇（l277/l278/l279/l280，**translation 已清零**） | 4 |
+| batch-r1097 | toefl/single 3 篇（l196 双篇/l197） | 3 |
+| batch-r1098 | toefl/retelling 7 篇（l122-l128） | 7 |
+| batch-r1099 | toefl/retelling 7 篇（l129/l130/l261-l265，**retelling 清零**） | 7 |
+| batch-r1100 | toefl/tf 4 篇（l96-l99，**tf 清零**） | 4 |
+| batch-r1101 | toefl/single 3 篇（l198-l200） | 3 |
+| batch-r1102 | toefl/single 3 篇（l201-l203） | 3 |
 
-> 本轮实测（r1090 后）：AALTS 三字段齐全 **2870**、待补 **3143**、总 6013；**tem8 全题型清零**；toefl 档 **sdialog、ldialog、tf、dictation、retelling、short 已清零**，剩余 summary 14、translation 20、single 41、match 30；其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
+> 本轮实测（r1102 后）：AALTS 三字段齐全 **2925**、待补 **3088**、总 6013。toefl 档剩余：single 32、match 30；其后 zhongkao_en 360 全题型，最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
