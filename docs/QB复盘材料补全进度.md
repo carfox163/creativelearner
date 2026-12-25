@@ -398,8 +398,43 @@
 | batch-r1036 | toefl/sdialog 6 篇（l21-l22） | 6 |
 | batch-r1037 | toefl/sdialog 6 篇（l226-l227） | 6 |
 | batch-r1038 | toefl/sdialog 6 篇（l228-l229） | 6 |
+| batch-r1039 | toefl/sdialog 6 篇（l23/l230） | 6 |
+| batch-r1040 | toefl/sdialog 6 篇（l231-l232） | 6 |
+| batch-r1041 | toefl/sdialog 6 篇（l233-l234） | 6 |
+| batch-r1042 | toefl/sdialog 6 篇（l235/l24） | 6 |
+| batch-r1043 | toefl/sdialog 6 篇（l25-l26） | 6 |
+| batch-r1044 | toefl/sdialog 6 篇（l27-l28） | 6 |
+| batch-r1045 | toefl/sdialog 6 篇（l29-l30） | 6 |
+| batch-r1046 | toefl/sdialog 6 篇（l31-l32） | 6 |
+| batch-r1047 | toefl/sdialog 6 篇（l33-l34） | 6 |
+| batch-r1048 | toefl/sdialog 6 篇（l35-l36） | 6 |
+| batch-r1049 | toefl/sdialog 6 篇（l37-l38） | 6 |
+| batch-r1050 | toefl/sdialog 6 篇（l39-l40，**sdialog 已清零**） | 6 |
+| batch-r1051 | toefl/ldialog 2 篇（l01-l02） | 2 |
+| batch-r1052 | toefl/ldialog 2 篇（l03-l04） | 2 |
+| batch-r1053 | toefl/ldialog 2 篇（l05-l06） | 2 |
+| batch-r1054 | toefl/ldialog 2 篇（l07-l08） | 2 |
+| batch-r1055 | toefl/ldialog 2 篇（l09-l10） | 2 |
+| batch-r1056 | toefl/ldialog 2 篇（l11-l12） | 2 |
+| batch-r1057 | toefl/ldialog 2 篇（l14-l15） | 2 |
+| batch-r1058 | toefl/ldialog 1 篇（l16） | 1 |
+| batch-r1059 | toefl/ldialog 1 篇（l13） | 1 |
+| batch-r1060 | toefl/ldialog 2 篇（l177-l178） | 2 |
+| batch-r1061 | toefl/ldialog 2 篇（l17/l176） | 2 |
+| batch-r1062 | toefl/ldialog 2 篇（l18/l181） | 2 |
+| batch-r1063 | toefl/ldialog 2 篇（l179/l180） | 2 |
+| batch-r1064 | toefl/ldialog 1 篇（l182） | 1 |
+| batch-r1065 | toefl/ldialog 1 篇（l183） | 1 |
+| batch-r1066 | toefl/ldialog 1 篇（l184） | 1 |
+| batch-r1067 | toefl/ldialog 1 篇（l185） | 1 |
+| batch-r1068 | toefl/ldialog 2 篇（l19-l20） | 2 |
+| batch-r1069 | toefl/ldialog 2 篇（l206-l207） | 2 |
+| batch-r1070 | toefl/ldialog 2 篇（l208/l210） | 2 |
+| batch-r1071 | toefl/ldialog 2 篇（l209/l211） | 2 |
+| batch-r1072 | toefl/ldialog 2 篇（l212/l215） | 2 |
+| batch-r1073 | toefl/ldialog 2 篇（l213-l214，**ldialog 已清零**） | 2 |
 
-> 本轮实测（r1038 后）：AALTS 三字段齐全 2674、待补 3339、总 6013；**tem8 全题型清零**；当前推进 toefl 档（sdialog 剩 72，其余 ldialog/tf/dictation/retelling/short/summary/translation/single/match 待续），其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
+> 本轮实测（r1073 后）：AALTS 三字段齐全 **2786**、待补 **3227**、总 6013；**tem8 全题型清零**；toefl 档 **sdialog、ldialog 已清零**，剩余 tf 30、dictation 20、retelling 20、short 20、summary 20、translation 20、single 41、match 30；其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
