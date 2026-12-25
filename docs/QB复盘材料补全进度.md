@@ -944,3 +944,10 @@
   4. **不做派生后缀剥离**：实测剥离 ate/ce/er 等会误伤 teammate→teamm、accessible→access 等词形，故仅保留屈折后缀（ing/ed/es/s）剥离。
 - **结果对比**：不匹配由 **456**（AALTS 353 + AARTS 103）降至 **377**（AALTS 329 + AARTS 48），合理归并 **79** 条真同根派生；逐条复核被吞条目，仅 diverge/divert 为异根误吞，已入黑名单回退。归并后剩余 377 条以真脱节与近义概括为主，106 条英文真脱节清单仍存 `tools/question_batches/vocab_en_mismatch.json`，待排期精修。
 - **校验**：本轮未改任何题库 JSON；双库 `validate-qb.js` 退出码均 **0**，无 error（仅通用指令重复提醒）。脚本改动随本地 commit 攒批，不推送、不触发构建。
+
+### 选项标号残留摸底（2026-12-26，AALTS 74 题，挂起待精修）
+
+- **摸底发现**：新增只读体检脚本 `tools/check_option_labels.py`（提醒级，不阻断入库），扫客观题 options 内夹杂的孤立单字母标号。实测 **AALTS 74 题 / 22 文件**（single 27、ldialog 44、sdialog 3），**AARTS 0**。
+- **问题性质**：四选一选项数组被字母标号穿插，真实文本仅 2–3 项（缺 1–2 个干扰项）；其中 **30 题 ans 下标落到字母标号上**（答案错位），44 题落到文本项但选项仍残缺。段匹配题（matching/banked/match）选项本即 A–M 全字母，属正常，已排除。
+- **处置**：清单存档 `tools/question_batches/option_label_residue.json`（含 file/passage/quiz/题型/文本数/ans 落点/选项/解析）。修复需对照原文与解析重建 4 个选项、对齐正确项并剥离标号，属中风险逐题精修，本轮**不批量自动改写**，与 106 条 vocab 真脱节同档挂起，待排期。
+- **校验**：本轮未改任何题库 JSON；`validate-qb.js` 双库退出码 **0**。新增体检脚本随本地 commit 攒批，不推送、不触发构建。
