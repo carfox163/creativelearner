@@ -630,8 +630,12 @@
 | batch-r1334 | hsk4/single 3 篇（l198/l199×2） | 3 |
 | batch-r1335 | hsk4/single 3 篇（l200×2/l201） | 3 |
 | batch-r1336 | hsk4/single 3 篇（l201×2/l202×2） | 3 |
+| batch-r1337 | hsk4/single 3 篇（l203/l204/l205） | 3 |
+| batch-r1338 | hsk4/single 3 篇（l236/l237/l238） | 3 |
+| batch-r1339 | hsk4/single 3 篇（l238×2/l239/l240） | 3 |
+| batch-r1340 | hsk4/single 3 篇（l241/l242/l243） | 3 |
 
-> 本轮实测（r1336 后）：AALTS 三字段齐全 **4071**、待补 **1942**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling、short、summary、translation 已清零（hsk4 已补 328 篇自检 0 问题）。hsk4 剩余 single 39、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
+> 本轮实测（r1340 后）：AALTS 三字段齐全 **4083**、待补 **1930**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling、short、summary、translation 已清零（hsk4 已补 340 篇自检 0 问题）。hsk4 剩余 single 27、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
