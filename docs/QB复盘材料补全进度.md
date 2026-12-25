@@ -593,8 +593,26 @@
 | batch-r1297 | hsk4/ldialog 2 篇（l17/l176） | 2 |
 | batch-r1298 | hsk4/ldialog 2 篇（l177/l178） | 2 |
 | batch-r1299 | hsk4/ldialog 2 篇（l179/l18） | 2 |
+| batch-r1300 | hsk4/ldialog 2 篇（l180/l181） | 2 |
+| batch-r1301 | hsk4/ldialog 2 篇（l182/l183） | 2 |
+| batch-r1302 | hsk4/ldialog 2 篇（l184/l185） | 2 |
+| batch-r1303 | hsk4/ldialog 2 篇（l19/l20） | 2 |
+| batch-r1304 | hsk4/ldialog 2 篇（l206/l207） | 2 |
+| batch-r1305 | hsk4/ldialog 2 篇（l208/l209） | 2 |
+| batch-r1306 | hsk4/ldialog 2 篇（l210/l211） | 2 |
+| batch-r1307 | hsk4/ldialog 2 篇（l212/l213） | 2 |
+| batch-r1308 | hsk4/ldialog 2 篇（l214/l215） | 2 |
+| batch-r1309 | hsk4/tf 6 篇（l100/l246/l247/l248/l249/l250） | 6 |
+| batch-r1310 | hsk4/tf 6 篇（l251/l252/l253/l254/l255/l81） | 6 |
+| batch-r1311 | hsk4/tf 6 篇（l82/l83/l84/l85/l86/l87） | 6 |
+| batch-r1312 | hsk4/tf 6 篇（l88/l89/l90/l91/l92/l93） | 6 |
+| batch-r1313 | hsk4/tf 6 篇（l94/l95/l96/l97/l98/l99） | 6 |
+| batch-r1314 | hsk4/dictation 6 篇（l101/l102/l103/l104/l105/l106） | 6 |
+| batch-r1315 | hsk4/dictation 6 篇（l107/l108/l109/l110/l111/l112） | 6 |
+| batch-r1316 | hsk4/dictation 6 篇（l113/l114/l115/l256/l257/l258） | 6 |
+| batch-r1317 | hsk4/dictation 7 篇（l259/l260/l301/l302/l303/l304/l305） | 7 |
 
-> 本轮实测（r1299 后）：AALTS 三字段齐全 **3885**、待补 **2128**、总 6013；hsk4/sdialog 120 篇已清零，hsk3 已清零（396 篇自检 0 问题）。hsk4/ldialog 进行中（已补 22，剩 18），其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
+> 本轮实测（r1317 后）：AALTS 三字段齐全 **3958**、待补 **2055**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation 已清零（hsk4 已补 215 篇自检 0 问题）。hsk4 剩余 retelling 25、short 25、summary 26、translation 25、single 51、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
