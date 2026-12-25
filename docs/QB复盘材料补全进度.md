@@ -1074,3 +1074,16 @@
   - short 剩余：hsk5 51、hsk6 51、hsk7_9 49、mhk3 54、mhk4 51，及各档零星残留（已确认为合法数字或低置信保留）。
 - **后续顺序**：hsk5→hsk6→hsk7_9→mhk3→mhk4 续补 short；short 清零后再处理 summary（60–80 词概括）与 retelling（复述要点）。
 - **校验**：双库 `validate-qb.js` 退出 **0**；批次本地 commit 后 `git push origin main`，**未触发任何 Cloudflare/Netlify 构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第五批 short 中文档收尾 + cet4 summary/retelling，本地 commit、待统一推送）
+
+> 口径不变：答案语言随题目；short 给要点完整句；summary/retelling 给 60–80 词参考范文、覆盖评分要点；原文依据不足或低置信的题保留占位、不编造；合法数字答案（年份/价格/线路号）保留原值；中文档答案用中文。
+
+- **short 简答本批及前序未入账回填**：hsk5 **50**、hsk6 **51**、hsk7_9 **46**、mhk3 **54**、mhk4 **51**、hsk4 尾条 **1**；批次清单 `short_hsk5.json`、`short_hsk6.json`、`short_hsk7_9.json`、`short_mhk3.json`、`short_mhk4.json`、`short_hsk4_tail.json`。
+- **short 收尾保留占位（低置信/依据不足，未编造）**：gaokao_en 1、hsk5 1、hsk7_9 3、ielts 2、kaoyan_en 4、tem4 1、tem8 2、toefl 1、zhongkao_en 2、hsk4 1；另有 7 条合法数字答案（10 路公交、$35、$50、1985×2、2025×2）保留原值。
+- **summary / retelling 本批回填 cet4 各 10 条**：`summary_cet4.json`、`retelling_cet4.json`；范文均对照原文与 explain 要点组织。
+- **剩余主观占位 577 条**：summary **293**、retelling **284**；short 已清零（剩余为上述保留占位与合法数字）。
+  - summary 剩余档位：cet6 15、gaokao_en 23、hsk3 25、hsk4 25、hsk5 19、hsk6 18、hsk7_9 19、ielts 19、kaoyan_en 20、mhk3 20、mhk4 20、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
+  - retelling 剩余档位：cet6 15、gaokao_en 25、hsk3 19、hsk4 22、hsk5 17、hsk6 16、hsk7_9 14、ielts 20、kaoyan_en 19、mhk3 13、mhk4 14、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
+- **下一轮断点**：从 summary cet6 起，按 summary→retelling、档位逐批推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
+- **校验**：双库 `validate-qb.js` 退出 **0**。
