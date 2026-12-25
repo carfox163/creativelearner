@@ -391,8 +391,13 @@
 | batch-r1029 | tem8/translation 5 篇（l173-l175/l276-l277） | 5 |
 | batch-r1030 | tem8/translation 3 篇（l278-l280） | 3 |
 | batch-r1031 | toefl/sdialog 6 篇（l186-l187） | 6 |
+| batch-r1032 | toefl/sdialog 6 篇（l188-l189） | 6 |
+| batch-r1033 | toefl/sdialog 6 篇（l190-l191） | 6 |
+| batch-r1034 | toefl/sdialog 6 篇（l192-l193） | 6 |
+| batch-r1035 | toefl/sdialog 6 篇（l194-l195） | 6 |
+| batch-r1036 | toefl/sdialog 6 篇（l21-l22） | 6 |
 
-> 本轮实测（r1031 后）：AALTS 三字段齐全 2626、待补 3387、总 6013；**tem8 全题型清零**；当前转 toefl 档（sdialog 起步），其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
+> 本轮实测（r1036 后）：AALTS 三字段齐全 2662、待补 3351、总 6013；**tem8 全题型清零**；当前推进 toefl 档（sdialog 剩 84，其余 ldialog/tf/dictation/retelling/short/summary/translation/single/match 待续），其后 zhongkao_en、中文档（hsk/mhk 填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
