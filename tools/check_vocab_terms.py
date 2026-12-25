@@ -23,7 +23,9 @@ POSSESSIVE = {"one's": ("my", "your", "his", "her", "our", "their", "its", "one'
 FILLER = {"sb", "sth", "...", "to", "be", "one's", "someone", "something",
           "somewhere", "doing", "do", "done", "oneself"}
 IRREGULAR_PLURAL = {"freshmen": "freshman", "women": "woman", "men": "man", "children": "child",
-                    "people": "people", "criteria": "criterion", "phenomena": "phenomenon"}
+                    "people": "people", "criteria": "criterion", "phenomena": "phenomenon",
+                    "curricula": "curriculum", "analyses": "analysis", "crises": "crisis",
+                    "databases": "database", "media": "medium"}
 IRREGULAR = {
     "made": "make", "took": "take", "taken": "take", "gave": "give", "given": "give",
     "got": "get", "gotten": "get", "went": "go", "gone": "go", "lost": "lose",
@@ -33,6 +35,7 @@ IRREGULAR = {
     "sat": "sit", "stood": "stand", "broken": "break", "broke": "break",
     "chose": "choose", "chosen": "choose", "wrote": "write", "written": "write", "came": "come", "become": "become", "began": "begin",
     "begun": "begin", "rose": "rise", "risen": "rise", "drove": "drive", "driven": "drive",
+    "overtook": "overtake", "overtaken": "overtake", "undertook": "undertake",
 }
 
 
@@ -52,6 +55,14 @@ def base(word):
         if len(w) > 4 and w.endswith(suf):
             return w[: -len(suf)]
     return w
+
+
+def shared_prefix(a, b):
+    n = min(len(a), len(b))
+    i = 0
+    while i < n and a[i] == b[i]:
+        i += 1
+    return i
 
 
 def tokens(text):
@@ -81,8 +92,23 @@ def matches(term, text):
         words = [w for w in re.split(r"[\s/…\.]+", variant) if w and w not in FILLER]
         if not words:
             continue
-        if all(any(tok.startswith(base(w)[: max(3, len(base(w)) - 1)]) for tok in toks) for w in words):
+        if all(any(_same_root(base(w), tok) for tok in toks) for w in words):
             return True
+    return False
+
+
+# 偶然同形、实为异根的词对，不得按同根归并
+ROOT_BLACKLIST = {frozenset(("diverge", "divert"))}
+
+
+def _same_root(bw, tok):
+    if frozenset((bw, tok)) in ROOT_BLACKLIST:
+        return False
+    # 原有前缀包含；或共享前缀 ≥5 且词干长度足够，视为同根派生
+    if tok.startswith(bw[: max(3, len(bw) - 1)]):
+        return True
+    if len(bw) >= 5 and len(tok) >= 5 and shared_prefix(bw, tok) >= 5:
+        return True
     return False
 
 

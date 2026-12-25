@@ -933,3 +933,14 @@
 - **vocab 脱节甄别（P0 存档，本轮不改 term）**：脚本口径不匹配合计英文 204、中文 252。英文拆分：同根词漏判 98（脚本变形规则不全）、无同根疑似真脱节 106（单词 90 + 短语 16）；中文 252 条多为近义/全称概括（如 晴天↔晴朗、伞↔雨伞、八折↔打折），教学可接受。真脱节清单存 `tools/question_batches/vocab_en_mismatch.json`，待后续单独排期逐条对照原文选词精修，不批量自动改写。
 - **全量体检**：坏 JSON 0、空选项 0、重复选项 0、ans 越界 0、占位残留 0、type 缺失 0、题干空 0、tf 非标 0。
 - **仍待拍板**：WorkBuddy 副本合入；cet6-51 中英混排口径；vocab 106 条真脱节精修排期；基线 40 套主观题是否扩量；跨文件/同文件通用指令重复可忽略。
+
+### vocab 校验脚本同根词口径修正（2026-12-26，纯脚本改进、不动数据）
+
+- **背景**：`tools/check_vocab_terms.py` 为提醒级辅助校验（退出码 1 不阻断入库；入库硬校验以双库 `validate-qb.js` 为准）。原脚本仅按屈折词形前缀匹配，把大量名词↔动词/形容词同根派生（conserve/conservation、dispose/disposal、transparent/transparency、productivity/productive、motivate/motivation、collaborate/collaboration、engage/engagement、regulate/regulation、mitigate/mitigation 等）误报为脱节。
+- **口径调整**：
+  1. 补充不规则复数/变形（curricula/analysis/crisis/database/media、overtook/overtaken/undertook 等）；
+  2. 同根判定在原前缀包含之外，增加"两词干长度均 ≥5 且共享前缀 ≥5"的派生归并；
+  3. 设异根黑名单 `diverge/divert`（偶然同形、实为异根，不按同根归并）；
+  4. **不做派生后缀剥离**：实测剥离 ate/ce/er 等会误伤 teammate→teamm、accessible→access 等词形，故仅保留屈折后缀（ing/ed/es/s）剥离。
+- **结果对比**：不匹配由 **456**（AALTS 353 + AARTS 103）降至 **377**（AALTS 329 + AARTS 48），合理归并 **79** 条真同根派生；逐条复核被吞条目，仅 diverge/divert 为异根误吞，已入黑名单回退。归并后剩余 377 条以真脱节与近义概括为主，106 条英文真脱节清单仍存 `tools/question_batches/vocab_en_mismatch.json`，待排期精修。
+- **校验**：本轮未改任何题库 JSON；双库 `validate-qb.js` 退出码均 **0**，无 error（仅通用指令重复提醒）。脚本改动随本地 commit 攒批，不推送、不触发构建。
