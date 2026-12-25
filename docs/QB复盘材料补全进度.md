@@ -777,8 +777,10 @@
 | batch-r1549 | hsk7_9/sdialog 6 篇（l36/l37 各三段） | 6 |
 | batch-r1550 | hsk7_9/sdialog 6 篇（l38/l39 各三段） | 6 |
 | batch-r1551 | hsk7_9/sdialog 3 篇（l40，hsk7_9/sdialog 清零） | 3 |
+| batch-r1552–r1561 | hsk7_9/ldialog 20 篇（l01/l02、l03/l04、l05/l06、l07/l08、l09/l10、l11/l12、l13/l14、l15/l16、l17/l18、l19/l20） | 20 |
+| batch-r1562–r1571 | hsk7_9/ldialog 20 篇（l176/l177、l178/l179、l180/l181、l182/l183、l184/l185、l206/l207、l208/l209、l210/l211、l212/l213、l214/l215，ldialog 清零） | 20 |
 
-> 本轮实测（r1551 后）：AALTS 三字段齐全 **5040**、待补 **973**、总 6013；hsk7_9 已补 120、待补 246（sdialog 清零；剩余 ldialog 40、tf 30、dictation 20、retelling 20、short 20、summary 20、translation 20、single 46、match 30），r1531–r1551 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 246、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
+> 本轮实测（r1571 后）：AALTS 三字段齐全 **5080**、待补 **933**、总 6013；hsk7_9 已补 160、待补 206（sdialog、ldialog 清零；剩余 tf 30、dictation 20、retelling 20、short 20、summary 20、translation 20、single 46、match 30），r1531–r1571 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/ielts/tem4/tem8/toefl/zhongkao_en；剩余中文档待补 hsk7_9 206、mhk3 362、mhk4 365（填英文译文）。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
