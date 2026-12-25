@@ -907,3 +907,12 @@
 - **剩余待办**：占位题 1271 题已全部清零，且新补题已用 `tools/balance_new_placeholder.py` 单独纳入答案位置均衡（仅打乱批次包内题，不二次置换已均衡题；内置正确项文本/选项集合/无重复保真校验）；另用 `tools/fill_quiz_type.py` 补齐 1271 道新补题缺失的 quiz.type（继承 passage.type，合法类型校验，已有类型题不动）。写盘后全量复核：AALTS 8955 题 A24/B25/C25/D24、AARTS 4055 题 A24/B24/C25/D24，占位 0、空选项 0、重复 0、ans 越界 0、type 缺失 0、坏 JSON 0。
 - **提交纪律**：批次本地 commit 攒批；主线闭环后已一次性推送 main（2285a99c），未触发 Cloudflare/Netlify 构建，由用户统一手动构建。
 - **另案遗留（main 侧只读摸底，未写盘）**：banked/matching 备选词池 ans 越界 0、同题 ans 重复填空 0，WorkBuddy 副本侧 R2-1/2/3 缺陷未带入 main；英文档少量历史截断句、WorkBuddy 修改版副本是否合入 main，仍待用户拍板，本轮不擅自改写。
+
+### 新补题题干(q字段)补全闭环（2026-12-26，qt-001~020，1271 题）
+
+- **范围**：上一批 1271 道占位四选一补全后，题集已有 options/ans/explain 但题干 `q` 为空；本轮据源文、解析与 ans 指向的正确项提炼题干，英文档（lang=en）题干用英文，中文档（hsk/mhk，lang=zh）题干用中文。
+- **已闭环档位**：cet4 49、cet6 90、kaoyan_en 174、gaokao_en 154、tem4 172、tem8 156、zhongkao_en 118、ielts 87、toefl 76、mhk3 60、mhk4 48、hsk3/4/5 49、hsk6 21、hsk7_9 17，合计 **1271 题**，题干缺口复核 **0**。
+- **落盘脚本** `tools/fill_question_text.py`；批次包 `tools/question_batches/qt-001~020.json`；内置校验：题干非空、仅当当前 q 为空才写入（不覆盖已有题干）、ans/options 不动。
+- **全量体检（双库）**：坏 JSON 0、空选项 0、重复选项 0、四选一 ans 越界 0、占位残留 0、type 缺失 0、题干空 **0**。
+- **提交纪律**：20 个批次本地 commit 攒批，**未 push、未触发 Cloudflare/Netlify 构建**；待主线全部完成后按约定一次性推 main，由用户统一手动构建。
+- **另案遗留（未写盘、待拍板）**：WorkBuddy 修改版副本是否合入 main；英文档少量历史截断句；23 条中文档 vocab.meaning 含 AI/VR/PPT/CBT 等专有缩写是否回改口径。
