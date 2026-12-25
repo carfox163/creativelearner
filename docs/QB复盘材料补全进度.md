@@ -801,8 +801,14 @@
 | batch-r1666–r1667 | mhk4/match 10（l216–l225；match 进行中，余 22） | 10 |
 | batch-r1668–r1674 | mhk4/match 22（l61–l64、l65–l72、l73–l78、l79–l80；match 整档清零） | 22 |
 | batch-r1675–r1678 | mhk4/retelling 20（l116–l130、l261–l265；retelling 整档清零） | 20 |
+| batch-r1679–r1692 | mhk4/sdialog 120（l186–l188、l189–l191、l192–l194、l195/l21–l22、l226–l228、l229–l230/l23、l231–l233、l234–l235/l24、l25–l27、l28–l30、l31–l33、l34–l36、l37–l39、l40；sdialog 整档清零） | 120 |
+| batch-r1693–r1699 | mhk4/short 20（l131–l133、l134–l136、l137–l139、l140–l142、l143–l145、l266–l268、l269–l270；short 整档清零） | 20 |
+| batch-r1700–r1713 | mhk4/single 43（l196–l198、l199–l201、l202–l204、l205/l236–l237、l238–l240、l241–l243、l244–l245/l41、l42–l44、l45–l47、l48–l50、l51–l53、l54–l56、l57–l59、l60；single 整档清零） | 43 |
+| batch-r1714–r1720 | mhk4/summary 20（l146–l148、l149–l151、l152–l154、l155–l157、l158–l160、l271–l273、l274–l275；summary 整档清零） | 20 |
+| batch-r1721–r1730 | mhk4/tf 30（l100、l246–l250、l251–l255、l81–l90、l91–l93、l94–l96、l97–l99；tf 整档清零） | 30 |
+| batch-r1731–r1736 | mhk4/translation 20（l161–l163、l164–l166、l167–l169、l170–l172、l173–l175、l276–l280；translation 整档清零，mhk4 整档闭环） | 20 |
 
-> 本轮实测（r1678 后）：AALTS 三字段齐全 **5760**、待补 **253**、总 6013。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3；mhk4 已补 112 篇（dictation 20、ldialog 40、match 32、retelling 20）自检 0 问题（段数/五字段/四字段/句命中全过）。剩余 **mhk4 253**（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20；中文档，译文方向填英文）。待补数以脚本实测为准。
+> 本轮实测（r1736 后）：AALTS 三字段齐全 **6013**、待补 **0**、总 **6013**，**AALTS 听力库复盘材料全部闭环**。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3/mhk4 全 16 档。mhk4 本轮 253 篇（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20）自检 0 问题（段数/五字段/四字段/句命中全过）。全库自检仅余历史遗留 6 条（cet4-l209/l227、cet6-l198 撇号归一误报；cet6-l131/l146/l178 真实缺陷，见下节遗留质量项），本轮新写档位 0 问题。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
