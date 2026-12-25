@@ -808,16 +808,25 @@
 | batch-r1721–r1730 | mhk4/tf 30（l100、l246–l250、l251–l255、l81–l90、l91–l93、l94–l96、l97–l99；tf 整档清零） | 30 |
 | batch-r1731–r1736 | mhk4/translation 20（l161–l163、l164–l166、l167–l169、l170–l172、l173–l175、l276–l280；translation 整档清零，mhk4 整档闭环） | 20 |
 
-> 本轮实测（r1736 后）：AALTS 三字段齐全 **6013**、待补 **0**、总 **6013**，**AALTS 听力库复盘材料全部闭环**；已归并远端金考帮手册/主页入口增量并一次性推送 `main`（合并提交 dc7a1fee），未触发 Cloudflare/Netlify 构建。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3/mhk4 全 16 档。mhk4 本轮 253 篇（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20）自检 0 问题（段数/五字段/四字段/句命中全过）。全库自检仅余历史遗留 6 条（cet4-l209/l227、cet6-l198 撇号归一误报；cet6-l131/l146/l178 真实缺陷，见下节遗留质量项），本轮新写档位 0 问题。
+> 本轮实测（r1736 后）：AALTS 三字段齐全 **6013**、待补 **0**、总 **6013**，**AALTS 听力库复盘材料全部闭环**；已归并远端金考帮手册/主页入口增量并一次性推送 `main`（合并提交 dc7a1fee），未触发 Cloudflare/Netlify 构建。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3/mhk4 全 16 档。mhk4 本轮 253 篇（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20）自检 0 问题（段数/五字段/四字段/句命中全过）。闭环后另起 r1737 批次完成历史遗留 6 条最小修复（见下节），双库自检 **AALTS 6013/0、AARTS 3651/0，0 问题**，已推送 main（提交 d2c9c041）。
 
-## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
-- **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
-- **真实缺陷，留待主线闭环后最小修复批次统一处理**（AALTS 补库期间不穿插改动旧档，避免与在途改动分叉）：
-  - cet6-l131、cet6-l146：analysis 句与原文逐字不符，需重选句并回读命中。
-  - cet6-l178：3 条 analysis 的 translation 为空串，句子/结构被截断，需补全译文与结构。
-  - cet4-l131 一带：vocab.meaning 曾误写英文，需改回中文释义。
+## 遗留质量项（历史篇目）
+
+### 已闭环：r1737 最小修复（2026-12-25，提交 d2c9c041，已推 main）
+> 复核更正：旧台账原把 cet4-l209、cet4-l227、cet6-l198 记为「撇号归一误报、剔除不追修」，逐条实读全文后**推翻该判断**——这三条与 cet6-l131/l146 同类，均为**句首前缀被删 / 首词大小写不符**导致解析句不命中，属可机械修复的真实小缺陷，非撇号问题。6 条修复清单：
+- cet6-l131：解析句补回前缀 `Yes, `（原文小写 they），整句与原文逐字命中。
+- cet6-l146：解析句首词改小写 `have you heard…`，取原文子串。
+- cet6-l178：补 3 条解析中文译文（句子/结构/注释原本齐全，仅 translation 空串）。
+- cet4-l209：解析句补回前缀 `And `（原文小写 do）。
+- cet4-l227：解析句取小写子串 `could you please tell me…`（去掉前缀 `Sure, `）。
+- cet6-l198：解析句取小写子串 `they mentioned…`（去掉前缀 `Yes, `）。
+- 批次包 `tools/review_batches/batch-r1737.json`；apply 整字段覆盖，已带完整 translation/vocab/analysis；dry 校验通过后正式写入，双库自检 0 问题。
+
+### 待后续评估（本轮未改动）
+- cet4-l131 一带：vocab.meaning 曾误写英文，需实读核查后改回中文释义（尚未实读确认）。
+- 英文档旧篇目条数是否规整到口径（vocab 3 条、analysis 1 条）。
 - **源文瑕疵，不改正文**：hsk4-l12 段4 混入俄语词「там」（意为“那里”），译文按“在那里”如实译出；hsk5-careful-real-5 断句异常，按原样保留。
-- 决定依据：真实缺陷属英文档旧篇目，主线期间只本地提交、不 push；闭环后集中复核、逐条最小修复并单独提交，便于回滚。
+- 处置原则：真实缺陷属英文档旧篇目，集中复核、逐条最小修复并单独本地提交，便于回滚；不触碰试题正文。
 
 ## WorkBuddy 修改版副本评估结论（2026-12-25，豆包决策：只读保留，暂不合入）
 
