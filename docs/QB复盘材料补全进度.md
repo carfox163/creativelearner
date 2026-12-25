@@ -924,3 +924,12 @@
 - **截断例句（AARTS 1 条）**：kaoyan_en-short-29 `commitment` 例句补全为"Many students are expressing their commitment to environmental sustainability."（依源文原句）。
 - **校验**：dry 0 错误；写盘后 B 类残留 0、8282 个 JSON 坏 0；A 类括注未误改。脚本 `tools/fill_abbr_meaning.py`，内置旧值断言、不覆盖其他内容。
 - **未动（待拍板）**：WorkBuddy 修改版副本是否合入；cet6-51 英文档混中文释义的口径问题；note 字段内搭配缩写（与 A 类一致，保留）。
+
+### WorkBuddy 复核残留问题处置（2026-12-26，截断 / tf 顺序 / banked 词库 / vocab 甄别）
+
+- **截断补全（P0）**：题干 8 条、例句 4 条依源文完整句补全，保留 banked 空位标记；hsk3-l47「焦虑」中文省略号句完整，保留。脚本 `tools/fill_truncated.py`，旧值断言；写盘后 `...` 结尾题干 0、例句 0。
+- **tf 选项顺序统一（P1）**：2327 条 `["错误","正确"]` 复原为标准 `["正确","错误"]`，ans 下标 0↔1 翻转；解析按文案撰写、不绑定选项字母（仅 1 条 "University B" 为专有名词，非字母引用），保真校验正确项文本 0 不符。脚本 `tools/fix_tf_option_order.py`；复核 4968 条 tf 全部标准序、非标 0。
+- **banked 词库补齐（P1）**：kaoyan_en-banked-44、tem8-banked-30 两篇 14→15 项，篇章级 `words` 与 `quiz[].options` 同步追加干扰词（concentration / Pollution），ans 越界 0；复核 banked 全部 15 项、words 与 options 一致。脚本 `tools/fix_banked_wordpool.py`。
+- **vocab 脱节甄别（P0 存档，本轮不改 term）**：脚本口径不匹配合计英文 204、中文 252。英文拆分：同根词漏判 98（脚本变形规则不全）、无同根疑似真脱节 106（单词 90 + 短语 16）；中文 252 条多为近义/全称概括（如 晴天↔晴朗、伞↔雨伞、八折↔打折），教学可接受。真脱节清单存 `tools/question_batches/vocab_en_mismatch.json`，待后续单独排期逐条对照原文选词精修，不批量自动改写。
+- **全量体检**：坏 JSON 0、空选项 0、重复选项 0、ans 越界 0、占位残留 0、type 缺失 0、题干空 0、tf 非标 0。
+- **仍待拍板**：WorkBuddy 副本合入；cet6-51 中英混排口径；vocab 106 条真脱节精修排期；基线 40 套主观题是否扩量；跨文件/同文件通用指令重复可忽略。
