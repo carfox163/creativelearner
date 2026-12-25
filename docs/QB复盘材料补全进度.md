@@ -822,11 +822,20 @@
 - cet6-l198：解析句取小写子串 `they mentioned…`（去掉前缀 `Yes, `）。
 - 批次包 `tools/review_batches/batch-r1737.json`；apply 整字段覆盖，已带完整 translation/vocab/analysis；dry 校验通过后正式写入，双库自检 0 问题。
 
-### 待后续评估（本轮未改动）
-- cet4-l131 一带：vocab.meaning 曾误写英文，需实读核查后改回中文释义（尚未实读确认）。
-- 英文档旧篇目条数是否规整到口径（vocab 3 条、analysis 1 条）。
+### 口径规整化：中文档 vocab.meaning 回改中文（2026-12-25 起，进行中）
+> 用户拍板口径：① **条数不固定**，不做 vocab/analysis 条数规整化；② **hsk/mhk/daxue_zh 等中文档词汇释义用中文**。回改规则：`term/note/example` 原样保留，仅将英文对译 `meaning` 回改为中文释义；apply 整字段覆盖，批次包带完整 translation/vocab/analysis；分批 dry 校验后本地提交，全部闭环后一次性 push，不触发构建。
+
+**本轮进度（本地提交，尚未 push）**：
+- r1738（AARTS daxue_zh 23 条）、r1739（AALTS mhk4 3 条）：提交 `10efb71d`。
+- r1740/r1741/r1742（hsk6 12 文件 108 条）：提交 `a83a3c7f`；r1743（hsk6 4 文件 36 条）：提交 `5092f257`。
+- 复核剩余（meaning 非中文条目）：**hsk6 144、hsk5 1155、hsk3 1044**；AARTS daxue_zh、AALTS mhk4 已清零。双库自检仍 0 问题。
+
+**待办与分级**：
+- hsk6 剩余 144 条、hsk5 1155 条：term 已是中文、note 多为中文，属 A 类，可按本轮流程继续回译 meaning。
+- **hsk3 1044 条（B 类，需另议）**：整条 vocab 为早期英文占位——term 英文、meaning=term 重复、note 英文、example 英文残句；不能仅回译 meaning，需从中文源文重提中文词条并补中文注释/例句，相当于重做 vocab，单独评估后再动。
+- 已排除：cet4-l131 一带 meaning 误写英文——实读确认英文档（lang=en）meaning 0 条写英文，旧台账该项判断系误判。
 - **源文瑕疵，不改正文**：hsk4-l12 段4 混入俄语词「там」（意为“那里”），译文按“在那里”如实译出；hsk5-careful-real-5 断句异常，按原样保留。
-- 处置原则：真实缺陷属英文档旧篇目，集中复核、逐条最小修复并单独本地提交，便于回滚；不触碰试题正文。
+- 处置原则：集中复核、逐条最小修复并单独本地提交，便于回滚；不触碰试题正文。
 
 ## WorkBuddy 修改版副本评估结论（2026-12-25，豆包决策：只读保留，暂不合入）
 
