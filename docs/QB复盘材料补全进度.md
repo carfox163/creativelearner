@@ -634,8 +634,22 @@
 | batch-r1338 | hsk4/single 3 篇（l236/l237/l238） | 3 |
 | batch-r1339 | hsk4/single 3 篇（l238×2/l239/l240） | 3 |
 | batch-r1340 | hsk4/single 3 篇（l241/l242/l243） | 3 |
+| batch-r1341 | hsk4/single 3 篇（l244×2/l245） | 3 |
+| batch-r1342 | hsk4/single 3 篇（l41/l42/l43） | 3 |
+| batch-r1343 | hsk4/single 3 篇（l44/l45×2） | 3 |
+| batch-r1344 | hsk4/single 3 篇（l46/l47×2） | 3 |
+| batch-r1345 | hsk4/single 3 篇（l48/l49/l50） | 3 |
+| batch-r1346 | hsk4/single 3 篇（l51/l52×2） | 3 |
+| batch-r1347 | hsk4/single 3 篇（l53/l54/l55） | 3 |
+| batch-r1348 | hsk4/single 3 篇（l56/l57/l58） | 3 |
+| batch-r1349 | hsk4/single 3 篇（l58/p1/l59/l60） | 3 |
+| batch-r1350 | hsk4/match 6 篇（l216-l221） | 6 |
+| batch-r1351 | hsk4/match 6 篇（l222-l225/l61/l62） | 6 |
+| batch-r1352 | hsk4/match 6 篇（l63-l68） | 6 |
+| batch-r1353 | hsk4/match 6 篇（l69-l74） | 6 |
+| batch-r1354 | hsk4/match 6 篇（l75-l80） | 6 |
 
-> 本轮实测（r1340 后）：AALTS 三字段齐全 **4083**、待补 **1930**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling、short、summary、translation 已清零（hsk4 已补 340 篇自检 0 问题）。hsk4 剩余 single 27、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
+> 本轮实测（r1354 后）：AALTS 三字段齐全 **4140**、待补 **1873**、总 6013；**hsk4 整档已清零**（本轮 r1341–r1354 自检 0 问题）。其后待补 hsk5 391、hsk6 389、hsk7_9 366、mhk4 365、mhk3 362（中文档填英文译文）；待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
