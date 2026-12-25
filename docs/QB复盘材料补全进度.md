@@ -499,8 +499,9 @@
 | batch-r1194–r1196 | zhongkao_en/match 10 篇（l216-l225，剩 20 篇） | 10 |
 | batch-r1197–r1198 | zhongkao_en/match 8 篇（l61-l68，剩 12 篇） | 8 |
 | batch-r1199–r1201 | zhongkao_en/match 12 篇（l69-l80，zhongkao_en 整档清零） | 12 |
+| batch-r1202–r1204 | hsk3/sdialog 30 段（l186-l195，hsk3 起步） | 30 |
 
-> 本轮实测（r1201 后）：AALTS 三字段齐全 **3347**、待补 **2666**、总 6013。zhongkao_en 已清零；剩余全部为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
+> 本轮实测（r1204 后）：AALTS 三字段齐全 **3377**、待补 **2636**、总 6013。zhongkao_en 已清零；剩余为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
