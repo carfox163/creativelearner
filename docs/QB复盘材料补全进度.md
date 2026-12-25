@@ -914,5 +914,5 @@
 - **已闭环档位**：cet4 49、cet6 90、kaoyan_en 174、gaokao_en 154、tem4 172、tem8 156、zhongkao_en 118、ielts 87、toefl 76、mhk3 60、mhk4 48、hsk3/4/5 49、hsk6 21、hsk7_9 17，合计 **1271 题**，题干缺口复核 **0**。
 - **落盘脚本** `tools/fill_question_text.py`；批次包 `tools/question_batches/qt-001~020.json`；内置校验：题干非空、仅当当前 q 为空才写入（不覆盖已有题干）、ans/options 不动。
 - **全量体检（双库）**：坏 JSON 0、空选项 0、重复选项 0、四选一 ans 越界 0、占位残留 0、type 缺失 0、题干空 **0**。
-- **提交纪律**：20 个批次本地 commit 攒批，**未 push、未触发 Cloudflare/Netlify 构建**；待主线全部完成后按约定一次性推 main，由用户统一手动构建。
+- **提交状态**：20 个批次 + 台账共 21 个 commit 已一次性推送 main（`1f1ed3ec`），**未触发 Cloudflare/Netlify 构建**；由用户统一手动构建。
 - **另案遗留（未写盘、待拍板）**：WorkBuddy 修改版副本是否合入 main；英文档少量历史截断句；23 条中文档 vocab.meaning 含 AI/VR/PPT/CBT 等专有缩写是否回改口径。
