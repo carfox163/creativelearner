@@ -464,8 +464,10 @@
 | batch-r1102 | toefl/single 3 篇（l201-l203） | 3 |
 | batch-r1103 | toefl/single 3 篇（l204/l205/l236） | 3 |
 | batch-r1104 | toefl/single 3 篇（l237-l239） | 3 |
+| batch-r1105 | toefl/single 3 篇（l240-l242） | 3 |
+| batch-r1106 | toefl/single 3 篇（l243-l245） | 3 |
 
-> 本轮实测（r1104 后）：AALTS 三字段齐全 **2931**、待补 **3082**、总 6013。toefl 档剩余：single 26、match 30；其后 zhongkao_en 360 全题型，最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
+> 本轮实测（r1106 后）：AALTS 三字段齐全 **2937**、待补 **3076**、总 6013。toefl 档剩余：single 20、match 30；其后 zhongkao_en 360 全题型，最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
