@@ -1074,3 +1074,15 @@
   - short 剩余：hsk5 51、hsk6 51、hsk7_9 49、mhk3 54、mhk4 51，及各档零星残留（已确认为合法数字或低置信保留）。
 - **后续顺序**：hsk5→hsk6→hsk7_9→mhk3→mhk4 续补 short；short 清零后再处理 summary（60–80 词概括）与 retelling（复述要点）。
 - **校验**：双库 `validate-qb.js` 退出 **0**；批次本地 commit 后 `git push origin main`，**未触发任何 Cloudflare/Netlify 构建**。
+
+### 三项遗留集中治理（2026-12-26，兜底选项 / 例句残句 / banked 泄露错位，已推送 main、未构建）
+
+> 口径：只做多源可互证的确定性修复，题干本身损坏、无法脚本安全定性的不盲改，逐条入账留待按原文改写。
+
+1. **兜底选项 26 条 WARN（25 题，AALTS 22 / AARTS 4）全部清除**：移除 `None/All of the above`、`Both A and B`、`Neither A nor B`，替换为基于原文的真实干扰项；同时去除选项内 `A./B./C./D.` 字母前缀与错序；对 `gaokao_en-l204 p0q3`、`gaokao_en-l221 p0q2`、`gaokao_en-l42 p0q0`、`ielts-l31 p0q0`、`ielts-l225 p0q2`、`zhongkao_en-l02 p0q3`、`gaokao_en-careful-2 p0q1`、`zhongkao_en-careful-15 p0q1`、`zhongkao_en-careful-18 p0q0` 等亦修正题干/解析使答案与原文一致。
+2. **vocab 例句残句 5 条全部按 `passage.text` 原句补全**：`kaoyan_en-l168` advent、`kaoyan_en-short-17` infrastructure、`gaokao_en-l210` signature、`hsk3-l47` 焦虑、`kaoyan_en-summary-21` blur。
+3. **banked 泄露/错位候选集中治理，共 558 处确定性修复（193 文件）**：
+   - **38 条空位紧邻重复泄题**：`___N___` 后紧跟 `options[ans]` 的重复词删除，同步修正 `passage.text`；
+   - **520 条 ans/explain 错位**：`explain` 唯一指向某选项词且该词不在题干其他位置时，重定 `ans` 并同步中文解析字母标号（其中 295 条与 `passage.answers[ph-1]` 互证，155 条属 `ans==空位编号` 的编号误用）。
+   - **剩余 250 条（106 文件）**：候选答案词残留在题干其他位置（源文生成期题干缺陷或合法句中词误报），无法脚本安全定性，明细入账 `tools/question_batches/banked_residual.json`，需逐条对照原文改写题干后另案处理。
+- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS 提醒 668、AALTS 提醒 396（均较上轮下降）；**未触发任何 Cloudflare/Netlify 构建**。
