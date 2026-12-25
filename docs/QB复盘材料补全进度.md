@@ -1120,3 +1120,17 @@
 - **剩余主观占位 347 条**：summary **80**（tem4 20、tem8 20、toefl 20、zhongkao_en 20）、retelling **249**、short **18**（低置信/合法数字保留项，不再回填）。
 - **下一轮断点**：summary tem4 起，按 summary→retelling 逐档推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
 - **校验**：双库 `validate-qb.js` 退出 **0**。
+
+### summary 收尾 + retelling 全量闭环 + short 残留处置（2026-12-26 凌晨，本地 commit、未推送）
+
+> 口径不变：答案语言随题目（英文档英文、中文档中文）；summary 给 60–80 词范文，retelling 按起因/经过/结果复述；原文依据不足或低置信的题保留占位，不编造。
+
+- **summary 清零**：本批回填 `zhongkao_en` **20** 条（`summary_zhongkao_en.json`）；此前 tem4/tem8/toefl 档已闭环，summary 主观占位 **0**。
+- **retelling 全部闭环，回填 249 条**：cet6 **15**、hsk3 **19**、hsk4 **22**、hsk5 **17**、hsk6 **16**、hsk7_9 **14**、ielts **20**、kaoyan_en **19**、mhk3 **13**、mhk4 **14**、tem4 **20**、tem8 **20**、toefl **20**、zhongkao_en **20**；批次清单 `retelling_*.json`（同目录）。
+- **short 残留 18 条复核处置**：
+  - 回填 **4** 条（`short_residual_backfill.json`）：hsk5-l160、hsk7_9-l138、toefl-l269、zhongkao_en-l135。
+  - **7 条保留占位（原文未给明确答案 / 低置信，待人工确认，未编造）**：gaokao_en-l141 p0q2（地点）、hsk7_9-l133 p0q2（气温升高原因）、hsk7_9-l139 p0q0（贴春联原因）、kaoyan_en-l141 p0q2（雪豹濒危原因）、tem4-l141 p0q2（图书馆拥挤原因）、tem8-l131 p0q2（对话地点）、zhongkao_en-l131 p0q0（工作日关门时间）。
+  - **7 条合法数字答案保留原值**：ielts-l142=10（公交线路号）、kaoyan_en-l134=35（折后价）/50（原价）、gaokao_en-short-3=1985、ielts-short-9=1985（建馆年份）、kaoyan_en-short-17=2025、tem8-short-23=2025（减排目标年份）。
+- **剩余主观占位**：仅上述 **7** 条 short 低置信占位；dictation / translation / summary / retelling / conclude 均已清零。
+- **推送纪律**：本地攒批 commit，**未 push main、未触发 Cloudflare/Netlify 构建**；待用户确认后一次性 `git push origin main`，由用户统一手动构建。
+- **校验**：双库 `validate-qb.js` 退出 **0**（提醒级重复题干可忽略）。
