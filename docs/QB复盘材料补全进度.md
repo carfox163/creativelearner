@@ -1117,6 +1117,6 @@
 > 口径不变：答案语言随题目（英文档英文、中文档中文）；summary 给 60–80 词参考范文、覆盖 explain 要点；低置信/依据不足保留占位不编造。
 
 - **本批回填 summary 116 条**：hsk6 **18**、hsk7_9 **19**、ielts **19**、kaoyan_en **20**、mhk3 **20**、mhk4 **20**；批次清单 `summary_hsk6.json`、`summary_hsk7_9.json`、`summary_ielts.json`、`summary_kaoyan_en.json`、`summary_mhk3.json`、`summary_mhk4.json`。
-- **剩余主观占位 367 条**：summary **80**（tem4 20、tem8 20、toefl 20、zhongkao_en 20）、retelling **249**、short **18**（低置信/合法数字保留项，不再回填）。
+- **剩余主观占位 347 条**：summary **80**（tem4 20、tem8 20、toefl 20、zhongkao_en 20）、retelling **249**、short **18**（低置信/合法数字保留项，不再回填）。
 - **下一轮断点**：summary tem4 起，按 summary→retelling 逐档推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
 - **校验**：双库 `validate-qb.js` 退出 **0**。
