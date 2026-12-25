@@ -906,3 +906,4 @@
 - **落盘脚本** `tools/fill_placeholder_options.py`；批次包 `tools/placeholder_batches/ph-*.json`；校验：4 选项非空、无重复、ans 合法且与原值一致。
 - **剩余待办**：占位题 1271 题已全部清零，且新补题已用 `tools/balance_new_placeholder.py` 单独纳入答案位置均衡（仅打乱批次包内题，不二次置换已均衡题；内置正确项文本/选项集合/无重复保真校验）；另用 `tools/fill_quiz_type.py` 补齐 1271 道新补题缺失的 quiz.type（继承 passage.type，合法类型校验，已有类型题不动）。写盘后全量复核：AALTS 8955 题 A24/B25/C25/D24、AARTS 4055 题 A24/B24/C25/D24，占位 0、空选项 0、重复 0、ans 越界 0、type 缺失 0、坏 JSON 0。
 - **提交纪律**：批次本地 commit 攒批，本轮未 push、未触发 Cloudflare/Netlify 构建；全部占位补完后一次性推 main。
+- **另案遗留（main 侧只读摸底，未写盘）**：banked/matching 备选词池 ans 越界 0、同题 ans 重复填空 0，WorkBuddy 副本侧 R2-1/2/3 缺陷未带入 main；英文档少量历史截断句、WorkBuddy 修改版副本是否合入 main，仍待用户拍板，本轮不擅自改写。
