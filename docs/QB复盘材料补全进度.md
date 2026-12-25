@@ -582,8 +582,10 @@
 | batch-r1286 | hsk4/sdialog 6 篇（l35/l36） | 6 |
 | batch-r1287 | hsk4/sdialog 6 篇（l37/l38） | 6 |
 | batch-r1288 | hsk4/sdialog 6 篇（l39/l40） | 6 |
+| batch-r1289 | hsk4/ldialog 2 篇（l01/l02） | 2 |
+| batch-r1290 | hsk4/ldialog 2 篇（l03/l04） | 2 |
 
-> 本轮实测（r1288 后）：AALTS 三字段齐全 **3863**、待补 **2150**、总 6013；**hsk4/sdialog 120 篇已清零**（自检 0 问题），hsk3 已清零（396 篇自检 0 问题）。hsk4 转入 ldialog 等其余题型；其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
+> 本轮实测（r1290 后）：AALTS 三字段齐全 **3867**、待补 **2146**、总 6013；hsk4/sdialog 120 篇已清零，hsk3 已清零（396 篇自检 0 问题）。hsk4/ldialog 进行中（已补 4，剩 36），其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
