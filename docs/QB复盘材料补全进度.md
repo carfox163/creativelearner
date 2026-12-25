@@ -525,8 +525,18 @@
 | batch-r1229 | hsk3/translation 8 篇（l161-l168） | 8 |
 | batch-r1230 | hsk3/translation 9 篇（l169-l175/l276-l277） | 9 |
 | batch-r1231 | hsk3/translation 8 篇（l278-l280/l291-l295，**translation 清零**） | 8 |
+| batch-r1232 | hsk3/ldialog 4 篇（l01-l04） | 4 |
+| batch-r1233 | hsk3/ldialog 4 篇（l05-l08） | 4 |
+| batch-r1234 | hsk3/ldialog 4 篇（l09-l12） | 4 |
+| batch-r1235 | hsk3/ldialog 4 篇（l13-l16） | 4 |
+| batch-r1236 | hsk3/ldialog 4 篇（l17/l176-l178） | 4 |
+| batch-r1237 | hsk3/ldialog 4 篇（l179-l181） | 4 |
+| batch-r1238 | hsk3/ldialog 4 篇（l182-l185） | 4 |
+| batch-r1239 | hsk3/ldialog 4 篇（l19/l20/l206/l207） | 4 |
+| batch-r1240 | hsk3/ldialog 4 篇（l208-l211） | 4 |
+| batch-r1241 | hsk3/ldialog 4 篇（l212-l215，**ldialog 清零**） | 4 |
 
-> 本轮实测（r1231 后）：AALTS 三字段齐全 **3622**、待补 **2391**、总 6013。zhongkao_en 已清零；剩余为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。hsk3 剩 ldialog40/single51/match30。
+> 本轮实测（r1241 后）：AALTS 三字段齐全 **3662**、待补 **2351**、总 6013。zhongkao_en 已清零；剩余为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。hsk3 剩 single51/match30。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
