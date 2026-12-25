@@ -13,7 +13,7 @@
   python3 tools/shuffle_qb_options.py --dry [--level ielts] [--limit 20] [--root app/AARTS-QB/data]
   不带 --dry 才会写回（默认 dry，不写盘）。
 """
-import json, os, re, sys, glob, random, argparse
+import json, os, re, sys, glob, random, argparse, collections
 
 LETTER = "ABCD"
 LATIN = re.compile(r"[A-Za-z]")
@@ -81,6 +81,7 @@ def main():
     ap.add_argument("--level", default=None)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--sample", type=int, default=0, help="dry 时打印前 N 题置换对照")
+    ap.add_argument("--simulate", action="store_true", help="内存置换后统计新 ans 分布，不写盘")
     ap.add_argument("--dry", action="store_true", default=True)
     ap.add_argument("--write", dest="dry", action="store_false")
     args = ap.parse_args()
@@ -88,6 +89,7 @@ def main():
     files = sorted(glob.glob(os.path.join(args.root, "*.json")))
     changed = skipped = checked = shown = 0
     issues = []
+    sim4 = collections.Counter(); sim2 = collections.Counter()
     for fp in files:
         if fp.endswith("index.json"):
             continue
@@ -106,6 +108,8 @@ def main():
                     issues.append((os.path.basename(fp), status))
                     continue
                 checked += 1
+                if args.simulate:
+                    (sim4 if len(q["options"]) == 4 else sim2)[new_q["ans"]] += 1
                 if args.sample and shown < args.sample:
                     print("=" * 60)
                     print(os.path.basename(fp), "旧ans=", q["ans"], "新ans=", new_q["ans"])
@@ -125,6 +129,13 @@ def main():
         if args.limit and checked >= args.limit:
             break
 
+    if args.simulate:
+        for tag, sim in (("四选一", sim4), ("二选一", sim2)):
+            tot = sum(sim.values())
+            if not tot:
+                continue
+            dist = {LETTER[k]: f"{v}({v*100//tot}%)" for k, v in sorted(sim.items())}
+            print(f"模拟打乱后 {tag} ans 分布(总{tot}): {dist}")
     print(f"处理题数: {checked}  跳过: {skipped}  写回文件: {changed}  dry={args.dry}")
     if issues:
         print("问题明细(前20):")
