@@ -739,8 +739,13 @@
 | batch-r1443 | hsk6/ldialog 3 篇（l09/l16/l176） | 3 |
 | batch-r1444 | hsk6/ldialog 3 篇（l19/l11/l178） | 3 |
 | batch-r1445 | hsk6/ldialog 3 篇（l181/l208/l211） | 3 |
+| batch-r1446 | hsk6/ldialog 3 篇（l212/l213/l12） | 3 |
+| batch-r1447 | hsk6/ldialog 3 篇（l17/l183/l207） | 3 |
+| batch-r1448 | hsk6/ldialog 3 篇（l06/l209/l177） | 3 |
+| batch-r1449 | hsk6/ldialog 3 篇（l214/l182/l20） | 3 |
+| batch-r1450 | hsk6/ldialog 3 篇（l215/l206/l210） | 3 |
 
-> 本轮实测（r1445 后）：AALTS 三字段齐全 **4675**、待补 **1338**、总 6013；hsk6/sdialog 120 已清零，ldialog 已补 24、待补 16，r1436–r1445 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；其后待补 hsk6 245、hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）。待补数以脚本实测为准。
+> 本轮实测（r1450 后）：AALTS 三字段齐全 **4690**、待补 **1323**、总 6013；hsk6/sdialog 120 已清零，ldialog 已补 39、待补 1（l05），r1436–r1450 自检 0 问题。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；其后待补 hsk6 230、hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
