@@ -623,8 +623,15 @@
 | batch-r1327 | hsk4/summary 6 篇（l152/l153/l154×2/l155/l156） | 6 |
 | batch-r1328 | hsk4/summary 6 篇（l157/l158/l159/l160/l271/l272） | 6 |
 | batch-r1329 | hsk4/summary 8 篇（l273/l274/l275/l286/l287/l288/l289/l290） | 8 |
+| batch-r1330 | hsk4/translation 6 篇（l161/l162/l163/l164/l165/l166） | 6 |
+| batch-r1331 | hsk4/translation 6 篇（l167/l168/l169/l170/l171/l172） | 6 |
+| batch-r1332 | hsk4/translation 13 篇（l173/l174/l175/l276/l277/l278/l279/l280/l291/l292/l293/l294/l295） | 13 |
+| batch-r1333 | hsk4/single 3 篇（l196/l197×2） | 3 |
+| batch-r1334 | hsk4/single 3 篇（l198/l199×2） | 3 |
+| batch-r1335 | hsk4/single 3 篇（l200×2/l201） | 3 |
+| batch-r1336 | hsk4/single 3 篇（l201×2/l202×2） | 3 |
 
-> 本轮实测（r1329 后）：AALTS 三字段齐全 **4034**、待补 **1979**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling、short、summary 已清零（hsk4 已补 291 篇自检 0 问题）。hsk4 剩余 translation 25、single 51、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
+> 本轮实测（r1336 后）：AALTS 三字段齐全 **4071**、待补 **1942**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling、short、summary、translation 已清零（hsk4 已补 328 篇自检 0 问题）。hsk4 剩余 single 39、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
