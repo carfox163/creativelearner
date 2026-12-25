@@ -1043,3 +1043,14 @@
   - retelling **284**（英 169 / 中 115）：复述要点；
   - translation **102**（英 24 / 中 78）：独立译文版本（与 `translation` 字段为另一版本，不可直接复制）。
 - **待确认口径**：剩余开放题参考答案的语言（随题目语言）、详略（要点句 vs 完整段）、是否引用原文；口径明确后按题型分批生成、逐条对照校验。本批仅 dictation 回填，**未推送、未构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第二批起，已推送 main、未构建）
+
+> 口径落地：答案语言随题目；short 给要点完整句；translation 复用该篇 `translation` 译文。通用回填脚本 `tools/apply_answer_batch.py`，批次清单存 `tools/question_batches/short_*.json`。
+
+- **translation 102 条已回填**：ans 取译文字段按元素空格拼接（`tools/fill_translation_ans.py`）。
+- **short 简答已回填 118 条**（对照原文 + 评分要点组织完整句）：
+  - cet4 **30**、cet6 **45**、zhongkao_en **43**；
+  - zhongkao_en 另 **2 条原文依据不足保留占位**（`zhongkao_en-l131` q0 工作日闭馆时间、`zhongkao_en-l135` q1 对话地点），不编造答案。
+- **剩余主观占位 1321 条**：short **724**、summary **313**、retelling **284**；后续按 ielts→kaoyan_en→tem4→tem8→toefl→gaokao_en→中文档 顺序分批生成、逐条对照校验。
+- **校验**：双库 `validate-qb.js` 退出 **0**；批次均本地 commit 后推送 main，**未触发 Cloudflare/Netlify 构建**。
