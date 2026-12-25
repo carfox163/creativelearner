@@ -546,8 +546,24 @@
 | batch-r1250 | hsk3/single 3 篇（l41×2/l42/l43） | 3 |
 | batch-r1251 | hsk3/match 3 篇（l216-l218） | 3 |
 | batch-r1252 | hsk3/match 3 篇（l219-l221） | 3 |
+| batch-r1253 | hsk3/single 3 篇（l44-l46） | 3 |
+| batch-r1254 | hsk3/single 3 篇（l46p1/l47/l48） | 3 |
+| batch-r1255 | hsk3/single 3 篇（l48p1/l49/l50） | 3 |
+| batch-r1256 | hsk3/single 3 篇（l50p1/l51×2） | 3 |
+| batch-r1257 | hsk3/single 3 篇（l52-l54） | 3 |
+| batch-r1258 | hsk3/single 3 篇（l55×3） | 3 |
+| batch-r1259 | hsk3/single 3 篇（l56-l58） | 3 |
+| batch-r1260 | hsk3/single 3 篇（l59/l60×2） | 3 |
+| batch-r1261 | hsk3/match 3 篇（l222-l224） | 3 |
+| batch-r1262 | hsk3/match 3 篇（l225/l61/l62） | 3 |
+| batch-r1263 | hsk3/match 3 篇（l63-l65） | 3 |
+| batch-r1264 | hsk3/match 3 篇（l66-l68） | 3 |
+| batch-r1265 | hsk3/match 3 篇（l69-l71） | 3 |
+| batch-r1266 | hsk3/match 3 篇（l72-l74） | 3 |
+| batch-r1267 | hsk3/match 3 篇（l75-l77） | 3 |
+| batch-r1268 | hsk3/match 3 篇（l78-l80） | 3 |
 
-> 本轮实测（r1252 后）：AALTS 三字段齐全 **3695**、待补 **2318**、总 6013。zhongkao_en 已清零；剩余为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。hsk3 剩 single24/match24。
+> 本轮实测（r1268 后）：AALTS 三字段齐全 **3743**、待补 **2270**、总 6013。**hsk3 已清零（396 篇自检 0 问题）**；剩余为中文档（hsk4/5/6/7_9、mhk3/4，填英文译文）。下一档进入 hsk4。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
