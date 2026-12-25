@@ -1090,3 +1090,24 @@
   - retelling 剩余档位：cet6 15、gaokao_en 25、hsk3 19、hsk4 22、hsk5 17、hsk6 16、hsk7_9 14、ielts 20、kaoyan_en 19、mhk3 13、mhk4 14、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
 - **下一轮断点**：从 summary cet6 起，按 summary→retelling、档位逐批推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
 - **校验**：双库 `validate-qb.js` 退出 **0**。
+
+### 三项遗留集中治理（2026-12-26，兜底选项 / 例句残句 / banked 泄露错位，已推送 main、未构建）
+
+> 口径：只做多源可互证的确定性修复，题干本身损坏、无法脚本安全定性的不盲改，逐条入账留待按原文改写。
+
+1. **兜底选项 26 条 WARN（25 题，AALTS 22 / AARTS 4）全部清除**：移除 `None/All of the above`、`Both A and B`、`Neither A nor B`，替换为基于原文的真实干扰项；同时去除选项内 `A./B./C./D.` 字母前缀与错序；对 `gaokao_en-l204 p0q3`、`gaokao_en-l221 p0q2`、`gaokao_en-l42 p0q0`、`ielts-l31 p0q0`、`ielts-l225 p0q2`、`zhongkao_en-l02 p0q3`、`gaokao_en-careful-2 p0q1`、`zhongkao_en-careful-15 p0q1`、`zhongkao_en-careful-18 p0q0` 等亦修正题干/解析使答案与原文一致。
+2. **vocab 例句残句 5 条全部按 `passage.text` 原句补全**：`kaoyan_en-l168` advent、`kaoyan_en-short-17` infrastructure、`gaokao_en-l210` signature、`hsk3-l47` 焦虑、`kaoyan_en-summary-21` blur。
+3. **banked 泄露/错位候选集中治理，共 558 处确定性修复（193 文件）**：
+   - **38 条空位紧邻重复泄题**：`___N___` 后紧跟 `options[ans]` 的重复词删除，同步修正 `passage.text`；
+   - **520 条 ans/explain 错位**：`explain` 唯一指向某选项词且该词不在题干其他位置时，重定 `ans` 并同步中文解析字母标号（其中 295 条与 `passage.answers[ph-1]` 互证，155 条属 `ans==空位编号` 的编号误用）。
+   - **剩余 250 条（106 文件）**：候选答案词残留在题干其他位置（源文生成期题干缺陷或合法句中词误报），无法脚本安全定性，明细入账 `tools/question_batches/banked_residual.json`，需逐条对照原文改写题干后另案处理。
+- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS 提醒 668、AALTS 提醒 396（均较上轮下降）；**未触发任何 Cloudflare/Netlify 构建**。
+
+### 分叉合并（2026-12-26，纳入远端三项治理 + 恢复被回退主观答案，本地 commit、未推送）
+
+> 背景：远端 `4b81c7c4`（WorkBuddy 三项治理）与本地 15 个主观回填批次分叉。合并口径：客观侧采用远端修复，主观侧保留本地已回填参考答案。
+
+- **合并结果**：纳入远端兜底选项、例句残句、banked 泄露/错位三项修复；客观题 `ans`/`options` 与远端一致。
+- **恢复被误清主观答案 204 条 / 169 卷**（全部 `options` 为空的纯主观题）：short **52**、summary **117**、retelling **35**；分档 cet4 20、cet6 15、gaokao_en 48、hsk3 25、hsk4 26、hsk5 19、mhk4 51；明细 `tools/question_batches/restore_subjective.json`。dictation 361、translation 360 未受影响。
+- **遗留观察（非合并引入，远端原状）**：`cet6-l72 p0q2`、`zhongkao_en-l14 p0q2` 选项含 `None/None.`，系数量题的"零个"语义干扰项，非"以上都不对"兜底项，暂保留；另 250 条 banked 题干损坏题仍在 `banked_residual.json` 另案。
+- **校验**：双库 `validate-qb.js` 退出 **0**；合并后本地 commit，**未推送 main、未触发任何 Cloudflare/Netlify 构建**。
