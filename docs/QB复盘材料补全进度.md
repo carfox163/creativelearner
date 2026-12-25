@@ -713,14 +713,23 @@
 | batch-r1417 | hsk5/short 7 篇（l154/l155/l156/l157/l158/l159/l160） | 7 |
 | batch-r1418 | hsk5/short 6 篇（l161/l162/l266/l267/l268/l269） | 6 |
 | batch-r1419 | hsk5/short 6 篇（l270/l281/l282/l283/l284/l285） | 6 |
+| batch-r1420 | hsk6/sdialog 6 篇（l186 p0/p1/p2、l187 p0/p1/p2） | 6 |
+| batch-r1421 | hsk6/sdialog 6 篇（l188 p0/p1/p2、l189 p0/p1/p2） | 6 |
+| batch-r1422 | hsk6/sdialog 6 篇（l190 p0/p1/p2、l191 p0/p1/p2） | 6 |
+| batch-r1423 | hsk6/sdialog 6 篇（l192 p0/p1/p2、l193 p0/p1/p2） | 6 |
+| batch-r1424 | hsk6/sdialog 6 篇（l194 p0/p1/p2、l195 p0/p1/p2） | 6 |
+| batch-r1425 | hsk6/sdialog 6 篇（l21 p0/p1/p2、l22 p0/p1/p2） | 6 |
 
-> 本轮实测（r1419 后）：AALTS 三字段齐全 **4531**、待补 **1482**、总 6013；**hsk5 整档 391 篇已清零**（r1385–r1419 自检 0 问题）。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；其后待补 hsk6 389、hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）；句不匹配均为 cet4 历史遗留（撇号归一误报/旧篇目），不在本轮范围。待补数以脚本实测为准。
+> 本轮实测（r1425 后）：AALTS 三字段齐全 **4567**、待补 **1446**、总 6013；**hsk5 整档 391 篇已清零**；hsk6 已补 36、待补 353（sdialog 推进中，r1420–r1425 自检 0 问题）。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；其后待补 hsk6 353、hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）。待补数以脚本实测为准。
 
-## 遗留质量项（历史篇目，未回改，待确认）
-- cet6-l131、cet6-l146：analysis 句与原文逐字不符。
-- cet6-l178：3 条 analysis 的 translation 为空串，句子/结构被截断。
-- cet4-l209、l227、cet6-l198：归一撇号后可命中，为误报，非缺陷。
-- hsk4-l12 段4：源文混入俄语词「там」（意为“那里”），译文按“在那里”如实译出，未改正文。
+## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
+- **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
+- **真实缺陷，留待主线闭环后最小修复批次统一处理**（AALTS 补库期间不穿插改动旧档，避免与在途改动分叉）：
+  - cet6-l131、cet6-l146：analysis 句与原文逐字不符，需重选句并回读命中。
+  - cet6-l178：3 条 analysis 的 translation 为空串，句子/结构被截断，需补全译文与结构。
+  - cet4-l131 一带：vocab.meaning 曾误写英文，需改回中文释义。
+- **源文瑕疵，不改正文**：hsk4-l12 段4 混入俄语词「там」（意为“那里”），译文按“在那里”如实译出；hsk5-careful-real-5 断句异常，按原样保留。
+- 决定依据：真实缺陷属英文档旧篇目，主线期间只本地提交、不 push；闭环后集中复核、逐条最小修复并单独提交，便于回滚。
 
 ## WorkBuddy 修改版副本评估结论（2026-12-25，豆包决策：只读保留，暂不合入）
 
