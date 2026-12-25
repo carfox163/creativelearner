@@ -615,8 +615,16 @@
 | batch-r1319 | hsk4/retelling 6 篇（l122/l123/l124/l125/l126/l127） | 6 |
 | batch-r1320 | hsk4/retelling 7 篇（l128/l129/l130/l261/l262/l263/l264） | 7 |
 | batch-r1321 | hsk4/retelling 6 篇（l265/l296/l297/l298/l299/l300） | 6 |
+| batch-r1322 | hsk4/short 6 篇（l131/l132/l133/l134/l135/l136） | 6 |
+| batch-r1323 | hsk4/short 6 篇（l137/l138/l139/l140/l141/l142） | 6 |
+| batch-r1324 | hsk4/short 6 篇（l143/l144/l145/l266/l267/l268） | 6 |
+| batch-r1325 | hsk4/short 7 篇（l269/l270/l281/l282/l283/l284/l285） | 7 |
+| batch-r1326 | hsk4/summary 6 篇（l146/l147/l148/l149/l150/l151） | 6 |
+| batch-r1327 | hsk4/summary 6 篇（l152/l153/l154×2/l155/l156） | 6 |
+| batch-r1328 | hsk4/summary 6 篇（l157/l158/l159/l160/l271/l272） | 6 |
+| batch-r1329 | hsk4/summary 8 篇（l273/l274/l275/l286/l287/l288/l289/l290） | 8 |
 
-> 本轮实测（r1321 后）：AALTS 三字段齐全 **3983**、待补 **2030**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling 已清零（hsk4 已补 240 篇自检 0 问题）。hsk4 剩余 short 25、summary 26、translation 25、single 51、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
+> 本轮实测（r1329 后）：AALTS 三字段齐全 **4034**、待补 **1979**、总 6013；hsk3 已清零，hsk4/sdialog、ldialog、tf、dictation、retelling、short、summary 已清零（hsk4 已补 291 篇自检 0 问题）。hsk4 剩余 translation 25、single 51、match 30，其后 hsk5/6/7_9、mhk3/4（填英文译文）；待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
