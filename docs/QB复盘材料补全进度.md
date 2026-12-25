@@ -993,6 +993,7 @@
   - AALTS：`gaokao_en-l248` p0q0、`hsk4-l97` p0q2、`hsk6-l96` p0q2、`ielts-l255` p0q4、`kaoyan_en-l92` p0q4、`kaoyan_en-l95` p0q1、`mhk3-l255` p0q2、`tem4-l252` p0q1、`tem8-l100` p0q4、`toefl-l252` p0q1；
   - 批次包 `tools/question_batches/tf_ans_fix.json`，修复前备份于 `/tmp/tf_fix_backup/`（易失）。
 - **解析方向冲突待核 9 条**（ans 与解析结论方向疑似相反，需对照原文再判定是改 ans 还是改解析，本轮未动解析文本）：清单 `tools/question_batches/tf_explain_conflict.json`。其中已确认 `hsk4-tf-19.json` p0q3：ans=0 与原文一致（正确），解析误写"与陈述矛盾"，属解析措辞写反，待后续修解析。
+- **冲突 9 条复核闭环**：逐条对照原文后，**ans 全部正确、无需反转**；其中 **2 条解析写反已修**（仅改解析文本，ans 不动）：`hsk4-tf-19.json` p0q3（矛盾→一致）、`hsk4-l89.json` p0q4（误归为小华说法→确为小明所说）。其余 **7 条低置信保留**（关键词误触或依据不足：`hsk5-l247`、`hsk6-l90`、`ielts-l93`、`kaoyan_en-l251`、`kaoyan_en-l95`、`tem4-l89`、`mhk3-tf-22`），清单 `status=kept-lowconf`。
 - **存疑保留**：`hsk4-l86`（小华/小丽观点混淆）、`ielts-l93`（1987 为说话者记忆非事实）、`kaoyan_en-l81`（A/B 指代需结合全文）、`kaoyan_en-l95`（现状习惯 vs 计划）、`tem4-l89`（摄像头依据不足）等低置信条目，ans 暂不动。
 - **校验**：双库 `validate-qb.js` 退出 **0**、无 ans 越界；`check_option_labels.py` 双库残留 **0**。本轮改动随本地 commit 攒批，**不推送、不构建**。
 
