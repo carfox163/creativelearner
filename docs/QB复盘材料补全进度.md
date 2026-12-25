@@ -808,7 +808,7 @@
 | batch-r1721–r1730 | mhk4/tf 30（l100、l246–l250、l251–l255、l81–l90、l91–l93、l94–l96、l97–l99；tf 整档清零） | 30 |
 | batch-r1731–r1736 | mhk4/translation 20（l161–l163、l164–l166、l167–l169、l170–l172、l173–l175、l276–l280；translation 整档清零，mhk4 整档闭环） | 20 |
 
-> 本轮实测（r1736 后）：AALTS 三字段齐全 **6013**、待补 **0**、总 **6013**，**AALTS 听力库复盘材料全部闭环**。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3/mhk4 全 16 档。mhk4 本轮 253 篇（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20）自检 0 问题（段数/五字段/四字段/句命中全过）。全库自检仅余历史遗留 6 条（cet4-l209/l227、cet6-l198 撇号归一误报；cet6-l131/l146/l178 真实缺陷，见下节遗留质量项），本轮新写档位 0 问题。
+> 本轮实测（r1736 后）：AALTS 三字段齐全 **6013**、待补 **0**、总 **6013**，**AALTS 听力库复盘材料全部闭环**；已归并远端金考帮手册/主页入口增量并一次性推送 `main`（合并提交 dc7a1fee），未触发 Cloudflare/Netlify 构建。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3/mhk4 全 16 档。mhk4 本轮 253 篇（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20）自检 0 问题（段数/五字段/四字段/句命中全过）。全库自检仅余历史遗留 6 条（cet4-l209/l227、cet6-l198 撇号归一误报；cet6-l131/l146/l178 真实缺陷，见下节遗留质量项），本轮新写档位 0 问题。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
