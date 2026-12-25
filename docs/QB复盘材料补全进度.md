@@ -489,8 +489,9 @@
 | batch-r1158 | zhongkao_en/summary 4 篇（l272-l275，**summary 清零**） | 4 |
 | batch-r1159–r1161 | zhongkao_en/translation 20 篇（l161-l175/l276-l280，**translation 清零**） | 20 |
 | batch-r1162–r1168 | zhongkao_en/single 24 篇（l196-l205/l236-l245/l41，剩 19 篇） | 24 |
+| batch-r1169–r1171 | zhongkao_en/single 9 篇（l42-l50，剩 10 篇） | 9 |
 
-> 本轮实测（r1168 后）：AALTS 三字段齐全 **3258**、待补 **2755**、总 6013。zhongkao_en 剩余：ldialog 40、single 19、match 30；其后最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
+> 本轮实测（r1171 后）：AALTS 三字段齐全 **3267**、待补 **2746**、总 6013。zhongkao_en 剩余：ldialog 40、single 10、match 30；其后最后中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
