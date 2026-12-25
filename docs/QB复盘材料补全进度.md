@@ -1082,11 +1082,11 @@
 - **short 简答本批及前序未入账回填**：hsk5 **50**、hsk6 **51**、hsk7_9 **46**、mhk3 **54**、mhk4 **51**、hsk4 尾条 **1**；批次清单 `short_hsk5.json`、`short_hsk6.json`、`short_hsk7_9.json`、`short_mhk3.json`、`short_mhk4.json`、`short_hsk4_tail.json`。
 - **short 收尾保留占位（低置信/依据不足，未编造）**：gaokao_en 1、hsk5 1、hsk7_9 3、ielts 2、kaoyan_en 4、tem4 1、tem8 2、toefl 1、zhongkao_en 2、hsk4 1；另有 7 条合法数字答案（10 路公交、$35、$50、1985×2、2025×2）保留原值。
 - **summary / retelling 本批回填 cet4 各 10 条**：`summary_cet4.json`、`retelling_cet4.json`；范文均对照原文与 explain 要点组织。
-- **summary 追加回填 cet6 15、gaokao_en 23 条**；**retelling 回填 cet4 10、gaokao_en 25 条**。
-- **剩余主观占位 514 条**：summary **265**、retelling **249**；short 已清零（剩余为上述保留占位与合法数字）。
-  - summary 剩余档位：hsk3 25、hsk4 25、hsk5 19、hsk6 18、hsk7_9 19、ielts 19、kaoyan_en 20、mhk3 20、mhk4 20、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
+- **summary 追加回填 cet6 15、gaokao_en 23、hsk3 25、hsk4 25 条**；**retelling 回填 cet4 10、gaokao_en 25 条**。
+- **剩余主观占位 464 条**：summary **215**、retelling **249**；short 已清零（剩余为上述保留占位与合法数字）。
+  - summary 剩余档位：hsk5 19、hsk6 18、hsk7_9 19、ielts 19、kaoyan_en 20、mhk3 20、mhk4 20、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
   - retelling 剩余档位：cet6 15、hsk3 19、hsk4 22、hsk5 17、hsk6 16、hsk7_9 14、ielts 20、kaoyan_en 19、mhk3 13、mhk4 14、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
-- **下一轮断点**：summary hsk3 起（中文档答案用中文），按 summary→retelling、档位逐批推进。
+- **下一轮断点**：summary hsk5 起（中文档答案用中文），按 summary→retelling、档位逐批推进。
   - retelling 剩余档位：cet6 15、gaokao_en 25、hsk3 19、hsk4 22、hsk5 17、hsk6 16、hsk7_9 14、ielts 20、kaoyan_en 19、mhk3 13、mhk4 14、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
 - **下一轮断点**：从 summary cet6 起，按 summary→retelling、档位逐批推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
 - **校验**：双库 `validate-qb.js` 退出 **0**。
