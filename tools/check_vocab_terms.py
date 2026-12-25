@@ -100,6 +100,9 @@ def matches(term, text):
 # 偶然同形、实为异根的词对，不得按同根归并
 ROOT_BLACKLIST = {frozenset(("diverge", "divert"))}
 
+# 词库候选题型：vocab 为待选词库（含干扰项），天然不全在原文，豁免原文匹配检查
+POOL_TYPES = {"banked", "matching", "match", "conclude"}
+
 
 def _same_root(bw, tok):
     if frozenset((bw, tok)) in ROOT_BLACKLIST:
@@ -124,6 +127,8 @@ def main():
         with open(path, encoding="utf-8") as fh:
             doc = json.load(fh)
         for pi, p in enumerate(doc.get("passages") or []):
+            if p.get("type") in POOL_TYPES:
+                continue
             for vi, v in enumerate(p.get("vocab") or []):
                 total += 1
                 if not matches(v.get("term", ""), p.get("text", "")):

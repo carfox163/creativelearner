@@ -964,3 +964,24 @@
 - **处置**：逐题对照原文与解析，剥离孤立字母、重建 4 选项（保留原有真实文本，缺失干扰项按原文语义补齐），按解析语义重定位 ans；`mhk3-l42` 4 条解析结论字母随新选项顺序同步（D→B、C→A、A→B 等）。批次包 `tools/question_batches/label_residue_fix.json`，落盘脚本 `tools/fix_label_residue.py`（dry 校验 4 选项非空/不重复/ans 合法，不做 ans 原值一致性断言——因原 ans 多已错位）。
 - **复核**：体检脚本 `check_option_labels.py` 双库残留 **0**；`validate-qb.js` 双库退出 **0**、无 ans 越界；本次 22 文件解析结论字母与 ans 对齐 **0** 不符。修复前原始文件备份于云主机 `/tmp/residue_backup/`（易失，重启后不可恢复）。
 - **说明**：全库另有存量历史解析措辞中描述干扰项字母（如"B、C 选项未提及"），属既有措辞、不影响判分，本轮未扩大改动；106 条 vocab 真脱节、200 套主观题缺口仍挂起待排期。
+
+### 英文 vocab 脱节甄别与精修（2026-12-26，分批处置，未推送）
+
+- **口径分层**：
+  1. **词库候选题型豁免**：`banked / matching / match / conclude` 的 vocab 为待选词库（含干扰项），天然不全在原文，校验脚本 `check_vocab_terms.py` 已加入 `POOL_TYPES` 白名单，不再做 term-原文匹配检查（纯脚本口径，不动数据）。
+  2. **普通篇近义/主题概括保留**：对话、single、short、summary、retelling、tf、careful、dictation、translation 等题型，term 为篇目核心词或近义/主题概括（如 deadline↔by Friday、congestion↔stuck in traffic、symptom↔fever and sore throat），教学可接受，**不强制逐字出现在原文**；中文档释义近义概括同口径保留。
+- **本轮处置明细（10 个数据文件，修复前备份于 `/tmp/vocab_fix_backup/`、`/tmp/vocab_del_backup/`、`/tmp/` 单文件备份，均易失）**：
+  - **格式断裂修复 1 条**：`cet6-careful-real-136-1.json` term `copings trategy` → `coping strategy`（原文 coping strategies）。
+  - **错位词替换为原文真实词 5 条**：
+    - `gaokao_en-l265.json` tablet → snacks（候机室看书篇）；
+    - `tem4-l131.json` database → study room（图书馆自习篇）；
+    - `cet6-short-12.json` diverge from → divert（时间被 diverted from study）；
+    - `gaokao_en-summary-20.json` leverage → carbon emissions（可再生能源篇）；
+    - `ielts-tf-24.json` faculty → workshop（面试工作坊篇）。
+  - **跨篇错配条目删除 4 条**（note/example 引用别篇语境、原文无对应词、篇内已有真实词覆盖）：
+    - `zhongkao_en-l233.json` p1 refund（值机篇，退票属 p2 延误篇）；
+    - `cet4-231.json` predictor（社会健康篇，example 讲 stress）；
+    - `cet4-242.json` prevalence（瓶装水篇，example 讲 flexible working）；
+    - `cet4-391.json` facade（自行车道篇，example 讲 green walls）。
+- **剩余定性**：按最新口径，普通篇英文脱节 **83** 条、中文 **241** 条，逐条复核为近义/主题概括或同根派生，教学可接受，不影响判分与入库；清单存档 `tools/question_batches/vocab_en_mismatch.json`（仅普通篇英文）。后续若需进一步收紧，可再逐条对照原文把概括词替换为原文词，属中风险精修，本轮不批量改写。
+- **校验**：双库 `validate-qb.js` 退出 **0**、无 error；`check_vocab_terms.py` 不匹配 AALTS 313、AARTS 11（含中文概括与英文概括，提醒级，不阻断入库）。本轮改动随本地 commit 攒批，**不推送、不触发 Cloudflare/Netlify 构建**。
