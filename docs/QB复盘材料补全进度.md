@@ -916,3 +916,11 @@
 - **全量体检（双库）**：坏 JSON 0、空选项 0、重复选项 0、四选一 ans 越界 0、占位残留 0、type 缺失 0、题干空 **0**。
 - **提交状态**：20 个批次 + 台账共 21 个 commit 已一次性推送 main（`1f1ed3ec`），**未触发 Cloudflare/Netlify 构建**；由用户统一手动构建。
 - **另案遗留（未写盘、待拍板）**：WorkBuddy 修改版副本是否合入 main；英文档少量历史截断句；23 条中文档 vocab.meaning 含 AI/VR/PPT/CBT 等专有缩写是否回改口径。
+
+### 缩写释义回改与截断例句补全（2026-12-26，B类 7 条 + 例句 1 条）
+
+- **口径**：中文档 vocab.meaning 用中文；A 类（释义完整、缩写作简称括注，如"…简称 AI/VR/APP""…（PPT）"）保留；B 类（释义被缩写占位、中文残缺）回改为完整中文释义。
+- **回改 B 类（AALTS 7 条）**：hsk7_9-l08/l152/l29/l36/l43、mhk4-l17 共 6 条"人工智能"统一为"使计算机模拟、延伸和扩展人类智能的技术"（mhk4-l17 作"研究如何使计算机模拟人类智能的学科"）；hsk7_9-l155"认知行为疗法"改为"通过改变不合理认知和行为反应来改善情绪的心理疗法，简称 CBT"。
+- **截断例句（AARTS 1 条）**：kaoyan_en-short-29 `commitment` 例句补全为"Many students are expressing their commitment to environmental sustainability."（依源文原句）。
+- **校验**：dry 0 错误；写盘后 B 类残留 0、8282 个 JSON 坏 0；A 类括注未误改。脚本 `tools/fill_abbr_meaning.py`，内置旧值断言、不覆盖其他内容。
+- **未动（待拍板）**：WorkBuddy 修改版副本是否合入；cet6-51 英文档混中文释义的口径问题；note 字段内搭配缩写（与 A 类一致，保留）。
