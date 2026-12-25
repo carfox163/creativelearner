@@ -753,8 +753,10 @@
 | batch-r1494–r1502 | hsk6/retelling 25 篇（l116–l130、l261–l265、l296–l300，retelling 清零） | 25 |
 | batch-r1503–r1511 | hsk6/summary 26 篇（l146–l160、l271–l275、l286–l290，summary 清零） | 26 |
 | batch-r1512–r1519 | hsk6/tf 24 篇（l100/l246/l247、l248/l249/l250、l251/l252/l253、l254/l255/l81、l82/l83/l84、l85/l86/l87、l88/l89/l90、l91/l92/l93） | 24 |
+| batch-r1520–r1521 | hsk6/tf 6 篇（l94/l95/l96、l97/l98/l99，tf 清零） | 6 |
+| batch-r1522–r1525 | hsk6/translation 9 篇（l161/l162/l163、l164/l165/l166、l167/l168/l169、l170/l171/l172） | 9 |
 
-> 本轮实测（r1519 后）：AALTS 三字段齐全 **4889**、待补 **1124**、总 6013；hsk6 已补 358、待补 31（tf 6、translation 25），r1451–r1519 自检 0 问题。hsk6 已清零题型：sdialog/ldialog/single/short/dictation/match/retelling/summary；其后待补 tf 6、translation 25。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；再其后 hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）。待补数以脚本实测为准。
+> 本轮实测（r1525 后）：AALTS 三字段齐全 **4907**、待补 **1106**、总 6013；hsk6 已补 376、待补 13（均为 translation），r1451–r1525 自检 0 问题。hsk6 已清零题型：sdialog/ldialog/single/short/dictation/match/retelling/summary/tf；其后待补 translation 13。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/ielts/tem4/tem8/toefl/zhongkao_en；再其后 hsk7_9 366、mhk3 362、mhk4 365（中文档填英文译文）。待补数以脚本实测为准。
 
 ## 遗留质量项（历史篇目，豆包分类决定 2026-12-25）
 - **误报，剔除，不再追修**：cet4-l209、cet4-l227、cet6-l198——归一右弯撇号后可命中，非缺陷。
