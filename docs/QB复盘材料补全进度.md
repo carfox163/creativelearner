@@ -510,8 +510,11 @@
 | batch-r1214 | hsk3/tf 8 篇（l253-l255/l81-l85） | 8 |
 | batch-r1215 | hsk3/tf 8 篇（l86-l93） | 8 |
 | batch-r1216 | hsk3/tf 6 篇（l94-l99，**hsk3 tf 清零**） | 6 |
+| batch-r1217 | hsk3/dictation 8 篇（l101-l108） | 8 |
+| batch-r1218 | hsk3/dictation 8 篇（l109-l115/l256） | 8 |
+| batch-r1219 | hsk3/dictation 9 篇（l257-l260/l301-l305，**dictation 清零**） | 9 |
 
-> 本轮实测（r1216 后）：AALTS 三字段齐全 **3497**、待补 **2516**、总 6013。zhongkao_en 已清零；剩余为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。hsk3 剩 ldialog40/dictation25/retelling25/short25/summary25/translation25/single51/match30。
+> 本轮实测（r1219 后）：AALTS 三字段齐全 **3522**、待补 **2491**、总 6013。zhongkao_en 已清零；剩余为中文档（hsk3/4/5/6/7_9、mhk3/4，填英文译文）。hsk3 剩 ldialog40/retelling25/short25/summary25/translation25/single51/match30。
 
 ## 遗留质量项（历史篇目，未回改，待确认）
 - cet6-l131、cet6-l146：analysis 句与原文逐字不符。
