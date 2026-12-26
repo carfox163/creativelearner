@@ -1486,3 +1486,13 @@
 - **分布**：打乱前 A20/B31/C14/D33，打乱后 A22/B20/C28/D28；全局四选一分布 24/25/25/24%，均衡达标。复扫全集中卷 0、ans 越界 0。
 - 校验：两端 validate EXIT=0；英文 vocab 不匹配 0。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第二十七批（2026-12-26，解析字母一致性 + analysis 脱节）
+
+- **解析字母指向修复**：扫描客观题"选项X正确/错误"与 ans 一致性，甄别选错题误报后，修复 5 条真冲突（ans 正确、解析字母错）：`daxue_zh-careful-40`×2、`xingce_zh-careful-16`、`zhongkao_zh-careful-14`、`ielts-l21`；同步解析中不符项列表。
+- **删坏题**：`hsk3-l210` 第4题选项与对话不匹配、无正确项且 ans 与解析自相矛盾，归档备份后删除，同步 index count 4→3。
+- **analysis 长难句重建**：非 banked 卷 6 条 analysis sentence 脱节/混排，重建为原文逐字句并配套 structure/translation/note：`cet6-24`（截除尾部粘连 F–M 段与水印）、`cet4-l218`、`cet4-l236`、`toefl-l300`、`cet6-summary-15`（去中文混排）、`ielts-conclude-19`（去中文"层出不穷"）。复扫非 banked 未命中 0。
+- **格式清理**：13 处 text 首尾换行/空白 strip。
+- **存量登记（未批量改）**：banked 181 卷 analysis sentence 为主题概括句、与挖空篇章非逐字对应，配套解析自洽、不影响答题；validate 不硬校验，留待后续专门重建，不盲目编造。
+- 校验：两端 validate EXIT=0；英文 vocab 不匹配 0；中文 vocab 未命中 0；规模 AARTS 3599 卷/18559 题、AALTS 4880 卷/13884 题，index 差集 0。
+- 纪律：仅本地 commit，未 push、未触发构建。
