@@ -1,0 +1,132 @@
+Creative<a class='foot-github' href='https://github.com/carfox163/creativelearner' target='_blank' rel='noopener noreferrer'>Learner</a> AI数字化语言研学空间 <span class='ver'>v1.63</span><br><button class='ai-setup' id='aiSetupBtn' type='button'>⚙ AI 模型管理</button><span class='foot-gap'></span><span id='curModelLabel'>当前大模型：硅基GLM</span><span class='foot-gap'></span><button class='ai-setup jinbang-link' id='jinbangBtn' type='button'>金考帮</button><span class='foot-gap'></span><a class='ai-setup' href='https://2006b.ysepan.com' target='_blank' rel='noopener noreferrer'>研学空间</a></div><div class='ai-mask' id='aiMask'><div class='ai-modal' role='dialog' aria-label='AI 模型设置'><h3>AI 模型设置</h3><div class='tip' id='aiTip'>请输入管理密码后切换默认出题模型。</div><div id='aiPwdStage'><input type='password' id='aiPwd' placeholder='管理密码' autocomplete='off'><div class='err' id='aiPwdErr'></div>
+<div class='actions'><button class='btn btn-ghost' type='button' id='aiPwdCancel'>取消</button><button class='btn btn-primary' type='button' id='aiPwdOk'>确认</button></div></div><div id='aiPickStage' style='display:none'><div class='tip' style='margin-bottom:8px'>硅基流动 / 智谱 各模型任选其一；标注「免费」的为当前账号免费档，「付费」为按量计费旗舰。</div><label class='opt'><input type='radio' name='aiEngine' value='sf-glm4-9b'> 硅基 · GLM-4-9B-0414（免费档 · 当前默认）</label><label class='opt'><input type='radio' name='aiEngine' value='sf-qwen25-7b'> 硅基 · Qwen2.5-7B-Instruct（免费档 · 备选）</label><label class='opt'><input type='radio' name='aiEngine' value='zp-glm4-flash250414'> 智谱 · GLM-4-Flash-250414（免费档 · 备选）</label><label class='opt'><input type='radio' name='aiEngine' value='zp-glm4-flash'> 智谱 · GLM-4-Flash（免费档 · 备选）</label><label class='opt'><input type='radio' name='aiEngine' value='zp-glm4-plus'> 智谱 · GLM-4-Plus（付费旗舰 · 按量计费，稳妥备选）</label><label class='opt'><input type='radio' name='aiEngine' value='ark-doubao-lite'> 火山方舟 · 豆包 Seed-2.1-lite（免费额度 · 备选）</label><div class='err' id='aiPickErr'></div><div class='actions'><button class='btn btn-ghost' type='button' id='aiPickCancel'>取消</button><button class='btn btn-primary' type='button' id='aiPickSave'>保存</button></div></div></div></div><script src='/assets/cl-auth.js'></script><script src='/assets/tts-studio.js'></script>
+<script>
+(function(){
+// 账号入口状态：已登录显示昵称，未登录显示登录/注册
+var accEnter=document.getElementById('accountEnter');
+function refreshAcc(){
+if(!window.CLAuth||!accEnter) return;
+CLAuth.getSession().then(function(session){
+if(!session){ accEnter.textContent='登录 / 注册'; return; }
+
+CLAuth.getProfile().then(function(p){
+accEnter.textContent=p&&p.nickname?('已登录 · '+p.nickname):'已登录';
+}
+);
+}
+);
+}
+
+if(window.CLAuth){ CLAuth.onChange(refreshAcc); refreshAcc(); }
+
+var LS_ENGINE='cl_ai_engine_v1';
+var AI_PWD='aaaaaa';
+var ENGINES={
+'sf-glm4-9b':{provider:'siliconflow',model:'THUDM/GLM-4-9B-0414',short:'硅基 GLM-4-9B',label:'硅基GLM'}
+,
+'sf-qwen25-7b':{provider:'siliconflow',model:'Qwen/Qwen2.5-7B-Instruct',short:'硅基 Qwen2.5-7B',label:'硅基Qwen'}
+,
+'zp-glm4-flash250414':{provider:'zhipu',model:'glm-4-flash-250414',short:'智谱 GLM-4-Flash-250414',label:'智谱GLM'}
+,
+'zp-glm4-flash':{provider:'zhipu',model:'glm-4-flash',short:'智谱 GLM-4-Flash',label:'智谱GLM'}
+,
+'zp-glm4-plus':{provider:'zhipu',model:'glm-4-plus',short:'智谱 GLM-4-Plus(付费)',label:'智谱GLM'}
+,
+'ark-doubao-lite':{provider:'volcengine',model:'doubao-seed-2-1-lite-260915',short:'豆包 2.1-lite(免费额度)',label:'火山豆包'}
+
+}
+;
+// 旧版二选一值映射到新组合键，避免老用户本地存储失效
+var LEGACY={siliconflow:'sf-glm4-9b',zhipu:'zp-glm4-plus'}
+;
+function getEngine(){try{var v=localStorage.getItem(LS_ENGINE);v=LEGACY[v]||v;return ENGINES[v]?v:'sf-glm4-9b'}
+catch(e){return'sf-glm4-9b'}
+}
+
+function setEngine(v){try{localStorage.setItem(LS_ENGINE,v)}
+catch(e){}
+}
+
+var mask=document.getElementById('aiMask');
+var pwdStage=document.getElementById('aiPwdStage');
+var pickStage=document.getElementById('aiPickStage');
+var pwdInput=document.getElementById('aiPwd');
+var pwdErr=document.getElementById('aiPwdErr');
+function refreshBtn(){
+var b=document.getElementById('aiSetupBtn');
+if(b){b.textContent='⚙ AI 模型管理';}
+
+var lbl=document.getElementById('curModelLabel');
+if(lbl){lbl.textContent='当前大模型：'+ENGINES[getEngine()].label;}
+
+}
+
+function open(){
+pwdStage.style.display='block';
+pickStage.style.display='none';
+pwdInput.value='';pwdErr.textContent='';
+mask.style.display='flex';
+setTimeout(function(){pwdInput.focus();}
+,50);
+}
+
+function close(){mask.style.display='none';}
+
+document.getElementById('aiSetupBtn').addEventListener('click',open);
+document.getElementById('aiPwdCancel').addEventListener('click',close);
+document.getElementById('aiPickCancel').addEventListener('click',close);
+document.getElementById('aiPwdOk').addEventListener('click',function(){
+if(pwdInput.value===AI_PWD){
+pwdStage.style.display='none';
+pickStage.style.display='block';
+var cur=getEngine();
+var radios=document.getElementsByName('aiEngine');
+for(var i=0;i<radios.length;i++){radios[i].checked=(radios[i].value===cur);}
+
+}
+else{
+pwdErr.textContent='密码不正确，请重试。';
+}
+
+}
+);
+document.getElementById('aiPickSave').addEventListener('click',function(){
+var radios=document.getElementsByName('aiEngine'),val=null;
+for(var i=0;i<radios.length;i++){if(radios[i].checked){val=radios[i].value;}
+}
+
+if(!val){document.getElementById('aiPickErr').textContent='请先选择一个模型。';return;}
+
+setEngine(val);refreshBtn();close();
+}
+);
+mask.addEventListener('click',function(e){if(e.target===mask){close();}
+}
+);
+pwdInput.addEventListener('keydown',function(e){if(e.key==='Enter'){document.getElementById('aiPwdOk').click();}
+}
+);
+refreshBtn();
+// ===== 金考帮入口：直接跳转手册页，口令统一在那里输入一次 =====
+// （旧版在首页先弹一次口令、进去又弹一次，已去掉首页这一道）
+document.getElementById('jinbangBtn').addEventListener('click',function(){location.href='app/jinbang/';}
+);
+// ===== TTS 云端工坊：固定入口直达 =====
+// 对外固定入口：https://creativelearner.org/#tts-studio
+// 将来云端地址或 sharecode 变化时，只改这一行即可。
+var TTS_DIRECT_URL = 'https://aalts-tts-studio.app.workbuddy.host/?sharecode=XMLV46MOHT';
+function gotoDirectTtsStudio() {
+if (location.hash === '#tts-studio') {
+// replace：不在首页留下历史记录，避免点「后退」又触发一次跳转
+location.replace(TTS_DIRECT_URL);
+}
+
+}
+
+window.addEventListener('hashchange', gotoDirectTtsStudio);
+gotoDirectTtsStudio(); // 地址栏直接带 #tts-studio 打开时立即生效
+}
+)();
+</script>
+</body>
+</html>
