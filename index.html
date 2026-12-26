@@ -432,7 +432,7 @@
     "zp-glm4-flash250414":{provider:"zhipu",model:"glm-4-flash-250414",short:"智谱 GLM-4-Flash-250414",label:"智谱GLM"},
     "zp-glm4-flash":{provider:"zhipu",model:"glm-4-flash",short:"智谱 GLM-4-Flash",label:"智谱GLM"},
     "zp-glm4-plus":{provider:"zhipu",model:"glm-4-plus",short:"智谱 GLM-4-Plus(付费)",label:"智谱GLM"},
-    "ark-doubao-lite":{provider:"volcengine",model:"doubao-seed-2-1-lite-260915",short:"豆包 2.1-lite(免费额度)",label:"火山豆包"}
+    "ark-doubao-lite":{provider:"volcengine",model:"doubao-seed-2-1-lite-260915",short:"豆包 Seed-2.1-lite(免费额度)",label:"火山豆包"}
   };
   // 旧版二选一值映射到新组合键，避免老用户本地存储失效
   var LEGACY={siliconflow:"sf-glm4-9b",zhipu:"zp-glm4-plus"};
@@ -489,34 +489,20 @@
   // （旧版在首页先弹一次口令、进去又弹一次，已去掉首页这一道）
   document.getElementById("jinbangBtn").addEventListener("click",function(){location.href="app/jinbang/";});
 
-  // ===== TTS 云端工坊：冷启动唤醒 =====
-  // 首选：服务端 /api/tts-warm?wait=1 轮询等待沙箱真正就绪（最可靠，无白屏）；
-  // 兜底：若本站唤醒函数不可用，退回「点击手势内先开窗 + 间隔 1.5s/3s 刷新」的旧方案。
-  var ttsLink=document.getElementById("ttsStudioLink");
-  var TTS_URL="https://aalts-tts-studio.app.workbuddy.host/?sharecode=XMLV46MOHT";
-  var TTS_WIN="creativelearner-tts-studio";
-  function ttsOpenOnce(){
-    var w=window.open(TTS_URL,TTS_WIN);
-    if(w){ try{ w.opener=null; }catch(e){} }
+  // ===== TTS 云端工坊：固定入口直达 =====
+  // 对外固定入口：https://creativelearner.org/#tts-studio
+  // 将来云端地址或 sharecode 变化时，只改这一行即可。
+  var TTS_DIRECT_URL = "https://aalts-tts-studio.app.workbuddy.host/?sharecode=XMLV46MOHT";
+
+  function gotoDirectTtsStudio() {
+    if (location.hash === "#tts-studio") {
+      // replace：不在首页留下历史记录，避免点「后退」又触发一次跳转
+      location.replace(TTS_DIRECT_URL);
+    }
   }
-  function ttsFallback(){
-    fetch("https://aalts-tts-studio.app.workbuddy.host/health?sharecode=XMLV46MOHT",{method:"GET",cache:"no-store"}).catch(function(){});
-    ttsOpenOnce();
-    setTimeout(ttsOpenOnce,1500);
-    setTimeout(ttsOpenOnce,3000);
-  }
-  if(ttsLink){
-    ttsLink.addEventListener("click",function(e){
-      e.preventDefault();
-      if(window.clTtsStudio && clTtsStudio.openConsole){
-        clTtsStudio.openConsole();
-      }else{
-        ttsFallback();
-      }
-    });
-  }
+  window.addEventListener("hashchange", gotoDirectTtsStudio);
+  gotoDirectTtsStudio(); // 地址栏直接带 #tts-studio 打开时立即生效
 })();
 </script>
 </body>
 </html>
-
