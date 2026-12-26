@@ -1438,3 +1438,10 @@
   - 需整卷重建 11 卷（答案错位/重复/选项池脱节）：`ielts-30`、`kaoyan_en-38`、`tem4-14`、`tem4-6`、`tem8-23`、`tem8-31`、`toefl-36`、`toefl-41`、`toefl-20`、`zhongkao_en-22`、`zhongkao_en-28`。
   - 顺序对齐、仅题干瑕疵 11 卷已由本批题干重建闭环。
 - 纪律：仅本地 commit（本地领先 origin/main 84 个提交），未 push、未触发构建；两端 validate EXIT=0，AARTS 提醒降至 410。
+
+### 第二十一批（2026-12-26，banked 残留卷整卷重建）
+
+- **整卷重建 7 卷**（text 保留，重配 15 选项与答案，修正错位/重复 ans）：`zhongkao_en-22`、`kaoyan_en-38`、`toefl-41`、`toefl-2`、`tem4-6`、`tem4-14`、`tem8-23`。
+- **待重建/甄别 15 卷**（清单 `tools/question_batches/banked_residual.json`，重复 ans 为主，含多空/碎片）：`gaokao_en-16`、`ielts-30`、`ielts-41`、`ielts-9`、`kaoyan_en-46`、`tem8-22`、`tem8-27`、`tem8-31`、`tem8-7`、`toefl-20`、`toefl-32`、`toefl-36`、`zhongkao_en-28`、`zhongkao_en-33`、`zhongkao_en-38`。
+- 复扫口径：多空 12、碎片 6、重复 ans 14 卷；其余为通用指令模板，按口径忽略。两端 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17467）。
+- 纪律：仅本地 commit，未 push、未触发构建。
