@@ -1168,7 +1168,9 @@
 
 - **本轮英文闭环 78 条**：zhongkao_en 14、gaokao_en/tem4 11、tem8/toefl 15、cet6 8、ielts 14、kaoyan_en 16；批次 JSON 存 `tools/question_batches/vocab_*.json`，落盘脚本 `apply_vocab_rewrite.py`（dryrun 校验新 term 原文可匹配）。
 - **脚本**：`check_vocab_terms.py` 补 `crept:creep`、`caught:catch` 不规则变形；新增 `check_vocab_zh.py` 中文子串复核。
-- **中文 241 条**（hsk3/4/5/6/7_9、mhk3/4）：抽样均为同义概括/词形变体（如"大一新生↔大学一年级学生""羊群↔一群羊""松一口气↔松了一口气"），属正常教学词卡，非真脱节；**暂不批量重写**，待口径拍板。
+- **中文 241 条逐条甄别**（hsk3/4/5/6/7_9、mhk3/4，`check_vocab_zh.py` 子串复核 + 逐条读原文）：除 6 条真脱节外，其余均为同义概括/词形变体（如"大一新生↔大学一年级学生""羊群↔一群羊""松一口气↔松了一口气"），属正常教学词卡，保留不改。
+- **中文真脱节 6 条整条重写**（批次 `vocab_zh_real.json`）：hsk6-l190 标志→左转、hsk6-l293 推荐信→证明、mhk3-l187 雷阵雨→雨、mhk3-l193 加班→计划、mhk4-l226 小组讨论→报告、mhk4-l228 画展→书法。另 mhk3-l229 p1「酒吧」同篇实词已占（音乐/吵），无替代词，保留待议。
+- **题干笔误修复**：4 个听力文件 6 处"航班的价值"→"航班的值机"（hsk3-l209、hsk3-l269、hsk5-l230、mhk4-l234）；cet4/cet6 中"价值较高/使用价值/文化价值"为正常词义，未动。
 - **脚本误报 2 条英文短语变体**：cet6-l279（origins）、cet6-l304（empty stomach），词本身正确，未改。
 - **文本污染**：清理 tem8-l227 正文混入的中文"适度"（"In fact,适度 play"→"In fact, play"）。
-- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS vocab 校验清零；AALTS 残留仅中文 241 + 2 条英文短语变体。未推送、未触发构建。
+- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS vocab 校验清零；AALTS 残留为中文同义概括变体 + 2 条英文短语变体。未推送、未触发构建。
