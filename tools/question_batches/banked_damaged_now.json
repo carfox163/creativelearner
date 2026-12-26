@@ -2,16 +2,10 @@
  "口径": "2026-12-26 按当前磁盘裸空位_{3,}正则复扫; 未盲改数据",
  "健康卷_ans解析自洽": 2164,
  "骨架卷_q纯占位号需整卷重建": {
-  "count": 8,
+  "count": 2,
   "files": [
-   "gaokao_en-banked-28.json",
-   "gaokao_en-banked-43.json",
    "kaoyan_en-banked-4.json",
-   "tem4-banked-22.json",
-   "tem4-banked-27.json",
-   "tem8-banked-6.json",
-   "toefl-banked-14.json",
-   "toefl-banked-4.json"
+   "tem4-banked-22.json"
   ]
  },
  "题空不等需对齐": {
@@ -291,5 +285,24 @@
  "损坏整卷": [
   "ielts-banked-11.json"
  ],
- "说明": "段首/句中空位与答案割裂、骨架卷、占位词库,均需整卷重建(定10空答案+配干扰词+题干解析对齐),不属单题ans回改可闭环范围"
+ "说明": "段首/句中空位与答案割裂、骨架卷、占位词库,均需整卷重建(定10空答案+配干扰词+题干解析对齐),不属单题ans回改可闭环范围",
+ "骨架卷_已重建": {
+  "count": 6,
+  "files": [
+   "gaokao_en-banked-28.json",
+   "toefl-banked-14.json",
+   "tem4-banked-27.json",
+   "toefl-banked-4.json",
+   "gaokao_en-banked-43.json",
+   "tem8-banked-6.json"
+  ]
+ },
+ "骨架卷_待补词重建": {
+  "count": 2,
+  "files": [
+   "kaoyan_en-banked-4.json",
+   "tem4-banked-22.json"
+  ],
+  "说明": "正文明确支撑词不足10个,需补同档词后重建"
+ }
 }
