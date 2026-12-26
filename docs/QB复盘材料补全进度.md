@@ -1840,3 +1840,25 @@
 - **校验**：双库 validate EXIT=0；英文 vocab 术语不匹配 0、中文 vocab 未命中 0；综合缺口扫描（空译文/空解析/analysis·vocab 空字段/meta 缺失/空题干/空答案）全 0；同卷同 term 重复组 0。
 - **最新规模基线**：AARTS **3599 卷 / 3647 篇 / 18559 题 / 10938 词**；AALTS **4880 卷 / 6213 篇 / 13884 题 / 18899 词**（词数较上轮减 55，为题内冗余去重，非删题）；index.json 未改动；主页 index.html v1.63 未触碰。
 - **遗留专项（待真题依据 / 人工命题复核，离线不盲改）**：#445 22 卷 banked 句中答案词外露/错位（4 false 邻句同形合法、8 safe 待挖空、9 misaligned 需对照真题重排）；#434 早期真题答案表逐套复核；`kaoyan_en-banked-21` analysis 回填漏并列动词待人工复核；truncated 4160 为尾部非终止标点宽口径误报，真截断（答案下标超空位）0。
+
+### 第六十八批（2026-12-27，早期真题答案表联网核对，#434）
+
+- **已核 4 卷 75 题（多源一致，库内答案全部正确，未改题）**：
+  - `cet4-03`（2000-01 三篇）：optical illusion 高速路错觉 ACCAB；Amtrak 广告策略 DBCDA；cram/butter 细菌结构 ABDCD。
+  - `cet4-04`（2000-01/06 四篇）：世界杯裁判实验 BCACB；福利改革 DCABD；制服优缺点 BADCD；人际关系 ABCAD。
+  - `cet4-07`（2002-01 四篇）：未来汽车 ACADC；猎狐 ACBBC；老年学流行 BBCDA；道德标准下滑 DBBAD。
+  - `cet4-08`（2002-06 四篇）：Holmes-Rahe 压力事件 CAADC；absent-mindedness BDCAB；蓝鲸水下监听 BACDA；有氧健身 BBCAD。
+  - 核对口径：以成套真题答案表为准（考研帮/无忧考网/233/新东方/查字典多源互证）；库内选项曾做位置均衡，判定按选项文本对应而非固定字母。
+- **遗留待核（保留原值，不盲改）**：同批"专项训练"无年份卷 `cet4-02/05/06/09/10/11/12` 共 7 卷 28 篇 140 题，待成套权威答案表逐套复核。`cet4-02` p0（1999-06 电磁干扰）q2/q4 与单源站点标注不一致，但不同公开源对该两题标准答案存在冲突（23 题乘客意愿/干扰未证实、25 题作者态度中性/不赞成全面禁机），按口径保留原值并列入待核，不凭单篇解析改题。
+- **校验**：本轮无数据写回；两端 validate 基线不变；index.json 未改动；主页 index.html v1.63 未触碰；本地与 origin/main 同步。
+
+### 第六十九批（2026-12-27，#445 22 卷 banked 文本层分级处置闭环，#455/#403）
+
+- **分级总览（22 卷全部分级定性）**：**fixed 13**（外露清理 7 + text 重建 6）、**false 4**（邻句同形合法，不动）、**在位保留 1**（tem4-banked-29 逐句回填核验通顺）、**遗留命题层错位 4**（text 层不可修复，待人工命题复核）。
+- **本轮外露清理 7 卷（空位在位，仅改写正文写死的答案词为同义干扰词，非 text 零漂移）**：kaoyan_en-banked-31（resources→equipment、services→support）、gaokao_en-banked-10（删空位1句尾重复 competitions、Cultural events→Festivals and performances）、kaoyan_en-banked-33（academic 外露改写）、kaoyan_en-banked-35（导语及空位句去 global）、gaokao_en-banked-2（resources→holdings）、gaokao_en-banked-43（influence→sway、导语 It connects people→It brings people together）、toefl-banked-41（offer→provide、experience→encounter）。
+- **本轮 text 整段重建 6 卷（以 quiz 题干为准串联连贯短文，10 空位按 answers 顺序编号、回填通顺、正文外露 0，非 text 字段零漂移）**：zhongkao_en-banked-28、tem8-banked-32、tem8-banked-31、tem4-banked-14、toefl-banked-2；连同前序 toefl-banked-3 样板共 fixed 13。
+- **analysis 长难句对齐**：重建/改写卷旧 analysis 句子与新 text 脱节，按"句子须逐字命中原文"口径从新 text 选无空位长句重写 6 条（gaokao-43、kaoyan-35、toefl-41、tem8-31、tem8-32、zhongkao-28）；体检 `analysis_summary` 7→1（仅剩前序遗留 kaoyan_en-banked-21）。
+- **合法不动 5 卷**：false 邻句同形 4（ielts-banked-28、tem4-banked-6、toefl-banked-25、ielts-banked-33）；在位保留 1（tem4-banked-29，"___4___ species" 为普通名词搭配，非答案词外露）。
+- **遗留命题层错位 4 卷（text 重建无法修复，待人工命题复核，未盲改）**：tem8-banked-12（动词 maintain 配句首连接词位、urgent 句尾重复）、tem8-banked-33（quiz 题干全为不完整片段、answers 功能混杂）、zhongkao_en-banked-39（disadvantages/contribution/careless/development 配句首或语法不通）、zhongkao_en-banked-20（题干与 answers 大面积错位）。
+- **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；综合体检 hard_errors 0、banked_misalign 0、seg_diff 0、missing_line 0、unmarked_join 0、leak 9→4（仅剩遗留 4 卷）；12 卷相对 HEAD 非 text 字段语义比对差异 0；规模基线不变（AARTS 3599/3647/18559/10938；AALTS 4880/6213/13884/18899）；index.json 未改动；主页 index.html v1.63 未触碰，workers/release.json/netlify/wrangler 无改动。
+- **遗留专项**：#434 早期真题待核 7 卷 140 题；#445 上述 4 卷命题层错位；kaoyan_en-banked-21 analysis 漏并列动词；39 卷真对话缺一方台词；36 篇段数差异；truncated 4160 为宽口径误报，真截断 0。
