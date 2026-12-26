@@ -1245,3 +1245,11 @@
 - 修复：此前多次 index 回滚备份导致 35 条新卷（tem8/toefl summary 与对话卷）磁盘存在但未登记 index.json；已全库扫描补齐，双库磁盘与 index 条目一一对应（AALTS 4879=4879、AARTS 3602=3602），无幽灵条目。
 - 复验：双库 validate EXIT=0；主观缺口=0；无 ans 越界/兜底/占位/截断硬错误；提醒仅为跨文件通用指令重复与少量 banked 自重复，非硬错误。
 - 遗留待拍板：banked 命题损坏 1052（missing_word 137 / conflict_quote 751 / conflict_cn 156 / answers_missing 8）+ banked_residual 250 条题干损坏；中文 vocab 子串 miss 244；英文历史短语脱节 2；vocab 条数难度梯度。
+
+### AALTS 中文文档 vocab 子串 miss 244 条全部归位（2026-12-26，本地 commit、未推送）
+
+- **范围**：hsk3 51、hsk6 47、mhk4 43、mhk3 41、hsk7_9 25、hsk5 23、hsk4 14，共 **244 条**。
+- **口径**：term 主干须为 passage.text 归一化连续子串；能换则 term 换成原文实义词/连续短语（含"的/了"等助词的原文完整形式），原文无对应词则整条重写（term+meaning+note+example 均中文）；避开被校验脚本剔除的阿拉伯数字导致主干与原文错位。
+- **工具**：`tools/fix_vocab_zh.py`（定向深拷贝单条、保留其余字段）；批次包存 `tools/question_batches/vocab_zh_fix_*.json`。
+- **复验**：`check_vocab_zh.py` 未命中 **0**；双库 validate EXIT=0；英文 vocab 仅余历史遗留 2 条（cet6-l279、cet6-l304，待拍板）。
+- **遗留待拍板**：banked 命题损坏 1052、banked_residual 250 题干损坏、英文历史短语脱节 2、vocab 条数难度梯度。
