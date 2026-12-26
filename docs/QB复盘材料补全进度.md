@@ -1518,3 +1518,11 @@
 - **修复**：将 ans 回填为与 translation 一致的中文参考译文；改前备份归档。复扫全库 ans 纯说话人标记/空/占位 0。
 - 校验：AALTS validate EXIT=0；主观题 ans 异常 0；规模不变。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第三十一批（2026-12-26，banked 词池/答案字段与 quiz 全库对齐）
+
+- **定位**：复核 banked 选词填空卷时发现，前序 quiz 重建后 `passage.words`（15 词池）与 `passage.answers`（10 正确词）未同步，滞后于 `quiz[i].options/ans`。
+- **同步口径**：以 quiz 为准——`words = quiz[0].options`（全卷共用 15 词池，已校验各题 options 完全一致、ans 无越界）；`answers[i] = quiz[i].options[quiz[i].ans]`。
+- **范围**：AARTS 阅读库 243 卷 banked（words 滞后 32 卷、answers 滞后 243 卷）；改前备份归档。同步后 words/answers 滞后均为 0。
+- 校验：AARTS validate EXIT=0；英文 vocab 不匹配 0；quiz 选项/答案未改动，仅对齐存档字段。
+- 纪律：仅本地 commit，未 push、未触发构建。
