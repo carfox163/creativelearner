@@ -1862,3 +1862,11 @@
 - **遗留命题层错位 4 卷（text 重建无法修复，待人工命题复核，未盲改）**：tem8-banked-12（动词 maintain 配句首连接词位、urgent 句尾重复）、tem8-banked-33（quiz 题干全为不完整片段、answers 功能混杂）、zhongkao_en-banked-39（disadvantages/contribution/careless/development 配句首或语法不通）、zhongkao_en-banked-20（题干与 answers 大面积错位）。
 - **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；综合体检 hard_errors 0、banked_misalign 0、seg_diff 0、missing_line 0、unmarked_join 0、leak 9→4（仅剩遗留 4 卷）；12 卷相对 HEAD 非 text 字段语义比对差异 0；规模基线不变（AARTS 3599/3647/18559/10938；AALTS 4880/6213/13884/18899）；index.json 未改动；主页 index.html v1.63 未触碰，workers/release.json/netlify/wrangler 无改动。
 - **遗留专项**：#434 早期真题待核 7 卷 140 题；#445 上述 4 卷命题层错位；kaoyan_en-banked-21 analysis 漏并列动词；39 卷真对话缺一方台词；36 篇段数差异；truncated 4160 为宽口径误报，真截断 0。
+
+### 第七十批（2026-12-27，#434 早期真题答案核对续：cet4-05 全卷复核）
+
+- **cet4-05（2001-01 四篇 20 题，对照考研帮原卷选项文本逐题核验，库内答案全部正确，未改题）**：
+  - P1（狗训练 21-25）：ACBDC；P2（工科生与文科 26-30）BDDCA；P3（节能住宅室内污染 31-35）：BACBC；P4（饮料罐押金回收 36-40）：DABDC。
+  - 口径：考研帮页面选项文本与库内一一对应、未重排，据此判定；听力室 tingroom 对 23/25 两题字母标注与考研帮冲突（23 作 C、25 作 A），但考研帮附完整选项可逐字对照，采信考研帮（23 B、25 C），库内一致。
+- **遗留待核（保留原值，不盲改）**：同批专项训练卷 cet4-02/06/09/10/11/12 共 6 卷 24 篇 120 题；cet4-02 p0 两题答案源间冲突已在前批记录。
+- **校验**：本轮无数据写回；双库 validate 基线不变；index.json 未改动；主页 index.html v1.63 未触碰。
