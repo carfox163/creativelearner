@@ -1,0 +1,25 @@
+name: apply-home-v163
+on:
+  push:
+    branches: [main]
+    paths: ['tools/.home_part4.txt']
+jobs:
+  join:
+    if: "!contains(github.event.head_commit.message, 'apply-home-v163')"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Join parts and commit
+        run: |
+          cat tools/.home_part1.txt tools/.home_part2.txt tools/.home_part3.txt tools/.home_part4.txt > index.html
+          rm -f tools/.home_part*.txt .github/workflows/apply-home-v163.yml
+          git config user.name CreativeLearner
+          git config user.email carter1343@163.com
+          git add -A
+          git commit -m "docs(home): 主页升级 v1.63，更新标题与平台简介 (apply-home-v163)"
+          git push origin main
