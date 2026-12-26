@@ -32,6 +32,13 @@
 
 配置完访问 `https://<域名>/api/__health` 自检，返回体里的 `configured` 全是 `true` 即到位（只报有没有配，不回显值）。
 
+
+> **2026-12-27 变量已补齐（终态）**：Worker 生产环境现有 **8 条绑定**：`ADMIN_PASS`、`AI_PROVIDER`、`ARK_API_KEY`、
+> `SILICONFLOW_API_KEY`、`SUPABASE_SECRET_KEY`、`SUPABASE_URL`、`TTS_STUDIO_BASE`、`TTS_STUDIO_SHARECODE`。
+> `/api/__health` 的 `configured` 全部为 `true`、`supabaseFallback=false`。补齐方式已改为 Cloudflare API
+> （`PUT /accounts/{account_id}/workers/scripts/creativelearner/secrets`，令牌要有 Workers Scripts 编辑权；
+> `secrets-bulk` 对只读令牌返回 10405，单条 PUT 可用）。
+
 #### 2.1.1 现状（2026-12-27 复测，重要）
 
 `https://creativelearner.dpdns.org/api/__health` 实测只有 `SUPABASE_URL / AI_PROVIDER / SILICONFLOW_API_KEY / ZHIPU_API_KEY` 为 `true`，
