@@ -1463,3 +1463,12 @@
 - **语种口径统一**：10 卷 summary 中英混排指令统一为纯中文"用60-80字概括。"；`toefl-l273` 保留英文说明译为中文；`tem8-l267` 题干"云南"改 Yunnan。
 - **终检规模**：AARTS 3599 卷 / 18559 题；AALTS 4880 卷 / 13885 题；登记-磁盘双向差集 0。两端 validate EXIT=0（AARTS 389 提醒 / AALTS 362 提醒）；英文 vocab 不匹配 0（7068 / 17467），中文 vocab 未命中 0；meta/index 不一致 0、ans 越界 0、解析缺 0、截断 0、tf 方向冲突 0。
 - 纪律：仅本地 commit，未 push、未触发 Cloudflare/Netlify 构建。
+
+### 第二十四批（2026-12-26，translation 水印与混入块清理、段数对齐）
+
+- **translation 尾部单元号水印**：19 卷（cet4-02~21 系列）译文尾部残留"第N单元/Unit NN"水印段，逐段剔除，段数与 text 对齐。
+- **translation 残留题目/选项块**：8 卷（text 已截除混入块）译文尾部误粘题干+A-D 选项/指令块，按 text 真实材料段数截除：`cet4-l218`、`cet4-l236`、`cet6-l189`、`hsk3-l75`、`hsk5-l101`、`hsk5-l90`、`hsk6-l80`、`zhongkao_en-l245`。
+- **text 缺换行修复**：`mhk3-l305` 中文对话挤在一行，按 M:/W: 标记拆为 6 行，与英文 translation 6 段对齐。
+- **口径差异保留**：3 卷（cet4-300、cet6-58、cet6-90）单个材料段译文被拆成两段，属分段口径差异，内容正确，不强行合并。
+- 校验：两端 validate EXIT=0；ans/options 零改动；vocab term 命中 0 脱节。
+- 纪律：仅本地 commit，未 push、未触发构建。
