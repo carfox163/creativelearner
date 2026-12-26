@@ -1219,3 +1219,10 @@
 - **hsk7_9 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。题材按 7-9 级书面化口径（学术/城建/终身学习/遗产/择业等），vocab 释义中文、term 均为原文子串。
 - 生成脚本存 `tools/gen_mhk4_*.py`、`tools/gen_hsk79_*.py`；双库 validate EXIT=0，中文 vocab 子串校验无 miss。
 - **剩余缺口 125 套**：ielts / tem4 / tem8 / toefl / zhongkao_en 共 5 个英文档，五题型各缺 5 套；英文档需英文题干与英文复盘材料，下一批核对现有英文档模板后生成。
+
+### AALTS 主观补量：ielts、tem4 五题型闭环（2026-12-26，本地 commit、未推送）
+
+- **ielts 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。英文档：text 英文、translation 中文数组段数对齐、vocab 英文 term+缩写+中文释义，ans 按题型分（dictation=text；retelling/summary=英文范文；translation=中文译文）。
+- **tem4 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。沿用 ielts 结构；short/translation 为 M/W 对话，脚本内置对话换行补回。
+- 生成脚本存 `tools/gen_ielts_*.py`、`tools/gen_tem4_*.py`；双库 validate EXIT=0，英文 vocab 子串/同根校验无脱节，translation ans 无 4 字母以上英文残留。
+- **剩余缺口 75 套**：tem8 / toefl / zhongkao_en 共 3 个英文档，五题型各缺 5 套。
