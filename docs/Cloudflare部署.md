@@ -36,6 +36,12 @@
 
 `https://creativelearner.dpdns.org/api/__health` 实测只有 `SUPABASE_URL / AI_PROVIDER / SILICONFLOW_API_KEY / ZHIPU_API_KEY` 为 `true`，
 **`SUPABASE_SECRET_KEY`（service_role）与 `ADMIN_PASS` 在 Worker 侧并未配置**（早期记录写的 `SUPABASE_SERVICE_ROLE_KEY` 也不存在）。
+
+> **2026-12-27 已补齐（本段保留历史，供以后排查对照）**：Cloudflare 控制台 → Workers → creativelearner →
+> 设置 → 运行时变量和密钥，已新增两条加密变量 `SUPABASE_SECRET_KEY`（service_role）与 `ADMIN_PASS`。
+> 复测 `/api/__health`：`configured.SUPABASE_SECRET_KEY=true`、`configured.ADMIN_PASS=true`、`supabaseFallback=false`，
+> 读库接口已回 Worker 本地执行（响应头不再出现 `x-cl-api-via`）；`/api/papers-public` 返回 29 篇，
+> `/api/shares-public` 由原来的 404 变为 200（Cloudflare 侧代码本就包含 shares 系列，只差密钥）。
 后果：`/api/papers-public` 等一切读库接口整片报「服务端尚未配置 Supabase 环境变量」，论文目录打不开。
 
 已经做的两层处理：
