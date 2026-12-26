@@ -1,0 +1,28 @@
+{
+  "note": "跨文件正文重复且题干/选项同序但 ans 不一致的待核组。去采集水印后正文归一化指纹撞车，validate 判为硬错误。处置口径：须对照原文逐题判定正确答案，再决定保留哪一卷 / 对齐两套 ans；未核前不删卷、不改答案。",
+  "items": [
+    {
+      "file_a": "cet4-14.json",
+      "passage_a": 1,
+      "file_b": "cet4-16.json",
+      "passage_b": 0,
+      "type": "careful",
+      "symptom": "正文完全重复、题干相同、选项同序；ans 不一致",
+      "ans_a": [1, 3, 3, 0, 2],
+      "ans_b": [0, 1, 3, 2, 3],
+      "note": "b.p0 对应 a.p1"
+    },
+    {
+      "file_a": "cet4-14.json",
+      "passage_a": 0,
+      "file_b": "cet4-16.json",
+      "passage_b": 1,
+      "type": "careful",
+      "symptom": "正文完全重复、题干相同、选项同序；ans 不一致",
+      "ans_a": [2, 0, 1, 2, 0],
+      "ans_b": [2, 3, 1, 0, 1],
+      "note": "b.p1 对应 a.p0"
+    }
+  ],
+  "pending": "逐题对照原文定正确答案；若两套答案同源选项打乱则对齐下标，若确为撞篇目则去重保留一套。"
+}
