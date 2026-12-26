@@ -1212,3 +1212,10 @@
 - **mhk3 补量 24 套**：dictation 4（l281-284 校园/端午/早餐/公交）、retelling 5（l285-289 志愿/中秋/登山/学车/晨跑）、short 5（l290-294 问路/购物/天气/就医/爱好）、summary 5（l295-299 交通/图书馆/饮食/节水/春节）、translation 5（l300-304 借书/就医/郊游/公交/食堂）。
 - 生成脚本存 `tools/gen_mhk3_*.py`；translation 逐句数组、summary 对话+范文段、其余单段英译，均经 validate 与中文 vocab 校验通过。
 - **剩余缺口 175 套**：hsk7_9 / ielts / mhk4 / tem4 / tem8 / toefl / zhongkao_en 共 7 档，五题型各缺 5 套；清单见 `aalts_subject_gap.json`。下一批优先中文档 mhk4、hsk7_9。
+
+### AALTS 主观补量：mhk4、hsk7_9 五题型闭环（2026-12-26，本地 commit、未推送）
+
+- **mhk4 补量 25 套**：dictation 5（l281-285）、retelling 5（l286-290）、short 5（l291-295）、summary 5（l296-300）、translation 5（l301-305）。
+- **hsk7_9 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。题材按 7-9 级书面化口径（学术/城建/终身学习/遗产/择业等），vocab 释义中文、term 均为原文子串。
+- 生成脚本存 `tools/gen_mhk4_*.py`、`tools/gen_hsk79_*.py`；双库 validate EXIT=0，中文 vocab 子串校验无 miss。
+- **剩余缺口 125 套**：ielts / tem4 / tem8 / toefl / zhongkao_en 共 5 个英文档，五题型各缺 5 套；英文档需英文题干与英文复盘材料，下一批核对现有英文档模板后生成。
