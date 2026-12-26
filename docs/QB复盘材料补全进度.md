@@ -1570,3 +1570,11 @@
 - **结果**：第一批 20 卷（gaokao_en 档）analysis 重建完成，sentence 逐字命中 0 未命中；banked 逐字命中卷 115→135；cet6-l142 译文 7→6 段对齐。AARTS validate EXIT=0；quiz 选项/答案未改动。
 - **存量**：剩余 145 卷 banked analysis 待后续批次重建；其中 kaoyan_en-banked-21 全碎片句按答案词复原。
 - 纪律：仅本地 commit（领先 origin/main 118），未触发构建。
+
+### 第三十七批（2026-12-26，banked analysis 概括句重建第二批 144 卷，#427 闭环）
+
+- **定位**：剩余 144 卷有候选句 + 1 卷全碎片句。按档位推进：ielts 16、toefl 14、gaokao_en 6、zhongkao_en 21、kaoyan_en 27、tem4 32、tem8 28。
+- **修复口径**：sentence 取 text 中不含 `___N___` 的完整句（逐字子串），配套重写 structure/translation/note；首句含空位的卷取其后首个无空位句。改前备份归档。
+- **结果**：144 卷重建完成，sentence 逐字命中 0 未命中；banked 逐字命中卷 135→279。`kaoyan_en-banked-21` 全碎片句，analysis 为答案词复原通顺句（挖空句固有例外，配套解析自洽）。AARTS validate EXIT=0；quiz 选项/答案未改动。
+- **终检**：两端 validate EXIT=0；英文/中文 vocab 不匹配 0；规模基线一致（AARTS 3599 卷/18559 题/10938 词，AALTS 4880 卷/13884 题/18954 词）；index 双向差集 0；空题干/ans 越界/tf 异常 0。
+- 纪律：仅本地 commit，未触发构建。
