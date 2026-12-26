@@ -69,6 +69,53 @@ const SECRET_KEYS = [
   "TTS_STUDIO_SHARECODE"
 ];
 
+// ---- 缺 Supabase 密钥时的兜底：转投主站（Netlify）同一份接口 ----
+// Cloudflare 侧若只有 SUPABASE_URL、没有 service_role，需要读库的接口会整片 500
+// （论文目录、留言板、班级、账号这些都读 Supabase）。主站 Netlify 环境变量是全的，
+// 所以这里反向代理过去，页面先能用；等 Cloudflare 后台补上 SUPABASE_SECRET_KEY，
+// 兜底自动失效，重新走本 Worker 内的函数，不需要再改代码。
+const UPSTREAM_API = "https://creativelearner.org";
+const SUPABASE_FUNCS = new Set([
+  "board-public",
+  "board-admin",
+  "users-signup",
+  "users-admin",
+  "classroom",
+  "papers-public",
+  "papers-admin",
+  "papers-submit",
+  "shares-public",
+  "shares-admin",
+  "qq-sync"
+]);
+
+function hasSupabaseKey(env) {
+  return !!(env && (env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SERVICE_KEY));
+}
+
+async function proxyToUpstream(req, url, name) {
+  const target = UPSTREAM_API + "/api/" + name + (url.search || "");
+  const headers = new Headers(req.headers);
+  headers.delete("host");
+  const init = { method: req.method, headers, redirect: "manual" };
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    init.body = await req.arrayBuffer();
+  }
+  let resp;
+  try {
+    resp = await fetch(target, init);
+  } catch (e) {
+    return json(502, {
+      error: "主站接口不可达（Cloudflare 侧未配置 Supabase 密钥，兜底代理失败）",
+      detail: (e && e.message) ? e.message : String(e)
+    });
+  }
+  const out = new Headers(resp.headers);
+  out.set("Cache-Control", "no-store");
+  out.set("x-cl-api-via", "netlify-fallback");
+  return new Response(resp.body, { status: resp.status, headers: out });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -100,6 +147,7 @@ export default {
           rev: "20261227-alias",
           functions: FUNCTIONS,
           cache: "workers-cache-api",
+          supabaseFallback: !hasSupabaseKey(env),
           configured,
           // 只报「这几个常见命名有没有配」，绝不回显值，方便定位换平台后的变量名不一致
           candidates: {
@@ -115,6 +163,11 @@ export default {
 
       const load = LOADERS[name];
       if (!load) return json(404, { error: "未知接口：" + name, available: FUNCTIONS });
+
+      // 需要读库但本 Worker 没有 Supabase 密钥 → 转投主站同一份接口（见 proxyToUpstream）
+      if (SUPABASE_FUNCS.has(name) && !hasSupabaseKey(env)) {
+        return proxyToUpstream(req, url, name);
+      }
 
       try {
         const mod = await load();
