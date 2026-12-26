@@ -1239,3 +1239,9 @@
 - **zhongkao_en 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。中考生活化口径：校园/家庭/爱好/天气/购物/出行等简单短句。
 - 生成脚本存 `tools/gen_zhongkao_*.py`；双库 validate EXIT=0，英文 vocab 无脱节，translation ans 无英文残留。
 - **至此 AALTS 主观五题型各 25 套基线全部达标，主观缺口 = 0**。
+
+### 复检：index 一致性修复与全库复核（2026-12-26，本地 commit、未推送）
+
+- 修复：此前多次 index 回滚备份导致 35 条新卷（tem8/toefl summary 与对话卷）磁盘存在但未登记 index.json；已全库扫描补齐，双库磁盘与 index 条目一一对应（AALTS 4879=4879、AARTS 3602=3602），无幽灵条目。
+- 复验：双库 validate EXIT=0；主观缺口=0；无 ans 越界/兜底/占位/截断硬错误；提醒仅为跨文件通用指令重复与少量 banked 自重复，非硬错误。
+- 遗留待拍板：banked 命题损坏 1052（missing_word 137 / conflict_quote 751 / conflict_cn 156 / answers_missing 8）+ banked_residual 250 条题干损坏；中文 vocab 子串 miss 244；英文历史短语脱节 2；vocab 条数难度梯度。
