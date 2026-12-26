@@ -1562,3 +1562,11 @@
 - **修复**：沿用第三十一批口径，以 quiz 为准——`words=quiz[0].options`，`answers[i]=options[ans]`；同步前校验各题 options 一致、ans 无越界。改前备份归档。
 - **结果**：420 卷 banked words/answers 全部对齐，不一致 0；AARTS validate EXIT=0；quiz 选项/答案未改动。
 - 纪律：仅本地 commit（领先 origin/main 116），未 push、未触发构建。
+
+### 第三十六批（2026-12-26，banked analysis 概括句重建第一批 20 卷 + cet6-l142 译文空段清理）
+
+- **定位**：#427 存量 165 卷 banked analysis 为主题概括句、sentence 不在碎片 text 中；另 cet6-l142 译文末尾残留 1 个空段。
+- **修复口径**：sentence 取 text 中不含 `___N___` 的完整句（逐字子串），配套重写 structure/translation/note；首句含空位的卷取其后首个无空位句。改前备份归档。
+- **结果**：第一批 20 卷（gaokao_en 档）analysis 重建完成，sentence 逐字命中 0 未命中；banked 逐字命中卷 115→135；cet6-l142 译文 7→6 段对齐。AARTS validate EXIT=0；quiz 选项/答案未改动。
+- **存量**：剩余 145 卷 banked analysis 待后续批次重建；其中 kaoyan_en-banked-21 全碎片句按答案词复原。
+- 纪律：仅本地 commit（领先 origin/main 118），未触发构建。
