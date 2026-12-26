@@ -1174,3 +1174,20 @@
 - **脚本误报 2 条英文短语变体**：cet6-l279（origins）、cet6-l304（empty stomach），词本身正确，未改。
 - **文本污染**：清理 tem8-l227 正文混入的中文"适度"（"In fact,适度 play"→"In fact, play"）。
 - **校验**：双库 `validate-qb.js` 退出 **0**；AARTS vocab 校验清零；AALTS 残留为中文同义概括变体 + 2 条英文短语变体。未推送、未触发构建。
+
+### index/meta 文案同步 + banked 下标错位归位（2026-12-26，本地 commit、未推送）
+
+**AARTS index/meta 同步**
+- **title 81 条**：index 为通用占位、meta 为具体名，按更具体的 `meta.title` 回填 `index.title`（cet4 26/cet6 18/kaoyan_en 11/hsk4 16/hsk5 3/hsk6 7）。
+- **source 12 条**：11 条 kaoyan_en 域名分歧按全库主流 `english-exam.lazynote.cn`（meta 204 / index 193）回填 index；1 条 cet4-22 自编卷反向以 index 更全描述补全 meta.source。source 真实出处未经外部核实，仅按全库主流口径统一。
+- 残留 title/source 差异 **0**；双库 validate EXIT=0。
+
+**banked 选词填空下标错位**
+- 模型复核：`answers` 按空位序（编号档 `___N___` 用 `answers[ph-1]`，无编号中文档按 quiz 序 `answers[i]`），`quiz.ans` 指向 options 下标；解析 explain 引号首词为命题认定答案。
+- **已闭环 122 条**：`answers` 与解析双源一致、答案词在词库且下标唯一，仅 ans 下标绑错，已归位（59→60 文件）。commit `7fe23c7f`。
+- **剩余命题损坏 1052 条**（台账 `tools/question_batches/banked_damaged.json`，未盲改）：
+  - 答案词缺失于词库 **137**：answers/解析指向的词不在 options/words，需补词或重选；
+  - 引号词与 answers 真冲突 **751**：解析认定词与标准答案互相打架，需对照原文重定；
+  - 中文解析与 answers 冲突 **156**；answers 缺失 **8**。
+  - 此类属生成期命题损坏，answers/explain/text 三方不一致，脚本无法安全定性，需逐条对照原文重定答案或重写题干，列为专项。
+- **校验**：AARTS validate EXIT=0；未推送、未触发构建。
