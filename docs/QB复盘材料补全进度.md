@@ -1226,3 +1226,10 @@
 - **tem4 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。沿用 ielts 结构；short/translation 为 M/W 对话，脚本内置对话换行补回。
 - 生成脚本存 `tools/gen_ielts_*.py`、`tools/gen_tem4_*.py`；双库 validate EXIT=0，英文 vocab 子串/同根校验无脱节，translation ans 无 4 字母以上英文残留。
 - **剩余缺口 75 套**：tem8 / toefl / zhongkao_en 共 3 个英文档，五题型各缺 5 套。
+
+### AALTS 主观补量：tem8、toefl 五题型闭环（2026-12-26，本地 commit、未推送）
+
+- **tem8 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。专业八级口径：学术/社会/文化/翻译/批判思维等书面题材。
+- **toefl 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。北美校园/学术日常口径。
+- 生成脚本存 `tools/gen_tem8_*.py`、`tools/gen_toefl_*.py`；双库 validate EXIT=0，英文 vocab 无脱节，translation ans 无 4 字母以上英文残留。
+- **剩余缺口 25 套**：zhongkao_en 一档，五题型各缺 5 套（中考生活化口径）。
