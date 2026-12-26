@@ -1152,3 +1152,12 @@
 3. **tf 低置信存疑 4 条**（`ans=0` 但解析为"未提及/记忆/暗示/现状"勉强支持）：cet6-l171 p0q0、ielts-l93 p0q1、kaoyan_en-l251 p0q3、kaoyan_en-l95 p0q0；需定"未提及类"判对还是判错口径。
 4. **AARTS 93 处 index/meta 文案差异**：仅 `title`/`source` 文案不一致（level/count 全一致），需定以 meta 还是 index 为准后同步。
 5. **AALTS 基线套数缺口 200 套**：hsk7_9/ielts/mhk3/mhk4/tem4/tem8/toefl/zhongkao_en 共 8 档 × short/summary/translation/retelling/dictation 5 题型 × 缺 5 套；属补量范畴，非题目错误。
+
+### tf 未提及误判判错修复（2026-12-26，本地 commit、未推送）
+
+> 口径："未提及/推断过度"类判错误（ans=1）；对话直接支持或合理推断的维持正确；边界存疑单列不改。
+
+- **改判错误 26 题 / 23 卷**：批次 `tf_wrongflag_batch.json`（25 题）+ kaoyan_en-l251 q0 补改；类型为未提及数字/专有断言、范围扩大（很多→所有、引入→全面推行）、地点/时态/意图不符、与原文相反。解析同步重写为"原文未提及/与原文不符，判错误"。
+- **边界存疑 5 题**（`tf_suspect_review.json`，未改判）：cet4-l249 q4（only 范围）、cet6-l249 q4（是否主动要求换电池）、ielts-l93 q1（1987 为记忆传闻）、mhk3-tf-22 q3（正式渠道归类）、tem8-l96 q0（more than 5 vs five years）。
+- **观察项**：改判后 tf 正确 1933（38.9%）/错误 3035（61.1%），错误占比偏高；系命题倾向，未为调比例强行改答案。
+- **校验**：双库 `validate-qb.js` 退出 **0**；未推送、未触发构建。
