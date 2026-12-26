@@ -1894,3 +1894,12 @@
 - **命题层遗留挂账（未盲改正文/答案，待人工命题复核）**：该卷空5 答案为 revolutionized（过去分词），回填后与正文 transformed 连用成双谓语 "has revolutionized transformed the way"，语法不通。命题本意应为"空5 作谓语、正文 transformed 多余"或"空5 应为副词、revolutionized 错配"两种修法，均需结合原卷命题依据确认，本轮不自动改写。
 - **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、**analysis_summary 1→0**；leak 4（ielts-banked-33、tem4-banked-29 为前序判定合法 false/在位保留；tem8-banked-12、zhongkao_en-banked-20 为命题层遗留）；truncated 4160 为尾部非终止标点宽口径误报，真截断 0。
 - **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 v1.63 未触碰，未触发构建。
+
+### 第七十三批（2026-12-27，AALTS 对话材料混入块与说话人标记清理，#403/#439/#440）
+
+- **zhongkao_en-l238（single，电费账单对话）混入要点块清除**：正文后半段混入一段概述（"The conversation is about..."）与 4 条 W 开头要点陈述，译文对应 5 条同属冗余；该卷 quiz 为 3 道选项完整的客观题，不依赖要点块。已删除混入块，正文与译文各保留 8 行对话并逐行对齐；改前已备份 `.bak`。
+- **mhk3-l224（match，京剧脸谱）说话人标记错配修正**：问句"你喜欢京剧吗？"原误标 W（应为 M，与译文 "M: W: Do you like Peking opera?" 双标记粘连对应）；已将正文标记改为 M、英文译文清除残留 "W: " 双标记，恢复 M-W-M-W-M-W 交替；改前已备份 `.bak`。
+- **高风险挂账（未盲改，待原始素材依据）**：kaoyan_en-l146（summary）同一 passage 内混入三段不同材料（两段天气对话 + 两段独白首尾重复），属素材拼接损坏，需拿到原卷原文后重组，本轮不自动拆分。
+- **话轮连续同人复核**：全 AALTS 对话卷中 96 卷存在同一说话人连续两句，多为 match/retelling/summary 口语连说，前序 #436/#440/#446 已完成同行粘连与标记规范；本轮抽样判定连续同人不属批量缺陷，未做改动；独白型卷单说话人标记合法。
+- **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、analysis_summary 0；leak 4（2 卷合法保留 + 2 卷命题层遗留）；truncated 4160 宽口径误报，真截断 0。
+- **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 v1.63 未触碰，未触发构建。
