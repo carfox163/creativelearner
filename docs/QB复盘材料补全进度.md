@@ -1709,3 +1709,8 @@
 - **样板修复**：`toefl-banked-3`（9 题）材料 text 句首空位错位、句中目标词写死；题干 q 已正确挖空，重建 text 把句中目标词替换为编号空位、删除句首多余空位，词级 diff 仅 10 个目标词，quiz.ans 与词池映射不变。
 - **17 卷分类**（`banked_leak_residual.json` 含 verdict 字段）：safe 待挖空 6 卷（tem4-14/zk-28/kaoyan-31/tem8-32/toefl-2/zk-39）；misaligned 答案与空位错位 8 卷（tem8-31/gaokao-10/gaokao-2/gaokao-43/tem8-12/tem8-33/toefl-41 等）；false 邻句同形误报 3 卷（ielts-28/tem4-6/toefl-25）。misaligned 卷需逐卷重排 answers 映射与题干，列入 #445 专项，不脚本盲填。
 - **自检**：两端 validate EXIT=0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；数据改动仅 translation/text/题干编号，q 以外字段零改动；主页 index.html 仍 v1.63 未触碰。
+
+### 第五十二批（2026-12-26，leak 9 条甄别补全，#445）
+
+- 复扫 leak 正则 9 条，逐条甄别：误报 3 条（kaoyan-35 global、zk-20 conservation、ielts-33 programs 邻句同形）；句中写死/错位 6 条（gaokao-10、kaoyan-33 academic、tem4-29 species、tem8-12 urgent、tem8-31 Yet、zk-28 However）。清单扩至 20 卷，verdict 分 safe 待挖空 / misaligned 错位 / false 误报 / fixed。
+- 全库硬错误复扫：空题干 0、ans 越界 0、选项重复/空选项 0、答案不在词池 0、banked 空位=答案=题数不一致 0、真截断（答案>空位）0、空台词 0；两端 validate EXIT=0；规模基线不变。
