@@ -1766,3 +1766,10 @@
 - **本轮规整**：AARTS 54 卷 careful 精读卷 `words` 字段误存正文字数（int），规整为空数组 `[]`；`answers` 保持 `None`（与全库非 banked 卷一致）。非 banked 卷本不应携带词池，该 int 为生成脚本残留缓存；前端所有消费点先判 `words.length`，数字无 length 均安全回退，在线校验脚本不读该字段。
 - **校验**：两端 validate EXIT=0；体检 hard_errors/banked_misalign/missing_line 均 0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；54 卷相对 HEAD 剔除 words 字段后语义零改动，answers 未被改动；index.json 未改动。
 - **遗留专项**：#445 22 卷文本层命题瑕疵；#434 早期真题答案表复核；55 条 vocab 同词重复待专项打磨。
+
+### 第五十九批（2026-12-27，解析/词条首尾空白规整，#448）
+
+- **本轮规整**：AARTS 5 卷 14 条解析/词条 note 句首或句尾空白 trim（ielts-banked-33、tem4-banked-5、kaoyan_en-careful-real-2025e1-t4、kaoyan_en-careful-real-2026e1-t1、kaoyan_en-short-1）。
+- **口径保留（不改）**：kaoyan_en-58/59 等 9 处题干空位标记前的双空格属命题排版；explain 内 `\n` 多行分隔为合法解析排版；连字符 `-` 与普通空格不算异常。
+- **校验**：两端 validate EXIT=0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；5 卷相对 HEAD 非空白差异 0；index.json 未改动。
+- **遗留专项**：#445 22 卷文本层命题瑕疵；#434 早期真题答案表复核；55 条 vocab 同词重复待专项打磨。
