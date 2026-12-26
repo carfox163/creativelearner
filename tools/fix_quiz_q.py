@@ -30,17 +30,23 @@ def main():
         if not os.path.exists(path):
             errs.append((fn, "文件不存在")); continue
         doc = json.load(open(path, encoding="utf-8"))
-        pi = blk.get("passage", 0)
-        p = doc["passages"][pi]
-        quiz = p["quiz"] if isinstance(p["quiz"], list) else [p["quiz"]]
-        for idx, ch in (blk.get("update") or {}).items():
-            i = int(idx)
-            if i >= len(quiz):
-                errs.append((fn, f"题号越界 {i}")); continue
-            for k, v in ch.items():
-                quiz[i][k] = v
-            if not str(quiz[i].get("q") or "").strip():
-                errs.append((fn, f"题 {i} 题干为空"))
+        # 支持单 passage（passage/update）或多 passage（passages: {idx: {passage, update}}）
+        if "passages" in blk:
+            groups = blk["passages"].values()
+        else:
+            groups = [blk]
+        for grp in groups:
+            pi = grp.get("passage", 0)
+            p = doc["passages"][pi]
+            quiz = p["quiz"] if isinstance(p["quiz"], list) else [p["quiz"]]
+            for idx, ch in (grp.get("update") or {}).items():
+                i = int(idx)
+                if i >= len(quiz):
+                    errs.append((fn, f"题 {pi}-{i} 题号越界")); continue
+                for k, v in ch.items():
+                    quiz[i][k] = v
+                if not str(quiz[i].get("q") or "").strip():
+                    errs.append((fn, f"题 {pi}-{i} 题干为空"))
         if not dry:
             json.dump(doc, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         ok += 1
