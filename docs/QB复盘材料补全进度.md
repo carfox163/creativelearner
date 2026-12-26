@@ -1714,3 +1714,14 @@
 
 - 复扫 leak 正则 9 条，逐条甄别：误报 3 条（kaoyan-35 global、zk-20 conservation、ielts-33 programs 邻句同形）；句中写死/错位 6 条（gaokao-10、kaoyan-33 academic、tem4-29 species、tem8-12 urgent、tem8-31 Yet、zk-28 However）。清单扩至 20 卷，verdict 分 safe 待挖空 / misaligned 错位 / false 误报 / fixed。
 - 全库硬错误复扫：空题干 0、ans 越界 0、选项重复/空选项 0、答案不在词池 0、banked 空位=答案=题数不一致 0、真截断（答案>空位）0、空台词 0；两端 validate EXIT=0；规模基线不变。
+
+### 第五十三批（2026-12-26，多维度复扫闭环，#403/#445）
+
+- **复扫口径与结果**：
+  - vocab：英文 AARTS 7068 条 / AALTS 17467 条口径不匹配 0；中文档未命中 0。
+  - index 一致性：AARTS 3599 / AALTS 4880 条目与磁盘一一对应，题数不符 0；正文哈希重复篇目 0。
+  - 占位/残留：主观题 ans 占位 0（hsk6-l288 为中文参考答案误报）；中文档 meaning 整句英文残留 0；选项标号残留 0；空题干 0。
+  - analysis 子串：按 apply_review_batch 口径（撇号归一）复扫 100 条，均属合法口径——AALTS 对话台词带 M:/W: 前缀、AARTS banked 卷空位回填答案词；无真脱节需改。
+  - tf 方向冲突：复扫 1 条 mhk3-l255 为引用原文"正确的桶里"误报，方向判断正确，真冲突 0。
+- **遗留专项（不盲改）**：#445 20 卷 banked 句中写死/错位卷（safe 7 / misaligned 8 / false 4 / fixed 1），空位与词位需逐卷人工复核；#434 早期真题卷答案表逐套复核（需整套答案表，离线无法核对）。
+- **自检**：两端 validate EXIT=0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；本轮未改数据，工作区干净。
