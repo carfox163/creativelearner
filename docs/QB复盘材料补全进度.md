@@ -1702,3 +1702,10 @@
 - **处置 2（泄露残余入账）**：按"句号分界、同句内出现答案词"口径扫出 17 卷 32 题次，答案词写在 text 同句内（多为句中目标词未挖空、空位错配句首），属命题文本层错位；清单落盘 `banked_leak_residual.json`，需逐卷人工复核空位位置与搭配，**不脚本盲填**，列入后续专项。
 - **自检**：两端 validate EXIT=0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；两卷改动仅 text/题干编号，q 以外字段零改动。
 - **遗留专项**：17 卷句中答案词写死卷（toefl-banked-3 等，清单见 JSON）；早期真题答案表逐套复核（#434）。
+
+### 第五十一批（2026-12-26，P1/P2 数据文件补入库 + 17卷泄露残余分类）
+
+- **补入库**：前两批 commit 仅纳入 tools/docs/.bak，本次补提交 app/ 数据文件——AALTS 九卷 P1 译文拆段、AARTS 两卷跳号空位重排（ielts-banked-17/kaoyan_en-banked-39）。
+- **样板修复**：`toefl-banked-3`（9 题）材料 text 句首空位错位、句中目标词写死；题干 q 已正确挖空，重建 text 把句中目标词替换为编号空位、删除句首多余空位，词级 diff 仅 10 个目标词，quiz.ans 与词池映射不变。
+- **17 卷分类**（`banked_leak_residual.json` 含 verdict 字段）：safe 待挖空 6 卷（tem4-14/zk-28/kaoyan-31/tem8-32/toefl-2/zk-39）；misaligned 答案与空位错位 8 卷（tem8-31/gaokao-10/gaokao-2/gaokao-43/tem8-12/tem8-33/toefl-41 等）；false 邻句同形误报 3 卷（ielts-28/tem4-6/toefl-25）。misaligned 卷需逐卷重排 answers 映射与题干，列入 #445 专项，不脚本盲填。
+- **自检**：两端 validate EXIT=0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；数据改动仅 translation/text/题干编号，q 以外字段零改动；主页 index.html 仍 v1.63 未触碰。
