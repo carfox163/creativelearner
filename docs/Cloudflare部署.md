@@ -32,6 +32,29 @@
 
 配置完访问 `https://<域名>/api/__health` 自检，返回体里的 `configured` 全是 `true` 即到位（只报有没有配，不回显值）。
 
+#### 2.1.1 现状（2026-12-27 复测，重要）
+
+`https://creativelearner.dpdns.org/api/__health` 实测只有 `SUPABASE_URL / AI_PROVIDER / SILICONFLOW_API_KEY / ZHIPU_API_KEY` 为 `true`，
+**`SUPABASE_SECRET_KEY`（service_role）与 `ADMIN_PASS` 在 Worker 侧并未配置**（早期记录写的 `SUPABASE_SERVICE_ROLE_KEY` 也不存在）。
+后果：`/api/papers-public` 等一切读库接口整片报「服务端尚未配置 Supabase 环境变量」，论文目录打不开。
+
+已经做的两层处理：
+
+1. **函数侧认别名**：`netlify/functions/*.mjs` 现在按 `SUPABASE_SECRET_KEY → SUPABASE_SERVICE_ROLE_KEY → SUPABASE_SERVICE_KEY` 顺序取值，
+   以后不管在哪个平台按哪个名字配，都能直接用。
+2. **缺密钥时兜底转投主站**：`workers/index.mjs` 检测到读库类接口（board / classroom / papers / shares / users / qq-sync）
+   在 Worker 侧没有 Supabase 密钥时，直接反向代理到 `https://creativelearner.org/api/<name>`（Netlify 那份环境变量是全的），
+   响应头带 `x-cl-api-via: netlify-fallback`，`/api/__health` 里 `supabaseFallback: true`。
+   **在 Cloudflare 后台补上 `SUPABASE_SECRET_KEY` 后兜底自动失效**，接口回到 Worker 本地执行，不用改代码。
+
+想彻底不再依赖主站，就去 Workers → creativelearner → Settings → Variables and Secrets 补两个加密变量：
+
+- `SUPABASE_SECRET_KEY`（service_role，值与 Netlify 同名变量一致）
+- `ADMIN_PASS`（后台口令，与 Netlify 一致）
+
+补完刷新 `/api/__health`，看到 `supabaseFallback: false` 且 `configured.SUPABASE_SECRET_KEY: true` 即完成切换。
+
+
 ### 2.2 自定义域名（关键，绕开国内封锁）
 
 `*.workers.dev` 在中国大陆直连不通：`creativelearner.carter1343.workers.dev` 解析到 `69.197.153.180`，
