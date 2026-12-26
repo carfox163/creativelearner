@@ -1526,3 +1526,11 @@
 - **范围**：AARTS 阅读库 243 卷 banked（words 滞后 32 卷、answers 滞后 243 卷）；改前备份归档。同步后 words/answers 滞后均为 0。
 - 校验：AARTS validate EXIT=0；英文 vocab 不匹配 0；quiz 选项/答案未改动，仅对齐存档字段。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第三十二批（2026-12-26，banked analysis 空位残留与错位重建）
+
+- **定位**：58 卷 banked 的 analysis 四字段残留 `___N___` 空位编号，另 4 条残留长下划线占位，1 卷（kaoyan_en-banked-23）analysis 主题错位（珊瑚礁句套到旅游篇）。
+- **重建口径**：sentence 取 passage.text 中未挖空的完整首句（逐字子串），配套重写 structure/translation/note；全碎片句卷（kaoyan_en-banked-21）按答案词复原通顺句。改前备份归档。
+- **结果**：analysis 空位编号/长下划线残留清零；主题错位 1 卷纠正；其余零词面重叠条目逐条复核均为代词指代或主题边缘要素，保留。当前 banked analysis 逐字子串 255 条、非逐字概括句 165 条（主题对应、解析自洽，列入 #427 存量）。
+- 校验：AARTS validate EXIT=0；quiz 选项/答案未改动。
+- 纪律：仅本地 commit，未 push、未触发构建。
