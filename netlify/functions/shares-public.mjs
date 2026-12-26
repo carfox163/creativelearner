@@ -16,7 +16,12 @@
 //   3) 被管理员「采纳」后，由 AI 消化成手册增量章节草稿（见 shares-admin.mjs）。
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY;
+// 服务端密钥：Netlify 用 SUPABASE_SECRET_KEY，Cloudflare Worker 历史上用的是
+// SUPABASE_SERVICE_ROLE_KEY（同一个 service_role 值），这里两种命名都认，避免换平台就报「未配置」。
+const SUPABASE_KEY =
+  process.env.SUPABASE_SECRET_KEY ||
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_SERVICE_KEY;
 const ADMIN_PASS = process.env.ADMIN_PASS || "";
 
 const TOPICS = ["题库导入", "命题审核", "答题卡", "阅卷", "评分标准", "扫描识别", "成绩归档", "OBE", "系统权限", "其他"];

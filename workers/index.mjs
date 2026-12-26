@@ -50,6 +50,13 @@ function json(status, obj) {
 }
 
 // 诊断用：只报「有没有配」，绝不回显密钥内容
+// 别名组：同一个值在不同平台用过不同变量名（Netlify 用 SUPABASE_SECRET_KEY，
+// Cloudflare 早期配的是 SUPABASE_SERVICE_ROLE_KEY），函数侧已全部兼容，
+// 健康检查这里也按「任一存在即算已配」判断，避免误报没配。
+const SECRET_ALIASES = {
+  SUPABASE_SECRET_KEY: ["SUPABASE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_SERVICE_KEY"]
+};
+
 const SECRET_KEYS = [
   "SUPABASE_URL",
   "SUPABASE_SECRET_KEY",
@@ -83,7 +90,10 @@ export default {
 
       if (name === "__health") {
         const configured = {};
-        for (const k of SECRET_KEYS) configured[k] = !!(env && env[k]);
+        for (const k of SECRET_KEYS) {
+          const names = SECRET_ALIASES[k] || [k];
+          configured[k] = names.some((n) => !!(env && env[n]));
+        }
         return json(200, {
           ok: true,
           runtime: "cloudflare-workers",
