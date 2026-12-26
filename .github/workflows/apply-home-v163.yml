@@ -2,10 +2,10 @@ name: apply-home-v163
 on:
   push:
     branches: [main]
-    paths: ['tools/.home_part4.txt']
+    paths: ['tools/.v163-go.txt']
+  workflow_dispatch:
 jobs:
-  join:
-    if: "!contains(github.event.head_commit.message, 'apply-home-v163')"
+  apply:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -14,12 +14,32 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Join parts and commit
+      - name: Apply home v1.63 to main and dev
         run: |
-          cat tools/.home_part1.txt tools/.home_part2.txt tools/.home_part3.txt tools/.home_part4.txt > index.html
-          rm -f tools/.home_part*.txt .github/workflows/apply-home-v163.yml
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          reps = [
+            ('<title>CreativeLearner AI数字化语言研学空间</title>', '<title>CreativeLearner AI数字化语言学习平台</title>'),
+            ('<div class="brand-title">CreativeLearner AI数字化语言研学空间</div>', '<div class="brand-title">CreativeLearner AI数字化语言学习平台</div>'),
+            ('<p class="hero-intro">CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。网站把听力、阅读、词汇、听写、跨文化交际和学习风格测评整合在同一入口中，教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>', '<p class="hero-intro">CreativeLearner AI 数字化语言研学空间是一套面向全球中英文学习者的在线语言训练工具集合。平台网站把多类中英文语言考试涉及的模块，如听力、阅读、词汇、听写、写作翻译、跨文化交际等技能的教学、训练评测等环节整合在一起，结合AI辅助实现智能化、自主化互动教学。教师可以用于课堂训练与课后练习，学生也可以根据个人水平和学习目标自主使用。</p>'),
+            ('AI数字化语言研学空间 <span class="ver">v1.62</span>', 'AI数字化语言研学空间 <span class="ver">v1.63</span>'),
+          ]
+          for a, b in reps:
+              assert a in s, 'missing: ' + a[:60]
+              s = s.replace(a, b, 1)
+          p.write_text(s, encoding='utf-8')
+          PY
+          cp index.html "$RUNNER_TEMP/home_v163.html"
+          rm -f tools/.home_part*.txt tools/.v163-go.txt .github/workflows/apply-home-v163.yml
           git config user.name CreativeLearner
           git config user.email carter1343@163.com
           git add -A
-          git commit -m "docs(home): 主页升级 v1.63，更新标题与平台简介 (apply-home-v163)"
+          git commit -m 'docs(home): 主页升级 v1.63，更新标题与平台简介'
           git push origin main
+          git checkout dev
+          cp "$RUNNER_TEMP/home_v163.html" index.html
+          git add index.html
+          git commit -m 'docs(home): 主页升级 v1.63，同步 main'
+          git push origin dev
