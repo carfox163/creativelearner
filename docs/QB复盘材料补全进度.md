@@ -1258,7 +1258,8 @@
 
 - **工具**：`tools/fix_banked_quiz.py`（整卷重建/定向更新/删题/插入；自动补 type/score/options 模板字段，同步 index.json count；校验 ans 越界、选词重复、字段非空、题空数一致）。
 - **answers_missing 8 条已闭环**：kaoyan_en-banked-27（整卷重建 14 空）、tem4-banked-26（重建 9 空、删 3 道无空冗余题）、toefl-banked-3（空位归位句中、重定 10 空）、toefl-banked-25（删 1 冗余题、S10 空移回句中、重定 10 空）。
-- **conflict_cn 进行中**：kaoyan_en-banked-34 按原文重定 10 空答案与解析（台账旧 truth 与原文有出入，以原文为准）；其余 30 卷待续。
+- **conflict_cn 已修 4 卷**：kaoyan_en-banked-34、tem8-banked-14（删 6 冗余题、剩 4 空）、tem8-banked-20（空位移回句中、10 空）、toefl-banked-5（句首主语空、10 空）；均按原文/句意定案，台账旧 truth 与原文有出入时以原文为准。
+- **conflict_cn 剩余 27 卷 120 条**：清单见 `tools/question_batches/banked_damaged.json` items.conflict_cn；其中 kaoyan_en-banked-45 等卷存在词库与空位错位（缺副词/动词/形容词），需甄别后决定是否整卷重配词库，不强行填词。
 - **口径**：答案必须出自该卷 options；词库内无对应词（缺副词/动词/形容词等）的空题登记待核，不强行填词；整卷题数变化时同步 index.json 条目 count。
 - **剩余**：conflict_cn 155 条、missing_word 137、conflict_quote 751、residual 250；其中部分卷存在词库与空位错位（答案词性缺失），需后续决定是否整卷重配词库。
 - **纪律**：仅本地 commit，未 push、未触发 Cloudflare/Netlify 构建；全部闭环后由用户统一手动构建。
