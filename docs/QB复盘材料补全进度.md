@@ -1591,4 +1591,5 @@
   - `cet6-90`（AARTS banked）：挖空碎片致 translation 多一段，属 banked 特性保留口径。
   - `kaoyan_en-56`（AARTS matching）：考研七选五，5 个空位碎片、7 选项句完整在 quiz.options，译文占位标记为题型固有做法。
 - **终检**：两端 validate EXIT=0；英文/中文 vocab 不匹配 0；规模基线不变（AARTS 3599/18559/10938，AALTS 4880/13884/18954）；index 双向差集 0；补卷未增删题/词。
+- **补充**：复扫段数不一致残留，另清理 `cet6-l142`（AALTS match）TEXT 首行残留空说话人标记行（`M: W: M: W:` 无台词），6 个真实话轮与译文 6 段对齐；现全库段数不一致仅剩 cet6-90（banked 保留口径）。
 - 纪律：改前均备份归档；仅本地 commit，未触发构建。
