@@ -24,12 +24,12 @@
           "type": "single",
           "q": "患者最近的主要问题是什麼？",
           "options": [
-            "工作压力大",
             "身体疼痛",
+            "工作压力大",
             "食欲不振",
             "社交焦虑"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话内容，患者提到项目多，晚上失眠，感觉身体累，说明工作压力大。",
           "score": 1
         },
@@ -37,10 +37,10 @@
           "type": "single",
           "q": "心理医生建议患者如何放松？",
           "options": [
-            "吃安眠药",
-            "深呼吸冥想",
             "喝酒放松",
-            "长时间休息"
+            "深呼吸冥想",
+            "长时间休息",
+            "吃安眠药"
           ],
           "ans": 1,
           "explain": "心理医生建议患者试试放松训练，比如深呼吸和冥想。",
@@ -51,11 +51,11 @@
           "q": "患者打算接下来做什么？",
           "options": [
             "辞职休息",
-            "去健身房运动",
             "吃更多的油腻食物",
+            "去健身房运动",
             "找朋友倾诉"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "患者提到明天就去健身房办卡，说明打算去运动。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "single",
           "q": "心理医生还提醒患者注意什么？",
           "options": [
-            "穿运动鞋",
             "不要吃油腻食物",
-            "多喝咖啡",
-            "少喝水"
+            "穿运动鞋",
+            "少喝水",
+            "多喝咖啡"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "心理医生提醒患者注意饮食均衡，不要吃太多油腻的食物。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How have you been lately? Is the work pressure too heavy?",
+        "W: Yes, there have been many projects lately, and I often lose sleep at night, feeling very tired.",
+        "M: You could try relaxation training, such as deep breathing and meditation, for fifteen minutes every day.",
+        "W: Yes, I tried it, but the effect isn't quick. Do you have any other suggestions?",
+        "M: Take more outdoor exercise, such as running or yoga; it helps release pressure.",
+        "W: All right, I'll sign up at the gym tomorrow.",
+        "M: Also keep your diet balanced, and don't eat too much greasy food.",
+        "W: Yes, I'll watch that. Thank you!"
+      ],
+      "vocab": [
+        {
+          "term": "压力",
+          "pos": "名词",
+          "meaning": "精神负担",
+          "note": "精神负担",
+          "example": "Work pressure has been heavy lately."
+        },
+        {
+          "term": "冥想",
+          "pos": "名词",
+          "meaning": "静心练习",
+          "note": "静心练习",
+          "example": "Meditation helps relax the mind."
+        },
+        {
+          "term": "瑜伽",
+          "pos": "名词",
+          "meaning": "健身锻炼",
+          "note": "健身锻炼",
+          "example": "Yoga releases stress."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以多参加一些户外运动，比如跑步或瑜伽，这样有助于释放压力。",
+          "structure": "建议+承接复句，先建议户外运动并举例，「这样」说明释放压力的作用。",
+          "translation": "Take more outdoor exercise, such as running or yoga; it helps release pressure.",
+          "note": "「释放压力」指疏解紧张。"
         }
       ]
     },
@@ -85,12 +126,12 @@
           "type": "single",
           "q": "讲座中提到焦虑的根源有哪些？",
           "options": [
-            "工作压力和人际关系",
+            "天气变化和环境污染",
             "经济问题和健康问题",
             "家庭矛盾和学习压力",
-            "天气变化和环境污染"
+            "工作压力和人际关系"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "讲座中提到焦虑的根源包括工作压力和人际关系。",
           "score": 1
         },
@@ -98,12 +139,12 @@
           "type": "single",
           "q": "讲座中建议如何缓解焦虑？",
           "options": [
-            "吃安眠药",
-            "运动、听音乐、与朋友聊天",
+            "独自待着",
             "喝酒解压",
-            "独自待着"
+            "运动、听音乐、与朋友聊天",
+            "吃安眠药"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "讲座中建议通过运动、听音乐、与朋友聊天来缓解焦虑。",
           "score": 1
         },
@@ -112,9 +153,9 @@
           "q": "讲座中提到的放松技巧有哪些？",
           "options": [
             "深呼吸和冥想",
+            "打篮球和踢足球",
             "跑步和游泳",
-            "瑜伽和太极",
-            "打篮球和踢足球"
+            "瑜伽和太极"
           ],
           "ans": 0,
           "explain": "讲座中提到学习深呼吸和冥想等放松技巧。",
@@ -126,12 +167,46 @@
           "options": [
             "自己扛过去",
             "寻求专业心理咨询",
-            "吃更多的药",
-            "放弃工作"
+            "放弃工作",
+            "吃更多的药"
           ],
           "ans": 1,
           "explain": "讲座中建议如果焦虑严重，寻求专业的心理咨询。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Hello everyone. Today we talk about how to deal with anxiety. Anxiety is a common emotional reaction, but excessive anxiety affects our quality of life. First, we need to identify the source of anxiety, such as work pressure or relationships. Second, we can ease it through methods like exercise, music, and chatting with friends: exercise releases pressure, music relaxes the mood, and chatting pours out worries. Besides, learning relaxation techniques such as deep breathing and meditation also helps a lot. Finally, if anxiety is severe, seek professional counseling. Remember: only by caring for your mental health can you better face life's challenges."
+      ],
+      "vocab": [
+        {
+          "term": "焦虑",
+          "pos": "名词",
+          "meaning": "担忧不安情绪",
+          "note": "担忧不安情绪",
+          "example": "Excessive anxiety affects daily life."
+        },
+        {
+          "term": "情绪反应",
+          "pos": "名词",
+          "meaning": "情绪表现",
+          "note": "情绪表现",
+          "example": "Anxiety is a common reaction."
+        },
+        {
+          "term": "心理咨询",
+          "pos": "名词",
+          "meaning": "专业心理疏导",
+          "note": "专业心理疏导",
+          "example": "Severe anxiety needs counseling."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "记住，关注自己的心理健康，才能更好地面对生活中的挑战。",
+          "structure": "条件复句，「才」引出关注心理健康是从容应对挑战的前提。",
+          "translation": "Remember: only by caring for your mental health can you better face life's challenges.",
+          "note": "「关注」此处指重视并照料。"
         }
       ]
     }

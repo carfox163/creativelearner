@@ -25,14 +25,49 @@
           "type": "sdialog",
           "q": "这位女士要购买哪天的火车票？",
           "options": [
-            "下周五",
-            "下周二",
+            "下周三",
             "下周一",
-            "下周三"
+            "下周二",
+            "下周五"
           ],
-          "ans": 2,
-          "explain": "中文解析：根据对话原文'M: 您好，请问您要购买哪天的火车票？\nW: 我需要购买下周一从北京到上海的火车票，一等座。'可知这位女士要购买下周一的火车票。干扰项错误原因：对话中未提及其他日期。",
+          "ans": 1,
+          "explain": "根据对话原文'M: 您好，请问您要购买哪天的火车票？\nW: 我需要购买下周一从北京到上海的火车票，一等座。'可知这位女士要购买下周一的火车票。干扰项错误原因：对话中未提及其他日期。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, which day would you like to buy the train ticket for?",
+        "W: I need a ticket next Monday from Beijing to Shanghai, first class."
+      ],
+      "vocab": [
+        {
+          "term": "火车票",
+          "pos": "名词",
+          "meaning": "乘坐火车的凭证",
+          "note": "铁路车票",
+          "example": "Buy the train ticket."
+        },
+        {
+          "term": "一等座",
+          "pos": "名词",
+          "meaning": "列车上较高级别的座位席别",
+          "note": "一等席别",
+          "example": "First class seat."
+        },
+        {
+          "term": "购买",
+          "pos": "动词",
+          "meaning": "买进、买下（票）",
+          "note": "买票",
+          "example": "Buy a ticket from Beijing to Shanghai."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我需要购买下周一从北京到上海的火车票，一等座。",
+          "structure": "承接复句，说明购票日期、区间与席别。",
+          "translation": "I need a ticket next Monday from Beijing to Shanghai, first class.",
+          "note": "「一等座」即一等车厢座位。"
         }
       ]
     },
@@ -48,13 +83,48 @@
           "q": "李明预订的火车票是什么类型的？",
           "options": [
             "一等座",
+            "商务座",
             "二等座",
-            "普通卧铺",
-            "商务座"
+            "普通卧铺"
           ],
-          "ans": 2,
-          "explain": "中文解析：根据对话原文'M: 您好，我是李明，我预订的明天去广州的火车票能改签吗？\nW: 您的票是普通卧铺，改签需要支付30%的手续费，您确定要改签吗？'可知李明预订的是普通卧铺火车票。干扰项错误原因：对话中未提及其他座位类型。",
+          "ans": 3,
+          "explain": "根据对话原文'M: 您好，我是李明，我预订的明天去广州的火车票能改签吗？\nW: 您的票是普通卧铺，改签需要支付30%的手续费，您确定要改签吗？'可知李明预订的是普通卧铺火车票。干扰项错误原因：对话中未提及其他座位类型。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, I'm Li Ming; can the train ticket I booked for Guangzhou tomorrow be changed?",
+        "W: Your ticket is a regular sleeper; changing it requires a 30% service fee. Are you sure you want to change it?"
+      ],
+      "vocab": [
+        {
+          "term": "改签",
+          "pos": "动词",
+          "meaning": "变更已购车票的车次或时间",
+          "note": "变更车票",
+          "example": "Can the ticket be changed?"
+        },
+        {
+          "term": "卧铺",
+          "pos": "名词",
+          "meaning": "可供躺卧睡觉的铺位或车厢",
+          "note": "卧铺车厢",
+          "example": "Your ticket is a regular sleeper."
+        },
+        {
+          "term": "手续费",
+          "pos": "名词",
+          "meaning": "办理业务收取的费用",
+          "note": "改签收费",
+          "example": "A 30% service fee applies."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您的票是普通卧铺，改签需要支付30%的手续费，您确定要改签吗？",
+          "structure": "承接+询问复句，先述票型与改签费用，后询问是否改签。",
+          "translation": "Your ticket is a regular sleeper; changing it requires a 30% service fee. Are you sure you want to change it?",
+          "note": "「手续费」即办理服务费。"
         }
       ]
     },
@@ -69,14 +139,49 @@
           "type": "sdialog",
           "q": "这位女士退票需要支付多少手续费？",
           "options": [
+            "50%",
             "20%",
             "10%",
-            "30%",
-            "50%"
+            "30%"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话原文'W: 您好，我需要退掉上周五购买的三等座火车票，请问可以吗？\nM: 可以退票，但是需要扣除10%的手续费，您需要支付500元。'可知退票需要支付10%的手续费。干扰项错误原因：对话中明确说明是10%，其他选项与原文不符。",
+          "ans": 2,
+          "explain": "根据对话原文'W: 您好，我需要退掉上周五购买的三等座火车票，请问可以吗？\nM: 可以退票，但是需要扣除10%的手续费，您需要支付500元。'可知退票需要支付10%的手续费。干扰项错误原因：对话中明确说明是10%，其他选项与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: Hello, I need to return the third-class train ticket bought last Friday; is that possible?",
+        "M: Refund is possible, but a 10% service fee will be deducted; you need to pay 500 yuan."
+      ],
+      "vocab": [
+        {
+          "term": "退票",
+          "pos": "动词",
+          "meaning": "退回车票、收回票款",
+          "note": "退车票",
+          "example": "Refund is possible."
+        },
+        {
+          "term": "扣除",
+          "pos": "动词",
+          "meaning": "扣减、收取一部分",
+          "note": "扣减收取",
+          "example": "A 10% service fee is deducted."
+        },
+        {
+          "term": "手续费",
+          "pos": "名词",
+          "meaning": "办理业务收取的费用",
+          "note": "退票收费",
+          "example": "Deduct a 10% service fee."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以退票，但是需要扣除10%的手续费，您需要支付500元。",
+          "structure": "转折复句，「但是」说明可退票但要扣手续费。",
+          "translation": "Refund is possible, but a 10% service fee will be deducted; you need to pay 500 yuan.",
+          "note": "「扣除」即按比例扣减。"
         }
       ]
     }

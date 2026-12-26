@@ -24,11 +24,11 @@
           "q": "会议建议定在周三下午，是哪位提出的？",
           "options": [
             "李经理",
-            "小王",
             "小张",
+            "小王",
             "行政部"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中，小王建议会议时间最好定在周三下午。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "负责联系会议室的人是谁？",
           "options": [
+            "办公室",
             "李经理",
             "小王",
-            "小张",
-            "办公室"
+            "小张"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中，李经理让小王负责联系会议室。",
           "score": 1
         },
@@ -50,11 +50,11 @@
           "q": "会议材料需要打印多少份？",
           "options": [
             "10份",
-            "15份",
             "20份",
-            "25份"
+            "25份",
+            "15份"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "对话中，小王估计需要打印20份会议材料。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "ldialog",
           "q": "谁负责打印会议材料？",
           "options": [
-            "李经理",
-            "小王",
             "小张",
-            "行政部"
+            "行政部",
+            "李经理",
+            "小王"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "对话中，李经理安排办公室小张帮忙打印会议材料。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiao Wang, what's your opinion about next week's project meeting?",
+        "W: Hello, Manager Li. I think the meeting is best set for Wednesday afternoon, so everyone can attend on time.",
+        "M: Hmm, Wednesday afternoon works, but the venue must be booked in advance. Are you responsible for booking the meeting room?",
+        "W: OK, I'll contact the administration department to book it. Also, everyone should prepare the meeting agenda in advance; I'll email everyone tomorrow to notify them.",
+        "M: Good, thanks for the hard work. Also, how many copies of the meeting materials should be printed?",
+        "W: Based on the number of attendees, I estimate about twenty copies.",
+        "M: No problem, I'll arrange Xiao Zhang from the office to help print them.",
+        "W: Thank you, Manager Li; I'll follow up on these matters as soon as possible."
+      ],
+      "vocab": [
+        {
+          "term": "议程",
+          "pos": "名词",
+          "meaning": "会议讨论事项的顺序安排",
+          "note": "也称日程",
+          "example": "会议议程需要提前准备。"
+        },
+        {
+          "term": "参会人数",
+          "pos": "名词",
+          "meaning": "参加会议的人数",
+          "note": "也称到会人数",
+          "example": "根据参会人数。"
+        },
+        {
+          "term": "落实",
+          "pos": "动词",
+          "meaning": "把计划事项确定执行",
+          "note": "也称落地",
+          "example": "尽快落实这些事情。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我认为会议时间最好定在周三下午，这样大家都能准时参加。",
+          "structure": "建议句：用我认为提出会议时间安排，用这样引出准时参会的结果。",
+          "translation": "I think the meeting is best set for Wednesday afternoon, so everyone can attend on time.",
+          "note": "“准时参加”即按时到场。"
         }
       ]
     }

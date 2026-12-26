@@ -26,13 +26,49 @@
           "q": "这位女士想查询什么？",
           "options": [
             "电话费",
-            "水电费",
+            "燃气费",
             "网络费",
-            "燃气费"
+            "水电费"
           ],
-          "ans": 1,
-          "explain": "中文解析：女士明确提到‘我想查询一下我上个月的水电费’，所以正确答案是‘水电费’。其他选项是干扰项。",
+          "ans": 3,
+          "explain": "女士明确提到‘我想查询一下我上个月的水电费’，所以正确答案是‘水电费’。其他选项是干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what would you like to look up?",
+        "W: I'd like to check last month's utility bill; how do I check it?",
+        "M: You can give me your account number or phone number, and I'll check for you."
+      ],
+      "vocab": [
+        {
+          "term": "水电费",
+          "pos": "名词",
+          "meaning": "用水用电的费用。",
+          "note": "水电费账单；缴纳水电费。",
+          "example": "我想查询一下上个月的水电费。"
+        },
+        {
+          "term": "户号",
+          "pos": "名词",
+          "meaning": "水电账户的编号。",
+          "note": "用户号；户号查询。",
+          "example": "您可以告诉我您的户号。"
+        },
+        {
+          "term": "手机号",
+          "pos": "名词",
+          "meaning": "移动电话号码。",
+          "note": "绑定手机号；提供手机号。",
+          "example": "或者告诉我您的手机号。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您可以告诉我您的户号，或者手机号，我帮您查一下。",
+          "structure": "告知查询所需信息：户号或手机号，并代为查询。",
+          "translation": "You can give me your account number or phone number, and I'll check for you.",
+          "note": "“户号”用 account number；or 并列两信息；and 表代办。"
         }
       ]
     },
@@ -47,14 +83,50 @@
           "type": "sdialog",
           "q": "女士想用水什么方式缴费？",
           "options": [
-            "现金",
+            "柜台",
             "刷卡",
             "在线",
-            "柜台"
+            "现金"
           ],
           "ans": 2,
-          "explain": "中文解析：女士问‘请问可以在线缴费吗？’，说明她想在线缴费，所以正确答案是‘在线’。其他选项是干扰项。",
+          "explain": "女士问‘请问可以在线缴费吗？’，说明她想在线缴费，所以正确答案是‘在线’。其他选项是干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, would you like to pay a bill?",
+        "W: Yes, I'd like to pay this month's water bill; can I pay online?",
+        "M: Yes, you can pay through our mobile app or website; it's very convenient."
+      ],
+      "vocab": [
+        {
+          "term": "在线缴费",
+          "pos": "动词",
+          "meaning": "通过网络缴纳费用。",
+          "note": "在线缴费；网上缴费。",
+          "example": "请问可以在线缴费吗？"
+        },
+        {
+          "term": "水费",
+          "pos": "名词",
+          "meaning": "用水应缴费用。",
+          "note": "交水费；本月水费。",
+          "example": "我想交这个月的水费。"
+        },
+        {
+          "term": "网站",
+          "pos": "名词",
+          "meaning": "提供服务的网络站点。",
+          "note": "官方网站；登录网站。",
+          "example": "可以通过手机 APP 或者网站缴费。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以的，您可以通过我们的手机APP或者网站进行缴费，非常方便。",
+          "structure": "确认可在线缴费，并列两种渠道：APP、网站，并说明便利。",
+          "translation": "Yes, you can pay through our mobile app or website; it's very convenient.",
+          "note": "“在线缴费”用 pay online；through 表渠道；分号衔接评价。"
         }
       ]
     },
@@ -69,14 +141,50 @@
           "type": "sdialog",
           "q": "女士为什么担心？",
           "options": [
-            "忘记缴费",
-            "网络延迟",
+            "账户余额不足",
             "没有通知",
-            "账户余额不足"
+            "网络延迟",
+            "忘记缴费"
           ],
-          "ans": 2,
-          "explain": "中文解析：女士说‘但是好像没有收到通知’，说明她担心的是‘没有通知’，所以正确答案是‘没有通知’。其他选项是干扰项。",
+          "ans": 1,
+          "explain": "女士说‘但是好像没有收到通知’，说明她担心的是‘没有通知’，所以正确答案是‘没有通知’。其他选项是干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, when did you pay the water bill?",
+        "W: Last week, but I don't seem to have received a notice; did they forget to deduct it?",
+        "M: Don't worry, the system shows your payment succeeded; it may be a network delay."
+      ],
+      "vocab": [
+        {
+          "term": "扣款",
+          "pos": "动词",
+          "meaning": "从账户划扣应缴款项。",
+          "note": "自动扣款；忘记扣款。",
+          "example": "是不是忘了扣款了？"
+        },
+        {
+          "term": "网络延迟",
+          "pos": "名词",
+          "meaning": "网络传输时间上的滞后。",
+          "note": "网络延迟；系统延迟。",
+          "example": "可能是网络延迟。"
+        },
+        {
+          "term": "通知",
+          "pos": "名词",
+          "meaning": "告知事项的消息提醒。",
+          "note": "收到通知；缴费通知。",
+          "example": "好像没有收到通知。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您放心，系统显示您已经成功缴费了，可能是网络延迟。",
+          "structure": "先安抚顾虑，再说明系统已显示缴费成功，并推测是网络延迟。",
+          "translation": "Don't worry, the system shows your payment succeeded; it may be a network delay.",
+          "note": "“扣款”用 deduct；network delay 指延迟；分号衔接判断与推测。"
         }
       ]
     }

@@ -24,14 +24,51 @@
           "type": "sdialog",
           "q": "李女士让快递员把快件放在哪里？",
           "options": [
-            "A. 门口",
-            "B. 鞋柜里",
+            "D. 邮箱",
             "C. 办公室",
-            "D. 邮箱"
+            "A. 门口",
+            "B. 鞋柜里"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中李女士说‘麻烦你放在门口的鞋柜里’，所以正确答案是B。A是干扰项，C和D与对话内容无关。",
+          "ans": 3,
+          "explain": "对话中李女士说‘麻烦你放在门口的鞋柜里’，所以正确答案是D。C是干扰项，B和A与对话内容无关。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you Ms. Li?",
+        "W: Yes, speaking. What's up?",
+        "M: You have a package that just arrived; please sign for it.",
+        "W: OK, please put it in the shoe cabinet at the door, thanks!"
+      ],
+      "vocab": [
+        {
+          "term": "快件",
+          "pos": "名词",
+          "meaning": "快递寄送的包裹",
+          "note": "也称包裹",
+          "example": "您有个快件。"
+        },
+        {
+          "term": "签收",
+          "pos": "动词",
+          "meaning": "收件后签字确认",
+          "note": "也称签收一下",
+          "example": "需要签收一下。"
+        },
+        {
+          "term": "鞋柜",
+          "pos": "名词",
+          "meaning": "存放鞋子的柜子",
+          "note": "也称鞋架",
+          "example": "放在门口的鞋柜里。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您有个快件，刚送到，需要签收一下。",
+          "structure": "承接句：先说有快件刚送到，后句说明需要签收。",
+          "translation": "You have a package that just arrived; please sign for it.",
+          "note": "“刚”即刚刚；“签收”即签字确认收取。"
         }
       ]
     },
@@ -46,14 +83,51 @@
           "type": "sdialog",
           "q": "快递员查到包裹的情况是什么？",
           "options": [
-            "A. 没有丢失",
             "B. 丢失了",
-            "C. 被别人拿走了",
-            "D. 被退回去了"
+            "D. 被退回去了",
+            "A. 没有丢失",
+            "C. 被别人拿走了"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中快递员说‘您包裹在途中丢失了’，所以正确答案是B。A、C和D与对话内容不符。",
+          "ans": 0,
+          "explain": "对话中快递员说‘您包裹在途中丢失了’，所以正确答案是A。C、D和B与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, a package I sent yesterday still hasn't arrived. Could you help me check?",
+        "W: Of course. What's your tracking number?",
+        "M: The number is 123456789; I sent a piece of clothing.",
+        "W: OK, let me check... Hmm, your package was lost in transit. We will compensate you."
+      ],
+      "vocab": [
+        {
+          "term": "包裹",
+          "pos": "名词",
+          "meaning": "包扎成件的寄送物品",
+          "note": "也称包件",
+          "example": "我昨天寄的一个包裹。"
+        },
+        {
+          "term": "单号",
+          "pos": "名词",
+          "meaning": "快递邮件的编号",
+          "note": "也称运单号",
+          "example": "快递单号是多少？"
+        },
+        {
+          "term": "赔偿",
+          "pos": "动词",
+          "meaning": "因损失而给予补偿",
+          "note": "也称赔付",
+          "example": "我们会给您赔偿。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，我查一下……嗯，您包裹在途中丢失了，我们会给您赔偿。",
+          "structure": "结果承接句：先表示查询，后句告知包裹途中丢失并说明赔偿。",
+          "translation": "OK, let me check... Hmm, your package was lost in transit. We will compensate you.",
+          "note": "“在途中”即运输过程中；“赔偿”即补偿损失。"
         }
       ]
     },
@@ -68,14 +142,51 @@
           "type": "sdialog",
           "q": "快递员解释快递延迟的原因是什么？",
           "options": [
-            "A. 天气不好",
             "B. 快递员生病了",
+            "A. 天气不好",
             "C. 邮局关门了",
             "D. 包裹被偷了"
           ],
-          "ans": 0,
-          "explain": "中文解析：对话中快递员说‘最近天气不好，快递有点延迟’，所以正确答案是A。B、C和D与对话内容无关。",
+          "ans": 1,
+          "explain": "对话中快递员说‘最近天气不好，快递有点延迟’，所以正确答案是B。A、C和D与对话内容无关。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, the express I sent last Wednesday still hasn't arrived. What's going on?",
+        "W: Sorry, the weather has been bad lately, so the delivery is a bit delayed. Don't worry, we'll deliver it to you as soon as possible.",
+        "M: OK, then roughly when will it arrive?",
+        "W: Maybe tomorrow or the day after; we'll handle it as soon as possible."
+      ],
+      "vocab": [
+        {
+          "term": "延迟",
+          "pos": "动词",
+          "meaning": "推迟、耽误",
+          "note": "也称延误",
+          "example": "快递有点延迟。"
+        },
+        {
+          "term": "送达",
+          "pos": "动词",
+          "meaning": "把物品送到目的地",
+          "note": "也称送到",
+          "example": "我们会尽快给您送达。"
+        },
+        {
+          "term": "后天",
+          "pos": "名词",
+          "meaning": "明天的下一天",
+          "note": "与今天相对",
+          "example": "可能明天或后天。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对不起，最近天气不好，快递有点延迟，您放心，我们会尽快给您送达。",
+          "structure": "因果安抚句：先致歉，说明天气不好致延迟，后句安抚并承诺尽快送达。",
+          "translation": "Sorry, the weather has been bad lately, so the delivery is a bit delayed. Don't worry, we'll deliver it to you as soon as possible.",
+          "note": "“放心”即不必担心；“尽快”即抓紧时间。"
         }
       ]
     }

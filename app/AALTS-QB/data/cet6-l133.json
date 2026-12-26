@@ -14,20 +14,16 @@
   },
   "passages": [
     {
-      "type": "ldialog",
-      "title": "Booking a Flight",
-      "text": "M: Hi, could I help you with anything?\nW: Yes, I'd like to book a flight to Paris for my vacation next month.\nM: Sure, where are you flying from?\nW: I'm in New York, so I need a flight from JFK to Charles de Gaulle.\nM: Okay, when exactly do you want to travel?\nW: I'm planning to leave on June 15th and return on June 25th.\nM: I see. Any preferences for the flight, like direct or with layovers?\nW: I'd prefer a direct flight if possible, and also I need at least one meal included.\nM: Let me check the availability for you. Just a moment... Yes, we have a direct flight on June 15th, flight number 789, departing at 10:00 AM. It includes one meal and arrives in Paris at 1:00 PM.\nW: That sounds perfect. How much is it?\nM: The ticket price is $850. Do you need any additional services?\nW: No, that's all. I'll book it.\nM: Great! Your ticket is confirmed. Is there anything else I can assist you with?\nW: No, thanks. Have a nice day!",
-      "words": [],
       "answers": [],
       "quiz": [
         {
           "type": "ldialog",
           "q": "What is the conversation mainly about?",
           "options": [
+            "A tour package",
             "A hotel reservation",
-            "A car rental",
             "A flight booking",
-            "A tour package"
+            "A car rental"
           ],
           "ans": 2,
           "explain": "对话主要围绕预订飞往巴黎的航班展开。",
@@ -38,9 +34,9 @@
           "q": "Where is the woman flying from?",
           "options": [
             "London",
-            "Paris",
+            "Tokyo",
             "New York",
-            "Tokyo"
+            "Paris"
           ],
           "ans": 2,
           "explain": "女士计划从纽约的JFK机场出发。",
@@ -50,10 +46,10 @@
           "type": "ldialog",
           "q": "What are the departure and arrival dates for the woman's flight?",
           "options": [
-            "June 10th to June 20th",
+            "June 25th to July 5th",
             "June 15th to June 25th",
-            "June 20th to June 30th",
-            "June 25th to July 5th"
+            "June 10th to June 20th",
+            "June 20th to June 30th"
           ],
           "ans": 1,
           "explain": "女士计划在6月15日出发，6月25日返回。",
@@ -65,14 +61,91 @@
           "options": [
             "A flight with layovers",
             "A flight without meals",
-            "A direct flight with at least one meal",
-            "A flight with extra baggage allowance"
+            "A flight with extra baggage allowance",
+            "A direct flight with at least one meal"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "女士希望航班是直飞且至少包含一餐。",
           "score": 1
         }
-      ]
+      ],
+      "words": [],
+      "text": "M: Hi, could I help you with anything?\nW: Yes, I'd like to book a flight to Paris for my vacation next month.\nM: Sure, where are you flying from?\nW: I'm in New York, so I need a flight from JFK to Charles de Gaulle.\nM: Okay, when exactly do you want to travel?\nW: I'm planning to leave on June 15th and return on June 25th.\nM: I see. Any preferences for the flight, like direct or with layovers?\nW: I'd prefer a direct flight if possible, and also I need at least one meal included.\nM: Let me check the availability for you. Just a moment... Yes, we have a direct flight on June 15th, flight number 789, departing at 10:00 AM. It includes one meal and arrives in Paris at 1:00 PM.\nW: That sounds perfect. How much is it?\nM: The ticket price is $850. Do you need any additional services?\nW: No, that's all. I'll book it.\nM: Great! Your ticket is confirmed. Is there anything else I can assist you with?\nW: No, thanks. Have a nice day!",
+      "vocab": [
+        {
+          "term": "book a flight",
+          "pos": "动词短语",
+          "meaning": "预订航班",
+          "note": "book 作动词可表示「预订」，常见搭配还有 book a hotel（订酒店）、book a ticket（订票）；表示「订满」可用 be fully booked。",
+          "example": "I need to book a flight to Tokyo for my business trip next week. 我需要订一张下周去东京出差的机票。"
+        },
+        {
+          "term": "layover",
+          "pos": "名词",
+          "meaning": "（航班的）中途停留，中转停留",
+          "note": "指乘坐中转航班时在中途机场的停留时间，常用搭配有 a two-hour layover（两小时中转停留）；近义词是 stopover，二者在日常语境中可通用。",
+          "example": "We have a three-hour layover in Dubai before flying to Rome. 我们在迪拜有三小时的中转停留，之后再飞往罗马。"
+        },
+        {
+          "term": "direct flight",
+          "pos": "名词短语",
+          "meaning": "直飞航班",
+          "note": "指中途不需要换乘其他飞机、可直达目的地的航班；注意和 non-stop flight（不经停直飞，即中途完全不降落）区分，日常口语中二者常混用。",
+          "example": "Taking a direct flight is much more convenient than a connecting flight for long-distance travel. 长途旅行时坐直飞航班比中转航班方便得多。"
+        },
+        {
+          "term": "availability",
+          "pos": "名词",
+          "meaning": "可获得性，（商品/服务的）余量，有空位",
+          "note": "由形容词 available（可获得的、有空的）派生而来，在票务、酒店场景中常指「余票、空房」。",
+          "example": "The hotel clerk checked the room availability for the weekend. 酒店职员查询了周末的空房情况。"
+        },
+        {
+          "term": "confirm",
+          "pos": "动词",
+          "meaning": "确认，证实",
+          "note": "常见搭配有 confirm a reservation（确认预订）、confirm an appointment（确认预约）；名词形式为 confirmation，如 booking confirmation（预订确认）。",
+          "example": "Please confirm your attendance at the meeting by Friday. 请在周五前确认你是否出席会议。"
+        }
+      ],
+      "translation": [
+        "男：您好，请问有什么可以帮您的吗？",
+        "女：有的，我想订一张下个月去巴黎度假的机票。",
+        "男：好的，您从哪里出发呢？",
+        "女：我在纽约，所以需要从肯尼迪机场飞往戴高乐机场的航班。",
+        "男：好的，您具体想什么时候出行？",
+        "女：我打算6月15日出发，6月25日返回。",
+        "男：我明白了。对航班有什么偏好吗，比如直飞还是中转？",
+        "女：如果可能的话我更想要直飞航班，另外我需要航班至少包含一顿餐食。",
+        "男：我来帮您查一下余票。请稍等……有的，我们6月15日有一班直飞航班，航班号789，上午10点起飞。航班包含一顿餐食，下午1点抵达巴黎。",
+        "女：听起来很不错。票价是多少？",
+        "男：票价是850美元。您需要其他附加服务吗？",
+        "女：不用了，就这些。我订这班。",
+        "男：太好了！您的机票已经确认了。还有什么我可以帮您的吗？",
+        "女：没有了，谢谢。祝您愉快！"
+      ],
+      "analysis": [
+        {
+          "sentence": "Yes, I'd like to book a flight to Paris for my vacation next month.",
+          "structure": "主句是 I'd like to book a flight；to Paris 是后置定语修饰 flight，说明航班目的地；for my vacation 是目的状语，说明订票的用途；next month 是时间状语，说明度假的时间。",
+          "translation": "有的，我想订一张下个月去巴黎度假的机票。",
+          "note": "I'd like to 是 I would like to 的缩写，是礼貌表达意愿的常用句式，比 I want to 更委婉，适合服务场景。"
+        },
+        {
+          "sentence": "Yes, we have a direct flight on June 15th, flight number 789, departing at 10:00 AM.",
+          "structure": "主句是 we have a direct flight；on June 15th 是时间状语；flight number 789 是同位语，补充说明航班的编号；departing at 10:00 AM 是现在分词短语作后置定语，修饰 flight，说明起飞时间。",
+          "translation": "有的，我们6月15日有一班直飞航班，航班号789，上午10点起飞。",
+          "note": "现在分词短语作后置定语时，和被修饰的名词是主动关系，这里 flight 和 depart（起飞）是主动关系，所以用 departing。"
+        },
+        {
+          "sentence": "It includes one meal and arrives in Paris at 1:00 PM.",
+          "structure": "主句主语是 It，指代前面提到的直飞航班；and 连接两个并列的谓语结构：includes one meal 和 arrives in Paris at 1:00 PM；at 1:00 PM 是时间状语。",
+          "translation": "航班包含一顿餐食，下午1点抵达巴黎。",
+          "note": "arrive in 后接大地点（如城市、国家），arrive at 后接小地点（如机场、车站），注意区分介词搭配。"
+        }
+      ],
+      "type": "ldialog",
+      "title": "Booking a Flight"
     }
   ]
 }

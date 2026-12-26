@@ -23,23 +23,23 @@
           "type": "ldialog",
           "q": "女士想买什么类型的西装？",
           "options": [
-            "A. 运动休闲西装",
-            "B. 高档正式西装",
+            "D. 夏季薄款西装",
             "C. 日常便装西装",
-            "D. 夏季薄款西装"
+            "B. 高档正式西装",
+            "A. 运动休闲西装"
           ],
-          "ans": 1,
-          "explain": "根据对话开头，女士明确表示想买高档西装，适合正式场合穿，所以选B。",
+          "ans": 2,
+          "explain": "根据对话开头，女士明确表示想买高档西装，适合正式场合穿，所以选C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "女士对西装的颜色有什么要求？",
           "options": [
-            "A. 红色或粉色",
-            "B. 黑色或深蓝色",
             "C. 白色或米色",
-            "D. 灰色或棕色"
+            "B. 黑色或深蓝色",
+            "D. 灰色或棕色",
+            "A. 红色或粉色"
           ],
           "ans": 1,
           "explain": "对话中女士说黑色或者深蓝色都可以，所以选B。",
@@ -49,8 +49,8 @@
           "type": "ldialog",
           "q": "女士对西装的面料有什么偏好？",
           "options": [
-            "A. 棉布面料",
             "B. 牛仔面料",
+            "A. 棉布面料",
             "C. 羊毛面料",
             "D. 丝绸面料"
           ],
@@ -62,14 +62,61 @@
           "type": "ldialog",
           "q": "男士最后做了什么？",
           "options": [
+            "D. 帮女士调整了西装尺寸",
             "A. 帮女士推荐了其他款式",
-            "B. 帮女士试穿了西装",
             "C. 帮女士开了发票",
-            "D. 帮女士调整了西装尺寸"
+            "B. 帮女士试穿了西装"
           ],
           "ans": 2,
           "explain": "对话结尾，男士询问是否需要开票，女士说好的，所以选C。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: Hello, I want to buy a high-end suit for formal occasions.",
+        "M: We have many brands here. Do you have requirements for style and color?",
+        "W: I like simple styles; black or dark blue is fine.",
+        "M: There are many choices in black suits. Do you usually pay attention to the fabric?",
+        "W: Yes, I prefer wool material; it breathes well.",
+        "M: There are wool ones in dark blue too; would you like to try?",
+        "W: OK, let me see how this black wool suit looks.",
+        "M: This one is slim-fitting and suits tall people. How tall are you?",
+        "W: I'm 1.75 meters tall; I hope it isn't too tight.",
+        "M: This one can be adjusted slightly; please try it on.",
+        "W: Well, it fits; I like it a lot. I'll take this one.",
+        "M: Great, shall I issue the invoice for you?",
+        "W: Yes, please."
+      ],
+      "vocab": [
+        {
+          "term": "西装",
+          "pos": "名词",
+          "meaning": "正式场合穿的成套外衣",
+          "note": "suit",
+          "example": "她想买一件高档西装。"
+        },
+        {
+          "term": "面料",
+          "pos": "名词",
+          "meaning": "服装的布料材质",
+          "note": "fabric",
+          "example": "她比较注重西装面料。"
+        },
+        {
+          "term": "修身",
+          "pos": "形容词",
+          "meaning": "合身显瘦、贴合身形",
+          "note": "slim-fitting",
+          "example": "这件西装很修身，适合高个子。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是的，我比较喜欢羊毛材质的，透气性好。",
+          "structure": "承接句，先回应偏好面料，再说明羊毛材质透气的优点。",
+          "translation": "Yes, I prefer wool material; it breathes well.",
+          "note": "prefer 表偏爱；breathe well 对应透气性好。"
         }
       ]
     }

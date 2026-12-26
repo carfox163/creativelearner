@@ -23,10 +23,10 @@
           "type": "match",
           "q": "这位女士咨询的内容是什么？",
           "options": [
-            "查询水电费金额",
+            "投诉水电服务问题",
             "咨询缴费方式",
             "办理水电开通业务",
-            "投诉水电服务问题"
+            "查询水电费金额"
           ],
           "ans": 1,
           "explain": "女士询问如何缴纳水电费，所以选项B是正确答案。",
@@ -36,8 +36,8 @@
           "type": "match",
           "q": "工作人员建议女士通过什么方式缴费？",
           "options": [
-            "到营业厅缴费",
             "使用手机APP缴费",
+            "到营业厅缴费",
             "网上银行缴费",
             "电话缴费"
           ],
@@ -49,27 +49,66 @@
           "type": "match",
           "q": "对话中提到的缴费方式有哪些？",
           "options": [
-            "网上银行和手机APP",
-            "到营业厅和电话",
             "微信和支付宝",
-            "银行柜台和自助机"
+            "到营业厅和电话",
+            "银行柜台和自助机",
+            "网上银行和手机APP"
           ],
-          "ans": 0,
-          "explain": "工作人员提到可以通过网上银行、手机APP或者到营业厅缴费，所以选项A是正确答案。",
+          "ans": 3,
+          "explain": "工作人员提到可以通过网上银行、手机APP或者到营业厅缴费，所以选项D是正确答案。",
           "score": 1
         },
         {
           "type": "match",
           "q": "女士是否还有其他问题？",
           "options": [
-            "是的，还有其他问题",
-            "没有其他问题",
+            "想投诉服务",
             "需要帮助办理业务",
-            "想投诉服务"
+            "是的，还有其他问题",
+            "没有其他问题"
           ],
-          "ans": 1,
-          "explain": "女士回答没有其他问题，所以选项B是正确答案。",
+          "ans": 3,
+          "explain": "女士回答没有其他问题，所以选项D是正确答案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help?",
+        "W: I'd like to ask how to pay utility bills.",
+        "M: Online banking, phone app, or the service hall. Online banking is most convenient; just log in to operate.",
+        "W: OK, thanks!",
+        "M: You're welcome, anything else?",
+        "W: No, goodbye!"
+      ],
+      "vocab": [
+        {
+          "term": "水电费",
+          "pos": "名词",
+          "meaning": "水电费用。",
+          "note": "水电费。",
+          "example": "缴纳水电费。"
+        },
+        {
+          "term": "营业厅",
+          "pos": "名词",
+          "meaning": "营业大厅。",
+          "note": "营业厅。",
+          "example": "到营业厅缴费。"
+        },
+        {
+          "term": "网上银行",
+          "pos": "名词",
+          "meaning": "网银。",
+          "note": "网上银行。",
+          "example": "网上银行最方便。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您可以通过网上银行、手机APP或者到营业厅缴费。",
+          "structure": "渠道：网银、APP、营业厅。",
+          "translation": "Pay by online banking, app, or service hall.",
+          "note": "水电费=utility bill。"
         }
       ]
     }

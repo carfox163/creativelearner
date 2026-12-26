@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Where is the student center located?",
           "options": [
+            "Close to the classrooms",
             "Near the library",
             "In the east side of the campus",
-            "Next to the dormitories",
-            "Close to the classrooms"
+            "Next to the dormitories"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "学生中心位于教学楼附近。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "Where do most students live?",
           "options": [
-            "On the west side of the campus",
-            "In the dormitories",
             "Near the sports fields",
-            "In the student center"
+            "In the student center",
+            "In the dormitories",
+            "On the west side of the campus"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "大多数学生住在校园东边的宿舍里。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "What sports facilities are available?",
           "options": [
-            "A swimming pool and a gym",
             "A library and a computer lab",
             "Dormitories and classrooms",
-            "Café and a library"
+            "Café and a library",
+            "A swimming pool and a gym"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "有游泳池和健身房等体育设施。",
           "score": 1
         },
@@ -62,14 +62,56 @@
           "type": "match",
           "q": "What is the tour guide's name?",
           "options": [
-            "Alex",
+            "Casey",
             "Taylor",
-            "Jordan",
-            "Casey"
+            "Alex",
+            "Jordan"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "导游的名字是Alex。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，欢迎来到大学校园！我是亚历克斯，今天的讲解员。",
+        "女：太好了，谢谢！先带我看看学生中心好吗？",
+        "男：好。学生中心有咖啡馆、图书馆和机房，对学生很方便。",
+        "女：宿舍呢？学生住哪？",
+        "男：多数住校园东侧宿舍，离教室和图书馆近。",
+        "女：有体育设施吗？",
+        "男：有，游泳池、健身房和好几个运动场，喜欢还可以加入体育俱乐部。",
+        "女：太好了，谢谢亚历克斯！",
+        "男：不客气！"
+      ],
+      "vocab": [
+        {
+          "term": "dormitory",
+          "pos": "n.",
+          "meaning": "宿舍；寝室",
+          "note": "可数，常缩写 dorm。",
+          "example": "The dormitories on the east side.（东侧宿舍。）"
+        },
+        {
+          "term": "facility",
+          "pos": "n.",
+          "meaning": "设施；设备",
+          "note": "常用复数。",
+          "example": "Sports facilities.（体育设施。）"
+        },
+        {
+          "term": "lab",
+          "pos": "n.",
+          "meaning": "机房；实验室",
+          "note": "laboratory 缩写。",
+          "example": "A computer lab.（机房。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Most students live in the dormitories on the east side of the campus.",
+          "structure": "主谓状；in the dormitories 地点；on the east side 定语；of the campus 所属。",
+          "translation": "多数住校园东侧宿舍，离教室和图书馆近。",
+          "note": "dormitory 宿舍；facility 设施。"
         }
       ]
     }

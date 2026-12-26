@@ -23,12 +23,12 @@
           "type": "single",
           "q": "What is the main topic of the conversation?",
           "options": [
+            "Baggage allowance",
             "Airport security",
-            "Flight check-in",
             "Passport control",
-            "Baggage allowance"
+            "Flight check-in"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话主要讨论的是航班登机手续，包括填写表格、检查护照和机票等。",
           "score": 1
         },
@@ -38,10 +38,10 @@
           "options": [
             "One hour",
             "One and a half hours",
-            "Two hours",
-            "Three hours"
+            "Three hours",
+            "Two hours"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "对话中提到国际航班乘客至少需要提前两小时到达机场。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "single",
           "q": "What must passengers carry with them until they board the plane?",
           "options": [
-            "Passport",
-            "Boarding pass",
             "Credit card",
-            "Flight ticket"
+            "Flight ticket",
+            "Passport",
+            "Boarding pass"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中明确指出乘客必须随身携带登机牌直到登机。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "single",
           "q": "How long does the security check usually take?",
           "options": [
-            "10 minutes",
-            "20 minutes",
             "30 minutes",
-            "40 minutes"
+            "10 minutes",
+            "40 minutes",
+            "20 minutes"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到安检通常需要20分钟。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你好，我是约翰·史密斯，明天飞纽约。",
+        "女：欢迎到值机柜台，请出示护照和机票。",
+        "男：好，给你。需要填什么表吗？",
+        "女：要，填这张表并贴好行李标签，然后我核对您的航班信息。",
+        "男：明白。安检要多久？",
+        "女：通常约 20 分钟，国际航班请至少提前两小时到达。",
+        "男：明白，在机场都要随身带登机牌吗？",
+        "女：是的，登机前都须随身携带登机牌。旅途愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "check-in",
+          "pos": "n.",
+          "meaning": "值机",
+          "note": "airport check-in 机场值机",
+          "example": "Welcome to the check-in counter."
+        },
+        {
+          "term": "baggage tag",
+          "pos": "n.",
+          "meaning": "行李标签",
+          "note": "luggage tag 行李牌",
+          "example": "Attach your baggage tag."
+        },
+        {
+          "term": "boarding pass",
+          "pos": "n.",
+          "meaning": "登机牌",
+          "note": "boarding ticket 登机凭证",
+          "example": "Carry your boarding pass with you."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Please arrive at least two hours before your flight for international flights.",
+          "structure": "祈使句主干 Please arrive；at least two hours 作时间状语，before your flight 与 for international flights 作状语。",
+          "translation": "国际航班请至少提前两小时到达。",
+          "note": "arrive 指到达；international 指国际的。"
         }
       ]
     },
@@ -84,12 +125,12 @@
           "type": "single",
           "q": "What is the purpose of the conversation?",
           "options": [
-            "Booking a hotel",
-            "Reserving a car",
+            "Requesting a visa",
             "Making a flight reservation",
-            "Requesting a visa"
+            "Booking a hotel",
+            "Reserving a car"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "对话的主要目的是预订从洛杉矶到芝加哥的航班。",
           "score": 1
         },
@@ -98,11 +139,11 @@
           "q": "When does Emily plan to travel?",
           "options": [
             "June 10th",
-            "June 15th",
             "June 20th",
-            "June 25th"
+            "June 25th",
+            "June 15th"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到Emily计划在6月15日出行。",
           "score": 1
         },
@@ -110,12 +151,12 @@
           "type": "single",
           "q": "What time is the return flight?",
           "options": [
-            "2:30 PM",
-            "3:30 PM",
+            "5:30 PM",
             "4:30 PM",
-            "5:30 PM"
+            "3:30 PM",
+            "2:30 PM"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "对话中提到返回航班的时间是6月20日下午4:30。",
           "score": 1
         },
@@ -124,13 +165,56 @@
           "q": "How much does the round trip cost?",
           "options": [
             "$350",
-            "$450",
             "$550",
-            "$650"
+            "$650",
+            "$450"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到往返票价是450美元。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：早上好，我想预订洛杉矶飞芝加哥的航班。",
+        "男：好的，请问您姓名？",
+        "女：艾米莉·约翰逊，6 月 15 日出发。",
+        "男：好，我查一下那天的票，偏好什么时间？",
+        "女：尽量上午航班，6 月 20 日返程。",
+        "男：好，15 日上午 8:30、20 日下午 4:30 各有一趟，可以吗？",
+        "女：可以，很合适。往返票价多少？",
+        "男：450 美元。需要休息室或额外行李等附加服务吗？",
+        "女：不需要，能确认预订吗？",
+        "男：当然，确认邮件稍后发送。感谢乘坐本班航空。"
+      ],
+      "vocab": [
+        {
+          "term": "reservation",
+          "pos": "n.",
+          "meaning": "预订；预约",
+          "note": "booking 预订",
+          "example": "Make a flight reservation."
+        },
+        {
+          "term": "round trip",
+          "pos": "n.",
+          "meaning": "往返程",
+          "note": "return trip 往返",
+          "example": "The price is for the round trip."
+        },
+        {
+          "term": "availability",
+          "pos": "n.",
+          "meaning": "可用票额；空位",
+          "note": "seat availability 余票",
+          "example": "Check availability for that date."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The price is $450.",
+          "structure": "主系表 The price is $450；简单句。",
+          "translation": "往返票价多少？——450 美元。",
+          "note": "price 指价格；round trip 指往返。"
         }
       ]
     }

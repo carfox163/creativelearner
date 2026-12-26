@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Which topic is being discussed?",
           "options": [
-            "Library book borrowing procedures",
             "Campus shuttle service details",
+            "Library book borrowing procedures",
             "University dormitory policies",
             "Study room reservation rules"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话主要围绕校园班车服务展开，讨论了班车的运行时间、停靠点等细节。",
           "score": 1
         },
@@ -36,10 +36,10 @@
           "type": "match",
           "q": "What time does the shuttle service operate?",
           "options": [
+            "8 AM to 8 PM",
             "7 AM to 5 PM",
-            "8 AM to 6 PM",
             "7 AM to 10 PM",
-            "8 AM to 8 PM"
+            "8 AM to 6 PM"
           ],
           "ans": 2,
           "explain": "女士询问班车运行时间，男士回答从早上7点到晚上10点。",
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "Who is the male speaker likely to be?",
           "options": [
-            "A student",
-            "A shuttle driver",
+            "A university staff member",
             "A campus tour guide",
-            "A university staff member"
+            "A shuttle driver",
+            "A student"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "男士回答女士关于班车的问题，表明他是大学工作人员。",
           "score": 1
         },
@@ -63,13 +63,64 @@
           "q": "Where does the shuttle stop?",
           "options": [
             "Only near the library",
+            "Only between the dorm and library",
             "Near the dormitory only",
-            "At all major buildings",
-            "Only between the dorm and library"
+            "At all major buildings"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "男士明确提到班车会在所有主要建筑包括科学楼停靠。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你好，有什么可以帮您？",
+        "女：我想预订明天的自习室。",
+        "男：好的，我查一下。您需要单人间还是小组研讨室？",
+        "女：如果可以的话，单人间最好。",
+        "男：好的，明白了。您需要一整天吗？",
+        "女：是的，从上午九点到下午五点。",
+        "男：记下了。还有一间空的，您顺着指示牌去 405 室就行。",
+        "女：太感谢了！",
+        "男：不客气。",
+        "男：早上好，约翰逊女士。有什么可以为您效劳？",
+        "女：我来咨询新的校园班车服务。",
+        "男：好的。这是我们可持续校园计划的一部分。您打算多久坐一次？",
+        "女：我想每天坐，往返于宿舍和图书馆之间。",
+        "男：很好。班车早七点到晚十点每三十分钟一班。",
+        "女：那很方便。班车也到理科楼附近吗？",
+        "男：是的，所有主要楼宇都有站点，包括理科楼。",
+        "女：太好了，谢谢您提供的信息。",
+        "男：不客气。"
+      ],
+      "vocab": [
+        {
+          "term": "reserve",
+          "pos": "v.",
+          "meaning": "预订；保留",
+          "note": "reserve a room/table；名词 reservation。",
+          "example": "I'd like to reserve a study room for tomorrow."
+        },
+        {
+          "term": "shuttle",
+          "pos": "n.",
+          "meaning": "班车；穿梭交通工具",
+          "note": "shuttle bus 常简称 shuttle，指固定线路往返的车辆。",
+          "example": "The hotel shuttle leaves every half hour."
+        },
+        {
+          "term": "commute",
+          "pos": "v.",
+          "meaning": "通勤；往返",
+          "note": "commute between A and B 往返于两地；名词 commuter 通勤者。",
+          "example": "She commutes between the dormitory and the library."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The shuttles run every 30 minutes from 7 AM to 10 PM.",
+          "structure": "主谓 + 频度状语 + 时间状语：The shuttles + run + every 30 minutes + from 7 AM to 10 PM",
+          "translation": "班车早七点到晚十点每三十分钟一班。",
+          "note": "run 在此指车辆按班次运行，不译「跑」；every 30 minutes 表频度，中文习惯说「每三十分钟一班」。"
         }
       ]
     }

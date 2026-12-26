@@ -21,56 +21,92 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main topic of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Social media data breaches and privacy settings",
+            "A new social media app",
+            "A password recovery service",
+            "Online advertising rules"
           ],
           "ans": 0,
           "explain": "对话主要讨论了社交媒体数据泄露和隐私设置问题。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the conversation mainly about?"
         },
         {
-          "type": "ldialog",
-          "q": "What security measure does the woman suggest the man enable?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "女士建议男士启用两步验证（two-factor authentication）。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What is the man’s concern about privacy?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 2,
-          "explain": "男士担心的是社交媒体的隐私设置。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What does the woman think about company privacy policies?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "More location tags",
+            "A public profile page",
+            "A shared password book",
+            "Two-factor authentication"
           ],
           "ans": 3,
+          "explain": "女士建议男士启用两步验证（two-factor authentication）。",
+          "type": "ldialog",
+          "q": "What security measure does the woman recommend?"
+        },
+        {
+          "options": [
+            "His phone's camera quality",
+            "The privacy settings on his social media accounts",
+            "His bank account balance",
+            "His online shopping cart"
+          ],
+          "ans": 1,
+          "explain": "男士担心的是社交媒体的隐私设置。",
+          "type": "ldialog",
+          "q": "What is the man worried about?"
+        },
+        {
+          "options": [
+            "Profit often overrides safety; she hopes regulations get stricter soon",
+            "Companies have no privacy duty",
+            "Privacy is fully protected by law",
+            "Companies always prioritize safety over profit"
+          ],
+          "ans": 0,
           "explain": "女士认为公司更看重利润而非安全，希望监管更严格。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does the woman think of company priorities?"
+        }
+      ],
+      "translation": [
+        "男：嗨，听说 SocialConnect 最新数据泄露了？安全措施又被攻破了。",
+        "女：读了新闻，这么频繁真让人恼火，我开始担心个人信息被泄露。",
+        "男：正是，我在复查所有账号隐私设置。只改密码够吗？",
+        "女：也许，但我还用 VPN、不连公共 Wi-Fi。双因素认证呢？各处都开了吗？",
+        "男：邮箱和银行应用开了，社媒忘了开，下一步就弄。公司重视隐私吗？",
+        "女：有些重视，但利润常压过安全。希望监管尽快更严。",
+        "男：同意，对用户来说这是持久战。"
+      ],
+      "vocab": [
+        {
+          "term": "breach",
+          "pos": "n.",
+          "meaning": "泄露；违约",
+          "note": "可数。",
+          "example": "Data breach."
+        },
+        {
+          "term": "compromise",
+          "pos": "v.",
+          "meaning": "攻破；危及",
+          "note": "及物动词。",
+          "example": "Measures compromised."
+        },
+        {
+          "term": "authentication",
+          "pos": "n.",
+          "meaning": "认证；身份验证",
+          "note": "不可数。",
+          "example": "Two-factor authentication."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'm starting to worry about my personal information being exposed.",
+          "structure": "动名词被动式 being exposed；worry about 搭配；现在进行时。",
+          "translation": "我开始担心个人信息被泄露。",
+          "note": "breach 泄露；authentication 认证。"
         }
       ]
     }

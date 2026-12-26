@@ -23,14 +23,52 @@
           "type": "sdialog",
           "q": "What is the main topic of the conversation?",
           "options": [
-            "A. Library opening hours",
             "B. Research project priorities",
-            "C. Book borrowing rules",
-            "D. Online catalog usage"
+            "D. Online catalog usage",
+            "A. Library opening hours",
+            "C. Book borrowing rules"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话主要讨论如何确定研究项目的书籍优先级，B项正确。A、C、D项在对话中未提及。",
+          "ans": 0,
+          "explain": "对话主要讨论如何确定研究项目的书籍优先级，A项正确。C、D、B项在对话中未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，你是新来图书馆的吗？",
+        "女：是的，我想找研究项目要用的书。",
+        "男：你查过在线目录了吗？",
+        "女：查了，找到不少相关的书，但不确定先看哪些。",
+        "男：你研究的是什么主题？"
+      ],
+      "vocab": [
+        {
+          "term": "catalog",
+          "pos": "n.",
+          "meaning": "目录；馆藏目录",
+          "note": "美式拼写，英式 catalogue。",
+          "example": "Search the online catalog.（检索在线目录。）"
+        },
+        {
+          "term": "relevant",
+          "pos": "adj.",
+          "meaning": "相关的",
+          "note": "relevance 的形容词，反义 irrelevant。",
+          "example": "Find relevant books for research.（找研究相关的书。）"
+        },
+        {
+          "term": "prioritize",
+          "pos": "v.",
+          "meaning": "优先安排；排序",
+          "note": "priority 的动词，近义 rank。",
+          "example": "Prioritize the most useful books.（优先看最有用的书。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I found a lot of relevant books, but I'm not sure which ones to prioritize.",
+          "structure": "but 连接并列句；后句 which ones to prioritize 为疑问词加不定式作宾语。",
+          "translation": "找到不少相关的书，但不确定先看哪些。",
+          "note": "which + 不定式；prioritize 优先处理。"
         }
       ]
     },
@@ -45,14 +83,53 @@
           "type": "sdialog",
           "q": "Where does the conversation likely take place?",
           "options": [
-            "A. Outside a library",
             "B. In a library branch",
             "C. At a university",
-            "D. In a book store"
+            "D. In a book store",
+            "A. Outside a library"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中W询问归还书籍的问题，M回答关于归还地点和时间的问题，表明对话发生在图书馆外，A项正确。B、C、D项与对话内容不符。",
+          "ans": 0,
+          "explain": "对话中W询问归还书籍的问题，M回答关于归还地点和时间的问题，表明对话发生在图书馆外，D项正确。A、B、C项与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：打扰一下，关于还书我有个问题。",
+        "男：好的，什么问题？",
+        "女：我能在任意分馆还书吗？",
+        "男：可以。不过有些分馆还书有特定时间。",
+        "女：这很有用。你建议用哪个分馆？",
+        "男：书多的话，我建议用总馆。"
+      ],
+      "vocab": [
+        {
+          "term": "branch",
+          "pos": "n.",
+          "meaning": "分馆；分支",
+          "note": "图书馆连锁分店，亦指树枝。",
+          "example": "Return books to any branch.（可在任意分馆还书。）"
+        },
+        {
+          "term": "specific",
+          "pos": "adj.",
+          "meaning": "特定的；具体的",
+          "note": "副词 specifically，反义 general。",
+          "example": "Check the specific return hours.（查看具体还书时间。）"
+        },
+        {
+          "term": "recommendation",
+          "pos": "n.",
+          "meaning": "建议；推荐",
+          "note": "recommend 的名词，give a recommendation。",
+          "example": "Ask for a branch recommendation.（询问分馆建议。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "However, some branches have specific hours for book returns.",
+          "structure": "主干 some branches have specific hours；However 作连接性状语，for book returns 作定语。",
+          "translation": "不过有些分馆还书有特定时间。",
+          "note": "however 表转折；hours 此处指开放时段。"
         }
       ]
     },
@@ -67,14 +144,52 @@
           "type": "sdialog",
           "q": "What is the woman looking for?",
           "options": [
-            "A. A library book",
-            "B. A quiet study spot",
+            "D. A book reservation",
             "C. Library opening hours",
-            "D. A book reservation"
+            "B. A quiet study spot",
+            "A. A library book"
           ],
-          "ans": 1,
-          "explain": "中文解析：W明确表示需要找一个安静的地方学习，B项正确。A、C、D项在对话中未提及或不是W的主要需求。",
+          "ans": 2,
+          "explain": "W明确表示需要找一个安静的地方学习，C项正确。D、B、A项在对话中未提及或不是W的主要需求。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，需要帮你找座位吗？",
+        "女：好，我在找个安静的地方学习。",
+        "男：图书馆二楼设了安静区，要我带你过去吗？",
+        "女：太好了。另外我想知道能不能稍后预留座位。",
+        "男：可以，座位最多预留三小时，用那边的电脑终端就行。"
+      ],
+      "vocab": [
+        {
+          "term": "spot",
+          "pos": "n.",
+          "meaning": "地点；位置",
+          "note": "口语用词，近义 place。",
+          "example": "Find a quiet study spot.（找个安静的学习位置。）"
+        },
+        {
+          "term": "designate",
+          "pos": "v.",
+          "meaning": "指定；划定",
+          "note": "名词 designation，指定区域。",
+          "example": "The quiet area is designated on floor two.（安静区划定在二楼。）"
+        },
+        {
+          "term": "reserve",
+          "pos": "v.",
+          "meaning": "预留；预订",
+          "note": "名词 reservation，近义 book。",
+          "example": "Reserve a seat in advance.（提前预留座位。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The library has designated quiet areas on the second floor.",
+          "structure": "主干 The library has designated quiet areas；on the second floor 作地点状语。",
+          "translation": "图书馆二楼设了安静区。",
+          "note": "designate 划定；designated 作定语。"
         }
       ]
     }

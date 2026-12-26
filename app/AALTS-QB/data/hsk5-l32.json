@@ -23,9 +23,9 @@
           "type": "ldialog",
           "q": "这位女生为什么来音乐学院面试？",
           "options": [
-            "A. 来参观学院",
-            "B. 来面试作曲专业",
             "C. 来学习钢琴",
+            "B. 来面试作曲专业",
+            "A. 来参观学院",
             "D. 来找老师"
           ],
           "ans": 1,
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "女生平时喜欢什么样的音乐？",
           "options": [
-            "A. 爵士乐",
             "B. 古典音乐",
-            "C. 流行音乐",
-            "D. 摇滚乐"
+            "D. 摇滚乐",
+            "A. 爵士乐",
+            "C. 流行音乐"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女生提到她喜欢古典音乐，尤其是巴赫和莫扎特的作品。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "女生在面试中做了什么？",
           "options": [
-            "A. 讲述了自己的学习经历",
             "B. 弹奏了自己的钢琴曲",
-            "C. 询问了学院的学费",
-            "D. 展示了自己的绘画作品"
+            "D. 展示了自己的绘画作品",
+            "A. 讲述了自己的学习经历",
+            "C. 询问了学院的学费"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女生在面试中弹奏了一段自己最近完成的钢琴曲。",
           "score": 1
         },
@@ -62,14 +62,60 @@
           "type": "ldialog",
           "q": "学院对学生的创作有什么支持政策？",
           "options": [
-            "A. 提供免费的钢琴练习室",
             "B. 设有专门的创作基金",
             "C. 每月发放创作补贴",
-            "D. 安排学生参加国际比赛"
+            "D. 安排学生参加国际比赛",
+            "A. 提供免费的钢琴练习室"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男生介绍了学院有专门的创作基金，并会定期举办学生作品音乐会。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you here for the music school interview?",
+        "W: Yes, I'm interviewing for the composition major. I heard your school's music department is very famous.",
+        "M: Right, our school has many excellent musicians. What kind of music do you like?",
+        "W: I like classical music, especially Bach and Mozart's works. I studied piano and composition during college.",
+        "M: Good, could you play a short piece of your own work?",
+        "W: Of course. What style would you like me to play?",
+        "M: Just play anything; I'd like to hear your composing style.",
+        "W: All right, I'll play a piano piece I recently finished. Please listen.",
+        "M: Hmm, very creative, the melody is beautiful. Anything you'd like to ask us?",
+        "W: I'd like to know what support policy the school has for students' compositions.",
+        "M: Our school has a dedicated composition fund, and regularly holds student work concerts; you can join these events to show your talent.",
+        "W: Great, thank you for the introduction; I look forward to studying here.",
+        "M: You're welcome, welcome to our school."
+      ],
+      "vocab": [
+        {
+          "term": "作曲",
+          "pos": "名词",
+          "meaning": "乐曲创作",
+          "note": "乐曲创作",
+          "example": "She interviews for the composition major."
+        },
+        {
+          "term": "钢琴",
+          "pos": "名词",
+          "meaning": "键盘乐器",
+          "note": "键盘乐器",
+          "example": "She studied piano in college."
+        },
+        {
+          "term": "旋律",
+          "pos": "名词",
+          "meaning": "曲调线条",
+          "note": "曲调线条",
+          "example": "The melody is beautiful and creative."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我们学院有专门的创作基金，也会定期举办学生作品音乐会，你可以参加这些活动展示你的才华。",
+          "structure": "并列+承接复句，并列创作基金与作品音乐会两支持，后句说明参与展示才华。",
+          "translation": "Our school has a dedicated composition fund, and regularly holds student work concerts; you can join these events to show your talent.",
+          "note": "「才华」指创作与表演能力。"
         }
       ]
     }

@@ -25,12 +25,47 @@
           "options": [
             "4:00 PM",
             "5:00 PM",
-            "5:30 PM",
-            "6:00 PM"
+            "6:00 PM",
+            "5:30 PM"
           ],
-          "ans": 2,
-          "explain": "中文解析：对话中明确提到最后一班公交车是下午5:30，但通常会在5:00的班次后稍作等待。A、B、D选项均为错误时间。",
+          "ans": 3,
+          "explain": "对话中明确提到最后一班公交车是下午5:30，但通常会在5:00的班次后稍作等待。A、B、C选项均为错误时间。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，你知道今天开往大学的末班车几点发车吗？",
+        "女：知道，是下午 5:30 那班。时刻表写的是下午 5:00 发车，但通常会等晚到的乘客几分钟。"
+      ],
+      "vocab": [
+        {
+          "term": "bus schedule",
+          "pos": "n.",
+          "meaning": "公交车时刻表",
+          "note": "班车时刻安排",
+          "example": "The schedule says it leaves at 5:00."
+        },
+        {
+          "term": "straggler",
+          "pos": "n.",
+          "meaning": "晚到者；掉队者",
+          "note": "赶在发车前到的乘客",
+          "example": "It waits a few minutes for stragglers."
+        },
+        {
+          "term": "leave",
+          "pos": "v.",
+          "meaning": "发车；离开",
+          "note": "班车开出",
+          "example": "The last bus leaves for the university."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The schedule says it leaves at 5:00 PM, but it usually waits a few minutes for stragglers.",
+          "structure": "but 连接并列分句；前分句 The schedule says 后接宾语从句，后分句 it 作主语，waits 作谓语，for stragglers 作对象状语。",
+          "translation": "时刻表写的是下午 5:00 发车，但通常会等晚到的乘客几分钟。",
+          "note": "straggler 指落后于队伍、晚到的人；usually 表通常情况。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "What is the problem with the subway?",
           "options": [
+            "It's overcrowded",
             "It's late",
             "It's stuck between stations",
-            "It's canceled",
-            "It's overcrowded"
+            "It's canceled"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中提到地铁再次延误，且明确指出列车在两站之间卡住了至少十分钟。B选项为正确答案，A、C、D均为干扰项。",
+          "ans": 2,
+          "explain": "对话中提到地铁再次延误，且明确指出列车在两站之间卡住了至少十分钟。C选项为正确答案，B、D、A均为干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：哎呀，地铁又延误了！",
+        "男：我知道，我正赶去上课。列车在两站之间卡住了，至少十分钟。"
+      ],
+      "vocab": [
+        {
+          "term": "subway",
+          "pos": "n.",
+          "meaning": "地铁",
+          "note": "城市轨道交通",
+          "example": "The subway is delayed again."
+        },
+        {
+          "term": "delay",
+          "pos": "v./n.",
+          "meaning": "延误；耽搁",
+          "note": "交通受阻晚点",
+          "example": "The train is delayed."
+        },
+        {
+          "term": "stuck",
+          "pos": "adj.",
+          "meaning": "卡住的；被困的",
+          "note": "be stuck 停滞不动",
+          "example": "The train is stuck between stations."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The train is stuck between stations for at least ten minutes.",
+          "structure": "主干 The train is stuck；between stations 作地点状语，for at least ten minutes 作时长状语。",
+          "translation": "列车在两站之间卡住了，至少十分钟。",
+          "note": "be stuck 指被困无法移动；at least 意为至少。"
         }
       ]
     },
@@ -68,13 +138,48 @@
           "q": "What does the woman think about the bike share program?",
           "options": [
             "It's inconvenient",
-            "It's convenient but the bikes are in poor condition",
             "It's expensive",
+            "It's convenient but the bikes are in poor condition",
             "It's not available"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中，女人表示上周尝试了校园的新自行车共享计划，认为它很方便，但自行车通常状况不佳。B选项为正确答案，A、C、D均为干扰项。",
+          "ans": 2,
+          "explain": "对话中，女人表示上周尝试了校园的新自行车共享计划，认为它很方便，但自行车通常状况不佳。C选项为正确答案，A、B、D均为干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你试过校园里新的共享单车计划吗？",
+        "女：试过了，上周试的。很方便，但自行车经常状况不佳。"
+      ],
+      "vocab": [
+        {
+          "term": "bike share",
+          "pos": "n.",
+          "meaning": "共享单车；共享自行车",
+          "note": "campus bike share 校园单车",
+          "example": "Have you tried the bike share program?"
+        },
+        {
+          "term": "convenient",
+          "pos": "adj.",
+          "meaning": "方便的；便利的",
+          "note": "省时省力",
+          "example": "It is convenient to use."
+        },
+        {
+          "term": "condition",
+          "pos": "n.",
+          "meaning": "状况；状态",
+          "note": "poor condition 车况差",
+          "example": "The bikes are often in poor condition."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Have you tried the new bike share program on campus?",
+          "structure": "现在完成时一般疑问句；助动词 Have 提前，主语 you，谓语 tried，on campus 作地点状语。",
+          "translation": "你试过校园里新的共享单车计划吗？",
+          "note": "bike share program 即共享自行车项目；现在完成时询问是否有过经历。"
         }
       ]
     }

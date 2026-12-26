@@ -23,16 +23,52 @@
       "quiz": [
         {
           "type": "sdialog",
-          "q": "What are the recent changes in weather patterns mentioned?",
+          "q": "What recent changes in weather patterns are mentioned?",
           "options": [
-            "Hotter summers",
-            "More snowfall",
-            "Both A and B",
-            "Neither A nor B"
+            "More snowfall and hotter summers",
+            "Only hotter summers",
+            "Only more snowfall",
+            "Neither hotter summers nor more snowfall"
           ],
-          "ans": 2,
-          "explain": "中文解析：对话中提到夏天异常炎热（Hotter summers）和冬天出现意外降雪（More snowfall），所以正确答案是两者都有（Both A and B）。干扰项单独列出或全部否定均不正确。",
+          "ans": 0,
+          "explain": "对话中提到去年夏天异常炎热（Hotter summers），今年冬天出现意外降雪（More snowfall），因此两项变化都有。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，埃文斯博士，在读您讲气候变化的书，很精彩。",
+        "女：谢谢！很高兴你喜欢。注意到最近天气模式的变化了吗？",
+        "男：注意到了，去年夏天异常热，今年冬天又下了意料之外的雪。"
+      ],
+      "vocab": [
+        {
+          "term": "weather pattern",
+          "pos": "n.",
+          "meaning": "天气模式",
+          "note": "固定搭配。",
+          "example": "Changes in weather patterns.（天气模式变化。）"
+        },
+        {
+          "term": "unusually",
+          "pos": "adv.",
+          "meaning": "异常地；不同寻常地",
+          "note": "形容词 unusual。",
+          "example": "Unusually hot.（异常热。）"
+        },
+        {
+          "term": "snowfall",
+          "pos": "n.",
+          "meaning": "降雪；降雪量",
+          "note": "不可数/可数。",
+          "example": "Unexpected snowfall.（意外降雪。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Last summer was unusually hot, and this winter we had unexpected snowfall.",
+          "structure": "and 并列两句；unusually 状语；had 宾语。",
+          "translation": "去年夏天异常热，今年冬天又下了意料之外的雪。",
+          "note": "weather pattern 天气模式；snowfall 降雪。"
         }
       ]
     },
@@ -47,14 +83,49 @@
           "type": "sdialog",
           "q": "What does the woman think about climate change?",
           "options": [
-            "It’s only affecting animals",
             "It’s already impacting daily life",
             "It won’t be a problem for decades",
-            "It’s exaggerated by scientists"
+            "It’s exaggerated by scientists",
+            "It’s only affecting animals"
           ],
-          "ans": 1,
-          "explain": "中文解析：女人认为气候变化已经影响日常生活（It’s already impacting daily life），提到海平面上升和频繁风暴。干扰项A和D与她的观点相反，C与她的观点不符。",
+          "ans": 0,
+          "explain": "女人认为气候变化已经影响日常生活（It’s already impacting daily life），提到海平面上升和频繁风暴。干扰项D和C与她的观点相反，B与她的观点不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你觉得气候变化很快会影响我们日常生活吗？",
+        "女：我觉得已经在影响了。想想海平面上升、风暴更频繁。不再只是北极熊的事了。"
+      ],
+      "vocab": [
+        {
+          "term": "sea level",
+          "pos": "n.",
+          "meaning": "海平面",
+          "note": "固定搭配，常复数。",
+          "example": "Rising sea levels.（海平面上升。）"
+        },
+        {
+          "term": "frequent",
+          "pos": "adj.",
+          "meaning": "频繁的；经常的",
+          "note": "副词 frequently。",
+          "example": "More frequent storms.（更频繁的风暴。）"
+        },
+        {
+          "term": "storm",
+          "pos": "n.",
+          "meaning": "风暴；暴风雨",
+          "note": "可数。",
+          "example": "More frequent storms.（更频繁风暴。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Think about the rising sea levels and more frequent storms.",
+          "structure": "祈使句；think about；rising 定语；sea levels 与 storms 并列。",
+          "translation": "想想海平面上升、风暴更频繁。",
+          "note": "sea level 海平面；frequent 频繁的。"
         }
       ]
     },
@@ -69,14 +140,50 @@
           "type": "sdialog",
           "q": "What does the man suggest could reduce carbon emissions?",
           "options": [
-            "Solar power",
             "Wind energy",
-            "Coal energy",
-            "Electric cars"
+            "Electric cars",
+            "Solar power",
+            "Coal energy"
           ],
-          "ans": 0,
-          "explain": "中文解析：男人提到太阳能（Solar power）可以显著减少碳排放。干扰项B、C和D都不是他提到的解决方案。",
+          "ans": 2,
+          "explain": "男人提到太阳能（Solar power）可以显著减少碳排放。干扰项A、D和B都不是他提到的解决方案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：看了新的可再生能源报告吗？",
+        "男：看了。报告说如果更多人采用，太阳能能显著减少碳排放。",
+        "女：正是！要推动出台更好的政策来支持。"
+      ],
+      "vocab": [
+        {
+          "term": "adopt",
+          "pos": "v.",
+          "meaning": "采用；采纳",
+          "note": "名词 adoption。",
+          "example": "Adopt it.（采用它。）"
+        },
+        {
+          "term": "emission",
+          "pos": "n.",
+          "meaning": "排放；排放量",
+          "note": "可数。",
+          "example": "Carbon emissions.（碳排放。）"
+        },
+        {
+          "term": "policy",
+          "pos": "n.",
+          "meaning": "政策；方针",
+          "note": "可数。",
+          "example": "Better policies.（更好政策。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It suggests that solar power could significantly reduce carbon emissions if more people adopt it.",
+          "structure": "suggest that 宾语从句；if 条件状语从句；significantly 状语。",
+          "translation": "报告说如果更多人采用，太阳能能显著减少碳排放。",
+          "note": "adopt 采用；policy 政策。"
         }
       ]
     }

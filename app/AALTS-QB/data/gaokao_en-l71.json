@@ -25,13 +25,13 @@
           "type": "match",
           "q": "Which student often uses the library for studying?",
           "options": [
-            "Student A",
-            "Student B",
             "Student C",
-            "Student D"
+            "Student D",
+            "Student A",
+            "Student B"
           ],
-          "ans": 0,
-          "explain": "学生A经常去图书馆学习，原文中提到'我主要在图书馆学习'。",
+          "ans": 2,
+          "explain": "学生C经常去图书馆学习，原文中提到'我主要在图书馆学习'。",
           "score": 1
         },
         {
@@ -52,11 +52,11 @@
           "q": "How often does the female student visit the library?",
           "options": [
             "Every day",
-            "Twice a week",
             "Once a month",
+            "Twice a week",
             "Every weekend"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女生每周至少去两次图书馆，原文中提到'我尽量每周去两三次'。",
           "score": 1
         },
@@ -64,14 +64,55 @@
           "type": "match",
           "q": "What is the main reason the female student likes the library?",
           "options": [
-            "It has many books",
             "It is quiet",
             "It has free Wi-Fi",
-            "It has a coffee shop"
+            "It has a coffee shop",
+            "It has many books"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女生喜欢图书馆是因为它安静，原文中提到'它很平静，有助于集中注意力'。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，你去学校图书馆了吗？",
+        "女：去了，上周去借历史项目用的书。",
+        "男：你在图书馆一般做什么？",
+        "女：主要在那儿学习，有时看报纸或用电脑查资料。",
+        "男：你觉得图书馆安静吗？",
+        "女：挺安静，有助于集中注意力，但我不会大声说话。",
+        "男：你多久去一次？",
+        "女：尽量每周至少两次，是少分心、完成学习的好地方。"
+      ],
+      "vocab": [
+        {
+          "term": "concentrate",
+          "pos": "v.",
+          "meaning": "集中（注意力）；专心",
+          "note": "名词 concentration。",
+          "example": "Helps me concentrate.（有助于集中注意力。）"
+        },
+        {
+          "term": "distraction",
+          "pos": "n.",
+          "meaning": "分心；干扰",
+          "note": "动词 distract。",
+          "example": "Avoid distractions.（避免分心。）"
+        },
+        {
+          "term": "research",
+          "pos": "n.",
+          "meaning": "研究；调研",
+          "note": "不可数。",
+          "example": "Use the computers for research.（用电脑查资料。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I try to go at least twice a week. It's a good place to avoid distractions and get work done.",
+          "structure": "两个并列句；at least 频率；to avoid 不定式定语修饰 place。",
+          "translation": "尽量每周至少两次，是少分心、完成学习的好地方。",
+          "note": "concentrate 集中；distraction 分心。"
         }
       ]
     }

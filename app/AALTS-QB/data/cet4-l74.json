@@ -25,40 +25,103 @@
           "type": "ldialog",
           "q": "What is the man writing?",
           "options": [
-            "A one-page report.",
             "A four-thousand-word course paper.",
             "A book review for a club.",
+            "A one-page report.",
             "A letter to the city archive."
           ],
-          "ans": 1,
-          "explain": "B 正确：他要写 4000 字的课程论文，三周后交。",
+          "ans": 0,
+          "explain": "A 正确：他要写 4000 字的课程论文，三周后交。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "What does he need to do to use the city archive?",
           "options": [
+            "Ask his teacher for a letter.",
             "Borrow the records for a week.",
-            "Book a desk one day in advance.",
             "Pay an entrance fee.",
-            "Ask his teacher for a letter."
+            "Book a desk one day in advance."
           ],
-          "ans": 1,
-          "explain": "B 正确：档案不能外借，需提前一天预约座位，工作日 9 点到 16 点开放。",
+          "ans": 3,
+          "explain": "D 正确：档案不能外借，需提前一天预约座位，工作日 9 点到 16 点开放。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "What does the woman say about the book by Liu?",
           "options": [
-            "It is the newest.",
-            "It is easy to read but old.",
             "It is not on the shelf.",
-            "It is written in English."
+            "It is written in English.",
+            "It is easy to read but old.",
+            "It is the newest."
           ],
-          "ans": 1,
-          "explain": "B 正确：她说刘写的那本最好读，但已是三十年前的书。",
+          "ans": 2,
+          "explain": "C 正确：她说刘写的那本最好读，但已是三十年前的书。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：打扰一下，我在找关于本市桥梁历史的资料。",
+        "女：是用于课程论文还是个人兴趣？",
+        "男：课程论文，四千字，三周后交。",
+        "女：那你先从市档案馆查起吧。馆里有1900年到1980年的照片和维修记录，但这些资料不外借。",
+        "男：那我得在馆里阅读了。开放时间是几点？",
+        "女：工作日九点到四点，而且你需要提前一天预约阅览座位。",
+        "男：我可以给资料拍照吗？",
+        "女：不开闪光灯的话可以。部分年代最久远的页面需要戴手套翻阅，手套由馆方提供。",
+        "男：好的。有没有我可以外借的书？",
+        "女：书架上这三本可以。刘姓作者写的那本最容易读，不过已经是三十年前的书了。",
+        "男：我今晚就先从那本看起。谢谢。"
+      ],
+      "vocab": [
+        {
+          "term": "archive",
+          "pos": "n.",
+          "meaning": "档案馆；档案资料",
+          "note": "指保存历史文件、记录的机构或资料本身，常用搭配有city archive（市档案馆）、national archive（国家档案馆）。",
+          "example": "The local archive keeps all the old newspapers from the 19th century.（当地档案馆保存着19世纪所有的旧报纸。）"
+        },
+        {
+          "term": "due",
+          "pos": "adj.",
+          "meaning": "到期的；预计的",
+          "note": "此处指作业、任务等截止上交的时间，常用结构为sth. is due + 时间，表示「某物某时间到期」。",
+          "example": "Your book report is due next Friday.（你的读书报告下周五要交。）"
+        },
+        {
+          "term": "book a desk",
+          "pos": "动词词组",
+          "meaning": "预约座位",
+          "note": "book在此处作动词，意为「预约」，类似表达还有book a room（订房间）、book a ticket（订票）。",
+          "example": "If you want to study in the library on weekends, you'd better book a desk in advance.（如果你周末想去图书馆学习，最好提前预约座位。）"
+        },
+        {
+          "term": "without a flash",
+          "pos": "介词词组",
+          "meaning": "不开闪光灯",
+          "note": "flash此处指相机的闪光灯，该短语表示拍照时不使用闪光灯，是场馆常见的拍摄要求。",
+          "example": "You can take photos in the museum without a flash.（你可以在博物馆不开闪光灯拍照。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It has photographs and repair records from 1900 to 1980, but you can't borrow them.",
+          "structure": "由but连接的并列句；前半句主干是It has photographs and repair records，from 1900 to 1980是介词短语作后置定语修饰前面的名词；后半句主干是you can't borrow them，them指代前半句的资料。",
+          "translation": "馆里有1900年到1980年的照片和维修记录，但这些资料不外借。",
+          "note": "but连接转折关系的并列句，注意代词them的指代对象要结合前文明确翻译。"
+        },
+        {
+          "sentence": "Some of the oldest pages need gloves, which they provide.",
+          "structure": "主句是Some of the oldest pages need gloves；which引导非限制性定语从句，修饰前面的gloves，从句中they指代档案馆方。",
+          "translation": "部分年代最久远的页面需要戴手套翻阅，手套由馆方提供。",
+          "note": "非限制性定语从句用来补充说明先行词gloves的相关信息，翻译时可以拆成独立短句更符合中文表达习惯。"
+        },
+        {
+          "sentence": "The one by Liu is the easiest to read, though it is thirty years old.",
+          "structure": "主句是The one by Liu is the easiest to read，by Liu是介词短语作后置定语修饰the one（指代前面提到的书）；though引导让步状语从句，表示「虽然，尽管」。",
+          "translation": "刘姓作者写的那本最容易读，不过已经是三十年前的书了。",
+          "note": "though引导让步状语从句，不能和but连用；the one是代词，指代前文出现的可数名词单数book，避免重复。"
         }
       ]
     }

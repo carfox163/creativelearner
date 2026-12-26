@@ -24,26 +24,26 @@
           "type": "ldialog",
           "q": "女的早上打算做什么？",
           "options": [
-            "A. 去图书馆学习",
-            "B. 去健身房锻炼",
+            "D. 准备考试",
             "C. 睡懒觉",
-            "D. 准备考试"
+            "B. 去健身房锻炼",
+            "A. 去图书馆学习"
           ],
-          "ans": 2,
-          "explain": "女的说早上先睡个懒觉，所以答案是C。",
+          "ans": 1,
+          "explain": "女的说早上先睡个懒觉，所以答案是B。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "男的周末主要做什么？",
           "options": [
-            "A. 去健身房锻炼",
             "B. 准备考试",
             "C. 和朋友吃饭",
+            "A. 去健身房锻炼",
             "D. 睡懒觉"
           ],
-          "ans": 1,
-          "explain": "男的提到要去图书馆学习，准备下周的考试，所以答案是B。",
+          "ans": 0,
+          "explain": "男的提到要去图书馆学习，准备下周的考试，所以答案是A。",
           "score": 1
         },
         {
@@ -51,12 +51,12 @@
           "q": "他们晚上打算一起做什么？",
           "options": [
             "A. 去看电影",
-            "B. 去吃饭",
             "C. 去图书馆",
-            "D. 去健身房"
+            "D. 去健身房",
+            "B. 去吃饭"
           ],
-          "ans": 1,
-          "explain": "男的问晚上一起去吃饭，女的也答应了，所以答案是B。",
+          "ans": 3,
+          "explain": "男的问晚上一起去吃饭，女的也答应了，所以答案是D。",
           "score": 1
         },
         {
@@ -71,6 +71,51 @@
           "ans": 0,
           "explain": "女的提到朋友说下周要来看她，所以答案是A。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What plans do you have for the weekend?",
+        "W: I plan to sleep in first and get up at eight.",
+        "M: Sleeping in? Isn't that a waste of time?",
+        "W: I think weekends should be for relaxing. And you?",
+        "M: I'm going to the library to study and prepare for next week's exam.",
+        "W: Really? How long do you plan to study?",
+        "M: I plan to study in the morning and exercise at the gym in the afternoon.",
+        "W: Yeah, that's nice. I want to go to the gym too.",
+        "M: Shall we have dinner together tonight?",
+        "W: Sure. My friend said she'll come to see me next week, and I can introduce her to you.",
+        "M: Great, then shall we meet at seven tonight?",
+        "W: Yeah, see you at seven!"
+      ],
+      "vocab": [
+        {
+          "term": "睡懒觉",
+          "pos": "动词短语",
+          "meaning": "迟起贪睡",
+          "note": "也称赖床",
+          "example": "睡个懒觉。"
+        },
+        {
+          "term": "起床",
+          "pos": "动词",
+          "meaning": "睡醒起身",
+          "note": "也称起身",
+          "example": "八点起床。"
+        },
+        {
+          "term": "锻炼",
+          "pos": "动词",
+          "meaning": "进行身体训练",
+          "note": "也称健身",
+          "example": "去健身房锻炼。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我要去图书馆学习，准备下周的考试。",
+          "structure": "目的句：先说去图书馆学习，后句说明目的是准备下周考试。",
+          "translation": "I'm going to the library to study and prepare for next week's exam.",
+          "note": "“准备”即备考；“考试”即测验。"
         }
       ]
     }

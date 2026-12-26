@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "根据对话，这位女士更喜欢哪种菜系？",
           "options": [
-            "A. 西餐",
-            "B. 中餐",
             "C. 日餐",
-            "D. 韩餐"
+            "D. 韩餐",
+            "B. 中餐",
+            "A. 西餐"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女士在对话中明确表示她个人更喜欢中餐，因为中餐的种类丰富，烹饪方法独特。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "这位女士每周大约吃几次中餐？",
           "options": [
-            "A. 每天一次",
             "B. 每周几次",
             "C. 每月几次",
+            "A. 每天一次",
             "D. 几乎不吃"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士在对话中提到她每周都会吃几次中餐，有时候和朋友们一起去吃火锅，有时候自己在家做。",
           "score": 1
         },
@@ -63,14 +63,57 @@
           "type": "ldialog",
           "q": "根据对话，女士认为哪种菜系更适合快速用餐？",
           "options": [
-            "A. 中餐",
-            "B. 西餐",
             "C. 日餐",
+            "B. 西餐",
+            "A. 中餐",
             "D. 韩餐"
           ],
           "ans": 1,
           "explain": "女士在对话中提到西餐的菜式通常比较简单，比如汉堡、薯条等，不需要太多时间就能吃完，因此认为西餐更适合快速用餐。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Chinese or Western food, which tastes better?",
+        "W: I prefer Chinese; it has a rich variety and many unique cooking methods, like stir-frying and steaming. Western food has its merits too, such as steak and pasta, which taste good.",
+        "M: How often do you eat each?",
+        "W: Chinese several times a week, sometimes hotpot with friends, sometimes home-cooked. Western maybe once a month, like steak.",
+        "M: Which is healthier?",
+        "W: Chinese, I think, since it uses less greasy seasoning and has plenty of vegetables and soy products. Western has healthy options too, but overall may be greasier.",
+        "M: Which suits a quick meal?",
+        "W: Western; its dishes are usually simple, like burgers and fries, ready quickly. Chinese has many dishes and needs more time to savor.",
+        "M: Which suits gatherings?",
+        "W: Chinese; you can order many dishes to share, with a good vibe. Western dishes are limited and not great for groups."
+      ],
+      "vocab": [
+        {
+          "term": "烹饪",
+          "pos": "动词",
+          "meaning": "烹调制作。",
+          "note": "烹饪方法。",
+          "example": "烹饪方法。"
+        },
+        {
+          "term": "火锅",
+          "pos": "名词",
+          "meaning": "涮锅料理。",
+          "note": "火锅。",
+          "example": "去吃火锅。"
+        },
+        {
+          "term": "豆制品",
+          "pos": "名词",
+          "meaning": "大豆制品。",
+          "note": "豆制品。",
+          "example": "蔬菜和豆制品。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得中餐更适合聚会，因为中餐可以点很多菜，大家一起吃，氛围比较好。",
+          "structure": "因果：菜多可分享，氛围好。",
+          "translation": "Chinese suits gatherings; many shared dishes, good vibe.",
+          "note": "火锅=hotpot。"
         }
       ]
     }

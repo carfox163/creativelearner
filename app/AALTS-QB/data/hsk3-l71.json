@@ -25,12 +25,12 @@
           "type": "match",
           "q": "这位女士为什么担心网络安全？",
           "options": [
+            "担心个人信息泄露",
             "担心账号被盗",
-            "担心网站诈骗",
             "担心支付安全",
-            "担心个人信息泄露"
+            "担心网站诈骗"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话，女士提到她担心网络安全，并且询问了网上支付的安全问题，暗示她主要担心网站诈骗。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "男士提醒女士在网上支付时要注意什么？",
           "options": [
-            "使用复杂的密码",
-            "检查URL是否以'https'开头",
             "多次确认支付金额",
-            "联系客服确认交易"
+            "联系客服确认交易",
+            "使用复杂的密码",
+            "检查URL是否以'https'开头"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男士建议女士确保网站URL以'https'开头，这是为了确保网站的安全性。",
           "score": 1
         },
@@ -65,13 +65,54 @@
           "q": "女士提到她经常使用哪种支付方式？",
           "options": [
             "支付宝",
-            "微信支付",
+            "信用卡支付",
             "银行转账",
-            "信用卡支付"
+            "微信支付"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中女士提到她经常用微信支付，这是一种比较安全的支付方式。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Have you been shopping online lately?",
+        "W: Yes, I bought a piece of clothing online last weekend. But I'm a bit worried about online security.",
+        "M: You can install a secure browser, such as Firefox. It has strong antivirus protection.",
+        "W: Um, I'll give it a try. Also, what should you pay attention to when paying online?",
+        "M: Make sure the website is secure; check whether the URL starts with 'https'. You can also use Alipay or WeChat Pay, which is safer.",
+        "W: Right, I often use WeChat Pay. But I've received some fake shopping links; what should I do?",
+        "M: Don't click unfamiliar links casually; first confirm the sender's identity. If you suspect it's fake, delete it directly.",
+        "W: OK, thank you for your advice!"
+      ],
+      "vocab": [
+        {
+          "term": "网络安全",
+          "pos": "名词短语",
+          "meaning": "保护网络信息与交易安全",
+          "note": "也称网上安全",
+          "example": "我比较担心网络安全。"
+        },
+        {
+          "term": "浏览器",
+          "pos": "名词",
+          "meaning": "用来访问网页的软件",
+          "note": "如 Firefox",
+          "example": "你可以安装一个安全的浏览器。"
+        },
+        {
+          "term": "支付",
+          "pos": "动词",
+          "meaning": "给付货款、完成付款",
+          "note": "常指网上付款",
+          "example": "你在网上支付时要注意什么？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "不要随便点击陌生的链接，先确认一下发信人的身份。",
+          "structure": "承接祈使句：前句告诫不要随意点击陌生链接，后句“先确认……”给出应先做的核实动作。",
+          "translation": "Don't click unfamiliar links casually; first confirm the sender's identity.",
+          "note": "“陌生”指不认识、不熟悉；“身份”指发信人是谁。"
         }
       ]
     }

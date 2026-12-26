@@ -23,13 +23,13 @@
           "type": "ldialog",
           "q": "他们周末计划去哪里玩？",
           "options": [
-            "A. 公园",
             "B. 博物馆",
             "C. 图书馆",
-            "D. 电影院"
+            "D. 电影院",
+            "A. 公园"
           ],
-          "ans": 1,
-          "explain": "根据对话内容，他们计划去博物馆看展览，所以答案是B。",
+          "ans": 0,
+          "explain": "根据对话内容，他们计划去博物馆看展览，所以答案是A。",
           "score": 1
         },
         {
@@ -37,9 +37,9 @@
           "q": "他们约定周六早上几点在哪里见面？",
           "options": [
             "A. 8点在博物馆门口",
+            "D. 7点在电影院门口",
             "B. 9点在公园门口",
-            "C. 10点在图书馆门口",
-            "D. 7点在电影院门口"
+            "C. 10点在图书馆门口"
           ],
           "ans": 0,
           "explain": "根据对话内容，他们约定周六早上8点在博物馆门口见面，所以答案是A。",
@@ -49,13 +49,13 @@
           "type": "ldialog",
           "q": "他们对这次展览有什么感受？",
           "options": [
-            "A. 很无聊",
-            "B. 没什么感觉",
             "C. 很有意思",
-            "D. 很累"
+            "D. 很累",
+            "A. 很无聊",
+            "B. 没什么感觉"
           ],
-          "ans": 2,
-          "explain": "根据对话内容，他们觉得展览很有意思，学到了很多新知识，所以答案是C。",
+          "ans": 0,
+          "explain": "根据对话内容，他们觉得展览很有意思，学到了很多新知识，所以答案是A。",
           "score": 1
         },
         {
@@ -63,13 +63,62 @@
           "q": "他们有什么未来的计划？",
           "options": [
             "A. 去看电影",
-            "B. 去看别的展览",
             "C. 去爬山",
-            "D. 去游泳"
+            "D. 去游泳",
+            "B. 去看别的展览"
           ],
-          "ans": 1,
-          "explain": "根据对话内容，他们计划下次有机会再去看看别的展览，所以答案是B。",
+          "ans": 3,
+          "explain": "根据对话内容，他们计划下次有机会再去看看别的展览，所以答案是D。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you have any plans for the weekend?",
+        "W: I plan to go to the park. And you?",
+        "M: I want to go to the museum to see an exhibition; come with me.",
+        "W: OK, I'm interested in that exhibition too.",
+        "M: Then let's meet at the museum gate at 8 AM Saturday, how about it?",
+        "W: OK, I'll definitely be on time.",
+        "M: Great, looking forward to it!",
+        "W: Me too, bye!",
+        "M: Bye!",
+        "M: What do you think of this exhibition?",
+        "W: Very interesting, I learned a lot of new knowledge.",
+        "M: Yes, especially that ancient relic, very precious.",
+        "W: Right, I also took many photos.",
+        "M: We can go see other exhibitions next time we have a chance.",
+        "W: Good idea, bye!",
+        "M: Bye!"
+      ],
+      "vocab": [
+        {
+          "term": "展览",
+          "pos": "n.",
+          "meaning": "陈列作品供参观的活动。",
+          "note": "展出活动。",
+          "example": "我想去博物馆看展览。"
+        },
+        {
+          "term": "文物",
+          "pos": "n.",
+          "meaning": "有历史价值的古代器物。",
+          "note": "古代遗存。",
+          "example": "特别是那个古代文物，非常珍贵。"
+        },
+        {
+          "term": "珍贵",
+          "pos": "adj.",
+          "meaning": "宝贵、价值高。",
+          "note": "宝贵难得。",
+          "example": "特别是那个古代文物，非常珍贵。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "那我们周六早上8点在博物馆门口见，怎么样？",
+          "structure": "省略主语 I 的应答句；我们 为主语，周六早上8点、在博物馆门口见 为时间地点，怎么样 为征询。",
+          "translation": "Then let's meet at the museum gate at 8 AM Saturday, how about it?",
+          "note": "exhibition 指展览；precious 指珍贵。"
         }
       ]
     }

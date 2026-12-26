@@ -25,12 +25,12 @@
           "type": "single",
           "q": "What is the purpose of the call?",
           "options": [
-            "A. To cancel a previous appointment.",
             "B. To schedule a medical check-up.",
             "C. To ask for a prescription refill.",
+            "A. To cancel a previous appointment.",
             "D. To inquire about insurance coverage."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "Mike calls to schedule a physical check-up, which is confirmed by the clinic receptionist.",
           "score": 1
         },
@@ -39,11 +39,11 @@
           "q": "When is the appointment scheduled?",
           "options": [
             "A. Tuesday morning.",
-            "B. Tuesday afternoon.",
             "C. Thursday morning.",
+            "B. Tuesday afternoon.",
             "D. Thursday afternoon."
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The receptionist suggests Thursday at 10:30 AM, and Mike agrees to it.",
           "score": 1
         },
@@ -51,10 +51,10 @@
           "type": "single",
           "q": "What does the receptionist ask Mike to bring?",
           "options": [
-            "A. A referral from a doctor.",
             "B. His insurance card.",
+            "D. A list of his symptoms.",
             "C. His ID and medical records.",
-            "D. A list of his symptoms."
+            "A. A referral from a doctor."
           ],
           "ans": 2,
           "explain": "The receptionist mentions that Mike should bring his ID and previous medical records.",
@@ -64,14 +64,55 @@
           "type": "single",
           "q": "What is the relationship between the speakers?",
           "options": [
-            "A. Doctor and patient.",
             "B. Teacher and student.",
+            "D. Friends.",
             "C. Receptionist and caller.",
-            "D. Friends."
+            "A. Doctor and patient."
           ],
           "ans": 2,
           "explain": "The conversation is between a clinic receptionist and a caller scheduling an appointment.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我是迈克，想预约一次体检。",
+        "女：好的，迈克，这周什么时间方便？",
+        "男：周二下午或周四上午都行。",
+        "女：周二下午已满，周四上午 10:30 可以吗？",
+        "男：很合适，需要带什么材料吗？",
+        "女：不用，带身份证和既往病历即可，如果有的话。我查一下您的时间安排……",
+        "男：好，谢谢，周四见。",
+        "女：不客气，迈克，祝您愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "appointment",
+          "pos": "n.",
+          "meaning": "预约；约定",
+          "note": "booking 预定",
+          "example": "Schedule an appointment for check-up."
+        },
+        {
+          "term": "physical check-up",
+          "pos": "n.",
+          "meaning": "体检",
+          "note": "medical examination 身体检查",
+          "example": "I book a physical check-up."
+        },
+        {
+          "term": "medical record",
+          "pos": "n.",
+          "meaning": "病历；诊疗记录",
+          "note": "health record 健康档案",
+          "example": "Bring previous medical records."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Tuesday afternoon is already full.",
+          "structure": "简单句 Tuesday afternoon 作主语，full 作表语，already 作状语。",
+          "translation": "周二下午已满。",
+          "note": "appointment 指预约；record 指记录。"
         }
       ]
     }

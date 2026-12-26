@@ -20,56 +20,94 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "王经理找小张谈话的主要目的是什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "安排小张去外地培训",
+            "批评小张工作拖延",
+            "邀请小张参加市场部的新产品推广项目",
+            "通知小张客户报告不合格"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "王经理找小张谈话的主要目的是邀请他参加市场部的项目，因为对话中明确提到“最近市场部有个项目需要人手支持，你有没有兴趣参加？”",
-          "score": 1
+          "type": "ldialog",
+          "q": "王经理找小张谈话的主要目的是什么？"
         },
         {
-          "type": "ldialog",
-          "q": "小张最初有什么顾虑？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "不喜欢市场部工作",
+            "手头还有几个客户报告要完成，担心无法兼顾",
+            "怕团队里有熟人",
+            "担心奖金太少"
           ],
           "ans": 1,
           "explain": "小张最初顾虑的是手头还有客户报告要完成，担心无法兼顾新项目，因为对话中提到“我对这方面比较感兴趣，不过我手头还有几个客户报告要完成。”",
-          "score": 1
+          "type": "ldialog",
+          "q": "小张最初有什么顾虑？"
         },
         {
-          "type": "ldialog",
-          "q": "项目有什么吸引小张的地方？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "项目有额外奖金",
+            "团队规模很大",
+            "可以不用出差",
+            "工作时间更短"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "项目有额外的奖金吸引小张，因为对话中提到“奖金？那太好了，我接受这个项目。”表明奖金是小张接受项目的重要原因。",
-          "score": 1
+          "type": "ldialog",
+          "q": "什么因素吸引小张接受项目？"
         },
         {
-          "type": "ldialog",
-          "q": "他们明天计划做什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "去客户公司汇报",
+            "今天就完成项目资料",
+            "参加新产品发布会",
+            "再详细讨论项目具体安排"
           ],
           "ans": 3,
           "explain": "他们明天计划再详细讨论项目安排，因为对话中提到“具体安排我们明天再详细讨论。”",
-          "score": 1
+          "type": "ldialog",
+          "q": "他们明天计划做什么？"
+        }
+      ],
+      "translation": [
+        "M: Hello, Manager Wang, did you call me?",
+        "W: Well, Xiao Zhang, the marketing team has a project needing support; are you interested?",
+        "M: A marketing project? Sounds good; what's it about?",
+        "W: Mainly new-product promotion, including online and offline event planning and execution. Your skills fit well.",
+        "M: Indeed, I'm interested, but I still have a few client reports to finish.",
+        "W: No problem; reorder your work, project first, reports can follow. There's a bonus for this project.",
+        "M: A bonus? Great, I accept.",
+        "W: Great, we'll discuss details tomorrow. Get familiar with the materials today.",
+        "M: OK, thanks for trusting me."
+      ],
+      "vocab": [
+        {
+          "term": "推广",
+          "pos": "动词",
+          "meaning": "宣传推广。",
+          "note": "推广。",
+          "example": "新产品推广。"
+        },
+        {
+          "term": "策划",
+          "pos": "名词",
+          "meaning": "谋划设计。",
+          "note": "策划。",
+          "example": "活动策划和执行。"
+        },
+        {
+          "term": "奖金",
+          "pos": "名词",
+          "meaning": "额外奖励金。",
+          "note": "奖金。",
+          "example": "额外的奖金。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没问题，你可以调整一下工作顺序，项目优先，客户报告可以后续补上。",
+          "structure": "安排：项目优先，报告后补。",
+          "translation": "Reorder work: project first, reports later.",
+          "note": "策划=planning。"
         }
       ]
     }

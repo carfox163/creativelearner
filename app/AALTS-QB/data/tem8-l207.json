@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "What types of exercises are included in the fitness class Sarah attended?",
           "options": [
-            "A. Only yoga",
             "B. Only pilates",
             "C. Yoga, pilates, and high-intensity interval training",
+            "A. Only yoga",
             "D. Aerobics and strength training"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "Sarah mentioned that the class includes a mix of yoga, pilates, and high-intensity interval training.",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "What does Sarah think about the fitness class?",
           "options": [
-            "A. It’s too difficult for beginners",
-            "B. It’s boring and repetitive",
             "C. The instructor is great and the group is supportive",
-            "D. It’s only suitable for experienced athletes"
+            "D. It’s only suitable for experienced athletes",
+            "A. It’s too difficult for beginners",
+            "B. It’s boring and repetitive"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "Sarah praises the instructor and says the group is very supportive.",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "What is Mark’s plan after the conversation?",
           "options": [
-            "A. He won’t join the class",
-            "B. He’ll try the class next month",
             "C. He’ll sign up for the class this week",
-            "D. He’ll ask the instructor for advice first"
+            "B. He’ll try the class next month",
+            "D. He’ll ask the instructor for advice first",
+            "A. He won’t join the class"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "Mark decides to sign up for the class this week after Sarah’s recommendation.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，莎拉！你去健身房的新课了吗？",
+        "W：嗨，马克！去了，昨天上的。课很受欢迎，教练也特别棒。",
+        "M：真的吗？课上做哪类锻炼？",
+        "W：瑜伽、普拉提和高强度间歇训练的组合。练完有点累，但效果很好。",
+        "M：听起来挺有挑战。我一直在找能增强核心力量的课程。你觉得我该试试吗？",
+        "W：当然！教练会为初学者调整难度，你应该会喜欢。而且组员都很鼓励人。",
+        "M：好，我这周就报名。谢谢你的推荐！",
+        "W：不客气，到时见！"
+      ],
+      "vocab": [
+        {
+          "term": "pilates",
+          "pos": "n.",
+          "meaning": "普拉提",
+          "note": "侧重核心力量与体态控制的健身训练",
+          "example": "The class mixes yoga, pilates and interval training."
+        },
+        {
+          "term": "high-intensity",
+          "pos": "adj.",
+          "meaning": "高强度的",
+          "note": "运动负荷大、短时内提升心率的",
+          "example": "High-intensity interval training is effective for fitness."
+        },
+        {
+          "term": "core strength",
+          "pos": "n.",
+          "meaning": "核心力量",
+          "note": "腰腹躯干深层肌肉的稳定支撑能力",
+          "example": "She wants to improve her core strength."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The instructor adjusts the difficulty for beginners",
+          "structure": "简单句，主语 The instructor，谓语 adjusts，宾语 the difficulty，for beginners 介词短语状语。",
+          "translation": "教练会为初学者调整难度。",
+          "note": "instructor 指健身教练；difficulty 此处指课程强度难度。"
         }
       ]
     }

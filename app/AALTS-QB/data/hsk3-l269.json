@@ -17,7 +17,7 @@
     {
       "type": "short",
       "title": "值机柜台对话",
-      "text": "M: 您好，请问您要办理哪个航班的价值？\nW: 我要办理飞往北京首都国际机场的CA123航班。\nM: 请问您的护照和机票。\nW: 给您。请问什么时候登机？\nM: 您的航班现在开始值机，请到3号登机口登机。\nW: 好的，谢谢。",
+      "text": "M: 您好，请问您要办理哪个航班的值机？\nW: 我要办理飞往北京首都国际机场的CA123航班。\nM: 请问您的护照和机票。\nW: 给您。请问什么时候登机？\nM: 您的航班现在开始值机，请到3号登机口登机。\nW: 好的，谢谢。",
       "words": [],
       "answers": [],
       "quiz": [
@@ -25,7 +25,7 @@
           "type": "short",
           "q": "这位女士要办理哪个航班的值机？",
           "options": [],
-          "ans": "0",
+          "ans": "CA123 航班，飞往北京首都国际机场。",
           "explain": "得分点：答对航班号CA123",
           "score": 0
         },
@@ -33,7 +33,7 @@
           "type": "short",
           "q": "女士的航班在哪个登机口登机？",
           "options": [],
-          "ans": "0",
+          "ans": "在3号登机口登机。",
           "explain": "得分点：答对登机口号3号",
           "score": 0
         },
@@ -41,9 +41,48 @@
           "type": "short",
           "q": "男士询问女士什么？",
           "options": [],
-          "ans": "0",
+          "ans": "男士询问她的护照和机票。",
           "explain": "得分点：答对护照和机票",
           "score": 0
+        }
+      ],
+      "translation": [
+        "M: Hello, which flight would you like to check in for?",
+        "W: I'd like to check in for flight CA123 to Beijing Capital International Airport.",
+        "M: May I see your passport and ticket?",
+        "W: Here you are. What time do I board?",
+        "M: Your flight begins check-in now; please proceed to gate 3 for boarding.",
+        "W: OK, thank you."
+      ],
+      "vocab": [
+        {
+          "term": "值机",
+          "pos": "v.",
+          "meaning": "登机前办理乘机手续。",
+          "note": "搭配：办理值机、值机柜台。",
+          "example": "您的航班现在开始值机。"
+        },
+        {
+          "term": "护照",
+          "pos": "n.",
+          "meaning": "出国使用的身份证件。",
+          "note": "搭配：出示护照、护照和机票。",
+          "example": "请问您的护照和机票。"
+        },
+        {
+          "term": "登机",
+          "pos": "v.",
+          "meaning": "登上飞机。",
+          "note": "搭配：登机口、什么时候登机。",
+          "example": "请问什么时候登机？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您的航班现在开始值机，请到3号登机口登机。",
+          "structure": "您的航班 为主语，现在开始值机 为谓语；请到3号登机口登机 为祈使补充。",
+          "translation": "Your flight begins check-in now; please proceed to gate 3 for boarding.",
+          "note": "check in 指值机；boarding 指登机。"
         }
       ]
     }

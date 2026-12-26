@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "根据对话，春节最重要的习俗是什么？",
           "options": [
-            "贴春联和窗花",
-            "吃年夜饭",
+            "发红包",
             "放鞭炮",
-            "发红包"
+            "吃年夜饭",
+            "贴春联和窗花"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到春节是中国最重要的传统节日，并且详细描述了吃年夜饭的习俗，如全家人一起吃。",
           "score": 1
         },
@@ -37,9 +37,9 @@
           "q": "为什么现在很多城市禁止燃放鞭炮？",
           "options": [
             "为了环保",
-            "为了安全",
             "为了传统",
-            "为了热闹"
+            "为了热闹",
+            "为了安全"
           ],
           "ans": 0,
           "explain": "对话中明确提到现在很多城市禁止燃放鞭炮是为了环保。",
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "根据对话，发红包和拜年哪种方式更能体现传统习俗？",
           "options": [
-            "发红包",
-            "拜年",
+            "无法确定",
             "两者一样",
-            "无法确定"
+            "拜年",
+            "发红包"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到传统习俗蕴含着文化意义，而网络拜年只是时代发展的产物，所以拜年更能体现传统。",
           "score": 1
         },
@@ -62,14 +62,53 @@
           "type": "ldialog",
           "q": "对话中提到的春节习俗不包括以下哪一项？",
           "options": [
-            "贴春联",
             "吃饺子",
-            "放烟花",
-            "收压岁钱"
+            "收压岁钱",
+            "贴春联",
+            "放烟花"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "对话中提到的习俗包括贴春联、吃饺子和收压岁钱，但没有提到放烟花。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you know Spring Festival customs?",
+        "W: Of course. Spring Festival is China's most important traditional festival. First, people put up couplets and window flowers to bless the new year. Second, the whole family has the reunion dinner, with fish and dumplings on the table. Finally, kids get red envelopes; elders give them lucky money.",
+        "M: Sounds lively! What about setting off firecrackers?",
+        "W: Firecrackers drive away the Nian beast, so they go off on New Year's Eve and the first morning. But now many cities ban them for the environment.",
+        "M: Yes, now more greetings go online by red envelope and message. Do you think this can replace traditional customs?",
+        "W: Not fully, since traditions carry cultural meaning, but online greetings are a product of the times; each has its choice."
+      ],
+      "vocab": [
+        {
+          "term": "春联",
+          "pos": "名词",
+          "meaning": "春节对联。",
+          "note": "贴春联。",
+          "example": "贴春联和窗花。"
+        },
+        {
+          "term": "年夜饭",
+          "pos": "名词",
+          "meaning": "除夕团圆饭。",
+          "note": "年夜饭。",
+          "example": "一起吃年夜饭。"
+        },
+        {
+          "term": "压岁钱",
+          "pos": "名词",
+          "meaning": "长辈给的红包钱。",
+          "note": "压岁钱。",
+          "example": "给他们压岁钱。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得不能完全代替，因为传统习俗蕴含着文化意义，但网络拜年也是时代发展的产物，大家各有选择吧。",
+          "structure": "转折：传统有文化意义，网络是时代产物。",
+          "translation": "Can't fully replace; traditions carry culture, online greetings are a product of the times.",
+          "note": "年夜饭=reunion dinner。"
         }
       ]
     }

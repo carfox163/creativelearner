@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Which person is discussing the weather for the beach?",
           "options": [
-            "Person 1",
             "Person 2",
             "Both persons",
-            "Neither person"
+            "Neither person",
+            "Person 1"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "Person 1 is discussing the weather for the beach, as they mention planning to go to the beach and asking for advice on the weather.",
           "score": 1
         },
@@ -37,9 +37,9 @@
           "q": "What is the weather forecast for New York City today?",
           "options": [
             "Sunny",
-            "Cloudy with rain",
+            "Sunny and warmer",
             "Cloudy with a high of 65°F",
-            "Sunny and warmer"
+            "Cloudy with rain"
           ],
           "ans": 2,
           "explain": "Person 2 mentions that it's cloudy with a high of 65 degrees Fahrenheit today.",
@@ -50,11 +50,11 @@
           "q": "What will the temperature be in New York City tomorrow?",
           "options": [
             "65°F",
-            "75°F",
+            "65°F and 85°F",
             "85°F",
-            "65°F and 85°F"
+            "75°F"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "Person 2 states that tomorrow will be sunny and warmer, with a high of 75 degrees.",
           "score": 1
         },
@@ -62,14 +62,62 @@
           "type": "match",
           "q": "What is the weather forecast for the first week of June?",
           "options": [
-            "Hot and sunny",
+            "Hot and rainy",
             "Cool and cloudy",
-            "Sunny and warm",
-            "Hot and rainy"
+            "Hot and sunny",
+            "Sunny and warm"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "Person 2 describes the first week of June as hot and sunny, with temperatures reaching up to 85 degrees.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，明天天气预报看了吗？",
+        "女：看了，上午晴，下午可能有雨。",
+        "男：哦，是吗？我本来打算去海滩。",
+        "女：你可能要带伞或雨衣。",
+        "男：好主意，谢谢提醒！",
+        "男：纽约今天天气怎样？",
+        "女：多云，最高 65 华氏度。",
+        "男：明天呢？",
+        "女：晴、更暖，最高 75 华氏度。",
+        "男：太好了，我喜欢晴天。",
+        "男：暑假准备好了吗？",
+        "女：准备好了，天气会很不错！",
+        "男：是吗？六月第一周预报怎样？",
+        "女：晴热，最高可达 85 华氏度。",
+        "男：自驾旅行正合适！"
+      ],
+      "vocab": [
+        {
+          "term": "weather forecast",
+          "pos": "n.",
+          "meaning": "天气预报",
+          "note": "weather report 天气预测",
+          "example": "Check the weather forecast."
+        },
+        {
+          "term": "raincoat",
+          "pos": "n.",
+          "meaning": "雨衣",
+          "note": "rain jacket 防雨外套",
+          "example": "Bring an umbrella or raincoat."
+        },
+        {
+          "term": "Fahrenheit",
+          "pos": "n.",
+          "meaning": "华氏度",
+          "note": "F 温标",
+          "example": "65 degrees Fahrenheit."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It will be sunny and warmer, with a high of 75 degrees.",
+          "structure": "主系表 It will be sunny and warmer；with 复合结构作伴随状语。",
+          "translation": "晴、更暖，最高 75 华氏度。",
+          "note": "forecast 指预报；temperature 指气温。"
         }
       ]
     }

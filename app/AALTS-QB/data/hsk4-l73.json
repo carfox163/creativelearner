@@ -26,12 +26,12 @@
           "type": "match",
           "q": "这位女士去了长城的哪个部分？",
           "options": [
-            "八达岭长城",
             "慕田峪长城",
             "金山岭长城",
+            "八达岭长城",
             "司马台长城"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话中女士的回答'八达岭长城'，所以答案是八达岭长城。",
           "score": 1
         },
@@ -39,12 +39,12 @@
           "type": "match",
           "q": "这位女士觉得长城最有意思的地方是什么？",
           "options": [
-            "长城的长",
-            "长城的壮观",
             "古老的砖石",
-            "人很多"
+            "长城的壮观",
+            "人很多",
+            "长城的长"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中女士的回答'是那些古老的砖石，很有历史感'，所以答案是古老的砖石。",
           "score": 1
         },
@@ -52,12 +52,12 @@
           "type": "match",
           "q": "这位女士还去了哪个地方？",
           "options": [
-            "故宫",
             "十三陵",
-            "天安门广场",
-            "颐和园"
+            "故宫",
+            "颐和园",
+            "天安门广场"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话中女士的回答'我还去了十三陵'，所以答案是十三陵。",
           "score": 1
         },
@@ -65,14 +65,55 @@
           "type": "match",
           "q": "这位女士下次旅行想去哪里？",
           "options": [
-            "泰山",
-            "华山",
             "黄山",
-            "峨眉山"
+            "泰山",
+            "峨眉山",
+            "华山"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中女士的回答'我想去黄山看日出'，所以答案是黄山。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Did you go to the Great Wall? The scenery there is beautiful!",
+        "W: I did; what impressed me most is Badaling Great Wall, crowded but worth seeing.",
+        "M: What do you think is the most interesting part of the Great Wall?",
+        "W: Those old bricks and stones, full of historical feeling.",
+        "M: What other places did you visit?",
+        "W: I also went to the Ming Tombs, where the scenery is also grand.",
+        "M: Where do you want to go on your next trip?",
+        "W: I want to go to Huangshan to see the sunrise; I heard it's beautiful."
+      ],
+      "vocab": [
+        {
+          "term": "长城",
+          "pos": "名词",
+          "meaning": "万里长城",
+          "note": "也称万里长城",
+          "example": "去长城了。"
+        },
+        {
+          "term": "历史感",
+          "pos": "名词",
+          "meaning": "历史氛围",
+          "note": "也称历史气息",
+          "example": "很有历史感。"
+        },
+        {
+          "term": "日出",
+          "pos": "名词",
+          "meaning": "清晨日出",
+          "note": "也称旭日",
+          "example": "看日出。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我还去了十三陵，那里的景色也很壮观。",
+          "structure": "承接句：先写还去了十三陵，再接那里景色壮观。",
+          "translation": "I also went to the Ming Tombs, where the scenery is also grand.",
+          "note": "“壮观”即雄伟。"
         }
       ]
     }

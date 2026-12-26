@@ -24,10 +24,10 @@
           "type": "match",
           "q": "以下哪项是女士认为小区垃圾分类做得好的原因？",
           "options": [
-            "大家都很认真分类",
+            "没人乱扔垃圾",
             "宣传力度很大",
-            "设施很完善",
-            "没人乱扔垃圾"
+            "大家都很认真分类",
+            "设施很完善"
           ],
           "ans": 1,
           "explain": "女士提到总的来说还不错，暗示宣传力度比较大。",
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "以下哪项是男士观察到的问题？",
           "options": [
-            "厨余垃圾和可回收物混在一起",
             "塑料瓶被扔进其他垃圾箱",
+            "垃圾桶不够用",
             "所有人都认真分类",
-            "垃圾桶不够用"
+            "厨余垃圾和可回收物混在一起"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男士提到他看到有人把塑料瓶扔进了其他垃圾箱。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "女士和男士都认为什么对环境保护有帮助？",
           "options": [
-            "每个人都认真分类",
-            "多扔垃圾",
             "少用塑料",
-            "不宣传分类"
+            "不宣传分类",
+            "多扔垃圾",
+            "每个人都认真分类"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "女士和男士都提到如果每个人都认真分类，对环境保护会很有帮助。",
           "score": 1
         },
@@ -63,14 +63,51 @@
           "type": "match",
           "q": "男士建议怎么做？",
           "options": [
-            "少宣传",
-            "多罚款",
+            "不管理",
             "多宣传",
-            "不管理"
+            "多罚款",
+            "少宣传"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "男士建议应该多宣传一下分类的重要性。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Madam, how do you think our neighborhood's sorting is going?",
+        "W: On the whole not bad, but some still don't take it seriously, often mixing kitchen waste with recyclables.",
+        "M: Yes, yesterday I saw someone toss a plastic bottle into the other-waste bin. I think we should promote the importance of sorting more.",
+        "W: Right; if everyone sorts carefully, it will greatly help environmental protection."
+      ],
+      "vocab": [
+        {
+          "term": "可回收物",
+          "pos": "名词",
+          "meaning": "可回收利用物品。",
+          "note": "可回收物。",
+          "example": "厨余垃圾和可回收物混在一起。"
+        },
+        {
+          "term": "环境保护",
+          "pos": "名词",
+          "meaning": "保护生态环境。",
+          "note": "环境保护。",
+          "example": "对环境保护会很有帮助。"
+        },
+        {
+          "term": "混在一起",
+          "pos": "动词",
+          "meaning": "混合一处。",
+          "note": "混在一起。",
+          "example": "混在一起。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没错，如果能每个人都认真分类，对环境保护会很有帮助。",
+          "structure": "共识：人人认真分类，助力环保。",
+          "translation": "Careful sorting by all helps environmental protection.",
+          "note": "可回收物=recyclable。"
         }
       ]
     }

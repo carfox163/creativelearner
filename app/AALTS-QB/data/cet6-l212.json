@@ -22,56 +22,101 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main reason Mark calls John?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "He complains about slow service",
+            "His smartphone screen is shattered after dropping it",
+            "He wants to buy a new phone",
+            "He lost his phone"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "Mark calls John because his smartphone's screen is shattered after dropping it.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Why does Mark call John?"
         },
         {
-          "type": "ldialog",
-          "q": "What does the woman suggest Mark try before bringing the phone for repair?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Sell the phone",
+            "Turn the phone off and on again",
+            "Replace the battery",
+            "Format the storage"
           ],
           "ans": 1,
           "explain": "The woman suggests Mark try turning the phone off and on again before bringing it for repair.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does the woman suggest Mark try first?"
         },
         {
-          "type": "ldialog",
-          "q": "How much will it cost to repair the phone if Mark has the original purchase receipt?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "$150",
+            "$100",
+            "$50",
+            "$200"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "It will cost $150 to repair the phone if Mark has the original purchase receipt, including parts and labor.",
-          "score": 1
+          "type": "ldialog",
+          "q": "How much will the repair cost with the receipt?"
         },
         {
-          "type": "ldialog",
-          "q": "What is the address of the repair center?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "123 Tech Street, Suite 4",
+            "123 Tech Street, Suite 1",
+            "456 Main Street",
+            "888 Park Avenue"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "The address of the repair center is 123 Tech Street, Suite 4.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the repair center's address?"
+        }
+      ],
+      "translation": [
+        "男：你好，请问约翰在吗？我是科技数码公司的马克。",
+        "女：我就是。有什么可以帮您？",
+        "男：我打电话是因为我手机屏幕完全碎了。我昨晚把它摔了，现在什么都不显示。",
+        "女：明白了。您试过关机再开机吗？",
+        "男：试过了，没用。屏幕完全是黑的。",
+        "女：好的，我查一下我们的售后政策。您有原始购机发票吗？",
+        "男：有，我大约六个月前在你们店里买的。",
+        "女：很好。有发票的话，我们可以优惠维修，费用是 150 美元，含零件和人工。",
+        "男：这个价格还算合理。维修要多久？",
+        "女：一般需要两天。如果您着急，我们还可以提供当天取机服务，另加 50 美元。",
+        "男：两天就行。能告诉我维修中心的具体地址吗？",
+        "女：当然。科技街 123 号 4 号单元，您在谷歌地图上也能搜到。",
+        "男：太感谢了。我明天下班后过去。",
+        "女：好的，明天见，祝您愉快！",
+        "男：也祝您愉快。再见！",
+        "女：再见！"
+      ],
+      "vocab": [
+        {
+          "term": "shattered",
+          "pos": "adj.",
+          "meaning": "粉碎的；碎裂的",
+          "note": "比 cracked（有裂纹）更严重，此处指屏幕整块碎裂。",
+          "example": "The screen was shattered after the fall."
+        },
+        {
+          "term": "receipt",
+          "pos": "n.",
+          "meaning": "收据；发票",
+          "note": "p 不发音；keep the receipt 是退换货的常见前提。",
+          "example": "Please keep the receipt for the warranty."
+        },
+        {
+          "term": "labor",
+          "pos": "n.",
+          "meaning": "人工（费）",
+          "note": "英式拼写 labour；parts and labor 是维修报价的固定说法。",
+          "example": "The repair costs fifty dollars, labor included."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "With the receipt, we can repair it for a reduced price.",
+          "structure": "介词短语作条件状语 With the receipt + 主谓宾 + 方式状语 for a reduced price",
+          "translation": "有发票的话，我们可以按优惠价给您维修。",
+          "note": "with 短语在此表条件，译为「有……的话」比「带着」自然；for a reduced price 表价格方式，不译「为了降价」。"
         }
       ]
     }

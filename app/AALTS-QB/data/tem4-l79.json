@@ -25,12 +25,12 @@
           "type": "match",
           "q": "Which mode of transport does Hannah consider for exploring off-the-beaten-path areas?",
           "options": [
-            "Metro",
-            "RER",
+            "Bike rental",
             "Bus 37",
-            "Bike rental"
+            "RER",
+            "Metro"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "汉娜考虑使用37路公交车探索不为人知的地方。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "Where does Hannah plan to conduct her research?",
           "options": [
-            "The city center",
-            "The national archive",
+            "The old neighborhoods",
             "The urban transport conference",
-            "The old neighborhoods"
+            "The national archive",
+            "The city center"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "汉娜计划在国家档案馆进行她的研究。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "What is the significance of the number 37 in the context of the conversation?",
           "options": [
             "It's Hannah's lucky number",
-            "It refers to the bus route",
             "It's the year of the first bike rentals",
+            "It refers to the bus route",
             "It's the archive's reference number"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "37指的是公交路线。",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "match",
           "q": "What is the main purpose of Hannah's trip to Paris?",
           "options": [
+            "To explore historical bike rentals",
             "To take a vacation",
             "To attend a conference",
-            "To explore historical bike rentals",
             "To research urban transport"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "汉娜的主要目的是探索巴黎的历史自行车租赁。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨汉娜，下周去巴黎首飞准备好了吗？",
+        "女：嗨马克，差不多了。还在研究城里出行的最佳方式。",
+        "男：查过公共交通了吗？挺高效。",
+        "女：读过地铁和快铁，也在考虑租辆自行车，逛逛冷门区域。",
+        "男：好主意。37 路公交与地铁衔接也不错，可以看看。",
+        "女：谢谢马克！加到清单上。国家档案馆有些旧地图或许有用。",
+        "男：真的？在那儿研究什么？",
+        "女：想找巴黎最早自行车租赁的历史线路，是城市交通会议项目的一部分。",
+        "男：有意思！那计划呢？",
+        "女：坐地铁到市中心，再乘 37 路到档案馆，从那儿租车逛老街区。"
+      ],
+      "vocab": [
+        {
+          "term": "archive",
+          "pos": "n.",
+          "meaning": "档案馆；档案",
+          "note": "可数。",
+          "example": "National archive."
+        },
+        {
+          "term": "route",
+          "pos": "n.",
+          "meaning": "线路；路线",
+          "note": "可数。",
+          "example": "Historical route."
+        },
+        {
+          "term": "RER",
+          "pos": "n.",
+          "meaning": "（巴黎）快铁；区域快铁",
+          "note": "不可数。",
+          "example": "The metro and the RER."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The number 37 bus also connects well with the metro.",
+          "structure": "主谓宾；connect with 与……衔接。",
+          "translation": "37 路公交与地铁衔接也不错。",
+          "note": "archive 档案馆；route 线路。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "他们最感兴趣的是哪个展厅？",
           "options": [
-            "古代文物展厅",
             "现代艺术品展厅",
-            "自然历史展厅",
-            "民俗文化展厅"
+            "古代文物展厅",
+            "民俗文化展厅",
+            "自然历史展厅"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话内容，女士提到他们对古代文物展厅比较感兴趣。",
           "score": 1
         },
@@ -36,10 +36,10 @@
           "type": "ldialog",
           "q": "展览中提到的商代青铜鼎有什么特点？",
           "options": [
-            "非常常见",
+            "是仿制品",
             "非常罕见",
-            "很小",
-            "是仿制品"
+            "非常常见",
+            "很小"
           ],
           "ans": 1,
           "explain": "男士提到商代的青铜鼎非常罕见，所以答案是'非常罕见'。",
@@ -50,11 +50,11 @@
           "q": "他们计划什么时候参观展厅？",
           "options": [
             "下午",
-            "早上",
+            "中午",
             "晚上",
-            "中午"
+            "早上"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女士提到他们要早点去参观，所以答案是'早上'。",
           "score": 1
         },
@@ -62,14 +62,56 @@
           "type": "ldialog",
           "q": "展厅里有什么特别的设施？",
           "options": [
-            "自动导览器",
+            "3D投影",
             "互动体验",
             "免费讲解",
-            "3D投影"
+            "自动导览器"
           ],
           "ans": 1,
           "explain": "男士提到展厅有互动体验，可以了解文物的制作过程，所以答案是'互动体验'。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, which hall are you interested in?",
+        "W: We're interested in the ancient relics hall; we heard it has new exhibits.",
+        "M: Yes, this exhibition holds many precious relics, including pottery, bronzes, and painting-calligraphy. Especially that Shang dynasty bronze ding, very rare.",
+        "W: Really? We must go see it. And the Tang dynasty pottery figure, I heard it's exquisite too.",
+        "M: Right, that hall also has an interactive experience to learn how relics were made. But it's crowded now, there may be a queue.",
+        "W: That's fine, we'll go early. By the way, is there a guide in the hall?",
+        "M: Yes, a tour talk every half hour; you can follow the guide around.",
+        "W: All right, let's go to that hall first.",
+        "M: OK, I'll go with you."
+      ],
+      "vocab": [
+        {
+          "term": "展厅",
+          "pos": "名词",
+          "meaning": "陈列场馆",
+          "note": "陈列场馆",
+          "example": "They are interested in the relics hall."
+        },
+        {
+          "term": "青铜鼎",
+          "pos": "名词",
+          "meaning": "青铜礼器",
+          "note": "青铜礼器",
+          "example": "The Shang bronze ding is rare."
+        },
+        {
+          "term": "讲解员",
+          "pos": "名词",
+          "meaning": "讲解人员",
+          "note": "讲解人员",
+          "example": "The guide gives talks every half hour."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，那个展厅还有互动体验，可以了解文物的制作过程。不过现在人很多，可能要排队。",
+          "structure": "承接+转折复句，先讲互动体验，「不过」转折说明人多需排队。",
+          "translation": "Right, that hall also has an interactive experience to learn how relics were made. But it's crowded now, there may be a queue.",
+          "note": "「互动体验」指参与式体验项目。"
         }
       ]
     }

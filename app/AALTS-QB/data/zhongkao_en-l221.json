@@ -25,12 +25,12 @@
           "type": "match",
           "q": "Who is the higher electricity bill this month?",
           "options": [
-            "The Smiths used more air conditioning.",
+            "The Smiths paid a lower electricity bill than last month.",
             "The Smiths saved a lot of electricity.",
             "The Smiths reduced their electricity usage.",
-            "The Smiths paid a lower electricity bill than last month."
+            "The Smiths used more air conditioning."
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "文中提到 'that’s because we used more air conditioning.'",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What is the water bill like this month?",
           "options": [
-            "It’s higher than last month’s.",
             "It’s lower than last month’s.",
-            "It’s the same as last month’s.",
-            "It’s much higher than expected."
+            "It’s much higher than expected.",
+            "It’s higher than last month’s.",
+            "It’s the same as last month’s."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "文中提到 'It’s okay, it’s lower than last month’s.'",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "Why is the gas bill a bit higher?",
           "options": [
-            "They bought more gas.",
             "They used less gas.",
-            "They cooked more at home.",
-            "They didn’t use gas at all."
+            "They didn’t use gas at all.",
+            "They bought more gas.",
+            "They cooked more at home."
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "文中提到 'It’s a bit higher because we cooked more at home.'",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "match",
           "q": "How much are the total expenses for the bills?",
           "options": [
-            "About $150.",
+            "About $300.",
             "About $200.",
             "About $250.",
-            "About $300."
+            "About $150."
           ],
           "ans": 1,
           "explain": "文中提到 'The total expenses for these bills are about $200.'",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，简！这个月的账单拿到了吗？",
+        "女：拿到了，这次电费挺高。",
+        "男：糟了，那是因为空调用得多。",
+        "女：我知道，下个月我们得节约用电。",
+        "男：好主意。水费呢？",
+        "女：还行，比上个月低。",
+        "男：燃气费呢？",
+        "女：略高一点，因为在家做饭多了。",
+        "男：嗯，看看，这几张账单总共约 200 美元。",
+        "女：对，我们花钱得更小心些。"
+      ],
+      "vocab": [
+        {
+          "term": "utility bill",
+          "pos": "n.",
+          "meaning": "公用事业账单（水电燃气）",
+          "note": "service bill 缴费单",
+          "example": "Utility bills this month."
+        },
+        {
+          "term": "electricity",
+          "pos": "n.",
+          "meaning": "电；电力",
+          "note": "power 电能",
+          "example": "The electricity bill."
+        },
+        {
+          "term": "expense",
+          "pos": "n.",
+          "meaning": "开支；费用",
+          "note": "cost 花费",
+          "example": "Total expenses for these bills."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The total expenses for these bills are about $200.",
+          "structure": "The total expenses 为主语，for these bills 为后置定语，are 为系动词，about $200 为表语。",
+          "translation": "这几张账单总共约 200 美元。",
+          "note": "utility bill 指公用事业账单；expense 指开支。"
         }
       ]
     }

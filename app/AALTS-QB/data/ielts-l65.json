@@ -24,26 +24,26 @@
           "type": "match",
           "q": "Which plan has the most data?",
           "options": [
-            "Option A",
-            "Option B",
             "Option C",
+            "Option B",
+            "Option A",
             "Option D"
           ],
-          "ans": 2,
-          "explain": "Option C has 10GB of high-speed data, the most among the three plans.",
+          "ans": 0,
+          "explain": "Option A has 10GB of high-speed data, the most among the three plans.",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the price of Option A?",
           "options": [
-            "$29.99",
             "$39.99",
             "$59.99",
+            "$29.99",
             "$69.99"
           ],
-          "ans": 0,
-          "explain": "Option A costs $29.99 per month, as mentioned in the conversation.",
+          "ans": 2,
+          "explain": "Option C costs $29.99 per month, as mentioned in the conversation.",
           "score": 1
         },
         {
@@ -52,25 +52,62 @@
           "options": [
             "Option A",
             "Option B",
-            "Option C",
-            "Option D"
+            "Option D",
+            "Option C"
           ],
-          "ans": 2,
-          "explain": "Option C provides unlimited minutes, as stated in the conversation.",
+          "ans": 3,
+          "explain": "Option D provides unlimited minutes, as stated in the conversation.",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the price difference between Option B and Option A?",
           "options": [
+            "$40",
             "$10",
             "$20",
-            "$30",
-            "$40"
+            "$30"
           ],
-          "ans": 1,
-          "explain": "Option B costs $39.99, which is $10 more than Option A at $29.99.",
+          "ans": 2,
+          "explain": "Option C costs $39.99, which is $10 more than Option B at $29.99.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我想换个手机套餐，有推荐吗？",
+        "女：有，三个主要选项。A 套餐基础版：500 分钟、短信不限、无流量，每月 29.99 美元。B 套餐：1000 分钟、短信不限、1GB 流量，每月 39.99 美元。C 套餐高端版：通话短信不限、10GB 高速流量，每月 59.99 美元。",
+        "男：我需要更多流量，但不想花太多，B 套餐看起来比较均衡。",
+        "女：好选择！B 套餐正合您需求。"
+      ],
+      "vocab": [
+        {
+          "term": "plan",
+          "pos": "n.",
+          "meaning": "套餐；资费方案",
+          "note": "可数。",
+          "example": "A mobile phone plan.（手机套餐。）"
+        },
+        {
+          "term": "premium",
+          "pos": "adj.",
+          "meaning": "高端的；高级的",
+          "note": "名词同形。",
+          "example": "Our premium plan.（高端套餐。）"
+        },
+        {
+          "term": "balance",
+          "pos": "n.",
+          "meaning": "均衡；平衡",
+          "note": "形容词 balanced。",
+          "example": "A good balance.（比较均衡。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Option B offers 1,000 minutes, unlimited texts, and 1GB of data for $39.99 per month.",
+          "structure": "主谓宾；三项宾语并列；for 后接价格；per month 频率。",
+          "translation": "B 套餐：1000 分钟、短信不限、1GB 流量，每月 39.99 美元。",
+          "note": "plan 套餐；premium 高端的。"
         }
       ]
     }

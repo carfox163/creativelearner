@@ -20,56 +20,103 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the purpose of the call?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Book a hotel by the sea",
+            "Book a round-trip flight from New York to Paris",
+            "Rent a car in Paris",
+            "Cancel a conference"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "David is calling to book a round-trip flight from New York to Paris.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is David calling to do?"
         },
         {
-          "type": "ldialog",
-          "q": "What is David's preferred travel dates?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Between August 15th and August 20th",
+            "Between June 15th and June 25th",
+            "Between May 1st and May 8th",
+            "Between July 1st and July 10th"
           ],
           "ans": 1,
           "explain": "David wants to travel between June 15th and June 25th.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What are David's travel dates?"
         },
         {
-          "type": "ldialog",
-          "q": "What class of service does David prefer?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Premium economy",
+            "Economy class",
+            "Business class",
+            "First class"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "David prefers economy class.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Which class does David prefer?"
         },
         {
-          "type": "ldialog",
-          "q": "Where does David want to stay in Paris?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "A countryside villa with a garden",
+            "Near the airport with a swimming pool",
+            "In the city center with free parking",
+            "Near the Eiffel Tower, preferably with free breakfast"
           ],
           "ans": 3,
           "explain": "David wants to stay near the Eiffel Tower.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What kind of hotel does David want?"
+        }
+      ],
+      "translation": [
+        "男：嗨，打电话想订下月去巴黎的往返机票度假。",
+        "女：您好，欢迎致电法国航空。请问姓名？",
+        "男：好的，我叫 David Thompson。",
+        "女：谢谢，Thompson 先生。请提供护照号和出行日期以便办理。",
+        "男：护照号 T12345678，想在 6 月 15 日到 25 日之间出行。",
+        "女：好选择。有特定舱位或餐饮偏好吗，比如商务舱？",
+        "男：经济舱，不要餐食服务。",
+        "女：记下了。同行几位乘客？",
+        "男：就我自己。",
+        "女：好的。巴黎酒店有偏好吗？",
+        "男：想住在埃菲尔铁塔附近，最好含免费早餐。",
+        "女：好的，我查一下房态，请稍候。",
+        "男：好的，谢谢。",
+        "女：查到 6 月 15 日出发、25 日返回的航班，要按此预订吗？",
+        "男：好的，很合适。请确认总价。",
+        "女：往返机票总价 1200 美元。",
+        "男：好，那就预订。谢谢协助。",
+        "女：不客气，Thompson 先生，预订已确认。祝您巴黎之行愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "passport",
+          "pos": "n.",
+          "meaning": "护照",
+          "note": "可数，护照号码 passport number。",
+          "example": "Show your passport.（出示护照。）"
+        },
+        {
+          "term": "economy",
+          "pos": "n.",
+          "meaning": "经济舱",
+          "note": "economy class 经济舱，反义 business class。",
+          "example": "Fly economy class.（乘经济舱。）"
+        },
+        {
+          "term": "availability",
+          "pos": "n.",
+          "meaning": "可用情况；房态",
+          "note": "形容词 available，不可数。",
+          "example": "Check hotel availability.（查询酒店房态。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd prefer economy class with no meal service, please.",
+          "structure": "主干 I'd prefer economy class；with no meal service 作定语修饰舱位；please 礼貌语气词。",
+          "translation": "经济舱，不要餐食服务。",
+          "note": "prefer 偏好；meal service 餐食服务。"
         }
       ]
     }

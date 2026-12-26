@@ -24,14 +24,49 @@
           "type": "sdialog",
           "q": "这件衣服的优惠价格是多少？",
           "options": [
-            "238.4元",
-            "248.4元",
+            "268.4元",
             "258.4元",
-            "268.4元"
+            "238.4元",
+            "248.4元"
           ],
-          "ans": 0,
-          "explain": "中文解析：正确项依据298元*0.8=238.4元；干扰项计算错误或单位错误",
+          "ans": 2,
+          "explain": "正确项依据298元*0.8=238.4元；干扰项计算错误或单位错误",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how much is this garment?",
+        "W: 298 yuan, but there's a 20% discount now."
+      ],
+      "vocab": [
+        {
+          "term": "优惠",
+          "pos": "名词",
+          "meaning": "打折让利的好处",
+          "note": "衣服促销",
+          "example": "现在买有8折优惠"
+        },
+        {
+          "term": "优惠",
+          "pos": "名词",
+          "meaning": "折扣优惠。",
+          "note": "优惠。",
+          "example": "8折优惠。"
+        },
+        {
+          "term": "衣服",
+          "pos": "动词",
+          "meaning": "穿在身上的衣物",
+          "note": "询问价格的对象",
+          "example": "请问这件衣服多少钱"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "298元，不过现在买有8折优惠。",
+          "structure": "价格：298，现八折。",
+          "translation": "298 yuan, 20% discount now.",
+          "note": "优惠=discount。"
         }
       ]
     },
@@ -47,13 +82,48 @@
           "q": "关于这款手机，女士主要提到了什么？",
           "options": [
             "价格",
-            "外观",
             "电池续航",
-            "售后服务"
+            "售后服务",
+            "外观"
           ],
-          "ans": 2,
-          "explain": "中文解析：正确项依据对话中‘电池续航时间长’；干扰项是其他方面或未提及内容",
+          "ans": 1,
+          "explain": "正确项依据对话中‘电池续航时间长’；干扰项是其他方面或未提及内容",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How's this phone's quality?",
+        "W: Very good, long battery life and stylish look, but a bit pricier than similar products."
+      ],
+      "vocab": [
+        {
+          "term": "续航",
+          "pos": "名词",
+          "meaning": "电池续航。",
+          "note": "续航时间长。",
+          "example": "电池续航时间长。"
+        },
+        {
+          "term": "外观",
+          "pos": "名词",
+          "meaning": "外形外观。",
+          "note": "外观时尚。",
+          "example": "外观也很时尚。"
+        },
+        {
+          "term": "同类产品",
+          "pos": "名词",
+          "meaning": "同类商品。",
+          "note": "同类产品。",
+          "example": "同类产品贵一些。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "非常好，电池续航时间长，而且外观也很时尚。不过价格比同类产品贵一些。",
+          "structure": "评价：续航长、时尚，价偏高。",
+          "translation": "Good battery, stylish, but pricier than similar products.",
+          "note": "续航=battery life。"
         }
       ]
     },
@@ -74,8 +144,43 @@
             "商场开门时"
           ],
           "ans": 1,
-          "explain": "中文解析：正确项依据对话中‘周五晚上会有打折活动’；干扰项是其他时间或未提及内容",
+          "explain": "正确项依据对话中‘周五晚上会有打折活动’；干扰项是其他时间或未提及内容",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Let's shop at the mall this weekend?",
+        "W: OK, but Friday night there's a discount sale; many will rush to buy."
+      ],
+      "vocab": [
+        {
+          "term": "商场",
+          "pos": "名词",
+          "meaning": "购物商场。",
+          "note": "商场。",
+          "example": "去商场购物。"
+        },
+        {
+          "term": "打折活动",
+          "pos": "名词",
+          "meaning": "促销活动。",
+          "note": "打折活动。",
+          "example": "打折活动。"
+        },
+        {
+          "term": "抢购",
+          "pos": "动词",
+          "meaning": "抢购抢购。",
+          "note": "抢购。",
+          "example": "去抢购。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好啊，不过周五晚上会有打折活动，很多人会去抢购。",
+          "structure": "安排：周末去，周五晚打折抢购。",
+          "translation": "OK, but Friday night sale with crowds rushing.",
+          "note": "抢购=rush to buy。"
         }
       ]
     }

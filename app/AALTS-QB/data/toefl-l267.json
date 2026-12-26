@@ -24,7 +24,7 @@
           "type": "short",
           "q": "What is the main problem with the package delivery?",
           "options": [],
-          "ans": "1",
+          "ans": "The package was misaddressed to 132 Main Street instead of 123 Main Street, so it needs redelivery.",
           "explain": "Score points: Identify the incorrect address (132 Main Street vs. 123 Main Street), mention the need for redelivery.",
           "score": 0
         },
@@ -32,7 +32,7 @@
           "type": "short",
           "q": "What will the delivery company do to resolve the issue?",
           "options": [],
-          "ans": "2",
+          "ans": "The company will arrange redelivery and update the address.",
           "explain": "Score points: Note the plan to arrange for redelivery, mention updating the address.",
           "score": 0
         },
@@ -40,9 +40,51 @@
           "type": "short",
           "q": "How will the recipient be informed about the new delivery?",
           "options": [],
-          "ans": "3",
+          "ans": "The recipient will be notified once the package is on its way again.",
           "explain": "Score points: Identify the recipient will be notified once the package is redelivered.",
           "score": 0
+        }
+      ],
+      "translation": [
+        "男：你好，约翰逊先生在吗？",
+        "女：我就是。",
+        "男：约翰逊先生好，我是 TechSupply 的亚历克斯。有您的包裹今早送达，但投递地址似乎有点问题。",
+        "女：哦？能详细说说吗？",
+        "男：好的，包裹本应送到主街 123 号，但我们记录显示地址写成了主街 132 号。",
+        "女：这样，应该是弄错了。能安排改送到正确地址吗？",
+        "男：没问题，可以。请告知您当前地址或其他认为有帮助的信息。",
+        "女：好，谢谢。我们会在系统里更新地址，包裹再次发出后通知您。",
+        "男：好的，感谢您的耐心。"
+      ],
+      "vocab": [
+        {
+          "term": "package",
+          "pos": "n.",
+          "meaning": "包裹；快递",
+          "note": "parcel 包裹",
+          "example": "A package arrived this morning."
+        },
+        {
+          "term": "delivery address",
+          "pos": "n.",
+          "meaning": "投递地址",
+          "note": "shipping address 收货地址",
+          "example": "Check the delivery address."
+        },
+        {
+          "term": "redelivery",
+          "pos": "n.",
+          "meaning": "再次投递",
+          "note": "resend package 重寄",
+          "example": "Arrange redelivery to the right address."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "the package was supposed to be delivered to 123 Main Street, but our records show it was addressed to 132 Main Street instead.",
+          "structure": "but 连接并列分句，前句被动 was supposed to be delivered，后句 records show 后接宾语从句。",
+          "translation": "包裹本应送到主街 123 号，但我们记录显示地址写成了主街 132 号。",
+          "note": "be supposed to 指本应；records 指记录。"
         }
       ]
     }

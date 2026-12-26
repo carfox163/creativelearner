@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Who likes to read books in the science section?",
           "options": [
-            "Sarah",
             "John",
-            "Both Sarah and John",
-            "Neither Sarah nor John"
+            "Sarah",
+            "Neither Sarah nor John",
+            "Both Sarah and John"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "Sarah mentions that she loves the science section and borrows books from there.",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "What does John do with his books at home?",
           "options": [
-            "He keeps them in a box.",
-            "He arranges them by author's name.",
             "He doesn't have many books.",
-            "He puts them on the floor."
+            "He puts them on the floor.",
+            "He keeps them in a box.",
+            "He arranges them by author's name."
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "John says he arranges his books by author's name on a shelf.",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "What is the main rule Sarah follows in the library?",
           "options": [
-            "Eating snacks.",
-            "Making noise.",
             "Not eating or making noise.",
-            "Borrowing without permission."
+            "Borrowing without permission.",
+            "Eating snacks.",
+            "Making noise."
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "Sarah mentions that she always follows the library rules, like not eating or making noise.",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "match",
           "q": "How often does Sarah visit the library?",
           "options": [
-            "Once a day.",
-            "Twice a week.",
             "Every weekend.",
+            "Twice a week.",
+            "Once a day.",
             "Once a month."
           ],
           "ans": 1,
           "explain": "Sarah says she goes to the library at least twice a week.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，萨拉，常从学校图书馆借书吗？",
+        "女：常借，尽量一周至少去两次。图书馆很安静，能不受打扰地学习。",
+        "男：通常在图书馆做什么？",
+        "女：一般看书或写作业，有时也为项目借些书。但我始终遵守馆规，不吃东西、不喧哗。",
+        "男：好！有喜欢的展区吗？",
+        "女：有，我喜欢科学区，关于太空和动物的有趣书很多。",
+        "女：嘿，约翰，你在家怎么整理书？",
+        "男：书不多，但放在书架上，通常按作者名排列，方便找到想重读的书。"
+      ],
+      "vocab": [
+        {
+          "term": "distraction",
+          "pos": "n.",
+          "meaning": "干扰；分心",
+          "note": "interruption 打扰",
+          "example": "Without any distractions."
+        },
+        {
+          "term": "section",
+          "pos": "n.",
+          "meaning": "展区；类目",
+          "note": "department 分区",
+          "example": "The science section."
+        },
+        {
+          "term": "arrange",
+          "pos": "v.",
+          "meaning": "整理；排列",
+          "note": "organize 排布",
+          "example": "Arrange them by author's name."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I usually read books or do my homework.",
+          "structure": "I 为主语，read 与 do 为并列谓语，books 与 my homework 为并列宾语，usually 为频率状语。",
+          "translation": "一般看书或写作业。",
+          "note": "distraction 指干扰；arrange 指整理。"
         }
       ]
     }

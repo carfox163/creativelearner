@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "What does the woman suggest Alex do?",
           "options": [
-            "A. Take a math course.",
             "B. Talk to current students.",
+            "D. Change his major immediately.",
             "C. Visit the library.",
-            "D. Change his major immediately."
+            "A. Take a math course."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The woman suggests Alex talk to current students who are already taking the courses to get more insights.",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "What is the difference between Computer Science and Engineering according to the woman?",
           "options": [
-            "A. Computer Science has more theoretical courses, while Engineering has more practical projects.",
             "B. Computer Science is more expensive, while Engineering is cheaper.",
-            "C. Computer Science has more job opportunities, while Engineering has fewer.",
-            "D. Computer Science is easier, while Engineering is harder."
+            "D. Computer Science is easier, while Engineering is harder.",
+            "A. Computer Science has more theoretical courses, while Engineering has more practical projects.",
+            "C. Computer Science has more job opportunities, while Engineering has fewer."
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "The woman explains that Computer Science has more theoretical courses, while Engineering has more practical projects.",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "ldialog",
           "q": "What is the woman's job?",
           "options": [
-            "A. A lab technician.",
             "B. A course coordinator.",
+            "A. A lab technician.",
             "C. A professor.",
             "D. A student advisor."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The woman mentions that she can give Alex more detailed information about each course, implying she is a course coordinator.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我是亚历克斯，新生，选哪门课有点懵，能给点建议吗？",
+        "女：好，乐意帮忙。你对什么感兴趣？",
+        "男：我擅长数学和理科，在计算机科学和工程之间纠结。",
+        "女：都不错。计算机现在很热门，工作机会多。但喜欢动手的话，工程更适合。",
+        "男：我喜欢动手做东西，但不确定是否愿意整天待实验室。课程结构呢？",
+        "女：计算机理论课多，工程实践项目多。两者实习机会都不错。",
+        "男：有道理，我该找在读学生聊聊。",
+        "女：好主意，也可以找课程协调员，他们能给更详细的课程信息。",
+        "男：谢谢，感激！",
+        "女：不客气，有问题再说。"
+      ],
+      "vocab": [
+        {
+          "term": "theoretical",
+          "pos": "adj.",
+          "meaning": "理论的；理论性的",
+          "note": "名词 theory。",
+          "example": "Theoretical courses.（理论课程。）"
+        },
+        {
+          "term": "practical",
+          "pos": "adj.",
+          "meaning": "实践的；实用的",
+          "note": "名词 practice。",
+          "example": "Practical projects.（实践项目。）"
+        },
+        {
+          "term": "coordinator",
+          "pos": "n.",
+          "meaning": "协调员；协调人",
+          "note": "动词 coordinate。",
+          "example": "Course coordinators.（课程协调员。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Computer Science has more theoretical courses, while Engineering has more practical projects.",
+          "structure": "while 对比；more 比较级；theoretical/practical 并列定语。",
+          "translation": "计算机理论课多，工程实践项目多。",
+          "note": "theoretical 理论的；practical 实践的。"
         }
       ]
     }

@@ -26,9 +26,9 @@
           "q": "根据对话，这位女士最近读了什么书？",
           "options": [
             "A. 《人类简史》",
-            "B. 《历史的故事》",
             "C. 《哲学的智慧》",
-            "D. 《科幻世界》"
+            "D. 《科幻世界》",
+            "B. 《历史的故事》"
           ],
           "ans": 0,
           "explain": "根据对话原文“我最近读了一本关于历史的书，感觉很有收获”和“我刚读完《人类简史》，推荐给你”，可以确定这位女士最近读了《人类简史》。",
@@ -38,8 +38,8 @@
           "type": "ldialog",
           "q": "这位男士最喜欢读哪种类型的书？",
           "options": [
-            "A. 传记",
             "B. 历史",
+            "A. 传记",
             "C. 科幻小说",
             "D. 哲学"
           ],
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "女士认为读书有什么好处？",
           "options": [
-            "A. 可以开阔视野，增长知识",
             "B. 可以提高写作能力",
+            "A. 可以开阔视野，增长知识",
             "C. 可以锻炼身体",
             "D. 可以赚钱"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话原文“读书可以开阔视野，增长知识。我最近读了一本关于历史的书，感觉很有收获”，可以确定女士认为读书可以开阔视野，增长知识。",
           "score": 1
         },
@@ -72,6 +72,49 @@
           "ans": 0,
           "explain": "根据对话原文“我们学校图书馆有很多好书，你们可以去看看”，可以确定他们建议去学校图书馆看书。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What meaning do you think reading has?",
+        "W: Reading broadens the outlook and adds knowledge. I recently read a history book and found it rewarding.",
+        "M: I agree. But reading is not only for information; it also cultivates thinking ability. And you?",
+        "W: Yes, I think so too. Reading lets me look at problems from different angles. Our school library has many good books; you should go see.",
+        "M: Good idea! I want to read more too, especially philosophy. What kind of books do you like most?",
+        "W: I like biographies; they let me learn about others' lives and experiences, which is inspiring.",
+        "M: I prefer science fiction; rich imagination, exciting to read. By the way, any good book lately?",
+        "W: I just finished Sapiens, I recommend it to you.",
+        "M: Wow, that book is famous! Thank you, we can discuss it when we have a chance.",
+        "W: Sure, happy reading!"
+      ],
+      "vocab": [
+        {
+          "term": "传记",
+          "pos": "名词",
+          "meaning": "人物传记作品",
+          "note": "人物传记作品",
+          "example": "She likes biographies about others' lives."
+        },
+        {
+          "term": "科幻小说",
+          "pos": "名词",
+          "meaning": "幻想题材小说",
+          "note": "幻想题材小说",
+          "example": "Science fiction has rich imagination."
+        },
+        {
+          "term": "启发",
+          "pos": "名词",
+          "meaning": "开导启发",
+          "note": "开导启发",
+          "example": "Biographies are inspiring."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我喜欢传记，可以了解别人的生活和经历，很有启发。",
+          "structure": "观点+承接复句，先表态喜欢传记，再说明了解经历、获得启发。",
+          "translation": "I like biographies; they let me learn about others' lives and experiences, which is inspiring.",
+          "note": "「传记」记述人物生平。"
         }
       ]
     }

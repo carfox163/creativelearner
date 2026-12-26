@@ -25,13 +25,50 @@
           "q": "这位女士正在找什么样的房子？",
           "options": [
             "一套一居室公寓",
-            "一套两居室公寓",
             "一套三居室别墅",
-            "一套单间"
+            "一套单间",
+            "一套两居室公寓"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话内容，女士明确提到她在找一套两居室的公寓，所以A、C、D选项错误，只有B选项正确。",
+          "ans": 3,
+          "explain": "根据对话内容，女士明确提到她在找一套两居室的公寓，所以A、B、C选项错误，只有D选项正确。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you looking for an apartment?",
+        "W: Yes, I'm looking for a two-bedroom flat.",
+        "M: We have one here, 3000 yuan a month, in a good location near the subway station.",
+        "W: Sounds good, but I need to see the interior."
+      ],
+      "vocab": [
+        {
+          "term": "公寓",
+          "pos": "名词",
+          "meaning": "成套出租的住宅套房。",
+          "note": "找公寓；两居室公寓。",
+          "example": "我正在找一套两居室的公寓。"
+        },
+        {
+          "term": "两居室",
+          "pos": "名词",
+          "meaning": "有两间卧室的住宅户型。",
+          "note": "两居室；两室一厅。",
+          "example": "我正在找一套两居室的公寓。"
+        },
+        {
+          "term": "地铁站",
+          "pos": "名词",
+          "meaning": "城市轨道交通站点。",
+          "note": "靠近地铁站；地铁沿线。",
+          "example": "位置很好，靠近地铁站。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我们这里有一套，月租 3000 元，位置很好，靠近地铁站。",
+          "structure": "介绍房源，并列租金、位置与交通条件。",
+          "translation": "We have one here, 3000 yuan a month, in a good location near the subway station.",
+          "note": "“月租”用 monthly rent；“位置”用 location；near 表靠近。"
         }
       ]
     },
@@ -47,13 +84,50 @@
           "q": "这位女士最终选择了哪种租赁方式？",
           "options": [
             "押一付三",
-            "押一付一",
+            "不租了",
             "押二付三",
-            "不租了"
+            "押一付一"
           ],
           "ans": 2,
-          "explain": "中文解析：根据对话内容，女士表示可以接受押二付三，并且最终选择了押二付三的方式，所以A、B、D选项错误，只有C选项正确。",
+          "explain": "根据对话内容，女士表示可以接受押二付三，并且最终选择了押二付三的方式，所以A、D、B选项错误，只有C选项正确。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, this flat is 2500 yuan a month, deposit one month plus three months' rent; are you interested?",
+        "W: Deposit one plus three sounds a bit expensive; I could accept one plus one or two plus three.",
+        "M: For one plus one, the monthly rent is 2800 yuan; for two plus three, it stays 2500 yuan.",
+        "W: Then I'll go with two plus three."
+      ],
+      "vocab": [
+        {
+          "term": "月租",
+          "pos": "名词",
+          "meaning": "每月的租金金额。",
+          "note": "月租多少；月租价格。",
+          "example": "押一付一的话，月租要 2800 元。"
+        },
+        {
+          "term": "押一付三",
+          "pos": "名词",
+          "meaning": "押金加三个月租金的缴法",
+          "note": "租房方式",
+          "example": "这套房子月租2500元，押一付三"
+        },
+        {
+          "term": "押二付三",
+          "pos": "名词",
+          "meaning": "押金加三个月租金的另一种缴法",
+          "note": "租房方式",
+          "example": "那我选择押二付三"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "押一付一的话，月租要 2800 元，押二付三的话，月租还是 2500 元。",
+          "structure": "分两种缴费方式分别说明月租，对比价格差异。",
+          "translation": "For one plus one, the monthly rent is 2800 yuan; for two plus three, it stays 2500 yuan.",
+          "note": "“押金”用 deposit；分号对比两方案；stays 表维持不变。"
         }
       ]
     },
@@ -68,14 +142,51 @@
           "type": "sdialog",
           "q": "这套房子的设施怎么样？",
           "options": [
-            "房子很旧，需要大修",
-            "房子装修过，但家电很旧",
             "房子精装修，家电都是新的",
-            "房子没装修，需要自己动手"
+            "房子没装修，需要自己动手",
+            "房子很旧，需要大修",
+            "房子装修过，但家电很旧"
           ],
-          "ans": 2,
-          "explain": "中文解析：根据对话内容，男士提到房子已经装修好了，家电都是新的，所以A、B、D选项错误，只有C选项正确。",
+          "ans": 0,
+          "explain": "根据对话内容，男士提到房子已经装修好了，家电都是新的，所以C、D、B选项错误，只有A选项正确。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: This flat is already renovated, and the appliances are new; you can move in directly.",
+        "W: Great, I was worried it was too old and needed major repairs.",
+        "M: No worry, ours are all fine-decorated; you can check the kitchen and bathroom.",
+        "W: OK, thank you."
+      ],
+      "vocab": [
+        {
+          "term": "精装修",
+          "pos": "名词",
+          "meaning": "装修完善可直接入住的标准。",
+          "note": "精装修；精装修房。",
+          "example": "我们这里都是精装修。"
+        },
+        {
+          "term": "家电",
+          "pos": "名词",
+          "meaning": "家用电气设备。",
+          "note": "家电全新；家电齐全。",
+          "example": "家电都是新的，可以直接入住。"
+        },
+        {
+          "term": "入住",
+          "pos": "动词",
+          "meaning": "搬入新居居住。",
+          "note": "直接入住；办理入住。",
+          "example": "你可以直接入住。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "不用担心，我们这里都是精装修，你可以看看厨房和卫生间。",
+          "structure": "先安抚顾虑，再说明装修标准，并邀请查看厨卫。",
+          "translation": "No worry, ours are all fine-decorated; you can check the kitchen and bathroom.",
+          "note": "“精装修”用 fine-decorated；kitchen and bathroom 指厨卫；分号衔接。"
         }
       ]
     }

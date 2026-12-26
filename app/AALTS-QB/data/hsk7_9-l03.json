@@ -21,26 +21,25 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "这位志愿者对图书馆的工作有什么特别的兴趣？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "儿童阅读推广，擅长和小朋友交流、教孩子们讲故事",
+            "管理财务账目",
+            "整理图书借阅",
+            "组织成人读书会"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "这位志愿者提到她擅长和小朋友交流，并愿意教孩子们讲故事，所以她对儿童阅读推广特别感兴趣。",
-          "score": 1
+          "type": "ldialog",
+          "q": "这位志愿者对哪项推广活动特别感兴趣？"
         },
         {
           "type": "ldialog",
           "q": "志愿者每周可以来几次？",
           "options": [
-            "A",
             "两次",
-            "B",
-            "三次"
+            "三次",
+            "每周一次",
+            "四次"
           ],
           "ans": 1,
           "explain": "对话中提到志愿者每周可以来两到三次。",
@@ -50,12 +49,12 @@
           "type": "ldialog",
           "q": "志愿者为什么愿意加入图书馆的志愿者活动？",
           "options": [
-            "A",
+            "她一直想做一些有意义的事情",
             "她喜欢图书馆的氛围",
-            "B",
-            "她一直想做一些有意义的事情"
+            "她擅长讲故事",
+            "她需要一份兼职收入"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到志愿者一直想做一些有意义的事情，所以她愿意加入图书馆的志愿者活动。",
           "score": 1
         },
@@ -63,14 +62,57 @@
           "type": "ldialog",
           "q": "图书馆需要志愿者做什么工作？",
           "options": [
-            "A",
             "负责图书整理和借阅服务",
-            "B",
-            "组织读书会"
+            "组织读书会",
+            "管理财务账目",
+            "设计宣传海报"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "对话中提到图书馆需要志愿者负责图书整理和借阅服务、组织读书会，以及负责儿童阅读推广。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you interested in volunteering at our community library?",
+        "W: Of course, I'm interested in the library; I've long wanted to do something meaningful.",
+        "M: Great, we need someone to organize books and handle lending, and run book clubs.",
+        "W: My schedule is flexible; I can come two or three times a week, and I'm good at communicating with kids.",
+        "M: Perfect, we need someone for children's reading promotion; are you willing?",
+        "W: No problem! I can also teach kids to tell stories; I think it'll be fun.",
+        "M: OK, we start next Monday; come first to get familiar with the workflow.",
+        "W: OK, I'll come to your office tomorrow.",
+        "M: Great, looking forward to you!",
+        "W: Thanks!"
+      ],
+      "vocab": [
+        {
+          "term": "志愿者",
+          "pos": "名词",
+          "meaning": "义务服务人员。",
+          "note": "志愿者活动；社区志愿者。",
+          "example": "加入社区图书馆的志愿者活动。"
+        },
+        {
+          "term": "图书馆",
+          "pos": "名词",
+          "meaning": "藏书借阅场所。",
+          "note": "社区图书馆；图书馆服务。",
+          "example": "我对图书馆很感兴趣。"
+        },
+        {
+          "term": "灵活",
+          "pos": "形容词",
+          "meaning": "可机动调整。",
+          "note": "时间灵活；安排灵活。",
+          "example": "我的时间比较灵活。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我的时间比较灵活，每周可以来两到三次，而且我比较擅长和小朋友交流。",
+          "structure": "说明时间灵活、每周可来两三次，并擅长与孩子交流。",
+          "translation": "My schedule is flexible; I can come two or three times a week, and I'm good at communicating with kids.",
+          "note": "“灵活”用 flexible；and 并列两优势；be good at doing 表擅长。"
         }
       ]
     }

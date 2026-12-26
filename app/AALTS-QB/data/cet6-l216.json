@@ -26,11 +26,11 @@
           "q": "What is the primary function of the AI system mentioned?",
           "options": [
             "Analyzing patient emotions",
-            "Diagnosing diseases from medical images",
             "Managing hospital operations",
+            "Diagnosing diseases from medical images",
             "Designing surgical robots"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "该AI系统主要用于分析医学影像，如X光片或CT扫描，以辅助诊断疾病。",
           "score": 1
         },
@@ -39,11 +39,11 @@
           "q": "How does the AI system improve its accuracy?",
           "options": [
             "By following doctor's instructions",
-            "By learning from past cases",
             "By using human emotions",
-            "By analyzing social media data"
+            "By analyzing social media data",
+            "By learning from past cases"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "AI系统通过分析大量过往案例来提高准确性，这符合其机器学习的工作原理。",
           "score": 1
         },
@@ -51,27 +51,68 @@
           "type": "match",
           "q": "What is a major ethical concern about the AI system?",
           "options": [
-            "It may cause job losses for doctors",
             "Patient data privacy is at risk",
             "It is too expensive to implement",
+            "It may cause job losses for doctors",
             "It lacks creativity"
           ],
-          "ans": 1,
-          "explain": "医生提到患者隐私是主要问题，系统确保数据加密和匿名化，因此选项B是正确答案。",
+          "ans": 0,
+          "explain": "医生提到患者隐私是主要问题，系统确保数据加密和匿名化，因此选项A是正确答案。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What stage is the AI project currently in?",
           "options": [
-            "Fully operational",
             "Testing phase",
+            "Fully operational",
             "Planning stage",
             "Retirement phase"
           ],
-          "ans": 1,
-          "explain": "对话中明确提到项目仍处于测试阶段，因此选项B是正确答案。",
+          "ans": 0,
+          "explain": "对话中明确提到项目仍处于测试阶段，因此选项A是正确答案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，史密斯博士。我听说您在做一个用于医院诊断的新人工智能项目。",
+        "女：是的，我们在做。这个系统分析医学影像比人快得多，还能显著降低错误率。",
+        "男：听起来很了不起。但它怎么处理复杂病例？",
+        "女：它从成千上万的病例中学习，并不断改进。不过，最终决定仍要由医生来做。",
+        "男：有没有伦理方面的顾虑？",
+        "女：有，患者隐私是个大问题。我们确保所有数据都加密、匿名处理。",
+        "男：太好了。希望它能尽快获批。",
+        "女：我们还在测试阶段，但结果很有希望。"
+      ],
+      "vocab": [
+        {
+          "term": "diagnosis",
+          "pos": "n.",
+          "meaning": "诊断",
+          "note": "复数 diagnoses；动词 diagnose，形容词 diagnostic。",
+          "example": "Early diagnosis greatly improves survival rates."
+        },
+        {
+          "term": "error rate",
+          "pos": "phr.",
+          "meaning": "错误率",
+          "note": "rate 表比率，同类有 success rate、failure rate。",
+          "example": "The new method lowered the error rate to two percent."
+        },
+        {
+          "term": "encrypted",
+          "pos": "adj.",
+          "meaning": "加密的",
+          "note": "动词 encrypt，名词 encryption；与 anonymous（匿名的）常同时出现在隐私条款中。",
+          "example": "All messages are encrypted before being sent."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The system can analyze medical images much faster than humans and reduce the error rate significantly.",
+          "structure": "主语 The system + 情态动词 can + 并列谓语 analyze… and reduce…；比较状语 much faster than humans 修饰 analyze",
+          "translation": "这个系统分析医学影像比人快得多，还能显著降低错误率。",
+          "note": "much 修饰比较级 faster，不能用 very faster；第二个谓语 reduce 与 analyze 共用 can，朗读时 and 前稍停以示并列。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "What is the purpose of the conversation?",
           "options": [
-            "A. Reserving a hotel room",
-            "B. Booking a table at a restaurant",
+            "D. Making a phone call",
             "C. Discussing a business meeting",
-            "D. Making a phone call"
+            "A. Reserving a hotel room",
+            "B. Booking a table at a restaurant"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话的主要目的是在餐厅预订桌子。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "What is the special dish recommended by the woman?",
           "options": [
-            "A. Grilled chicken",
-            "B. Chicken pasta",
             "C. Grilled salmon with a salad",
+            "B. Chicken pasta",
+            "A. Grilled chicken",
             "D. Beef steak"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "女士推荐的特殊菜品是烤三文鱼配沙拉。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "What will the man and his wife have for drinks?",
           "options": [
-            "A. Two glasses of white wine",
-            "B. A bottle of red wine and a glass of white wine",
             "C. Two bottles of red wine",
-            "D. A bottle of white wine"
+            "A. Two glasses of white wine",
+            "D. A bottle of white wine",
+            "B. A bottle of red wine and a glass of white wine"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男士和他的妻子将点一瓶红酒和一杯白葡萄酒。",
           "score": 1
         },
@@ -62,14 +62,59 @@
           "type": "ldialog",
           "q": "What time is their reservation?",
           "options": [
-            "A. Six o'clock",
-            "B. Seven o'clock",
             "C. Eight o'clock",
-            "D. Nine o'clock"
+            "B. Seven o'clock",
+            "D. Nine o'clock",
+            "A. Six o'clock"
           ],
           "ans": 1,
           "explain": "他们的预订时间是晚上七点。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：下午好，今晚两人有预订吗？",
+        "女：有，预订人姓史密斯，对吧？",
+        "男：对，谢谢。",
+        "女：这边请，这是您的桌，靠窗。预订七点。",
+        "男：好，谢谢。今晚菜单推荐什么？",
+        "女：今晚特色是烤三文鱼配沙拉，很受欢迎。",
+        "男：我要这个。我太太不吃鱼，来份鸡肉意面？",
+        "女：好，要喝点什么？",
+        "男：一瓶红酒，给她一杯白葡萄酒。",
+        "女：好，点单：烤三文鱼、鸡肉意面、红酒、白葡萄酒，对吗？",
+        "男：对，谢谢。",
+        "女：好，菜马上上，祝您用餐愉快。"
+      ],
+      "vocab": [
+        {
+          "term": "grilled",
+          "pos": "adj.",
+          "meaning": "烤的；炙烤的",
+          "note": "动词 grill。",
+          "example": "Grilled salmon.（烤三文鱼。）"
+        },
+        {
+          "term": "salmon",
+          "pos": "n.",
+          "meaning": "三文鱼；鲑鱼",
+          "note": "不可数。",
+          "example": "Grilled salmon.（烤三文鱼。）"
+        },
+        {
+          "term": "reservation",
+          "pos": "n.",
+          "meaning": "预订；预订位",
+          "note": "动词 reserve。",
+          "example": "A reservation for two.（两人预订。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Well, our special tonight is grilled salmon with a salad.",
+          "structure": "主系表；tonight 定语；with a salad 伴随。",
+          "translation": "今晚特色是烤三文鱼配沙拉。",
+          "note": "grilled 烤的；reservation 预订。"
         }
       ]
     }

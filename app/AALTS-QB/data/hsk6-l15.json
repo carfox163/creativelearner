@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "王总询问的是什么？",
           "options": [
+            "D. 客户投诉",
             "A. 项目预算",
             "B. 销售数据",
-            "C. 市场策略",
-            "D. 客户投诉"
+            "C. 市场策略"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话开头'M: 你好，王总，这是您要求的项目进展报告。'和'W: 嗯，辛苦了。这个季度销售数据怎么样？'可知，王总询问的是销售数据。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "客户满意度调查结果如何？",
           "options": [
-            "A. 60%的客户不满意",
-            "B. 70%的客户希望提供更多售后服务",
             "C. 80%的客户满意",
-            "D. 客户满意度调查未完成"
+            "D. 客户满意度调查未完成",
+            "A. 60%的客户不满意",
+            "B. 70%的客户希望提供更多售后服务"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话中'W: 嗯，市场策略要创新，可以参考一下竞争对手的做法。另外，客户满意度调查结果出来了，有70%的客户表示希望我们提供更多的售后服务。'可知，客户满意度调查结果是70%的客户希望提供更多售后服务。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "研发部门的新产品预计什么时候上市？",
           "options": [
-            "A. 本季度",
-            "B. 下季度",
             "C. 下下季度",
-            "D. 没有说明"
+            "D. 没有说明",
+            "B. 下季度",
+            "A. 本季度"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话中'M: 还有，研发部门的新产品已经进入测试阶段，预计下季度上市。'可知，研发部门的新产品预计下季度上市。",
           "score": 1
         },
@@ -63,14 +63,54 @@
           "type": "ldialog",
           "q": "王总对员工的建议是什么？",
           "options": [
-            "A. 减少工作量",
+            "D. 放假休息",
             "B. 提高客户满意度",
             "C. 有问题随时找她",
-            "D. 放假休息"
+            "A. 减少工作量"
           ],
           "ans": 2,
           "explain": "根据对话中'W: 很好，继续努力，有问题随时找我。'可知，王总对员工的建议是有问题随时找她。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Manager Wang, here is the project progress report you asked for.",
+        "W: Thanks for your effort. How are this quarter's sales figures?",
+        "M: Sales are up 15% over the same period last year, but our market share is still a bit low. We're working on a new marketing strategy.",
+        "W: The marketing strategy needs innovation; you can look at what competitors do. Also, the customer satisfaction survey is out: 70% of customers hope we offer more after-sales service.",
+        "M: Yes, we'll strengthen the after-sales team to improve the customer experience. Also, the R&D department's new product has entered the testing phase and is expected to launch next quarter.",
+        "W: Good, keep it up. Come to me anytime if there are issues.",
+        "M: OK, thank you, Manager Wang."
+      ],
+      "vocab": [
+        {
+          "term": "市场份额",
+          "pos": "名词短语",
+          "meaning": "产品在市场中所占的比例",
+          "note": "market share",
+          "example": "销售额增长但市场份额仍偏低。"
+        },
+        {
+          "term": "市场策略",
+          "pos": "名词短语",
+          "meaning": "开拓市场的经营策略",
+          "note": "marketing strategy",
+          "example": "新的市场策略需要不断创新。"
+        },
+        {
+          "term": "客户满意度",
+          "pos": "名词短语",
+          "meaning": "客户对服务的满意程度",
+          "note": "customer satisfaction",
+          "example": "调查显示客户希望更多售后服务。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "销售额比去年同期增长了15%，但市场份额还是有点低。",
+          "structure": "转折复句，“但”先肯定增长，再指出市场份额仍然偏低的不足。",
+          "translation": "Sales are up 15% over the same period last year, but our market share is still a bit low.",
+          "note": "“去年同期”译为 the same period last year；but 连接对比分句。"
         }
       ]
     }

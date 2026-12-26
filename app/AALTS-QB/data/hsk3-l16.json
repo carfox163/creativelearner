@@ -24,10 +24,10 @@
           "type": "ldialog",
           "q": "他们决定买什么水果？",
           "options": [
-            "苹果",
+            "葡萄",
             "梨子",
             "香蕉",
-            "葡萄"
+            "苹果"
           ],
           "ans": 1,
           "explain": "对话中提到 W 建议买梨子，M 也同意了。",
@@ -38,11 +38,11 @@
           "q": "为什么 M 想要减肥？",
           "options": [
             "不喜欢吃水果",
-            "医生建议",
             "朋友邀请",
-            "超市打折"
+            "超市打折",
+            "医生建议"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中 M 提到医生说多吃水果好，所以他在减肥。",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "ldialog",
           "q": "他们最后去了哪里？",
           "options": [
-            "水果区",
+            "饮料区",
             "蔬菜区",
             "零食区",
-            "饮料区"
+            "水果区"
           ],
           "ans": 1,
           "explain": "对话最后提到他们去蔬菜区。",
@@ -64,13 +64,56 @@
           "q": "W 建议买哪个水果？",
           "options": [
             "苹果",
-            "梨子",
+            "葡萄",
             "香蕉",
-            "葡萄"
+            "梨子"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中 W 建议买梨子，因为糖分不高。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Are you buying this apple? It looks fresh.",
+        "W: I think so, but that pear looks interesting too; I heard it's high in vitamins.",
+        "M: Really? I'm on a diet lately; the doctor says eating more fruit is good, but watch the sugar.",
+        "W: OK, let me check this label; this pear is not high in sugar, you can take this one.",
+        "M: OK, then let's buy one each.",
+        "W: Sure, do you need to buy anything else?",
+        "M: I still need some vegetables; help me see how the tomatoes are?",
+        "W: The tomatoes are good too, rich in vitamin C, very suitable for you.",
+        "M: OK, let's go to the vegetable section.",
+        "W: OK, let's go."
+      ],
+      "vocab": [
+        {
+          "term": "梨子",
+          "pos": "n.",
+          "meaning": "多汁的梨形水果。",
+          "note": "梨的果实。",
+          "example": "那个梨子也很有意思。"
+        },
+        {
+          "term": "维生素",
+          "pos": "n.",
+          "meaning": "维持健康所需的微量营养。",
+          "note": "营养要素。",
+          "example": "听说维生素含量很高。"
+        },
+        {
+          "term": "减肥",
+          "pos": "n.",
+          "meaning": "控制饮食、减轻体重。",
+          "note": "控制体重。",
+          "example": "我最近在减肥。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "西红柿也不错，富含维生素C，很适合你。",
+          "structure": "省略主语 I 的应答句；西红柿 为主语，也不错 为表语，富含维生素C、很适合你 为并列补充。",
+          "translation": "The tomatoes are good too, rich in vitamin C, very suitable for you.",
+          "note": "vitamin 指维生素；diet 指减肥。"
         }
       ]
     }

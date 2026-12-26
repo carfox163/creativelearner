@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "李经理安排了什么来帮助小王的团队？",
           "options": [
-            "安排张工进行数据分析培训",
+            "建议使用其他软件",
             "调整项目进度",
-            "增加人手",
-            "建议使用其他软件"
+            "安排张工进行数据分析培训",
+            "增加人手"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "李经理安排技术部的张工来指导小王团队的数据清洗和建模工作。",
           "score": 1
         },
@@ -37,11 +37,11 @@
           "q": "小王团队在项目进展中遇到了什么主要问题？",
           "options": [
             "沟通不畅",
-            "数据清洗和建模技术不足",
             "资源不足",
-            "客户要求过高"
+            "客户要求过高",
+            "数据清洗和建模技术不足"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "小王提到团队在数据清洗和建模环节的技术要求较高，同事不太熟练。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "李经理和小王沟通时，李经理的态度是怎样的？",
           "options": [
+            "漠不关心",
             "不耐烦",
-            "支持并愿意提供帮助",
             "指责",
-            "漠不关心"
+            "支持并愿意提供帮助"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "李经理表示理解问题，并提出安排技术部张工指导，显示支持态度。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "ldialog",
           "q": "小王对李经理的安排有何反应？",
           "options": [
+            "要求更多资源",
             "表示怀疑",
             "没有回应",
-            "表示感谢并承诺努力",
-            "要求更多资源"
+            "表示感谢并承诺努力"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "小王表示非常感谢李经理的安排，并承诺团队一定能按时完成任务。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiao Wang, how's the project going?",
+        "W: Hello, Manager Li, fairly well, but some problems. Our team needs more support on data analysis.",
+        "M: What exactly? Our department can help.",
+        "W: Mainly data cleaning and modeling, which demand high skill; a few of us aren't proficient.",
+        "M: I see. Next week I'll arrange Engineer Zhang from tech to guide you.",
+        "W: Great, thank you! Our team will finish on time.",
+        "M: No problem, keep it up! Come to me anytime for difficulties.",
+        "W: OK, thanks, Manager Li!"
+      ],
+      "vocab": [
+        {
+          "term": "数据分析",
+          "pos": "名词",
+          "meaning": "数据解读。",
+          "note": "数据分析。",
+          "example": "数据分析方面。"
+        },
+        {
+          "term": "数据清洗",
+          "pos": "名词",
+          "meaning": "数据整理。",
+          "note": "数据清洗。",
+          "example": "数据清洗和建模环节。"
+        },
+        {
+          "term": "建模",
+          "pos": "名词",
+          "meaning": "建立模型。",
+          "note": "建模。",
+          "example": "数据清洗和建模环节。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "主要是在数据清洗和建模环节，技术要求比较高，我们几个同事不太熟练。",
+          "structure": "问题：环节技术要求高、不熟。",
+          "translation": "Mainly cleaning and modeling are high-skill; we aren't proficient.",
+          "note": "建模=modeling。"
         }
       ]
     }

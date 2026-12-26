@@ -23,14 +23,49 @@
           "type": "sdialog",
           "q": "这件衣服多少钱？",
           "options": [
-            "200元",
             "160元",
-            "80元",
-            "50元"
+            "50元",
+            "200元",
+            "80元"
           ],
-          "ans": 1,
-          "explain": "中文解析：正确项依据对话中‘现在打八折，160元’；干扰项A是原价，B是折后价，C和D是错误的价格。",
+          "ans": 0,
+          "explain": "正确项依据对话中‘现在打八折，160元’；干扰项C是原价，A是折后价，D和B是错误的价格。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how much is this coat?",
+        "W: It's on sale; original price 200 yuan, now 20% off, 160 yuan."
+      ],
+      "vocab": [
+        {
+          "term": "打折",
+          "pos": "动词",
+          "meaning": "按折扣价收费。",
+          "note": "打折的；打八折。",
+          "example": "这件衣服是打折的。"
+        },
+        {
+          "term": "原价",
+          "pos": "名词",
+          "meaning": "打折前的原定价格。",
+          "note": "原价200元；原价。",
+          "example": "原价200元。"
+        },
+        {
+          "term": "八折",
+          "pos": "名词",
+          "meaning": "按原价八成收费。",
+          "note": "打八折；八折优惠。",
+          "example": "现在打八折。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这件衣服是打折的，原价200元，现在打八折，160元。",
+          "structure": "报价：打折，原价200，八折160。",
+          "translation": "On sale; original 200, now 20% off, 160.",
+          "note": "八折=20% off。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "两款手机的主要区别是什么？",
           "options": [
-            "价格不同",
-            "摄像头不同",
             "电池不同",
-            "屏幕不同"
+            "屏幕不同",
+            "价格不同",
+            "摄像头不同"
           ],
-          "ans": 1,
-          "explain": "中文解析：正确项依据对话中‘摄像头更好’和‘摄像头没有这款的好’；干扰项A和B是正确的，但题目问的是主要区别，C和D在对话中未提及。",
+          "ans": 3,
+          "explain": "正确项依据对话中‘摄像头更好’和‘摄像头没有这款的好’；干扰项C和D是正确的，但题目问的是主要区别，A和B在对话中未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What's the difference between this phone and that one?",
+        "W: This one has a better camera but costs more; that one is cheaper but its camera isn't as good."
+      ],
+      "vocab": [
+        {
+          "term": "摄像头",
+          "pos": "名词",
+          "meaning": "手机等拍摄影像的镜头。",
+          "note": "摄像头更好；手机摄像头。",
+          "example": "这款手机摄像头更好。"
+        },
+        {
+          "term": "区别",
+          "pos": "名词",
+          "meaning": "彼此差异之处。",
+          "note": "有什么区别；两款区别。",
+          "example": "有什么区别？"
+        },
+        {
+          "term": "便宜",
+          "pos": "形容词",
+          "meaning": "价钱低。",
+          "note": "更便宜；便宜一些。",
+          "example": "那款手机更便宜。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这款手机摄像头更好，但价格贵一些；那款手机更便宜，但摄像头没有这款的好。",
+          "structure": "比较：这款摄像头好但贵，那款便宜。",
+          "translation": "This has a better camera but costs more; that's cheaper with a weaker camera.",
+          "note": "便宜=cheap。"
         }
       ]
     },
@@ -67,14 +137,49 @@
           "type": "sdialog",
           "q": "顾客想做什么？",
           "options": [
-            "买裤子",
-            "退裤子",
             "租裤子",
-            "修裤子"
+            "买裤子",
+            "修裤子",
+            "退裤子"
           ],
-          "ans": 1,
-          "explain": "中文解析：正确项依据对话中‘能退换吗’；干扰项A是购买行为，C和D在对话中未提及，B是顾客的意图。",
+          "ans": 3,
+          "explain": "正确项依据对话中‘能退换吗’；干扰项B是购买行为，A和C在对话中未提及，D是顾客的意图。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, the pants I bought yesterday are a bit small; can I return or exchange them?",
+        "W: Sure, as long as it's within seven days of purchase, size issues can be returned or exchanged."
+      ],
+      "vocab": [
+        {
+          "term": "退换",
+          "pos": "动词",
+          "meaning": "退货或更换",
+          "note": "裤子不合身",
+          "example": "尺寸不合适都可以退换"
+        },
+        {
+          "term": "退换",
+          "pos": "动词",
+          "meaning": "退货或更换商品。",
+          "note": "退换货；尺寸不合适退换。",
+          "example": "尺寸不合适都可以退换。"
+        },
+        {
+          "term": "七天",
+          "pos": "名词",
+          "meaning": "购买后七日期限。",
+          "note": "七天内；七天期限。",
+          "example": "购买后七天内。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "当然可以，只要在购买后七天内，尺寸不合适都可以退换。",
+          "structure": "规则：七天内尺寸问题可退换。",
+          "translation": "Yes, within seven days size issues can be returned or exchanged.",
+          "note": "退换=return or exchange。"
         }
       ]
     }

@@ -25,12 +25,12 @@
           "type": "match",
           "q": "这位女士退休后的主要计划是去哪里旅行？",
           "options": [
-            "去东南亚看海岛",
-            "去欧洲看历史遗迹",
+            "去南美看动物",
             "去北欧看极光",
-            "去南美看动物"
+            "去欧洲看历史遗迹",
+            "去东南亚看海岛"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，女士提到她打算去欧洲旅行，看看那些著名的历史遗迹。",
           "score": 1
         },
@@ -38,10 +38,10 @@
           "type": "match",
           "q": "这位女士最可能选择去哪个国家旅行？",
           "options": [
-            "德国",
-            "法国",
             "日本",
-            "澳大利亚"
+            "法国",
+            "澳大利亚",
+            "德国"
           ],
           "ans": 1,
           "explain": "女士明确表示她喜欢法国的浪漫和意大利的艺术，因此最可能选择法国。",
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "他们讨论了旅行的哪些方面？",
           "options": [
+            "朋友的兴趣爱好",
             "旅行预算和时间安排",
             "工作计划和退休时间",
-            "孩子的教育和职业",
-            "朋友的兴趣爱好"
+            "孩子的教育和职业"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到了预算、机票和住宿的安排，属于旅行预算和时间安排。",
           "score": 1
         },
@@ -64,14 +64,56 @@
           "type": "match",
           "q": "男士的退休计划是什么？",
           "options": [
+            "正在准备辞职去创业",
             "已经退休，准备去欧洲旅行",
             "还没退休，计划两年后退休去旅行",
-            "正在准备辞职去创业",
             "打算继续工作，不打算退休"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男士提到他还没退休，再等两年吧，因此他的退休计划是两年后退休去旅行。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Any plans after retirement?",
+        "W: I plan to travel Europe and see the famous historical relics.",
+        "M: Great! Which country do you find most interesting?",
+        "W: I like France's romance and Italy's art, but the budget is limited, so I may choose one first.",
+        "M: Oh, how will you arrange transport and accommodation?",
+        "W: I'll find cheap flights and a youth hostel to experience as much as possible.",
+        "M: Sounds great, remember to share lots of photos!",
+        "W: I will! Have you retired yet?",
+        "M: Not yet, wait another two years."
+      ],
+      "vocab": [
+        {
+          "term": "历史遗迹",
+          "pos": "名词",
+          "meaning": "历史古迹",
+          "note": "历史古迹",
+          "example": "She wants to see famous European relics."
+        },
+        {
+          "term": "预算",
+          "pos": "名词",
+          "meaning": "旅行开支预算",
+          "note": "旅行开支预算",
+          "example": "The budget is limited, so one country first."
+        },
+        {
+          "term": "青旅",
+          "pos": "名词",
+          "meaning": "廉价青年旅舍",
+          "note": "廉价青年旅舍",
+          "example": "She stays in a cheap youth hostel."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我喜欢法国的浪漫和意大利的艺术，但是预算有限，可能先选一个。",
+          "structure": "转折复句，「但是」先列喜好，再据预算有限推出先选一国。",
+          "translation": "I like France's romance and Italy's art, but the budget is limited, so I may choose one first.",
+          "note": "「有限」即数额受限。"
         }
       ]
     }

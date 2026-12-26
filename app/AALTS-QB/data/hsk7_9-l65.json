@@ -24,10 +24,10 @@
           "type": "match",
           "q": "顾客感到疲劳的主要原因是什么？",
           "options": [
-            "工作压力大",
             "睡眠不足",
+            "缺乏运动",
             "饮食不均衡",
-            "缺乏运动"
+            "工作压力大"
           ],
           "ans": 2,
           "explain": "顾客提到工作压力大，睡眠不足，但主要原因是饮食不均衡，很少吃水果和蔬菜。",
@@ -37,8 +37,8 @@
           "type": "match",
           "q": "营养师建议顾客每天至少吃几种颜色的蔬菜水果？",
           "options": [
-            "三种",
             "四种",
+            "三种",
             "五种",
             "六种"
           ],
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "超级食物中富含什么？",
           "options": [
-            "蛋白质",
             "Omega-3脂肪酸",
-            "碳水化合物",
-            "维生素和矿物质"
+            "蛋白质",
+            "维生素和矿物质",
+            "碳水化合物"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "营养师提到超级食物富含Omega-3脂肪酸，可以改善睡眠和心脏健康。",
           "score": 1
         },
@@ -71,6 +71,51 @@
           "ans": 1,
           "explain": "顾客提到听说过超级食物，但对奇亚籽不太了解。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you often feel tired lately?",
+        "W: Yes, work pressure has been high and I'm not sleeping well.",
+        "M: Is your diet balanced? Eat more vegetables, fruit and protein.",
+        "W: I often eat fast food and rarely eat fruit or vegetables.",
+        "M: I suggest at least five-color vegetables and fruit every day, drink more water, and cut down on greasy food.",
+        "W: OK, I'll try to adjust my diet.",
+        "M: Do you know what superfoods are?",
+        "W: Superfoods? I've heard of them but don't know much.",
+        "M: Superfoods are rich in antioxidants and vitamins, such as blueberries, spinach and chia seeds.",
+        "W: What are chia seeds? I've never eaten them.",
+        "M: Chia seeds are rich in Omega-3 fatty acids, which can improve sleep and heart health.",
+        "W: Really? Then I'll try adding them to my daily diet."
+      ],
+      "vocab": [
+        {
+          "term": "疲劳",
+          "pos": "名词",
+          "meaning": "身体疲惫乏力的状态。",
+          "note": "经常感到疲劳；缓解疲劳。",
+          "example": "你最近经常感到疲劳吗？"
+        },
+        {
+          "term": "超级食物",
+          "pos": "名词",
+          "meaning": "营养密度高、有益健康的食物。",
+          "note": "超级食物富含抗氧化剂。",
+          "example": "你知道什么是超级食物吗？"
+        },
+        {
+          "term": "抗氧化剂",
+          "pos": "名词",
+          "meaning": "抑制氧化、保护细胞的物质。",
+          "note": "富含抗氧化剂和维生素。",
+          "example": "超级食物富含抗氧化剂和维生素。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "奇亚籽富含Omega-3脂肪酸，可以改善睡眠和心脏健康。",
+          "structure": "说明：奇亚籽富含Omega-3，有益睡眠与心脏。",
+          "translation": "Chia seeds are rich in Omega-3 fatty acids, which improve sleep and heart health.",
+          "note": "Omega-3 脂肪酸=Omega-3 fatty acids。"
         }
       ]
     }

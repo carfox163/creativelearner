@@ -25,53 +25,91 @@
           "type": "match",
           "q": "小王周六上午去哪里？",
           "options": [
+            "社区花园",
             "市图书馆",
-            "体育馆",
             "美术馆",
-            "社区花园"
+            "体育馆"
           ],
-          "ans": 0,
-          "explain": "A 正确：短文说小王周六上午去市图书馆准备期中考试。其余三项分别是小李、小张、小赵的去处。",
+          "ans": 1,
+          "explain": "B 正确：短文说小王周六上午去市图书馆准备期中考试。其余三项分别是小李、小张、小赵的去处。",
           "score": 1
         },
         {
           "type": "match",
           "q": "哪位同学周末去体育馆上羽毛球课？",
           "options": [
-            "小王",
             "小李",
             "小张",
+            "小王",
             "小赵"
           ],
-          "ans": 1,
-          "explain": "B 正确：小李在体育馆报了羽毛球班，下午两点到五点上课。",
+          "ans": 0,
+          "explain": "A 正确：小李在体育馆报了羽毛球班，下午两点到五点上课。",
           "score": 1
         },
         {
           "type": "match",
           "q": "小张这个周末打算做什么？",
           "options": [
-            "准备期中考试",
-            "上羽毛球课",
             "看摄影展",
+            "上羽毛球课",
+            "准备期中考试",
             "种蔬菜"
           ],
-          "ans": 2,
-          "explain": "C 正确：小张去美术馆，那里周末有摄影展开幕。A 是小王、B 是小李、D 是小赵。",
+          "ans": 0,
+          "explain": "A 正确：小张去美术馆，那里周末有摄影展开幕。C 是小王、B 是小李、D 是小赵。",
           "score": 1
         },
         {
           "type": "match",
           "q": "小赵在社区花园做什么？",
           "options": [
-            "准备考试",
             "参加展览",
-            "上体育课",
-            "做志愿者带孩子种菜"
+            "准备考试",
+            "做志愿者带孩子种菜",
+            "上体育课"
           ],
-          "ans": 3,
-          "explain": "D 正确：短文说小赵到社区花园做志愿者，带孩子们种冬天的蔬菜。",
+          "ans": 2,
+          "explain": "C 正确：短文说小赵到社区花园做志愿者，带孩子们种冬天的蔬菜。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Male: Now let's hear how four classmates in our class plan this weekend.",
+        "Xiao Wang goes to the city library Saturday morning to prepare for next week's midterm.",
+        "Xiao Li signed up for a badminton class at the gym, attending two to five in the afternoon.",
+        "Xiao Zhang plans to visit the art gallery, where a photography exhibition opens this weekend.",
+        "Xiao Zhao volunteers at the community garden, growing winter vegetables with the children."
+      ],
+      "vocab": [
+        {
+          "term": "期中考试",
+          "pos": "名词",
+          "meaning": "学期中段举行的考试",
+          "note": "学期中段考试",
+          "example": "Xiao Wang prepares for the midterm exam."
+        },
+        {
+          "term": "羽毛球班",
+          "pos": "名词",
+          "meaning": "羽毛球培训课程",
+          "note": "羽毛球培训课",
+          "example": "Xiao Li attends a badminton class."
+        },
+        {
+          "term": "志愿者",
+          "pos": "名词",
+          "meaning": "公益服务人员",
+          "note": "公益服务人员",
+          "example": "Xiao Zhao volunteers at the community garden."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "小赵到社区花园做志愿者，带孩子们一起种冬天的蔬菜。",
+          "structure": "承接复句，先述小赵志愿服务地点，再述陪同孩子们种冬季蔬菜。",
+          "translation": "Xiao Zhao volunteers at the community garden, growing winter vegetables with the children.",
+          "note": "「社区花园」即社区公共园地。"
         }
       ]
     }

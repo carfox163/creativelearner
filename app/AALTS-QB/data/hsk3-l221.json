@@ -26,12 +26,12 @@
           "type": "match",
           "q": "这位女士去了哪些地方？",
           "options": [
-            "故宫和长城",
-            "长城和天安门广场",
+            "故宫、长城和天安门广场",
             "故宫和天安门广场",
-            "故宫、长城和天安门广场"
+            "长城和天安门广场",
+            "故宫和长城"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "原文提到她去了故宫、长城和天安门广场。",
           "score": 1
         },
@@ -39,12 +39,12 @@
           "type": "match",
           "q": "这位女士最喜欢哪里？",
           "options": [
+            "颐和园",
             "故宫",
             "长城",
-            "天安门广场",
-            "颐和园"
+            "天安门广场"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "原文提到她最喜欢长城。",
           "score": 1
         },
@@ -53,9 +53,9 @@
           "q": "这位女士在北京吃得怎么样？",
           "options": [
             "不好吃",
-            "一般",
+            "很贵",
             "长得很好吃",
-            "很贵"
+            "一般"
           ],
           "ans": 2,
           "explain": "原文提到北京的长得很好吃。",
@@ -65,14 +65,57 @@
           "type": "match",
           "q": "这位女士下次还想去北京吗？",
           "options": [
-            "不想去",
+            "不知道",
             "不确定",
-            "当然，我很喜欢北京",
-            "不知道"
+            "不想去",
+            "当然，我很喜欢北京"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "原文提到她下次还想去北京。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Did you travel to Beijing?",
+        "W: Yes, I went last summer.",
+        "M: Which places did you visit?",
+        "W: I went to the Forbidden City, the Great Wall and Tiananmen Square.",
+        "M: Where do you like most?",
+        "W: I like the Great Wall most, because it's spectacular.",
+        "M: How was the food in Beijing?",
+        "W: The food was delicious, especially roast duck.",
+        "M: Do you want to go to Beijing again?",
+        "W: Of course, I like Beijing very much."
+      ],
+      "vocab": [
+        {
+          "term": "故宫",
+          "pos": "n.",
+          "meaning": "北京明清皇家宫殿博物院。",
+          "note": "皇家宫殿。",
+          "example": "我去了故宫、长城和天安门广场。"
+        },
+        {
+          "term": "长城",
+          "pos": "n.",
+          "meaning": "古代修筑的防御城墙。",
+          "note": "长城名胜。",
+          "example": "我最喜欢长城。"
+        },
+        {
+          "term": "壮观",
+          "pos": "adj.",
+          "meaning": "雄伟壮丽。",
+          "note": "气势宏大。",
+          "example": "因为长城很壮观。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我最喜欢长城，因为长城很壮观。",
+          "structure": "省略主语 I 的应答句；我 为主语，最喜欢长城 为谓语，因为长城很壮观 为原因从句。",
+          "translation": "I like the Great Wall most, because it's spectacular.",
+          "note": "Great Wall 指长城；spectacular 指壮观。"
         }
       ]
     }

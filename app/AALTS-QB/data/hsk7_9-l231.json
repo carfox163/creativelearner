@@ -25,14 +25,50 @@
           "type": "sdialog",
           "q": "关于房租押金，女士最初的想法是什么？",
           "options": [
-            "A. 希望免除押金。",
-            "B. 希望增加押金。",
             "C. 希望押金少一些。",
+            "B. 希望增加押金。",
+            "A. 希望免除押金。",
             "D. 希望押金分期支付。"
           ],
-          "ans": 0,
-          "explain": "中文解析：女士提到‘押两份租金，这个可以商量吗？’，表明她希望押金少一些。A项‘免除’过于绝对；B项‘增加’与原文相反；D项‘分期支付’未提及。",
+          "ans": 2,
+          "explain": "女士提到‘押两份租金，这个可以商量吗？’，表明她希望押金少一些。C项‘免除’过于绝对；B项‘增加’与原文相反；D项‘分期支付’未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, does this apartment suit you?",
+        "W: Yes, I'm quite interested. But you require two months' rent as deposit; can this be negotiated?",
+        "M: Two months' deposit protects the property; it's standard practice. But if you can provide better guarantees, such as two income statements, I can consider it."
+      ],
+      "vocab": [
+        {
+          "term": "两份租金",
+          "pos": "名词",
+          "meaning": "两个月房租作抵押",
+          "note": "公寓押金",
+          "example": "你们要求押两份租金"
+        },
+        {
+          "term": "租金",
+          "pos": "名词",
+          "meaning": "租用房屋应付费用。",
+          "note": "月租金；支付租金。",
+          "example": "押两份租金作为保证。"
+        },
+        {
+          "term": "担保",
+          "pos": "名词",
+          "meaning": "为履约提供的保证凭证。",
+          "note": "提供担保；收入证明担保。",
+          "example": "如果你能提供更好的担保。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "押两份租金是为了保证房屋安全，这是惯例。不过，如果你能提供更好的担保，比如两份收入证明，我可以考虑。",
+          "structure": "先说明押金用途与惯例，再以“不过”转折给出可协商的条件。",
+          "translation": "Two months' deposit protects the property; it's standard practice. But if you can provide better guarantees, such as two income statements, I can consider it.",
+          "note": "“押金”用 deposit；if 引导条件状语；such as 举例收入证明。"
         }
       ]
     },
@@ -47,14 +83,50 @@
           "type": "sdialog",
           "q": "这套房子销售时是否包含家具？",
           "options": [
-            "A. 包含全套家具。",
             "B. 不包含任何家具。",
             "C. 可以选择是否包含家具。",
+            "A. 包含全套家具。",
             "D. 只包含部分家具。"
           ],
-          "ans": 1,
-          "explain": "中文解析：女士明确提到‘不包括，这是一个空房子’，所以B项正确。A项与原文相反；C项‘可以选择’未提及；D项‘部分家具’未提及。",
+          "ans": 0,
+          "explain": "女士明确提到‘不包括，这是一个空房子’，所以A项正确。C项与原文相反；B项‘可以选择’未提及；D项‘部分家具’未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: This house looks nice, but does the furniture come included?",
+        "W: Not included; it's an empty house. But you can choose our full furniture set; the fee is included in the rent. Do you prefer modern or traditional style?",
+        "M: I like modern style, and the price is acceptable."
+      ],
+      "vocab": [
+        {
+          "term": "家具",
+          "pos": "名词",
+          "meaning": "室内陈设器具。",
+          "note": "全套家具；家具是否包含。",
+          "example": "家具都包括在内吗？"
+        },
+        {
+          "term": "空房子",
+          "pos": "名词",
+          "meaning": "没有家具的房屋。",
+          "note": "空房子；空房。",
+          "example": "这只是一个空房子。"
+        },
+        {
+          "term": "风格",
+          "pos": "名词",
+          "meaning": "款式式样的取向。",
+          "note": "现代风格；传统风格。",
+          "example": "喜欢现代风格还是传统风格？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "不包括，这只是一个空房子。不过，你可以选择我们提供的全套家具，费用会包含在租金里。你看是喜欢现代风格还是传统风格？",
+          "structure": "先说明不含家具，转折给出可选全套家具及计费方式，再询问风格偏好。",
+          "translation": "Not included; it's an empty house. But you can choose our full furniture set; the fee is included in the rent. Do you prefer modern or traditional style?",
+          "note": "“家具”用 furniture；but 转折；prefer A or B 表选择偏好。"
         }
       ]
     },
@@ -69,14 +141,50 @@
           "type": "sdialog",
           "q": "男士计划租多久？",
           "options": [
-            "A. 一个月。",
+            "D. 两个月。",
             "B. 三个季度。",
             "C. 一年。",
-            "D. 两个月。"
+            "A. 一个月。"
           ],
           "ans": 2,
-          "explain": "中文解析：男士明确提到‘计划租这个房子一年’，所以C项正确。A、B、D项与原文不符。",
+          "explain": "男士明确提到‘计划租这个房子一年’，所以C项正确。D、B、A项与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: I plan to rent this house for a year; is that OK?",
+        "W: Of course, but we need to sign a formal contract and pay the next quarter's rent one month in advance. When can you move in?",
+        "M: I'll move in early next month, so the next quarter's rent can be paid in advance."
+      ],
+      "vocab": [
+        {
+          "term": "合同",
+          "pos": "名词",
+          "meaning": "约定权利义务的正式文书。",
+          "note": "签订合同；正式合同。",
+          "example": "我们需要签订正式合同。"
+        },
+        {
+          "term": "季度",
+          "pos": "名词",
+          "meaning": "三个月为一个时段。",
+          "note": "下一季度；季度租金。",
+          "example": "提前一个月支付下一季度的租金。"
+        },
+        {
+          "term": "搬进来",
+          "pos": "动词",
+          "meaning": "入住房屋。",
+          "note": "搬进来；入住时间。",
+          "example": "你什么时候能搬进来？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "当然可以，不过我们需要签订正式合同，并且提前一个月支付下一季度的租金。你什么时候能搬进来？",
+          "structure": "先应允租期，转折说明签约与预付租金要求，再询问入住时间。",
+          "translation": "Of course, but we need to sign a formal contract and pay the next quarter's rent one month in advance. When can you move in?",
+          "note": "“合同”用 contract；in advance 表提前；and 并列签约与预付两项。"
         }
       ]
     }

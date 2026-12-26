@@ -50,12 +50,12 @@
           "type": "match",
           "q": "张教授计划在西藏待多久？",
           "options": [
-            "一周",
-            "两周",
             "一个月",
-            "两个月"
+            "两周",
+            "两个月",
+            "一周"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据短文，张教授计划在西藏待一个月。",
           "score": 1
         },
@@ -63,12 +63,12 @@
           "type": "match",
           "q": "李明去年去了哪里旅行？",
           "options": [
-            "新疆",
-            "西藏",
+            "四川",
             "云南",
-            "四川"
+            "新疆",
+            "西藏"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据短文，李明去年去了西藏旅行。",
           "score": 1
         },
@@ -76,14 +76,58 @@
           "type": "match",
           "q": "张教授去西藏的主要目的是什么？",
           "options": [
+            "学习",
             "看望朋友",
-            "挑战自己",
             "购物",
-            "学习"
+            "挑战自己"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据短文，张教授去西藏是为了挑战自己，并且想去体验高原的生活。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What is your first travel destination after retirement?",
+        "W: I plan to go to Tibet; the scenery there is beautiful.",
+        "M: Why Tibet?",
+        "W: Because I want to challenge myself, and Tibet has been a place I have long wanted to visit.",
+        "M: Will you go hiking?",
+        "W: Probably not. I would rather take the train and slowly enjoy the scenery along the way.",
+        "M: How long do you plan to stay there?",
+        "W: About a month. I want to take a good breath of the highland air.",
+        "W: My friend Li Ming went to Tibet last year; he said the sunrise there is breathtaking.",
+        "M: Really? That's great. I'm looking forward to it too.",
+        "Summary: After retiring, Professor Zhang decided to travel and chose Tibet as his first destination. He loves the natural scenery and unique culture there. He planned to hike, but his friend advised him to take the train so he could enjoy the scenery slowly along the way. He intends to stay in Tibet for a month to experience highland life. His friend Li Ming went to Tibet last year and told him the sunrise there was very beautiful and left a deep impression on him."
+      ],
+      "vocab": [
+        {
+          "term": "西藏",
+          "pos": "名词",
+          "meaning": "中国西南自治区，以高原风光和独特文化著称。",
+          "note": "去西藏；西藏的日出。",
+          "example": "我打算去西藏，那里的风景很美。"
+        },
+        {
+          "term": "徒步",
+          "pos": "动词",
+          "meaning": "步行走远路，不借助车辆。",
+          "note": "徒步旅行；徒步进山。",
+          "example": "他计划徒步旅行。"
+        },
+        {
+          "term": "高原",
+          "pos": "名词",
+          "meaning": "海拔较高、地面广阔的高地。",
+          "note": "高原空气；高原生活。",
+          "example": "我想好好感受一下高原的空气。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "张教授的朋友李明去年去了西藏，他告诉张教授那里的日出非常美丽，让他印象深刻。",
+          "structure": "叙述：朋友去年赴藏，日出美景印象深刻。",
+          "translation": "His friend Li Ming went to Tibet last year and told him the sunrise there was very beautiful and left a deep impression.",
+          "note": "印象深刻=leave a deep impression。"
         }
       ]
     }

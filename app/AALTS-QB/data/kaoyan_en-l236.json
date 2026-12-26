@@ -25,12 +25,12 @@
           "type": "single",
           "q": "What is the main problem with the customer's smartphone?",
           "options": [
-            "The battery is dead",
-            "The screen is cracked",
             "The phone is lost",
-            "The phone is too old"
+            "The battery is dead",
+            "The phone is too old",
+            "The screen is cracked"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，顾客提到手机屏幕碎了，无法开机。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "single",
           "q": "How much might the customer pay for the repair?",
           "options": [
-            "$20",
             "$50",
-            "$100",
-            "$200"
+            "$200",
+            "$20",
+            "$100"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，维修费用大约是50美元。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "single",
           "q": "How long will it take to repair the phone?",
           "options": [
-            "1 hour",
             "2 hours",
-            "4 hours",
-            "1 day"
+            "1 hour",
+            "1 day",
+            "4 hours"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，维修通常需要2小时。",
           "score": 1
         },
@@ -65,13 +65,56 @@
           "q": "What will the repair shop do if the problem is more complex?",
           "options": [
             "Charge extra",
+            "Ask the customer",
             "Give up",
-            "Ignore it",
-            "Ask the customer"
+            "Ignore it"
           ],
           "ans": 0,
           "explain": "根据对话内容，如果问题更复杂，维修店会告知顾客。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，请问 John 在吗？",
+        "W：我就是。有什么可以帮您？",
+        "M：是这样，我的智能手机需要点帮助。屏幕裂了，开不了机。",
+        "W：我明白了。您试过关机再开机吗？",
+        "M：试过了，没用。能修吗？",
+        "W：当然能修。请带过来，我们看一下。费用大约 50 美元，视损坏情况而定。",
+        "M：好，我马上过去。维修大概要多久？",
+        "W：通常约 2 小时。如果需要更多工序，我们会告知您。",
+        "M：好的，谢谢。",
+        "W：不客气，回头见。"
+      ],
+      "vocab": [
+        {
+          "term": "cracked",
+          "pos": "adj.",
+          "meaning": "碎裂的；破裂的",
+          "note": "动词 crack 过去分词作定语。",
+          "example": "The screen is cracked.（屏幕裂了。）"
+        },
+        {
+          "term": "assistance",
+          "pos": "n.",
+          "meaning": "协助；帮助",
+          "note": "动词 assist，不可数，近义 help。",
+          "example": "I need assistance with my phone.（我的手机需要帮助。）"
+        },
+        {
+          "term": "estimated",
+          "pos": "adj.",
+          "meaning": "预估的；估计的",
+          "note": "动词 estimate 过去分词作定语。",
+          "example": "An estimated repair time is two hours.（预计维修时间两小时。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "If it needs more work, we'll let you know.",
+          "structure": "if 条件状语从句；主句 we'll let you know 为将来时。",
+          "translation": "如果需要更多工序，我们会告知您。",
+          "note": "let sb. know 告知某人；work 此处指工序。"
         }
       ]
     }

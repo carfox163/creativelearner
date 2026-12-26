@@ -22,56 +22,93 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "根据对话，王阿姨一开始有什么习惯？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "总是主动分类垃圾",
+            "从来不扔垃圾",
+            "一开始把厨余垃圾和其他垃圾混在一起",
+            "喜欢把垃圾带回家"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "王阿姨一开始把厨余垃圾和其他垃圾混在一起。",
-          "score": 1
+          "type": "ldialog",
+          "q": "王阿姨一开始在垃圾分类上有什么习惯？"
         },
         {
-          "type": "ldialog",
-          "q": "政府用什么方法鼓励居民回收垃圾？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "分类垃圾直接发奖金",
+            "减免交通费",
+            "回收可利用垃圾可换积分，积分抵物业费",
+            "每月奖励购物卡"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "政府用积分抵物业费的方法鼓励居民回收可利用垃圾。",
-          "score": 1
+          "type": "ldialog",
+          "q": "政府用什么办法鼓励居民回收垃圾？"
         },
         {
-          "type": "ldialog",
-          "q": "对话中提到的植树活动有什么意义？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "减少垃圾产量",
+            "可以美化校园",
+            "有助于改善城市空气质量",
+            "能增加社区收入"
           ],
           "ans": 2,
           "explain": "植树活动有助于改善城市空气质量。",
-          "score": 1
+          "type": "ldialog",
+          "q": "植树活动对城市有什么帮助？"
         },
         {
-          "type": "ldialog",
-          "q": "对话中男士对垃圾分类政策的态度是什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "认为政策有效，但希望监管更严格",
+            "觉得政策毫无用处",
+            "认为监管已经足够",
+            "完全反对这项政策"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "男士认为政策有效但需要更严格的监管。",
-          "score": 1
+          "type": "ldialog",
+          "q": "男士对垃圾分类政策持什么态度？"
+        }
+      ],
+      "translation": [
+        "M: Do you think our city's recent garbage-sorting policy works?",
+        "W: I think it's fairly effective, though people were unused to it at first. Now the neighborhood has four bins, and many sort waste on their own.",
+        "M: Yes, my neighbor Auntie Wang used to mix kitchen and other waste; after a community training, she now sorts more carefully than I do.",
+        "W: Right, the government also offers subsidies; recyclables earn points that offset property fees. I think this raises motivation.",
+        "M: Hmm, but I still sometimes see people dump all waste into one bin; I hope supervision grows stricter.",
+        "W: True, only when everyone helps maintain it can the policy truly work. Have you joined any environmental activity lately?",
+        "M: Last month I joined the community's tree-planting event; tiring but meaningful. We planted ten saplings, hoping they'll grow to improve the city's air quality.",
+        "W: Great! Environmental protection needs everyone's participation; you did well."
+      ],
+      "vocab": [
+        {
+          "term": "厨余垃圾",
+          "pos": "名词",
+          "meaning": "餐厨废弃食物。",
+          "note": "厨余垃圾。",
+          "example": "厨余垃圾和其他垃圾混在一起。"
+        },
+        {
+          "term": "积分",
+          "pos": "名词",
+          "meaning": "奖励累计分数。",
+          "note": "换积分。",
+          "example": "回收可利用垃圾能换积分。"
+        },
+        {
+          "term": "监管",
+          "pos": "名词",
+          "meaning": "监督管理。",
+          "note": "监管更严格。",
+          "example": "希望以后监管能更严格一点。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "太棒了！环保需要每个人的参与，你做得很好。",
+          "structure": "肯定：环保需人人参与，做得好。",
+          "translation": "Protection needs everyone; you did well.",
+          "note": "厨余垃圾=kitchen waste。"
         }
       ]
     }

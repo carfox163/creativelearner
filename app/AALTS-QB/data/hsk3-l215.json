@@ -25,39 +25,39 @@
           "type": "ldialog",
           "q": "小王想租什么样的房子？",
           "options": [
-            "A. 一室两厅，租金2000元一个月",
-            "B. 一室一厅，面积50平米，租金1500元一个月",
             "C. 两室一厅，租金1800元一个月",
-            "D. 一室一厅，租金1200元一个月"
+            "A. 一室两厅，租金2000元一个月",
+            "D. 一室一厅，租金1200元一个月",
+            "B. 一室一厅，面积50平米，租金1500元一个月"
           ],
-          "ans": 1,
-          "explain": "小王想要一个面积大一点，最好是一室一厅的房子，所以答案是B。",
+          "ans": 3,
+          "explain": "小王想要一个面积大一点，最好是一室一厅的房子，所以答案是D。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "这个房子离市中心有多远？",
           "options": [
-            "A. 20分钟车程",
             "B. 10分钟车程",
             "C. 30分钟车程",
+            "A. 20分钟车程",
             "D. 5分钟车程"
           ],
-          "ans": 1,
-          "explain": "小王问这个房子离市中心方便不方便，工作人员回答说离市中心有10分钟车程，所以答案是B。",
+          "ans": 0,
+          "explain": "小王问这个房子离市中心方便不方便，工作人员回答说离市中心有10分钟车程，所以答案是A。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "小王什么时候可以搬进来？",
           "options": [
+            "C. 两周后",
             "A. 下个月",
             "B. 现在就可以",
-            "C. 两周后",
             "D. 三个月后"
           ],
-          "ans": 1,
-          "explain": "工作人员说小王可以随时搬进来，所以答案是B。",
+          "ans": 2,
+          "explain": "工作人员说小王可以随时搬进来，所以答案是C。",
           "score": 1
         },
         {
@@ -65,13 +65,56 @@
           "q": "小王准备交多少租金？",
           "options": [
             "A. 1500元",
-            "B. 3000元",
             "C. 1200元",
+            "B. 3000元",
             "D. 1800元"
           ],
           "ans": 0,
           "explain": "小王说他就先交一个月的租金，所以答案是1500元。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, is this place for rent?",
+        "W: Yes, we have a few rooms to rent; what are your requirements?",
+        "M: I want a bigger place, preferably one-bedroom, and quiet; I'm busy with work and want to rest early at night.",
+        "W: OK, let me show you our small flats; this room is 50 square meters, one-bedroom, good lighting, rent 1500 yuan a month.",
+        "M: This flat looks good, but it's a bit far from the city center; I commute every day, I don't know if it's convenient.",
+        "W: This flat is a 10-minute drive from the city center, but there's a bus stop nearby; you can take the bus to work, also convenient.",
+        "M: OK, then I'll rent this flat. When can I move in?",
+        "W: You can move in anytime; this flat is empty now.",
+        "M: Great, then I'll pay one month's rent first, thank you!",
+        "W: You're welcome, welcome as our tenant!"
+      ],
+      "vocab": [
+        {
+          "term": "租客",
+          "pos": "n.",
+          "meaning": "租房居住的人。",
+          "note": "承租人。",
+          "example": "欢迎你成为我们的租客！"
+        },
+        {
+          "term": "招租",
+          "pos": "v.",
+          "meaning": "房屋对外出租",
+          "note": "询问房源是否出租",
+          "example": "请问这里招租吗"
+        },
+        {
+          "term": "采光",
+          "pos": "n.",
+          "meaning": "房间自然采光的条件。",
+          "note": "光线条件。",
+          "example": "这个房间有50平米，采光也很好。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这个房子离市中心有10分钟车程，但是附近有公交车站，你可以坐公交车去上班，也很方便。",
+          "structure": "这个房子 为主语，离市中心有10分钟车程 为谓语；但是附近有公交车站 为补充，你 为主语，可以坐公交车去上班、也很方便 为谓语。",
+          "translation": "This flat is a 10-minute drive from the city center, but there's a bus stop nearby; you can take the bus to work, also convenient.",
+          "note": "tenant 指租客；commute 指通勤。"
         }
       ]
     }

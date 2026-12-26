@@ -17,22 +17,57 @@
     {
       "type": "sdialog",
       "title": "值机问题",
-      "text": "M: 您好，请问您要办理哪个航班的价值？\nW: 我要办理飞往北京的CA1234航班。",
+      "text": "M: 您好，请问您要办理哪个航班的值机？\nW: 我要办理飞往北京的CA1234航班。",
       "words": [],
       "answers": [],
       "quiz": [
         {
           "type": "sdialog",
-          "q": "这位女士要办理哪个航班的价值？",
+          "q": "这位女士要办理哪个航班的值机？",
           "options": [
             "CA1234",
-            "CA2341",
             "MU5678",
+            "CA2341",
             "CZ3456"
           ],
           "ans": 0,
-          "explain": "中文解析：根据对话原文，女士回答要办理飞往北京的CA1234航班，故A项正确。B、C、D项为干扰项，与原文不符。",
+          "explain": "根据对话原文，女士回答要办理飞往北京的CA1234航班，故A项正确。C、B、D项为干扰项，与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, which flight will you check in for?",
+        "W: Flight CA1234 to Beijing."
+      ],
+      "vocab": [
+        {
+          "term": "值机",
+          "pos": "动词",
+          "meaning": "办理登机。",
+          "note": "办理哪个航班。",
+          "example": "办理值机。"
+        },
+        {
+          "term": "航班",
+          "pos": "名词",
+          "meaning": "飞机的飞行班次",
+          "note": "值机办理",
+          "example": "办理飞往北京的航班"
+        },
+        {
+          "term": "航班",
+          "pos": "名词",
+          "meaning": "飞行班次。",
+          "note": "航班。",
+          "example": "飞往北京的航班。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我要办理飞往北京的CA1234航班。",
+          "structure": "信息：值机 CA1234 飞北京。",
+          "translation": "Check in for flight CA1234 to Beijing.",
+          "note": "值机=check in。"
         }
       ]
     },
@@ -47,14 +82,49 @@
           "type": "sdialog",
           "q": "这位女士的行李情况如何？",
           "options": [
-            "超重且件数多",
             "未超重但件数多",
-            "未超重且件数少",
-            "超重且件数少"
+            "超重且件数多",
+            "超重且件数少",
+            "未超重且件数少"
           ],
-          "ans": 2,
-          "explain": "中文解析：根据对话原文，女士只有一件手提行李且没有超重，故C项正确。A、B、D项与原文不符。",
+          "ans": 3,
+          "explain": "根据对话原文，女士只有一件手提行李且没有超重，故D项正确。B、A、C项与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How many pieces of luggage? Overweight?",
+        "W: Only one carry-on, not overweight, but this bag is a bit large."
+      ],
+      "vocab": [
+        {
+          "term": "行李",
+          "pos": "名词",
+          "meaning": "交运行李。",
+          "note": "手提行李。",
+          "example": "一件手提行李。"
+        },
+        {
+          "term": "超重",
+          "pos": "动词",
+          "meaning": "超重过量。",
+          "note": "没有超重。",
+          "example": "没有超重。"
+        },
+        {
+          "term": "手提行李",
+          "pos": "名词",
+          "meaning": "随身行李。",
+          "note": "手提行李。",
+          "example": "一件手提行李。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我只有一件手提行李，没有超重，但是这件行李有点大。",
+          "structure": "情况：一件随身、不超重、偏大。",
+          "translation": "One carry-on, not overweight, but a bit large.",
+          "note": "行李=luggage。"
         }
       ]
     },
@@ -69,14 +139,49 @@
           "type": "sdialog",
           "q": "这位女士的登机时间是几点？",
           "options": [
-            "上午10点",
             "下午2点",
+            "中午12点",
             "晚上7点",
-            "中午12点"
+            "上午10点"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话原文，男士告知女士登机时间是下午2点，故B项正确。A、C、D项为干扰项，与原文不符。",
+          "ans": 0,
+          "explain": "根据对话原文，男士告知女士登机时间是下午2点，故A项正确。D、C、B项为干扰项，与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Is your boarding pass ready? Boarding time is 2 p.m.",
+        "W: Ready, thanks. Which gate?"
+      ],
+      "vocab": [
+        {
+          "term": "登机牌",
+          "pos": "名词",
+          "meaning": "登机凭证。",
+          "note": "登机牌。",
+          "example": "登机牌准备好了。"
+        },
+        {
+          "term": "登机口",
+          "pos": "名词",
+          "meaning": "登机闸门。",
+          "note": "登机口。",
+          "example": "哪个登机口。"
+        },
+        {
+          "term": "登机时间",
+          "pos": "名词",
+          "meaning": "登机时刻。",
+          "note": "登机时间。",
+          "example": "登机时间是下午2点。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，我已经准备好了，谢谢。请问在哪个登机口登机？",
+          "structure": "回应：已备好，问登机口。",
+          "translation": "Ready, thanks. Which gate?",
+          "note": "登机口=gate。"
         }
       ]
     }

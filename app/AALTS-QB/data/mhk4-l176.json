@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "根据对话，这位女士最近主要面临什么问题？",
           "options": [
-            "A. 工作太累",
-            "B. 时间管理困难",
             "C. 学习压力大",
-            "D. 会议太多"
+            "D. 会议太多",
+            "B. 时间管理困难",
+            "A. 工作太累"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女士提到项目赶得紧，又要准备考试，感觉时间不够用，说明她在时间管理上遇到了困难。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "男士建议女士如何安排时间？",
           "options": [
-            "A. 每天随机处理任务",
             "B. 固定时间段做特定事情",
+            "A. 每天随机处理任务",
             "C. 完全放弃工作",
             "D. 多参加会议"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男士建议女士用时间块的方法，固定每天某个时间段只做某类事情，比如上午专注学习，下午处理工作。",
           "score": 1
         },
@@ -50,11 +50,11 @@
           "q": "女士对男士的建议是什么反应？",
           "options": [
             "A. 完全不同意",
-            "B. 不太感兴趣",
             "C. 认为是个好主意",
+            "B. 不太感兴趣",
             "D. 觉得太复杂"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "女士说'嗯，听起来是个好主意，我下周开始试试看'，表明她认为男士的建议是个好主意。",
           "score": 1
         },
@@ -62,14 +62,53 @@
           "type": "ldialog",
           "q": "对话中提到的'时间块'方法是什么？",
           "options": [
-            "A. 同时做多项任务",
+            "D. 忽略不重要的事情",
             "B. 固定时间段做特定事情",
             "C. 随意安排时间",
-            "D. 忽略不重要的事情"
+            "A. 同时做多项任务"
           ],
           "ans": 1,
           "explain": "男士建议女士用时间块的方法，固定时间段只做某类事情，比如上午专注学习，下午处理工作，这就是'时间块'方法。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: You seem busy lately, work and study piled up; how do you arrange time?",
+        "W: Yes, the project is tight and exams are coming; time isn't enough.",
+        "M: Have you tried a detailed plan? List tasks daily, prioritize important ones.",
+        "W: I tried, but emergencies still disrupt it. Yesterday a sudden meeting ate study time.",
+        "M: Then try time blocking: fix a period for one kind of task, like focus on study in the morning, work in the afternoon.",
+        "W: Sounds good; I'll try next week. Still, I wish time would slow down."
+      ],
+      "vocab": [
+        {
+          "term": "任务清单",
+          "pos": "名词",
+          "meaning": "待办清单。",
+          "note": "任务清单。",
+          "example": "列出任务清单。"
+        },
+        {
+          "term": "时间块",
+          "pos": "名词",
+          "meaning": "时间分段法。",
+          "note": "时间块。",
+          "example": "时间块的方法。"
+        },
+        {
+          "term": "突发事件",
+          "pos": "名词",
+          "meaning": "突发意外。",
+          "note": "突发事件。",
+          "example": "突发事件还是会打乱计划。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "那你可以试试用时间块的方法，固定每天某个时间段只做某类事情，比如上午专注学习，下午处理工作。",
+          "structure": "方法：时间块，分时段专一事。",
+          "translation": "Try time blocking: a period for one task, study morning, work afternoon.",
+          "note": "时间块=time block。"
         }
       ]
     }

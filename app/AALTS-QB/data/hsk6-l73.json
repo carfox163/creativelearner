@@ -25,12 +25,12 @@
           "type": "match",
           "q": "这位女士认为地铁在哪方面比公交车好？",
           "options": [
-            "速度快",
-            "票价便宜",
             "班次多",
-            "环境舒适"
+            "票价便宜",
+            "环境舒适",
+            "速度快"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "女士提到高峰期地铁比公交车快很多。",
           "score": 1
         },
@@ -38,8 +38,8 @@
           "type": "match",
           "q": "如果地铁晚点，这位女士通常会怎么做？",
           "options": [
-            "抱怨司机",
             "直接回家",
+            "抱怨司机",
             "提前出门或换车",
             "坐公交车去"
           ],
@@ -52,8 +52,8 @@
           "q": "女士对地铁有什么建议？",
           "options": [
             "增加班次",
-            "提高票价",
             "改善环境",
+            "提高票价",
             "减少拥挤"
           ],
           "ans": 0,
@@ -64,14 +64,55 @@
           "type": "match",
           "q": "地铁的月票有什么优点？",
           "options": [
-            "可以无限次乘坐",
             "比单次票便宜",
-            "只能在特定线路使用",
-            "需要实名认证"
+            "需要实名认证",
+            "可以无限次乘坐",
+            "只能在特定线路使用"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士提到经常坐地铁的话，买月票会更划算。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you find taking the subway convenient?",
+        "W: Of course, especially at rush hour the subway is much faster than the bus.",
+        "M: But sometimes the subway is delayed; what do you do?",
+        "W: I leave earlier, or choose another means of transport.",
+        "M: How is the subway fare?",
+        "W: A bit higher than the bus, but if you ride often, a monthly pass is better value.",
+        "M: What suggestions do you have for the subway?",
+        "W: I hope more runs are added to reduce crowding."
+      ],
+      "vocab": [
+        {
+          "term": "高峰期",
+          "pos": "名词",
+          "meaning": "出行客流最集中的时段。",
+          "note": "交通高峰期；高峰期拥挤。",
+          "example": "高峰期地铁比公交车快很多。"
+        },
+        {
+          "term": "月票",
+          "pos": "名词",
+          "meaning": "可在一个月内多次使用的乘车凭证。",
+          "note": "购买月票；地铁月票。",
+          "example": "经常坐的话，买张月票会更划算。"
+        },
+        {
+          "term": "拥挤",
+          "pos": "形容词",
+          "meaning": "人多而空间局促。",
+          "note": "减少拥挤；拥挤不堪。",
+          "example": "希望地铁增加班次，减少拥挤。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "相对公交车贵一点，但经常坐的话，买张月票会更划算。",
+          "structure": "先比较票价略高，再用“但”转折给出常乘时更省钱的办法：月票。",
+          "translation": "A bit higher than the bus, but if you ride often, a monthly pass is better value.",
+          "note": "“月票”用 monthly pass；“划算”用 better value；if 引出条件。"
         }
       ]
     }

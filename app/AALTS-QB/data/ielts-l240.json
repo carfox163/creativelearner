@@ -25,12 +25,12 @@
           "type": "single",
           "q": "What is the purpose of the conversation?",
           "options": [
-            "A booking a hotel room",
             "B booking a train ticket",
-            "C asking for directions",
-            "D inquiring about flight prices"
+            "D inquiring about flight prices",
+            "A booking a hotel room",
+            "C asking for directions"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话的主要目的是预订火车票。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "single",
           "q": "When does the woman plan to travel?",
           "options": [
-            "A Monday, the 12th of June",
             "B Friday, the 15th of June",
+            "D Sunday, the 17th of June",
             "C Saturday, the 16th of June",
-            "D Sunday, the 17th of June"
+            "A Monday, the 12th of June"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士计划在6月15日星期五旅行。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "single",
           "q": "What time does the woman prefer for her train journey?",
           "options": [
-            "A 5:00 PM",
             "B 9:00 AM",
-            "C 12:00 PM",
-            "D 3:00 PM"
+            "D 3:00 PM",
+            "A 5:00 PM",
+            "C 12:00 PM"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士倾向于早上9:00 AM的火车。",
           "score": 1
         },
@@ -72,6 +72,51 @@
           "ans": 2,
           "explain": "女士选择了二等座。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：早上好，需要帮忙吗？",
+        "女：我想订一张去伦敦的火车票。",
+        "男：好的。计划哪天出行？",
+        "女：我想6月15日周五走。",
+        "男：好，偏好什么时间？",
+        "女：我通常上午走，9点怎么样？",
+        "男：那是上午班次。我们有从这里发车的直达车。要一等座还是二等座？",
+        "女：二等座。多少钱？",
+        "男：票价120英镑。需要行李搬运等额外服务吗？",
+        "女：不用，其他都不要。能刷信用卡吗？",
+        "男：当然。这是车票和收据。旅途愉快！",
+        "女：非常感谢。"
+      ],
+      "vocab": [
+        {
+          "term": "direct",
+          "pos": "adj.",
+          "meaning": "直达的；直接的",
+          "note": "形容词。",
+          "example": "A direct train."
+        },
+        {
+          "term": "receipt",
+          "pos": "n.",
+          "meaning": "收据；小票",
+          "note": "可数。",
+          "example": "Ticket and receipt."
+        },
+        {
+          "term": "additional",
+          "pos": "adj.",
+          "meaning": "额外的；附加的",
+          "note": "名词 addition。",
+          "example": "Additional services."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The ticket costs 120 pounds. Do you need any additional services, like luggage handling?",
+          "structure": "两句问答；主谓宾；like 举例。",
+          "translation": "票价120英镑。需要行李搬运等额外服务吗？",
+          "note": "direct 直达的；receipt 收据。"
         }
       ]
     }

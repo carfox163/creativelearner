@@ -26,23 +26,23 @@
           "options": [
             "A. 增加客户访谈环节",
             "B. 对比竞品的市场策略",
-            "C. 调整销售记录的格式",
-            "D. 提高数据图表的美观度"
+            "D. 提高数据图表的美观度",
+            "C. 调整销售记录的格式"
           ],
           "ans": 0,
-          "explain": "王经理建议在分析客户流失原因的部分增加客户访谈环节，并对比竞品的市场策略，所以A和B是正确的。C和D与经理的建议无关。",
+          "explain": "王经理建议在分析客户流失原因的部分增加客户访谈环节，并对比竞品的市场策略，所以A和B是正确的。D和C与经理的建议无关。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "王经理要求李明下周提交什么？",
           "options": [
+            "D. 提升客户满意度的案例分享",
             "A. 新的销售数据分析报告",
             "B. 客户访谈记录",
-            "C. 销售策略会议的PPT",
-            "D. 提升客户满意度的案例分享"
+            "C. 销售策略会议的PPT"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "王经理要求李明重新整理报告，下周提交给您，指的是新的销售数据分析报告。",
           "score": 1
         },
@@ -50,27 +50,68 @@
           "type": "ldialog",
           "q": "李明需要准备哪个内容的分享？",
           "options": [
-            "A. 销售数据分析报告",
-            "B. 客户访谈记录",
+            "D. 竞品市场策略分析",
             "C. 提升客户满意度的案例分享",
-            "D. 竞品市场策略分析"
+            "B. 客户访谈记录",
+            "A. 销售数据分析报告"
           ],
-          "ans": 2,
-          "explain": "王经理要求李明准备关于如何提升客户满意度的分享，所以C是正确的。",
+          "ans": 1,
+          "explain": "王经理要求李明准备关于如何提升客户满意度的分享，所以B是正确的。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "这次讨论的主要内容是什么？",
           "options": [
-            "A. 客户流失原因分析",
             "B. 销售策略会议安排",
-            "C. 销售数据分析报告修改",
-            "D. 提升客户满意度的方法"
+            "A. 客户流失原因分析",
+            "D. 提升客户满意度的方法",
+            "C. 销售数据分析报告修改"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "这次讨论的主要内容是修改销售数据分析报告，增加客户访谈环节和对比竞品的市场策略。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Manager Wang, here is this quarter's sales data analysis report.",
+        "W: Good, the data is detailed. But I think the part analyzing why customers left could go deeper.",
+        "M: Really? I mainly summarized based on sales records and may have missed details in customer feedback. Do you have any suggestions?",
+        "W: I think we can add a customer interview session to hear their views directly. Also, comparing competitors' marketing strategies is necessary.",
+        "M: That's a good idea. I'll reorganize the report and submit it to you next week.",
+        "W: Good, I look forward to your new version. Also, next month we hold a sales strategy meeting; prepare a talk on how to improve customer satisfaction.",
+        "M: No problem; I'll prepare relevant cases in advance.",
+        "W: Then let's proceed as planned."
+      ],
+      "vocab": [
+        {
+          "term": "客户流失",
+          "pos": "名词短语",
+          "meaning": "客户不再继续购买或使用",
+          "note": "customer churn / customer loss",
+          "example": "报告需深入分析客户流失原因。"
+        },
+        {
+          "term": "客户访谈",
+          "pos": "名词短语",
+          "meaning": "直接走访询问客户的环节",
+          "note": "customer interview",
+          "example": "增加客户访谈环节了解想法。"
+        },
+        {
+          "term": "竞品",
+          "pos": "名词短语",
+          "meaning": "市场上的同类竞争对手产品",
+          "note": "competitor / rival product",
+          "example": "可以对比竞品的市场策略。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得可以增加一个客户访谈环节，直接听听他们的想法。另外，对比竞品的市场策略也很有必要。",
+          "structure": "并列承接句，先用“可以……”给出改进措施，再用“另外”补充另一项必要工作。",
+          "translation": "I think we can add a customer interview session to hear their views directly. Also, comparing competitors' marketing strategies is necessary.",
+          "note": "to hear ... 表目的；comparing ... 为动名词作主语。"
         }
       ]
     }

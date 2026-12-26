@@ -25,9 +25,9 @@
           "q": "周末哪一天天气最好？",
           "options": [
             "周六",
-            "周日",
             "周五",
-            "下周"
+            "下周",
+            "周日"
           ],
           "ans": 0,
           "explain": "对话中提到周六晴天，气温适宜，适合户外活动，所以周六是天气最好的日子。",
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "周六的最低气温是多少？",
           "options": [
-            "18度",
-            "20度",
             "25度",
-            "28度"
+            "28度",
+            "18度",
+            "20度"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话中明确说明周六最低气温是18度。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "周日会下雨吗？",
           "options": [
-            "会",
-            "不会",
             "有时会",
-            "不确定"
+            "不会",
+            "不确定",
+            "会"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话中提到周日有小雨，所以会下雨。",
           "score": 1
         },
@@ -63,14 +63,53 @@
           "type": "ldialog",
           "q": "对话中建议带伞是哪一天？",
           "options": [
-            "周六",
-            "周日",
             "周五",
-            "下周"
+            "下周",
+            "周六",
+            "周日"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到周日有小雨，所以建议带伞是周日。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what's the weather forecast for the weekend?",
+        "W: Hi, the weather is nice this weekend. It'll be sunny Saturday with a high of 28 and a low of 18 degrees. Sunday will have light rain, between 20 and 25 degrees. Saturday is good for outdoor activities.",
+        "M: Oh, that's great; I plan to go hiking.",
+        "W: Really? But remember to take an umbrella; it may rain on Sunday.",
+        "M: OK, thanks for the advice!",
+        "W: You're welcome. Have a good time!"
+      ],
+      "vocab": [
+        {
+          "term": "天气预报",
+          "pos": "名词短语",
+          "meaning": "对未来天气的预报",
+          "note": "weather forecast",
+          "example": "出发前先看周末天气预报。"
+        },
+        {
+          "term": "爬山",
+          "pos": "动词短语",
+          "meaning": "登山、远足",
+          "note": "go hiking / climb a mountain",
+          "example": "天气好的时候去爬山。"
+        },
+        {
+          "term": "伞",
+          "pos": "名词",
+          "meaning": "挡雨遮阳的用具",
+          "note": "出门防雨",
+          "example": "不过要记得带伞"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是吗？不过要记得带伞，周日可能会下雨。",
+          "structure": "转折句，“不过”先回应上文，再提醒带伞并说明原因。",
+          "translation": "Really? But remember to take an umbrella; it may rain on Sunday.",
+          "note": "but 表转折；remember to do sth. 表记得要做某事。"
         }
       ]
     }

@@ -23,9 +23,9 @@
           "type": "ldialog",
           "q": "W 去北京旅行是什么时候？",
           "options": [
-            "A. 上个月",
+            "C. 去年",
             "B. 上周",
-            "C. 上个月",
+            "A. 上个月",
             "D. 这个月"
           ],
           "ans": 1,
@@ -38,8 +38,8 @@
           "options": [
             "A. 故宫和长城",
             "B. 天安门和颐和园",
-            "C. 故宫和天安门",
-            "D. 长城和颐和园"
+            "D. 长城和颐和园",
+            "C. 故宫和天安门"
           ],
           "ans": 0,
           "explain": "根据原文「去了故宫和长城」和「还去了天安门和颐和园」，所以答案是故宫和长城。",
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "W 对长城有什么感觉？",
           "options": [
-            "A. 很好玩",
             "B. 很壮观但很累",
+            "D. 很无聊",
             "C. 很简单",
-            "D. 很无聊"
+            "A. 很好玩"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据原文「长城很壮观，但是也很累，爬长城很辛苦」，所以答案是壮观但很累。",
           "score": 1
         },
@@ -63,13 +63,66 @@
           "q": "W 在北京住在哪里？",
           "options": [
             "A. 朋友家",
-            "B. 酒店里",
             "C. 学校里",
+            "B. 酒店里",
             "D. 公园里"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据原文「我住在酒店」，所以答案是酒店里。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Did you travel to Beijing?",
+        "W: Yes, I went last week.",
+        "M: Is Beijing fun?",
+        "W: Very fun; I went to the Forbidden City and the Great Wall.",
+        "M: Did you like the Forbidden City?",
+        "W: Yes, the Forbidden City is huge and spectacular.",
+        "M: How do you like the Great Wall?",
+        "W: The Great Wall is spectacular, but tiring too; climbing it is hard.",
+        "M: What other places did you go?",
+        "W: I also went to Tiananmen and the Summer Palace.",
+        "M: Did you like Tiananmen?",
+        "W: Yes, Tiananmen is solemn.",
+        "M: What impression do you have of Beijing?",
+        "W: Beijing is big, many places worth visiting; I'd like to go again if I have a chance next time.",
+        "M: Where did you stay in Beijing?",
+        "W: I stayed in a hotel; the hotel was convenient.",
+        "M: How was the food in Beijing?",
+        "W: The food was great; I ate roast duck and zhajiangmian.",
+        "M: What advice do you have for traveling to Beijing?",
+        "W: I advise everyone to spend enough time and not rush."
+      ],
+      "vocab": [
+        {
+          "term": "故宫",
+          "pos": "n.",
+          "meaning": "北京明清皇家宫殿。",
+          "note": "紫禁城。",
+          "example": "我去了故宫和长城。"
+        },
+        {
+          "term": "长城",
+          "pos": "n.",
+          "meaning": "中国古代军事防御城墙。",
+          "note": "世界文化遗产。",
+          "example": "我去了故宫和长城。"
+        },
+        {
+          "term": "壮观",
+          "pos": "adj.",
+          "meaning": "景象雄伟、引人注目。",
+          "note": "多形容建筑、山河。",
+          "example": "故宫很大，很壮观。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "北京很大，很多地方值得去，下次有机会还想再去。",
+          "structure": "北京 为主语，很大、很多地方值得去 为并列表语，下次有机会还想再去 为补充。",
+          "translation": "Beijing is big, many places worth visiting; I'd like to go again if I have a chance next time.",
+          "note": "Forbidden City 指故宫；spectacular 指壮观。"
         }
       ]
     }

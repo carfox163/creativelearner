@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Which bus line is recommended for quick travel to downtown?",
           "options": [
+            "Yellow Line",
             "Blue Line",
             "Green Line",
-            "Red Line",
-            "Yellow Line"
+            "Red Line"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "蓝线是推荐的，因为它最频繁，尽管高峰时段拥挤。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "Which bus line is described as less crowded?",
           "options": [
-            "Blue Line",
-            "Green Line",
             "Red Line",
-            "Yellow Line"
+            "Yellow Line",
+            "Blue Line",
+            "Green Line"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "绿线被描述为不那么拥挤，但站点较少。",
           "score": 1
         },
@@ -50,11 +50,11 @@
           "q": "Which bus line is suggested as an alternative to the Blue Line?",
           "options": [
             "Blue Line",
-            "Green Line",
             "Red Line",
+            "Green Line",
             "Yellow Line"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "红线被建议作为蓝线的替代方案，如果可以接受更长的旅行时间。",
           "score": 1
         },
@@ -63,13 +63,52 @@
           "q": "Which bus line is mentioned to have fewer stops?",
           "options": [
             "Blue Line",
-            "Green Line",
             "Red Line",
+            "Green Line",
             "Yellow Line"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "绿线被描述为站点较少。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我在考虑改坐城市公交，有推荐吗？",
+        "女：有！蓝线班次最密，但高峰常挤；绿线人少些，但站点少。",
+        "男：我得快速到市中心，该选哪条？",
+        "女：论速度蓝线更好，但要有挤的准备。能接受稍久车程，红线也是不错的备选。",
+        "男：谢谢，我先试蓝线。",
+        "女：祝顺利！"
+      ],
+      "vocab": [
+        {
+          "term": "frequent",
+          "pos": "adj.",
+          "meaning": "班次密的；频繁的",
+          "note": "名词 frequency。",
+          "example": "The most frequent.（班次最密。）"
+        },
+        {
+          "term": "alternative",
+          "pos": "n.",
+          "meaning": "备选；替代方案",
+          "note": "可数。",
+          "example": "A good alternative.（不错的备选。）"
+        },
+        {
+          "term": "downtown",
+          "pos": "n.",
+          "meaning": "市中心；闹市区",
+          "note": "不可数。",
+          "example": "The downtown area.（市中心。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The Blue Line is the most frequent, but it's often crowded during peak hours.",
+          "structure": "but 转折并列；the most frequent 最高级；crowded 表语；during peak hours 时间。",
+          "translation": "蓝线班次最密，但高峰常挤。",
+          "note": "frequent 班次密的；alternative 备选。"
         }
       ]
     }

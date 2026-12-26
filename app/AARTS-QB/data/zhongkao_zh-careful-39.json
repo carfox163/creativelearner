@@ -21,13 +21,13 @@
           "type": "careful",
           "q": "李华在比赛前感到什么情绪？",
           "options": [
-            "非常兴奋",
-            "非常紧张",
             "非常失望",
-            "非常自豪"
+            "非常自豪",
+            "非常兴奋",
+            "非常紧张"
           ],
-          "ans": 1,
-          "explain": "解析：原文提到李华比赛前担心自己无法带领球队取得胜利，说明他感到紧张。干扰项中，兴奋、失望、自豪都与原文不符。",
+          "ans": 3,
+          "explain": "原文提到李华比赛前担心自己无法带领球队取得胜利，说明他感到紧张。干扰项中，兴奋、失望、自豪都与原文不符。",
           "layer": "detail",
           "score": 2
         },
@@ -41,7 +41,7 @@
             "因为他的队友们都很支持他"
           ],
           "ans": 1,
-          "explain": "解析：原文提到这次经历让李华明白了团队合作的重要性，也增强了他的自信心。虽然他自己在比赛中表现不错，但最终增强自信心的原因是球队赢得了比赛。",
+          "explain": "原文提到这次经历让李华明白了团队合作的重要性，也增强了他的自信心。虽然他自己在比赛中表现不错，但最终增强自信心的原因是球队赢得了比赛。",
           "layer": "infer",
           "score": 2
         },
@@ -49,13 +49,13 @@
           "type": "careful",
           "q": "这篇文章的主要目的是什么？",
           "options": [
-            "介绍李华的篮球技能",
-            "讲述李华参加篮球比赛的经历",
             "说明团队合作的重要性",
-            "强调李华作为队长的领导能力"
+            "介绍李华的篮球技能",
+            "强调李华作为队长的领导能力",
+            "讲述李华参加篮球比赛的经历"
           ],
-          "ans": 2,
-          "explain": "解析：文章主要讲述了李华参加篮球比赛的经历，并从中得出团队合作的重要性这一结论。其他选项虽然都有提及，但不是文章的主要目的。",
+          "ans": 0,
+          "explain": "文章主要讲述了李华参加篮球比赛的经历，并从中得出团队合作的重要性这一结论。其他选项虽然都有提及，但不是文章的主要目的。",
           "layer": "mainidea",
           "score": 2
         },
@@ -64,12 +64,12 @@
           "q": "作者对李华的态度是怎样的？",
           "options": [
             "批评",
-            "中立",
+            "怀疑",
             "欣赏",
-            "怀疑"
+            "中立"
           ],
           "ans": 2,
-          "explain": "解析：从文章的描述可以看出，作者对李华的经历和成长表示欣赏。干扰项中，批评、中立、怀疑都与文章的语气不符。",
+          "explain": "从文章的描述可以看出，作者对李华的经历和成长表示欣赏。干扰项中，批评、中立、怀疑都与文章的语气不符。",
           "layer": "attitude",
           "score": 2
         },
@@ -77,15 +77,49 @@
           "type": "careful",
           "q": "根据文章内容，李华在比赛中的表现如何？",
           "options": [
+            "没有发挥出自己的水平",
             "非常糟糕",
             "一般般",
-            "表现得很好",
-            "没有发挥出自己的水平"
+            "表现得很好"
           ],
-          "ans": 2,
-          "explain": "解析：原文提到李华全力以赴，不仅自己得了不少分，还成功带动了队友们的积极性。说明他在比赛中表现得很好。干扰项中，糟糕、一般般、没有发挥出自己的水平都与原文不符。",
+          "ans": 3,
+          "explain": "原文提到李华全力以赴，不仅自己得了不少分，还成功带动了队友们的积极性。说明他在比赛中表现得很好。干扰项中，糟糕、一般般、没有发挥出自己的水平都与原文不符。",
           "layer": "detail",
           "score": 2
+        }
+      ],
+      "translation": [
+        "Li Hua is a Grade 8 student in our school. He loves basketball and practices on the playground every day after school. Once the school organized a basketball match, and Li Hua was chosen as team captain. Before the game he was very nervous, worrying he could not lead the team to victory. On match day he went all out: he not only scored many points himself but also successfully drove his teammates' enthusiasm. In the end, they won the game by a narrow margin. This experience made Li Hua understand the importance of teamwork and also boosted his self-confidence."
+      ],
+      "vocab": [
+        {
+          "term": "队长",
+          "pos": "名词",
+          "meaning": "球队或队伍的负责人。",
+          "note": "搭配「球队队长」；不同于「组长」，队长带领队伍比赛。",
+          "example": "队长要带动全队配合。"
+        },
+        {
+          "term": "微弱",
+          "pos": "形容词",
+          "meaning": "优势不大、勉强。",
+          "note": "搭配「微弱优势」；中性词，区别于「微小」，微弱指差距。",
+          "example": "以微弱优势赢得比赛。"
+        },
+        {
+          "term": "自信",
+          "pos": "名词",
+          "meaning": "相信自己的能力。",
+          "note": "搭配「自信心」；褒义，可作形容词。",
+          "example": "经历增强了他的自信。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这次经历让李华明白了团队合作的重要性，也增强了他的自信心。",
+          "structure": "单句，「经历」主语，「让」兼语；两个并列谓语「明白」「增强」。",
+          "translation": "This experience made Li Hua understand the importance of teamwork and also boosted his self-confidence.",
+          "note": "「团队合作」译为 teamwork；「增强自信」用 boost confidence。"
         }
       ]
     }

@@ -24,12 +24,12 @@
           "type": "match",
           "q": "李明和母亲计划全家去乡下做什么？",
           "options": [
-            "看奶奶",
-            "去旅游",
+            "去爬山",
             "参加聚会",
-            "去爬山"
+            "看奶奶",
+            "去旅游"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "李明和母亲计划全家去乡下看奶奶，对话中提到‘下周末我们全家去乡下看奶奶’。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "母亲为什么愿意去乡下？",
           "options": [
-            "想去旅游",
-            "工作忙",
             "奶奶很想他们",
-            "项目结束"
+            "项目结束",
+            "工作忙",
+            "想去旅游"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "母亲提到‘奶奶很想我们呢’，所以她愿意去乡下。",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "match",
           "q": "他们计划什么时候出发？",
           "options": [
-            "周五晚上",
+            "下周三",
             "周六早上",
-            "周日中午",
-            "下周三"
+            "周五晚上",
+            "周日中午"
           ],
           "ans": 1,
           "explain": "李明提到‘就周六早上吧，我开车去接您’，所以计划周六早上出发。",
@@ -63,14 +63,55 @@
           "type": "match",
           "q": "李明和母亲讨论了什么新计划？",
           "options": [
-            "搬家",
             "学做菜",
-            "换工作",
-            "买新房"
+            "买新房",
+            "搬家",
+            "换工作"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到‘我们可以让奶奶教您几道家常菜’，所以讨论了学做菜。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Mom, how have you been lately?",
+        "W: I'm fine, thanks for asking. You? Is work going smoothly?",
+        "M: Okay, just the project's been busy lately. By the way, next weekend the whole family goes to the countryside to see Grandma; will you come along?",
+        "W: Of course, I promised long ago. Grandma misses us.",
+        "M: Great! By the way, you said you wanted to learn cooking last time; this time we can have Grandma teach you a few home dishes.",
+        "W: That'd be great, I've wanted to learn for ages. When do we set off?",
+        "M: Saturday morning; I'll drive over to pick you up.",
+        "W: All right, I'll be ready and we'll set off."
+      ],
+      "vocab": [
+        {
+          "term": "乡下",
+          "pos": "名词",
+          "meaning": "乡村老家",
+          "note": "乡村老家",
+          "example": "The family visits Grandma in the countryside."
+        },
+        {
+          "term": "家常菜",
+          "pos": "名词",
+          "meaning": "家常饭菜",
+          "note": "家常饭菜",
+          "example": "Grandma teaches home dishes."
+        },
+        {
+          "term": "出发",
+          "pos": "动词",
+          "meaning": "启程前往",
+          "note": "启程前往",
+          "example": "They set off Saturday morning."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "太好了！对了，你上次说想学做菜，这次我们可以让奶奶教您几道家常菜。",
+          "structure": "承接+建议复句，先提及上次想学做菜，再提议这次让奶奶教家常菜。",
+          "translation": "Great! By the way, you said you wanted to learn cooking last time; this time we can have Grandma teach you a few home dishes.",
+          "note": "「做菜」即烹制菜肴。"
         }
       ]
     }

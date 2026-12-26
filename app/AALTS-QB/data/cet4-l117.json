@@ -26,39 +26,114 @@
           "q": "Which shift does the man prefer?",
           "options": [
             "The afternoon shift.",
-            "The morning shift.",
+            "The night shift.",
             "The evening shift.",
-            "The night shift."
+            "The morning shift."
           ],
-          "ans": 1,
-          "explain": "B 正确：男士偏好早班（八点到一点）。其余不符。",
+          "ans": 3,
+          "explain": "D 正确：男士偏好早班（八点到一点）。其余不符。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "What is not part of the café job?",
           "options": [
-            "Taking orders.",
             "Clearing tables.",
-            "Preparing pastries.",
-            "Keeping the counter clean."
+            "Taking orders.",
+            "Keeping the counter clean.",
+            "Preparing pastries."
           ],
-          "ans": 2,
-          "explain": "C 正确：工作含接单、清桌、保持柜台整洁；制作点心未列入。A、B、D 均属职责。",
+          "ans": 3,
+          "explain": "D 正确：工作含接单、清桌、保持柜台整洁；制作点心未列入。B、A、C 均属职责。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "What should the man bring when he comes?",
           "options": [
-            "A uniform.",
             "His student ID.",
             "A resume.",
+            "A uniform.",
             "A reference letter."
           ],
-          "ans": 1,
-          "explain": "B 正确：上班时带学生证。A 制服由店里提供；C 简历、D 推荐信，未提及。",
+          "ans": 0,
+          "explain": "A 正确：上班时带学生证。C 制服由店里提供；B 简历、D 推荐信，未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：我打电话是想咨询校园咖啡馆的周末兼职。",
+        "女：你好。咖啡馆周六和周日早上八点开门，晚上六点关门。",
+        "男：我需要工作哪些时段？",
+        "女：我们通常把一天分成两个班次：早班八点到一点，晚班一点到六点。你可以选其中一个。",
+        "男：我更倾向早班。这份工作包含哪些内容？",
+        "女：负责点单、清理桌面，还有协助保持柜台整洁。我们会提供制服。",
+        "男：工资是按小时算还是按天算？",
+        "女：是按小时计费的，而且你休息的时候可以免费领一杯饮品。",
+        "男：我需要有相关经验吗？",
+        "女：其实不用；我们会在第一天给新员工做培训。你来的时候带上你的学生证。"
+      ],
+      "vocab": [
+        {
+          "term": "split",
+          "pos": "v.",
+          "meaning": "拆分，划分（整体为部分）",
+          "note": "日常可用于划分时间、分配任务，近义于 divide，更侧重将整体拆分为对等的若干部分。",
+          "example": "We split the project into four small tasks. 我们把这个项目拆成了四个小任务。"
+        },
+        {
+          "term": "shift",
+          "pos": "n.",
+          "meaning": "轮班，班次",
+          "note": "职场常用词，常见搭配有 morning shift 早班、night shift 夜班、work shifts 排班。",
+          "example": "She works the night shift at the hospital. 她在医院上夜班。"
+        },
+        {
+          "term": "include",
+          "pos": "v.",
+          "meaning": "包括，包含",
+          "note": "侧重列举整体中的部分内容，后可接名词或动名词，近义于 contain，include 更侧重列举组成项。",
+          "example": "The tour includes a visit to the museum. 这次行程包含参观博物馆。"
+        },
+        {
+          "term": "provide",
+          "pos": "v.",
+          "meaning": "提供，供给",
+          "note": "常用搭配 provide sb. with sth. 或 provide sth. for sb.，正式场合与日常场景都可使用。",
+          "example": "The school provides free lunch for students. 学校为学生提供免费午餐。"
+        },
+        {
+          "term": "experience",
+          "pos": "n.",
+          "meaning": "经验，经历",
+          "note": "表示工作经验时为不可数名词，表示具体的一次经历时为可数名词。",
+          "example": "He has five years of teaching experience. 他有五年的教学经验。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The café opens at eight on Saturday and Sunday, and closes at six in the evening.",
+          "structure": "本句为 and 连接的并列句，两个并列分句共享主语 the café；分句1主干为 the café opens，后接时间状语 at eight、时间状语 on Saturday and Sunday；分句2主干为 the café closes，后接时间状语 at six in the evening。",
+          "translation": "咖啡馆周六和周日早上八点开门，晚上六点关门。",
+          "note": "open 和 close 在此处是不及物动词，用主动形式表示店铺的营业状态，不需要使用被动语态。"
+        },
+        {
+          "sentence": "We usually split the day into two shifts: morning eight to one, and one to six.",
+          "structure": "主句主干为 we split the day into two shifts，副词 usually 作时间状语修饰谓语；冒号后是 two shifts 的同位语，具体解释两个班次的时间范围。",
+          "translation": "我们通常把一天分成两个班次：早班八点到一点，晚班一点到六点。",
+          "note": "固定搭配 split sth. into sth. 表示把某物拆分成某几个部分；冒号后的内容起到补充说明的作用，让班次信息更清晰。"
+        },
+        {
+          "sentence": "Taking orders, clearing tables, and helping keep the counter clean.",
+          "structure": "本句是省略了主语和谓语的口语化回答，完整结构为 The job includes taking orders, clearing tables, and helping keep the counter clean；三个并列的动名词短语作宾语，help 后接省略 to 的不定式 keep the counter clean 作宾语补足语。",
+          "translation": "负责点单、清理桌面，还有协助保持柜台整洁。",
+          "note": "三个动名词短语并列，保持了句式结构的平行；help (to) do sth. 是常见搭配，日常口语中常省略不定式符号 to。"
+        },
+        {
+          "sentence": "It’s paid by the hour, and you get a free drink during your break.",
+          "structure": "本句为 and 连接的并列句；分句1主干为 it is paid，是一般现在时的被动语态，by the hour 是方式状语表示按小时计费；分句2主干为 you get a free drink，后接时间状语 during your break。",
+          "translation": "是按小时计费的，而且你休息的时候可以免费领一杯饮品。",
+          "note": "被动语态 be paid by + 计费单位 是描述薪资结算方式的常用表达；by the hour、by the day 都是固定搭配，表示按小时、按天结算。"
         }
       ]
     }

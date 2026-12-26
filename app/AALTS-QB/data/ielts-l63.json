@@ -26,8 +26,8 @@
           "options": [
             "In a electronics store",
             "At a university",
-            "In an office",
-            "At home"
+            "At home",
+            "In an office"
           ],
           "ans": 0,
           "explain": "The conversation is happening in a store, as mentioned in the dialogue.",
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "What is the price of Model Y?",
           "options": [
-            "$750",
             "$800",
-            "$650",
-            "$900"
+            "$750",
+            "$900",
+            "$650"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "The man mentions that Model Y at Electronics World costs $750.",
           "score": 1
         },
@@ -63,14 +63,53 @@
           "type": "match",
           "q": "What is offered by the store?",
           "options": [
-            "Free delivery and a warranty",
             "A discount on Model Y",
             "Extended credit terms",
-            "Free installation"
+            "Free installation",
+            "Free delivery and a warranty"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "The woman states that the store offers free delivery and a one-year warranty.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我想买台新笔记本，有推荐吗？",
+        "女：有，我们几款可选。Model X 正在促销，售价 800 美元。",
+        "男：我在电器世界看过 Model Y，750 美元，但他们服务一般。",
+        "女：也是，不过我们店免费送货、一年保修，算是权衡。",
+        "男：我选 Model X，需要预订吗？",
+        "女：要的，明天可取。"
+      ],
+      "vocab": [
+        {
+          "term": "warranty",
+          "pos": "n.",
+          "meaning": "保修；质保",
+          "note": "可数。",
+          "example": "A one-year warranty.（一年保修。）"
+        },
+        {
+          "term": "trade-off",
+          "pos": "n.",
+          "meaning": "权衡；取舍",
+          "note": "可数。",
+          "example": "It's a trade-off.（算是权衡。）"
+        },
+        {
+          "term": "reserve",
+          "pos": "v.",
+          "meaning": "预订；预留",
+          "note": "名词 reservation。",
+          "example": "Reserve one.（预订一台。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "but our store offers free delivery and a one-year warranty.",
+          "structure": "but 转折并列；our store 主语；offers 谓语；free delivery 与 warranty 并列宾语。",
+          "translation": "不过我们店免费送货、一年保修。",
+          "note": "warranty 保修；reserve 预订。"
         }
       ]
     }

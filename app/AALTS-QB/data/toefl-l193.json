@@ -24,14 +24,53 @@
           "type": "sdialog",
           "q": "What is the main purpose of the conversation?",
           "options": [
-            "A. To cancel a weather forecast appointment.",
             "B. To reschedule a missed weather forecast appointment.",
+            "D. To discuss weather changes in the village.",
             "C. To ask for a weather forecast update.",
-            "D. To discuss weather changes in the village."
+            "A. To cancel a weather forecast appointment."
           ],
-          "ans": 1,
-          "explain": "中文解析：正确项依据+干扰项为何错。正确项B是因为对话中明确提到更换错过（missed）的预约（appointment），A是错误表述，C和D与对话内容无关。",
+          "ans": 0,
+          "explain": "正确项依据+干扰项为何错。正确项A是因为对话中明确提到更换错过（missed）的预约（appointment），D是错误表述，C和B与对话内容无关。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：打扰一下，我需要改一下天气预报的预约时间。",
+        "女：好的，原来是几点？",
+        "男：原定周五下午 2 点，但我赶不上了。可以改期吗？",
+        "女：当然可以，你什么时间方便？周六或下周都有空档。",
+        "男：周六下午 3 点怎么样？我会带身份证件来确认。",
+        "女：可以。我这就更新你的预约。记得下午 2:55 前到场。"
+      ],
+      "vocab": [
+        {
+          "term": "reschedule",
+          "pos": "v.",
+          "meaning": "改期；重新安排",
+          "note": "修改已预约的时间",
+          "example": "Can I reschedule the appointment?"
+        },
+        {
+          "term": "slot",
+          "pos": "n.",
+          "meaning": "空档；时段",
+          "note": "可预约的时间位置",
+          "example": "We have slots on Saturday."
+        },
+        {
+          "term": "confirm",
+          "pos": "v.",
+          "meaning": "确认；核实",
+          "note": "带证件以核实身份",
+          "example": "I will bring ID to confirm the appointment."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "We have slots available on Saturday or next week.",
+          "structure": "主干 We have slots；available 作后置定语，on Saturday or next week 作时间状语。",
+          "translation": "周六或下周都有空档。",
+          "note": "slot 此处指可预约的时段；available 指尚未被占用。"
         }
       ]
     },
@@ -46,14 +85,53 @@
           "type": "sdialog",
           "q": "What is the reason for the weather forecast delay?",
           "options": [
-            "A. A technical issue with the forecast system.",
-            "B. A sudden weather change in the village.",
             "C. A cancellation of the weather forecast service.",
+            "B. A sudden weather change in the village.",
+            "A. A technical issue with the forecast system.",
             "D. A request from Leo to delay the update."
           ],
-          "ans": 0,
-          "explain": "中文解析：正确项依据+干扰项为何错。正确项A是因为对话中明确提到技术问题（technical issues），B、C、D均与对话内容不符。",
+          "ans": 2,
+          "explain": "正确项依据+干扰项为何错。正确项C是因为对话中明确提到技术问题（technical issues），B、A、D均与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我是利奥。天气预报推迟的事你听说了吗？",
+        "女：没听说，怎么了？",
+        "男：气象人员因技术问题决定推迟更新。新预报将在上午 10 点发布，不再是 9 点。",
+        "女：唉，真扫兴。我一直在等周末天气的详情。",
+        "男：是呀，不过现在他们会提供更准确的数据。我会去邮局网站查看更新。",
+        "女：好主意。他们系统里提到了数字 25，可能和新的时间安排有关。"
+      ],
+      "vocab": [
+        {
+          "term": "meteorologist",
+          "pos": "n.",
+          "meaning": "气象学家；预报员",
+          "note": "发布天气预报的人员",
+          "example": "The meteorologists postponed the update."
+        },
+        {
+          "term": "postpone",
+          "pos": "v.",
+          "meaning": "推迟；延期",
+          "note": "postpone 后接被推迟的事项",
+          "example": "The update was postponed due to issues."
+        },
+        {
+          "term": "accurate",
+          "pos": "adj.",
+          "meaning": "准确的；精确的",
+          "note": "指数据与实际相符",
+          "example": "They will provide more accurate data."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The meteorologists decided to postpone the update due to technical issues.",
+          "structure": "主干 The meteorologists decided；to postpone the update 作宾语，due to technical issues 作原因状语。",
+          "translation": "气象人员因技术问题决定推迟更新。",
+          "note": "due to 意为“由于”；technical issues 指技术故障。"
         }
       ]
     },
@@ -68,14 +146,53 @@
           "type": "sdialog",
           "q": "What is the problem with the village weather update?",
           "options": [
+            "C. A cancellation of the weather update service.",
             "A. A power outage at the weather station.",
             "B. A technical failure at the post office.",
-            "C. A cancellation of the weather update service.",
             "D. A delay in the release of the forecast."
           ],
-          "ans": 0,
-          "explain": "中文解析：正确项依据+干扰项为何错。正确项A是因为对话中明确提到天气站（weather station）的电力故障（power outage），B、C、D均与对话内容不符。",
+          "ans": 1,
+          "explain": "正确项依据+干扰项为何错。正确项B是因为对话中明确提到天气站（weather station）的电力故障（power outage），C、A、D均与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：抱歉，村里的天气更新又推迟了。",
+        "女：怎么回事？我们本该中午前收到的。",
+        "男：气象站停电了，他们得先修复。新预报下午 2 点才能查到。",
+        "女：真让人着急。我明天的户外活动需要用到。",
+        "男：理解。一发布我就通知你。邮局设有专门的数字 25 紧急更新栏目。",
+        "女：谢谢你，利奥。辛苦啦。"
+      ],
+      "vocab": [
+        {
+          "term": "outage",
+          "pos": "n.",
+          "meaning": "中断；停供",
+          "note": "power outage 即停电",
+          "example": "There was a power outage at the station."
+        },
+        {
+          "term": "available",
+          "pos": "adj.",
+          "meaning": "可获得的；可查到的",
+          "note": "指信息可被获取",
+          "example": "The forecast will be available at 2 PM."
+        },
+        {
+          "term": "urgent",
+          "pos": "adj.",
+          "meaning": "紧急的；急迫的",
+          "note": "urgent updates 指紧急通知",
+          "example": "The section is for urgent updates."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There was a power outage at the weather station, and they had to fix it.",
+          "structure": "and 连接并列分句；前一分句 There be 过去时，后一分句 had to 表被迫，it 指代停电问题。",
+          "translation": "气象站停电了，他们得先修复。",
+          "note": "power outage 指电力中断；had to fix 表示必须先行排除故障。"
         }
       ]
     }

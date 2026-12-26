@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "李老师提到学校正在研究哪些应对城市气候变化的问题？",
           "options": [
-            "A. 增加城市绿化",
-            "B. 推广节能建筑",
             "C. 热岛效应和水资源短缺",
-            "D. 减少碳排放"
+            "B. 推广节能建筑",
+            "D. 减少碳排放",
+            "A. 增加城市绿化"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "李老师在对话中明确提到学校正在研究城市气候变化带来的挑战，包括热岛效应和水资源短缺。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "李老师建议增加城市绿化的目的是什么？",
           "options": [
-            "A. 提高城市温度",
             "B. 改善空气质量",
-            "C. 增加能源消耗",
-            "D. 减少城市面积"
+            "D. 减少城市面积",
+            "A. 提高城市温度",
+            "C. 增加能源消耗"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "李老师说明增加城市绿化可以降低温度，改善空气质量，这是增加绿化面积的主要目的之一。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "学生可以参与城市气候变化的应对措施吗？",
           "options": [
-            "A. 不可以，只有专家可以参与",
-            "B. 可以，比如组织植树活动",
             "C. 可以，但需要付费",
-            "D. 只能宣传，不能实际参与"
+            "D. 只能宣传，不能实际参与",
+            "B. 可以，比如组织植树活动",
+            "A. 不可以，只有专家可以参与"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "李老师提到学生可以组织植树活动或者宣传节能减排知识，说明学生是可以参与的。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "对话中提到的‘热岛效应’是什么？",
           "options": [
-            "A. 水资源短缺",
             "B. 城市温度降低",
-            "C. 城市温度升高",
-            "D. 能源消耗增加"
+            "A. 水资源短缺",
+            "D. 能源消耗增加",
+            "C. 城市温度升高"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "虽然对话中未直接解释‘热岛效应’的具体定义，但提到它是城市气候变化带来的挑战之一，通常指城市温度高于周边地区。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Teacher Li, we discussed several urban climate-change issues.",
+        "W: Climate change brings many challenges, like the heat-island effect and water shortage. Our school studies responses.",
+        "M: Any concrete suggestions? Like more greening or energy-saving buildings?",
+        "W: Yes, more urban greening is effective: it lowers temperature and improves air. Energy-saving buildings also cut energy use and carbon emissions.",
+        "M: Interesting; can students join?",
+        "W: Sure, like planting trees or promoting energy-saving knowledge. Everyone can do their part.",
+        "M: OK, I'll organize classmates to join. Thanks, teacher!",
+        "W: You're welcome, hope you make real contributions."
+      ],
+      "vocab": [
+        {
+          "term": "热岛效应",
+          "pos": "名词",
+          "meaning": "城市热岛。",
+          "note": "热岛效应。",
+          "example": "热岛效应。"
+        },
+        {
+          "term": "绿化",
+          "pos": "名词",
+          "meaning": "植树绿化。",
+          "note": "绿化面积。",
+          "example": "增加城市绿化。"
+        },
+        {
+          "term": "碳排放",
+          "pos": "名词",
+          "meaning": "二氧化碳排放。",
+          "note": "碳排放。",
+          "example": "降低碳排放。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，增加城市绿化是有效的方法之一，可以降低温度，改善空气质量。",
+          "structure": "方法：增绿化降温、改善空气。",
+          "translation": "More greening lowers temperature and improves air.",
+          "note": "碳排放=carbon emission。"
         }
       ]
     }

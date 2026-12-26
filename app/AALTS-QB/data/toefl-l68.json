@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Which student is discussing online courses?",
           "options": [
-            "Sarah",
-            "A professor",
             "A teaching assistant",
-            "A guest speaker"
+            "A professor",
+            "A guest speaker",
+            "Sarah"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "Sarah is the one asking questions about online learning in the conversation.",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What is the main advice given about online learning?",
           "options": [
-            "Join study groups in person",
             "Avoid logging in daily",
             "Set a strict schedule",
+            "Join study groups in person",
             "Ignore emails from professors"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The professor advises Sarah to set a strict schedule for managing online courses.",
           "score": 1
         },
@@ -51,11 +51,11 @@
           "q": "How should group projects be handled in online courses?",
           "options": [
             "Avoid them altogether",
-            "Rely on in-person meetings",
             "Coordinate via messaging apps",
-            "Assign roles without discussion"
+            "Assign roles without discussion",
+            "Rely on in-person meetings"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The professor suggests using email or messaging apps to coordinate with group members for online projects.",
           "score": 1
         },
@@ -63,14 +63,54 @@
           "type": "match",
           "q": "What is the recommended way to contact the professor?",
           "options": [
-            "Send emails only",
             "Attend office hours on Zoom",
             "Post questions on social media",
-            "Wait for announcements"
+            "Wait for announcements",
+            "Send emails only"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The professor recommends contacting them during office hours on Zoom or via email.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我是萨拉，这学期选三门课，两门在线，时间管理有什么建议吗？",
+        "女：好，萨拉。首先给每门课定严格时间表，在线学习需要自律；记得每天登录、按时完成所有作业。",
+        "男：有道理，小组项目呢？",
+        "女：在线场景下小组项目可能有挑战，尽量通过邮件或通讯软件协调组员，分工和截止期限要明确。",
+        "男：谢谢，我记住了。有问题怎么联系教授？",
+        "女：多数教授有 Zoom 答疑时间，也可发邮件，但答疑时段回复通常更快。",
+        "女：祝你课程顺利，萨拉！"
+      ],
+      "vocab": [
+        {
+          "term": "self-discipline",
+          "pos": "n.",
+          "meaning": "自律",
+          "note": "self-control 自我约束",
+          "example": "Online learning requires self-discipline."
+        },
+        {
+          "term": "coordinate",
+          "pos": "v.",
+          "meaning": "协调；联络",
+          "note": "align 协调",
+          "example": "Coordinate with group members."
+        },
+        {
+          "term": "messaging app",
+          "pos": "n.",
+          "meaning": "通讯软件",
+          "note": "chat app 聊天工具",
+          "example": "Use a messaging app to coordinate."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Try to coordinate with your group members via email or a messaging app.",
+          "structure": "祈使省略句 Try to coordinate；via 引出两种方式，with members 作对象状语。",
+          "translation": "尽量通过邮件或通讯软件协调组员。",
+          "note": "coordinate 指协调；deadline 指截止期限。"
         }
       ]
     }

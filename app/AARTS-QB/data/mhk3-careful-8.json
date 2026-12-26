@@ -21,13 +21,13 @@
           "type": "careful",
           "q": "根据短文，专家建议人们采取哪些措施来保护个人信息？",
           "options": [
-            "使用简单的密码",
             "定期更换密码并使用复杂的密码",
             "经常访问不明网站",
+            "使用简单的密码",
             "不使用任何安全软件"
           ],
-          "ans": 1,
-          "explain": "解析：原文提到专家建议使用复杂的密码并定期更换，选项B正确。选项A与建议相反，选项C和D都是危险的行为。",
+          "ans": 0,
+          "explain": "原文提到专家建议使用复杂的密码并定期更换，选项A正确。选项C与建议相反，选项B和D都是危险的行为。",
           "layer": "detail",
           "score": 2
         },
@@ -35,13 +35,13 @@
           "type": "careful",
           "q": "短文主要想表达什么？",
           "options": [
-            "互联网让生活更便利",
             "网络安全问题不严重",
+            "互联网让生活更便利",
             "保护个人信息非常重要",
             "网络攻击无法防范"
           ],
           "ans": 2,
-          "explain": "解析：原文强调了提高网络安全意识的重要性，选项C是主旨。选项A和B是事实但不是主旨，选项D过于绝对。",
+          "explain": "原文强调了提高网络安全意识的重要性，选项C是主旨。选项B和A是事实但不是主旨，选项D过于绝对。",
           "layer": "mainidea",
           "score": 2
         },
@@ -51,11 +51,11 @@
           "options": [
             "使用防火墙",
             "点击不明链接",
-            "定期更新软件",
-            "使用双重认证"
+            "使用双重认证",
+            "定期更新软件"
           ],
           "ans": 1,
-          "explain": "解析：原文提到点击不明链接会导致网络攻击，选项B正确。选项A、C和D都是防范措施。",
+          "explain": "原文提到点击不明链接会导致网络攻击，选项B正确。选项A、D和C都是防范措施。",
           "layer": "detail",
           "score": 2
         },
@@ -64,12 +64,12 @@
           "q": "作者对提高网络安全意识的看法是什么？",
           "options": [
             "认为没有必要",
-            "认为非常重要",
             "认为只适用于专家",
+            "认为非常重要",
             "认为只适用于老年人"
           ],
-          "ans": 1,
-          "explain": "解析：原文最后一句提到提高网络安全意识对每个人都很重要，选项B正确。选项A、C和D都与原文不符。",
+          "ans": 2,
+          "explain": "原文最后一句提到提高网络安全意识对每个人都很重要，选项C正确。选项A、B和D都与原文不符。",
           "layer": "attitude",
           "score": 2
         },
@@ -77,15 +77,49 @@
           "type": "careful",
           "q": "短文没有提到以下哪项内容？",
           "options": [
-            "使用复杂的密码",
-            "安装防火墙和杀毒软件",
             "网络购物的风险",
+            "安装防火墙和杀毒软件",
+            "使用复杂的密码",
             "定期更换密码"
           ],
-          "ans": 2,
-          "explain": "解析：原文提到了使用复杂密码、安装防火墙和杀毒软件、定期更换密码，但没有具体提到网络购物的风险，选项C正确。",
+          "ans": 0,
+          "explain": "原文提到了使用复杂密码、安装防火墙和杀毒软件、定期更换密码，但没有具体提到网络购物的风险，选项A正确。",
           "layer": "infer",
           "score": 2
+        }
+      ],
+      "translation": [
+        "With the popularization of the internet, cybersecurity stands out increasingly. Many worry their information leaks when shopping, paying or handling personal affairs online. To protect personal information, experts advise using complex passwords and changing them regularly. In addition, installing firewalls and antivirus software matters greatly. Yet even with these measures, many still suffer online attacks from clicking unknown links or downloading unknown files. Raising cybersecurity awareness and learning to identify and guard against online fraud is therefore vital for everyone."
+      ],
+      "vocab": [
+        {
+          "term": "杀毒软件",
+          "pos": "名词",
+          "meaning": "查杀病毒的软件",
+          "note": "常说“安装杀毒软件”；不指“消除病毒的药物”。",
+          "example": "及时安装杀毒软件。"
+        },
+        {
+          "term": "攻击",
+          "pos": "名词",
+          "meaning": "侵入破坏网络系统的行为",
+          "note": "网络术语，常说“遭受网络攻击”；本义指武力进攻。",
+          "example": "警惕不明链接带来的攻击。"
+        },
+        {
+          "term": "防范",
+          "pos": "动词",
+          "meaning": "防备戒备",
+          "note": "常说“防范诈骗、风险防范”；区别于“防止”，防止指制止坏事发生。",
+          "example": "学会识别和防范网络诈骗。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "即使采取了这些措施，仍有很多人因为点击不明链接或下载未知文件而遭受网络攻击。",
+          "structure": "让步复句“即使……仍……”，“因为……而……”表原因。",
+          "translation": "Even with these measures, many still suffer online attacks from clicking unknown links or downloading unknown files.",
+          "note": "“遭受”译为 suffer。"
         }
       ]
     }

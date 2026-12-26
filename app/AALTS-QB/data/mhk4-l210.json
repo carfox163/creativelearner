@@ -20,56 +20,94 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "这位新生想了解什么信息？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "新生主要咨询了食堂和图书馆的信息。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "第二食堂有什么特点？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "学校附近的食堂和图书馆信息",
+            "宿舍分配情况",
+            "奖学金申请条件",
+            "选课报名流程"
           ],
           "ans": 0,
-          "explain": "第二食堂提供更多的地方特色菜。",
-          "score": 1
+          "explain": "新生主要咨询了食堂和图书馆的信息。",
+          "type": "ldialog",
+          "q": "新生主要咨询了哪些信息？"
         },
         {
-          "type": "ldialog",
-          "q": "图书馆的开放时间是什么时候？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "离宿舍最近",
+            "提供更多的地方特色菜",
+            "营业时间最长",
+            "价格最实惠"
+          ],
+          "ans": 1,
+          "explain": "第二食堂提供更多的地方特色菜。",
+          "type": "ldialog",
+          "q": "第二食堂有什么特色？"
+        },
+        {
+          "options": [
+            "仅工作日开放",
+            "早上八点开放，晚上十点关闭，周末照常开放",
+            "早上九点开放，晚上九点关闭",
+            "中午十二点才开放"
+          ],
+          "ans": 1,
+          "explain": "图书馆每天早上八点开放，晚上十点关闭。",
+          "type": "ldialog",
+          "q": "图书馆的开放时间是什么时候？"
+        },
+        {
+          "options": [
+            "前来咨询的新生",
+            "图书馆管理员",
+            "被咨询的学校工作人员（学长）",
+            "食堂经理"
           ],
           "ans": 2,
-          "explain": "图书馆每天早上八点开放，晚上十点关闭。",
-          "score": 1
+          "explain": "第一位说话的人是咨询者。",
+          "type": "ldialog",
+          "q": "第一位说话的人是什么身份？"
+        }
+      ],
+      "translation": [
+        "M: Hello, are you a freshman?",
+        "W: Yes, just enrolled. Can you help me find the cafeterias near school?",
+        "M: Sure. We have four: Canteens 1 to 4, each with different dishes.",
+        "W: Which has the best food?",
+        "M: Generally, Canteen 2 is popular, with more local specialties. Canteen 1 is cheaper, though.",
+        "W: Thanks! When does the library open?",
+        "M: 8 a.m. daily, closes 10 p.m.; open weekends too.",
+        "W: Understood, thanks for your help!",
+        "M: You're welcome, enjoy your studies!"
+      ],
+      "vocab": [
+        {
+          "term": "食堂",
+          "pos": "名词",
+          "meaning": "学校食堂。",
+          "note": "食堂。",
+          "example": "学校附近的食堂。"
         },
         {
-          "type": "ldialog",
-          "q": "第一位说话的人是谁？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 3,
-          "explain": "第一位说话的人是咨询者。",
-          "score": 1
+          "term": "特色菜",
+          "pos": "名词",
+          "meaning": "地方名菜。",
+          "note": "地方特色菜。",
+          "example": "地方特色菜。"
+        },
+        {
+          "term": "开放时间",
+          "pos": "名词",
+          "meaning": "开放时段。",
+          "note": "开放时间。",
+          "example": "开放时间是什么时候。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "一般来说，第二食堂的饭菜比较受欢迎，因为它提供更多的地方特色菜。",
+          "structure": "因果：特色菜多故受欢迎。",
+          "translation": "Canteen 2 is popular for more local specialties.",
+          "note": "食堂=canteen。"
         }
       ]
     }

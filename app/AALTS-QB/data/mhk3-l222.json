@@ -23,12 +23,12 @@
           "type": "match",
           "q": "这位女生最后选择了哪种宿舍？",
           "options": [
-            "单人间",
             "双人间",
             "三人间",
+            "单人间",
             "四人间"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "女生表示喜欢安静的环境，所以选择了单人间。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "单人间和其他宿舍类型相比有什么特点？",
           "options": [
+            "最受欢迎",
             "最便宜",
-            "最安静",
             "最热闹",
-            "最受欢迎"
+            "最安静"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男生提到单人间最贵，但最安静。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "女生是否需要预订宿舍？",
           "options": [
-            "不需要",
-            "需要预订",
+            "不确定",
             "暂时不预订",
-            "不确定"
+            "不需要",
+            "需要预订"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女生明确表示需要预订单人间。",
           "score": 1
         },
@@ -64,12 +64,51 @@
           "options": [
             "单人间",
             "双人间",
-            "三人间",
-            "四人间"
+            "四人间",
+            "三人间"
           ],
           "ans": 0,
           "explain": "男生提到单人间数量不多。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, may I help you?",
+        "W: Hello, I'd like to know about the freshman dorms.",
+        "M: Sure; we have four types: single, double, triple and four-person rooms. The single is priciest but quietest; double and triple are common, mid-priced; the four-person is cheapest but may be noisy.",
+        "W: Hmm, I prefer a quieter environment, so the single may suit me. Are singles still available?",
+        "M: Yes, but few. Need to book?",
+        "W: Yes, please book it!"
+      ],
+      "vocab": [
+        {
+          "term": "宿舍",
+          "pos": "名词",
+          "meaning": "学生住宿房间。",
+          "note": "新生宿舍。",
+          "example": "新生宿舍情况。"
+        },
+        {
+          "term": "单人间",
+          "pos": "名词",
+          "meaning": "一人房间。",
+          "note": "单人间最贵。",
+          "example": "单人间最贵。"
+        },
+        {
+          "term": "双人间",
+          "pos": "名词",
+          "meaning": "两人房间。",
+          "note": "双人间常见。",
+          "example": "双人间和三人间比较常见。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "单人间最贵，但最安静；双人间和三人间比较常见，价格适中；四人间最便宜，但可能比较热闹。",
+          "structure": "比较：各档宿舍价格与安静程度。",
+          "translation": "Single priciest but quietest; four-person cheapest but noisy.",
+          "note": "双人间=double room。"
         }
       ]
     }

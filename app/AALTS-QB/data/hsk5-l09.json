@@ -24,14 +24,49 @@
           "type": "sdialog",
           "q": "男士打算怎么去火车站？",
           "options": [
-            "打车去。",
             "坐 12 路公交。",
+            "坐地铁。",
             "步行过去。",
-            "坐地铁。"
+            "打车去。"
           ],
-          "ans": 1,
-          "explain": "B 正确：女士建议坐 12 路到底站。A 打车、C 步行、D 地铁均未提及。",
+          "ans": 0,
+          "explain": "A 正确：女士建议坐 12 路到底站。D 打车、C 步行、B 地铁均未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Excuse me, which bus goes to the railway station?",
+        "F: Take Bus No.12 to the terminal, walk two hundred meters forward after getting off; it's easier than taking a taxi."
+      ],
+      "vocab": [
+        {
+          "term": "火车站",
+          "pos": "名词",
+          "meaning": "铁路车站",
+          "note": "也称车站",
+          "example": "去火车站。"
+        },
+        {
+          "term": "公交",
+          "pos": "名词",
+          "meaning": "公共汽车",
+          "note": "也称公交车",
+          "example": "坐几路公交。"
+        },
+        {
+          "term": "省事",
+          "pos": "形容词",
+          "meaning": "简便省力",
+          "note": "也称省事",
+          "example": "比打车省事。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "坐 12 路到底站，下车往前走两百米就到，比打车省事。",
+          "structure": "承接句：先写坐 12 路到底站，再接下车前行两百米、比打车省事。",
+          "translation": "Take Bus No.12 to the terminal, walk two hundred meters forward after getting off; it's easier than taking a taxi.",
+          "note": "“底站”即终点站。"
         }
       ]
     },
@@ -46,14 +81,49 @@
           "type": "sdialog",
           "q": "现在的时间大概是？",
           "options": [
-            "快到十一点半了。",
-            "大约九点。",
+            "早上九点。",
             "已经过了十一点半。",
-            "早上九点。"
+            "快到十一点半了。",
+            "大约九点。"
           ],
-          "ans": 1,
-          "explain": "B 正确：男士说现在才九点，时间充裕。A 临近末班、C 已过末班，不符；D 是早上，语境为晚间出行。",
+          "ans": 3,
+          "explain": "D 正确：男士说现在才九点，时间充裕。C 临近末班、B 已过末班，不符；A 是早上，语境为晚间出行。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "F: What time is the last subway train? I'm afraid I'll miss it.",
+        "M: This line's last train is half past eleven; it's only nine now, so there's plenty of time."
+      ],
+      "vocab": [
+        {
+          "term": "末班",
+          "pos": "名词",
+          "meaning": "最后班次",
+          "note": "也称末班车",
+          "example": "地铁末班。"
+        },
+        {
+          "term": "充裕",
+          "pos": "形容词",
+          "meaning": "充足宽裕",
+          "note": "也称充足",
+          "example": "时间还很充裕。"
+        },
+        {
+          "term": "赶不上",
+          "pos": "动词",
+          "meaning": "错过",
+          "note": "也称赶不及",
+          "example": "怕赶不上。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这条线末班十一点半，现在才九点，时间还很充裕。",
+          "structure": "因果句：先写末班十一点半、现在才九点，接出时间充裕。",
+          "translation": "This line's last train is half past eleven; it's only nine now, so there's plenty of time.",
+          "note": "“充裕”即充足。"
         }
       ]
     },
@@ -68,14 +138,49 @@
           "type": "sdialog",
           "q": "图书馆是什么样的？",
           "options": [
-            "白色外墙，在教学楼前面。",
             "红色外墙，教学楼后面。",
+            "白色外墙，在教学楼前面。",
             "门口有一排松树。",
             "和教学楼连在一起。"
           ],
-          "ans": 1,
-          "explain": "B 正确：图书馆在教学楼后面、红色外墙。A 颜色位置相反；C 是竹子而非松树；D 未提及相连。",
+          "ans": 0,
+          "explain": "A 正确：图书馆在教学楼后面、红色外墙。B 颜色位置相反；C 是竹子而非松树；D 未提及相连。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you know where the library is? I've looked for it for a while and can't find it.",
+        "F: Right behind the teaching building, the building with the red exterior wall; there's a row of bamboo by the entrance."
+      ],
+      "vocab": [
+        {
+          "term": "图书馆",
+          "pos": "名词",
+          "meaning": "藏书阅读场所",
+          "note": "也称书库",
+          "example": "图书馆在哪儿。"
+        },
+        {
+          "term": "外墙",
+          "pos": "名词",
+          "meaning": "外部墙面",
+          "note": "也称外立面",
+          "example": "红色外墙。"
+        },
+        {
+          "term": "竹子",
+          "pos": "名词",
+          "meaning": "竹类植物",
+          "note": "也称竹",
+          "example": "一排竹子。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "就在教学楼后面，红色外墙的那栋，门口有一排竹子。",
+          "structure": "方位句：先写在教学楼后面，再接红外墙、门口一排竹子。",
+          "translation": "Right behind the teaching building, the building with the red exterior wall; there's a row of bamboo by the entrance.",
+          "note": "“一排”即一行。"
         }
       ]
     }

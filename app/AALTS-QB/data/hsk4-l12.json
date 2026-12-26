@@ -25,11 +25,11 @@
           "q": "他们讨论的项目启动会建议几点开始？",
           "options": [
             "上午八点半",
-            "上午九点半",
             "下午两点",
-            "下午三点"
+            "下午三点",
+            "上午九点半"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，小王建议上午九点半开始会议，所以答案是上午九点半。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "会议需要准备什么材料？",
           "options": [
+            "产品宣传册",
             "个人简历",
             "项目计划书和预算表",
-            "客户名单",
-            "产品宣传册"
+            "客户名单"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，小王建议带上项目计划书和预算表，所以答案是项目计划书和预算表。",
           "score": 1
         },
@@ -63,14 +63,58 @@
           "type": "ldialog",
           "q": "会议时间为什么建议选在工作日的上午？",
           "options": [
-            "因为上午工作效率高",
-            "因为下午大家都很忙",
             "因为上午没人参会",
-            "因为上午空气好"
+            "因为下午大家都很忙",
+            "因为上午空气好",
+            "因为上午工作效率高"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，小王认为上午大家都能集中精力，所以答案是上午工作效率高。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiao Wang, about next week's project kickoff meeting, do you have any suggestions?",
+        "W: I think we should first set the meeting time, preferably a weekday morning, so everyone can focus.",
+        "M: Yeah, I agree. What about the location? Is the company meeting room enough?",
+        "W: Enough. The last department meeting was there, but we need to book the equipment in advance.",
+        "M: OK, I'll contact the admin department. Also, what materials do we need to prepare?",
+        "W: I suggest bringing the project plan and budget sheet so it's easy to discuss.",
+        "M: No problem. By the way, what time does the meeting start?",
+        "W: Half past nine in the morning, so everyone has enough time for the commute.",
+        "M: Fine, then that's settled. I'll email everyone to notify them.",
+        "W: OK, goodbye!",
+        "M: Goodbye!"
+      ],
+      "vocab": [
+        {
+          "term": "项目启动会",
+          "pos": "名词短语",
+          "meaning": "项目开始的会议",
+          "note": "也称启动会",
+          "example": "下周的项目启动会。"
+        },
+        {
+          "term": "预算表",
+          "pos": "名词短语",
+          "meaning": "经费收支计划表",
+          "note": "也称预算表",
+          "example": "项目计划书和预算表。"
+        },
+        {
+          "term": "通勤",
+          "pos": "动词",
+          "meaning": "上下班往返路程",
+          "note": "也称通勤上下班",
+          "example": "足够的时间通勤。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我认为我们应该先确定会议时间，最好选在工作日的上午，这样大家都能集中精力。",
+          "structure": "建议句：先提出先确定会议时间，后句说明宜选工作日上午以便集中精力。",
+          "translation": "I think we should first set the meeting time, preferably a weekday morning, so everyone can focus.",
+          "note": "“确定”即定下；“集中精力”即专心。"
         }
       ]
     }

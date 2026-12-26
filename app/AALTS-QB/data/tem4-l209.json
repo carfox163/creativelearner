@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "What will the weather be like in the morning tomorrow?",
           "options": [
+            "Windy",
             "Sunny",
-            "Rainy",
             "Cloudy",
-            "Windy"
+            "Rainy"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话内容，明天上午天气预报是晴朗的。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "What is the wind speed mentioned in the forecast?",
           "options": [
-            "5 km/h",
             "15 km/h",
+            "30 km/h",
             "25 km/h",
-            "30 km/h"
+            "5 km/h"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到风速将是15公里每小时。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "What is the chance of thunderstorms in the afternoon?",
           "options": [
-            "10%",
-            "20%",
             "30%",
-            "50%"
+            "50%",
+            "10%",
+            "20%"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话，下午有30%的雷雨可能性。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "ldialog",
           "q": "What does the man plan to do if the weather changes?",
           "options": [
+            "Go shopping",
             "Stay home",
             "Visit the park",
-            "Check the radar",
-            "Go shopping"
+            "Check the radar"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "对话中提到如果天气变化，男人计划查看雷达。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，安娜，查明天天气预报了吗？",
+        "女：查了，上午晴，最高 25 摄氏度，下午可能下雨。",
+        "男：真的？有点难预测。风速呢？",
+        "女：中等，约每小时 15 公里。下午出门最好带伞。",
+        "男：好建议，打算去公园，还值得去吗？",
+        "女：可以，但要备好下雨。预报还说雷阵雨概率 30%。",
+        "男：好，晚点看雷达看天气变没变，谢谢提醒！",
+        "女：不客气，别淋着！"
+      ],
+      "vocab": [
+        {
+          "term": "forecast",
+          "pos": "n.",
+          "meaning": "预报；预测",
+          "note": "可数。",
+          "example": "Weather forecast."
+        },
+        {
+          "term": "moderate",
+          "pos": "adj.",
+          "meaning": "中等的；温和的",
+          "note": "形容词。",
+          "example": "Moderate wind."
+        },
+        {
+          "term": "radar",
+          "pos": "n.",
+          "meaning": "雷达；气象雷达",
+          "note": "可数/不可数。",
+          "example": "Check the radar."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It will be moderate, around 15 kilometers per hour.",
+          "structure": "主系表；around 约数状语；per 介词。",
+          "translation": "中等，约每小时 15 公里。",
+          "note": "forecast 预报；moderate 中等的。"
         }
       ]
     }

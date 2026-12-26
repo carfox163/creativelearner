@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士需要寄什么到上海？",
           "options": [
-            "一本书",
             "一份文件",
+            "一本书",
             "一件衣服",
             "一束花"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士说她需要寄一份文件到上海。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "他们需要多少邮票？",
           "options": [
-            "10元",
             "20元",
             "30元",
-            "40元"
+            "40元",
+            "10元"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士说她需要一封航空信，大概需要20元。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "女士是否需要包装？",
           "options": [
-            "需要",
             "不需要",
+            "不确定",
             "不知道",
-            "不确定"
+            "需要"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士说她不需要包装。",
           "score": 1
         },
@@ -63,14 +63,57 @@
           "type": "match",
           "q": "快递是哪种服务？",
           "options": [
-            "陆运",
+            "铁路",
             "水运",
-            "空运",
-            "铁路"
+            "陆运",
+            "空运"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "女士说她需要一封航空信。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you need to send a courier?",
+        "W: Yes, I need to send a document to Shanghai.",
+        "M: What denomination stamp do you need?",
+        "W: I need an airmail letter, about 20 yuan.",
+        "M: OK, do you need packaging?",
+        "W: No, I'll pack it myself.",
+        "M: Then have you prepared the document?",
+        "W: Yes, the document is ready.",
+        "M: OK, please sign here.",
+        "W: OK, thanks."
+      ],
+      "vocab": [
+        {
+          "term": "航空信",
+          "pos": "n.",
+          "meaning": "通过航空运输寄出的信件。",
+          "note": "航空指用飞机运送。",
+          "example": "我需要一封航空信。"
+        },
+        {
+          "term": "邮票",
+          "pos": "n.",
+          "meaning": "贴在信封上、表示已付邮资的纸片。",
+          "note": "面额指票面金额。",
+          "example": "你需要什么面额的邮票？"
+        },
+        {
+          "term": "文件",
+          "pos": "n.",
+          "meaning": "公文、资料等纸质材料。",
+          "note": "可指信件、档案等。",
+          "example": "我需要寄一份文件到上海。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我需要一封航空信，大概需要20元。",
+          "structure": "省略主语 I 的应答句；我 为主语，需要一封航空信 为谓语，大概需要20元 为补充。",
+          "translation": "I need an airmail letter, about 20 yuan.",
+          "note": "airmail 指航空信；stamp 指邮票。"
         }
       ]
     }

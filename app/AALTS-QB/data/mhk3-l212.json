@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "他们想参观哪个展厅？",
           "options": [
-            "A. 现代艺术展",
             "B. 古代文物展",
             "C. 自然历史展",
+            "A. 现代艺术展",
             "D. 动物标本展"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，女士提到他们想看看古代文物展。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "古代文物展在哪里？",
           "options": [
-            "A. 一楼",
             "B. 二楼",
+            "D. 四楼",
             "C. 三楼",
-            "D. 四楼"
+            "A. 一楼"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男士提到古代文物展在二楼。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "展厅里有什么文物？",
           "options": [
-            "A. 陶瓷、青铜器、书画",
             "B. 绘画、雕塑、木刻",
-            "C. 玉器、瓷器、玻璃",
-            "D. 铜器、铁器、陶器"
+            "D. 铜器、铁器、陶器",
+            "A. 陶瓷、青铜器、书画",
+            "C. 玉器、瓷器、玻璃"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "男士提到展厅里有陶瓷、青铜器、书画等文物。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "参观展厅时需要注意什么？",
           "options": [
-            "A. 带上相机",
             "B. 注意光线比较暗",
+            "A. 带上相机",
             "C. 带上耳机",
             "D. 穿着正式"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男士提醒展厅里光线比较暗，记得带眼镜。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, which hall interests you?",
+        "W: We want to see the ancient-relic exhibition; I hear there are many precious relics.",
+        "M: OK, it's on the second floor; the hall is large, with ceramics, bronzes and calligraphy-painting.",
+        "W: Really? Let's go quickly!",
+        "M: Yes, but the hall is dim; remember to bring glasses.",
+        "W: OK, thanks for the reminder.",
+        "M: You're welcome; ask me any questions during the visit.",
+        "W: OK, let's go in and look!"
+      ],
+      "vocab": [
+        {
+          "term": "陶瓷",
+          "pos": "名词",
+          "meaning": "陶器瓷器。",
+          "note": "陶瓷展品。",
+          "example": "陶瓷、青铜器、书画等。"
+        },
+        {
+          "term": "青铜器",
+          "pos": "名词",
+          "meaning": "铜锡合金古器。",
+          "note": "青铜器。",
+          "example": "青铜器。"
+        },
+        {
+          "term": "书画",
+          "pos": "名词",
+          "meaning": "书法绘画。",
+          "note": "书画。",
+          "example": "书画等。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，古代文物展在二楼，展厅很大，有陶瓷、青铜器、书画等。",
+          "structure": "导览：文物展在二楼，展品齐全。",
+          "translation": "The relic show is on the 2nd floor with ceramics, bronzes and paintings.",
+          "note": "青铜器=bronze。"
         }
       ]
     }

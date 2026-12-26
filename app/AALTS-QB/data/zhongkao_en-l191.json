@@ -25,14 +25,52 @@
           "type": "sdialog",
           "q": "How many passengers are there?",
           "options": [
-            "One",
-            "Two",
             "Three",
-            "Four"
+            "One",
+            "Four",
+            "Two"
           ],
-          "ans": 0,
-          "explain": "中文解析：对话中 W 未提及其他乘客，故只有一名乘客。其他选项为干扰项。",
+          "ans": 1,
+          "explain": "对话中 W 未提及其他乘客，故只有一名乘客。其他选项为干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，需要帮忙吗？",
+        "女：好，我想订下周一去上海的机票。",
+        "男：好的，请问出发城市是？",
+        "女：北京。",
+        "男：好，几位乘客？"
+      ],
+      "vocab": [
+        {
+          "term": "book a flight",
+          "pos": "v.",
+          "meaning": "订机票",
+          "note": "reserve a flight 订航班",
+          "example": "Book a flight to Shanghai."
+        },
+        {
+          "term": "departure city",
+          "pos": "n.",
+          "meaning": "出发城市",
+          "note": "origin city 起飞机场",
+          "example": "Departure city?"
+        },
+        {
+          "term": "passenger",
+          "pos": "n.",
+          "meaning": "乘客",
+          "note": "traveller 旅客",
+          "example": "How many passengers are there?"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "How many passengers are there?",
+          "structure": "How many 提问数量，后接可数名词复数；there be 疑问倒装。",
+          "translation": "几位乘客？",
+          "note": "departure 指出发；passenger 指乘客。"
         }
       ]
     },
@@ -48,13 +86,50 @@
           "q": "Why was the flight delayed?",
           "options": [
             "Technical problem",
-            "Bad weather",
             "Late departure",
+            "Bad weather",
             "Full booking"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中 M 明确提到 due to bad weather，故为天气原因延误。其他选项为干扰项。",
+          "ans": 2,
+          "explain": "对话中 M 明确提到 due to bad weather，故为天气原因延误。其他选项为干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：请问，这个登机口是去巴黎的吗？",
+        "男：不是，您的登机口是 5 号，在那边。",
+        "女：5 号口，我还以为航班本来准点。",
+        "男：我知道，因为天气不好有小幅延误。"
+      ],
+      "vocab": [
+        {
+          "term": "gate",
+          "pos": "n.",
+          "meaning": "登机口",
+          "note": "boarding gate 登机口",
+          "example": "Your gate is Gate 5."
+        },
+        {
+          "term": "delay",
+          "pos": "n./v.",
+          "meaning": "延误",
+          "note": "hold-up 耽搁",
+          "example": "A small delay due to bad weather."
+        },
+        {
+          "term": "on time",
+          "pos": "phr.",
+          "meaning": "准时",
+          "note": "punctual 按时",
+          "example": "The flight was on time."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Your gate is Gate 5, over there.",
+          "structure": "Your gate 为主语，is 为系动词，over there 作地点状语。",
+          "translation": "您的登机口是 5 号，在那边。",
+          "note": "gate 指登机口；delay 指延误。"
         }
       ]
     },
@@ -70,13 +145,50 @@
           "q": "Where is the man's luggage?",
           "options": [
             "Here",
+            "In the next room",
             "There",
-            "Over there",
-            "In the next room"
+            "Over there"
           ],
-          "ans": 2,
-          "explain": "中文解析：对话中 W 回答 'Yes, here it is'，明确指出行李在此处。其他选项为干扰项。",
+          "ans": 3,
+          "explain": "对话中 W 回答 'Yes, here it is'，明确指出行李在此处。其他选项为干扰项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：请问，拿到我的行李了吗？",
+        "女：我查一下，有，在这儿。行李提取处在那边。",
+        "男：谢谢，对了，航班上有什么不顺吗？",
+        "女：没有，一路很顺利。"
+      ],
+      "vocab": [
+        {
+          "term": "luggage",
+          "pos": "n.",
+          "meaning": "行李",
+          "note": "baggage 行李",
+          "example": "Have you got my luggage?"
+        },
+        {
+          "term": "baggage claim",
+          "pos": "n.",
+          "meaning": "行李提取处",
+          "note": "baggage pickup 取行李处",
+          "example": "Baggage claim is over there."
+        },
+        {
+          "term": "smooth",
+          "pos": "adj.",
+          "meaning": "顺利的；平稳的",
+          "note": "steady 平稳",
+          "example": "It was quite smooth."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Baggage claim is over there.",
+          "structure": "Baggage claim 为主语，is 为系动词，over there 作地点状语。",
+          "translation": "行李提取处在那边。",
+          "note": "luggage 指行李；smooth 指顺利的。"
         }
       ]
     }

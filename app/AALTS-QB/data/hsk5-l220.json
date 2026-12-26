@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位顾客点了哪些菜？",
           "options": [
-            "鱼香肉丝、宫保鸡丁、番茄蛋汤",
-            "北京烤鸭、清蒸鱼、麻婆豆腐",
+            "清蒸鲈鱼、蒜蓉西兰花、酸梅汤",
             "水煮牛肉、蒜蓉炒空心菜、冰红茶",
-            "清蒸鲈鱼、蒜蓉西兰花、酸梅汤"
+            "北京烤鸭、清蒸鱼、麻婆豆腐",
+            "鱼香肉丝、宫保鸡丁、番茄蛋汤"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "第一位顾客点了鱼香肉丝、宫保鸡丁和番茄蛋汤。",
           "score": 1
         },
@@ -38,11 +38,11 @@
           "q": "第二位顾客点了什么菜？",
           "options": [
             "北京烤鸭、清蒸鱼、麻婆豆腐",
-            "水煮牛肉、回锅肉、蒜蓉炒空心菜",
+            "清蒸鲈鱼、蒜蓉西兰花、酸梅汤",
             "鱼香茄子、干煸豆角、酸辣汤",
-            "清蒸鲈鱼、蒜蓉西兰花、酸梅汤"
+            "水煮牛肉、回锅肉、蒜蓉炒空心菜"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "第二位顾客点了水煮牛肉和蒜蓉炒空心菜。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "第一位顾客是如何付款的？",
           "options": [
-            "用微信支付",
-            "用支付宝支付",
+            "用现金",
             "刷卡",
-            "用现金"
+            "用微信支付",
+            "用支付宝支付"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "第一位顾客选择了刷卡付款。",
           "score": 1
         },
@@ -63,14 +63,62 @@
           "type": "match",
           "q": "第二位顾客需要喝点什么？",
           "options": [
-            "一杯冰红茶",
-            "一杯柠檬水",
+            "一杯牛奶",
             "一杯咖啡",
-            "一杯牛奶"
+            "一杯冰红茶",
+            "一杯柠檬水"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "第二位顾客要了一杯冰红茶。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: I'd like one shredded pork with garlic sauce, one kung pao chicken, and a potato shreds with green pepper.",
+        "M: All right. Would you like any soup or drinks?",
+        "W: I'll have one tomato and egg soup.",
+        "M: All right, that's 78 yuan total. Cash or card?",
+        "W: Card.",
+        "M: All right, please sign here.",
+        "M: Hello, welcome!",
+        "W: What are your signature dishes?",
+        "M: Our signature dishes are Beijing roast duck, steamed fish, and mapo tofu.",
+        "W: I like spicy food, so recommend a spicy dish.",
+        "M: Then try boiled beef in chili oil or twice-cooked pork; both are spicy.",
+        "W: All right, I'll take one boiled beef in chili oil, plus stir-fried water spinach with garlic.",
+        "M: All right, would you like anything to drink?",
+        "W: One iced black tea."
+      ],
+      "vocab": [
+        {
+          "term": "特色菜",
+          "pos": "名词",
+          "meaning": "招牌菜品",
+          "note": "招牌菜品",
+          "example": "The restaurant's signature dishes are roast duck and steamed fish."
+        },
+        {
+          "term": "水煮牛肉",
+          "pos": "名词",
+          "meaning": "水煮辣味牛肉",
+          "note": "水煮辣味牛肉",
+          "example": "Boiled beef in chili oil is spicy."
+        },
+        {
+          "term": "鱼香肉丝",
+          "pos": "动词",
+          "meaning": "经典川菜",
+          "note": "点餐菜品",
+          "example": "我想要一份鱼香肉丝"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我喜欢吃辣的，那推荐一下辣菜吧。",
+          "structure": "因果+请求复句，先说明喜辣，再据此请对方推荐辣菜。",
+          "translation": "I like spicy food, so recommend a spicy dish.",
+          "note": "「辣的」即辣味食物。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "志愿者每周至少需要工作多少小时？",
           "options": [
-            "2小时",
             "4小时",
             "6小时",
-            "8小时"
+            "8小时",
+            "2小时"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，M提到希望志愿者每周至少工作4小时。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "报名志愿者需要做什么？",
           "options": [
-            "缴纳费用",
             "填写申请表并面试",
+            "参加体能测试",
             "提供学历证明",
-            "参加体能测试"
+            "缴纳费用"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "M明确提到需要填写申请表并参加面试。",
           "score": 1
         },
@@ -49,10 +49,10 @@
           "type": "ldialog",
           "q": "W打算什么时候去社区中心？",
           "options": [
-            "今天",
+            "下周",
             "明天",
             "后天",
-            "下周"
+            "今天"
           ],
           "ans": 1,
           "explain": "W在对话最后提到明天可以去社区中心看看。",
@@ -62,14 +62,56 @@
           "type": "ldialog",
           "q": "志愿者主要做什么工作？",
           "options": [
-            "开公司",
             "教英语",
+            "开公司",
             "组织社区活动",
             "做医生"
           ],
           "ans": 2,
           "explain": "M提到志愿者主要帮助组织社区活动、照顾老人和儿童。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you looking for volunteer work?",
+        "W: Yes, I heard the community center recruits volunteers; could you introduce the work?",
+        "M: Of course. We mainly need help organizing community events, caring for the elderly and children, and some simple cleanup.",
+        "W: Sounds meaningful. How many hours a week can I work?",
+        "M: We hope volunteers work at least 4 hours a week, but times can be flexible.",
+        "W: OK, what procedures does sign-up need?",
+        "M: Fill in a simple application and take a short interview.",
+        "W: Understood; may I visit the community center tomorrow?",
+        "M: No problem; welcome to our volunteer team!"
+      ],
+      "vocab": [
+        {
+          "term": "申请表",
+          "pos": "名词",
+          "meaning": "申请填写的表格。",
+          "note": "填写申请表。",
+          "example": "填写一份简单的申请表。"
+        },
+        {
+          "term": "面试",
+          "pos": "名词",
+          "meaning": "当面考核。",
+          "note": "短时间的面试。",
+          "example": "参加一个短时间的面试。"
+        },
+        {
+          "term": "灵活安排",
+          "pos": "动词",
+          "meaning": "时间弹性安排。",
+          "note": "时间灵活安排。",
+          "example": "具体时间可以灵活安排。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我们希望志愿者每周至少工作4小时，但具体时间可以灵活安排。",
+          "structure": "要求：每周至少4小时，时间弹性。",
+          "translation": "At least 4 hours a week, with flexible times.",
+          "note": "面试=interview。"
         }
       ]
     }

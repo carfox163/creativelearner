@@ -23,14 +23,49 @@
           "type": "sdialog",
           "q": "What will the weather be like in the afternoon tomorrow?",
           "options": [
-            "Sunny",
             "Rainy",
-            "Cloudy",
-            "Windy"
+            "Windy",
+            "Sunny",
+            "Cloudy"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话中女士的回答，明天下午可能会下雨，所以正确答案是 'Rainy'。'Sunny'、'Cloudy' 和 'Windy' 都与女士所述不符。",
+          "ans": 0,
+          "explain": "根据对话中女士的回答，明天下午可能会下雨，所以正确答案是 'Rainy'。'Sunny'、'Cloudy' 和 'Windy' 都与女士所述不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，能说明天的天气预报吗？",
+        "W：好，上午晴朗，下午可能有雨。"
+      ],
+      "vocab": [
+        {
+          "term": "forecast",
+          "pos": "n.",
+          "meaning": "预报",
+          "note": "可数，weather forecast 天气预报。",
+          "example": "The weather forecast for tomorrow.（明天预报。）"
+        },
+        {
+          "term": "sunny",
+          "pos": "adj.",
+          "meaning": "晴朗的",
+          "note": "名词 sun。",
+          "example": "It will be sunny.（会放晴。）"
+        },
+        {
+          "term": "rain",
+          "pos": "v.",
+          "meaning": "下雨",
+          "note": "名词 rain。",
+          "example": "It might rain.（可能下雨。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It will be sunny in the morning, but it might rain in the afternoon.",
+          "structure": "but 并列；will be sunny 系表；might rain 谓语。",
+          "translation": "上午晴朗，下午可能有雨。",
+          "note": "forecast 预报；sunny 晴。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "Why is the woman worried about hiking this weekend?",
           "options": [
-            "It will rain",
             "It will be too windy",
             "It will be too hot",
+            "It will rain",
             "It will be too cold"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话中女士的回答，她担心这个周末风太大，不适合远足，所以正确答案是 'It will be too windy'。其他选项与对话内容不符。",
+          "ans": 0,
+          "explain": "根据对话中女士的回答，她担心这个周末风太大，不适合远足，所以正确答案是 'It will be too windy'。其他选项与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：这周末打算去徒步吗？",
+        "W：打算，但担心风太大，不适合徒步。"
+      ],
+      "vocab": [
+        {
+          "term": "windy",
+          "pos": "adj.",
+          "meaning": "有风的；大风的",
+          "note": "名词 wind。",
+          "example": "It might be too windy.（风可能太大。）"
+        },
+        {
+          "term": "hike",
+          "pos": "v.",
+          "meaning": "徒步；远足",
+          "note": "名词 hiker。",
+          "example": "Go hiking this weekend.（这周末徒步。）"
+        },
+        {
+          "term": "worry",
+          "pos": "v.",
+          "meaning": "担心",
+          "note": "be worried about。",
+          "example": "I'm worried it might be too windy.（我担心风太大。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'm worried it might be too windy for hiking.",
+          "structure": "主干 I'm worried；it might be... 宾语从句；for hiking 状语。",
+          "translation": "我担心风太大，不适合徒步。",
+          "note": "windy 有风；hike 徒步。"
         }
       ]
     },
@@ -67,14 +137,49 @@
           "type": "sdialog",
           "q": "What does the weather forecast say about next week?",
           "options": [
-            "It will be sunny",
-            "It will be colder than usual",
             "It will be rainier",
-            "It will be windier"
+            "It will be windier",
+            "It will be colder than usual",
+            "It will be sunny"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话中女士的回答，天气预报说下周会比平时冷得多，所以正确答案是 'It will be colder than usual'。其他选项与对话内容不符。",
+          "ans": 2,
+          "explain": "根据对话中女士的回答，天气预报说下周会比平时冷得多，所以正确答案是 'It will be colder than usual'。其他选项与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：听下周的天气预报了吗？",
+        "W：听了，说会比平时冷很多，所以得带厚衣服。"
+      ],
+      "vocab": [
+        {
+          "term": "usual",
+          "pos": "adj.",
+          "meaning": "平常的；通常的",
+          "note": "副词 usually。",
+          "example": "Much colder than usual.（比平时冷很多。）"
+        },
+        {
+          "term": "pack",
+          "pos": "v.",
+          "meaning": "打包；收拾",
+          "note": "名词 pack。",
+          "example": "Pack warmer clothes.（带厚衣服。）"
+        },
+        {
+          "term": "warmer",
+          "pos": "adj.",
+          "meaning": "更暖和的；更厚的",
+          "note": "比较级，原级 warm。",
+          "example": "Warmer clothes.（厚衣服。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Yes, it says it will be much colder than usual, so I need to pack warmer clothes.",
+          "structure": "so 并列因果；it says 宾语从句；than usual 比较。",
+          "translation": "说会比平时冷很多，所以得带厚衣服。",
+          "note": "usual 平常；pack 打包。"
         }
       ]
     }

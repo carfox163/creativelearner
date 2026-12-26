@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Which coat has a higher discount?",
           "options": [
-            "The first coat has a 30% discount.",
-            "The second coat has a 30% discount.",
             "Both coats have the same discount.",
+            "The second coat has a 30% discount.",
+            "The first coat has a 30% discount.",
             "Neither coat is on sale."
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "第一件外套有30%的折扣。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What is the original price of the first coat?",
           "options": [
-            "$105",
             "$150",
-            "$120",
-            "$180"
+            "$180",
+            "$105",
+            "$120"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "第一件外套的原价是150美元。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "Why does the student choose the first coat?",
           "options": [
-            "Because it is cheaper.",
             "Because it is more stylish.",
-            "Because it has a higher discount.",
-            "Because it is easier to buy."
+            "Because it is cheaper.",
+            "Because it is easier to buy.",
+            "Because it has a higher discount."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "因为这件外套更时尚。",
           "score": 1
         },
@@ -65,12 +65,55 @@
           "options": [
             "$105",
             "$120",
-            "$150",
-            "$180"
+            "$180",
+            "$150"
           ],
           "ans": 0,
           "explain": "第一件外套的最终价格是105美元。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，购物需要帮忙吗？",
+        "W：需要，我在找一件新冬装。有中号的吗？",
+        "M：我看看。给您。这件打七折，又暖又时髦。",
+        "W：看着不错！现在多少钱？",
+        "M：原价 150 美元，打折后只要 105 美元。",
+        "W：好，我买这件。有其他中号外套吗？",
+        "M：有，这件也在打折，不过只打八折。便宜一点，但料子没那么好。",
+        "W：我还是买第一件吧。谢谢！",
+        "短文：",
+        "一名学生在服装店比较两件外套。第一件打七折，第二件打八折。学生决定买第一件，因为它外观更好、料子更佳，尽管略贵一些。"
+      ],
+      "vocab": [
+        {
+          "term": "stylish",
+          "pos": "adj.",
+          "meaning": "时髦的；时尚的",
+          "note": "名词 style，近义 fashionable。",
+          "example": "The coat is warm and stylish.（外套又暖又时髦。）"
+        },
+        {
+          "term": "discount",
+          "pos": "n.",
+          "meaning": "折扣；优惠",
+          "note": "可数，on sale 打折。",
+          "example": "The coat is 30% off the discount.（外套打七折。）"
+        },
+        {
+          "term": "material",
+          "pos": "n.",
+          "meaning": "料子；材料",
+          "note": "不可数，近义 fabric。",
+          "example": "The material of the second coat is not as good.（第二件料子没那么好。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The student decides to buy the first coat because it looks better and the material is better, even though it is slightly more expensive.",
+          "structure": "主干 student decides to buy the coat；because 原因状语从句；even though 让步状语从句。",
+          "translation": "学生决定买第一件，因为它外观更好、料子更佳，尽管略贵一些。",
+          "note": "slightly 略微；even though 尽管。"
         }
       ]
     }

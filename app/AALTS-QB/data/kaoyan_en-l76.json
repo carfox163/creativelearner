@@ -26,9 +26,9 @@
           "q": "What is the main topic of the conversation?",
           "options": [
             "The candidate's reasons for applying",
-            "The company's training programs",
             "The candidate's strengths and weaknesses",
-            "The HR manager's daily routine"
+            "The HR manager's daily routine",
+            "The company's training programs"
           ],
           "ans": 0,
           "explain": "对话主要围绕候选人为何申请职位展开。",
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What does the candidate mention as a weakness?",
           "options": [
-            "Poor communication skills",
-            "Being too perfectionistic",
+            "Inability to handle stress",
             "Lack of creativity",
-            "Inability to handle stress"
+            "Poor communication skills",
+            "Being too perfectionistic"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "候选人提到自己有时过于追求完美，导致效率降低。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "How does the candidate handle stress?",
           "options": [
-            "Works overtime",
-            "Takes short breaks and exercises",
             "Avoids stressful tasks",
-            "Talks to colleagues"
+            "Works overtime",
+            "Talks to colleagues",
+            "Takes short breaks and exercises"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "候选人表示通过短暂休息和锻炼来缓解压力。",
           "score": 1
         },
@@ -64,14 +64,60 @@
           "type": "match",
           "q": "What does the candidate ask about at the end of the conversation?",
           "options": [
-            "The company's office location",
             "The salary and benefits",
             "Professional development and training",
+            "The company's office location",
             "The team members"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "候选人在结尾询问公司关于职业发展和培训的政策。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：早上好 Sarah，欢迎来我们公司。我是 HR 经理 David。",
+        "W：早上好 David，谢谢您的邀请。",
+        "M：能说说你为什么对这个职位感兴趣吗？",
+        "W：当然。我做营销五年了，相信自己在数据分析和活动策划方面的技能很适合贵团队。",
+        "M：听着不错。你的优点和缺点是什么？",
+        "W：优点是能在压力下工作，以及解决问题的创造力。至于缺点，我有时过于追求完美，可能拖慢进度。",
+        "M：欣赏你的坦诚。你如何应对压力？",
+        "W：我通常短暂休息并锻炼，保持专注和清醒。",
+        "M：很好。你有什么问题想问我吗？",
+        "W：有。公司在职业发展和培训方面的政策是怎样的？",
+        "M：我们提供系统培训项目，鼓励持续学习，这是我们的核心价值观之一。",
+        "W：太好了。谢谢 David，我对这个机会很期待。",
+        "M：我们也是。会尽快通知你结果。"
+      ],
+      "vocab": [
+        {
+          "term": "perfectionistic",
+          "pos": "adj.",
+          "meaning": "过于追求完美的",
+          "note": "名词 perfectionism，形容词 perfect。",
+          "example": "I sometimes tend to be too perfectionistic.（我有时过于追求完美。）"
+        },
+        {
+          "term": "campaign",
+          "pos": "n.",
+          "meaning": "营销活动；战役",
+          "note": "可数，campaign management 活动策划。",
+          "example": "Campaign management is my strength.（活动策划是我的长处。）"
+        },
+        {
+          "term": "notify",
+          "pos": "v.",
+          "meaning": "通知；告知",
+          "note": "近义 inform，notify sb of sth 通知某人某事。",
+          "example": "We'll notify you of our decision soon.（我们会尽快通知结果。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "As for weaknesses, I sometimes tend to be too perfectionistic, which can slow things down.",
+          "structure": "主干 I tend to be perfectionistic；which 非限定性定语从句；As for 引出话题。",
+          "translation": "至于缺点，我有时过于追求完美，可能拖慢进度。",
+          "note": "as for 至于；slow down 拖慢。"
         }
       ]
     }

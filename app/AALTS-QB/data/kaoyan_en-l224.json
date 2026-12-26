@@ -23,12 +23,12 @@
           "type": "match",
           "q": "The student is looking for an apartment that is closest to the campus.",
           "options": [
+            "The place recommended by the friend",
             "The apartment on Elm Street",
             "The apartment on Maple Avenue",
-            "The place recommended by the friend",
             "The place the student found"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "学生提到 Elm Street 的公寓虽然远，但价格便宜，与题干不符。Maple Avenue 的公寓离校园只有十分钟步行距离，最接近校园。",
           "score": 1
         },
@@ -37,9 +37,9 @@
           "q": "The rent for the apartment on Maple Avenue is $700 a month.",
           "options": [
             "The rent for the apartment on Elm Street",
-            "The rent for the apartment on Maple Avenue",
+            "The rent the student was looking for",
             "The rent mentioned by the friend",
-            "The rent the student was looking for"
+            "The rent for the apartment on Maple Avenue"
           ],
           "ans": 2,
           "explain": "材料中明确提到 Maple Avenue 的公寓租金是 $800 一月，与题干不符。",
@@ -49,8 +49,8 @@
           "type": "match",
           "q": "The student plans to see the apartment this weekend.",
           "options": [
-            "The apartment on Elm Street",
             "The apartment on Maple Avenue",
+            "The apartment on Elm Street",
             "The place recommended by the friend",
             "The place the student found"
           ],
@@ -62,14 +62,60 @@
           "type": "match",
           "q": "The friend helped the student find an apartment.",
           "options": [
-            "The apartment on Elm Street",
             "The apartment on Maple Avenue",
-            "The place recommended by the friend",
-            "The place the student found"
+            "The place the student found",
+            "The apartment on Elm Street",
+            "The place recommended by the friend"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "材料中提到朋友帮忙查看广告并推荐了 Maple Avenue 的公寓，与题干相符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，你看新的租房信息了吗？我下学期要找住处。",
+        "W：看了，我一直在留意。你想找什么样的？",
+        "M：想要安静的，最好在校园附近，至少两间卧室。",
+        "W：好，看到符合这些条件的告诉我，我帮你看。",
+        "M：嘿，听说榆树街那套公寓了吗？",
+        "W：看到广告了，看着不错，但离校园有点远。",
+        "M：我知道，但价格很实惠。你觉得呢？",
+        "W：说不准，我得先实地看看再决定。",
+        "W：我找到一个好住处！在枫树大道，三间卧室、大厨房、不错的后院。",
+        "M：真的？在哪？",
+        "W：离校园步行约十分钟。租金每月 800 美元，相当合理。",
+        "M：听起来完美！这周末能看吗？",
+        "W：当然，我给你房东的联系方式。"
+      ],
+      "vocab": [
+        {
+          "term": "listing",
+          "pos": "n.",
+          "meaning": "房源；出租信息",
+          "note": "可数，复合词。",
+          "example": "I've been checking apartment listings.（我一直在看租房信息。）"
+        },
+        {
+          "term": "criteria",
+          "pos": "n.",
+          "meaning": "标准；条件",
+          "note": "复数，单数 criterion。",
+          "example": "See anything fitting these criteria.（看到符合这些条件的。）"
+        },
+        {
+          "term": "landlord",
+          "pos": "n.",
+          "meaning": "房东；业主",
+          "note": "可数，复合词 land+lord。",
+          "example": "I'll give you the landlord's contact.（我给你房东联系方式。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd like something quiet, preferably near campus, and with at least two bedrooms.",
+          "structure": "主干 I'd like something；preferably 插入语；and with 并列定语。",
+          "translation": "想要安静的，最好在校园附近，至少两间卧室。",
+          "note": "preferably 最好；at least 至少。"
         }
       ]
     }

@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "公交车在哪个站上车？",
           "options": [
-            "和平路站",
             "火车站",
             "人民广场站",
-            "中山公园站"
+            "中山公园站",
+            "和平路站"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，公交车在‘和平路’站上车。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "去市中心需要换乘几次交通工具？",
           "options": [
-            "一次",
             "两次",
-            "三次",
-            "四次"
+            "一次",
+            "四次",
+            "三次"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，先坐公交车，再换乘地铁，共两次。",
           "score": 1
         },
@@ -51,11 +51,11 @@
           "q": "地铁2号线往哪个方向？",
           "options": [
             "往西",
+            "往北",
             "往东",
-            "往南",
-            "往北"
+            "往南"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，地铁2号线是往东方向的。",
           "score": 1
         },
@@ -65,12 +65,53 @@
           "options": [
             "100米",
             "200米",
-            "300米",
-            "400米"
+            "400米",
+            "300米"
           ],
           "ans": 1,
           "explain": "根据对话内容，从‘人民广场’站下车后，再往北走200米就到了。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how do I get to the city center?",
+        "W: To the city center, you can first take the bus to the railway station, then transfer to Metro Line 2, get off at People's Square Station, and walk 200 meters north to arrive.",
+        "M: OK, thank you! At which bus stop should I get on?",
+        "W: Get on at Peace Road Station; it's bus No. 6, running every ten minutes, very convenient.",
+        "M: Got it, which direction does Metro Line 2 go?",
+        "W: Metro Line 2 goes east; just get off at People's Square Station.",
+        "M: OK, I see, thank you!",
+        "W: You're welcome; wish you a smooth trip."
+      ],
+      "vocab": [
+        {
+          "term": "换乘",
+          "pos": "动词",
+          "meaning": "在不同线路间转乘",
+          "note": "也称转车",
+          "example": "换乘地铁2号线。"
+        },
+        {
+          "term": "方向",
+          "pos": "名词",
+          "meaning": "行进的朝向",
+          "note": "也称方位",
+          "example": "地铁2号线是哪个方向的？"
+        },
+        {
+          "term": "顺利",
+          "pos": "形容词",
+          "meaning": "事情进行顺畅",
+          "note": "也称顺当",
+          "example": "祝你顺利！"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "明白了，那地铁2号线是哪个方向的？",
+          "structure": "追问句：先表示明白，再追问地铁线路的方向。",
+          "translation": "Got it, which direction does Metro Line 2 go?",
+          "note": "“明白”即清楚了。"
         }
       ]
     }

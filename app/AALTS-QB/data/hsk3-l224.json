@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位顾客点了什么菜？",
           "options": [
-            "宫保鸡丁和炒青菜",
             "宫保鸡丁和米饭",
+            "番茄炒蛋和面条",
             "鱼香肉丝和米饭",
-            "番茄炒蛋和面条"
+            "宫保鸡丁和炒青菜"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "顾客点了一份宫保鸡丁和一碗米饭。",
           "score": 1
         },
@@ -38,11 +38,11 @@
           "q": "宫保鸡丁是什么口味的？",
           "options": [
             "不辣",
+            "甜的",
             "微辣",
-            "辣的",
-            "甜的"
+            "辣的"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "顾客要辣的宫保鸡丁。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "顾客要了什么饮料？",
           "options": [
-            "一杯水",
-            "一杯果汁",
+            "一杯茶",
             "一杯可乐",
-            "一杯茶"
+            "一杯果汁",
+            "一杯水"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "顾客要了一杯果汁。",
           "score": 1
         },
@@ -64,13 +64,57 @@
           "q": "顾客用什么方式付款？",
           "options": [
             "现金",
-            "刷卡",
             "微信支付",
-            "支付宝支付"
+            "支付宝支付",
+            "刷卡"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "顾客选择刷卡付款。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: I'd like a portion of Kung Pao chicken and a bowl of rice.",
+        "M: OK, would you like your Kung Pao chicken spicy or not spicy?",
+        "W: I'd like it spicy.",
+        "M: OK, anything else?",
+        "W: I'd like a glass of water.",
+        "M: OK, would you like any drinks?",
+        "W: I'd like a glass of juice.",
+        "M: OK, your order is Kung Pao chicken, rice, water and juice, 35 yuan in total. Would you like to pay in cash or by card?",
+        "W: I'll pay by card.",
+        "M: OK, please swipe your card."
+      ],
+      "vocab": [
+        {
+          "term": "宫保鸡丁",
+          "pos": "名词",
+          "meaning": "经典川菜，鸡丁配花生、辣椒炒制",
+          "note": "菜名",
+          "example": "我想要一份宫保鸡丁和一碗米饭。"
+        },
+        {
+          "term": "辣",
+          "pos": "形容词",
+          "meaning": "味道辛辣",
+          "note": "辣椒味",
+          "example": "宫保鸡丁是辣的还是不辣的？"
+        },
+        {
+          "term": "刷卡",
+          "pos": "动词短语",
+          "meaning": "通过银行卡刷卡付款",
+          "note": "与现金相对",
+          "example": "请问您要现金还是刷卡？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您的订单是宫保鸡丁、米饭、水、果汁，一共是35元，请问您要现金还是刷卡？",
+          "structure": "并列问答句：先罗列订单明细与总价，再用“还是”提出现金或刷卡两种付款方式供选择。",
+          "translation": "Your order is Kung Pao chicken, rice, water and juice, 35 yuan in total. Would you like to pay in cash or by card?",
+          "note": "“一共”指总计；“刷卡”即刷银行卡。"
         }
       ]
     }

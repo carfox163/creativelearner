@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "女生周末喜欢做什么？",
           "options": [
-            "A. 去电影院看电影",
-            "B. 去图书馆看书",
             "C. 去公园跑步",
-            "D. 去咖啡馆喝咖啡"
+            "D. 去咖啡馆喝咖啡",
+            "B. 去图书馆看书",
+            "A. 去电影院看电影"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女生说周末喜欢去图书馆看书，因为读书可以让她了解很多知识，也可以让她放松心情。",
           "score": 1
         },
@@ -36,10 +36,10 @@
           "type": "ldialog",
           "q": "女生喜欢读什么类型的书？",
           "options": [
-            "A. 历史类书",
+            "D. 科学类书",
             "B. 小说",
-            "C. 教科书",
-            "D. 科学类书"
+            "A. 历史类书",
+            "C. 教科书"
           ],
           "ans": 1,
           "explain": "女生说喜欢读小说，特别是悬疑小说，每次读完一本都觉得很满足。",
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "男生喜欢读什么类型的书？",
           "options": [
-            "A. 小说",
-            "B. 历史类书",
             "C. 科普类书",
-            "D. 文艺类书"
+            "D. 文艺类书",
+            "A. 小说",
+            "B. 历史类书"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男生说喜欢读历史类的书，因为了解历史很有意义，可以让他更好地理解现在。",
           "score": 1
         },
@@ -63,13 +63,57 @@
           "q": "他们周末计划做什么？",
           "options": [
             "A. 一起去图书馆",
-            "B. 一起去电影院",
             "C. 一起去公园",
+            "B. 一起去电影院",
             "D. 一起去咖啡馆"
           ],
           "ans": 0,
           "explain": "女生和男生最后说一起周末去图书馆找找相关的书。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What do you like to do on weekends?",
+        "W: I like going to the library to read; I think reading is very meaningful.",
+        "M: Why do you think reading is very meaningful?",
+        "W: Because reading lets me learn a lot of knowledge and also relaxes my mind. I like novels, especially mystery stories; after finishing one I feel very satisfied.",
+        "M: What are you reading recently?",
+        "W: I'm reading The Adventures of Sherlock Holmes lately; it's very interesting. Have you read this book?",
+        "M: No, it sounds good; I'd like to read it too.",
+        "W: What kinds of books do you like to read?",
+        "M: I like history books; I think learning about history is meaningful, as it helps me understand the present better.",
+        "W: Well, I like history too, especially Chinese history. Let's go to the library to find related books together!",
+        "M: Good idea! Let's go to the library together this weekend."
+      ],
+      "vocab": [
+        {
+          "term": "悬疑小说",
+          "pos": "名词",
+          "meaning": "以悬念破案为主的小说",
+          "note": "也称推理小说",
+          "example": "特别是悬疑小说。"
+        },
+        {
+          "term": "满足",
+          "pos": "形容词",
+          "meaning": "心愿得到实现后的感受",
+          "note": "也称满意",
+          "example": "读完一本都觉得很满足。"
+        },
+        {
+          "term": "历史类",
+          "pos": "名词/形容词",
+          "meaning": "关于历史的门类",
+          "note": "也称历史方面",
+          "example": "历史类的书。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好主意！周末一起去图书馆吧。",
+          "structure": "呼应句：先赞好主意，再邀约周末同去图书馆。",
+          "translation": "Good idea! Let's go to the library together this weekend.",
+          "note": "“一起”即共同。"
         }
       ]
     }

@@ -25,13 +25,13 @@
           "type": "match",
           "q": "What caused the main character to miss the appointment?",
           "options": [
-            "Heavy rain",
             "Car breakdown",
+            "Depot closure",
             "Bus delay",
-            "Depot closure"
+            "Heavy rain"
           ],
-          "ans": 1,
-          "explain": "中文解析：主要人物错过了约会是因为汽车坏了。",
+          "ans": 0,
+          "explain": "主要人物错过了约会是因为汽车坏了。",
           "score": 1
         },
         {
@@ -39,12 +39,12 @@
           "q": "Where do the conversation take place?",
           "options": [
             "At the bus station",
-            "In Marcus's office",
+            "On the road",
             "At the recycling depot",
-            "On the road"
+            "In Marcus's office"
           ],
           "ans": 2,
-          "explain": "中文解析：对话发生在回收站。",
+          "explain": "对话发生在回收站。",
           "score": 1
         },
         {
@@ -53,25 +53,64 @@
           "options": [
             "A meeting time",
             "A bus route",
-            "A phone number",
-            "A weather code"
+            "A weather code",
+            "A phone number"
           ],
           "ans": 1,
-          "explain": "中文解析：对话中提到的数字73是一条公交线路。",
+          "explain": "对话中提到的数字73是一条公交线路。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What time will the main character arrive at the depot?",
           "options": [
-            "Before 3 PM",
-            "At 5 PM",
             "Around 3 PM",
-            "After 5 PM"
+            "Before 3 PM",
+            "After 5 PM",
+            "At 5 PM"
           ],
-          "ans": 2,
-          "explain": "中文解析：主要人物计划在下午3点左右到达回收站。",
+          "ans": 0,
+          "explain": "主要人物计划在下午3点左右到达回收站。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨马库斯！抱歉，今天错过了会议。天气预报说有大雨，我车半路抛锚了。",
+        "女：没事约翰，可以改约。回收站还开着，但进城 73 路公交因暴风雨延误。",
+        "男：哦不，我本指望坐那趟车。现在怎么办？",
+        "女：直接来回收站就行，我待到下午五点，在那儿办完手续。",
+        "男：好，谢谢！我下午三点左右到。",
+        "女：到时见。别担心天气，下午应会转晴。"
+      ],
+      "vocab": [
+        {
+          "term": "depot",
+          "pos": "n.",
+          "meaning": "站点；回收站；车辆场",
+          "note": "可数。",
+          "example": "Recycling depot."
+        },
+        {
+          "term": "paperwork",
+          "pos": "n.",
+          "meaning": "手续；文书工作",
+          "note": "不可数。",
+          "example": "Finish the paperwork."
+        },
+        {
+          "term": "break down",
+          "pos": "v.",
+          "meaning": "抛锚；出故障",
+          "note": "不及物短语。",
+          "example": "Car broke down."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The recycling depot is still open, but the number 73 bus to town is delayed due to the storm.",
+          "structure": "but 连接并列句；due to 引出原因。",
+          "translation": "回收站还开着，但进城 73 路公交因暴风雨延误。",
+          "note": "depot 回收站；paperwork 手续。"
         }
       ]
     }

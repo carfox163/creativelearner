@@ -63,6 +63,8 @@
   .tabs{display:flex;gap:8px;background:#eef3f5;border-radius:10px;padding:4px;flex-wrap:wrap}
   .tab{flex:1 1 90px;border:none;background:transparent;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s}
   .tab.active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15)}
+  a.tab{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15);border:1px solid rgba(20,60,70,.08)}
+  a.tab:hover,a.tab:focus-visible{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(20,60,70,.28);text-decoration:none}
   .card .enter{text-decoration:none}
 
   /* 在建模板卡片：弱化占位感 */
@@ -131,11 +133,10 @@
         <div class="icon">📚</div>
         <h3>AI 辅助题库精练 · CreativeLearner 自建题库（QB）</h3>
         <p>文章、题目、答案与解析均出自 CreativeLearner 自建题库，不在现场生成；复盘词汇、长难句、逐段对照与主观题批阅由 AI 生成，朗读用本地语音。阅读题库已开放，听力题库陆续上线。</p>
-        <div class="tabs" role="tablist" aria-label="选择题库板块">
-          <button type="button" class="tab active" role="tab" aria-selected="true" data-href="app/AARTS-QB/index.html" data-enter="进入阅读题库">📖 阅读题库</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-href="app/AALTS-QB/index.html" data-enter="进入听力题库">🎧 听力题库</button>
+        <div class="tabs" aria-label="选择题库板块">
+          <a class="tab" href="app/AARTS-QB/index.html" target="_blank" rel="noopener noreferrer">📖 阅读题库 ↗</a>
+          <a class="tab" href="app/AALTS-QB/index.html" target="_blank" rel="noopener noreferrer">🎧 听力题库 ↗</a>
         </div>
-        <a class="enter" id="qbEnter" href="app/AARTS-QB/index.html" target="_blank" rel="noopener noreferrer">进入阅读题库</a>
       </div>
       <a class="card product" href="app/papers/index.html" target="_blank" rel="noopener noreferrer" style="--c:#9a3412">
         <span class="badge">📄</span>
@@ -149,41 +150,32 @@
         <div class="icon">🎧📖</div>
         <h3>AI 辅助训练系统（AALTS · AARTS）</h3>
         <p>分级听力 + 分级阅读一体化：汉语 HSK、MHK；英语中高考、四六级、考研、专四专八、雅思托福。作答后显文稿与对照译文，客观题自动判分，主观题 AI 批阅，复盘词汇、长难句与对照阅读，支持一键导出 TXT。</p>
-        <div class="tabs" role="tablist" aria-label="选择训练板块">
-          <button type="button" class="tab active" role="tab" aria-selected="true" data-href="app/AALTS/index.html" data-enter="进入听力训练">🎧 听力训练</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-href="app/AARTS/index.html" data-enter="进入阅读训练">📖 阅读训练</button>
+        <div class="tabs" aria-label="选择训练板块">
+          <a class="tab" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">🎧 听力训练 ↗</a>
+          <a class="tab" href="app/AARTS/index.html" target="_blank" rel="noopener noreferrer">📖 阅读训练 ↗</a>
         </div>
-        <a class="enter" id="trainEnter" href="app/AALTS/index.html" target="_blank" rel="noopener noreferrer">进入听力训练</a>
       </div>
-      <a class="card product" id="ttsStudioLink" href="#tts-studio" data-tts-console="1" style="--c:#7a5af8">
-        <span class="badge">🎙</span>
+      <div class="card product" style="--c:#7a5af8">
+        <span class="badge">🎙 配音坊</span>
         <div class="icon">🎙️</div>
-        <h3>TTS 在线配音工坊</h3>
-        <p>文章 / 听写稿一键导入，Edge 神经语音调速调音控停顿，逐句试听并导出 WAV / ZIP / SRT；云端在线即用，本机也可连本地服务兜底。</p>
-        <span class="enter">打开配音工坊</span>
-      </a>
-      <a class="card product" href="https://github.com/carfox163/aalts-tts-studio/releases/latest" target="_blank" rel="noopener noreferrer" style="--c:#0ea5e9">
-        <span class="badge">💿</span>
-        <div class="icon">📦</div>
-        <h3>TTS 配音坊 · 离线绿色版</h3>
-        <p>Windows 离线绿色便携包，内嵌 Python 运行时，解压双击即启动本地服务；Edge / SAPI 神经语音逐句试听、调速调音控停顿，导出 WAV / ZIP / SRT，不依赖云端工坊。</p>
-        <span class="enter">下载绿色版</span>
-      </a>
-      <a class="card product" href="app/04-精读互动课件/index.html" target="_blank" rel="noopener noreferrer" style="--c:#1d4ed8">
-        <span class="badge">👨‍🏫 教师版</span>
+        <h3>TTS 配音坊 · 在线 / 离线绿色版</h3>
+        <p>文章 / 听写稿一键导入，Edge 神经语音调速调音控停顿，逐句试听并导出 WAV / ZIP / SRT；云端在线即用，本机也可连本地服务兜底，Windows 绿色包解压双击即可离线使用。</p>
+        <div class="tabs" aria-label="选择配音坊版本">
+          <a class="tab" id="ttsStudioLink" href="#tts-studio" data-tts-console="1">🌐 在线配音工坊</a>
+          <a class="tab" href="https://github.com/carfox163/aalts-tts-studio/releases/latest" target="_blank" rel="noopener noreferrer">💿 离线绿色版 ↗</a>
+        </div>
+      </div>
+      <div class="card product" style="--c:#1d4ed8">
+        <span class="badge">📖 课件版</span>
         <div class="icon">📖</div>
-        <h3>精读互动课件 · 教师课堂版</h3>
-        <p>《全新版大学进阶英语》三/四册 6 单元：18 篇课文逐段对照、220 词汇点读释义、627 道练习带答案。深靛蓝大屏配色、字号更大，配课堂计时、随机点名、投影大字、聚焦讲解、AI 辅助讲课台（导入/提纲/提问/语言点/活动/板书），适配教室大屏幕互动教学。</p>
-        <span class="enter">进入教师版课件</span>
-      </a>
-      <a class="card product" href="https://npce.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#2b6a58">
-        <span class="badge">🎓 学生版</span>
-        <div class="icon">📗</div>
-        <h3>精读互动课件 · 学生自学版</h3>
-        <p>同源课件的墨绿自学版：整篇/逐段朗读、生词点读释义弹窗，新增自学工具箱——学习进度统计、⭐ 生词本（收藏/导出 TXT）、分单元学习笔记自动保存、生词闪卡自测与「已掌握」标记，适合课前预习与课后复习。</p>
-        <span class="enter">进入学生版课件</span>
-      </a>
-      <a class="card product" href="https://intermediate-listening.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#c2410c">
+        <h3>精读互动课件 · 教师课堂版 / 学生自学版</h3>
+        <p>《全新版大学进阶英语》三/四册 6 单元：18 篇课文逐段对照、220 词汇点读释义、627 道练习带答案。教师版适配教室大屏互动教学，学生版提供生词本、闪卡与学习笔记等自学工具。</p>
+        <div class="tabs" aria-label="选择精读课件版本">
+          <a class="tab" href="app/04-精读互动课件/index.html" target="_blank" rel="noopener noreferrer">👨‍🏫 教师课堂版 ↗</a>
+          <a class="tab" href="app/04-精读互动课件/student.html" target="_blank" rel="noopener noreferrer">🎓 学生自学版 ↗</a>
+        </div>
+      </div>
+      <a class="card product" href="app/26-中级听力II课件/index.html" target="_blank" rel="noopener noreferrer" style="--c:#c2410c">
         <span class="badge">🀄</span>
         <div class="icon">🎧</div>
         <h3>发展汉语 · 中级听力 II 听力训练</h3>
@@ -197,7 +189,7 @@
         <p>生词与错词计时挑战，快速巩固词汇，检验记忆效果。</p>
         <span class="enter">开始背词挑战</span>
       </a>
-      <a class="card product" href="https://dctx.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#db5461">
+      <a class="card product" href="app/27-听写跟读工具/index.html" target="_blank" rel="noopener noreferrer" style="--c:#db5461">
         <span class="badge">🔥</span>
         <div class="icon">✍️</div>
         <h3>单词 / 短语 / 句子听写·跟读工具</h3>
@@ -211,14 +203,14 @@
         <p>44 个国际音标按语音学分类点读（男声/女声切换），40 组最小对立体听音辨词、44 题听音选音标，支持范围/题量筛选、慢速、揭晓答案、错题重练与投影模式，学练结合可现场教学。</p>
         <span class="enter">开始音标练习</span>
       </a>
-      <a class="card product" href="https://icct.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#2e9e6b">
+      <a class="card product" href="app/24-跨文化交际能力测试/index.html" target="_blank" rel="noopener noreferrer" style="--c:#2e9e6b">
         <span class="badge">🔥</span>
         <div class="icon">🌏</div>
         <h3>跨文化交际能力测试（ICCT）</h3>
         <p>情境化跨文化交际测评，从多个维度生成能力报告与反馈。</p>
         <span class="enter">参加 ICCT 测试</span>
       </a>
-      <a class="card product" href="https://learnstyle.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#8b5cf6">
+      <a class="card product" href="app/25-学习风格自测/index.html" target="_blank" rel="noopener noreferrer" style="--c:#8b5cf6">
         <span class="badge">🔥</span>
         <div class="icon">🎓</div>
         <h3>Learning Styles Quiz 学习风格在线自测</h3>
@@ -245,6 +237,20 @@
         <h3>留言板 · 访客交流</h3>
         <p>提交使用建议、题目反馈或留言，管理员审核通过后公开显示；也可查看其他同学的公开留言。</p>
         <span class="enter">进入留言板</span>
+      </a>
+      <a class="card product" href="app/28-百分制成绩转换器/index.html" target="_blank" rel="noopener noreferrer" style="--c:#0d9488">
+        <span class="badge">🔥 v2.1</span>
+        <div class="icon">🧮</div>
+        <h3>百分制成绩转换器 · 精准校准版</h3>
+        <p>将智慧树、课堂派、微助教、雨课堂等平台的非百分制积分（含小数、任意量纲）转换为均分与标准差精确命中预设值的百分制成绩；保序取整、不越界、不产生人为并列，支持 Excel 整列粘贴与 CSV 导出。</p>
+        <span class="enter">进入成绩转换器</span>
+      </a>
+      <a class="card product" href="app/29-英语写作手册/index.html" target="_blank" rel="noopener noreferrer" style="--c:#b45309">
+        <span class="badge">🔥 新</span>
+        <div class="icon">✒️</div>
+        <h3>英语写作手册 · 双语互动课件</h3>
+        <p>《英语写作手册》英文版第 3 版 / 中文版第 2 版双语对照互动课件，供写作课程讲解与自学查阅。</p>
+        <span class="enter">打开写作手册</span>
       </a>
     </div>
   </section>
@@ -331,12 +337,6 @@
         <p>登记学生提问与教研需求，按频次、优先级、处理状态排序跟踪。</p>
         <span class="soon-tag">在建</span>
       </a>
-      <a class="card soon" href="app/21-离线音频导出/index.html" target="_blank" rel="noopener noreferrer">
-        <div class="icon">🎙</div>
-        <h3>离线音频批量生成</h3>
-        <p>词表 / 句子批量生成带停顿标记的配音文案，逐句试听，可复制下载到配音工具。</p>
-        <span class="soon-tag">在建</span>
-      </a>
       <a class="card soon" href="app/09-移动端PWA样板/index.html" target="_blank" rel="noopener noreferrer">
         <div class="icon">📱</div>
         <h3>移动端适配 · PWA 样板</h3>
@@ -407,18 +407,6 @@
   </div>
 </div>
 
-<div class="ai-mask" id="jpMask">
-  <div class="ai-modal" role="dialog" aria-label="金考帮访问验证">
-    <h3>🔒 金考帮 · 访问验证</h3>
-    <div class="tip">请输入口令以查看金考系统使用帮助手册。</div>
-    <input type="text" id="jpPwd" placeholder="口令" autocomplete="off" spellcheck="false">
-    <div class="err" id="jpErr"></div>
-    <div class="actions">
-      <button class="btn btn-ghost" type="button" id="jpCancel">取消</button>
-      <button class="btn btn-primary" type="button" id="jpOk">进入</button>
-    </div>
-  </div>
-</div>
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/tts-studio.js"></script>
 <script>
@@ -435,21 +423,6 @@
     });
   }
   if(window.CLAuth){ CLAuth.onChange(refreshAcc); refreshAcc(); }
-
-  // 合并卡片：AI 训练（听力/阅读）与 QB 题库（阅读/听力）选项卡切换，各自入口联动
-  document.querySelectorAll(".tabs").forEach(function(box){
-    var tabs=box.querySelectorAll(".tab");
-    var enter=box.closest(".card") && box.closest(".card").querySelector(".enter");
-    if(!enter) return;
-    tabs.forEach(function(btn){
-      btn.addEventListener("click",function(){
-        tabs.forEach(function(b){b.classList.remove("active");b.setAttribute("aria-selected","false");});
-        btn.classList.add("active");btn.setAttribute("aria-selected","true");
-        enter.href=btn.getAttribute("data-href");
-        enter.textContent=btn.getAttribute("data-enter");
-      });
-    });
-  });
 
   var LS_ENGINE="cl_ai_engine_v1";
   var AI_PWD="aaaaaa";
@@ -512,51 +485,24 @@
   pwdInput.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("aiPwdOk").click();}});
   refreshBtn();
 
-  // ===== 金考帮口令弹窗（宽松匹配：忽略大小写/空格/标点，含 ilove 与 creativelearner 即可）=====
-  var jpMask=document.getElementById("jpMask");
-  var jpPwd=document.getElementById("jpPwd");
-  var jpErr=document.getElementById("jpErr");
-  function jpNormalize(s){return (s||"").toLowerCase().replace(/[^a-z]/g,"");}
-  function jpPass(s){var n=jpNormalize(s);return n.indexOf("ilove")>=0 && n.indexOf("creativelearner")>=0;}
-  function jpOpen(){jpPwd.value="";jpErr.textContent="";jpMask.style.display="flex";setTimeout(function(){jpPwd.focus();},50);}
-  function jpClose(){jpMask.style.display="none";}
-  document.getElementById("jinbangBtn").addEventListener("click",jpOpen);
-  document.getElementById("jpCancel").addEventListener("click",jpClose);
-  document.getElementById("jpOk").addEventListener("click",function(){
-    if(jpPass(jpPwd.value)){location.href="app/jinbang/";}
-    else{jpErr.textContent="口令不正确，请重试。";}
-  });
-  jpPwd.addEventListener("keydown",function(e){if(e.key==="Enter"){document.getElementById("jpOk").click();}});
-  jpMask.addEventListener("click",function(e){if(e.target===jpMask){jpClose();}});
+  // ===== 金考帮入口：直接跳转手册页，口令统一在那里输入一次 =====
+  // （旧版在首页先弹一次口令、进去又弹一次，已去掉首页这一道）
+  document.getElementById("jinbangBtn").addEventListener("click",function(){location.href="app/jinbang/";});
 
-  // ===== TTS 云端工坊：冷启动唤醒 =====
-  // 首选：服务端 /api/tts-warm?wait=1 轮询等待沙箱真正就绪（最可靠，无白屏）；
-  // 兜底：若本站唤醒函数不可用，退回「点击手势内先开窗 + 间隔 1.5s/3s 刷新」的旧方案。
-  var ttsLink=document.getElementById("ttsStudioLink");
-  var TTS_URL="https://aalts-tts-studio.app.workbuddy.host/?sharecode=XMLV46MOHT";
-  var TTS_WIN="creativelearner-tts-studio";
-  function ttsOpenOnce(){
-    var w=window.open(TTS_URL,TTS_WIN);
-    if(w){ try{ w.opener=null; }catch(e){} }
+  // ===== TTS 云端工坊：固定入口直达 =====
+  // 对外固定入口：https://creativelearner.org/#tts-studio
+  // 将来云端地址或 sharecode 变化时，只改这一行即可。
+  var TTS_DIRECT_URL = "https://aalts-tts-studio.app.workbuddy.host/?sharecode=XMLV46MOHT";
+
+  function gotoDirectTtsStudio() {
+    if (location.hash === "#tts-studio") {
+      // replace：不在首页留下历史记录，避免点「后退」又触发一次跳转
+      location.replace(TTS_DIRECT_URL);
+    }
   }
-  function ttsFallback(){
-    fetch("https://aalts-tts-studio.app.workbuddy.host/health?sharecode=XMLV46MOHT",{method:"GET",cache:"no-store"}).catch(function(){});
-    ttsOpenOnce();
-    setTimeout(ttsOpenOnce,1500);
-    setTimeout(ttsOpenOnce,3000);
-  }
-  if(ttsLink){
-    ttsLink.addEventListener("click",function(e){
-      e.preventDefault();
-      if(window.clTtsStudio && clTtsStudio.openConsole){
-        clTtsStudio.openConsole();
-      }else{
-        ttsFallback();
-      }
-    });
-  }
+  window.addEventListener("hashchange", gotoDirectTtsStudio);
+  gotoDirectTtsStudio(); // 地址栏直接带 #tts-studio 打开时立即生效
 })();
 </script>
 </body>
 </html>
-

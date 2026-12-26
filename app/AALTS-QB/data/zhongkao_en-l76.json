@@ -25,12 +25,12 @@
           "type": "match",
           "q": "What is the main topic of the conversation?",
           "options": [
-            "Booking a hotel",
+            "Ordering food",
             "Purchasing souvenirs",
-            "Booking a flight",
-            "Ordering food"
+            "Booking a hotel",
+            "Booking a flight"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "对话主要围绕预订航班展开。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "When does the flight depart?",
           "options": [
-            "8:00 AM",
             "10:30 AM",
-            "4:00 PM",
-            "6:30 PM"
+            "8:00 AM",
+            "6:30 PM",
+            "4:00 PM"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到航班于上午10:30出发。",
           "score": 1
         },
@@ -51,10 +51,10 @@
           "type": "match",
           "q": "What time does the flight arrive in Paris?",
           "options": [
-            "2:00 PM",
-            "6:00 PM",
             "10:00 PM",
-            "12:00 AM"
+            "6:00 PM",
+            "12:00 AM",
+            "2:00 PM"
           ],
           "ans": 1,
           "explain": "对话中提到航班于下午6:00抵达巴黎。",
@@ -64,12 +64,12 @@
           "type": "match",
           "q": "Why does the woman choose this flight?",
           "options": [
-            "It's the cheapest",
-            "It's non-stop",
             "It has a layover",
-            "It departs early"
+            "It's the cheapest",
+            "It departs early",
+            "It's non-stop"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到女士选择直飞航班是因为它舒适且价格合理。",
           "score": 1
         },
@@ -77,14 +77,64 @@
           "type": "match",
           "q": "What is the woman's first time flying with the airline?",
           "options": [
-            "Yes, she is",
             "No, she isn't",
             "She doesn't remember",
+            "Yes, she is",
             "She prefers other airlines"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话中女士提到这是她第一次乘坐该航空公司。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：您好，需要帮忙吗？",
+        "女：是的，想订一张去巴黎度假的机票。",
+        "男：好，计划什么时候出行？",
+        "女：打算六月下旬飞。",
+        "男：有几个选择。直飞还是中转？",
+        "女：直飞最好，但价格有点高。",
+        "男：假期多长？",
+        "女：约两周，想在费用和舒适之间权衡。",
+        "男：那这班 6 月 20 日出发的可能合适，直飞且价格合理。",
+        "女：好！几点起飞？",
+        "男：上午 10:30 起飞。",
+        "女：到达时间呢？",
+        "男：当地时间下午 6 点抵达。",
+        "女：完美，就订这班。能提前一小时值机吗？",
+        "男：当然。这是您第一次坐我们的航班吗？",
+        "女：是，很兴奋！",
+        "男：祝您巴黎之行愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "layover",
+          "pos": "n.",
+          "meaning": "中转；停留",
+          "note": "stopover 经停",
+          "example": "A direct flight or with a layover."
+        },
+        {
+          "term": "non-stop",
+          "pos": "adj./adv.",
+          "meaning": "直飞（地）；不停靠",
+          "note": "direct 直达",
+          "example": "It's non-stop."
+        },
+        {
+          "term": "reasonable",
+          "pos": "adj.",
+          "meaning": "合理的；公道的",
+          "note": "fair 价格适中的",
+          "example": "The price is reasonable."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It departs at 10:30 AM.",
+          "structure": "It 为主语，departs 为谓语，at 10:30 AM 为时间状语。",
+          "translation": "上午 10:30 起飞。",
+          "note": "layover 指中转；reasonable 指合理的。"
         }
       ]
     }

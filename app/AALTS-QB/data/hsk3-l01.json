@@ -22,56 +22,95 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "这位女士最喜欢的莫扎特作品是什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "这位女士提到她最喜欢莫扎特的《土耳其进行曲》。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "这位男士最喜欢的莫扎特作品是什么？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "《小夜曲》",
+            "《土耳其进行曲》",
+            "《命运交响曲》",
+            "《梁祝》"
           ],
           "ans": 1,
-          "explain": "这位男士提到他更喜欢莫扎特的《小夜曲》。",
-          "score": 1
+          "explain": "这位女士提到她最喜欢莫扎特的《土耳其进行曲》。",
+          "type": "ldialog",
+          "q": "女士最喜欢莫扎特的哪首曲子？"
         },
         {
-          "type": "ldialog",
-          "q": "他们两人都提到喜欢哪位作曲家？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "《命运交响曲》",
+            "《土耳其进行曲》",
+            "《小夜曲》",
+            "《致爱丽丝》"
           ],
           "ans": 2,
-          "explain": "他们两人都提到喜欢贝多芬。男士直接说喜欢贝多芬，女士也提到贝多芬的《命运交响曲》。",
-          "score": 1
+          "explain": "这位男士提到他更喜欢莫扎特的《小夜曲》。",
+          "type": "ldialog",
+          "q": "男士更喜欢莫扎特的哪首曲子？"
         },
         {
-          "type": "ldialog",
-          "q": "他们计划做什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "莫扎特",
+            "贝多芬",
+            "肖邦",
+            "巴赫"
           ],
-          "ans": 3,
+          "ans": 1,
+          "explain": "他们两人都提到喜欢贝多芬。男士直接说喜欢贝多芬，女士也提到贝多芬的《命运交响曲》。",
+          "type": "ldialog",
+          "q": "两人都提到喜欢哪位音乐家？"
+        },
+        {
+          "options": [
+            "一起看电影",
+            "一起去听音乐会",
+            "一起下棋",
+            "一起去公园"
+          ],
+          "ans": 1,
           "explain": "对话的最后，男士和女士计划一起去听音乐会。",
-          "score": 1
+          "type": "ldialog",
+          "q": "两人最后计划做什么？"
+        }
+      ],
+      "translation": [
+        "M: Do you like listening to classical music?",
+        "W: Yes, I quite like it, especially Mozart's piano works.",
+        "M: I like Mozart too; his music is interesting. Which piece is your favorite of his?",
+        "W: My favorite is the Turkish March; I think this piece has a strong rhythm.",
+        "M: Really? I prefer the Serenade; I find that one gentler.",
+        "W: Do you like other composers?",
+        "M: Yes, I also like Beethoven and Chopin.",
+        "W: Beethoven's Fate Symphony is also a classic; many people know it.",
+        "M: Right, that piece is powerful. Let's go to a concert together next time!",
+        "W: Sure, I look forward to it."
+      ],
+      "vocab": [
+        {
+          "term": "古典音乐",
+          "pos": "n.",
+          "meaning": "在西方传统中发展起来的严肃艺术音乐。",
+          "note": "常与听、演奏、喜欢等搭配。",
+          "example": "你喜欢听古典音乐吗？"
+        },
+        {
+          "term": "作曲家",
+          "pos": "n.",
+          "meaning": "创作音乐作品的人。",
+          "note": "作曲指创作乐曲。",
+          "example": "你还喜欢其他作曲家吗？"
+        },
+        {
+          "term": "节奏感",
+          "pos": "n.",
+          "meaning": "对音乐节拍快慢、强弱的感受能力。",
+          "note": "节奏指音乐的节拍。",
+          "example": "我觉得这首曲子很有节奏感。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我最喜欢《土耳其进行曲》，我觉得这首曲子很有节奏感。",
+          "structure": "省略主语 I 的应答句；最喜欢 为谓语，《土耳其进行曲》为宾语；我觉得这首曲子很有节奏感 为补充从句。",
+          "translation": "My favorite is the Turkish March; I think this piece has a strong rhythm.",
+          "note": "composer 指作曲家；rhythm 指节奏感。"
         }
       ]
     }

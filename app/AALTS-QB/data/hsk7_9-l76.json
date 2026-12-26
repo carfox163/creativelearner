@@ -24,22 +24,22 @@
           "type": "match",
           "q": "这位女士最近的主要问题是？",
           "options": [
-            "工作压力大",
             "失眠严重",
+            "工作压力大",
             "情绪低落",
             "缺乏社交"
           ],
-          "ans": 1,
-          "explain": "根据对话内容，女士提到最近失眠严重，情绪低落，因此选项B是正确答案。",
+          "ans": 0,
+          "explain": "根据对话内容，女士提到最近失眠严重，情绪低落，因此选项A是正确答案。",
           "score": 1
         },
         {
           "type": "match",
           "q": "男士建议女士采取哪些措施？",
           "options": [
-            "吃更多的睡眠药",
-            "做放松训练",
             "参加社交活动",
+            "做放松训练",
+            "吃更多的睡眠药",
             "辞职不干"
           ],
           "ans": 1,
@@ -50,27 +50,64 @@
           "type": "match",
           "q": "女士对男士的建议有何反应？",
           "options": [
-            "完全同意",
+            "完全反对",
             "部分同意",
-            "不确定",
-            "完全反对"
+            "完全同意",
+            "不确定"
           ],
-          "ans": 2,
-          "explain": "女士表示会考虑一下，说明她不确定是否完全同意，因此选项C是正确答案。",
+          "ans": 3,
+          "explain": "女士表示会考虑一下，说明她不确定是否完全同意，因此选项D是正确答案。",
           "score": 1
         },
         {
           "type": "match",
           "q": "对话中提到的专业帮助是什么？",
           "options": [
-            "朋友倾诉",
-            "看心理医生",
             "参加培训班",
-            "自我调节"
+            "朋友倾诉",
+            "自我调节",
+            "看心理医生"
           ],
-          "ans": 1,
-          "explain": "男士建议女士去看心理医生，因此选项B是正确答案。",
+          "ans": 3,
+          "explain": "男士建议女士去看心理医生，因此选项D是正确答案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How have you been lately? Is work pressure heavy?",
+        "W: Yes, I've had bad insomnia lately and feel low; nothing seems worth doing.",
+        "M: You could try relaxation training, such as deep breathing and meditation. Also, I suggest you see a psychologist, who can provide professional help.",
+        "W: Hmm, I'll think about it. Maybe I really need to change my lifestyle."
+      ],
+      "vocab": [
+        {
+          "term": "失眠",
+          "pos": "名词",
+          "meaning": "难以入睡或睡眠不足的状况。",
+          "note": "失眠严重；改善失眠。",
+          "example": "我最近失眠严重。"
+        },
+        {
+          "term": "情绪低落",
+          "pos": "词组",
+          "meaning": "心情低落、提不起精神。",
+          "note": "情绪低落；改善情绪。",
+          "example": "我最近失眠严重，而且情绪低落。"
+        },
+        {
+          "term": "生活方式",
+          "pos": "名词",
+          "meaning": "个人长期形成的衣食住行习惯模式。",
+          "note": "改变生活方式；健康的生活方式。",
+          "example": "我真的需要改变一下生活方式了。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可能我真的需要改变一下生活方式了。",
+          "structure": "自省：需要改变生活方式。",
+          "translation": "Maybe I really need to change my lifestyle.",
+          "note": "生活方式=lifestyle。"
         }
       ]
     }

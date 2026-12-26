@@ -23,23 +23,23 @@
           "type": "ldialog",
           "q": "What is the purpose of the conversation?",
           "options": [
-            "A making a reservation",
             "B discussing a medical issue",
-            "C picking up a prescription",
-            "D canceling a previous appointment"
+            "D canceling a previous appointment",
+            "A making a reservation",
+            "C picking up a prescription"
           ],
-          "ans": 0,
-          "explain": "对话中男士明确表示要预约一次常规检查，故选A。",
+          "ans": 2,
+          "explain": "对话中男士明确表示要预约一次常规检查，故选C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "When does the appointment take place?",
           "options": [
-            "A Monday at 9 AM",
+            "D Friday at 8 AM",
             "B Tuesday at 10 AM",
-            "C Thursday at 11 AM",
-            "D Friday at 8 AM"
+            "A Monday at 9 AM",
+            "C Thursday at 11 AM"
           ],
           "ans": 1,
           "explain": "对话最后确认预约时间为周二上午10点，故选B。",
@@ -49,27 +49,72 @@
           "type": "ldialog",
           "q": "What time should the man arrive at the clinic?",
           "options": [
-            "A 8:50 AM",
-            "B 9:00 AM",
+            "D 10:10 AM",
             "C 10:00 AM",
-            "D 10:10 AM"
+            "B 9:00 AM",
+            "A 8:50 AM"
           ],
-          "ans": 3,
-          "explain": "女士提到需要提前10分钟办理登记手续，故选D。",
+          "ans": 0,
+          "explain": "女士提到需要提前10分钟办理登记手续，故选A。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "Does the man have any health problems?",
           "options": [
-            "A Yes, he has a chronic illness",
             "B Yes, he has a new symptom",
+            "D No, he just wants a routine check-up",
             "C No, he is perfectly healthy",
-            "D No, he just wants a routine check-up"
+            "A Yes, he has a chronic illness"
           ],
-          "ans": 3,
-          "explain": "男士表示只是例行检查，没有特定健康问题，故选D。",
+          "ans": 1,
+          "explain": "男士表示只是例行检查，没有特定健康问题，故选B。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：早上好，Smith 医生诊所。我是 David Lee。",
+        "女：早上好，Lee 先生。需要什么帮助？",
+        "男：想预约体检，几个月没去诊所了。",
+        "女：好的。有想谈的具体健康顾虑或症状吗？",
+        "男：没有，就是例行检查。希望上午时段。",
+        "女：上午时段有限。您哪天几点方便？",
+        "男：通常周二或周四有空，上午 9 到 11 点都行。",
+        "女：周二上午 10 点有空，可以吗？",
+        "男：好，周二 10 点正好。非常感谢。",
+        "女：不客气，Lee 先生。现在确认预约，请提前 10 分钟到签到。",
+        "男：再次感谢，祝您愉快！",
+        "女：您也是，再见！"
+      ],
+      "vocab": [
+        {
+          "term": "appointment",
+          "pos": "n.",
+          "meaning": "预约；约定",
+          "note": "make an appointment 预约，近义 booking。",
+          "example": "Book a medical appointment.（预约体检。）"
+        },
+        {
+          "term": "routine",
+          "pos": "adj.",
+          "meaning": "例行的；常规的",
+          "note": "routine check-up 例行检查，亦作名词常规。",
+          "example": "Have a routine check-up.（做例行体检。）"
+        },
+        {
+          "term": "slot",
+          "pos": "n.",
+          "meaning": "时段；空位",
+          "note": "预约语境指可约时段，近义 time slot。",
+          "example": "Choose a morning slot.（选上午时段。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd prefer a morning slot if possible.",
+          "structure": "主干 I'd prefer a morning slot；if possible 省略条件状语。",
+          "translation": "希望上午时段。",
+          "note": "prefer 偏好；if possible 如果可以。"
         }
       ]
     }

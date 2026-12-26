@@ -36,12 +36,12 @@
           "type": "match",
           "q": "The woman is planning to travel in December.",
           "options": [
-            "The man is planning to travel in December",
             "The woman is planning to travel in December",
+            "The man is planning to travel in December",
             "They are discussing a business trip",
             "The travel date is not mentioned"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到女士计划在12月旅行。",
           "score": 1
         },
@@ -49,10 +49,10 @@
           "type": "match",
           "q": "The departure airport is Los Angeles International Airport.",
           "options": [
-            "The departure airport is Chicago O'Hare",
-            "The departure airport is Los Angeles International Airport",
             "The departure airport is not mentioned",
-            "The flight is from Europe"
+            "The departure airport is Los Angeles International Airport",
+            "The flight is from Europe",
+            "The departure airport is Chicago O'Hare"
           ],
           "ans": 1,
           "explain": "对话中提到女士将从洛杉矶国际机场出发。",
@@ -76,13 +76,58 @@
           "q": "The ticket costs $800.",
           "options": [
             "The ticket costs $500",
+            "The price is not mentioned",
             "The ticket costs $800",
-            "The ticket is free",
-            "The price is not mentioned"
+            "The ticket is free"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到机票价格是800美元。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，需要帮忙吗？",
+        "W：想订一张去纽约的机票，计划十二月出行。",
+        "M：好！从哪个机场出发？",
+        "W：从洛杉矶国际机场走。",
+        "M：好，返程日期呢？",
+        "W：12 月 10 日回来。",
+        "M：明白。航班有偏好吗，直飞还是中转？",
+        "W：如果可能，我更想直飞。",
+        "M：好，我查一下有没有票，稍等……",
+        "W：谢谢。票价多少？",
+        "M：800 美元，可以吗？",
+        "W：可以，就订这张。"
+      ],
+      "vocab": [
+        {
+          "term": "depart",
+          "pos": "v.",
+          "meaning": "出发；起飞",
+          "note": "名词 departure，depart from 从……出发。",
+          "example": "Which airport will you depart from?（您从哪个机场出发？）"
+        },
+        {
+          "term": "connecting",
+          "pos": "adj.",
+          "meaning": "中转的；衔接的",
+          "note": "动词 connect 现在分词，connecting flight 中转航班。",
+          "example": "A direct or connecting flight?（直飞还是中转？）"
+        },
+        {
+          "term": "availability",
+          "pos": "n.",
+          "meaning": "可订位；可得性",
+          "note": "形容词 available，不可数。",
+          "example": "I'll check the availability for you.（我帮您查有无票。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd prefer a direct flight if possible.",
+          "structure": "主干 I'd prefer a flight；if possible 省略条件状语。",
+          "translation": "如果可能，我更想直飞。",
+          "note": "prefer 偏好；direct flight 直飞航班。"
         }
       ]
     }

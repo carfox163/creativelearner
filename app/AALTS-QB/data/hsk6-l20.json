@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "这位来访者主要遇到了什么问题？",
           "options": [
-            "工作压力太大",
-            "失眠严重",
             "焦虑和提不起精神",
+            "失眠严重",
+            "工作压力太大",
             "缺乏运动习惯"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话内容，来访者明确提到自己最近总是感到焦虑，做什么都提不起精神。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "咨询师建议来访者尝试哪些放松技巧？",
           "options": [
-            "深呼吸和冥想",
-            "每天做家务",
             "多喝咖啡提神",
-            "参加社交活动"
+            "参加社交活动",
+            "每天做家务",
+            "深呼吸和冥想"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话中咨询师明确提到可以尝试深呼吸和冥想来缓解焦虑。",
           "score": 1
         },
@@ -63,14 +63,62 @@
           "type": "ldialog",
           "q": "根据对话，咨询师认为来访者焦虑的主要原因是什么？",
           "options": [
-            "工作环境不好",
             "同事关系复杂",
-            "对自己要求太高",
-            "缺乏社交"
+            "工作环境不好",
+            "缺乏社交",
+            "对自己要求太高"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "来访者提到自己是对自己要求太高，总是担心做不好，咨询师也表示理解。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, please sit down. What would you like to talk about today?",
+        "W: Hello, counselor. Lately I always feel anxious and can't summon energy for anything.",
+        "M: Well, anxiety does affect daily life. Can you tell me specifically what makes you anxious?",
+        "W: My work pressure is high; every day I handle many complex matters, and I often lose sleep at night.",
+        "M: How long has this been going on?",
+        "W: About half a year; it's been getting worse lately.",
+        "M: What do you think causes this anxiety?",
+        "W: Maybe I set the bar too high for myself and always worry I won't do well.",
+        "M: I understand. We can try some relaxation techniques, such as deep breathing and meditation. Do you exercise regularly?",
+        "W: I walk occasionally, but rarely keep it up.",
+        "M: I'd suggest exercising at least three times a week, such as jogging or yoga; it helps a lot in relieving anxiety.",
+        "W: OK, I'll try. Any other suggestions?",
+        "M: Of course, keeping a good routine also matters. Avoid looking at your phone before bed; you can listen to soft music to relax. Also, learn to turn down unreasonable demands and don't put too much pressure on yourself.",
+        "W: Thank you for the advice; I feel much better.",
+        "M: You're welcome. Remember, seeking help is a sign of courage. Come to me anytime you have questions next time."
+      ],
+      "vocab": [
+        {
+          "term": "焦虑",
+          "pos": "名词",
+          "meaning": "担忧不安的情绪",
+          "note": "anxiety / anxious",
+          "example": "最近总是感到焦虑。"
+        },
+        {
+          "term": "放松技巧",
+          "pos": "名词短语",
+          "meaning": "缓解紧张的方法",
+          "note": "relaxation technique",
+          "example": "深呼吸和冥想是放松技巧。"
+        },
+        {
+          "term": "作息",
+          "pos": "名词",
+          "meaning": "日常起居的时间安排",
+          "note": "routine",
+          "example": "保持良好的作息很重要。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "建议你每周至少运动三次，比如慢跑或瑜伽，这对缓解焦虑很有帮助。",
+          "structure": "建议句，先给出运动频率与形式举例，末句说明其缓解焦虑的作用。",
+          "translation": "I'd suggest exercising at least three times a week, such as jogging or yoga; it helps a lot in relieving anxiety.",
+          "note": "suggest doing sth.；such as 引出举例；relieve anxiety 对应缓解焦虑。"
         }
       ]
     }

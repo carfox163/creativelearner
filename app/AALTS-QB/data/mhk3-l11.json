@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "志愿者中心今年夏天有什么项目？",
           "options": [
-            "A. 城市清洁",
             "B. 山区支教",
-            "C. 图书馆整理",
-            "D. 社区服务"
+            "D. 社区服务",
+            "A. 城市清洁",
+            "C. 图书馆整理"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中明确提到有去山区支教的项目。",
           "score": 1
         },
@@ -37,11 +37,11 @@
           "q": "志愿者需要带什么材料？",
           "options": [
             "A. 教学工具",
-            "B. 身份证和照片",
             "C. 餐具",
-            "D. 手套"
+            "D. 手套",
+            "B. 身份证和照片"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到需要带上身份证和一寸照片。",
           "score": 1
         },
@@ -62,14 +62,58 @@
           "type": "ldialog",
           "q": "培训时间是什么时候？",
           "options": [
-            "A. 下周五上午",
+            "D. 下周日",
             "B. 下周五下午",
             "C. 下周六",
-            "D. 下周日"
+            "A. 下周五上午"
           ],
           "ans": 1,
           "explain": "对话中明确提到培训时间是下周五下午。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you looking for volunteer work?",
+        "W: Yes, I joined the volunteer association in college and want some summer activities.",
+        "M: Our center has a mountain-area teaching project this summer, needing volunteer teachers; are you interested?",
+        "W: Teaching sounds meaningful, but I have no teaching experience.",
+        "M: That's fine; we'll train the volunteers. The project also includes environmental cleanup and book donation.",
+        "W: Hmm, sounds good. When does training start?",
+        "M: Next Friday afternoon, at our center.",
+        "W: OK, I'll sign up. Anything to prepare?",
+        "M: Bring your ID and one-inch photo; we'll provide the rest.",
+        "W: Understood, thanks.",
+        "M: You're welcome; looking forward to you joining!"
+      ],
+      "vocab": [
+        {
+          "term": "支教",
+          "pos": "动词",
+          "meaning": "到偏远地区支教。",
+          "note": "山区支教。",
+          "example": "去山区支教的项目。"
+        },
+        {
+          "term": "图书捐赠",
+          "pos": "名词",
+          "meaning": "捐献书籍。",
+          "note": "图书捐赠。",
+          "example": "图书捐赠。"
+        },
+        {
+          "term": "一寸照片",
+          "pos": "名词",
+          "meaning": "证件照尺寸。",
+          "note": "一寸照片。",
+          "example": "带上身份证和一寸照片。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没关系，我们会对志愿者进行培训。",
+          "structure": "安抚：经验无碍，会做培训。",
+          "translation": "No worry; we'll train the volunteers.",
+          "note": "支教=teaching support。"
         }
       ]
     }

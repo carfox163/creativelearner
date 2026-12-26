@@ -23,12 +23,12 @@
           "type": "match",
           "q": "谁推荐李明作为项目负责人？",
           "options": [
-            "张伟",
             "李明",
             "王芳",
-            "刘强"
+            "刘强",
+            "张伟"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，王芳推荐李明作为项目负责人。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "会议讨论的主要议题是什么？",
           "options": [
-            "员工培训",
             "新项目合作方案",
             "预算审批",
+            "员工培训",
             "市场调研"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，会议讨论的主要议题是新项目的合作方案。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "谁负责跟进预算控制？",
           "options": [
-            "张伟",
+            "刘强",
             "李明",
             "王芳",
-            "刘强"
+            "张伟"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，张伟负责跟进预算控制。",
           "score": 1
         },
@@ -62,14 +62,48 @@
           "type": "match",
           "q": "会议的目的是什么？",
           "options": [
-            "解决个人问题",
+            "制定合作方案",
             "讨论市场调研",
-            "确定项目负责人",
-            "制定合作方案"
+            "解决个人问题",
+            "确定项目负责人"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "根据对话内容，会议的目的是制定新项目的合作方案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello everyone, today we discuss the cooperation plan for the new project. W: I think we should strengthen market research to ensure the plan is feasible. M: Agreed, and we also need to appoint a person in charge. W: I recommend Li Ming; he's experienced. M: OK, let's decide it that way. W: Also, the budget must be tightly controlled. M: No problem, I'll follow up."
+      ],
+      "vocab": [
+        {
+          "term": "市场调研",
+          "pos": "名词",
+          "meaning": "对市场需求、竞争情况进行调查研究。",
+          "note": "加强市场调研；确保方案可行性。",
+          "example": "我们应该加强市场调研。"
+        },
+        {
+          "term": "负责人",
+          "pos": "名词",
+          "meaning": "对某项工作承担主要责任的人。",
+          "note": "指定负责人；项目负责人。",
+          "example": "另外需要指定一个负责人。"
+        },
+        {
+          "term": "预算",
+          "pos": "名词",
+          "meaning": "计划内可使用的资金额度。",
+          "note": "严格控制预算；项目预算。",
+          "example": "预算需要严格控制。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得我们应该加强市场调研，确保方案可行性。",
+          "structure": "建议：加强市场调研，保证可行。",
+          "translation": "I think we should strengthen market research to ensure the plan is feasible.",
+          "note": "可行性=feasibility。"
         }
       ]
     }

@@ -25,9 +25,9 @@
           "q": "Who is making the appointment?",
           "options": [
             "Mary",
-            "John",
+            "Dr. Smith",
             "Sarah",
-            "Dr. Smith"
+            "John"
           ],
           "ans": 0,
           "explain": "Mary is the one calling Dr. Smith's office to confirm her appointment.",
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What is John's purpose for visiting the clinic?",
           "options": [
-            "Making a new appointment",
-            "Confirming an existing appointment",
+            "Rescheduling a previous appointment",
             "Getting a check-up",
-            "Rescheduling a previous appointment"
+            "Confirming an existing appointment",
+            "Making a new appointment"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "John says he is here for his check-up.",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "match",
           "q": "Why does Sarah need to reschedule her appointment?",
           "options": [
-            "She is late",
+            "She wants a different doctor",
             "She has a new medical issue",
             "She cannot make it on the scheduled date",
-            "She wants a different doctor"
+            "She is late"
           ],
           "ans": 2,
           "explain": "Sarah mentions she can't make it tomorrow, so she needs to reschedule.",
@@ -63,14 +63,68 @@
           "type": "match",
           "q": "What time does Sarah get her rescheduled appointment?",
           "options": [
+            "4 PM this Friday",
             "10 AM tomorrow",
-            "2 PM next Wednesday",
             "Noon today",
-            "4 PM this Friday"
+            "2 PM next Wednesday"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "Sarah and the receptionist agree on next Wednesday at 2 PM.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：您好，史密斯医生办公室。",
+        "女：早上好，我是玛丽。",
+        "男：玛丽，有什么可以帮您？",
+        "女：我明天上午十点约了史密斯医生，能确认一下吗？",
+        "男：当然，我查下记录。是的，您预约明天上午十点。还有别的需要协助吗？",
+        "女：没有了，谢谢。",
+        "男：不客气，祝您愉快。",
+        "男：早上好，约翰。",
+        "女：早，我来做体检。",
+        "男：好，请坐。我这就叫史密斯医生进来见您。",
+        "女：好，谢谢。",
+        "男：今天就这些吗？",
+        "女：是，就这些，谢谢。",
+        "男：嗨萨拉，需要帮什么忙？",
+        "女：我需要改约，明天来不了。",
+        "男：没问题。您想改到哪一天、几点？",
+        "女：下周三下午两点行吗？",
+        "男：我查下那时段是否有空，让我打办公室问问。",
+        "女：好，谢谢。",
+        "男：有的，我帮您订上。",
+        "女：太好了，非常感谢。"
+      ],
+      "vocab": [
+        {
+          "term": "reschedule",
+          "pos": "v.",
+          "meaning": "改约；重新安排",
+          "note": "及物动词。",
+          "example": "Reschedule my appointment."
+        },
+        {
+          "term": "check-up",
+          "pos": "n.",
+          "meaning": "体检；检查",
+          "note": "可数。",
+          "example": "For my check-up."
+        },
+        {
+          "term": "appointment",
+          "pos": "n.",
+          "meaning": "预约；约定",
+          "note": "可数。",
+          "example": "Book it for you."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "How about next Wednesday at 2 PM?",
+          "structure": "How about 提建议；at 接具体时刻。",
+          "translation": "下周三下午两点行吗？",
+          "note": "reschedule 改约；check-up 体检。"
         }
       ]
     }

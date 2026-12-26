@@ -25,11 +25,11 @@
           "q": "根据短文，2023年中国快递业务量是多少？",
           "options": [
             "1200亿件",
-            "1300亿件",
             "1400亿件",
+            "1300亿件",
             "1500亿件"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "短文中明确提到2023年中国快递业务量突破1300亿件。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "single",
           "q": "短文中提到快递配送的哪个问题仍然是行业发展的痛点？",
           "options": [
-            "成本问题",
             "最后一公里问题",
             "员工待遇问题",
-            "技术问题"
+            "技术问题",
+            "成本问题"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "短文中提到快递配送的‘最后一公里’问题仍然是行业发展的痛点。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "single",
           "q": "为了减少环境污染，短文中提到快递行业采取了哪些措施？",
           "options": [
+            "提高快递费用",
             "使用可降解包装材料",
             "减少快递员数量",
-            "推广无人机配送",
-            "提高快递费用"
+            "推广无人机配送"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "短文中提到越来越多的企业开始使用可降解包装材料，以减少环境污染。",
           "score": 1
         },
@@ -63,14 +63,48 @@
           "type": "single",
           "q": "短文中提到的智能快递柜和社区驿站是为了解决什么问题？",
           "options": [
-            "提高快递员收入",
             "缓解快递员压力",
             "增加快递公司利润",
-            "提升客户满意度"
+            "提升客户满意度",
+            "提高快递员收入"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "短文中提到智能快递柜和社区驿站以缓解快递员压力，提高配送效率。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "In recent years, with rapid e-commerce growth, the express-delivery industry has met unprecedented opportunities and challenges. Statistics show China's 2023 express volume exceeded 130 billion parcels, ranking first worldwide for ten straight years. However, the last-mile delivery problem remains an industry pain point. Many cities are promoting smart lockers and community stations to ease couriers' burden and raise delivery efficiency. Green delivery has also become a new direction, with more firms using degradable packaging to cut pollution."
+      ],
+      "vocab": [
+        {
+          "term": "电子商务",
+          "pos": "名词",
+          "meaning": "线上商品交易。",
+          "note": "电子商务快速发展。",
+          "example": "随着电子商务的快速发展。"
+        },
+        {
+          "term": "最后一公里",
+          "pos": "名词",
+          "meaning": "末端配送环节。",
+          "note": "最后一公里问题。",
+          "example": "快递配送的最后一公里问题。"
+        },
+        {
+          "term": "可降解包装材料",
+          "pos": "名词",
+          "meaning": "可自然分解的包装。",
+          "note": "可降解包装材料。",
+          "example": "使用可降解包装材料。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "同时，绿色快递也成为了新的发展方向，越来越多的企业开始使用可降解包装材料，以减少环境污染。",
+          "structure": "新方向：绿色快递，可降解包装减污染。",
+          "translation": "Green delivery is a new direction; firms use degradable packaging to cut pollution.",
+          "note": "最后一公里=last mile。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "single",
           "q": "What time does the woman prefer for her train to Shanghai?",
           "options": [
-            "8:00 AM",
             "10:30 AM",
+            "4:30 PM",
             "2:00 PM",
-            "4:30 PM"
+            "8:00 AM"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "原文中 M 提到有早上8点和上午10:30的火车，W 选择上午10:30的。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "single",
           "q": "How much does the woman need to pay for her ticket?",
           "options": [
-            "400 yuan",
-            "450 yuan",
+            "550 yuan",
             "500 yuan",
-            "550 yuan"
+            "400 yuan",
+            "450 yuan"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "原文中 M 告知每张票450元。",
           "score": 1
         },
@@ -50,9 +50,9 @@
           "q": "What service does the woman ask for besides a seat together?",
           "options": [
             "A luggage storage",
+            "A priority seat",
             "A dining car",
-            "A sleeping car",
-            "A priority seat"
+            "A sleeping car"
           ],
           "ans": 0,
           "explain": "原文中 W 询问是否可以帮忙存放行李。",
@@ -62,14 +62,73 @@
           "type": "single",
           "q": "What document does the woman show to the ticket seller?",
           "options": [
-            "A student card",
             "A driver's license",
-            "A passport",
-            "A credit card"
+            "A student card",
+            "A credit card",
+            "A passport"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "原文中 W 表示有护照。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：您好，请问有什么可以帮您的吗？",
+        "女：您好，我想订一张去上海的火车票。",
+        "男：好的。您打算什么时候出行？",
+        "女：我想下周五上午走。",
+        "男：我帮您查一下时刻表。上午8点有一班，上午10点30分还有一班。您想选哪一班？",
+        "女：请给我订上午10点30分的那班。票价是多少？",
+        "男：每张票450元。您需要连在一起的座位吗？",
+        "女：是的，麻烦了。另外您还能帮我办理行李寄存吗？",
+        "男：当然可以。24小时的费用是50元。这样可以吗？",
+        "女：可以，没问题。谢谢您！",
+        "男：好的。我现在就为您确认预订。您随身带身份证件了吗？",
+        "女：带了，这是我的护照。谢谢您的帮助。",
+        "男：不客气。祝您旅途愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "book",
+          "pos": "动词",
+          "meaning": "预订，预约",
+          "note": "表示提前预留座位、车票、房间等，近义表达有reserve；book作名词时意为「书」，需注意区分词性。",
+          "example": "I'd like to book a double room for three nights. 我想预订一间住三晚的双人房。"
+        },
+        {
+          "term": "schedule",
+          "pos": "名词",
+          "meaning": "时刻表，日程安排",
+          "note": "可指交通班次的时刻表，也可指个人的日程计划，常见搭配有on schedule（按时）、ahead of schedule（提前）。",
+          "example": "The train arrived on schedule despite the heavy rain. 尽管下着大雨，火车还是准点到达了。"
+        },
+        {
+          "term": "luggage storage",
+          "pos": "名词词组",
+          "meaning": "行李寄存",
+          "note": "luggage是不可数名词，指行李，英式英语中也常用baggage；storage意为「存放，寄存」。",
+          "example": "The hotel offers free luggage storage for guests before check-in. 这家酒店为入住前的客人提供免费行李寄存服务。"
+        },
+        {
+          "term": "confirm",
+          "pos": "动词",
+          "meaning": "确认，证实",
+          "note": "强调对信息、预订等的最终核实确定，名词形式为confirmation，常见搭配有confirm a booking（确认预订）。",
+          "example": "Please call me to confirm the time of the meeting tomorrow. 请给我打电话确认明天的会议时间。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There's a train at 8:00 AM and another at 10:30 AM.",
+          "structure": "主句为there be句型，主干是There's a train and another；两个时间介词短语at 8:00 AM、at 10:30 AM分别修饰对应的列车，说明发车时间。",
+          "translation": "上午8点有一班，上午10点30分还有一班。",
+          "note": "there be句型表示「某地/某时有某物」，be动词的单复数遵循就近原则，这里靠近be动词的a train是单数，所以用is；another在这里指代another train，避免重复。"
+        },
+        {
+          "sentence": "And could you also help me with a luggage storage?",
+          "structure": "主句是情态动词could引导的一般疑问句，主干是could you help me；介词短语with a luggage storage作状语，说明帮助的具体内容。",
+          "translation": "另外您还能帮我办理行李寄存吗？",
+          "note": "could you...是非常常用的委婉请求句型，比can you语气更客气；help sb with sth是固定搭配，意为「帮助某人做某事/在某事上提供帮助」。"
         }
       ]
     }

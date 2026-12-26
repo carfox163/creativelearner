@@ -26,13 +26,50 @@
           "q": "What is the main topic of the conversation?",
           "options": [
             "A new restaurant opening",
-            "A special seafood dish",
             "A shopping trip for ingredients",
-            "A discussion about harbor tours"
+            "A discussion about harbor tours",
+            "A special seafood dish"
           ],
-          "ans": 1,
-          "explain": "中文解析：正确项依据是对话中多次提到的 testing a new recipe for the special seafood dish，干扰项为何错：A是无关信息，C和D与对话内容不符。",
+          "ans": 3,
+          "explain": "正确项依据是对话中多次提到的 testing a new recipe for the special seafood dish，干扰项为何错：A是无关信息，B和C与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：维克托，听说你在为码头仓库的特色海鲜菜试新菜谱。进展怎么样？",
+        "女：挺顺利！我试了不同种类的海鲜，觉得菜谱比例里的数字 18 正好。各种味道融合得不错。",
+        "男：听着真好。打算用什么特别的食材吗？",
+        "女：是的，我用了一种产自南太平洋的稀有海参。有点贵，但我觉得能让这道菜脱颖而出。"
+      ],
+      "vocab": [
+        {
+          "term": "recipe",
+          "pos": "n.",
+          "meaning": "菜谱；配方",
+          "note": "配料与比例的搭配",
+          "example": "I am testing a new recipe for the seafood dish."
+        },
+        {
+          "term": "sea cucumber",
+          "pos": "n.",
+          "meaning": "海参",
+          "note": "名贵海产食材",
+          "example": "I used a rare type of sea cucumber."
+        },
+        {
+          "term": "stand out",
+          "pos": "v.",
+          "meaning": "脱颖而出；突出",
+          "note": "指菜品引人注目",
+          "example": "The ingredient will make the dish stand out."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The flavors are coming together nicely.",
+          "structure": "现在进行时；主语 The flavors，谓语 are coming together，nicely 作方式状语。",
+          "translation": "各种味道融合得不错。",
+          "note": "come together 指味道、配料相互融合；nicely 此处指和谐、适口。"
         }
       ]
     },
@@ -47,14 +84,51 @@
           "type": "sdialog",
           "q": "What is the main reason the woman is buying king crab?",
           "options": [
+            "It's a gift for a friend",
             "It's on sale",
-            "It's her favorite",
             "It's cheaper than scallops",
-            "It's a gift for a friend"
+            "It's her favorite"
           ],
-          "ans": 0,
-          "explain": "中文解析：正确项依据是对话中明确提到的价格 dropped to $18，干扰项为何错：B和C是部分事实但非主要原因，D无提及。",
+          "ans": 1,
+          "explain": "正确项依据是对话中明确提到的价格 dropped to $18，干扰项为何错：D和C是部分事实但非主要原因，A无提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嘿，你看过这周码头仓库的新鲜海鲜价格了吗？",
+        "女：看过了。一磅帝王蟹降到 18 美元，比起上个月 22 美元很划算。",
+        "男：真的吗？折扣挺大。我一直想为即将到来的聚会买一些。",
+        "女：当然。仓库的扇贝也有特价，每磅 12 美元。不过帝王蟹是我的最爱，所以我还是选它。"
+      ],
+      "vocab": [
+        {
+          "term": "king crab",
+          "pos": "n.",
+          "meaning": "帝王蟹",
+          "note": "大型海产蟹",
+          "example": "The price of king crab dropped to $18."
+        },
+        {
+          "term": "scallop",
+          "pos": "n.",
+          "meaning": "扇贝",
+          "note": "双壳贝类海产",
+          "example": "The warehouse has an offer on scallops."
+        },
+        {
+          "term": "deal",
+          "pos": "n.",
+          "meaning": "划算交易；优惠",
+          "note": "great deal 指很值的买卖",
+          "example": "This price is a great deal."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The warehouse also has a special offer on scallops, $12 per pound.",
+          "structure": "主干 The warehouse has an offer；on scallops 作后置定语，$12 per pound 作补充说明价格。",
+          "translation": "仓库的扇贝也有特价，每磅 12 美元。",
+          "note": "special offer 指特价促销；per pound 即每磅。"
         }
       ]
     },
@@ -69,14 +143,51 @@
           "type": "sdialog",
           "q": "What discount code is mentioned in the conversation?",
           "options": [
-            "SAL18",
-            "FISH18",
+            "SCAL12",
             "CRAB10",
-            "SCAL12"
+            "FISH18",
+            "SAL18"
           ],
-          "ans": 1,
-          "explain": "中文解析：正确项依据是对话中明确提到的 code 'FISH18'，干扰项为何错：A、C和D均为虚构代码。",
+          "ans": 2,
+          "explain": "正确项依据是对话中明确提到的 code 'FISH18'，干扰项为何错：D、B和A均为虚构代码。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：我打算从码头仓库买些食材炖海鲜汤。你有优惠码吗？",
+        "女：有的。本周用优惠码 FISH18 可享九折。活动限时，要抓紧用。",
+        "男：太好了！我一直想尝尝他们的新虾酱。平时多少钱？",
+        "女：平时每瓶 15 美元，打折后 13.50 美元。爱吃海鲜的话很划算。"
+      ],
+      "vocab": [
+        {
+          "term": "stew",
+          "pos": "n.",
+          "meaning": "炖菜；烩汤",
+          "note": "慢炖的杂烩菜肴",
+          "example": "I buy ingredients for a seafood stew."
+        },
+        {
+          "term": "discount code",
+          "pos": "n.",
+          "meaning": "优惠码；折扣码",
+          "note": "结账时输入的减免代码",
+          "example": "Use the discount code to get a 10% discount."
+        },
+        {
+          "term": "shrimp sauce",
+          "pos": "n.",
+          "meaning": "虾酱",
+          "note": "以虾为原料的调味酱",
+          "example": "I want to try their new shrimp sauce."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Yes, I do.",
+          "structure": "口语简略回答；主语 I，助动词 do 呼应上文一般疑问句。",
+          "translation": "有的。",
+          "note": "do 替代上文的 have a discount code，避免重复；此处为肯定简答。"
         }
       ]
     }

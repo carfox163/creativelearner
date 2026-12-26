@@ -21,13 +21,13 @@
           "type": "careful",
           "q": "小明之前经常感到什么问题？",
           "options": [
-            "学习压力大",
             "时间不够用",
+            "缺乏兴趣爱好",
             "社交圈子小",
-            "缺乏兴趣爱好"
+            "学习压力大"
           ],
-          "ans": 1,
-          "explain": "解析：原文提到小明经常感到时间不够用，无法平衡学习、社团活动和休息。其他选项在文中未提及。",
+          "ans": 0,
+          "explain": "原文提到小明经常感到时间不够用，无法平衡学习、社团活动和休息。其他选项在文中未提及。",
           "layer": "detail",
           "score": 2
         },
@@ -35,13 +35,13 @@
           "type": "careful",
           "q": "小明采用了什么方法来提高学习效率？",
           "options": [
-            "参加更多的社团活动",
+            "增加睡眠时间",
             "使用番茄工作法",
             "减少休息时间",
-            "增加睡眠时间"
+            "参加更多的社团活动"
           ],
           "ans": 1,
-          "explain": "解析：原文提到小明尝试使用番茄工作法，即专注工作25分钟，然后休息5分钟，这种方法帮助他集中注意力，提高了学习效率。其他选项与原文描述不符。",
+          "explain": "原文提到小明尝试使用番茄工作法，即专注工作25分钟，然后休息5分钟，这种方法帮助他集中注意力，提高了学习效率。其他选项与原文描述不符。",
           "layer": "detail",
           "score": 2
         },
@@ -50,12 +50,12 @@
           "q": "小明通过时间管理获得了哪些好处？",
           "options": [
             "学习成绩下降",
-            "精力不足",
             "提高了效率，有了更多时间做自己喜欢的事情",
-            "社交能力提升"
+            "社交能力提升",
+            "精力不足"
           ],
-          "ans": 2,
-          "explain": "解析：原文提到通过时间管理，小明的学习成绩和精力都得到了提升，他还有了更多时间去做自己喜欢的事情。其他选项与原文描述不符。",
+          "ans": 1,
+          "explain": "原文提到通过时间管理，小明的学习成绩和精力都得到了提升，他还有了更多时间去做自己喜欢的事情。其他选项与原文描述不符。",
           "layer": "infer",
           "score": 2
         },
@@ -64,12 +64,12 @@
           "q": "本文主要讲述了什么内容？",
           "options": [
             "小明的日常生活",
-            "时间管理的重要性",
+            "小明的学习方法",
             "如何提高学习效率",
-            "小明的学习方法"
+            "时间管理的重要性"
           ],
-          "ans": 1,
-          "explain": "解析：本文主要讲述了小明如何通过时间管理提高效率，以及时间管理给他带来的好处。其他选项只是文中的部分内容，不是主要讲述的内容。",
+          "ans": 3,
+          "explain": "本文主要讲述了小明如何通过时间管理提高效率，以及时间管理给他带来的好处。其他选项只是文中的部分内容，不是主要讲述的内容。",
           "layer": "mainidea",
           "score": 2
         },
@@ -77,15 +77,49 @@
           "type": "careful",
           "q": "作者对小明的行为持什么态度？",
           "options": [
-            "批评",
+            "怀疑",
             "中立",
-            "支持",
-            "怀疑"
+            "批评",
+            "支持"
           ],
-          "ans": 2,
-          "explain": "解析：从文中可以看出，作者通过描述小明的时间管理技巧和取得的成效，表达了对小明行为的支持态度。其他选项与文中的描述不符。",
+          "ans": 3,
+          "explain": "从文中可以看出，作者通过描述小明的时间管理技巧和取得的成效，表达了对小明行为的支持态度。其他选项与文中的描述不符。",
           "layer": "attitude",
           "score": 2
+        }
+      ],
+      "translation": [
+        "In modern society, time management has become a challenge many people face. Xiao Ming is a university student who often feels short of time and cannot balance study, club activities and rest. To improve efficiency, he began learning time-management techniques. He tried the Pomodoro Technique: focus on work for 25 minutes, then rest for 5. This method helped him concentrate and raise his study efficiency. In addition, he learned to make daily plans, rank tasks by priority and finish important ones first. Through these methods, Xiao Ming gradually mastered time management, and both his grades and energy levels improved. Time management not only raised his efficiency but also left him more time for things he enjoys."
+      ],
+      "vocab": [
+        {
+          "term": "技巧",
+          "pos": "名词",
+          "meaning": "完成事情的灵活方法。",
+          "note": "搭配「学习／管理技巧」；辨析：「技术」偏系统专业知识，「技巧」偏具体做法，层次不同。",
+          "example": "掌握学习技巧。"
+        },
+        {
+          "term": "优先级",
+          "pos": "名词",
+          "meaning": "按轻重缓急排出的先后次序。",
+          "note": "管理用词；搭配「排序／确定优先级」，不可写作「优先极」。",
+          "example": "按优先级排序。"
+        },
+        {
+          "term": "精力",
+          "pos": "名词",
+          "meaning": "做事的体力与精神。",
+          "note": "搭配「充沛／分散精力」；辨析：「精神」可指情绪状态，「精力」指可用的力量，义项不同。",
+          "example": "保持充沛精力。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "此外，他还学会了制定每日计划，将任务按照优先级排序，先完成重要的任务。",
+          "structure": "递进连词「此外」领起；连动句，「制定计划」「排序」「先完成」三个动作依次承接，说明时间管理做法。",
+          "translation": "In addition, he learned to make daily plans, rank tasks by priority and finish important ones first.",
+          "note": "「每日计划」daily plan；「排序」rank；「优先级」priority。"
         }
       ]
     }

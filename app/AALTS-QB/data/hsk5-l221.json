@@ -25,12 +25,12 @@
           "type": "match",
           "q": "顾客想咨询什么问题？",
           "options": [
-            "手机是否需要更换屏幕",
             "维修申请的进度",
-            "手机维修的流程",
-            "维修费用"
+            "手机是否需要更换屏幕",
+            "维修费用",
+            "手机维修的流程"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "顾客询问的是维修的具体流程，对话开头提到'想问问怎么维修'。",
           "score": 1
         },
@@ -38,9 +38,9 @@
           "type": "match",
           "q": "顾客的手机是什么品牌？",
           "options": [
-            "华为",
-            "苹果",
             "小米",
+            "苹果",
+            "华为",
             "OPPO"
           ],
           "ans": 1,
@@ -52,11 +52,11 @@
           "q": "维修苹果手机屏幕的费用是多少？",
           "options": [
             "500元",
-            "800元",
+            "700元",
             "600元",
-            "700元"
+            "800元"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到'如果需要更换屏幕，费用是800元'。",
           "score": 1
         },
@@ -66,8 +66,8 @@
           "options": [
             "维修进度",
             "维修费用",
-            "预约时间",
-            "更换配件"
+            "更换配件",
+            "预约时间"
           ],
           "ans": 0,
           "explain": "对话中顾客问'维修进度怎么样了？'。",
@@ -77,14 +77,63 @@
           "type": "match",
           "q": "维修苹果手机屏幕大概需要多久？",
           "options": [
-            "1个工作日",
+            "5-7个工作日",
             "3-5个工作日",
             "2-3个工作日",
-            "5-7个工作日"
+            "1个工作日"
           ],
           "ans": 1,
           "explain": "对话中提到'一般需要3-5个工作日'。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: My phone screen is cracked; I'd like to ask how to get it repaired.",
+        "M: What brand is your phone?",
+        "W: An Apple iPhone 12.",
+        "M: All right, follow me. You need to fill in a repair application first, then we'll arrange a technician to inspect it.",
+        "W: Roughly how long to repair?",
+        "M: Usually three to five working days. If the screen needs replacing, the fee is 800 yuan.",
+        "W: All right, I'll fill in the form first then.",
+        "M: All right, please sign here.",
+        "M: Hello, how is the repair progressing?",
+        "W: I submitted the repair application last week and haven't heard back yet.",
+        "M: May I have your order number?",
+        "W: It's 12345.",
+        "M: All right, let me check. One moment; your phone has been repaired and is ready for pickup.",
+        "W: Great, thank you!",
+        "M: You're welcome, see you next time."
+      ],
+      "vocab": [
+        {
+          "term": "维修申请表",
+          "pos": "名词",
+          "meaning": "维修登记单",
+          "note": "维修登记单",
+          "example": "Fill in the repair application first."
+        },
+        {
+          "term": "技术人员",
+          "pos": "名词",
+          "meaning": "维修技工",
+          "note": "维修技工",
+          "example": "A technician inspects the phone."
+        },
+        {
+          "term": "订单号",
+          "pos": "名词",
+          "meaning": "受理编号",
+          "note": "受理编号",
+          "example": "Provide the order number to check progress."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，请跟我来。您需要先填写一份维修申请表，然后我们会安排技术人员检查。",
+          "structure": "承接复句，先引至办理处，再述填表与安排技术员检查的流程顺序。",
+          "translation": "All right, follow me. You need to fill in a repair application first, then we'll arrange a technician to inspect it.",
+          "note": "「检查」即检测维修。"
         }
       ]
     }

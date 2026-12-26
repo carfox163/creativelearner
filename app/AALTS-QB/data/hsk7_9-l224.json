@@ -24,12 +24,12 @@
           "type": "match",
           "q": "患者需要挂哪个科室？",
           "options": [
-            "呼吸科",
+            "眼科",
             "消化科",
             "神经科",
-            "眼科"
+            "呼吸科"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "患者提到自己有感冒症状，医生建议挂呼吸科。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "医生建议患者先看哪个科室？",
           "options": [
-            "呼吸科",
             "全科",
-            "皮肤科",
-            "耳鼻喉科"
+            "呼吸科",
+            "耳鼻喉科",
+            "皮肤科"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "医生提到感冒也可以先看全科。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "患者发烧多少度？",
           "options": [
+            "36.5度",
             "37.5度",
-            "38.5度",
             "39.5度",
-            "36.5度"
+            "38.5度"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "医生量完体温后说患者发烧38.5度。",
           "score": 1
         },
@@ -65,12 +65,57 @@
           "options": [
             "拍X光",
             "抽血",
-            "CT检查",
-            "超声波"
+            "超声波",
+            "CT检查"
           ],
           "ans": 1,
           "explain": "医生提到需要抽血检查。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, where can I register?",
+        "W: Registration is on the second floor; please check in at the front desk first.",
+        "M: I have a bit of a cold; which department should I see?",
+        "W: For a cold, the respiratory department is recommended, or you may first see general practice.",
+        "M: OK, I'll register for the respiratory department.",
+        "W: Please fill out this form and then wait in line.",
+        "M: Doctor, I've had a fever for three days.",
+        "W: All right, let me take your temperature first. Do you have a fever?",
+        "M: Yes, 38.5 degrees.",
+        "W: We need a blood test; is that OK?",
+        "M: No problem.",
+        "W: Please go over there for the test and wait for the results."
+      ],
+      "vocab": [
+        {
+          "term": "挂号",
+          "pos": "动词",
+          "meaning": "在医院前台登记就诊科室。",
+          "note": "挂号处；挂呼吸科。",
+          "example": "请问哪里可以挂号？"
+        },
+        {
+          "term": "呼吸科",
+          "pos": "名词",
+          "meaning": "诊治呼吸道疾病的科室。",
+          "note": "挂呼吸科；呼吸科门诊。",
+          "example": "感冒建议挂呼吸科。"
+        },
+        {
+          "term": "抽血",
+          "pos": "动词",
+          "meaning": "用注射器从血管中抽取血液做化验。",
+          "note": "抽血检查；抽血化验。",
+          "example": "需要抽血检查一下，可以吗？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，我先量一下你的体温。",
+          "structure": "动作：医生先测量体温。",
+          "translation": "All right, let me take your temperature first.",
+          "note": "量体温=take one's temperature。"
         }
       ]
     }

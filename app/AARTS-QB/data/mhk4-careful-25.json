@@ -21,13 +21,13 @@
           "type": "careful",
           "q": "文章主要讨论了什么问题？",
           "options": [
-            "经济危机",
             "教育改革",
             "气候变化",
+            "经济危机",
             "健康问题"
           ],
-          "ans": 2,
-          "explain": "解析：文章主要围绕全球气候变化问题展开论述，指出其严重性和应对措施。其他选项在文中未提及。",
+          "ans": 1,
+          "explain": "文章主要围绕全球气候变化问题展开论述，指出其严重性和应对措施。其他选项在文中未提及。",
           "layer": "mainidea",
           "score": 2
         },
@@ -35,13 +35,13 @@
           "type": "careful",
           "q": "根据文章，科学家们对气候变化的警告是什么？",
           "options": [
-            "地球将变得更加温暖",
             "冰川融化将停止",
-            "海平面将下降",
-            "生态系统将不受影响"
+            "生态系统将不受影响",
+            "地球将变得更加温暖",
+            "海平面将下降"
           ],
-          "ans": 0,
-          "explain": "解析：文章提到科学家警告如果不减少温室气体排放，地球的生态系统将面临巨大威胁，暗示地球将变得更加温暖。其他选项与文章内容不符。",
+          "ans": 2,
+          "explain": "文章提到科学家警告如果不减少温室气体排放，地球的生态系统将面临巨大威胁，暗示地球将变得更加温暖。其他选项与文章内容不符。",
           "layer": "detail",
           "score": 2
         },
@@ -50,12 +50,12 @@
           "q": "文章提到哪些是清洁能源？",
           "options": [
             "煤炭和石油",
-            "太阳能和风能",
             "天然气和水能",
+            "太阳能和风能",
             "核能和地热能"
           ],
-          "ans": 1,
-          "explain": "解析：文章明确提到许多国家鼓励使用太阳能和风能等清洁能源。其他选项中的能源在文中未被提及或归类为清洁能源。",
+          "ans": 2,
+          "explain": "文章明确提到许多国家鼓励使用太阳能和风能等清洁能源。其他选项中的能源在文中未被提及或归类为清洁能源。",
           "layer": "detail",
           "score": 2
         },
@@ -63,13 +63,13 @@
           "type": "careful",
           "q": "文章如何描述公众环保意识的现状？",
           "options": [
-            "公众环保意识非常低",
-            "公众环保意识几乎没有提高",
             "公众环保意识不断提高",
-            "公众环保意识已经达到很高水平"
+            "公众环保意识几乎没有提高",
+            "公众环保意识已经达到很高水平",
+            "公众环保意识非常低"
           ],
-          "ans": 2,
-          "explain": "解析：文章提到公众环保意识也在不断提高，越来越多的人选择绿色出行方式。其他选项与文章描述不符。",
+          "ans": 0,
+          "explain": "文章提到公众环保意识也在不断提高，越来越多的人选择绿色出行方式。其他选项与文章描述不符。",
           "layer": "infer",
           "score": 2
         },
@@ -78,14 +78,48 @@
           "q": "作者对解决气候变化问题持什么态度？",
           "options": [
             "非常乐观",
-            "非常悲观",
             "不确定",
-            "认为任务依然艰巨"
+            "认为任务依然艰巨",
+            "非常悲观"
           ],
-          "ans": 3,
-          "explain": "解析：文章最后提到要实现全球气候目标的任务依然艰巨，暗示作者认为解决这个问题仍然面临很大挑战。其他选项在文中未体现。",
+          "ans": 2,
+          "explain": "文章最后提到要实现全球气候目标的任务依然艰巨，暗示作者认为解决这个问题仍然面临很大挑战。其他选项在文中未体现。",
           "layer": "attitude",
           "score": 2
+        }
+      ],
+      "translation": [
+        "In recent years, global climate change has grown increasingly serious. Extreme weather events occur frequently, glaciers melt faster and sea levels keep rising. Scientists warn that without effective measures to cut greenhouse gas emissions, the Earth's ecosystem will face a huge threat. Many countries have begun implementing environmental policies and encouraging clean energy such as solar and wind power. Meanwhile, public environmental awareness keeps rising, and more people choose green travel such as cycling and taking public transport. Even so, the task of meeting global climate goals remains arduous."
+      ],
+      "vocab": [
+        {
+          "term": "冰川",
+          "pos": "名词",
+          "meaning": "常年积雪压实形成的巨大冰体。",
+          "note": "地理名词；搭配「冰川融化／加速」，不可与「冰河」混用。",
+          "example": "冰川融化加速。"
+        },
+        {
+          "term": "生态系统",
+          "pos": "名词短语",
+          "meaning": "生物与环境相互作用的整体。",
+          "note": "环境名词；搭配「保护／生态系统」；固定术语，不可拆分。",
+          "example": "保护地球生态系统。"
+        },
+        {
+          "term": "太阳能",
+          "pos": "名词",
+          "meaning": "来自太阳辐射的能源。",
+          "note": "能源名词；搭配「利用／太阳能」；辨析：「太阳能」特指光热发电，不等于泛指「光能」。",
+          "example": "推广使用太阳能。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "科学家们警告说，如果不采取有效措施减少温室气体排放，地球的生态系统将面临巨大威胁。",
+          "structure": "「科学家警告说」引出宾语；宾语为假设复句「如果不……将……」，说明不减排的后果。",
+          "translation": "Scientists warn that without effective measures to cut greenhouse gas emissions, the Earth's ecosystem will face a huge threat.",
+          "note": "「采取措施」take measures；「生态系统」ecosystem；「威胁」threat。"
         }
       ]
     }

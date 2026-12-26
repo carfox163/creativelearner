@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "朋友最近读了什么书？",
           "options": [
-            "A. 小说",
             "B. 历史书",
             "C. 科普书",
+            "A. 小说",
             "D. 散文集"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话原文，朋友最近读了一本关于历史的书。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "朋友觉得读书有什么意义？",
           "options": [
-            "A. 可以让我变得更瘦",
-            "B. 可以让我变得聪明",
+            "D. 可以让我变得更漂亮",
             "C. 可以让我变得更高",
-            "D. 可以让我变得更漂亮"
+            "A. 可以让我变得更瘦",
+            "B. 可以让我变得聪明"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话原文，朋友觉得读书可以让我变得聪明。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "朋友会一直读书吗？",
           "options": [
-            "A. 不会",
-            "B. 会",
             "C. 不确定",
-            "D. 只读一次"
+            "D. 只读一次",
+            "B. 会",
+            "A. 不会"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话原文，朋友说会一直读书的。",
           "score": 1
         },
@@ -64,14 +64,60 @@
           "type": "ldialog",
           "q": "朋友觉得读书可以改变生活吗？",
           "options": [
-            "A. 可以",
-            "B. 不可以",
             "C. 有时可以",
+            "B. 不可以",
+            "A. 可以",
             "D. 只有历史书可以"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话原文，朋友说读书可以让我更好地面对生活，暗示可以改变生活。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you like reading?",
+        "W: Yes, I like reading; it lets me learn a lot.",
+        "M: What book have you read lately?",
+        "W: I've read a book about history lately; it's very interesting.",
+        "M: What's fun about history books?",
+        "W: History books let me understand past events and also teach me many lessons.",
+        "M: What meaning do you think reading has?",
+        "W: Reading makes me smarter and also helps me understand the world better.",
+        "M: Do you think reading can change life?",
+        "W: Yes, I think so. Reading gives me more ideas and helps me face life better.",
+        "M: Will you keep reading?",
+        "W: Yes, I'll keep reading. Reading is my hobby.",
+        "M: Good, I like reading too."
+      ],
+      "vocab": [
+        {
+          "term": "历史",
+          "pos": "n.",
+          "meaning": "过去发生的事情。",
+          "note": "过往史事。",
+          "example": "我最近读了一本关于历史的书。"
+        },
+        {
+          "term": "教训",
+          "pos": "n.",
+          "meaning": "从事情中得到的经验教训。",
+          "note": "经验教训。",
+          "example": "还可以让我学到很多教训。"
+        },
+        {
+          "term": "爱好",
+          "pos": "n.",
+          "meaning": "业余喜爱做的事。",
+          "note": "兴趣特长。",
+          "example": "读书是我的爱好。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "历史书可以让我了解过去的事情，还可以让我学到很多教训。",
+          "structure": "历史书 为主语，可以让我了解过去的事情、还可以让我学到很多教训 为并列谓语。",
+          "translation": "History books let me understand past events and also teach me many lessons.",
+          "note": "lesson 指教训；hobby 指爱好。"
         }
       ]
     }

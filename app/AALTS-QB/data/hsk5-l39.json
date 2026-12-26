@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "根据对话，小区推行垃圾分类多久了？",
           "options": [
-            "A. 还没多久",
-            "B. 很久了",
             "C. 几个月了",
+            "B. 很久了",
+            "A. 还没多久",
             "D. 不确定"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话中提到刚开始大家有些不习惯，说明推行垃圾分类还没多久。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "对话中提到的‘干垃圾’指的是什么？",
           "options": [
             "A. 可以回收的垃圾",
-            "B. 厨余垃圾",
             "C. 有害垃圾",
-            "D. 其他垃圾"
+            "D. 其他垃圾",
+            "B. 厨余垃圾"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "对话中提到干垃圾混在可回收垃圾里，说明干垃圾是其他垃圾。",
           "score": 1
         },
@@ -64,14 +64,53 @@
           "type": "ldialog",
           "q": "两位说话人认为垃圾分类需要什么？",
           "options": [
-            "A. 政府强制执行",
-            "B. 大家共同努力",
             "C. 老师进行教育",
-            "D. 商家进行宣传"
+            "D. 商家进行宣传",
+            "A. 政府强制执行",
+            "B. 大家共同努力"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到垃圾分类需要大家共同努力，所以答案是大家共同努力。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How do you think the waste sorting now promoted in our residential compound is going?",
+        "W: Pretty good. At first people were not quite used to it, but now they've adapted much better. Look, now people separate recyclable waste from kitchen waste.",
+        "M: Yes, I see that too. But I still think some don't sort carefully; for example, dry waste is sometimes still mixed into recyclables.",
+        "W: Right, last time I saw an elderly lady throw a plastic bottle straight into the kitchen-waste bin. I talked to her about it, and she sorted it separately afterward.",
+        "M: Indeed, sorting takes everyone's joint effort. We can promote it more so more people know its importance.",
+        "W: Agreed. If everyone were a bit more careful, our environment would surely keep improving."
+      ],
+      "vocab": [
+        {
+          "term": "垃圾分类",
+          "pos": "名词",
+          "meaning": "垃圾分置投放",
+          "note": "垃圾分置投放",
+          "example": "Waste sorting is promoted in the compound."
+        },
+        {
+          "term": "厨余垃圾",
+          "pos": "名词",
+          "meaning": "餐厨废弃物",
+          "note": "餐厨废弃物",
+          "example": "She separates recyclables from kitchen waste."
+        },
+        {
+          "term": "宣传",
+          "pos": "动词",
+          "meaning": "普及推广",
+          "note": "普及推广",
+          "example": "Promote the importance of waste sorting."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，我也这么认为。如果每个人都认真一点，我们的环境一定会越来越好。",
+          "structure": "认同+条件复句，先认同观点，「如果」说明人人认真则环境持续改善。",
+          "translation": "Agreed. If everyone were a bit more careful, our environment would surely keep improving.",
+          "note": "「越来越好」即不断改善。"
         }
       ]
     }

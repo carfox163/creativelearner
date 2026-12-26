@@ -20,56 +20,95 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main topic of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Finding the Student Union, dormitory, cafeteria and history study group",
+            "Booking a dorm room",
+            "Registering for a history course",
+            "Buying a new campus map"
           ],
           "ans": 0,
           "explain": "对话主要讨论了新生如何找到学生联合会、宿舍、食堂以及历史课学习小组。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does the new student want to find?"
         },
         {
-          "type": "ldialog",
-          "q": "Where is the Student Union located?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "学生联合会位于穿过图书馆后，走廊左侧。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "How does Alex plan to get to the dormitory?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Room 302 in the Science Building",
+            "Down the hall, past the library, on the left",
+            "On the east side of campus",
+            "The third building on the right"
           ],
           "ans": 1,
-          "explain": "Alex计划步行去宿舍，因为他说他想走走。",
-          "score": 1
+          "explain": "学生联合会位于穿过图书馆后，走廊左侧。",
+          "type": "ldialog",
+          "q": "Where is the Student Union located?"
         },
         {
-          "type": "ldialog",
-          "q": "When and where does the history study group meet?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Take a taxi",
+            "Take the bus",
+            "Walk",
+            "Ride a bike"
           ],
-          "ans": 3,
+          "ans": 2,
+          "explain": "Alex计划步行去宿舍，因为他说他想走走。",
+          "type": "ldialog",
+          "q": "How does Alex plan to get to the dormitory?"
+        },
+        {
+          "options": [
+            "The cafeteria on weekends",
+            "Room 302 of the Science Building, every Tuesday at 4 PM",
+            "The library at 8 AM daily",
+            "Room 203 every Monday"
+          ],
+          "ans": 1,
           "explain": "历史课学习小组每周二下午4点在科学楼302室开会。",
-          "score": 1
+          "type": "ldialog",
+          "q": "Where and when does the history study group meet?"
+        }
+      ],
+      "translation": [
+        "M：嗨，我是 Alex，新来的，能帮我找学生会吗？",
+        "W：好，Alex。沿这条走廊往前走，过了图书馆，就在你左手边。",
+        "M：太好了，谢谢。宿舍楼在哪？",
+        "W：宿舍在校园东侧，你可以坐公交，愿意也可以走过去。",
+        "M：我想走路，食堂怎么去？",
+        "W：直走到主路，右转，右手边第三栋楼就是。",
+        "M：明白。我还在找历史课的学习小组，知道有在招的吗？",
+        "W：有，小组每周二下午 4 点在科学楼 302 室碰面。",
+        "M：太好了，多谢帮忙！",
+        "W：不客气，第一天愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "union",
+          "pos": "n.",
+          "meaning": "社团；联合会",
+          "note": "可数，Student Union 学生会。",
+          "example": "Find the Student Union.（找学生会。）"
+        },
+        {
+          "term": "cafeteria",
+          "pos": "n.",
+          "meaning": "食堂；自助餐厅",
+          "note": "可数，近义 dining hall。",
+          "example": "How do I get to the cafeteria?（食堂怎么去？）"
+        },
+        {
+          "term": "dormitory",
+          "pos": "n.",
+          "meaning": "宿舍",
+          "note": "可数，简称 dorm。",
+          "example": "The dormitory building.（宿舍楼。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The group meets in Room 302 of the Science Building every Tuesday at 4 PM.",
+          "structure": "主干 group meets；in Room 302 地点；every Tuesday 时间。",
+          "translation": "小组每周二下午 4 点在科学楼 302 室碰面。",
+          "note": "union 学生会；cafeteria 食堂。"
         }
       ]
     }

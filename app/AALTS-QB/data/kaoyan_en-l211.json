@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "What is the main problem with the phone?",
           "options": [
-            "The battery is not working properly.",
             "The screen keeps turning black randomly.",
+            "The phone is too old to be fixed.",
             "The phone cannot make or receive calls.",
-            "The phone is too old to be fixed."
+            "The battery is not working properly."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到，Mike的手机屏幕会随机变黑，这是主要问题。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "What part did the technician replace initially?",
           "options": [
-            "The motherboard.",
             "The screen and battery.",
             "The camera.",
+            "The motherboard.",
             "The charger."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到，技术人员最初更换了电池和屏幕。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "What will the store do next?",
           "options": [
-            "Send a new phone to Mike.",
             "Ask Mike to bring the phone back for inspection.",
-            "Offer a discount on the repair.",
-            "Replace the motherboard for free."
+            "Send a new phone to Mike.",
+            "Replace the motherboard for free.",
+            "Offer a discount on the repair."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到，工作人员会安排技术人员再次检查Mike的手机。",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "ldialog",
           "q": "When should Mike bring the phone back?",
           "options": [
-            "Today.",
-            "By tomorrow.",
             "Next week.",
+            "By tomorrow.",
+            "Today.",
             "After the weekend."
           ],
           "ans": 1,
           "explain": "对话中提到，Mike需要在明天之前把手机送到店里。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我是 TechFix 的 Mike，打电话问上周送修的手机。",
+        "女：你好，Mike。听说手机还有问题，很抱歉。需要帮忙吗？",
+        "男：是的，还是老问题，屏幕随机黑屏，重启过多次也没用。",
+        "女：了解。送修时技师换过零件吗？",
+        "男：换了电池和屏幕，但问题依旧。",
+        "女：抱歉给您带来不便，我查下维修记录。记录看技师本该也换主板，看来有误会。",
+        "男：哦？那就说得通了，我之前不知道还得换主板。",
+        "女：理解你的懊恼。我安排技师再看一次，明天前把手机送到店里方便吗？",
+        "男：可以，谢谢帮忙。",
+        "女：不客气，Mike。感谢耐心，我们会尽快解决。"
+      ],
+      "vocab": [
+        {
+          "term": "persist",
+          "pos": "v.",
+          "meaning": "依旧存在；持续",
+          "note": "形容词 persistent，名词 persistence。",
+          "example": "The issue persists.（问题依旧存在。）"
+        },
+        {
+          "term": "motherboard",
+          "pos": "n.",
+          "meaning": "主板",
+          "note": "计算机/手机硬件术语，可数。",
+          "example": "Replace the motherboard.（更换主板。）"
+        },
+        {
+          "term": "inconvenience",
+          "pos": "n.",
+          "meaning": "不便；麻烦",
+          "note": "形容词 inconvenient，不可数。",
+          "example": "Apologize for the inconvenience.（为不便致歉。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "According to the notes, the technician should have replaced the motherboard as well.",
+          "structure": "According to... 状语；主干 technician should have replaced the motherboard；should have 本应做。",
+          "translation": "记录看技师本该也换主板。",
+          "note": "should have done 本应；as well 也。"
         }
       ]
     }

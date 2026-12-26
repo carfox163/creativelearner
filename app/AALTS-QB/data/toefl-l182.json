@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "What was the main issue with the bill?",
           "options": [
-            "The total amount was too high.",
-            "A charge of $73 for seeds was incorrect.",
             "The supplier had not sent the materials.",
-            "The discount was not applied correctly."
+            "The total amount was too high.",
+            "The discount was not applied correctly.",
+            "A charge of $73 for seeds was incorrect."
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "原文中教授提到$73的种子费用有误，实际应为$37。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "How much was the total bill supposed to be?",
           "options": [
-            "$73",
             "$110",
-            "$37",
-            "$173"
+            "$173",
+            "$73",
+            "$37"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "原文中教授提到正确的总费用应为$110。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "What will the woman do next?",
           "options": [
-            "Contact the supplier immediately.",
-            "Review the purchase order.",
             "Ignore the discrepancy.",
-            "Cancel the order."
+            "Cancel the order.",
+            "Contact the supplier immediately.",
+            "Review the purchase order."
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "原文中女士提到会核对采购订单并跟进供应商。",
           "score": 1
         },
@@ -63,14 +63,56 @@
           "type": "ldialog",
           "q": "Why did the professor mention the number 73?",
           "options": [
-            "It was the correct amount for seeds.",
-            "It was a typo in the bill.",
+            "It was the payment deadline.",
             "It was the discount rate.",
-            "It was the payment deadline."
+            "It was a typo in the bill.",
+            "It was the correct amount for seeds."
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "原文中教授指出$73是种子费用的错误金额，实际应为$37。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，欧文，有空聊聊学校温室物料最近的账单吗？",
+        "女：好的，李教授，怎么了？",
+        "男：我注意到最新发票上有处异常。特种种子好像收了 73 美元，但我们只订了 37 美元的量。",
+        "女：哎呀，是搞错了。我记得我们谈过批量折扣，总额应该是 110 美元，不该只种子就 73 美元。",
+        "男：对。那其余费用——110 减去 37 美元种子——应该是土壤、工具等其他物料，对吧？",
+        "女：没错，73 美元是笔误。我明天把更正后的账单发过来。你觉得需要跟供应商谈谈这事吗？",
+        "男：也许，但先核对我们自己的记录。若有出入，应尽快解决，以免影响信用。",
+        "女：同意。我会复核采购单，并跟进供应商。谢谢你指出来。",
+        "男：不客气，只想在付款期限前把这事理清。"
+      ],
+      "vocab": [
+        {
+          "term": "invoice",
+          "pos": "n.",
+          "meaning": "发票；账单",
+          "note": "latest invoice 最新发票",
+          "example": "I noticed something unusual on the invoice."
+        },
+        {
+          "term": "bulk discount",
+          "pos": "n.",
+          "meaning": "批量折扣；大宗优惠",
+          "note": "bulk 大量采购",
+          "example": "We discussed a bulk discount."
+        },
+        {
+          "term": "typo",
+          "pos": "n.",
+          "meaning": "笔误；打字错误",
+          "note": "数字填写错误",
+          "example": "The 73 dollars was a typo."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "So the rest of the charges—$110 minus the $37 seeds—must be for the other materials like soil and tools, correct?",
+          "structure": "主干 the rest of the charges must be for the materials；$110 minus $37 seeds 作插入说明，like soil and tools 举例，correct? 作附加反问。",
+          "translation": "那其余费用——110 减去 37 美元种子——应该是土壤、工具等其他物料，对吧？",
+          "note": "minus 意为减去；rest of 指其余部分。"
         }
       ]
     }

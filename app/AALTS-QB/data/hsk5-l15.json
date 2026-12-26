@@ -24,26 +24,26 @@
           "type": "ldialog",
           "q": "两人这次旅行的安排是？",
           "options": [
-            "直接飞海边城市。",
-            "先去古城，再转车到海边。",
             "只在古城待三天。",
-            "自驾沿海岸线走。"
+            "直接飞海边城市。",
+            "自驾沿海岸线走。",
+            "先去古城，再转车到海边。"
           ],
-          "ans": 1,
-          "explain": "B 正确：先坐高铁去古城，再转车到海边，两天半。A 直接飞海边、C 只待古城、D 自驾，未提及。",
+          "ans": 3,
+          "explain": "D 正确：先坐高铁去古城，再转车到海边，两天半。B 直接飞海边、A 只待古城、C 自驾，未提及。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "两人怎么分工？",
           "options": [
-            "女生订住宿，男生订车票。",
             "女生订车票，男生看住宿。",
             "两人一起找民宿。",
-            "全部由男生安排。"
+            "全部由男生安排。",
+            "女生订住宿，男生订车票。"
           ],
-          "ans": 1,
-          "explain": "B 正确：女生订高铁票，男生看民宿。A 分工说反；C 一起找、D 男生全包，不符。",
+          "ans": 0,
+          "explain": "A 正确：女生订高铁票，男生看民宿。D 分工说反；B 一起找、C 男生全包，不符。",
           "score": 1
         },
         {
@@ -51,13 +51,53 @@
           "q": "关于出行准备，下列哪项正确？",
           "options": [
             "要带防晒和薄外套。",
-            "必须穿正式服装。",
+            "行程排得很满。",
             "第三天全天安排景点。",
-            "行程排得很满。"
+            "必须穿正式服装。"
           ],
           "ans": 0,
-          "explain": "A 正确：男生提醒带防晒和薄外套，海边早晚凉。B 着装未提；C 第三天上午自由活动；D 行程不排太满。",
+          "explain": "A 正确：男生提醒带防晒和薄外套，海边早晚凉。D 着装未提；C 第三天上午自由活动；B 行程不排太满。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: Where should we go for the holiday? I want to see the sea.",
+        "M: Coastal cities are crowded this season. How about taking the high-speed rail to the old town first, then transferring to the coast? Two and a half days fits well.",
+        "W: I'll book the rail tickets; you look for lodging, okay?",
+        "M: Fine, I'll choose a homestay within a ten-minute walk of the old town, convenient for morning strolls.",
+        "W: Don't pack the schedule too tight; I want to leave half a day just sitting by the sea.",
+        "M: Sure, the third morning is free time, then we head back in the afternoon. By the way, bring sunscreen and a light jacket; it's cool by the sea morning and evening.",
+        "W: All right, let's lock in tickets and the homestay first, then work out the daily routes in detail."
+      ],
+      "vocab": [
+        {
+          "term": "高铁",
+          "pos": "名词",
+          "meaning": "高速铁路列车",
+          "note": "高速铁路列车",
+          "example": "They take the high-speed rail to the old town."
+        },
+        {
+          "term": "民宿",
+          "pos": "名词",
+          "meaning": "民间住宿",
+          "note": "民间住宿",
+          "example": "The homestay is near the old town."
+        },
+        {
+          "term": "行程",
+          "pos": "名词",
+          "meaning": "出行安排",
+          "note": "出行安排",
+          "example": "Don't pack the itinerary too tight."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以，第三天上午自由活动，下午再坐车回来。对了，记得带防晒和薄外套，海边早晚凉。",
+          "structure": "承接+补充复句，先定自由活动与返程安排，再补充携带防晒外套的提醒。",
+          "translation": "Sure, the third morning is free time, then we head back in the afternoon. By the way, bring sunscreen and a light jacket; it's cool by the sea morning and evening.",
+          "note": "「薄外套」指轻便外衣。"
         }
       ]
     }

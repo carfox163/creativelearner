@@ -26,8 +26,8 @@
           "options": [
             "The male speaker",
             "The female speaker",
-            "Both speakers",
-            "Neither speaker"
+            "Neither speaker",
+            "Both speakers"
           ],
           "ans": 1,
           "explain": "女生提到她更喜欢实体书以更好地集中注意力，而男生只是询问是否使用在线资源，没有表达偏好。",
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "Who mentioned forming a reading group?",
           "options": [
-            "The male speaker",
             "The female speaker",
+            "Neither speaker",
             "Both speakers",
-            "Neither speaker"
+            "The male speaker"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "只有女生提到她和同学们组成了阅读小组。",
           "score": 1
         },
@@ -51,11 +51,11 @@
           "q": "What was the male speaker's reason for not attending the reading workshop?",
           "options": [
             "He was already familiar with the content",
-            "He was busy with another project",
             "He didn't like the workshop",
+            "He was busy with another project",
             "He forgot about it"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男生明确表示因为忙于另一个项目而未能参加阅读工作坊。",
           "score": 1
         },
@@ -63,12 +63,12 @@
           "type": "match",
           "q": "Which of the following is NOT mentioned as a reading habit?",
           "options": [
-            "Highlighting important quotes",
             "Summarizing sections",
             "Using academic journals for research",
-            "Listening to audiobooks"
+            "Listening to audiobooks",
+            "Highlighting important quotes"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "对话中没有提到听有声书作为阅读习惯。",
           "score": 1
         },
@@ -77,13 +77,57 @@
           "q": "What advice did the female speaker find most helpful from the workshop?",
           "options": [
             "Joining a reading group",
-            "Using online dictionaries",
             "Time management techniques",
-            "Choosing the best books"
+            "Choosing the best books",
+            "Using online dictionaries"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "女生特别提到时间管理技巧对她非常有帮助。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，Smith 教授文学课布置的章节读完了吗？",
+        "W：还没。我通常每天花两小时阅读和做笔记。",
+        "M：好习惯。你怎么确定重点读哪些部分？",
+        "W：我会标出最重要的引句，并用自己的话概括每一节。",
+        "M：网上资源呢？",
+        "W：我偶尔用学术期刊做进一步研究，但更偏好纸质书以便专注。",
+        "M：你觉得小组学习有帮助吗？",
+        "W：有，和同学讨论常能理清疑惑。我们上个月成立了一个读书小组。",
+        "W：对了，上周的阅读工作坊你参加了吗？",
+        "M：没，我在忙另一个项目。你觉得有用吗？",
+        "W：当然。时间管理方面的技巧尤其有用。"
+      ],
+      "vocab": [
+        {
+          "term": "highlight",
+          "pos": "v.",
+          "meaning": "标出；突出强调",
+          "note": "近义 mark，也可作名词。",
+          "example": "Highlight the most important quotes.（标出最重要的引句。）"
+        },
+        {
+          "term": "journal",
+          "pos": "n.",
+          "meaning": "期刊；杂志",
+          "note": "可数，academic journal 学术期刊。",
+          "example": "I occasionally use academic journals.（我偶尔用学术期刊。）"
+        },
+        {
+          "term": "clarify",
+          "pos": "v.",
+          "meaning": "理清；阐明",
+          "note": "近义 clear up，名词 clarification。",
+          "example": "Discussing helps clarify doubts.（讨论有助理清疑惑。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I try to highlight the most important quotes and summarize each section in my own words.",
+          "structure": "主干 I try to highlight...and summarize...；两个并列不定式；in my own words 方式状语。",
+          "translation": "我会标出最重要的引句，并用自己的话概括每一节。",
+          "note": "quote 引句；section 小节。"
         }
       ]
     }

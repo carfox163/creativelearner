@@ -26,52 +26,95 @@
           "q": "顾客的苹果手机屏幕坏了什么问题？",
           "options": [
             "手机无法开机",
-            "屏幕裂得很清楚",
             "电池没电了",
-            "摄像头坏了"
+            "摄像头坏了",
+            "屏幕裂得很清楚"
           ],
-          "ans": 1,
-          "explain": "根据对话中顾客说'屏幕裂得很清楚，无法正常使用了'，所以选项B是正确的。",
+          "ans": 3,
+          "explain": "根据对话中顾客说'屏幕裂得很清楚，无法正常使用了'，所以选项D是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "维修人员询问顾客什么信息？",
           "options": [
-            "顾客的住址",
-            "手机的品牌和型号",
             "维修费用",
-            "顾客的姓名"
+            "顾客的住址",
+            "顾客的姓名",
+            "手机的品牌和型号"
           ],
-          "ans": 1,
-          "explain": "根据对话中维修人员问'请问您的手机是什么品牌的？'，所以选项B是正确的。",
+          "ans": 3,
+          "explain": "根据对话中维修人员问'请问您的手机是什么品牌的？'，所以选项D是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "顾客计划什么时候来取手机？",
           "options": [
-            "今天下午",
-            "明天上午",
             "明天下午",
-            "后天上午"
+            "明天上午",
+            "后天上午",
+            "今天下午"
           ],
-          "ans": 2,
-          "explain": "根据对话中顾客说'我明天下午有空，可以吗？'，所以选项C是正确的。",
+          "ans": 0,
+          "explain": "根据对话中顾客说'我明天下午有空，可以吗？'，所以选项A是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "维修服务人员会给顾客什么时间打电话？",
           "options": [
-            "明天上午",
             "明天下午",
-            "后天上午",
-            "当天下午"
+            "当天下午",
+            "明天上午",
+            "后天上午"
           ],
-          "ans": 1,
-          "explain": "根据对话中维修人员说'我们明天下午3点给您打电话'，所以选项B是正确的。",
+          "ans": 0,
+          "explain": "根据对话中维修人员说'我们明天下午3点给您打电话'，所以选项A是正确的。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: Hello, my phone screen is broken and needs repair.",
+        "M: Is it badly damaged? Does the screen need replacing?",
+        "W: Yes, the screen is badly cracked and can't be used normally.",
+        "M: OK, we can arrange the repair. What brand is your phone?",
+        "W: Apple, the model is iPhone 11.",
+        "M: When would it be convenient for you to pick up the phone?",
+        "W: I'm free tomorrow afternoon. Is that OK?",
+        "M: Sure, we'll call you at 3 p.m. tomorrow afternoon. Please come on time to pick it up.",
+        "W: OK, thank you!"
+      ],
+      "vocab": [
+        {
+          "term": "维修",
+          "pos": "动词",
+          "meaning": "修理损坏的物品使其恢复",
+          "note": "常指手机、家电",
+          "example": "我的手机屏幕摔坏了，需要维修。"
+        },
+        {
+          "term": "屏幕",
+          "pos": "名词",
+          "meaning": "手机、电脑显示画面的部件",
+          "note": "也称显示屏",
+          "example": "屏幕裂得很清楚，无法正常使用了。"
+        },
+        {
+          "term": "品牌",
+          "pos": "名词",
+          "meaning": "商品的商标与牌子",
+          "note": "如苹果、华为",
+          "example": "请问您的手机是什么品牌的？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是的，屏幕裂得很清楚，无法正常使用了。",
+          "structure": "承接句：先肯定损坏严重，后句“无法……了”说明不能正常使用的后果。",
+          "translation": "Yes, the screen is badly cracked and can't be used normally.",
+          "note": "“无法”即不能、没办法；“正常使用”指按常规操作使用。"
         }
       ]
     }

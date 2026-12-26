@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "张师傅是做什么的？",
           "options": [
-            "A. 物业工作人员",
-            "B. 电厂工人",
             "C. 水厂工人",
-            "D. 供电所职员"
+            "D. 供电所职员",
+            "A. 物业工作人员",
+            "B. 电厂工人"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "张师傅说是物业的张师傅，来帮张阿姨查询水电费情况，所以他是物业工作人员。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "上个月张阿姨的水费是多少？",
           "options": [
-            "A. 85元",
             "B. 120元",
-            "C. 205元",
-            "D. 130元"
+            "D. 130元",
+            "A. 85元",
+            "C. 205元"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "张师傅说上个月的水费是85元。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "张阿姨下个月预计电费是多少？",
           "options": [
             "A. 85元",
-            "B. 120元",
             "C. 130元",
+            "B. 120元",
             "D. 205元"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "张师傅说电费因为天气热了，可能会稍微高一点，大概130元左右。",
           "score": 1
         },
@@ -64,14 +64,58 @@
           "type": "ldialog",
           "q": "张阿姨为什么感谢张师傅？",
           "options": [
-            "A. 帮她查询水电费",
-            "B. 帮她缴费",
+            "D. 帮她搬家",
             "C. 帮她修理电器",
-            "D. 帮她搬家"
+            "B. 帮她缴费",
+            "A. 帮她查询水电费"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "张阿姨说张师傅来帮她查询水电费情况，所以她感谢他。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you Aunt Zhang?",
+        "W: Yes, who are you?",
+        "M: I'm Master Zhang from the property management; I've come to help check your water and electricity bills.",
+        "W: Oh, OK, thank you.",
+        "M: Last month your water bill was 85 yuan and electricity bill 120 yuan, 205 yuan in total, already deducted by the bank.",
+        "W: OK, I see. Will it go up a bit this month?",
+        "M: The water bill should be about the same; the electricity bill may be slightly higher because it's hot, around 130 yuan.",
+        "W: OK, then I'll watch electricity saving next month.",
+        "M: No problem, do you have other questions?",
+        "W: No more, thank you, Master Zhang.",
+        "M: You're welcome, bye!"
+      ],
+      "vocab": [
+        {
+          "term": "水费",
+          "pos": "n.",
+          "meaning": "使用自来水的费用。",
+          "note": "用水费用。",
+          "example": "您上个月的水费是85元。"
+        },
+        {
+          "term": "电费",
+          "pos": "n.",
+          "meaning": "使用电力的费用。",
+          "note": "用电费用。",
+          "example": "电费是120元。"
+        },
+        {
+          "term": "物业",
+          "pos": "n.",
+          "meaning": "小区房屋管理服务。",
+          "note": "物业管理。",
+          "example": "我是物业的张师傅。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您上个月的水费是85元，电费是120元，一共205元，已经通过银行代扣了。",
+          "structure": "您上个月的水费、电费 为并列主语，是85元、是120元 为并列谓语，一共205元 为合计，已经通过银行代扣了 为补充。",
+          "translation": "Last month your water bill was 85 yuan and electricity bill 120 yuan, 205 yuan in total, already deducted by the bank.",
+          "note": "water bill 指水费；property management 指物业。"
         }
       ]
     }

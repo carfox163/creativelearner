@@ -25,12 +25,12 @@
           "type": "single",
           "q": "维修华为Mate 40 Pro屏幕大概需要多少钱？",
           "options": [
-            "200元",
-            "300元",
             "400元",
-            "500元"
+            "200元",
+            "500元",
+            "300元"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，维修费用是300元。",
           "score": 1
         },
@@ -40,10 +40,10 @@
           "options": [
             "1-2天",
             "2-3天",
-            "3-4天",
-            "4-5天"
+            "4-5天",
+            "3-4天"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话内容，维修时间需要3-4天。",
           "score": 1
         },
@@ -51,14 +51,56 @@
           "type": "single",
           "q": "维修过程中会保留手机数据吗？",
           "options": [
-            "会保留",
             "不会保留",
-            "可能保留",
-            "不确定"
+            "不确定",
+            "会保留",
+            "可能保留"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话内容，维修前会备份数据，维修后可以恢复。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: Hello, how may I help you?",
+        "M: Hello, my phone screen is cracked; I'd like to ask how to repair it.",
+        "W: Oh, the screen is broken, right? What phone model is yours?",
+        "M: It's a Huawei Mate 40 Pro.",
+        "W: Please wait while I check the repair cost. This phone's screen repair is about 300 yuan and takes 3-4 days.",
+        "M: OK, will my phone data be kept during the repair?",
+        "W: Yes. We'll back up your data before repair, and restore it to its original state afterward.",
+        "M: OK, then I'll send the phone to you; what's the address?",
+        "W: You can fill in the shipping information here, and we'll arrange the shipping service as soon as possible."
+      ],
+      "vocab": [
+        {
+          "term": "屏幕",
+          "pos": "名词",
+          "meaning": "手机显示屏幕。",
+          "note": "屏幕摔坏；屏幕维修。",
+          "example": "我的手机屏幕摔坏了。"
+        },
+        {
+          "term": "维修费",
+          "pos": "名词",
+          "meaning": "维修收取的费用。",
+          "note": "维修费用；维修费300元。",
+          "example": "维修屏幕大概需要300元。"
+        },
+        {
+          "term": "备份数据",
+          "pos": "动词",
+          "meaning": "把数据另存副本。",
+          "note": "备份数据；数据备份。",
+          "example": "维修前会先帮您备份数据。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "会保留，我们维修前会先帮您备份数据，维修后也可以恢复到原来的状态。",
+          "structure": "承诺：先备份，修后恢复原状。",
+          "translation": "Data is kept; we back up first and restore it after repair.",
+          "note": "备份数据=back up data。"
         }
       ]
     },
@@ -73,10 +115,10 @@
           "type": "single",
           "q": "一般手机屏幕维修费用大概在什么范围？",
           "options": [
-            "100元到200元",
+            "400元到800元",
             "200元到500元",
-            "300元到600元",
-            "400元到800元"
+            "100元到200元",
+            "300元到600元"
           ],
           "ans": 1,
           "explain": "根据讲座内容，屏幕维修费用在200元到500元之间。",
@@ -99,12 +141,12 @@
           "type": "single",
           "q": "维修过程中会保留顾客的数据吗？",
           "options": [
-            "会保留",
-            "不会保留",
             "部分保留",
-            "不确定"
+            "不确定",
+            "不会保留",
+            "会保留"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据讲座内容，维修过程中会保留顾客的数据。",
           "score": 1
         },
@@ -112,14 +154,48 @@
           "type": "single",
           "q": "顾客需要寄送维修服务时应该如何操作？",
           "options": [
-            "直接寄送",
             "到店维修",
-            "在网站上填写寄送信息",
-            "联系客服"
+            "直接寄送",
+            "联系客服",
+            "在网站上填写寄送信息"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据讲座内容，顾客可以在网站上填写寄送信息。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Hello, everyone! Today we'll talk about common phone-repair questions. First, many customers care about repair cost, which varies greatly by brand and model. Generally, screen repairs run 200 to 500 yuan, with the exact cost based on model and damage. Second, repair time matters: simple repairs may take 1-2 days, while complex ones may take 3-4 days or longer. We also promise to keep customer data during repair and restore it after completion. Finally, for mail-in repair, fill in the shipping information on our website and we'll arrange it promptly. I hope this helps; thank you!"
+      ],
+      "vocab": [
+        {
+          "term": "品牌",
+          "pos": "名词",
+          "meaning": "产品的牌子。",
+          "note": "不同品牌和型号。",
+          "example": "不同品牌和型号的手机。"
+        },
+        {
+          "term": "损坏程度",
+          "pos": "名词",
+          "meaning": "受损的轻重程度。",
+          "note": "损坏程度；根据损坏程度。",
+          "example": "根据手机型号和损坏程度来确定。"
+        },
+        {
+          "term": "屏幕维修",
+          "pos": "名词",
+          "meaning": "修理手机显示屏",
+          "note": "手机维修项目",
+          "example": "屏幕维修费用在200元到500元之间"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "此外，我们承诺在维修过程中会保留顾客的数据，维修完成后可以恢复到原来的状态。",
+          "structure": "承诺：维修保留数据，完成后恢复。",
+          "translation": "We promise to keep customer data during repair and restore it after completion.",
+          "note": "品牌=brand。"
         }
       ]
     }

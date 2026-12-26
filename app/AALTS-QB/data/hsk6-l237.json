@@ -25,9 +25,9 @@
           "type": "single",
           "q": "女士的航班飞往哪个城市？",
           "options": [
-            "北京",
-            "上海",
             "广州",
+            "上海",
+            "北京",
             "深圳"
           ],
           "ans": 1,
@@ -38,12 +38,12 @@
           "type": "single",
           "q": "女士的身份证号中，第三位数字是什么？",
           "options": [
+            "3",
             "0",
             "1",
-            "2",
-            "3"
+            "2"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话中女士说的“身份证号是110101199003072337”，可以确定第三位数字是1。",
           "score": 1
         },
@@ -51,8 +51,8 @@
           "type": "single",
           "q": "该航班的登机口是几号？",
           "options": [
-            "A32",
             "B32",
+            "A32",
             "C32",
             "D32"
           ],
@@ -64,14 +64,54 @@
           "type": "single",
           "q": "乘客需要提前多少分钟到达机场？",
           "options": [
-            "20分钟",
             "30分钟",
+            "50分钟",
             "40分钟",
-            "50分钟"
+            "20分钟"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话中先生说的“请提前30分钟到达机场”，可以确定答案是30分钟。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what business would you like to handle?",
+        "W: I'd like to check in for flight MU563 to Shanghai Pudong.",
+        "M: May I have your ID number and booking reference?",
+        "W: My ID number is 110101199003072337, and the booking reference is ABC12345.",
+        "M: All right, please wait a moment while I check... Your luggage has been checked in. The boarding gate is C32; please arrive at the airport 30 minutes in advance.",
+        "W: All right, thank you.",
+        "M: You're welcome. Have a pleasant journey!"
+      ],
+      "vocab": [
+        {
+          "term": "值机",
+          "pos": "动词",
+          "meaning": "乘机前办理登记、领取登机牌、交运行李的手续。",
+          "note": "办理值机；值机柜台。",
+          "example": "我要办理飞往上海的航班值机。"
+        },
+        {
+          "term": "登机口",
+          "pos": "名词",
+          "meaning": "旅客登机前等候并登机的通道或门口。",
+          "note": "登机口；登机口号码。",
+          "example": "您的登机口是C32，请提前到达。"
+        },
+        {
+          "term": "托运",
+          "pos": "动词",
+          "meaning": "把行李交给航空公司代为运送、不随身携带。",
+          "note": "托运行李；行李托运。",
+          "example": "您的行李已经托运好了。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我要值机，飞往上海浦东的MU563航班。",
+          "structure": "对话句先表明意图“我要值机”，再用“飞往……的航班”说明具体航班信息。",
+          "translation": "I'd like to check in for flight MU563 to Shanghai Pudong.",
+          "note": "“值机”用 check in；“航班”为 flight；目的地置于 flight 之后的 to 短语中。"
         }
       ]
     },
@@ -100,11 +140,11 @@
           "q": "航班起飞时间推迟到了几点？",
           "options": [
             "晚上7点",
-            "晚上8点",
             "晚上9点",
+            "晚上8点",
             "晚上10点"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据广播通知中的‘航班起飞时间推迟至晚上8点’，可以确定答案是晚上8点。",
           "score": 1
         },
@@ -112,12 +152,12 @@
           "type": "single",
           "q": "已办理值机的旅客需要做什么？",
           "options": [
-            "到柜台办理",
-            "凭登机牌登机",
+            "重新排队",
             "等待通知",
-            "重新排队"
+            "凭登机牌登机",
+            "到柜台办理"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据广播通知中的‘已办理值机的旅客请凭登机牌登机’，可以确定答案是凭登机牌登机。",
           "score": 1
         },
@@ -125,14 +165,48 @@
           "type": "single",
           "q": "未办理值机的旅客应该怎么做？",
           "options": [
-            "直接登机",
             "到柜台办理",
+            "直接登机",
             "等待广播",
             "离开机场"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据广播通知中的‘未办理值机的旅客请到柜台办理’，可以确定答案是到柜台办理。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Attention, all passengers: boarding gate for flight MU563 has been changed from C32 to D32. Please proceed to the new gate as soon as possible. Due to weather conditions, the flight's departure has been postponed to 8 p.m.; please wait patiently. Passengers who have checked in may board with their boarding passes; those who have not should go to the counter to check in. Thank you for your cooperation!"
+      ],
+      "vocab": [
+        {
+          "term": "登机口",
+          "pos": "名词",
+          "meaning": "旅客登机前等候并登机的通道或门口。",
+          "note": "登机口变更；前往登机口。",
+          "example": "登机口已由C32改为D32。"
+        },
+        {
+          "term": "推迟",
+          "pos": "动词",
+          "meaning": "把原定的时间往后顺延。",
+          "note": "推迟起飞；推迟至晚上八点。",
+          "example": "因天气原因，航班起飞时间推迟。"
+        },
+        {
+          "term": "登机牌",
+          "pos": "名词",
+          "meaning": "办理值机后领取、作为登机凭证的牌证。",
+          "note": "凭登机牌登机；出示登机牌。",
+          "example": "已办理值机的旅客请凭登机牌登机。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "因天气原因，航班起飞时间推迟至晚上8点，请耐心等待。",
+          "structure": "“因……原因”引出原因状语，主句说明结果“推迟至……”，再用祈使句提醒旅客等候。",
+          "translation": "Due to weather conditions, the flight's departure has been postponed to 8 p.m.; please wait patiently.",
+          "note": "“因天气原因”用 due to weather conditions；“推迟”用 postpone。"
         }
       ]
     }

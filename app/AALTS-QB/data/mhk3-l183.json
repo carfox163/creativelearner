@@ -23,53 +23,92 @@
           "type": "ldialog",
           "q": "根据对话，社区将举办什么活动庆祝春节？",
           "options": [
-            "A. 趣味运动会",
             "B. 舞龙舞狮表演",
             "C. 电影放映",
-            "D. 书画展览"
+            "D. 书画展览",
+            "A. 趣味运动会"
           ],
-          "ans": 1,
-          "explain": "对话中提到社区将举办舞龙舞狮表演和写春联送祝福的活动，所以答案是B。",
+          "ans": 0,
+          "explain": "对话中提到社区将举办舞龙舞狮表演和写春联送祝福的活动，所以答案是A。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "说话人W打算怎么过春节？",
           "options": [
-            "A. 和朋友聚会",
-            "B. 回老家看望家人",
             "C. 在公司加班",
-            "D. 参加培训班"
+            "D. 参加培训班",
+            "B. 回老家看望家人",
+            "A. 和朋友聚会"
           ],
-          "ans": 1,
-          "explain": "对话中提到W计划回老家看望爷爷奶奶，所以答案是B。",
+          "ans": 2,
+          "explain": "对话中提到W计划回老家看望爷爷奶奶，所以答案是C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "说话人M打算怎么庆祝春节？",
           "options": [
-            "A. 和家人一起包饺子",
-            "B. 去旅游",
             "C. 参加社区活动",
-            "D. 独自在家看电影"
+            "D. 独自在家看电影",
+            "A. 和家人一起包饺子",
+            "B. 去旅游"
           ],
-          "ans": 0,
-          "explain": "对话中提到M准备和家人一起包饺子，看春节联欢晚会，所以答案是A。",
+          "ans": 2,
+          "explain": "对话中提到M准备和家人一起包饺子，看春节联欢晚会，所以答案是C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "M和W的庆祝方式有什么共同点？",
           "options": [
-            "A. 都喜欢看晚会",
             "B. 都喜欢包饺子",
             "C. 都喜欢和家人一起过",
-            "D. 都喜欢参加社区活动"
+            "D. 都喜欢参加社区活动",
+            "A. 都喜欢看晚会"
           ],
-          "ans": 2,
-          "explain": "W打算回老家看望家人，M打算和家人一起包饺子，所以他们都喜欢和家人一起过春节，答案是C。",
+          "ans": 1,
+          "explain": "W打算回老家看望家人，M打算和家人一起包饺子，所以他们都喜欢和家人一起过春节，答案是B。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you know any special celebrations this Spring Festival?",
+        "W: Well, our community holds a dragon-lion dance and writes couplets to send blessings. M: Sounds fun; how do you plan to spend the festival?",
+        "W: I plan to go home to see grandparents; they look forward to it every year. M: Nice, I want to go home too, but the company requires me on duty.",
+        "W: Then how do you plan to celebrate?",
+        "M: I'll make dumplings with family and watch the Spring Gala; it should be fun. W: Good, remember to send me a video!",
+        "M: No problem, I'll send it then! W: Can't wait!"
+      ],
+      "vocab": [
+        {
+          "term": "舞龙舞狮",
+          "pos": "名词",
+          "meaning": "龙狮表演。",
+          "note": "舞龙舞狮表演。",
+          "example": "舞龙舞狮表演。"
+        },
+        {
+          "term": "春联",
+          "pos": "名词",
+          "meaning": "春节对联。",
+          "note": "写春联送祝福。",
+          "example": "写春联送祝福的活动。"
+        },
+        {
+          "term": "值班",
+          "pos": "动词",
+          "meaning": "当班值守。",
+          "note": "公司要求值班。",
+          "example": "公司要求我值班。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我准备和家人一起包饺子，看春节联欢晚会，应该也挺开心的。",
+          "structure": "安排：家人包饺子看春晚。",
+          "translation": "I'll make dumplings and watch the Spring Gala with family.",
+          "note": "值班=be on duty。"
         }
       ]
     }

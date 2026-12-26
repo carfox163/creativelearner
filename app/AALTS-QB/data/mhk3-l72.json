@@ -24,12 +24,12 @@
           "type": "match",
           "q": "志愿者活动的时间是什么时候？",
           "options": [
-            "周六上午九点到十二点",
-            "周日下午一点到四点",
+            "周日上午十点到一点",
             "周五晚上七点到十点",
-            "周日上午十点到一点"
+            "周日下午一点到四点",
+            "周六上午九点到十二点"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，活动时间是周六上午九点到十二点。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "志愿者需要自带什么物品？",
           "options": [
-            "手套和垃圾袋",
+            "相机和笔记本",
             "雨伞和墨镜",
             "水壶和面包",
-            "相机和笔记本"
+            "手套和垃圾袋"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话中提到需要自带手套和垃圾袋。",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "match",
           "q": "报名的方式是什么？",
           "options": [
+            "发送邮件确认",
             "电话报名",
-            "现场报名",
             "在线填写报名表",
-            "发送邮件确认"
+            "现场报名"
           ],
           "ans": 2,
           "explain": "对话中说明可以通过在线填写报名表来确认报名。",
@@ -63,14 +63,55 @@
           "type": "match",
           "q": "对话中提到的活动地点在哪里？",
           "options": [
-            "社区中心",
             "社区中心旁边的公园",
             "图书馆",
-            "体育馆"
+            "体育馆",
+            "社区中心"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，活动地点在社区中心旁边的公园。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you looking for volunteer work?",
+        "W: Yes, I want to sign up for the weekend community cleanup.",
+        "M: Great, we need hands. Have you joined similar volunteer events?",
+        "W: No, but I'm willing to learn. Where exactly is the event?",
+        "M: The park beside our community center, 9 a.m. to noon Saturday. Bring your own gloves and garbage bags.",
+        "W: OK, understood. When can I confirm sign-up?",
+        "M: You can fill the online form now; you'll get a confirmation email afterward.",
+        "W: OK, thanks!"
+      ],
+      "vocab": [
+        {
+          "term": "社区清洁",
+          "pos": "名词",
+          "meaning": "社区清扫活动。",
+          "note": "社区清洁活动。",
+          "example": "周末的社区清洁活动。"
+        },
+        {
+          "term": "报名表",
+          "pos": "名词",
+          "meaning": "报名表格。",
+          "note": "在线填写报名表。",
+          "example": "在线填写报名表。"
+        },
+        {
+          "term": "确认邮件",
+          "pos": "名词",
+          "meaning": "确认回执邮件。",
+          "note": "收到确认邮件。",
+          "example": "收到确认邮件。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你现在就可以在线填写报名表，完成后会收到确认邮件。",
+          "structure": "流程：在线填表，收确认邮件。",
+          "translation": "Fill the online form now; you'll get a confirmation email.",
+          "note": "报名表=registration form。"
         }
       ]
     }

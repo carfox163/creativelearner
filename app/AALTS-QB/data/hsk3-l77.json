@@ -26,8 +26,8 @@
           "options": [
             "需要开会讨论项目",
             "需要面试新员工",
-            "需要举办公司活动",
-            "需要存放公司文件"
+            "需要存放公司文件",
+            "需要举办公司活动"
           ],
           "ans": 0,
           "explain": "李女士需要预定会议室是因为她要开会讨论项目。",
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "会议室能容纳多少人？",
           "options": [
-            "八人",
             "十二人",
-            "二十人",
-            "十五人"
+            "八人",
+            "十五人",
+            "二十人"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "李女士选择了能容纳十二人的会议室。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "李女士需要什么设备？",
           "options": [
-            "白板",
-            "麦克风",
+            "打印机",
             "投影仪",
-            "打印机"
+            "麦克风",
+            "白板"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "李女士需要的是一个投影仪。",
           "score": 1
         },
@@ -63,14 +63,58 @@
           "type": "match",
           "q": "会议室预定时间是多久？",
           "options": [
-            "上午九点到十一点",
-            "下午两点到四点",
+            "下午一点到三点",
             "上午十点到十二点",
-            "下午一点到三点"
+            "下午两点到四点",
+            "上午九点到十一点"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "会议室预定时间是下周三下午两点到四点。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Ms. Li, how may I help you?",
+        "W: I need to book the meeting room for next Wednesday afternoon.",
+        "M: OK, how many people will it need to seat?",
+        "W: About ten people.",
+        "M: There are three meeting rooms: one seats twelve, one seats eight, and another seats twenty. Which one would you like?",
+        "W: Then let's take the one that seats twelve, thank you.",
+        "M: You're welcome. Do you need any equipment, such as a projector or a whiteboard?",
+        "W: I need a projector.",
+        "M: OK, it's booked for you, from two to four next Wednesday afternoon.",
+        "W: Thank you so much, goodbye.",
+        "M: Goodbye."
+      ],
+      "vocab": [
+        {
+          "term": "预定",
+          "pos": "动词",
+          "meaning": "预先订下房间、设备等",
+          "note": "也称预订",
+          "example": "我需要预定下周三下午的会议室。"
+        },
+        {
+          "term": "容纳",
+          "pos": "动词",
+          "meaning": "空间所能接纳的人数",
+          "note": "常指房间、座位",
+          "example": "一间能容纳十二人。"
+        },
+        {
+          "term": "投影仪",
+          "pos": "名词",
+          "meaning": "投射影像画面的设备",
+          "note": "也称投影设备",
+          "example": "请问您需要什么设备吗？比如投影仪或者白板？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "有三间会议室，一间能容纳十二人，一间能容纳八人，还有一间能容纳二十人，您想要哪一间？",
+          "structure": "并列罗列句：先总说三间，再分别用“一间……一间……还有一间……”列出各间容量，末句提问选择。",
+          "translation": "There are three meeting rooms: one seats twelve, one seats eight, and another seats twenty. Which one would you like?",
+          "note": "“容纳”指空间能容纳的人数；“哪一间”供选择。"
         }
       ]
     }

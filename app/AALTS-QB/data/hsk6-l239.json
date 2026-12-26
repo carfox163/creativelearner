@@ -25,12 +25,12 @@
           "type": "single",
           "q": "服务员推荐了哪些菜品？",
           "options": [
-            "北京烤鸭、四川辣子鸡、广东蒸蛋",
-            "北京烤鸭、鱼香肉丝、广东蒸蛋",
             "北京烤鸭、辣子鸡、鱼香肉丝",
-            "四川辣子鸡、鱼香肉丝、广东蒸蛋"
+            "四川辣子鸡、鱼香肉丝、广东蒸蛋",
+            "北京烤鸭、四川辣子鸡、广东蒸蛋",
+            "北京烤鸭、鱼香肉丝、广东蒸蛋"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "原文中提到服务员推荐了北京烤鸭、四川辣子鸡和广东蒸蛋。",
           "score": 1
         },
@@ -39,11 +39,11 @@
           "q": "顾客选择了哪道菜？",
           "options": [
             "北京烤鸭",
+            "蒜蓉炒青菜",
             "四川辣子鸡",
-            "广东蒸蛋",
-            "蒜蓉炒青菜"
+            "广东蒸蛋"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "原文中顾客表示喜欢吃辣，所以选择了四川辣子鸡。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "single",
           "q": "顾客要了哪些配菜？",
           "options": [
-            "蒜蓉炒青菜",
+            "鱼香肉丝",
             "番茄炒蛋",
             "酸辣土豆丝",
-            "鱼香肉丝"
+            "蒜蓉炒青菜"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "原文中顾客要了一份蒜蓉炒青菜。",
           "score": 1
         },
@@ -64,14 +64,55 @@
           "type": "single",
           "q": "顾客是否需要加米饭？",
           "options": [
-            "需要加一份米饭",
             "不需要加米饭",
+            "需要加一份面条",
             "需要加两份米饭",
-            "需要加一份面条"
+            "需要加一份米饭"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "原文中顾客表示不需要加米饭。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Waiter, what dishes do you recommend?",
+        "W: Of course. We have our signature dish Peking duck, as well as Sichuan spicy chicken and Cantonese steamed egg. Which would you like to try?",
+        "M: I like spicy food, so I'll have one portion of Sichuan spicy chicken.",
+        "W: All right. Would you like any side dishes or soup?",
+        "M: I'll have a plate of stir-fried greens with garlic, thank you.",
+        "W: All right, that's stir-fried greens with garlic and Sichuan spicy chicken, 88 yuan in total. Would you like an extra portion of rice?",
+        "M: No, thank you. This will be all.",
+        "W: All right, your dishes will be ready shortly."
+      ],
+      "vocab": [
+        {
+          "term": "招牌菜",
+          "pos": "名词",
+          "meaning": "餐厅最有特色、最受顾客欢迎的菜。",
+          "note": "招牌菜；推荐招牌菜。",
+          "example": "我们的招牌菜是北京烤鸭。"
+        },
+        {
+          "term": "辣",
+          "pos": "形容词",
+          "meaning": "味道辛辣刺激，如辣椒带来的口感。",
+          "note": "吃辣；辛辣。",
+          "example": "我喜欢吃辣，点一份辣子鸡。"
+        },
+        {
+          "term": "配菜",
+          "pos": "名词",
+          "meaning": "随主菜搭配的蔬菜或小菜。",
+          "note": "点配菜；一份配菜。",
+          "example": "请问您还需要点什么配菜？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我喜欢吃辣，那就给我来一份四川辣子鸡吧。",
+          "structure": "前半句说明偏好“喜欢吃辣”，后半句据此点菜，因果相连；“来一份”口语中对应 have one portion of。",
+          "translation": "I like spicy food, so I'll have one portion of Sichuan spicy chicken.",
+          "note": "“辣子鸡”为 spicy chicken；“一份”用 one portion of；so 表结果。"
         }
       ]
     },
@@ -86,12 +127,12 @@
           "type": "single",
           "q": "餐厅今天的特别优惠是什么？",
           "options": [
-            "午餐套餐58元，包括一份主菜、一份配菜和一杯饮料",
-            "晚餐套餐68元，包括一份主菜、一份配菜和一杯饮料",
             "午餐套餐78元，包括一份主菜、一份配菜和一杯饮料",
+            "晚餐套餐68元，包括一份主菜、一份配菜和一杯饮料",
+            "午餐套餐58元，包括一份主菜、一份配菜和一杯饮料",
             "晚餐套餐58元，包括一份主菜、一份配菜和一杯饮料"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "原文中提到午餐套餐只要58元，包括一份主菜、一份配菜和一杯饮料。",
           "score": 1
         },
@@ -101,8 +142,8 @@
           "options": [
             "鱼香肉丝",
             "宫保鸡丁",
-            "红烧茄子",
-            "清蒸鲈鱼"
+            "清蒸鲈鱼",
+            "红烧茄子"
           ],
           "ans": 0,
           "explain": "原文中顾客表示想要一份鱼香肉丝作为主菜。",
@@ -113,9 +154,9 @@
           "q": "顾客选择了哪道配菜？",
           "options": [
             "清炒时蔬",
-            "番茄炒蛋",
             "酸辣土豆丝",
-            "鱼香肉丝"
+            "鱼香肉丝",
+            "番茄炒蛋"
           ],
           "ans": 0,
           "explain": "原文中顾客表示想要一份清炒时蔬作为配菜。",
@@ -125,14 +166,55 @@
           "type": "single",
           "q": "顾客选择了哪杯饮料？",
           "options": [
-            "果汁",
-            "可乐",
             "茶水",
-            "咖啡"
+            "咖啡",
+            "可乐",
+            "果汁"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "原文中顾客表示想要一杯果汁。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: Welcome to our restaurant! Today we have a special offer: the lunch set is only 58 yuan, including one main dish, one side, and a drink.",
+        "M: Sounds good. I'd like shredded pork with fish-flavor sauce as my main dish.",
+        "W: All right. Fish-flavored shredded pork is one of today's mains. You still need to choose one side and a drink.",
+        "M: For the side, I'll have stir-fried seasonal vegetables, and for the drink, a glass of fruit juice.",
+        "W: All right, your lunch set is fish-flavored shredded pork, stir-fried seasonal vegetables, and a glass of juice, 58 yuan in total.",
+        "M: All right, I'll pay.",
+        "W: All right, please sign here.",
+        "M: Thank you. I'll come again next time."
+      ],
+      "vocab": [
+        {
+          "term": "套餐",
+          "pos": "名词",
+          "meaning": "主菜、配菜、饮料等组合在一起、按固定价格供应的餐食。",
+          "note": "午餐套餐；一份套餐。",
+          "example": "午餐套餐只要58元。"
+        },
+        {
+          "term": "主菜",
+          "pos": "名词",
+          "meaning": "套餐中作为核心的荤菜或招牌菜。",
+          "note": "点主菜；一份主菜。",
+          "example": "我想要鱼香肉丝作为主菜。"
+        },
+        {
+          "term": "优惠",
+          "pos": "名词/形容词",
+          "meaning": "价格上的让利或好处。",
+          "note": "特别优惠；优惠价。",
+          "example": "今天餐厅有特别优惠活动。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "听起来不错，我想要一份鱼香肉丝作为主菜。",
+          "structure": "“听起来不错”为口语应答，主句“想要……作为……”用 would like ... as ... 说明点餐选择。",
+          "translation": "Sounds good. I'd like shredded pork with fish-flavor sauce as my main dish.",
+          "note": "“鱼香肉丝”为 shredded pork with fish-flavor sauce；“作为”用 as。"
         }
       ]
     }

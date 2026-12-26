@@ -23,10 +23,10 @@
           "type": "match",
           "q": "关于对话中提到的天气情况，以下哪项描述是正确的？",
           "options": [
-            "天气一直很晴朗。",
+            "天气以阴天为主。",
             "天气变化很大，有时晴有时雨。",
             "温度一直保持稳定。",
-            "天气以阴天为主。"
+            "天气一直很晴朗。"
           ],
           "ans": 1,
           "explain": "对话中提到天气变化很大，有时晴有时雨，所以选项B是正确的。",
@@ -36,27 +36,61 @@
           "type": "match",
           "q": "根据对话内容，以下哪项是女士的应对措施？",
           "options": [
-            "经常在户外活动。",
             "总是带伞出门。",
+            "穿很多衣服保暖。",
             "尽量不出门。",
-            "穿很多衣服保暖。"
+            "经常在户外活动。"
           ],
-          "ans": 1,
-          "explain": "女士提到总是带一把伞以备不时之需，所以选项B是正确的。",
+          "ans": 0,
+          "explain": "女士提到总是带一把伞以备不时之需，所以选项A是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "女士认为这样的天气适合户外活动吗？",
           "options": [
-            "非常适合。",
-            "不太适合。",
             "有时候适合。",
-            "完全不适合。"
+            "非常适合。",
+            "完全不适合。",
+            "不太适合。"
           ],
-          "ans": 1,
-          "explain": "女士说这样的天气不太适合户外活动，所以选项B是正确的。",
+          "ans": 3,
+          "explain": "女士说这样的天气不太适合户外活动，所以选项D是正确的。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How's the weather lately? W: It changes a lot, sunny or rainy, and the temperature swings often. M: Do you bring an umbrella? W: Yes, I always carry one just in case. M: Is such weather good for outdoor activities? W: Not really; windy and rainy sometimes, better to read at home."
+      ],
+      "vocab": [
+        {
+          "term": "波动",
+          "pos": "名词",
+          "meaning": "起伏变化。",
+          "note": "温度波动。",
+          "example": "温度也经常波动。"
+        },
+        {
+          "term": "以备不时之需",
+          "pos": "短语",
+          "meaning": "以备应急。",
+          "note": "以备不时之需。",
+          "example": "以备不时之需。"
+        },
+        {
+          "term": "户外活动",
+          "pos": "名词",
+          "meaning": "户外锻炼。",
+          "note": "户外活动。",
+          "example": "户外活动。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "不太适合，风大而且有时候下雨，还是在家看书比较好。",
+          "structure": "判断：风多雨偶发，宜在家。",
+          "translation": "Not really; windy and rainy, better to read at home.",
+          "note": "波动=swing。"
         }
       ]
     }

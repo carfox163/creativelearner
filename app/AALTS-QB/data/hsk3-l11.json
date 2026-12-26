@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "这位女生周末打算做什么？",
           "options": [
-            "去听音乐会",
             "去看电影",
-            "去逛街",
-            "去爬山"
+            "去爬山",
+            "去听音乐会",
+            "去逛街"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "女生说周末打算去听一场古典音乐会。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "这位男生更喜欢哪种音乐？",
           "options": [
-            "小提琴曲",
-            "钢琴曲",
+            "摇滚音乐",
             "民族音乐",
-            "摇滚音乐"
+            "钢琴曲",
+            "小提琴曲"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男生说他喜欢钢琴曲，特别是肖邦的夜曲。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "他们下午几点在哪里见面？",
           "options": [
             "下午一点在咖啡馆",
+            "下午四点在公园",
             "下午三点在音乐厅门口",
-            "晚上七点在美术馆",
-            "下午四点在公园"
+            "晚上七点在美术馆"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男生说他们下午三点在音乐厅门口见。",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "ldialog",
           "q": "女生对绘画感兴趣吗？",
           "options": [
-            "很感兴趣",
-            "不太感兴趣",
             "非常感兴趣",
-            "完全没兴趣"
+            "完全没兴趣",
+            "很感兴趣",
+            "不太感兴趣"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女生说她对绘画不太感兴趣。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What are you planning to do on the weekend?",
+        "W: I plan to go to a classical concert. And you?",
+        "M: I want to go to the art museum to see a painting exhibition; do you want to come?",
+        "W: No, I'm not really interested in painting. What kind of music do you prefer?",
+        "M: I like piano works, especially Chopin's nocturnes. And you?",
+        "W: I like violin works; Vivaldi's Four Seasons is very melodious.",
+        "M: I heard there's a café near the concert hall; would you like to go for a coffee together?",
+        "W: Sure, we can chat about music over coffee.",
+        "M: Then let's meet at the concert hall gate at 3 PM.",
+        "W: OK, be there or be square."
+      ],
+      "vocab": [
+        {
+          "term": "美术馆",
+          "pos": "n.",
+          "meaning": "陈列展览绘画美术作品的场所。",
+          "note": "也称画廊。",
+          "example": "我想去美术馆看画展。"
+        },
+        {
+          "term": "夜曲",
+          "pos": "n.",
+          "meaning": "舒缓的夜间乐曲。",
+          "note": "如肖邦的夜曲。",
+          "example": "我喜欢钢琴曲，特别是肖邦的夜曲。"
+        },
+        {
+          "term": "咖啡馆",
+          "pos": "n.",
+          "meaning": "供应咖啡饮品的小店。",
+          "note": "可小坐闲谈。",
+          "example": "音乐厅附近有家咖啡馆。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "听说音乐厅附近有家咖啡馆，你愿意一起去喝杯咖啡吗？",
+          "structure": "省略主语 I 的应答句；听说音乐厅附近有家咖啡馆 为信息，你 为主语，愿意一起去喝杯咖啡吗 为谓语。",
+          "translation": "I heard there's a café near the concert hall; would you like to go for a coffee together?",
+          "note": "nocturne 指夜曲；café 指咖啡馆。"
         }
       ]
     }

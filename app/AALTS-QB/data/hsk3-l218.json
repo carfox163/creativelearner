@@ -23,12 +23,12 @@
           "type": "match",
           "q": "小明周末打算去哪里？",
           "options": [
-            "去公园",
-            "去奶奶家",
             "去图书馆",
-            "去游泳馆"
+            "去游泳馆",
+            "去奶奶家",
+            "去公园"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，小明说他打算去奶奶家。",
           "score": 1
         },
@@ -38,8 +38,8 @@
           "options": [
             "教小明做饺子",
             "教小明做蛋糕",
-            "教小明做汤圆",
-            "教小明做面条"
+            "教小明做面条",
+            "教小明做汤圆"
           ],
           "ans": 0,
           "explain": "根据对话内容，奶奶周末做了很多好吃的，还会教小明做饺子。",
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "小明和谁一起去奶奶家？",
           "options": [
-            "小红的妈妈",
             "小刚",
             "小明自己",
+            "小红的妈妈",
             "没有其他人"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话内容，小明说他自己去奶奶家，但后来又邀请小刚一起去。",
           "score": 1
         },
@@ -62,14 +62,53 @@
           "type": "match",
           "q": "他们一起去奶奶家做什么？",
           "options": [
-            "一起做作业",
             "一起做饭",
-            "一起做饺子",
-            "一起看电影"
+            "一起看电影",
+            "一起做作业",
+            "一起做饺子"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话内容，奶奶教小明做饺子，所以他们会一起做饺子。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiaoming! What do you plan to do this weekend?",
+        "W: Hello! I plan to go to grandma's; she says she made a lot of good food.",
+        "M: Really? Grandma can also teach me to make dumplings!",
+        "W: Right, every time I go to grandma's I learn many new things.",
+        "M: Then I'll go too; let's go to grandma's together!",
+        "W: OK, great!"
+      ],
+      "vocab": [
+        {
+          "term": "奶奶",
+          "pos": "n.",
+          "meaning": "父亲的母亲。",
+          "note": "祖母。",
+          "example": "我打算去奶奶家。"
+        },
+        {
+          "term": "饺子",
+          "pos": "n.",
+          "meaning": "面皮包馅的水煮食品。",
+          "note": "中式面食。",
+          "example": "奶奶还会教我做饺子呢！"
+        },
+        {
+          "term": "好吃的",
+          "pos": "n.",
+          "meaning": "可口的食物",
+          "note": "奶奶做的饭菜",
+          "example": "奶奶做了很多好吃的"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对啊，我每次去奶奶家都学很多新东西。",
+          "structure": "省略主语 I 的应答句；我 为主语，每次去奶奶家 为时间，都学很多新东西 为谓语。",
+          "translation": "Right, every time I go to grandma's I learn many new things.",
+          "note": "grandma 指奶奶；dumpling 指饺子。"
         }
       ]
     }

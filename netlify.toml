@@ -38,6 +38,13 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# 金考帮加密手册：固定路径频繁升级，不能被 /assets/* 的 30 天强缓存拦截；
+# 单独缩短为 5 分钟，并允许 1 天 stale-while-revalidate 兜底（workbuddy v1.8.2 优化）
+[[headers]]
+  for = "/assets/jinbang-help.enc"
+  [headers.values]
+    Cache-Control = "public, max-age=300, stale-while-revalidate=86400"
+
 # HTML 不缓存，保证改版即时生效
 [[headers]]
   for = "/*.html"
@@ -90,6 +97,24 @@
 [[redirects]]
   from = "/api/papers-admin"
   to = "/.netlify/functions/papers-admin"
+  status = 200
+
+# 金考帮经验分享墙：公开端（读取已公开分享 / 提交新分享 / 点赞 / 导出 Markdown）
+[[redirects]]
+  from = "/api/shares-public"
+  to = "/.netlify/functions/shares-public"
+  status = 200
+
+# 金考帮经验分享墙：管理员端（采纳闭环 / AI 消化 + 冲突检测 / 质量评分）
+[[redirects]]
+  from = "/api/shares-admin"
+  to = "/.netlify/functions/shares-admin"
+  status = 200
+
+# 金考帮群消息自动跟进：摄入（导出文件 / 机器人推送）/ AI 消化 / 候选审阅 / 增量下发
+[[redirects]]
+  from = "/api/qq-sync"
+  to = "/.netlify/functions/qq-sync"
   status = 200
 
 # 科研成果论文：在线投稿（登录投稿 / AI 初审 / 我的投稿）

@@ -25,10 +25,10 @@
           "type": "ldialog",
           "q": "王阿姨家把垃圾分类成了几类？",
           "options": [
-            "A. 两类",
+            "D. 五类",
             "B. 三类",
             "C. 四类",
-            "D. 五类"
+            "A. 两类"
           ],
           "ans": 2,
           "explain": "对话中提到王阿姨家分了可回收物、厨余垃圾、有害垃圾和其他垃圾，共四类。",
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "老式电池属于哪一类垃圾？",
           "options": [
-            "A. 可回收物",
-            "B. 厨余垃圾",
+            "D. 其他垃圾",
             "C. 有害垃圾",
-            "D. 其他垃圾"
+            "B. 厨余垃圾",
+            "A. 可回收物"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "对话中明确指出老式电池是有害垃圾。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "快递纸箱投放时需要注意什么？",
           "options": [
-            "A. 直接扔进回收站",
-            "B. 浸湿后再回收",
             "C. 压扁再回收",
-            "D. 不需要回收"
+            "B. 浸湿后再回收",
+            "D. 不需要回收",
+            "A. 直接扔进回收站"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "对话中提到快递纸箱要压扁再回收，节省空间。",
           "score": 1
         },
@@ -65,13 +65,54 @@
           "q": "王阿姨认为垃圾分类宣传效果如何？",
           "options": [
             "A. 很好，所有人都懂了",
-            "B. 还可以，但年轻人需要多提醒",
+            "D. 完全无效",
             "C. 不太好，大家都不在意",
-            "D. 完全无效"
+            "B. 还可以，但年轻人需要多提醒"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中王阿姨说宣传效果还可以，但需要多提醒年轻人。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Aunt Wang! Recently the community is promoting garbage sorting; do you know about it?",
+        "W: Well, I've heard a little. Our family sorts quite clearly now: recyclables, kitchen waste, hazardous waste, and other waste.",
+        "M: Right, especially kitchen waste should be set aside separately; it can be composted or processed, which is very eco-friendly.",
+        "W: Yes, the recycling station downstairs sorts in great detail too. But sometimes I'm still not sure what counts as hazardous waste, such as old-fashioned batteries?",
+        "M: Right, batteries are hazardous waste. Expired medicine and used tubes should also go in. How do you feel about the promotion results?",
+        "W: Not bad; neighbors are all learning. But sometimes I still want to remind young people more; forming the habit is very important.",
+        "M: Exactly, for example, should express delivery boxes be flattened before recycling?",
+        "W: Yes, compress what can be compressed to save space. In short, everyone should take part; protecting the environment depends on all of us."
+      ],
+      "vocab": [
+        {
+          "term": "垃圾分类",
+          "pos": "名词",
+          "meaning": "按类别分开投放垃圾",
+          "note": "也称垃圾分拣",
+          "example": "宣传垃圾分类。"
+        },
+        {
+          "term": "厨余垃圾",
+          "pos": "名词",
+          "meaning": "厨房产生的易腐有机物",
+          "note": "也称湿垃圾",
+          "example": "厨余垃圾要单独放。"
+        },
+        {
+          "term": "堆肥",
+          "pos": "名词/动词",
+          "meaning": "把有机废物堆积腐熟作肥料",
+          "note": "也称肥堆",
+          "example": "能做堆肥或者处理掉。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，能压缩的尽量压缩，节省空间。",
+          "structure": "说明句：先肯定对，再说明压缩可节省空间。",
+          "translation": "Yes, compress what can be compressed to save space.",
+          "note": "“节省空间”即减少占地。"
         }
       ]
     }

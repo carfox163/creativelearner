@@ -24,10 +24,10 @@
           "type": "ldialog",
           "q": "女士最初想买什么？",
           "options": [
-            "A. 毛衣",
+            "D. 裙子",
             "B. 外套",
             "C. 鞋子",
-            "D. 裙子"
+            "A. 毛衣"
           ],
           "ans": 1,
           "explain": "女士最初想买外套，因为对话开头提到‘我想买一件外套’。",
@@ -38,11 +38,11 @@
           "q": "外套是什么材质的？",
           "options": [
             "A. 纯棉",
+            "D. 牛仔",
             "B. 羊毛混纺",
-            "C. 丝绸",
-            "D. 牛仔"
+            "C. 丝绸"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男士提到外套是‘羊毛混纺的，很保暖’。",
           "score": 1
         },
@@ -50,9 +50,9 @@
           "type": "ldialog",
           "q": "女士最后买了什么？",
           "options": [
-            "A. 一件外套",
-            "B. 一件毛衣和外套",
             "C. 两件毛衣",
+            "B. 一件毛衣和外套",
+            "A. 一件外套",
             "D. 一件外套和一条裙子"
           ],
           "ans": 1,
@@ -63,14 +63,63 @@
           "type": "ldialog",
           "q": "外套的折扣是多少？",
           "options": [
-            "A. 五折",
             "B. 七折",
+            "A. 五折",
             "C. 八折",
             "D. 九折"
           ],
           "ans": 2,
           "explain": "男士提到外套‘现在买有优惠，可以打八折’。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, may I help you?",
+        "W: Yes, I'd like a coat for autumn.",
+        "M: What color? We have black, gray and beige.",
+        "W: I like gray; may I try this one?",
+        "M: It's quite good; this is wool blend, very warm.",
+        "W: How much?",
+        "M: 299 yuan; on sale now, 20% off.",
+        "W: OK, I'll take this. Do I also need a sweater?",
+        "M: We have many sweater styles; which kind would you like?",
+        "W: A solid-color one, easy to match.",
+        "M: We have white, gray and navy; which do you prefer?",
+        "W: Gray, same as the coat.",
+        "M: OK, this is 199 yuan, also on sale now.",
+        "W: OK, how much in total?",
+        "M: Coat 249, sweater 159, 408 yuan total.",
+        "W: OK, I'll pay."
+      ],
+      "vocab": [
+        {
+          "term": "羊毛混纺",
+          "pos": "名词",
+          "meaning": "羊毛与化纤混纺面料。",
+          "note": "羊毛混纺。",
+          "example": "这件是羊毛混纺的。"
+        },
+        {
+          "term": "纯色",
+          "pos": "名词",
+          "meaning": "单一颜色。",
+          "note": "纯色的毛衣。",
+          "example": "一件纯色的。"
+        },
+        {
+          "term": "藏青色",
+          "pos": "名词",
+          "meaning": "深蓝近黑色。",
+          "note": "白色灰色藏青色。",
+          "example": "白色、灰色和藏青色。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我想要一件纯色的，方便搭配。",
+          "structure": "需求：纯色易搭配。",
+          "translation": "A solid-color one, easy to match.",
+          "note": "羊毛混纺=wool blend。"
         }
       ]
     }

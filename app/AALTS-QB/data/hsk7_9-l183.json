@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "根据对话，物业工作人员是如何帮助老人的？",
           "options": [
-            "A. 直接替老人分类",
-            "B. 解释分类方法",
             "C. 强制老人学习",
-            "D. 忽略老人的错误"
+            "D. 忽略老人的错误",
+            "A. 直接替老人分类",
+            "B. 解释分类方法"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "物业工作人员通过解释垃圾分类的方法帮助老人正确分类，而不是替老人做或者强制学习。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "智能垃圾箱有什么作用？",
           "options": [
+            "D. 自动播放广告",
             "A. 自动清理垃圾",
             "B. 自动识别垃圾种类",
-            "C. 自动压缩垃圾",
-            "D. 自动播放广告"
+            "C. 自动压缩垃圾"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到智能垃圾箱能自动识别垃圾种类，帮助减少分错的情况。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "对话中两位说话人认为改善环境的关键是什么？",
           "options": [
+            "C. 环保意识",
             "A. 科技手段",
             "B. 政府政策",
-            "C. 环保意识",
             "D. 物业管理"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "两位说话人都强调环保意识的重要性，认为这是改善环境的关键。",
           "score": 1
         },
@@ -65,13 +65,55 @@
           "q": "物业工作人员是否建议发传单宣传垃圾分类？",
           "options": [
             "A. 是的，建议发传单",
-            "B. 不建议，觉得没必要",
+            "D. 建议组织讲座",
             "C. 没提到",
-            "D. 建议组织讲座"
+            "B. 不建议，觉得没必要"
           ],
-          "ans": 3,
+          "ans": 1,
           "explain": "对话中提到物业工作人员建议组织讲座，但没提到发传单。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How is garbage sorting in our community?",
+        "W: Overall OK, but room to improve. Some still mix kitchen waste and recyclables.",
+        "M: Yes, last time I saw an elder sort wrong; our staff explained and helped correct it.",
+        "W: Right, we should promote more, like leaflets or lectures, to show the importance of sorting.",
+        "M: Good idea! I heard some cities use smart bins that auto-identify waste types; would that reduce sorting errors?",
+        "W: Indeed, technology helps a lot. But the key is environmental awareness, sorting voluntarily.",
+        "M: Right, only with everyone working together can our environment truly improve.",
+        "W: Yes, let's work together!",
+        "M: Good!"
+      ],
+      "vocab": [
+        {
+          "term": "垃圾分类",
+          "pos": "名词",
+          "meaning": "按类别分开投放垃圾。",
+          "note": "垃圾分类；做好分类。",
+          "example": "我们小区的垃圾分类做得怎么样？"
+        },
+        {
+          "term": "宣传",
+          "pos": "名词",
+          "meaning": "推广告知造势。",
+          "note": "搞宣传；宣传讲座。",
+          "example": "应该多搞一些宣传。"
+        },
+        {
+          "term": "环保意识",
+          "pos": "名词",
+          "meaning": "爱护环境的自觉观念。",
+          "note": "环保意识；增强意识。",
+          "example": "关键还是大家要有环保意识。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，我觉得应该多搞一些宣传，比如发传单或者组织讲座，让更多人了解分类的重要性。",
+          "structure": "建议多做宣传，举例传单、讲座，让更多人了解分类重要性。",
+          "translation": "Right, we should promote more, like leaflets or lectures, to show the importance of sorting.",
+          "note": "“宣传”用 promote；like 举例传单讲座；importance of sorting 指分类重要性。"
         }
       ]
     }

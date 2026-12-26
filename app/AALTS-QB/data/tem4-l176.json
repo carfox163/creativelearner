@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "How much were the shoes in the new shopping mall?",
           "options": [
+            "499 yuan",
             "199 yuan",
             "299 yuan",
-            "399 yuan",
-            "499 yuan"
+            "399 yuan"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到新购物中心的鞋子价格是299元。",
           "score": 1
         },
@@ -38,9 +38,9 @@
           "q": "How much were the same shoes in the store near the woman’s home?",
           "options": [
             "199 yuan",
-            "299 yuan",
+            "499 yuan",
             "399 yuan",
-            "499 yuan"
+            "299 yuan"
           ],
           "ans": 0,
           "explain": "对话中提到女人家附近的店同样的鞋子价格是199元。",
@@ -52,8 +52,8 @@
           "options": [
             "Clothes",
             "Electronics",
-            "Shoes",
-            "Toys"
+            "Toys",
+            "Shoes"
           ],
           "ans": 1,
           "explain": "对话中提到新购物中心的电子产品打折。",
@@ -63,14 +63,57 @@
           "type": "ldialog",
           "q": "Why did the woman decide not to buy the shoes?",
           "options": [
+            "She forgot her credit card",
             "She didn’t like the style",
             "She found cheaper shoes elsewhere",
-            "She forgot her credit card",
             "She was tired"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到女人因为在家附近的店找到了更便宜的鞋子而决定不买。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，爱丽丝，去过市中心新购物中心了吗？",
+        "女：昨天去了，店很多，但价格偏高。",
+        "男：真的？看到一双鞋不错，多少钱？",
+        "女：299 元。但家附近店同款只要 199 元。",
+        "男：哇，差价不小。买了吗？",
+        "女：没买，想再看看。对了，看到电子产品打折了吗？",
+        "男：看到了，电视笔记本半价。但需查质量好不好。",
+        "女：好主意，便宜未必更好。",
+        "男：当然，去电子产品店看看。",
+        "女：好，走。"
+      ],
+      "vocab": [
+        {
+          "term": "mall",
+          "pos": "n.",
+          "meaning": "购物中心；商场",
+          "note": "可数。",
+          "example": "Shopping mall."
+        },
+        {
+          "term": "electronics",
+          "pos": "n.",
+          "meaning": "电子产品",
+          "note": "常作复数。",
+          "example": "Electronics store."
+        },
+        {
+          "term": "option",
+          "pos": "n.",
+          "meaning": "选择；选项",
+          "note": "可数。",
+          "example": "More options."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Sometimes cheaper doesn't mean better.",
+          "structure": "主谓宾；比较级 cheaper 主语、better 宾语；sometimes 状语。",
+          "translation": "便宜未必更好。",
+          "note": "mall 商场；option 选择。"
         }
       ]
     }

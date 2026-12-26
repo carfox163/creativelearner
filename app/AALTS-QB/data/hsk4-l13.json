@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "对话中，他们讨论了哪些环保行动？",
           "options": [
+            "新能源汽车补贴",
             "垃圾分类",
-            "使用太阳能路灯",
             "植树活动",
-            "新能源汽车补贴"
+            "使用太阳能路灯"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到了垃圾分类、太阳能路灯和植树活动，新能源汽车补贴是男士提出的建议。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "女士认为公园里多了什么？",
           "options": [
-            "风力发电机",
-            "太阳能路灯",
+            "太阳能充电桩",
             "太阳能电池板",
-            "太阳能充电桩"
+            "风力发电机",
+            "太阳能路灯"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女士明确提到公园里多了太阳能路灯。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "男士建议政府可以怎么做？",
           "options": [
-            "增加垃圾桶",
             "鼓励更多人植树",
             "给买电动车的人补贴",
+            "增加垃圾桶",
             "修建更多的自行车道"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "男士建议政府应该给买电动车的人更多补贴。",
           "score": 1
         },
@@ -66,12 +66,53 @@
           "options": [
             "开车",
             "节约用水用电",
-            "购买新衣服",
-            "吃快餐"
+            "吃快餐",
+            "购买新衣服"
           ],
           "ans": 1,
           "explain": "女士提到可以节约用水用电，随手关灯关水龙头，少用一次性塑料制品。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How do you think our city has been doing on environmental protection lately?",
+        "W: I think it's pretty good; for example, waste sorting has improved, and many people now use reusable shopping bags.",
+        "M: Yes, I also noticed many solar street lamps in the park, bright and eco-friendly at night.",
+        "W: Right, and that weekend tree-planting event; many people in our community joined. Tiring but meaningful.",
+        "M: Well, I think the government should encourage more new-energy vehicles, such as giving more subsidies to buyers of electric cars.",
+        "W: I agree. That way people drive more eco-friendly, which helps reduce air pollution.",
+        "M: What else do you think we can do to protect the environment besides these?",
+        "W: Such as saving water and electricity, turning off lights and taps on the go, and using fewer single-use plastic products; these all help."
+      ],
+      "vocab": [
+        {
+          "term": "环保",
+          "pos": "形容词",
+          "meaning": "保护生态环境",
+          "note": "也称环境友好",
+          "example": "环保方面。"
+        },
+        {
+          "term": "可重复使用",
+          "pos": "形容词",
+          "meaning": "可反复使用",
+          "note": "也称可复用",
+          "example": "可重复使用的购物袋。"
+        },
+        {
+          "term": "太阳能",
+          "pos": "名词",
+          "meaning": "太阳辐射的能量",
+          "note": "也称太阳能源",
+          "example": "太阳能路灯。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得还不错，比如垃圾分类做得更好了，很多人开始用可重复使用的购物袋。",
+          "structure": "举例说明句：先评价还不错，后句“比如”举例垃圾分类改善、使用可重复使用购物袋。",
+          "translation": "I think it's pretty good; for example, waste sorting has improved, and many people now use reusable shopping bags.",
+          "note": "“比如”即举例；“可重复使用”即可复用。"
         }
       ]
     }

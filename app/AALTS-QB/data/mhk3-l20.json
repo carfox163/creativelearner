@@ -25,11 +25,11 @@
           "q": "根据对话，中餐和西餐最大的区别是什么？",
           "options": [
             "A. 用料不同",
+            "D. 价格不同",
             "B. 口味不同",
-            "C. 吃法不同",
-            "D. 价格不同"
+            "C. 吃法不同"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中女士明确提到口味是最大的区别，中餐注重五味调和，西餐味道层次分明但相对单一。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "女士认为哪个更适合外国人学？",
           "options": [
-            "A. 中餐",
             "B. 西餐",
-            "C. 都一样",
-            "D. 都不适合"
+            "A. 中餐",
+            "D. 都不适合",
+            "C. 都一样"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士提到西餐做法相对固定，更容易上手，所以认为西餐更适合外国人。",
           "score": 1
         },
@@ -52,8 +52,8 @@
           "options": [
             "A. 中国人",
             "B. 意大利人",
-            "C. 法国人",
-            "D. 美国人"
+            "D. 美国人",
+            "C. 法国人"
           ],
           "ans": 1,
           "explain": "对话中提到'M认识一个意大利朋友'，所以朋友是意大利人。",
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "根据对话，外国人学中餐最大的困难是什么？",
           "options": [
+            "C. 餐具",
             "A. 吃辣",
             "B. 调味",
-            "C. 餐具",
             "D. 价格"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女士提到中餐需要掌握火候和调料比例的技巧，外国人学起来比较难，所以是调味。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What's the biggest difference between Chinese and Western food?",
+        "W: Well, flavor is the biggest difference. Chinese cuisine balances sour, sweet, bitter, spicy and salty; Sichuan dishes are especially numbing, Cantonese cuisine lighter. Western food, such as Italian, uses olive oil and tomato sauce a lot; French dishes pair cheese and wine, with a simpler but layered taste.",
+        "M: Makes sense. Which is easier for foreigners to learn?",
+        "W: Western food may be easier, since seasonings and methods are relatively fixed. Chinese cuisine needs many skills, like heat control and seasoning ratios, which is hard for foreigners.",
+        "M: Really? I know an Italian friend who says he loves spicy food.",
+        "W: Sure! Many foreigners now try Chinese spicy dishes, finding it exciting. Still, they find it hard to grasp the balance and variation of Chinese flavors.",
+        "M: Haha, food culture really is interesting.",
+        "W: Yes, dietary habits reflect local history and culture."
+      ],
+      "vocab": [
+        {
+          "term": "五味调和",
+          "pos": "名词",
+          "meaning": "五味搭配平衡。",
+          "note": "酸甜苦辣咸五味调和。",
+          "example": "五味调和。"
+        },
+        {
+          "term": "橄榄油",
+          "pos": "名词",
+          "meaning": "橄榄榨取食用油。",
+          "note": "多用橄榄油。",
+          "example": "意大利菜多用橄榄油和番茄酱。"
+        },
+        {
+          "term": "火候",
+          "pos": "名词",
+          "meaning": "火力大小掌握。",
+          "note": "掌握火候。",
+          "example": "火候和调料的比例。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是啊，不同地方的饮食习惯反映了当地的历史和文化。",
+          "structure": "总结：饮食反映地方历史文化。",
+          "translation": "Dietary habits reflect local history and culture.",
+          "note": "火候=heat control。"
         }
       ]
     }

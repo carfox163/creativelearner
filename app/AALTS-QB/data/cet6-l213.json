@@ -20,56 +20,97 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main purpose of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Opening a bank savings account",
+            "Applying for a loan",
+            "Renting a locker",
+            "Checking exchange rates"
           ],
           "ans": 0,
           "explain": "对话的主要目的是开立银行账户。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the main purpose of the conversation?"
         },
         {
-          "type": "ldialog",
-          "q": "What type of account does the man choose?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Premium account",
+            "Regular account",
+            "Student account",
+            "Joint account"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "男士选择了高级账户。",
-          "score": 1
+          "type": "ldialog",
+          "q": "Which account type did the man choose?"
         },
         {
-          "type": "ldialog",
-          "q": "How long will it take for the man's account to be activated?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "男士的账户预计需要两天时间激活。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What does the woman suggest the man deposit initially?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Same day",
+            "One month",
+            "One week",
+            "Two business days"
           ],
           "ans": 3,
+          "explain": "男士的账户预计需要两天时间激活。",
+          "type": "ldialog",
+          "q": "How long will the account take to activate?"
+        },
+        {
+          "options": [
+            "3,000 yuan",
+            "500 yuan",
+            "At least 5,000 yuan",
+            "10,000 yuan"
+          ],
+          "ans": 2,
           "explain": "女士建议男士最初至少存入5000元。",
-          "score": 1
+          "type": "ldialog",
+          "q": "How much should the man deposit initially?"
+        }
+      ],
+      "translation": [
+        "男：早上好，李女士。我想在你们银行开一个储蓄账户。",
+        "女：早上好，当然可以。能出示一下您的身份证件吗？",
+        "男：给您，这是我的护照。",
+        "女：谢谢。现在我们填一下这张申请表。您有月收入吗？",
+        "男：有，我每月工资 3000 元。",
+        "女：好的。您想要哪种账户？普通账户还是贵宾账户？",
+        "男：我想开贵宾账户。我打算先存至少 5000 元。",
+        "女：很好的选择。贵宾账户的利率更高。您还有其他问题吗？",
+        "男：没有了，就这些。我的账户什么时候能开通？",
+        "女：一般需要两个工作日。我们会给您发确认邮件。",
+        "男：太好了。谢谢您的帮助。",
+        "女：不客气。祝您愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "savings account",
+          "pos": "phr.",
+          "meaning": "储蓄账户",
+          "note": "savings 用复数形式作定语；对应 checking account（活期/支票账户）。",
+          "example": "She opened a savings account for her son."
+        },
+        {
+          "term": "deposit",
+          "pos": "v./n.",
+          "meaning": "存入；存款",
+          "note": "deposit money into an account；反义 withdraw（取出）。",
+          "example": "He deposits part of his salary every month."
+        },
+        {
+          "term": "interest rate",
+          "pos": "phr.",
+          "meaning": "利率",
+          "note": "interest 在金融语境指「利息」，不是「兴趣」。",
+          "example": "Interest rates have risen twice this year."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I plan to deposit at least 5,000 yuan initially.",
+          "structure": "主谓 + 不定式宾语：I + plan + to deposit at least 5,000 yuan + 状语 initially",
+          "translation": "我打算先存至少 5000 元。",
+          "note": "plan to do 强调打算；initially 意为「起初、先」，与 finally 相对，不要译成「最初的时候」这类冗余表达。"
         }
       ]
     }

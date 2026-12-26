@@ -24,13 +24,13 @@
           "type": "ldialog",
           "q": "展览每周几开放？",
           "options": [
-            "A. 周一",
-            "B. 周二到周日",
             "C. 每天都开放",
-            "D. 只有周末开放"
+            "D. 只有周末开放",
+            "A. 周一",
+            "B. 周二到周日"
           ],
-          "ans": 1,
-          "explain": "展览每周二到周日开放，所以选B。",
+          "ans": 3,
+          "explain": "展览每周二到周日开放，所以选D。",
           "score": 1
         },
         {
@@ -39,38 +39,79 @@
           "options": [
             "A. 下午一点",
             "B. 下午两点",
-            "C. 下午三点",
-            "D. 下午四点"
+            "D. 下午四点",
+            "C. 下午三点"
           ],
-          "ans": 2,
-          "explain": "对话中提到他们下午三点来参观，所以选C。",
+          "ans": 3,
+          "explain": "对话中提到他们下午三点来参观，所以选D。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "展厅里有讲解员吗？",
           "options": [
+            "C. 不确定",
             "A. 没有",
             "B. 有",
-            "C. 不确定",
             "D. 只有导游"
           ],
-          "ans": 1,
-          "explain": "对话中提到展厅里有讲解员可以提供更详细的介绍，所以选B。",
+          "ans": 2,
+          "explain": "对话中提到展厅里有讲解员可以提供更详细的介绍，所以选C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "参观展览需要带什么证件？",
           "options": [
-            "A. 票证",
-            "B. 身份证件",
             "C. 学生证",
-            "D. 门票"
+            "B. 身份证件",
+            "D. 门票",
+            "A. 票证"
           ],
           "ans": 1,
           "explain": "对话中提到需要带好身份证件，所以选B。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, excuse me, are there any ancient relic exhibitions here?",
+        "W: Yes, we are holding an exhibition on ancient bronze vessels here, well worth seeing.",
+        "M: Really? Could you introduce the exhibition time?",
+        "W: The exhibition is from 9 AM to 5 PM, open Tuesday to Sunday, closed Monday.",
+        "M: OK, then let's come to visit at 3 PM.",
+        "W: OK, please bring your ID; there are docents in the hall who can give a more detailed introduction.",
+        "M: OK, thank you.",
+        "W: You're welcome, welcome to visit often."
+      ],
+      "vocab": [
+        {
+          "term": "文物",
+          "pos": "n.",
+          "meaning": "历史遗留的文化器物。",
+          "note": "多指古董、古迹。",
+          "example": "你们这里有什么古代文物展吗？"
+        },
+        {
+          "term": "青铜器",
+          "pos": "n.",
+          "meaning": "铜锡合金铸成的古代器物。",
+          "note": "青铜为铜锡合金。",
+          "example": "正在举办古代青铜器的展览。"
+        },
+        {
+          "term": "讲解员",
+          "pos": "n.",
+          "meaning": "展厅里为参观者讲解的人。",
+          "note": "也称解说员。",
+          "example": "展厅里有讲解员可以提供介绍。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "展览从早上九点到下午五点，每周二到周日开放，周一闭馆。",
+          "structure": "展览 为主语，从早上九点到下午五点 为时间；每周二到周日开放、周一闭馆 为并列谓语。",
+          "translation": "The exhibition is from 9 AM to 5 PM, open Tuesday to Sunday, closed Monday.",
+          "note": "relic 指文物；docent 指讲解员。"
         }
       ]
     }

@@ -20,17 +20,16 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main concern identified in the city's neighborhoods?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Food shortages",
+            "Air quality, especially in industrial areas",
+            "Housing prices",
+            "Traffic noise"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中男士提到空气污染是主要问题，特别是在工业区。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the main public health problem mentioned?"
         },
         {
           "type": "ldialog",
@@ -49,12 +48,12 @@
           "type": "ldialog",
           "q": "What issue is mentioned regarding water quality?",
           "options": [
-            "A. Clean water scarcity.",
             "B. Contamination near the old factory.",
             "C. Excessive fluoride levels.",
-            "D. High chlorine content."
+            "D. High chlorine content.",
+            "A. Clean water scarcity."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士询问水质问题，男士提到靠近旧工厂的污染。",
           "score": 1
         },
@@ -62,14 +61,57 @@
           "type": "ldialog",
           "q": "What additional need is emphasized by Mr. Davis?",
           "options": [
-            "A. More funding for hospitals.",
-            "B. Public health education.",
+            "D. Building more clinics.",
             "C. Hiring more doctors.",
-            "D. Building more clinics."
+            "A. More funding for hospitals.",
+            "B. Public health education."
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男士提到需要更多公共卫生教育，特别是关于疫苗接种和卫生习惯。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：早上好，Thompson 女士。我来汇报本市公共卫生举措。",
+        "女：早上好，Davis 先生，请坐。你查到了什么？",
+        "男：我们在五个街区做了调查，主要顾虑是空气质量，尤其工业区。",
+        "女：令人担忧。建议过什么解决方案吗？",
+        "男：建议更严格的排放法规和更多绿地，公共交通也可改善。",
+        "女：好建议。水质呢？",
+        "男：总体良好，但在老工厂附近发现一些污染，建议检测并清理。",
+        "女：同意，把这条列入议程。还有其他问题吗？",
+        "男：就是需要更多公共卫生教育，尤其是疫苗接种和卫生方面。",
+        "女：很好，我会转给委员会。谢谢，Davis 先生。"
+      ],
+      "vocab": [
+        {
+          "term": "initiative",
+          "pos": "n.",
+          "meaning": "举措；倡议",
+          "note": "可数，public health initiative 公共卫生举措。",
+          "example": "Launch a health initiative.（发起卫生举措。）"
+        },
+        {
+          "term": "emission",
+          "pos": "n.",
+          "meaning": "排放；排放物",
+          "note": "可数/不可数，emission regulations 排放法规。",
+          "example": "Cut industrial emissions.（削减工业排放。）"
+        },
+        {
+          "term": "contamination",
+          "pos": "n.",
+          "meaning": "污染；污染物",
+          "note": "动词 contaminate，近义 pollution。",
+          "example": "Test water for contamination.（检测水质污染。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The main concern is air quality, especially in industrial areas.",
+          "structure": "主干 The main concern is air quality；especially in... 作地点补充。",
+          "translation": "主要顾虑是空气质量，尤其工业区。",
+          "note": "concern 顾虑；industrial area 工业区。"
         }
       ]
     }

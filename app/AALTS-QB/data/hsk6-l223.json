@@ -25,10 +25,10 @@
           "type": "match",
           "q": "关于快递配送服务费的描述是？",
           "options": [
-            "快递可以免费送到公司",
-            "快递需要加收10元服务费",
             "快递员会收取额外费用",
-            "公司不提供快递服务"
+            "快递需要加收10元服务费",
+            "公司不提供快递服务",
+            "快递可以免费送到公司"
           ],
           "ans": 1,
           "explain": "对话中明确提到快递需要加收10元服务费。",
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "客户预约的配送时间是？",
           "options": [
-            "当天下午3点",
-            "明天下午3点",
+            "后天下午",
             "周一上午",
-            "后天下午"
+            "当天下午3点",
+            "明天下午3点"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中客户明确要求预约明天下午3点的配送时间。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "快递丢失后的处理方式是？",
           "options": [
             "客户自行处理",
+            "联系公司投诉",
             "快递员帮忙查找",
-            "直接放弃快递",
-            "联系公司投诉"
+            "直接放弃快递"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中客户询问快递丢失后，快递员表示会帮忙查找。",
           "score": 1
         },
@@ -65,13 +65,61 @@
           "q": "快递最终送达的时间是？",
           "options": [
             "当天",
-            "周一",
             "后天",
+            "周一",
             "不确定"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "对话中快递员表示快递可能后天才能送达。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, can the parcel be delivered to my company?",
+        "W: Of course, but a 10-yuan service fee will be added.",
+        "M: All right, then please book a delivery for 3 p.m. tomorrow.",
+        "W: No problem. Is the address written clearly?",
+        "M: It is; the company address is XX Building on XX Road.",
+        "W: All right, I'll arrange the courier to deliver on time.",
+        "M: Hello, the parcel seems to be lost. Can you help me check?",
+        "W: Of course. When was it sent?",
+        "M: Sent Monday morning; the tracking number is 123456789.",
+        "W: All right, I'll check right away, please wait a moment.",
+        "M: Thank you, sorry to trouble you.",
+        "W: I've found it: the parcel ran into a problem in transit and is still at the transfer center.",
+        "M: Then when will it arrive?",
+        "W: It may arrive the day after tomorrow; I'll notify you.",
+        "M: Fine, thank you then."
+      ],
+      "vocab": [
+        {
+          "term": "配送",
+          "pos": "动词/名词",
+          "meaning": "把货物送到指定地点。",
+          "note": "快递配送；配送时间。",
+          "example": "请帮我预约明天下午3点的配送时间。"
+        },
+        {
+          "term": "转运中心",
+          "pos": "名词",
+          "meaning": "快递中途分拣、中转的集散站点。",
+          "note": "转运中心；中转运输。",
+          "example": "快递在途中遇到问题，现在还在转运中心。"
+        },
+        {
+          "term": "单号",
+          "pos": "名词",
+          "meaning": "标识包裹、便于查询的编号。",
+          "note": "快递单号；查询单号。",
+          "example": "单号是123456789，方便查询。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "查到了，快递在途中遇到了问题，现在还在转运中心。",
+          "structure": "先给出查询结果，再说明途中遇问题，末句交代当前位置与状态。",
+          "translation": "I've found it: the parcel ran into a problem in transit and is still at the transfer center.",
+          "note": "“转运中心”用 transfer center；“途中”用 in transit；run into 表遭遇。"
         }
       ]
     }

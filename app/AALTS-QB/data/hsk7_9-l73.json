@@ -24,12 +24,12 @@
           "type": "match",
           "q": "顾客想改善饮食结构，但不知道从哪里开始。",
           "options": [
-            "营养师建议每天吃至少五种不同颜色的蔬菜",
             "营养师建议把晚餐换成蔬菜沙拉",
-            "营养师建议每周至少运动三次",
-            "营养师建议把午餐的肉换成鱼肉"
+            "营养师建议每天吃至少五种不同颜色的蔬菜",
+            "营养师建议把午餐的肉换成鱼肉",
+            "营养师建议每周至少运动三次"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话第一轮，营养师提到建议顾客每天吃至少五种不同颜色的蔬菜。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "顾客平时吃很多肉，很少吃蔬菜。",
           "options": [
-            "营养师建议每天吃至少五种不同颜色的蔬菜",
-            "营养师建议把晚餐换成蔬菜沙拉",
+            "营养师建议把午餐的肉换成鱼肉",
             "营养师建议每周至少运动三次",
-            "营养师建议把午餐的肉换成鱼肉"
+            "营养师建议每天吃至少五种不同颜色的蔬菜",
+            "营养师建议把晚餐换成蔬菜沙拉"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话第二轮，顾客提到自己平时吃很多肉，很少吃蔬菜，营养师建议把晚餐换成蔬菜沙拉。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "营养师建议顾客每周至少运动三次。",
           "options": [
-            "营养师建议每天吃至少五种不同颜色的蔬菜",
-            "营养师建议把晚餐换成蔬菜沙拉",
             "营养师建议每周至少运动三次",
-            "营养师建议把午餐的肉换成鱼肉"
+            "营养师建议把晚餐换成蔬菜沙拉",
+            "营养师建议把午餐的肉换成鱼肉",
+            "营养师建议每天吃至少五种不同颜色的蔬菜"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话第三轮，营养师提到建议顾客每周至少运动三次，每次30分钟以上。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "match",
           "q": "营养师建议顾客把午餐的肉换成鱼肉。",
           "options": [
-            "营养师建议每天吃至少五种不同颜色的蔬菜",
             "营养师建议把晚餐换成蔬菜沙拉",
-            "营养师建议每周至少运动三次",
-            "营养师建议把午餐的肉换成鱼肉"
+            "营养师建议把午餐的肉换成鱼肉",
+            "营养师建议每天吃至少五种不同颜色的蔬菜",
+            "营养师建议每周至少运动三次"
           ],
-          "ans": 3,
+          "ans": 1,
           "explain": "根据对话第三轮，营养师建议顾客把午餐的肉换成鱼肉。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how may I help you?",
+        "W: I want to improve my diet lately, but don't know where to start.",
+        "M: I suggest more vegetables and fruit, and less high-fat food; for instance, at least five different-color vegetables a day.",
+        "W: Hmm, I eat a lot of meat and rarely vegetables. How should I adjust?",
+        "M: You could replace dinner with a vegetable salad, or swap lunch meat for fish.",
+        "W: OK, I'll try. What about exercise?",
+        "M: Exercise at least three times a week, over 30 minutes each, such as brisk walking or jogging.",
+        "W: Got it, thank you for your advice!"
+      ],
+      "vocab": [
+        {
+          "term": "饮食结构",
+          "pos": "名词",
+          "meaning": "日常饮食的搭配构成。",
+          "note": "改善饮食结构；调整饮食结构。",
+          "example": "我最近想改善饮食结构。"
+        },
+        {
+          "term": "高脂肪",
+          "pos": "形容词",
+          "meaning": "含脂肪比例高的。",
+          "note": "高脂肪食物；少吃高脂肪食物。",
+          "example": "建议少吃高脂肪食物。"
+        },
+        {
+          "term": "快走",
+          "pos": "名词/动词",
+          "meaning": "较快速度步行的有氧锻炼。",
+          "note": "快走或慢跑；每周快走。",
+          "example": "比如快走或慢跑。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "每周至少运动三次，每次30分钟以上，比如快走或慢跑。",
+          "structure": "建议：每周至少三次、每次30分钟以上。",
+          "translation": "Exercise at least three times a week, over 30 minutes each, such as brisk walking or jogging.",
+          "note": "快走=brisk walking。"
         }
       ]
     }

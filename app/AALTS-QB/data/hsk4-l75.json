@@ -24,12 +24,12 @@
           "type": "match",
           "q": "他们讨论哪个展厅最吸引人？",
           "options": [
-            "青铜器展厅",
             "瓷器展厅",
-            "书画展厅",
-            "古代货币展厅"
+            "古代货币展厅",
+            "青铜器展厅",
+            "书画展厅"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话内容，女士提到青铜器展厅最吸引人。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "哪个文物让他们觉得特别神秘？",
           "options": [
-            "商代的鼎",
-            "唐代的瓷器",
             "明清的书画",
-            "古代的货币"
+            "唐代的瓷器",
+            "古代的货币",
+            "商代的鼎"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "男士提到商代的鼎看起来非常神秘。",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "match",
           "q": "他们计划什么时候去参观？",
           "options": [
-            "下午",
-            "早上",
             "中午",
-            "晚上"
+            "早上",
+            "晚上",
+            "下午"
           ],
           "ans": 1,
           "explain": "男士提到人有点多，他们得早点去，所以计划早上参观。",
@@ -63,14 +63,53 @@
           "type": "match",
           "q": "展厅里有什么特色？",
           "options": [
-            "有互动体验",
-            "有专家讲解",
             "有电影放映",
+            "有专家讲解",
+            "有互动体验",
             "有购物区域"
           ],
           "ans": 1,
           "explain": "女士提到展厅里还有专家讲解。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, today we'll visit the museum's ancient artifacts exhibition. Which hall do you find most interesting?",
+        "W: I think the bronze hall is most attractive; those old artifacts are full of historical feeling.",
+        "M: I agree, especially that Shang-ding ding, which looks very mysterious.",
+        "W: Right, and there are experts explaining in the hall, so you can learn a lot.",
+        "M: Yes, but it's a little crowded; we need to go early.",
+        "W: Okay, let's go to that hall first."
+      ],
+      "vocab": [
+        {
+          "term": "青铜器",
+          "pos": "名词",
+          "meaning": "铜锡合金器物",
+          "note": "也称铜器",
+          "example": "青铜器展厅。"
+        },
+        {
+          "term": "商代",
+          "pos": "名词",
+          "meaning": "商朝",
+          "note": "也称殷商",
+          "example": "商代的鼎。"
+        },
+        {
+          "term": "讲解",
+          "pos": "动词",
+          "meaning": "说明解说",
+          "note": "也称解说",
+          "example": "专家讲解。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我同意，特别是那个商代的鼎，看起来非常神秘。",
+          "structure": "承接句：先写我同意，再接特别是商代的鼎、看起来神秘。",
+          "translation": "I agree, especially that Shang-ding ding, which looks very mysterious.",
+          "note": "“特别是”即尤其。"
         }
       ]
     }

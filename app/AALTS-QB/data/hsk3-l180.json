@@ -25,12 +25,12 @@
           "q": "这位女生每周去健身房几次？",
           "options": [
             "A. 一次",
-            "B. 两三次",
             "C. 四五次",
+            "B. 两三次",
             "D. 每天都去"
           ],
-          "ans": 1,
-          "explain": "女生说每周去两三次，所以答案是B。",
+          "ans": 2,
+          "explain": "女生说每周去两三次，所以答案是C。",
           "score": 1
         },
         {
@@ -38,22 +38,22 @@
           "q": "女生推荐先做什么运动？",
           "options": [
             "A. 力量训练",
-            "B. 有氧运动",
+            "D. 骑自行车",
             "C. 游泳",
-            "D. 骑自行车"
+            "B. 有氧运动"
           ],
-          "ans": 1,
-          "explain": "女生建议先从有氧运动开始，所以答案是B。",
+          "ans": 3,
+          "explain": "女生建议先从有氧运动开始，所以答案是D。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "女生提到力量训练包括哪些活动？",
           "options": [
-            "A. 跑步",
-            "B. 举哑铃",
             "C. 游泳",
-            "D. 骑自行车"
+            "B. 举哑铃",
+            "D. 骑自行车",
+            "A. 跑步"
           ],
           "ans": 1,
           "explain": "女生说力量训练就是举哑铃、做俯卧撑，所以答案是B。",
@@ -63,14 +63,59 @@
           "type": "ldialog",
           "q": "男生最后做了什么？",
           "options": [
-            "A. 去健身房",
             "B. 买健身器材",
-            "C. 告诉女生再见",
-            "D. 记住女生的建议"
+            "A. 去健身房",
+            "D. 记住女生的建议",
+            "C. 告诉女生再见"
           ],
-          "ans": 3,
-          "explain": "男生说他会记住女生的建议，所以答案是D。",
+          "ans": 2,
+          "explain": "男生说他会记住女生的建议，所以答案是C。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What are your plans this weekend?",
+        "W: I plan to work out at the gym.",
+        "M: Oh? Do you often go to the gym?",
+        "W: Yes, two or three times a week, mainly aerobic exercise and strength training.",
+        "M: How is aerobic exercise done?",
+        "W: Aerobic exercise is running, swimming or cycling, which strengthens heart and lung function.",
+        "M: And strength training?",
+        "W: Strength training is lifting dumbbells and doing push-ups, which builds muscle strength.",
+        "M: Sounds good; do you have any advice?",
+        "W: I suggest you start with aerobic exercise, increase workout amount gradually, warm up before exercise, and avoid injury.",
+        "M: OK, I'll remember it, thank you!",
+        "W: You're welcome, bye!"
+      ],
+      "vocab": [
+        {
+          "term": "有氧运动",
+          "pos": "n.",
+          "meaning": "提高心肺功能的耐力运动。",
+          "note": "如跑步、游泳、骑车。",
+          "example": "主要是做有氧运动和力量训练。"
+        },
+        {
+          "term": "力量训练",
+          "pos": "n.",
+          "meaning": "锻炼肌肉力量的训练。",
+          "note": "举哑铃、俯卧撑等。",
+          "example": "力量训练就是举哑铃、做俯卧撑。"
+        },
+        {
+          "term": "热身",
+          "pos": "v.",
+          "meaning": "运动前活动身体。",
+          "note": "避免受伤。",
+          "example": "注意运动前热身，避免受伤。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我建议你先从有氧运动开始，慢慢增加运动量，注意运动前热身，避免受伤。",
+          "structure": "省略主语 I 的应答句；我 为主语，建议你 为谓语，先从有氧运动开始、慢慢增加运动量、注意运动前热身、避免受伤 为连贯建议。",
+          "translation": "I suggest you start with aerobic exercise, increase workout amount gradually, warm up before exercise, and avoid injury.",
+          "note": "aerobic exercise 指有氧运动；warm up 指热身。"
         }
       ]
     }

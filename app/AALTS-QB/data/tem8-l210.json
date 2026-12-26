@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "What is the special promotion for new savings account customers this month?",
           "options": [
-            "A 4% interest rate for the first year",
             "A 5% interest rate for the first year with a $1,000 minimum deposit",
+            "No interest rate for the first three months",
             "A free overdraft facility for six months",
-            "No interest rate for the first three months"
+            "A 4% interest rate for the first year"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "银行本月为新客户提供的特殊优惠是首年5%的利率，但要求最低存款为1000美元。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "What will be the interest rate after the first year if the minimum balance requirement is not met?",
           "options": [
-            "3% interest rate",
             "2.5% interest rate",
-            "4% interest rate",
-            "1.5% interest rate"
+            "3% interest rate",
+            "1.5% interest rate",
+            "4% interest rate"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "如果第一年未达到最低余额要求，利率将降至2.5%。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "What documents does the customer need to bring to open the account?",
           "options": [
-            "Passport or driver's license and a recent utility bill",
             "Social security number and a bank statement",
-            "Income proof and a tax identification number",
-            "Credit card and a recent pay stub"
+            "Passport or driver's license and a recent utility bill",
+            "Credit card and a recent pay stub",
+            "Income proof and a tax identification number"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "客户需要携带护照或驾驶执照以及最近的公用事业账单。",
           "score": 1
         },
@@ -64,14 +64,58 @@
           "type": "ldialog",
           "q": "Does the bank offer online banking services?",
           "options": [
-            "Yes, with a monthly fee",
-            "No, only in-person services",
             "Yes, including mobile banking, fund transfers, and bill payments",
-            "Yes, but only for premium customers"
+            "No, only in-person services",
+            "Yes, but only for premium customers",
+            "Yes, with a monthly fee"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "银行提供在线银行服务，包括移动银行、资金转账和账单支付。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：早上好，女士。今天有什么可以帮您？",
+        "W：早上好。我想开一个新的储蓄账户。你们有什么特别优惠吗？",
+        "M：有的。本月，新客户存款满 1000 美元，第一年可享 5% 利率。",
+        "W：挺吸引人的。第一年后，维持最低存款额有什么要求？",
+        "M：第一年后，要保持 5% 利率，最低存款额要求为 500 美元；否则利率将降至 2.5%。",
+        "W：明白了。需要带身份证件吗？",
+        "M：需要，请带上护照或驾照，另外再带一张近期的水电煤账单以核验地址。",
+        "W：好的，我明天到网点办理申请。你们提供网银服务吗？",
+        "M：当然。账户开立后，你可以使用全部在线服务，包括手机银行、转账和账单支付。",
+        "W：很好，谢谢你的协助。",
+        "M：不客气。祝您愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "deposit",
+          "pos": "v./n.",
+          "meaning": "存款；储蓄",
+          "note": "把钱存入账户以获得利息",
+          "example": "New customers who deposit at least 1000 dollars get a special rate."
+        },
+        {
+          "term": "balance",
+          "pos": "n.",
+          "meaning": "余额；存款额",
+          "note": "账户中现存的资金数额",
+          "example": "The minimum balance to keep the high rate is 500 dollars."
+        },
+        {
+          "term": "verification",
+          "pos": "n.",
+          "meaning": "核验；确认",
+          "note": "核对身份或信息是否真实有效",
+          "example": "A recent utility bill is needed for address verification."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Once your account is open, you can access all our online services, including mobile banking, fund transfers, and bill payments.",
+          "structure": "时间状语从句（Once...）+ 主句；主句主语 you，谓语 can access，宾语 all our online services，including 引出并列名词短语作补充列举。",
+          "translation": "账户开立后，你可以使用全部在线服务，包括手机银行、转账和账单支付。",
+          "note": "Once 引导时间从句，open 此处为形容词表“开通、可用”；including 后接并列宾语作同位补充。"
         }
       ]
     }

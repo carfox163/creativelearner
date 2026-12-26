@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "营养师建议成年人每天吃多少克蔬菜？",
           "options": [
-            "A. 200克",
-            "B. 300克",
             "C. 500克",
-            "D. 100克"
+            "D. 100克",
+            "A. 200克",
+            "B. 300克"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "营养师提到成年人每天应该吃至少300克蔬菜。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "营养师建议每周吃几次红肉？",
           "options": [
-            "A. 两次以上",
             "B. 一次",
-            "C. 不超过两次",
-            "D. 不吃"
+            "A. 两次以上",
+            "D. 不吃",
+            "C. 不超过两次"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "营养师建议红肉每周不超过两次。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "客户提到自己比较喜欢吃什么？",
           "options": [
-            "A. 水果",
             "B. 蔬菜",
-            "C. 肉",
-            "D. 乳制品"
+            "D. 乳制品",
+            "A. 水果",
+            "C. 肉"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "客户提到自己比较喜欢吃肉。",
           "score": 1
         },
@@ -63,14 +63,60 @@
           "type": "ldialog",
           "q": "营养师建议用什么代替含糖饮料？",
           "options": [
+            "D. 碳酸饮料",
             "A. 牛奶",
             "B. 白开水或茶",
-            "C. 果汁",
-            "D. 碳酸饮料"
+            "C. 果汁"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "营养师建议用白开水或茶代替含糖饮料。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: Hello, I want to improve my eating habits lately but am not sure how. I heard you're an expert in this.",
+        "M: Yes, glad to help. What specific questions do you have?",
+        "W: I'd like to know how many vegetables and fruit to eat each day.",
+        "M: Generally, adults should eat at least 300g vegetables and 200g fruit daily. The more varied the vegetable colors, the better, such as leafy greens and red-heart vegetables.",
+        "W: What about protein? I like meat a lot.",
+        "M: Protein is important too; about 120g a day is recommended. Choose chicken breast, fish, eggs, or soy products, but keep red meat moderate, no more than twice a week.",
+        "W: I also heard we should drink fewer sugary drinks; is that true?",
+        "M: Yes, sugary drinks are bad for you; replace them with plain water or tea.",
+        "W: What's the relation between exercise and diet?",
+        "M: Exercise aids digestion and builds fitness. Recommend at least three workouts a week, each over 30 minutes, such as brisk walking, jogging, or swimming.",
+        "W: Thank you for the advice; I'll start trying when I get back.",
+        "M: You're welcome; ask me anytime you have questions."
+      ],
+      "vocab": [
+        {
+          "term": "饮食习惯",
+          "pos": "名词",
+          "meaning": "日常进食习惯",
+          "note": "日常进食习惯",
+          "example": "She wants to improve her diet."
+        },
+        {
+          "term": "蛋白质",
+          "pos": "名词",
+          "meaning": "营养成分",
+          "note": "营养成分",
+          "example": "Protein supports muscle growth."
+        },
+        {
+          "term": "豆制品",
+          "pos": "名词",
+          "meaning": "大豆制品",
+          "note": "大豆制品",
+          "example": "Soy products supply plant protein."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "蛋白质也很重要，建议每天摄入120克左右。可以选择鸡胸肉、鱼肉、鸡蛋或者豆制品。",
+          "structure": "观点+并列复句，先讲蛋白质重要与摄入量，再并列可选蛋白来源。",
+          "translation": "Protein is important too; about 120g a day is recommended. Choose chicken breast, fish, eggs, or soy products.",
+          "note": "「摄入」即进食摄取。"
         }
       ]
     }

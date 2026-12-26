@@ -20,56 +20,96 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main topic of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Buying a new car",
+            "Booking a train ticket",
+            "Renting a bicycle",
+            "How a student buys and uses the monthly bus pass and its discount policy"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话主要讨论了学生如何购买和使用月度公交卡以及折扣政策。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the conversation mainly about?"
         },
         {
-          "type": "ldialog",
-          "q": "How much does the student discounted bus pass cost?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "对话中提到学生折扣月度公交卡只需30美元。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What time can the student use the bus pass on weekdays?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "对话中说明学生可以在工作日早上6点到晚上10点使用公交卡。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "Can the student use the bus pass on weekends?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "30 dollars a week",
+            "30 dollars a month (50% off regular price)",
+            "10 dollars a month",
+            "60 dollars a month"
           ],
           "ans": 1,
+          "explain": "对话中提到学生折扣月度公交卡只需30美元。",
+          "type": "ldialog",
+          "q": "How much is the discounted monthly bus pass?"
+        },
+        {
+          "options": [
+            "24 hours",
+            "6 AM to 10 PM",
+            "9 AM to 5 PM only",
+            "7 AM to 7 PM"
+          ],
+          "ans": 1,
+          "explain": "对话中说明学生可以在工作日早上6点到晚上10点使用公交卡。",
+          "type": "ldialog",
+          "q": "What weekday hours can students use the pass?"
+        },
+        {
+          "options": [
+            "He can use a free guest ticket",
+            "Weekends are entirely forbidden",
+            "Buy a separate pass or pay an extra 10 dollars on the monthly pass",
+            "The monthly pass works on weekends for free"
+          ],
+          "ans": 2,
           "explain": "对话中提到如果学生想周末使用公交卡，需要购买单独的卡或额外支付10美元。",
-          "score": 1
+          "type": "ldialog",
+          "q": "How can a student use the pass on weekends?"
+        }
+      ],
+      "translation": [
+        "M：请问，学生月票怎么申请折扣？",
+        "W：跟我到服务台来。你需要出示学生证并填写这张表格。",
+        "M：打折后的月票多少钱？",
+        "W：每月只要 30 美元，比原价便宜一半。",
+        "M：太好了！第一个月需要预付吗？",
+        "W：是的。而且这张月票只能在工作日早六点到晚十点使用。",
+        "M：明白了。如果我想周末用怎么办？",
+        "W：周末使用的话，你得另买一张票，或在月票基础上加付 10 美元。",
+        "M：好的，那我还是买月票吧。可以用信用卡支付吗？",
+        "W：抱歉，只收现金或借记卡。这是你的票。祝你乘车愉快！",
+        "M：谢谢！"
+      ],
+      "vocab": [
+        {
+          "term": "discount",
+          "pos": "n.",
+          "meaning": "折扣；优惠",
+          "note": "在原价基础上减免的比例",
+          "example": "Students can enjoy a 50 percent discount on the pass."
+        },
+        {
+          "term": "debit card",
+          "pos": "n.",
+          "meaning": "借记卡",
+          "note": "直接从存款账户扣款、不可透支的银行卡",
+          "example": "The machine accepts cash and debit cards only."
+        },
+        {
+          "term": "pass",
+          "pos": "n.",
+          "meaning": "乘车票；通行卡",
+          "note": "在期限内可反复使用的凭证",
+          "example": "A monthly pass allows unlimited rides on weekdays."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "And you can only use the pass on weekdays from 6 AM to 10 PM.",
+          "structure": "主谓宾结构；主语 you，谓语 can use，宾语 the pass，on weekdays 与 from 6 AM to 10 PM 为并列时间状语。",
+          "translation": "而且这张票只能在工作日早六点到晚十点使用。",
+          "note": "only 修饰谓语 use，限定使用的时间范围；from...to... 引出具体时段。"
         }
       ]
     }

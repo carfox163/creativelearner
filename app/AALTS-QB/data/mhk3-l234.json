@@ -23,14 +23,49 @@
           "type": "sdialog",
           "q": "这位乘客要买去哪里？",
           "options": [
-            "广州",
-            "北京",
+            "杭州",
             "深圳",
-            "杭州"
+            "北京",
+            "广州"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中明确提到乘客要买去北京的火车票，所以正确答案是北京。广州、深圳、杭州均与对话内容不符。",
+          "ans": 2,
+          "explain": "对话中明确提到乘客要买去北京的火车票，所以正确答案是北京。广州、深圳、杭州均与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, would you like to buy a train ticket to Beijing?",
+        "W: Yes, I need one hard-sleeper ticket leaving Shanghai tomorrow."
+      ],
+      "vocab": [
+        {
+          "term": "火车票",
+          "pos": "名词",
+          "meaning": "乘坐火车的票。",
+          "note": "买火车票；去北京的火车票。",
+          "example": "您要买去北京的火车票吗？"
+        },
+        {
+          "term": "硬卧",
+          "pos": "名词",
+          "meaning": "火车上的硬质卧铺。",
+          "note": "硬卧票；硬卧车厢。",
+          "example": "我需要一张硬卧票。"
+        },
+        {
+          "term": "出发",
+          "pos": "动词",
+          "meaning": "离开前往。",
+          "note": "从上海出发；明天出发。",
+          "example": "明天从上海出发。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是的，我需要一张明天从上海出发的硬卧票。",
+          "structure": "购票：要明天上海出发硬卧票。",
+          "translation": "Yes, I need one hard-sleeper ticket leaving Shanghai tomorrow.",
+          "note": "硬卧=hard sleeper。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "买预售票改签需要满足什么条件？",
           "options": [
+            "无需提前",
             "提前3天",
             "提前7天",
-            "当天改",
-            "无需提前"
+            "当天改"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中明确提到预售票改签需要提前7天，所以正确答案是提前7天。提前3天、当天改、无需提前均与对话内容不符。",
+          "ans": 2,
+          "explain": "对话中明确提到预售票改签需要提前7天，所以正确答案是提前7天。提前3天、当天改、无需提前均与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, can my train ticket next month be changed?",
+        "W: Your ticket is a presale ticket; changing it requires 7 days in advance, and a handling fee applies."
+      ],
+      "vocab": [
+        {
+          "term": "改签",
+          "pos": "动词",
+          "meaning": "更改车票日期车次。",
+          "note": "火车票改签；提前改签。",
+          "example": "我的火车票能改签吗？"
+        },
+        {
+          "term": "预售票",
+          "pos": "名词",
+          "meaning": "提前发售的车票。",
+          "note": "预售票；预售票改签。",
+          "example": "您的票是预售票。"
+        },
+        {
+          "term": "手续费",
+          "pos": "名词",
+          "meaning": "办理业务收取的服务费用。",
+          "note": "支付手续费；改签手续费。",
+          "example": "要支付手续费。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您的票是预售票，改签需要提前7天，并且要支付手续费。",
+          "structure": "规则：预售票提前7天改签，付手续费。",
+          "translation": "Your ticket is a presale one; changing needs 7 days in advance plus a handling fee.",
+          "note": "改签=change ticket。"
         }
       ]
     },
@@ -67,14 +137,49 @@
           "type": "sdialog",
           "q": "这位乘客要买什么座位的票？",
           "options": [
-            "一等座",
-            "硬卧",
+            "硬座",
             "二等座",
-            "硬座"
+            "一等座",
+            "硬卧"
           ],
-          "ans": 2,
-          "explain": "中文解析：对话中明确提到乘客买的是二等座，所以正确答案是二等座。一等座、硬卧、硬座均与对话内容不符。",
+          "ans": 1,
+          "explain": "对话中明确提到乘客买的是二等座，所以正确答案是二等座。一等座、硬卧、硬座均与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, I bought second class; can you help me pick a window seat?",
+        "W: OK, are you on the 9 a.m. train? Window seats are almost sold out."
+      ],
+      "vocab": [
+        {
+          "term": "二等座",
+          "pos": "名词",
+          "meaning": "火车二等席别座位。",
+          "note": "二等座；买二等座。",
+          "example": "我买的是二等座。"
+        },
+        {
+          "term": "靠窗",
+          "pos": "形容词",
+          "meaning": "靠近车窗的位置。",
+          "note": "靠窗的票；靠窗座位。",
+          "example": "帮我选个靠窗的。"
+        },
+        {
+          "term": "二等座",
+          "pos": "名词",
+          "meaning": "火车二等车厢座位",
+          "note": "选座要求",
+          "example": "我买的是二等座"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，您是上午9点的车吗？靠窗的票已经卖得差不多了。",
+          "structure": "提示：9点车，靠窗票将售罄。",
+          "translation": "OK, 9 a.m. train? Window seats are almost sold out.",
+          "note": "靠窗=window seat。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "这位顾客第一次来商场，主要想买什么？",
           "options": [
-            "衣服",
-            "化妆品",
             "珠宝",
-            "护肤品"
+            "化妆品",
+            "护肤品",
+            "衣服"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "顾客明确表示特意来买衣服，所以答案是衣服。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "商场提供了哪些设施？",
           "options": [
+            "免费停车",
             "免费休息区",
             "免费咖啡",
-            "免费停车",
             "免费Wi-Fi"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到每层电梯旁边都有免费休息区。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "顾客是否需要工作人员带路？",
           "options": [
-            "是",
             "否",
+            "暂时不需要",
             "不确定",
-            "暂时不需要"
+            "是"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "顾客表示自己认识路，所以不需要工作人员带路。",
           "score": 1
         },
@@ -64,12 +64,56 @@
           "options": [
             "是",
             "否",
-            "不记得",
-            "没有特别推荐"
+            "没有特别推荐",
+            "不记得"
           ],
           "ans": 0,
           "explain": "对话中明确提到最近有一些限量版的珠宝，所以答案是是。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, is this your first time at our mall?",
+        "W: Yes, it is. I heard there are many international brands here, so I came specifically to buy some clothes.",
+        "M: Really? Our mall does have many international brands, such as Gucci and Chanel. Which area would you like to look at?",
+        "W: I heard the cosmetics section is also good; I'd like to buy some skincare products while I'm at it.",
+        "M: OK, the cosmetics section is on the third floor. Shall I show you there?",
+        "W: No need, thank you; I know the way. By the way, does your mall offer a free rest area?",
+        "M: Of course, there are ones next to the elevators on every floor; you can rest there.",
+        "W: Nice. I also want to see the jewelry section; anything you'd especially recommend?",
+        "M: We've recently got some limited-edition jewelry you can take a look at. If you'd like me to book a designer for you, just let me know.",
+        "W: OK, then I'll go see the cosmetics section first. Thank you for your help.",
+        "M: You're welcome. Happy shopping!"
+      ],
+      "vocab": [
+        {
+          "term": "国际品牌",
+          "pos": "名词短语",
+          "meaning": "具有国际知名度的品牌",
+          "note": "international brand",
+          "example": "商场汇集了多家国际品牌。"
+        },
+        {
+          "term": "护肤品",
+          "pos": "名词",
+          "meaning": "保养皮肤的用品",
+          "note": "skincare products",
+          "example": "她想顺便买些护肤品。"
+        },
+        {
+          "term": "限量版",
+          "pos": "名词",
+          "meaning": "限定数量发售的款式",
+          "note": "limited edition",
+          "example": "店里有一些限量版珠宝。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我听说化妆品区也很不错，我想顺便买点护肤品。",
+          "structure": "承接句，先转述听说的情况，再说明自己的购买打算。",
+          "translation": "I heard the cosmetics section is also good; I'd like to buy some skincare products while I'm at it.",
+          "note": "while I'm at it 表顺便；skincare products 为护肤用品统称。"
         }
       ]
     }

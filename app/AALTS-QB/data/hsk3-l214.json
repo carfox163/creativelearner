@@ -26,8 +26,8 @@
           "q": "这位女士退休多久了？",
           "options": [
             "半年",
-            "一年",
             "两年",
+            "一年",
             "三年"
           ],
           "ans": 0,
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "女士退休后打算做什么？",
           "options": [
+            "找份兼职工作",
             "在家看孩子",
             "去学书法和旅游",
-            "找份兼职工作",
             "去钓鱼"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中女士说“我打算去学书法，还想去旅游”，所以答案是去学书法和旅游。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "男士退休后主要做什么？",
           "options": [
-            "去旅游",
-            "在家看书和锻炼身体",
             "去学画画",
-            "找朋友聊天"
+            "去旅游",
+            "找朋友聊天",
+            "在家看书和锻炼身体"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中男士说“我退休后主要就是在家看书和锻炼身体”，所以答案是回家看书和锻炼身体。",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "ldialog",
           "q": "他们决定周末做什么？",
           "options": [
-            "一起去公园散步",
-            "一起去爬山",
             "一起去看电影",
-            "一起去购物"
+            "一起去购物",
+            "一起去公园散步",
+            "一起去爬山"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话中女士说“要不周末一起去公园散步吧？”，男士也同意了，所以答案是一起去公园散步。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How long have you been retired?",
+        "W: I just retired half a year; time passes so fast.",
+        "M: Any plans after retirement?",
+        "W: I plan to learn calligraphy, and also travel to see different scenery.",
+        "M: That's great! After retiring I mainly read books at home and exercise.",
+        "W: Exercise matters too; how about walking in the park together on the weekend?",
+        "M: Good, I was just looking for a companion.",
+        "W: Then it's settled; next time I'll call you to arrange the time.",
+        "M: OK, bye!",
+        "W: Bye!"
+      ],
+      "vocab": [
+        {
+          "term": "书法",
+          "pos": "n.",
+          "meaning": "毛笔书写的艺术。",
+          "note": "书法学习。",
+          "example": "我打算去学书法。"
+        },
+        {
+          "term": "风景",
+          "pos": "n.",
+          "meaning": "自然景色。",
+          "note": "山水风光。",
+          "example": "还想去旅游，看看不同的风景。"
+        },
+        {
+          "term": "伴儿",
+          "pos": "n.",
+          "meaning": "同伴、一起做事的人。",
+          "note": "伙伴同伴。",
+          "example": "我也正想找个伴儿呢。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "锻炼身体也很重要，要不周末一起去公园散步吧？",
+          "structure": "省略主语 I 的应答句；锻炼身体 为主语，也很重要 为表语，要不周末一起去公园散步吧 为提议。",
+          "translation": "Exercise matters too; how about walking in the park together on the weekend?",
+          "note": "calligraphy 指书法；companion 指伴儿。"
         }
       ]
     }

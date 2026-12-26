@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "Where did the conversation most likely take place?",
           "options": [
+            "At a café",
             "In a laptop store",
-            "At a university",
             "In an office",
-            "At a café"
+            "At a university"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到 'the mall'（商场）和 'electronics store'（电子产品店），表明是在商场对话。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "What is the main difference between buying a laptop online and at the mall?",
           "options": [
-            "Online prices are always higher",
             "Online shipping is more expensive",
             "Online prices can be lower",
-            "Online stores have worse customer service"
+            "Online stores have worse customer service",
+            "Online prices are always higher"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "对话中明确提到 'Amazon' 的价格比 'mall' 低。",
           "score": 1
         },
@@ -51,11 +51,11 @@
           "q": "Why does the woman think online shopping is risky?",
           "options": [
             "The shipping fees are too high",
-            "The products might be damaged",
             "The refunds take too long",
-            "The websites are not secure"
+            "The websites are not secure",
+            "The products might be damaged"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女人提到 'What if the laptop arrives damaged'（如果笔记本电脑损坏怎么办），表明她担心产品损坏。",
           "score": 1
         },
@@ -63,14 +63,56 @@
           "type": "ldialog",
           "q": "What does the man decide to do at the end of the conversation?",
           "options": [
-            "Buy the laptop immediately",
+            "Postpone the purchase indefinitely",
             "Check the mall's website later",
-            "Visit a different store",
-            "Postpone the purchase indefinitely"
+            "Buy the laptop immediately",
+            "Visit a different store"
           ],
           "ans": 1,
           "explain": "男人提到 'Maybe I'll check the mall's website later to see if they have any special offers'（也许我之后会查看商场的网站看看是否有特别优惠）。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我在看新笔记本电脑。看到商场促销了吗？",
+        "女：看到了，本周电子产品打八折。但网上价格有时更低。",
+        "男：对。我之前查了亚马逊，一款全新笔记本才 800 美元，商场约 1000 美元。",
+        "女：但网购有点风险，万一笔记本到货损坏或不符预期怎么办？",
+        "男：说得在理。不过不满意可以退货退款，消费满额通常还免运费。",
+        "女：那就看你的优先需求了，急需用吗？",
+        "男：不急，能等几天。也许稍后看看商场网站有没有特价。",
+        "女：好主意，有时出示广告，店里也会匹配网上价格。",
+        "男：记住了，谢谢建议！"
+      ],
+      "vocab": [
+        {
+          "term": "discount",
+          "pos": "n.",
+          "meaning": "折扣；减价",
+          "note": "20% discount 八折，可数名词。",
+          "example": "Get a 20% discount.（享受八折优惠。）"
+        },
+        {
+          "term": "refund",
+          "pos": "n.",
+          "meaning": "退款；退回",
+          "note": "亦作动词退款，refund 退款。",
+          "example": "Return it for a refund.（退货退款。）"
+        },
+        {
+          "term": "priority",
+          "pos": "n.",
+          "meaning": "优先事项；优先",
+          "note": "复数 priorities，可数名词。",
+          "example": "Decide your priorities.（确定优先事项。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Sometimes stores match online prices if you show them the ad.",
+          "structure": "if 引导条件状语从句；主句 stores match online prices；match 此处指价格持平。",
+          "translation": "有时出示广告，店里也会匹配网上价格。",
+          "note": "match prices 价格匹配；ad 广告。"
         }
       ]
     }

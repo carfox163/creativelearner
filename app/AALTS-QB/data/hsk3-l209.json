@@ -15,7 +15,7 @@
     {
       "type": "ldialog",
       "title": "值机问题",
-      "text": "M: 你好，请问您要办理哪个航班的价值？\nW: 你好，我要办理飞往上海的MU567航班的值机。\nM: 请问您的护照和机票在哪里？\nW: 我的护照和机票都在这里。\nM: 好的，请您把护照和机票给我。请坐到这边等候。\nW: 好的，谢谢。\nM: 您的行李有多少件？\nW: 我有两件行李，一件是行李箱，一件是背包。\nM: 请您把行李放在传送带上。我们会称重和检查。\nW: 好的。\nM: 请问您有托运行李吗？\nW: 我有一件行李要托运。\nM: 好的，请您填写一下托运单。完成后交给这边的工作人员。\nW: 好的，谢谢。\nM: 请问您需要什么帮助吗？\nW: 不需要，谢谢。\nM: 好的，您的值机手续已经办完了。请到登机口等候。\nW: 好的，谢谢。",
+      "text": "M: 你好，请问您要办理哪个航班的值机？\nW: 你好，我要办理飞往上海的MU567航班的值机。\nM: 请问您的护照和机票在哪里？\nW: 我的护照和机票都在这里。\nM: 好的，请您把护照和机票给我。请坐到这边等候。\nW: 好的，谢谢。\nM: 您的行李有多少件？\nW: 我有两件行李，一件是行李箱，一件是背包。\nM: 请您把行李放在传送带上。我们会称重和检查。\nW: 好的。\nM: 请问您有托运行李吗？\nW: 我有一件行李要托运。\nM: 好的，请您填写一下托运单。完成后交给这边的工作人员。\nW: 好的，谢谢。\nM: 请问您需要什么帮助吗？\nW: 不需要，谢谢。\nM: 好的，您的值机手续已经办完了。请到登机口等候。\nW: 好的，谢谢。",
       "words": [],
       "answers": [],
       "quiz": [
@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "这位乘客要飞往哪里？",
           "options": [
+            "D. 深圳",
             "A. 北京",
-            "B. 上海",
             "C. 广州",
-            "D. 深圳"
+            "B. 上海"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到乘客要办理飞往上海的MU567航班的值机。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "这位乘客有多少件行李？",
           "options": [
-            "A. 一件",
-            "B. 两件",
             "C. 三件",
-            "D. 四件"
+            "A. 一件",
+            "D. 四件",
+            "B. 两件"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到乘客有两件行李，一件是行李箱，一件是背包。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "这位乘客的哪件行李要托运？",
           "options": [
-            "A. 行李箱",
-            "B. 背包",
             "C. 都要托运",
-            "D. 没有托运行李"
+            "B. 背包",
+            "D. 没有托运行李",
+            "A. 行李箱"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "对话中提到乘客有一件行李要托运，是行李箱。",
           "score": 1
         },
@@ -62,14 +62,65 @@
           "type": "ldialog",
           "q": "乘客在值机时需要做什么？",
           "options": [
-            "A. 坐到一边等候",
-            "B. 填写托运单",
             "C. 检查行李",
+            "B. 填写托运单",
+            "A. 坐到一边等候",
             "D. 都需要做"
           ],
           "ans": 1,
           "explain": "对话中提到乘客需要填写托运单。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, which flight's check-in would you like to handle?",
+        "W: Hello, I'd like to check in for flight MU567 to Shanghai.",
+        "M: Where are your passport and ticket?",
+        "W: My passport and ticket are both here.",
+        "M: OK, please give me your passport and ticket. Please sit over here and wait.",
+        "W: OK, thanks.",
+        "M: How many pieces of luggage do you have?",
+        "W: I have two pieces: a suitcase and a backpack.",
+        "M: Please put your luggage on the conveyor belt. We'll weigh and inspect it.",
+        "W: OK.",
+        "M: Do you have checked luggage?",
+        "W: I have one piece to check in.",
+        "M: OK, please fill in the baggage slip. When done, hand it to the staff here.",
+        "W: OK, thanks.",
+        "M: Do you need any help?",
+        "W: No, thanks.",
+        "M: OK, your check-in is done. Please wait at the boarding gate.",
+        "W: OK, thanks."
+      ],
+      "vocab": [
+        {
+          "term": "值机",
+          "pos": "n.",
+          "meaning": "机场办理乘机手续。",
+          "note": "登机手续。",
+          "example": "我要办理飞往上海的MU567航班的值机。"
+        },
+        {
+          "term": "传送带",
+          "pos": "n.",
+          "meaning": "传送行李的皮带装置。",
+          "note": "行李带。",
+          "example": "请您把行李放在传送带上。"
+        },
+        {
+          "term": "登机口",
+          "pos": "n.",
+          "meaning": "候机后登机的出入口。",
+          "note": "登机通道。",
+          "example": "请到登机口等候。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "请您把行李放在传送带上。我们会称重和检查。",
+          "structure": "祈使句；请您 为敬称，把行李放在传送带上 为谓语；我们 为主语，会称重和检查 为谓语。",
+          "translation": "Please put your luggage on the conveyor belt. We'll weigh and inspect it.",
+          "note": "check-in 指值机；boarding gate 指登机口。"
         }
       ]
     }

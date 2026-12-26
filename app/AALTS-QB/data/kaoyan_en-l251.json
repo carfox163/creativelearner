@@ -26,8 +26,8 @@
             "正确",
             "错误"
           ],
-          "ans": 0,
-          "explain": "中文解析：原文提到‘M: True, but the fares have also increased by 10% this year.’支持该陈述。",
+          "ans": 1,
+          "explain": "对话未提及乘客满意度下降的比例与年限，仅提到票价今年上涨 10%；题干“五年降 15%”无原文依据，判错误。",
           "score": 1
         },
         {
@@ -38,7 +38,7 @@
             "错误"
           ],
           "ans": 1,
-          "explain": "中文解析：原文提到‘M: I read an article that says the new lines only slightly reduced traffic congestion on surface roads.’与陈述矛盾。",
+          "explain": "原文提到‘M: I read an article that says the new lines only slightly reduced traffic congestion on surface roads.’与陈述矛盾。",
           "score": 1
         },
         {
@@ -48,8 +48,8 @@
             "正确",
             "错误"
           ],
-          "ans": 0,
-          "explain": "中文解析：原文提到‘W: I know, it's a trade-off. Still, I think public transit is the future of urban transport.’暗示对可持续性的关注，支持该陈述。",
+          "ans": 1,
+          "explain": "对话未提及环保人士，也未提及电动公交；题干无依据，判错误。",
           "score": 1
         },
         {
@@ -59,8 +59,8 @@
             "正确",
             "错误"
           ],
-          "ans": 0,
-          "explain": "中文解析：原文未提及，但‘W: I know, it's a trade-off. Still, I think public transit is the future of urban transport.’暗示计划存在，支持该陈述。",
+          "ans": 1,
+          "explain": "对话未提及新建 5 条快速公交（BRT）走廊；该陈述无依据，判错误。",
           "score": 1
         },
         {
@@ -71,8 +71,52 @@
             "错误"
           ],
           "ans": 1,
-          "explain": "中文解析：原文未提及智能技术，支持该陈述。",
+          "explain": "对话未提及采用智能技术优化调度；该陈述无原文依据，判错误。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，你注意到地铁最近多挤了吗？",
+        "W：是，越来越糟。城市去年新增两条地铁线，但人口增长超过了线路扩张。",
+        "M：我看到一篇文章说，新线路对路面交通拥堵的缓解作用有限。",
+        "W：有道理。但环境效益不可否认，路上车少意味着污染更少。",
+        "M：是，不过今年票价也涨了 10%。",
+        "W：我知道，这是权衡。但我仍认为公共交通是城市交通的未来。",
+        "过去五年，因拥挤和票价上涨，公众对公共交通的满意度下降了 15%。",
+        "地铁客流增加，使高速公路拥堵明显缓解。",
+        "许多环保人士认为，电动公交是传统柴油公交更可持续的替代方案。",
+        "城市最新交通规划包括新建五条快速公交走廊。",
+        "随着公共交通系统采用智能技术优化调度、减少延误，效率正不断提高。"
+      ],
+      "vocab": [
+        {
+          "term": "congestion",
+          "pos": "n.",
+          "meaning": "拥堵；阻塞",
+          "note": "不可数，traffic congestion 交通拥堵。",
+          "example": "New lines barely reduced congestion.（新线路缓解拥堵有限。）"
+        },
+        {
+          "term": "trade-off",
+          "pos": "n.",
+          "meaning": "权衡；取舍",
+          "note": "可数复合词。",
+          "example": "The fare rise is a trade-off.（涨价是一种权衡。）"
+        },
+        {
+          "term": "corridor",
+          "pos": "n.",
+          "meaning": "走廊；通道",
+          "note": "可数，bus rapid transit corridor 快速公交走廊。",
+          "example": "Five BRT corridors are planned.（规划五条快速公交走廊。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Fewer cars on the road mean less pollution.",
+          "structure": "主干 cars mean less pollution；on the road 定语。",
+          "translation": "路上车少意味着污染更少。",
+          "note": "fewer 更少；pollution 污染。"
         }
       ]
     }

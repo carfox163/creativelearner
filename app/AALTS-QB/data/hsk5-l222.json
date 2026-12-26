@@ -26,11 +26,11 @@
           "q": "顾客反映手机的主要问题是什么？",
           "options": [
             "手机屏幕碎了",
-            "手机自动关机且电池不耐用",
+            "手机经常发送垃圾短信",
             "手机无法开机",
-            "手机经常发送垃圾短信"
+            "手机自动关机且电池不耐用"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "顾客提到手机最近总是自动关机，电池也不耐用。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "维修人员建议顾客做什么？",
           "options": [
+            "送手机壳",
             "直接更换新手机",
             "先检测电池和主板",
-            "免费维修",
-            "送手机壳"
+            "免费维修"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "维修人员建议顾客先来店里检测一下电池和主板。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "维修费用大概是多少？",
           "options": [
-            "免费",
-            "100元",
             "200元",
+            "100元",
+            "免费",
             "500元"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "维修人员提到检测费用大概200元。",
           "score": 1
         },
@@ -72,6 +72,49 @@
           "ans": 2,
           "explain": "维修人员说明可以提前在网上预约，或者电话联系。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: My phone keeps shutting down on its own lately and the battery doesn't last; I'd like you to check it.",
+        "M: All right. When did this problem start?",
+        "W: About last week; it goes dead not long after use now.",
+        "M: Can you describe the specifics, such as temperature changes or usage habits?",
+        "W: Nothing special; normal use. Sometimes it shuts down when it's warm in my pocket.",
+        "M: All right, I suggest you come in for a battery and mainboard check first; the fee is about 200 yuan, taking roughly an hour.",
+        "W: All right, how do I make an appointment?",
+        "M: You can book online in advance or call us; we'll arrange a repair technician.",
+        "W: All right, thank you!"
+      ],
+      "vocab": [
+        {
+          "term": "自动关机",
+          "pos": "名词短语",
+          "meaning": "自行断电",
+          "note": "自行断电",
+          "example": "The phone shuts down on its own."
+        },
+        {
+          "term": "主板",
+          "pos": "名词",
+          "meaning": "手机主板",
+          "note": "手机主板",
+          "example": "Check the battery and mainboard."
+        },
+        {
+          "term": "预约",
+          "pos": "动词",
+          "meaning": "提前约定",
+          "note": "提前约定",
+          "example": "Book online in advance or call to book."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，我建议您先来店里检测一下电池和主板，费用大概200元，大概需要1小时。",
+          "structure": "建议+承接复句，「建议」后述到店检测电池主板，再并列费用与耗时。",
+          "translation": "All right, I suggest you come in for a battery and mainboard check first; the fee is about 200 yuan, taking roughly an hour.",
+          "note": "「主板」即核心电路板。"
         }
       ]
     }

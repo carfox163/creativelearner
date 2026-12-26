@@ -25,9 +25,9 @@
           "q": "Which person is promoting the smoking cessation program?",
           "options": [
             "Dr. Evans",
-            "Dr. Thompson",
             "The health department",
-            "A local teacher"
+            "A local teacher",
+            "Dr. Thompson"
           ],
           "ans": 0,
           "explain": "Dr. Evans is mentioned as recommending the vaccine for flu, which is unrelated to smoking cessation. Dr. Thompson discusses water quality, and the health department is mentioned as a resource but not the promoter. The local teacher is not mentioned.",
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What is the main purpose of the flu vaccine?",
           "options": [
-            "To prevent smoking",
-            "To treat water contamination",
             "To reduce flu infections",
-            "To improve water quality"
+            "To treat water contamination",
+            "To improve water quality",
+            "To prevent smoking"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "Dr. Evans explicitly states that the flu vaccine is recommended to prevent severe flu infections, especially among the elderly.",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "Who is conducting the water quality survey?",
           "options": [
-            "Dr. Evans",
-            "Dr. Thompson",
             "The health department",
-            "A local teacher"
+            "Dr. Evans",
+            "A local teacher",
+            "Dr. Thompson"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "Dr. Thompson is described as conducting a survey on water quality, mentioning online forms and water samples.",
           "score": 1
         },
@@ -63,12 +63,12 @@
           "type": "match",
           "q": "What is the recommended action if someone shows flu symptoms?",
           "options": [
-            "Get the nicotine replacement therapy",
-            "Isolate themselves and seek medical attention",
             "Fill out the water quality survey",
-            "Attend a parent workshop"
+            "Attend a parent workshop",
+            "Get the nicotine replacement therapy",
+            "Isolate themselves and seek medical attention"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "Dr. Evans advises that if someone experiences flu symptoms, they should isolate themselves and seek medical attention.",
           "score": 1
         },
@@ -76,14 +76,67 @@
           "type": "match",
           "q": "What is the significance of the 48-hour window for antiviral medications?",
           "options": [
-            "It's the deadline for the water quality survey",
             "It determines the effectiveness of the nicotine replacement therapy",
             "It's the time limit for symptom onset to receive antiviral treatment",
+            "It's the deadline for the water quality survey",
             "It's the duration of the flu vaccine promotion"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "Dr. Evans mentions that antiviral medications are most effective when started within 48 hours of symptom onset.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，听说本市新的公共卫生宣传活动了吗？",
+        "女：没有，是关于什么的？",
+        "男：重点是降低青少年吸烟率，提供免费咨询和尼古丁替代疗法。",
+        "女：挺有用，我不少朋友吸烟。",
+        "男：没错，活动还为家长开办讲习班，帮他们支持孩子戒烟。",
+        "女：在哪能查到更多信息？",
+        "男：可访问市卫生部门网站或拨打热线。",
+        "女：埃文斯医生，我在写本区近期流感暴发的报告。",
+        "男：这季流感尤其严重，老年人尤甚。建议尽快接种疫苗。",
+        "女：要留意哪些症状？",
+        "男：高烧、咳嗽、咽痛、肌肉酸痛。出现这些症状应隔离并就医。",
+        "女：有抗病毒药物可用吗？",
+        "男：有，但症状出现 48 小时内开始用药最有效，药房应有货。",
+        "男：嗨，我是诊所的汤普森医生，在做社区水质调查。",
+        "女：哦，听说了，为什么水质重要？",
+        "男：受污染的水会引发胃肠道疾病，我们检测细菌、化学物质和重金属。",
+        "女：人们如何参与？",
+        "男：填在线表格，提供自来水水样即可，结果下月公布。",
+        "女：太好了，我会鼓励邻居参加。",
+        "男：谢谢！你们的配合对公共卫生很关键。"
+      ],
+      "vocab": [
+        {
+          "term": "public health campaign",
+          "pos": "n.",
+          "meaning": "公共卫生宣传活动",
+          "note": "health promotion 健康推广",
+          "example": "A new public health campaign."
+        },
+        {
+          "term": "nicotine replacement",
+          "pos": "n.",
+          "meaning": "尼古丁替代",
+          "note": "nicotine substitute 戒烟替代",
+          "example": "Distribute nicotine replacement therapies."
+        },
+        {
+          "term": "antiviral medication",
+          "pos": "n.",
+          "meaning": "抗病毒药物",
+          "note": "anti-flu drug 抗流感药",
+          "example": "Antiviral medications are available."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The flu has been particularly severe this season, especially among the elderly.",
+          "structure": "现在完成时 The flu has been；severe 作表语，especially among the elderly 作补充状语。",
+          "translation": "这季流感尤其严重，老年人尤甚。",
+          "note": "symptom 指症状；contaminated 指受污染的。"
         }
       ]
     }

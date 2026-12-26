@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "儿子最喜欢吃爸爸做的什么菜？",
           "options": [
-            "A. 清蒸鱼",
             "B. 红烧肉",
-            "C. 炒青菜",
-            "D. 水煮鸡"
+            "A. 清蒸鱼",
+            "D. 水煮鸡",
+            "C. 炒青菜"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话中儿子说的“我最喜欢吃爸爸做的红烧肉了”，所以答案是红烧肉。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "女朋友这次能来参加聚会吗？",
           "options": [
-            "A. 不能来",
-            "B. 可能来",
             "C. 这次要来",
-            "D. 还没决定"
+            "D. 还没决定",
+            "A. 不能来",
+            "B. 可能来"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中儿子说的“她这次要来”，所以答案是这次要来。",
           "score": 1
         },
@@ -49,10 +49,10 @@
           "type": "ldialog",
           "q": "妈妈为什么穿得比较精神？",
           "options": [
-            "A. 要去外面购物",
-            "B. 家里来了客人",
             "C. 要去美容院",
-            "D. 习惯这样穿"
+            "B. 家里来了客人",
+            "D. 习惯这样穿",
+            "A. 要去外面购物"
           ],
           "ans": 1,
           "explain": "根据对话中妈妈说的“家里来了客人，得精神点嘛”，所以答案是家里来了客人。",
@@ -62,14 +62,58 @@
           "type": "ldialog",
           "q": "儿子和爸爸在做什么？",
           "options": [
+            "D. 在书房学习",
             "A. 在客厅聊天",
-            "B. 在厨房帮忙",
             "C. 在院子种菜",
-            "D. 在书房学习"
+            "B. 在厨房帮忙"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话中儿子说的“那我们快去厨房帮忙吧！”，所以答案是他们在厨房帮忙。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Mom! I'm back.",
+        "W: Welcome back, son. It's the weekend, and the family is preparing a dinner.",
+        "M: Great! Where's Dad?",
+        "W: Dad is in the kitchen preparing dishes; he cooked many tasty things today.",
+        "M: Wow, it smells wonderful! I love Dad's braised pork most.",
+        "W: Haha, then eat more. By the way, can your girlfriend come along this time?",
+        "M: Yes, she's coming this time; she's looking forward to this gathering too.",
+        "W: Great, the more young people there are, the livelier the home feels.",
+        "M: Mom, you look really nice today. Are you getting ready for a party?",
+        "W: Oh, just casual wear. We have guests coming, so I should look a bit polished.",
+        "M: OK, let's hurry to the kitchen and help!"
+      ],
+      "vocab": [
+        {
+          "term": "聚餐",
+          "pos": "名词",
+          "meaning": "家庭或朋友聚餐",
+          "note": "也称家宴",
+          "example": "家里准备聚餐。"
+        },
+        {
+          "term": "厨房",
+          "pos": "名词",
+          "meaning": "做饭的房间",
+          "note": "也称灶间",
+          "example": "在厨房准备菜。"
+        },
+        {
+          "term": "红烧肉",
+          "pos": "名词",
+          "meaning": "酱色炖猪肉",
+          "note": "也称红烧菜",
+          "example": "爸爸做的红烧肉。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "爸爸在厨房准备菜，他今天做了很多好吃的。",
+          "structure": "承接句：先说爸爸在厨房备菜，后句说明今天做了很多好吃的。",
+          "translation": "Dad is in the kitchen preparing dishes; he cooked many tasty things today.",
+          "note": "“准备菜”即备餐；“好吃的”即美味菜肴。"
         }
       ]
     }

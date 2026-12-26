@@ -24,26 +24,26 @@
           "type": "ldialog",
           "q": "顾客想买什么类型的衣服？",
           "options": [
+            "C. 正式西装",
             "A. 休闲装",
             "B. 运动服",
-            "C. 正式西装",
             "D. 日常T恤"
           ],
-          "ans": 2,
-          "explain": "顾客明确表示要买一件正式的西装参加会议，所以答案是C。",
+          "ans": 0,
+          "explain": "顾客明确表示要买一件正式的西装参加会议，所以答案是A。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "西装的面料是什么？",
           "options": [
+            "C. 混合纤维",
             "A. 棉布",
             "B. 100%羊毛",
-            "C. 混合纤维",
             "D. 丝绸"
           ],
-          "ans": 1,
-          "explain": "对话中销售员提到这件西装是100%羊毛，所以答案是B。",
+          "ans": 2,
+          "explain": "对话中销售员提到这件西装是100%羊毛，所以答案是C。",
           "score": 1
         },
         {
@@ -63,14 +63,64 @@
           "type": "ldialog",
           "q": "顾客是否需要包装？",
           "options": [
-            "A. 需要",
-            "B. 不需要",
             "C. 考虑一下",
-            "D. 不知道"
+            "D. 不知道",
+            "A. 需要",
+            "B. 不需要"
           ],
-          "ans": 1,
-          "explain": "对话最后顾客表示不需要包装，所以答案是B。",
+          "ans": 3,
+          "explain": "对话最后顾客表示不需要包装，所以答案是D。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, may I help you?",
+        "W: Hello, I'd like to buy a formal suit for a meeting next week.",
+        "M: Of course, we have many high-quality suits here. Do you have any special requirements for the brand or style?",
+        "W: I'd prefer one imported from Italy, with a simple and elegant design.",
+        "M: All right, let me take you to the suit section. This way, please.",
+        "W: Hmm, this one looks nice. How about the fabric?",
+        "M: This one is made of 100% wool, very comfortable, and it holds its shape well, suitable for formal occasions.",
+        "W: How much is it?",
+        "M: This one is 5,800 yuan, but we currently offer a member discount, so you can get 10% off.",
+        "W: All right, I'll think about it. Can I try it on?",
+        "M: Of course, there's a fitting room over here.",
+        "W: After trying it on, it feels all right, but I think the sleeves are a bit too long.",
+        "M: No problem, we can have the tailor make a slight alteration according to your measurements.",
+        "W: That's great, then I'll take this one.",
+        "M: All right, I'll write up the invoice for you. Would you like it gift-wrapped?",
+        "W: No, thank you.",
+        "M: The cashier is this way. If you need anything else, feel free to ask me anytime."
+      ],
+      "vocab": [
+        {
+          "term": "西装",
+          "pos": "名词",
+          "meaning": "正式的成套上装，常用于商务或正式场合。",
+          "note": "一套西装；穿西装。",
+          "example": "他今天穿了一身深色西装去参加会议。"
+        },
+        {
+          "term": "面料",
+          "pos": "名词",
+          "meaning": "制作衣物所用的布料，决定衣物的手感与档次。",
+          "note": "优质面料；面料柔软。",
+          "example": "这件西装的面料是100%羊毛，摸起来很厚实。"
+        },
+        {
+          "term": "折扣",
+          "pos": "名词",
+          "meaning": "按比例减少售价的优惠，常以百分比表示。",
+          "note": "会员折扣；打折扣；优惠10%。",
+          "example": "会员可以享受九折的会员折扣。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没问题，我们可以让裁缝根据您的尺寸稍作修改。",
+          "structure": "承接前句顾客提出的修改意见，先以“没问题”表示接纳，再用“让裁缝根据……稍作修改”说明解决方案。",
+          "translation": "No problem, we can have the tailor make a slight alteration according to your measurements.",
+          "note": "句中“让某人做某事”用 have sb. do sth. 结构；“稍作修改”对应 make a slight alteration。"
         }
       ]
     }

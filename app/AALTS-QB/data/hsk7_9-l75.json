@@ -24,12 +24,12 @@
           "type": "match",
           "q": "描述中餐的特点",
           "options": [
-            "注重食材的鲜美和调味的多样性",
-            "更注重食材的原味和烹饪的技巧",
+            "适合一个人慢慢品尝",
             "适合快速用餐",
-            "适合一个人慢慢品尝"
+            "注重食材的鲜美和调味的多样性",
+            "更注重食材的原味和烹饪的技巧"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "中餐的特点是注重食材的鲜美和调味的多样性，比如炒菜、炖汤。",
           "score": 1
         },
@@ -38,11 +38,11 @@
           "q": "描述西餐的特点",
           "options": [
             "注重食材的鲜美和调味的多样性",
+            "适合一个人慢慢品尝",
             "更注重食材的原味和烹饪的技巧",
-            "适合快速用餐",
-            "适合一个人慢慢品尝"
+            "适合快速用餐"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "西餐的特点是更注重食材的原味和烹饪的技巧，比如烤肉、意面。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "描述中餐适合的用餐场景",
           "options": [
-            "适合快速用餐",
-            "适合一个人慢慢品尝",
             "适合多人聚餐",
+            "适合一个人慢慢品尝",
+            "适合快速用餐",
             "适合商务宴请"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "中餐的点菜方式很灵活，可以一次点很多菜，适合多人聚餐。",
           "score": 1
         },
@@ -65,12 +65,51 @@
           "options": [
             "适合快速用餐",
             "适合一个人慢慢品尝",
-            "适合多人聚餐",
-            "适合商务宴请"
+            "适合商务宴请",
+            "适合多人聚餐"
           ],
           "ans": 1,
           "explain": "西餐的点菜方式更固定，适合一个人慢慢品尝。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What do you see as the biggest difference between Chinese and Western food?",
+        "W: Chinese food focuses more on the freshness of ingredients and varied seasonings, such as stir-frying and stewing, while Western food focuses on the original taste of ingredients and cooking techniques, such as grilled meat and pasta.",
+        "M: Do you think Chinese food suits quick meals better?",
+        "W: Sure, Chinese ordering is flexible; you can order many dishes at once for a group, whereas Western ordering is more fixed and suits one person savoring slowly.",
+        "M: Hmm, I see. Which food culture do you think has more development potential?",
+        "W: Both have their strengths, but Chinese ingredients and cooking methods may have more room for innovation, because the range of Chinese ingredients is very rich, allowing more new dishes to be developed."
+      ],
+      "vocab": [
+        {
+          "term": "食材",
+          "pos": "名词",
+          "meaning": "用于烹饪的原料，如蔬菜、肉、鱼等。",
+          "note": "食材种类；食材新鲜。",
+          "example": "中餐更注重食材的鲜美。"
+        },
+        {
+          "term": "原味",
+          "pos": "名词",
+          "meaning": "食物未经调味的本真味道。",
+          "note": "食材的原味；保持原味。",
+          "example": "西餐更注重食材的原味。"
+        },
+        {
+          "term": "创新空间",
+          "pos": "名词",
+          "meaning": "可供推陈出新的余地。",
+          "note": "更有创新空间；菜品创新空间。",
+          "example": "中餐的食材和烹饪方式可能更有创新空间。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得两者各有优势，但中餐的食材和烹饪方式可能更有创新空间",
+          "structure": "比较：两者各有优势，中餐更有创新空间。",
+          "translation": "Both have their strengths, but Chinese ingredients and cooking methods may have more room for innovation.",
+          "note": "创新空间=room for innovation。"
         }
       ]
     }

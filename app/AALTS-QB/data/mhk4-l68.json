@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士建议男士早餐吃什么？",
           "options": [
+            "水果沙拉",
             "牛奶和鸡蛋",
             "燕麦粥",
-            "水果沙拉",
             "蒸鱼"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，女士建议男士早餐吃燕麦粥。",
           "score": 1
         },
@@ -38,11 +38,11 @@
           "q": "男士询问女士晚上都吃些什么？",
           "options": [
             "牛奶和苹果",
-            "蔬菜和鸡肉",
             "豆腐和青菜",
+            "蔬菜和鸡肉",
             "全麦面包"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话内容，男士询问女士晚上吃的是豆腐和青菜。",
           "score": 1
         },
@@ -50,9 +50,9 @@
           "type": "match",
           "q": "专家建议午餐应该多吃什么？",
           "options": [
-            "全麦面包",
-            "蔬菜和蛋白质",
             "水果沙拉",
+            "蔬菜和蛋白质",
+            "全麦面包",
             "蒸鱼"
           ],
           "ans": 1,
@@ -63,14 +63,56 @@
           "type": "match",
           "q": "短文中提到每天应该喝多少水？",
           "options": [
-            "四杯水",
-            "六杯水",
             "八杯水",
-            "十杯水"
+            "十杯水",
+            "六杯水",
+            "四杯水"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据短文内容，专家建议每天至少喝八杯水。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Are you losing weight lately?",
+        "W: Yes, I'm trying a healthy diet. You?",
+        "M: I thought of it but don't know where to start. Any advice?",
+        "W: More vegetables and fruit, less greasy food. Oatmeal for breakfast, salad at lunch, steamed fish for dinner.",
+        "M: Sounds good, I'll try. How do you usually eat?",
+        "W: A glass of milk and an apple in the morning; vegetables and chicken at noon; tofu and greens at night. This feels healthy.",
+        "M: Understood, thanks for the advice!",
+        "短文：",
+        "Modern people stress healthy diet, but choosing a suitable menu is hard. Experts suggest whole-grain bread, eggs, milk for breakfast to fuel up. Lunch should have vegetables and protein like chicken, fish, or tofu, avoiding greasy food. Dinner should be light, more vegetables and fruit, less staple. Also drink enough water, at least eight cups daily. In short, healthy diet means balanced pairing, natural food, less processed food."
+      ],
+      "vocab": [
+        {
+          "term": "减肥",
+          "pos": "动词",
+          "meaning": "减重瘦身。",
+          "note": "减肥。",
+          "example": "你最近在减肥吗。"
+        },
+        {
+          "term": "油腻",
+          "pos": "形容词",
+          "meaning": "油脂多。",
+          "note": "油腻食物。",
+          "example": "少吃油腻食物。"
+        },
+        {
+          "term": "蛋白质",
+          "pos": "名词",
+          "meaning": "营养蛋白。",
+          "note": "蛋白质。",
+          "example": "多吃蔬菜和蛋白质。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我建议你多吃蔬菜水果，少吃油腻食物。",
+          "structure": "建议：多蔬果、少油腻。",
+          "translation": "More vegetables and fruit, less greasy food.",
+          "note": "蛋白质=protein。"
         }
       ]
     }

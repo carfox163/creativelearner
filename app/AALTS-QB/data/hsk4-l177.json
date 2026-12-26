@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "小丽在网上购物时担心什么？",
           "options": [
-            "A. 物品质量问题",
             "B. 网站不安全",
-            "C. 物流太慢",
-            "D. 价格太贵"
+            "A. 物品质量问题",
+            "D. 价格太贵",
+            "C. 物流太慢"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "小丽担心网站不安全，可能会被盗刷信用卡。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "小丽决定以后使用什么支付方式？",
           "options": [
-            "A. 银行卡支付",
-            "B. 支付宝或微信支付",
             "C. 现金支付",
-            "D. 信用卡支付"
+            "D. 信用卡支付",
+            "A. 银行卡支付",
+            "B. 支付宝或微信支付"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "小丽决定使用支付宝或微信支付，因为它们比较安全。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "小丽需要注意什么？",
           "options": [
             "A. 多购物",
-            "B. 不点击陌生链接",
-            "C. 多购物",
-            "D. 多聊天"
+            "C. 随意填写个人信息",
+            "D. 多聊天",
+            "B. 不点击陌生链接"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "小丽需要注意不要随便点击陌生的链接，可能会被盗号。",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "ldialog",
           "q": "小丽对小明的态度是什么？",
           "options": [
-            "A. 不喜欢",
             "B. 一般",
-            "C. 朋友",
-            "D. 同事"
+            "A. 不喜欢",
+            "D. 同事",
+            "C. 朋友"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "小丽对小明的态度是朋友，因为他们在交流。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hey, Xiao Li, have you bought anything online lately?",
+        "W: Yeah, last weekend I bought a piece of clothing online; delivery was fast, but I was a bit worried when paying.",
+        "M: Worried about what?",
+        "W: I worried the website isn't secure, and my credit card might be fraudulently charged.",
+        "M: Then you can try Alipay or WeChat Pay; they're relatively secure.",
+        "W: Right, I hadn't thought of that. I'll use these for payment from now on.",
+        "M: Also be careful not to click random unknown links; your account might be stolen.",
+        "W: OK, I'll be careful. Thanks for the reminder.",
+        "M: No problem, learn and progress together.",
+        "W: Thank you, friend."
+      ],
+      "vocab": [
+        {
+          "term": "网上",
+          "pos": "名词短语",
+          "meaning": "互联网上",
+          "note": "也称线上",
+          "example": "在网上买东西。"
+        },
+        {
+          "term": "支付",
+          "pos": "动词",
+          "meaning": "付款给付货款",
+          "note": "也称付款",
+          "example": "付款的时候。"
+        },
+        {
+          "term": "链接",
+          "pos": "名词",
+          "meaning": "网络跳转地址",
+          "note": "也称链接",
+          "example": "陌生的链接。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "嗯，我上周末在网上买了一件衣服，速度很快，但是付款的时候有点担心。",
+          "structure": "转折句：先说上周末网购一件衣服、速度快，后句“但是”转折说付款时有点担心。",
+          "translation": "Yeah, last weekend I bought a piece of clothing online; delivery was fast, but I was a bit worried when paying.",
+          "note": "“网上”即线上；“担心”即忧虑。"
         }
       ]
     }

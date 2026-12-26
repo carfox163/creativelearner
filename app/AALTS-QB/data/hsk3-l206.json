@@ -26,11 +26,11 @@
           "q": "这位男士想租什么样的房子？",
           "options": [
             "A. 两室一厅",
-            "B. 一室一厅",
             "C. 三室两厅",
+            "B. 一室一厅",
             "D. 单间"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男士明确表示自己一个人住，所以想租一室一厅的房子。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "房子的月租金是多少？",
           "options": [
+            "C. 2500元",
             "A. 2000元",
             "B. 1800元",
-            "C. 2500元",
             "D. 1500元"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女士提到房子的月租金是1800元，符合男士的预算要求。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "房子在几楼？",
           "options": [
-            "A. 一楼",
-            "B. 三楼",
             "C. 五楼",
-            "D. 十楼"
+            "A. 一楼",
+            "D. 十楼",
+            "B. 三楼"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "女士提到这套房子是五楼，没有电梯。",
           "score": 1
         },
@@ -65,13 +65,56 @@
           "q": "男士打算什么时候看房？",
           "options": [
             "A. 上午",
+            "D. 明天晚上",
             "B. 下午三点",
-            "C. 傍晚",
-            "D. 明天晚上"
+            "C. 傍晚"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男士和女士约定明天下午三点看房。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, excuse me, do you have a suitable house for rent here?",
+        "W: Yes, what kind of house would you like? One-bedroom or two-bedroom?",
+        "M: I live alone, so a one-bedroom is fine; budget under 2000 yuan.",
+        "W: OK, let me check. We have a one-bedroom; monthly rent 1800 yuan, in the city center, convenient transport.",
+        "M: Sounds good; can you introduce it in detail?",
+        "W: This flat is 50 square meters, faces south, fully furnished with appliances, ready to move in. But there's no elevator, it's the fifth floor.",
+        "M: No problem, can I view it tomorrow?",
+        "W: Of course, when is convenient for you?",
+        "M: How about 3 PM?",
+        "W: OK, I'll wait for you."
+      ],
+      "vocab": [
+        {
+          "term": "一室一厅",
+          "pos": "n.",
+          "meaning": "一间卧室加一间客厅的户型。",
+          "note": "户型名。",
+          "example": "我一个人住，所以一室一厅就行。"
+        },
+        {
+          "term": "月租金",
+          "pos": "n.",
+          "meaning": "每月的租房费用。",
+          "note": "每月租金。",
+          "example": "月租金是1800元。"
+        },
+        {
+          "term": "家具家电",
+          "pos": "n.",
+          "meaning": "家具和家用电器。",
+          "note": "屋内用品。",
+          "example": "家具家电齐全，拎包入住。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这套房有50平方米，朝南，家具家电齐全，拎包入住。但是没有电梯，是五楼。",
+          "structure": "这套房 为主语，有50平方米、朝南、家具家电齐全、拎包入住 为并列谓语；但是没有电梯、是五楼 为补充。",
+          "translation": "This flat is 50 square meters, faces south, fully furnished with appliances, ready to move in. But there's no elevator, it's the fifth floor.",
+          "note": "monthly rent 指月租；furnished 指家具齐全。"
         }
       ]
     }

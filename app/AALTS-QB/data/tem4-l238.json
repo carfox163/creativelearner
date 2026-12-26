@@ -25,12 +25,12 @@
           "type": "single",
           "q": "What is the main problem with the customer's smartphone?",
           "options": [
-            "The battery is dead",
-            "The screen is cracked",
+            "The phone is stolen",
             "The phone is lost",
-            "The phone is stolen"
+            "The screen is cracked",
+            "The battery is dead"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据原文，维修人员检查后确定电池损坏且屏幕破裂，因此屏幕破裂是主要问题。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "single",
           "q": "How long will it take to repair the smartphone?",
           "options": [
-            "One hour",
             "Two hours",
+            "Four hours",
             "Three hours",
-            "Four hours"
+            "One hour"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "原文中维修人员提到修理需要大约两小时。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "single",
           "q": "How much does the repair cost in total?",
           "options": [
-            "$30",
-            "$50",
             "$80",
+            "$50",
+            "$30",
             "$100"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "原文明确指出电池$30，屏幕$50，总计$80。",
           "score": 1
         },
@@ -65,13 +65,58 @@
           "q": "What will the customer do after the repair?",
           "options": [
             "Buy a new phone",
-            "Repair the phone at home",
             "Pick up the phone in two hours",
+            "Repair the phone at home",
             "Leave the phone for collection"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "原文中顾客询问是否可以在两小时后取回手机，维修人员确认可以。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: 嗨，需要帮忙吗？",
+        "W: 是的，我的智能手机有点问题，它开不了机了。",
+        "M: 好，我们来看看。请把手机给我。",
+        "W: 给。我摔过几次，但一直都好好的，直到昨天。",
+        "M: 好，我需要检查电池和屏幕。请稍等。",
+        "M: 电池损坏了，屏幕也裂了，两处都需要更换。维修大约需要两个小时。",
+        "W: 要花多少钱？",
+        "M: 电池 30 美元，屏幕 50 美元，总共 80 美元。您同意维修吗？",
+        "W: 好的，修吧。两个小时后来取可以吗？",
+        "M: 当然可以。这是您的收据。有任何问题，欢迎来电。",
+        "短文：",
+        "一位顾客因手机无法开机来到手机维修店。维修技师检查设备后，确认电池损坏、屏幕碎裂。维修约需两小时，总费用 80 美元。顾客同意维修并询问取机时间，技师确认两小时后可取回。"
+      ],
+      "vocab": [
+        {
+          "term": "technician",
+          "pos": "名词",
+          "meaning": "技师，技术员",
+          "note": "维修设备的专业人员",
+          "example": "The technician examines the phone carefully."
+        },
+        {
+          "term": "cracked",
+          "pos": "形容词",
+          "meaning": "碎裂的，开裂的",
+          "note": "表面出现裂纹",
+          "example": "The phone screen is cracked."
+        },
+        {
+          "term": "receipt",
+          "pos": "名词",
+          "meaning": "收据",
+          "note": "付费后取得的凭证",
+          "example": "Keep the receipt after payment."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The battery is damaged, and the screen is cracked. Both need replacement.",
+          "structure": "并列复合句，and 连接两个主系表分句；后一句 Both 指代两处部件。",
+          "translation": "电池损坏了，屏幕也裂了，两处都需要更换。",
+          "note": "damaged 与 cracked 均表示状态，Both 作主语指代前文两者。"
         }
       ]
     }

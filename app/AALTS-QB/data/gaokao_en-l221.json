@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Which part of the electricity bill is fixed every month?",
           "options": [
-            "base charge",
-            "usage charge",
             "surcharge",
+            "usage charge",
+            "base charge",
             "tax"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "基础费用是每月固定的部分。",
           "score": 1
         },
@@ -37,40 +37,94 @@
           "type": "match",
           "q": "What can customers do to reduce their water bill?",
           "options": [
+            "stop by the office",
             "sign up for water conservation",
             "use more outdoor watering",
-            "pay by mobile app",
-            "stop by the office"
+            "pay by mobile app"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "客户可以注册节水计划来减少水费。",
           "score": 1
         },
         {
           "type": "match",
-          "q": "How can customers pay their gas bill?",
+          "q": "Which payment method does the caller say she will check out?",
           "options": [
-            "send a check by mail",
             "use online payment",
             "pay at partner stores",
-            "all of the above"
+            "use the mobile app",
+            "send a check by mail"
           ],
-          "ans": 3,
-          "explain": "客户可以通过多种方式支付燃气费，包括在线支付、在合作商店支付等。",
+          "ans": 0,
+          "explain": "对话中顾客说 \"I'll check out the online payment option\"，即选择在线支付。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the surcharge on the electricity bill?",
           "options": [
-            "a fixed amount",
-            "a charge based on usage",
+            "a tax",
             "a discount for conservation",
-            "a tax"
+            "a fixed amount",
+            "a charge based on usage"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "电费中的附加费是为超出平均使用量的情况收取的。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你好，我打电力公司客服电话。本月账单似乎有点高。",
+        "女：您好，有什么可以帮您？",
+        "男：我想弄明白账单各项费用的明细，能解释一下这些条款吗？",
+        "女：当然。第一部分是基础费用，是仅因使用服务每月固定缴纳的金额。然后是用量费用，取决于您消耗多少电。最后，若用量超过本地区平均水平，还会有附加费。",
+        "男：明白了。基础费用固定，用量费用浮动，超过平均用量就收附加费。",
+        "女：没错。还有其他问题吗？",
+        "男：没有了，谢谢。",
+        "男：你好，我咨询水费账单。费用可能有误。",
+        "女：您好，自来水公司客服，请问有什么需要？",
+        "男：我核对账单时发现户外浇地的费用高得反常，有没有办法降低？",
+        "女：有的，我们为节约用水的客户设有专项活动。报名后户外浇水费可享折扣，另外还提供节水建议。",
+        "男：听起来不错。怎么报名？",
+        "女：可在线注册，也可到我们办事处登记，只需几分钟。",
+        "男：好的，我这就办。谢谢。",
+        "男：我打燃气公司电话，想咨询不同的缴费方式。",
+        "女：欢迎致电燃气公司，今天有什么可以帮您？",
+        "男：除了寄支票，还有没有方便的缴费方式？",
+        "女：有的，我们提供多种缴费方式。可通过网站在线支付、使用手机应用，或到合作门店缴费。所有方式都安全便捷。",
+        "男：那就好。我去看看在线支付。",
+        "女：好的！如有问题或需要进一步协助，欢迎再致电。",
+        "男：谢谢。"
+      ],
+      "vocab": [
+        {
+          "term": "breakdown",
+          "pos": "n.",
+          "meaning": "明细；分项拆解",
+          "note": "可数，动词 break down。",
+          "example": "The breakdown of the charges.（费用明细。）"
+        },
+        {
+          "term": "surcharge",
+          "pos": "n.",
+          "meaning": "附加费；额外收费",
+          "note": "可数。",
+          "example": "There's a surcharge over the average.（超平均用量收附加费。）"
+        },
+        {
+          "term": "conservation",
+          "pos": "n.",
+          "meaning": "节约；保护",
+          "note": "动词 conserve。",
+          "example": "Customers who practice water conservation.（节约用水的客户。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The first part is the base charge, which is a fixed amount you pay every month just for having the service.",
+          "structure": "主干 part is charge；which 非限定定语从句；you pay 省略关系词的定语从句；for having 原因状语。",
+          "translation": "第一部分是基础费用，是仅因使用服务每月固定缴纳的金额。",
+          "note": "breakdown 明细；surcharge 附加费。"
         }
       ]
     }

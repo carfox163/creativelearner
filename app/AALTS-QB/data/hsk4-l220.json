@@ -24,10 +24,10 @@
           "type": "match",
           "q": "他们决定周末一起做什么？",
           "options": [
-            "去图书馆看书",
+            "去超市购物",
             "去电影院看电影",
             "去公园散步",
-            "去超市购物"
+            "去图书馆看书"
           ],
           "ans": 1,
           "explain": "根据对话内容，他们决定周末一起去看电影。",
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "他们约定下午几点在哪里见面？",
           "options": [
-            "上午十点在家见面",
-            "下午两点在电影院门口见面",
+            "中午十二点在图书馆见面",
             "晚上七点在公园见面",
-            "中午十二点在图书馆见面"
+            "下午两点在电影院门口见面",
+            "上午十点在家见面"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，他们约定下午两点在电影院门口见面。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "W准备带什么礼物参加聚会？",
           "options": [
-            "一瓶红酒",
-            "一些水果或一本书",
             "一束鲜花",
-            "一盒巧克力"
+            "一盒巧克力",
+            "一瓶红酒",
+            "一些水果或一本书"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，W可能带一些水果或一本书参加聚会。",
           "score": 1
         },
@@ -64,13 +64,59 @@
           "q": "M准备带什么礼物参加聚会？",
           "options": [
             "一些水果或一本书",
-            "一瓶红酒",
+            "一盒巧克力",
             "一束鲜花",
-            "一盒巧克力"
+            "一瓶红酒"
           ],
           "ans": 0,
           "explain": "根据对话内容，M准备带一瓶红酒参加聚会。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you have any plans for the weekend?",
+        "W: I plan to read in the library, what about you?",
+        "M: I want to see a movie; we can go together.",
+        "W: Sure, what time does it start?",
+        "M: How about two p.m.?",
+        "W: Okay, then let's meet at the cinema entrance at two p.m.",
+        "M: Hmm, that's settled.",
+        "M: What gift will you bring to the next gathering?",
+        "W: I don't know yet, what about you?",
+        "M: I plan to bring a bottle of red wine, what about you?",
+        "W: I might bring some fruit, or a book.",
+        "M: Okay, looking forward to your gift.",
+        "W: I'll be looking forward to it too."
+      ],
+      "vocab": [
+        {
+          "term": "电影院门口",
+          "pos": "名词/动词",
+          "meaning": "影院的入口处",
+          "note": "碰面约定",
+          "example": "那我们下午两点在电影院门口见"
+        },
+        {
+          "term": "红酒",
+          "pos": "名词",
+          "meaning": "葡萄酒",
+          "note": "也称葡萄酒",
+          "example": "一瓶红酒。"
+        },
+        {
+          "term": "期待",
+          "pos": "动词",
+          "meaning": "盼望",
+          "note": "也称盼望",
+          "example": "期待你的礼物。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，那我们下午两点在电影院门口见。",
+          "structure": "约定句：先写好的，再接下午两点电影院门口见面。",
+          "translation": "Okay, then let's meet at the cinema entrance at two p.m.",
+          "note": "“门口”即入口。"
         }
       ]
     }

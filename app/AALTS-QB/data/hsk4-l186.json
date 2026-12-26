@@ -23,14 +23,49 @@
           "type": "sdialog",
           "q": "请问去图书馆怎么走？",
           "options": [
+            "右转，走两个路口",
             "一直走，右转，走两个路口",
-            "一直走，左转，走两个路口",
             "一直走，左转，走一个路口",
-            "右转，走两个路口"
+            "一直走，左转，走两个路口"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话，正确答案是‘一直走，左转，再走两个路口’。选项A和D是干扰项，因为方向和路口数量错误。选项C是干扰项，因为路口数量错误。",
+          "ans": 3,
+          "explain": "根据对话，正确答案是‘一直走，左转，再走两个路口’。选项B和A是干扰项，因为方向和路口数量错误。选项C是干扰项，因为路口数量错误。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, could you tell me how to get to the library?",
+        "W: You can go straight from here, then turn left, and go two more intersections and you'll see the library."
+      ],
+      "vocab": [
+        {
+          "term": "图书馆",
+          "pos": "名词",
+          "meaning": "收藏图书供借阅阅读的场所",
+          "note": "也称图书室",
+          "example": "请问去图书馆怎么走？"
+        },
+        {
+          "term": "路口",
+          "pos": "名词",
+          "meaning": "两条道路相交的地方",
+          "note": "也称交叉口",
+          "example": "再走两个路口就能看到图书馆了。"
+        },
+        {
+          "term": "左转",
+          "pos": "动词短语",
+          "meaning": "向左侧转弯",
+          "note": "与右转相对",
+          "example": "然后左转，再走两个路口。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你可以从这里一直走，然后左转，再走两个路口就能看到图书馆了。",
+          "structure": "承接路线句：“然后”“再”连接“一直走”“左转”“走两个路口”三个动作，末句给出到达标志。",
+          "translation": "You can go straight from here, then turn left, and go two more intersections and you'll see the library.",
+          "note": "“一直走”指沿同一方向直行；“路口”即交叉口。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "这件衣服多少钱？",
           "options": [
-            "200元",
-            "160元",
             "80元",
-            "120元"
+            "120元",
+            "200元",
+            "160元"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话，正确答案是‘160元’。选项B是正确答案，因为衣服打八折后的价格是160元。选项A是原价，选项C和D是干扰项，因为价格计算错误。",
+          "ans": 3,
+          "explain": "根据对话，正确答案是‘160元’。选项D是正确答案，因为衣服打八折后的价格是160元。选项C是原价，选项A和B是干扰项，因为价格计算错误。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how much is this piece of clothing?",
+        "W: This piece is on sale. The original price is 200 yuan, now it's 20% off, so it's 160 yuan."
+      ],
+      "vocab": [
+        {
+          "term": "打折",
+          "pos": "动词短语",
+          "meaning": "商品按优惠价出售",
+          "note": "也称减价",
+          "example": "这件衣服是打折的。"
+        },
+        {
+          "term": "原价",
+          "pos": "名词",
+          "meaning": "优惠前的原定价格",
+          "note": "与折扣价相对",
+          "example": "原价200元。"
+        },
+        {
+          "term": "八折",
+          "pos": "名词",
+          "meaning": "按原价的 80% 计价",
+          "note": "即减价 20%",
+          "example": "现在打八折，所以是160元。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "这件衣服是打折的，原价200元，现在打八折，所以是160元。",
+          "structure": "因果承接句：先说明打折，再给原价与折扣，末句“所以”推出折后价。",
+          "translation": "This piece is on sale. The original price is 200 yuan, now it's 20% off, so it's 160 yuan.",
+          "note": "“八折”即原价的 80%；“打折”指优惠出售。"
         }
       ]
     },
@@ -67,14 +137,49 @@
           "type": "sdialog",
           "q": "他们约定什么时间去看电影？",
           "options": [
-            "下午七点",
-            "晚上七点",
             "下午两点",
-            "晚上两点"
+            "下午七点",
+            "晚上两点",
+            "晚上七点"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话，正确答案是‘晚上七点’。选项A和D是干扰项，因为时间和时间段错误。选项C是干扰项，因为时间点错误。",
+          "ans": 3,
+          "explain": "根据对话，正确答案是‘晚上七点’。选项B和C是干扰项，因为时间和时间段错误。选项A是干扰项，因为时间点错误。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Are you free tomorrow? I'd like to invite you to see a movie together.",
+        "W: I have classes in the afternoon tomorrow, but the evening works. Let's meet at the cinema at seven in the evening."
+      ],
+      "vocab": [
+        {
+          "term": "有空",
+          "pos": "动词短语",
+          "meaning": "有空闲时间",
+          "note": "与忙碌相对",
+          "example": "你明天有空吗？"
+        },
+        {
+          "term": "约",
+          "pos": "动词",
+          "meaning": "约定见面、邀请",
+          "note": "常指约会",
+          "example": "我想约你一起去看电影。"
+        },
+        {
+          "term": "电影院",
+          "pos": "名词",
+          "meaning": "放映电影的场所",
+          "note": "也称影院",
+          "example": "我们晚上七点在电影院见。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "明天我下午有课，晚上可以，我们晚上七点在电影院见。",
+          "structure": "转折约定句：前句“下午有课”说明不便，后句“晚上可以”给出可行时间，末句约定碰面地点。",
+          "translation": "I have classes in the afternoon tomorrow, but the evening works. Let's meet at the cinema at seven in the evening.",
+          "note": "“可以”在此指时间方便；“约”即约定。"
         }
       ]
     }

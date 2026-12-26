@@ -23,10 +23,10 @@
           "type": "ldialog",
           "q": "市民为什么来找营养专家李博士咨询？",
           "options": [
-            "A. 想减肥",
-            "B. 感觉精力不足且体重增加",
             "C. 工作压力大",
-            "D. 想学做菜"
+            "B. 感觉精力不足且体重增加",
+            "D. 想学做菜",
+            "A. 想减肥"
           ],
           "ans": 1,
           "explain": "市民因为感觉精力不足且体重增加，所以来找营养专家李博士咨询健康饮食。",
@@ -37,11 +37,11 @@
           "q": "营养专家李博士建议市民如何改善饮食？",
           "options": [
             "A. 多吃零食",
-            "B. 尽量自己做饭，多吃蔬菜水果，少吃油腻食物",
             "C. 经常吃外卖",
+            "B. 尽量自己做饭，多吃蔬菜水果，少吃油腻食物",
             "D. 晚上多吃高热量食物"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "营养专家李博士建议市民尽量自己做饭，多吃蔬菜水果，少吃油腻食物。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "根据对话，市民的哪些生活习惯需要改善？",
           "options": [
-            "A. 早餐吃得很健康",
-            "B. 经常运动",
             "C. 经常吃外卖和熬夜",
-            "D. 每天喝足够的水"
+            "D. 每天喝足够的水",
+            "A. 早餐吃得很健康",
+            "B. 经常运动"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话，市民经常吃外卖和熬夜，这些生活习惯需要改善。",
           "score": 1
         },
@@ -63,13 +63,55 @@
           "q": "营养专家李博士建议市民早餐吃什么？",
           "options": [
             "A. 水果和牛奶",
+            "D. 饼干和咖啡",
             "B. 全麦面包、鸡蛋和牛奶",
-            "C. 鸡肉和面包",
-            "D. 饼干和咖啡"
+            "C. 鸡肉和面包"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "营养专家李博士建议市民早餐吃全麦面包、鸡蛋和牛奶。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, I'm Dr. Li, a nutrition expert. How can I help you?",
+        "W: Hello, Dr. Li. Lately I've often felt low on energy and put on quite a bit of weight. I heard you're an expert in this area, so I came to consult you.",
+        "M: No problem. Have there been any changes in your diet lately?",
+        "W: Well, work has been busy lately, so I often order takeout, and I often stay up late; I probably don't exercise enough either.",
+        "M: That's indeed a problem. Takeout food is usually high in oil and salt and isn't very healthy. I'd suggest cooking at home as much as possible, eating more vegetables and fruit, and cutting down on greasy food. Also, be sure to get enough sleep and moderate exercise.",
+        "W: OK, I'll keep that in mind. Any specific dietary suggestions?",
+        "M: For breakfast, for example, you can have whole-grain bread, eggs, and milk; lunch and dinner should be balanced, with more coarse grains and protein such as chicken breast, fish, and shrimp. Try to eat little in the evening, especially not two hours before bed.",
+        "W: Understood, thank you, Dr. Li! I'll make proper adjustments.",
+        "M: You're welcome. Healthy eating requires persistence; I wish you a speedy recovery!"
+      ],
+      "vocab": [
+        {
+          "term": "精力不足",
+          "pos": "形容词短语",
+          "meaning": "感到疲倦、缺乏力气",
+          "note": "low on energy / lacking energy",
+          "example": "最近总感觉精力不足。"
+        },
+        {
+          "term": "外卖",
+          "pos": "名词",
+          "meaning": "商家做好后配送上门的餐食",
+          "note": "takeout / takeout food",
+          "example": "经常吃外卖容易高油高盐。"
+        },
+        {
+          "term": "粗粮",
+          "pos": "名词",
+          "meaning": "未精细加工的谷物",
+          "note": "coarse grains",
+          "example": "饮食中要适当多吃粗粮。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "建议您尽量自己做饭，多吃蔬菜水果，少吃油腻食物。",
+          "structure": "建议句，连用三个并列动宾短语给出具体饮食方向。",
+          "translation": "I'd suggest cooking at home as much as possible, eating more vegetables and fruit, and cutting down on greasy food.",
+          "note": "suggest doing sth.；cut down on 表减少摄入。"
         }
       ]
     }

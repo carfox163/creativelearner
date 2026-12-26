@@ -28,7 +28,7 @@
             "错误"
           ],
           "ans": 0,
-          "explain": "中文解析：原文明确提到 'our store has a sale on the Dell XPS 13, and it's $999 right now.'",
+          "explain": "原文明确提到 'our store has a sale on the Dell XPS 13, and it's $999 right now.'",
           "score": 1
         },
         {
@@ -39,7 +39,7 @@
             "错误"
           ],
           "ans": 1,
-          "explain": "中文解析：原文指出 'the HP Spectre does have a longer battery life, up to 15 hours'，与陈述矛盾。",
+          "explain": "原文指出 'the HP Spectre does have a longer battery life, up to 15 hours'，与陈述矛盾。",
           "score": 1
         },
         {
@@ -50,7 +50,7 @@
             "错误"
           ],
           "ans": 1,
-          "explain": "中文解析：原文提到 'the Dell XPS 13 is lighter and more compact'，与陈述矛盾。",
+          "explain": "原文提到 'the Dell XPS 13 is lighter and more compact'，与陈述矛盾。",
           "score": 1
         },
         {
@@ -61,7 +61,7 @@
             "错误"
           ],
           "ans": 0,
-          "explain": "中文解析：原文明确提到 'whereas we charge $50 for shipping.'",
+          "explain": "原文明确提到 'whereas we charge $50 for shipping.'",
           "score": 1
         },
         {
@@ -72,8 +72,47 @@
             "错误"
           ],
           "ans": 1,
-          "explain": "中文解析：原文指出 'The other store has a 30-day return policy'，与陈述矛盾。",
+          "explain": "原文指出 'The other store has a 30-day return policy'，与陈述矛盾。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你好，我在找新笔记本电脑，有推荐吗？",
+        "女：有几个选项。我们店里戴尔 XPS 13 正在促销，现价 999 美元。",
+        "男：不错。我在另一家店看过惠普 Spectre，也是 999 美元，但他们称续航更好。",
+        "女：是吗？我们戴尔 XPS 13 续航最长 12 小时，惠普 Spectre 续航确实更长，可达 15 小时；不过戴尔更轻、更紧凑。",
+        "男：嗯，很难选。如果不满意可以退吗？",
+        "女：可以，我们有 14 天退换政策。另一家店是 30 天退换，还免运费；我们这里收 50 美元运费。"
+      ],
+      "vocab": [
+        {
+          "term": "battery life",
+          "pos": "n.",
+          "meaning": "电池续航；续航时间",
+          "note": "last long 续航久",
+          "example": "The laptop has a long battery life."
+        },
+        {
+          "term": "compact",
+          "pos": "adj.",
+          "meaning": "紧凑的；小巧的",
+          "note": "light and compact 轻便紧凑",
+          "example": "The Dell is lighter and compact."
+        },
+        {
+          "term": "return policy",
+          "pos": "n.",
+          "meaning": "退换政策",
+          "note": "return a product 退货",
+          "example": "Check the return policy first."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Our Dell XPS 13 has a battery life of up to 12 hours, but the HP Spectre does have a longer battery life, up to 15 hours.",
+          "structure": "but 连接并列分句，前句主干 XPS 13 has battery life，后句 does have 表强调，两个 up to 12/15 hours 作补充。",
+          "translation": "戴尔 XPS 13 续航最长 12 小时，惠普 Spectre 续航确实更长，可达 15 小时。",
+          "note": "battery life 指续航；up to 指最长达。"
         }
       ]
     }

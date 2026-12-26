@@ -25,12 +25,12 @@
           "type": "ldialog",
           "q": "这位病人挂哪个科？",
           "options": [
+            "发热门诊",
             "内科",
             "外科",
-            "发热门诊",
             "眼科"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "病人说他头疼还有发烧，医生建议可以去内科或者发热门诊，病人选择了发热门诊。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "病人为什么要挂发热门诊？",
           "options": [
-            "因为发热门诊有医生",
-            "因为发热门诊人少",
             "因为内科人少",
-            "因为挂号容易"
+            "因为发热门诊有医生",
+            "因为挂号容易",
+            "因为发热门诊人少"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "病人听说发热门诊人少点，所以选择了挂发热门诊。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "ldialog",
           "q": "病人去哪里排队？",
           "options": [
-            "一楼",
             "二楼",
             "三楼",
-            "四楼"
+            "四楼",
+            "一楼"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "医生告诉病人发热门诊的号还有，让他去那边排队，发热门诊在二楼。",
           "score": 1
         },
@@ -66,12 +66,53 @@
           "options": [
             "内科",
             "外科",
-            "发热门诊",
-            "都不对"
+            "都不对",
+            "发热门诊"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "医生建议病人可以去内科或者发热门诊，病人选择了发热门诊，所以医生建议的是都不对。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, where can I register?",
+        "W: Registration is on the second floor; please first check in at the front desk.",
+        "M: OK, which department should I register for? I have a bit of a headache and a fever.",
+        "W: For a headache and fever you can go to internal medicine or the fever clinic; which would you like?",
+        "M: I heard the fever clinic has fewer people, so let me register for the fever clinic.",
+        "W: OK, there are still slots for the fever clinic; please go queue over there first.",
+        "M: Thank you!",
+        "W: You're welcome; if you feel unwell, come to see the doctor early."
+      ],
+      "vocab": [
+        {
+          "term": "挂号",
+          "pos": "动词",
+          "meaning": "在医院登记就诊",
+          "note": "也称取号",
+          "example": "哪里可以挂号？"
+        },
+        {
+          "term": "内科",
+          "pos": "名词",
+          "meaning": "诊疗内脏疾病的科室",
+          "note": "也称内科门诊",
+          "example": "去内科或者发热门诊。"
+        },
+        {
+          "term": "发热门诊",
+          "pos": "名词",
+          "meaning": "专门接诊发热患者的门诊",
+          "note": "也称发烧门诊",
+          "example": "挂发热门诊吧。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我听说发热门诊人少点，那就挂发热门诊吧。",
+          "structure": "决定句：先说明听说发热门诊人少，再决定挂发热门诊。",
+          "translation": "I heard the fever clinic has fewer people, so let me register for the fever clinic.",
+          "note": "“听说”即听别人说。"
         }
       ]
     }

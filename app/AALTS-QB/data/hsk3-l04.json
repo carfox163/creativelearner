@@ -25,9 +25,9 @@
           "q": "顾客点了什么菜？",
           "options": [
             "宫保鸡丁",
+            "清蒸鱼",
             "鱼香肉丝",
-            "红烧肉",
-            "清蒸鱼"
+            "红烧肉"
           ],
           "ans": 0,
           "explain": "顾客告诉服务员他喜欢吃辣的，所以点了宫保鸡丁。",
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "顾客点了什么饮料？",
           "options": [
-            "绿茶",
             "可乐",
             "果汁",
-            "牛奶"
+            "牛奶",
+            "绿茶"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "顾客说他喝绿茶，所以点了绿茶。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "菜和饮料一共多少钱？",
           "options": [
-            "25元",
-            "35元",
             "45元",
-            "55元"
+            "25元",
+            "55元",
+            "35元"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "服务员说宫保鸡丁和绿茶一共45元。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "服务员是否拿菜单给顾客？",
           "options": [
-            "是的",
             "没有",
+            "是的",
             "不太确定",
             "服务员没说"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "顾客说不用拿菜单，所以服务员没有拿菜单。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, excuse me, what dishes do you recommend?",
+        "W: We have signature dishes such as kung pao chicken and shredded pork with fish flavor; do you like spicy food?",
+        "M: Yes, I like spicy food, so give me a portion of kung pao chicken.",
+        "W: OK, and what drink would you like? We have green tea and cola.",
+        "M: I'll have green tea, thanks.",
+        "W: OK, kung pao chicken and green tea, 45 yuan in total. Shall I bring you the menu?",
+        "M: No need, I know what I want.",
+        "W: OK, please enjoy your meal."
+      ],
+      "vocab": [
+        {
+          "term": "招牌菜",
+          "pos": "n.",
+          "meaning": "店里最拿手、代表本店特色的菜。",
+          "note": "招牌指代表特色。",
+          "example": "我们店里有招牌菜。"
+        },
+        {
+          "term": "宫保鸡丁",
+          "pos": "n.",
+          "meaning": "辣炒鸡丁的名菜。",
+          "note": "川菜代表之一。",
+          "example": "给我来一份宫保鸡丁。"
+        },
+        {
+          "term": "辣",
+          "pos": "adj.",
+          "meaning": "味道刺激、有辣椒味。",
+          "note": "反义为清淡。",
+          "example": "你喜欢吃辣的吗？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我们店里有招牌菜，比如宫保鸡丁和鱼香肉丝，你喜欢吃辣的吗？",
+          "structure": "我们店里 为地点，有 为谓语，招牌菜 为宾语，比如宫保鸡丁和鱼香肉丝 为举例；你 为主语，喜欢吃辣的吗 为谓语。",
+          "translation": "We have signature dishes such as kung pao chicken and shredded pork with fish flavor; do you like spicy food?",
+          "note": "signature dish 指招牌菜；spicy 指辣。"
         }
       ]
     }

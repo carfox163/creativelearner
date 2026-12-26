@@ -24,11 +24,11 @@
           "q": "他们计划去哪里旅行？",
           "options": [
             "A. 海边",
-            "B. 哈尔滨冰雪大世界",
             "C. 长白山",
+            "B. 哈尔滨冰雪大世界",
             "D. 西藏"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到女士想去海边，但男士建议去哈尔滨玩雪，最后决定去哈尔滨。",
           "score": 1
         },
@@ -36,10 +36,10 @@
           "type": "ldialog",
           "q": "他们计划什么时候出发？",
           "options": [
-            "A. 下周一",
-            "B. 下周五",
             "C. 下个月初",
-            "D. 下个月底"
+            "B. 下周五",
+            "D. 下个月底",
+            "A. 下周一"
           ],
           "ans": 1,
           "explain": "对话中提到下周五出发。",
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "他们为什么选择哈尔滨？",
           "options": [
-            "A. 因为费用低",
-            "B. 因为可以拍照片",
+            "D. 因为离得近",
             "C. 因为天气冷",
-            "D. 因为离得近"
+            "A. 因为费用低",
+            "B. 因为可以拍照片"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到去哈尔滨可以拍很多照片，纪念一下。",
           "score": 1
         },
@@ -62,14 +62,56 @@
           "type": "ldialog",
           "q": "他们计划放几天假？",
           "options": [
-            "A. 四天",
-            "B. 五天",
             "C. 七天",
-            "D. 八天"
+            "B. 五天",
+            "D. 八天",
+            "A. 四天"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "对话中提到放七天假。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Where shall we go next month?",
+        "W: I want the seaside; it's been ages.",
+        "M: Seaside is nice for swimming and sunbathing, but it's turned cold; better for snow.",
+        "W: Snow? Then let's go to Harbin; I hear the snow there is especially heavy.",
+        "M: Good idea; I want to ski too, but will it be pricey?",
+        "W: A bit pricier, but we can take many photos as souvenirs.",
+        "M: OK, Harbin then; when shall we leave?",
+        "W: Next Friday, so we can have seven days off.",
+        "M: Fine, I'll book tickets tomorrow."
+      ],
+      "vocab": [
+        {
+          "term": "晒太阳",
+          "pos": "动词",
+          "meaning": "日光浴。",
+          "note": "游泳晒太阳。",
+          "example": "可以游泳、晒太阳。"
+        },
+        {
+          "term": "滑雪",
+          "pos": "动词",
+          "meaning": "雪上滑行运动。",
+          "note": "想去滑雪。",
+          "example": "我也想去滑雪。"
+        },
+        {
+          "term": "纪念",
+          "pos": "名词",
+          "meaning": "留作纪念。",
+          "note": "拍照片纪念。",
+          "example": "拍很多照片，纪念一下。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "费用是高一点，但是可以拍很多照片，纪念一下。",
+          "structure": "权衡：略贵，但拍照留念。",
+          "translation": "A bit pricier, but photos make souvenirs.",
+          "note": "滑雪=ski。"
         }
       ]
     }

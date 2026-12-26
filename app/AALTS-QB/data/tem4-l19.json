@@ -22,56 +22,94 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What kind of diet is the man following?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "The man is eating mostly vegetables, fruits, and lean proteins, avoiding processed foods.",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What exercise has the man started doing?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Mostly fast food and sugary drinks",
+            "Mostly vegetables, fruits, and lean proteins, with no processed foods",
+            "Only fruit and milk",
+            "A high-fat meat diet"
           ],
           "ans": 1,
-          "explain": "The man has started jogging every morning.",
-          "score": 1
+          "explain": "The man is eating mostly vegetables, fruits, and lean proteins, avoiding processed foods.",
+          "type": "ldialog",
+          "q": "What does the man mostly eat?"
         },
         {
-          "type": "ldialog",
-          "q": "What is the man's main reason for jogging?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Jogging every morning",
+            "Dancing on weekends",
+            "Swimming every evening",
+            "Weightlifting three times a week"
           ],
-          "ans": 2,
-          "explain": "The man jogs to boost his metabolism.",
-          "score": 1
+          "ans": 0,
+          "explain": "The man has started jogging every morning.",
+          "type": "ldialog",
+          "q": "What exercise has the man started?"
         },
         {
-          "type": "ldialog",
-          "q": "What has the man noticed about his health since starting the new plan?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "To boost his metabolism",
+            "To impress his colleagues",
+            "To prepare for a marathon",
+            "To reduce body weight only for looks"
+          ],
+          "ans": 0,
+          "explain": "The man jogs to boost his metabolism.",
+          "type": "ldialog",
+          "q": "Why does the man jog?"
+        },
+        {
+          "options": [
+            "His appetite disappeared completely",
+            "He gained extra weight",
+            "His energy dropped and he felt sleepy all day",
+            "Better sleep, improved blood pressure, and increased focus at work"
           ],
           "ans": 3,
           "explain": "The man has noticed better sleep, improved blood pressure, and increased focus at work.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What improvements has the man noticed?"
+        }
+      ],
+      "translation": [
+        "男：嗨，注意到你最近多有活力吗？我在按新饮食和锻炼计划。",
+        "女：真的？什么饮食？",
+        "男：主要吃蔬菜、水果、瘦肉蛋白，完全不吃加工食品，还开始每天晨跑。",
+        "女：挺严格，慢跑觉得怎么样？",
+        "男：起初难熬，但喜欢它提升代谢的效果，还参加瑜伽课拉伸放松。",
+        "女：健康有变化吗？",
+        "男：睡得更好，血压改善，工作更专注。",
+        "女：太好了，我也试试。新手有建议吗？",
+        "男：慢慢来，别逼太狠，找朋友一起练更有意思！"
+      ],
+      "vocab": [
+        {
+          "term": "lean",
+          "pos": "adj.",
+          "meaning": "瘦的；精瘦的",
+          "note": "形容词。",
+          "example": "Lean proteins."
+        },
+        {
+          "term": "processed",
+          "pos": "adj.",
+          "meaning": "加工的；处理过的",
+          "note": "动词 process。",
+          "example": "Processed foods."
+        },
+        {
+          "term": "metabolism",
+          "pos": "n.",
+          "meaning": "新陈代谢",
+          "note": "不可数。",
+          "example": "Boost metabolism."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It's tough at first, but I love how it boosts my metabolism.",
+          "structure": "but 并列；宾语从句 how；boost 谓语。",
+          "translation": "起初难熬，但喜欢它提升代谢的效果。",
+          "note": "lean 瘦的；metabolism 代谢。"
         }
       ]
     }

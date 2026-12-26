@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "What time does the train to Shanghai depart?",
           "options": [
+            "C. 6 PM",
             "A. 8 AM",
             "B. 8 PM",
-            "C. 6 PM",
             "D. 10 PM"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到 'Next Friday, around 8 PM'，所以是晚上8点。",
           "score": 1
         },
@@ -37,11 +37,11 @@
           "q": "Which train does the woman choose?",
           "options": [
             "A. Express train",
-            "B. Regular train",
+            "D. First class",
             "C. Business class",
-            "D. First class"
+            "B. Regular train"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到 'I think I'll go with the regular one then'，所以是普通列车。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "How long does the journey take?",
           "options": [
-            "A. Four hours",
-            "B. Six hours",
             "C. Eight hours",
-            "D. Twelve hours"
+            "D. Twelve hours",
+            "A. Four hours",
+            "B. Six hours"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到 'It takes about six hours'，所以是六个小时。",
           "score": 1
         },
@@ -62,14 +62,64 @@
           "type": "ldialog",
           "q": "Where does the train depart from?",
           "options": [
-            "A. Shanghai East Station",
+            "D. Guangzhou Station",
             "B. Beijing East Station",
             "C. Nanjing Station",
-            "D. Guangzhou Station"
+            "A. Shanghai East Station"
           ],
           "ans": 1,
           "explain": "对话中提到 'It departs from Beijing East Station'，所以是从北京东站出发。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，需要帮忙吗？",
+        "女：想订一张去上海的火车票。",
+        "男：好的，计划哪天出行？",
+        "女：下周五晚 8 点左右。",
+        "男：好的，想乘哪趟车？",
+        "女：不确定，能推荐一趟舒服的吗？",
+        "男：当然。有快车，到得更早但更贵。",
+        "女：嗯，那我选普通车。行程多长时间？",
+        "男：约六小时。",
+        "女：可以。出发站是哪？",
+        "男：北京东站发车。",
+        "女：好，就这趟。多少钱？",
+        "男：票价 450 元。",
+        "女：好，我在线支付。需要提前打印车票吗？",
+        "男：需要，去车站前在家打印好。",
+        "女：明白，谢谢！",
+        "男：不客气！"
+      ],
+      "vocab": [
+        {
+          "term": "express",
+          "pos": "adj.",
+          "meaning": "特快的；快速的",
+          "note": "express train 快车，名词 express 快车。",
+          "example": "Take the express train.（乘快车。）"
+        },
+        {
+          "term": "depart",
+          "pos": "v.",
+          "meaning": "发车；出发",
+          "note": "名词 departure，depart from 从……发车。",
+          "example": "The train departs at 8 PM.（列车晚 8 点发车。）"
+        },
+        {
+          "term": "journey",
+          "pos": "n.",
+          "meaning": "行程；旅程",
+          "note": "可数，journey time 行程时间。",
+          "example": "The journey takes six hours.（行程约六小时。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There's the express train, which arrives earlier but is more expensive.",
+          "structure": "There be 句型；which 引导非限定定语从句；earlier/more expensive 比较级并列。",
+          "translation": "有快车，到得更早但更贵。",
+          "note": "which 指代快车；but 转折并列。"
         }
       ]
     }

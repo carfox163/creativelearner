@@ -23,12 +23,12 @@
           "type": "single",
           "q": "北京今天的最高气温是多少？",
           "options": [
-            "28摄氏度",
             "25摄氏度",
-            "30摄氏度",
-            "32摄氏度"
+            "28摄氏度",
+            "32摄氏度",
+            "30摄氏度"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话内容，北京今天的最高气温是28摄氏度。",
           "score": 1
         },
@@ -37,11 +37,11 @@
           "q": "上海明天天气的主要特点是什么？",
           "options": [
             "晴转多云",
-            "阴有雨",
             "晴朗",
+            "阴有雨",
             "多云转晴"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，上海明天阴有雨。",
           "score": 1
         },
@@ -62,14 +62,59 @@
           "type": "single",
           "q": "上海后天是否适合户外活动？",
           "options": [
-            "不太适合",
-            "适合",
             "不确定",
-            "非常不适合"
+            "不太适合",
+            "非常不适合",
+            "适合"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，上海后天天气晴好，非常适合户外活动。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how's Beijing today?",
+        "W: Beijing sunny to cloudy, high 28°C, low 15°C, southeast wind level 3.",
+        "M: What about tomorrow?",
+        "W: Tomorrow overcast with rain, high 25°C, low 14°C, north wind level 4; bring an umbrella.",
+        "M: Thanks, goodbye!",
+        "W: Goodbye!",
+        "M: Hello, is Shanghai good for outdoor activity today?",
+        "W: Shanghai cloudy to clear, high 30°C, low 18°C, southwest wind level 2, high humidity; not for strenuous exercise.",
+        "M: What about the day after?",
+        "W: Clear, high 32°C, low 19°C, east wind level 3; fine for outdoors.",
+        "M: OK, thanks!",
+        "W: You're welcome!"
+      ],
+      "vocab": [
+        {
+          "term": "晴转多云",
+          "pos": "短语",
+          "meaning": "晴转多云。",
+          "note": "晴转多云。",
+          "example": "晴转多云。"
+        },
+        {
+          "term": "气温",
+          "pos": "名词",
+          "meaning": "温度高低。",
+          "note": "最高气温。",
+          "example": "最低气温。"
+        },
+        {
+          "term": "湿度",
+          "pos": "名词",
+          "meaning": "空气湿度。",
+          "note": "空气湿度。",
+          "example": "湿度较大。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "后天晴朗，最高气温32摄氏度，最低气温19摄氏度，东风3级，天气晴好，非常适合户外活动。",
+          "structure": "预报：后天晴、32/19°C、东风，适合户外。",
+          "translation": "Clear, 32/19°C, east wind, fine outdoors.",
+          "note": "湿度=humidity。"
         }
       ]
     },
@@ -85,11 +130,11 @@
           "q": "本月气温变化的主要特点是？",
           "options": [
             "逐渐回升",
-            "持续下降",
             "波动较大",
-            "保持稳定"
+            "保持稳定",
+            "持续下降"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据播报内容，本月气温逐渐回升，但早晚温差较大。",
           "score": 1
         },
@@ -97,12 +142,12 @@
           "type": "single",
           "q": "月初北方地区可能出现的天气现象是？",
           "options": [
+            "台风天气",
             "阴雨天气",
             "沙尘天气",
-            "晴朗天气",
-            "台风天气"
+            "晴朗天气"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据播报内容，月初北方地区可能会有小范围的沙尘天气。",
           "score": 1
         },
@@ -111,11 +156,11 @@
           "q": "中旬后南方地区的天气情况是？",
           "options": [
             "阴雨天气",
-            "晴朗天气",
             "沙尘天气",
-            "多云天气"
+            "多云天气",
+            "晴朗天气"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据播报内容，中旬后南方地区逐渐转晴。",
           "score": 1
         },
@@ -123,14 +168,48 @@
           "type": "single",
           "q": "播报中提到的强对流天气需要注意什么？",
           "options": [
-            "保暖",
             "防晒",
+            "补水",
             "防范",
-            "补水"
+            "保暖"
           ],
           "ans": 2,
           "explain": "根据播报内容，希望大家注意防范强对流天气。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Hello, I'm weather host Li Ming. Here's this month's forecast. Spring is ending; temperatures rise, but the day-night gap is large. Early month, northern China may have small dust storms, while the south stays rainy. After mid-month, as cold air moves south, the north cools again, the south clears. Adjust clothes to the weather and avoid catching a cold. There may be several severe convective storms; stay alert. Wishing you a healthy, happy spring!"
+      ],
+      "vocab": [
+        {
+          "term": "温差",
+          "pos": "名词",
+          "meaning": "早晚温差。",
+          "note": "早晚温差大。",
+          "example": "早晚温差大。"
+        },
+        {
+          "term": "沙尘天气",
+          "pos": "名词",
+          "meaning": "沙尘天气。",
+          "note": "沙尘天气。",
+          "example": "沙尘天气。"
+        },
+        {
+          "term": "强对流天气",
+          "pos": "名词",
+          "meaning": "强对流天气。",
+          "note": "强对流天气。",
+          "example": "强对流天气。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "建议大家根据天气变化及时调整衣物，预防感冒。",
+          "structure": "建议：随天气调整衣物，预防感冒。",
+          "translation": "Adjust clothes to the weather, avoid a cold.",
+          "note": "温差=temperature gap。"
         }
       ]
     }

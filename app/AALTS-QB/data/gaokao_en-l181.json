@@ -20,56 +20,93 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main advantage of the new bus route for Sarah?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "The bus stop is close to her apartment and it is less crowded than the subway",
+            "It drops her at the office door",
+            "It runs underground",
+            "It is free of charge"
           ],
           "ans": 0,
           "explain": "Sarah finds the bus route convenient because the bus stop is close to her apartment and it is less crowded than the subway.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Why does Sarah find the bus route convenient?"
         },
         {
-          "type": "ldialog",
-          "q": "How long does it take Sarah to travel to work by bus?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "About 20 minutes more than the subway",
+            "Twice as long as the subway",
+            "About 20 minutes less than the subway",
+            "The same as the subway"
+          ],
+          "ans": 0,
+          "explain": "Sarah mentions that the bus journey takes about 20 minutes more than the subway.",
+          "type": "ldialog",
+          "q": "How much longer does the bus take than the subway?"
+        },
+        {
+          "options": [
+            "Every 30 minutes",
+            "Every 15 minutes",
+            "Every 5 minutes",
+            "Every hour"
           ],
           "ans": 1,
-          "explain": "Sarah mentions that the bus journey takes about 20 minutes more than the subway.",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "How often do the buses run on the new route?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 2,
           "explain": "Sarah notes that the buses run every 15 minutes, which is quite frequent.",
-          "score": 1
+          "type": "ldialog",
+          "q": "How often do the buses run?"
         },
         {
-          "type": "ldialog",
-          "q": "What is the main problem Sarah faces when using the bus route?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "The bus is overcrowded every ride",
+            "Heavy traffic on the way back from work makes the journey longer",
+            "The fare is too high",
+            "The drivers are unfriendly"
           ],
-          "ans": 3,
+          "ans": 1,
           "explain": "Sarah mentions that heavy traffic on the way back from work makes the journey longer.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What makes the return journey longer?"
+        }
+      ],
+      "translation": [
+        "M：嗨，Sarah。听说你每天坐新公交线上班，觉得怎么样？",
+        "W：嗨，Mark。其实挺方便，公交就停公寓外，高峰时段比地铁挤得轻。",
+        "M：真不错。车程时间呢？更长吗？",
+        "W：长不太多，比地铁多约 20 分钟，但途中能看书或用电脑，对我不算事。",
+        "M：你觉得班次够密吗？",
+        "W：够，每 15 分钟一班，很少等超过 5 分钟，司机也友善热心。",
+        "M：不错的选择。线路有什么问题吗？",
+        "W：有时下班回程堵车，车程变长；但总体我对这条新公交线很满意。"
+      ],
+      "vocab": [
+        {
+          "term": "peak",
+          "pos": "n.",
+          "meaning": "高峰；峰值",
+          "note": "可数，peak hours 高峰时段。",
+          "example": "During peak hours.（高峰时段。）"
+        },
+        {
+          "term": "sufficient",
+          "pos": "adj.",
+          "meaning": "充足的；足够的",
+          "note": "名词 sufficiency。",
+          "example": "Is the frequency sufficient?（班次够吗？）"
+        },
+        {
+          "term": "satisfied",
+          "pos": "adj.",
+          "meaning": "满意的",
+          "note": "动词 satisfy。",
+          "example": "I'm satisfied with the new route.（对新线满意。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "They run every 15 minutes, and I rarely have to wait for more than five minutes.",
+          "structure": "and 并列；every 15 minutes 频率；more than 比较。",
+          "translation": "每 15 分钟一班，我很少等超过 5 分钟。",
+          "note": "peak 高峰；satisfied 满意。"
         }
       ]
     }

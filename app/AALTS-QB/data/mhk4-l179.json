@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "这位女士最近遇到了什么问题？",
           "options": [
-            "工作压力大",
-            "人际关系紧张",
+            "经济困难",
             "身体不适",
-            "经济困难"
+            "工作压力大",
+            "人际关系紧张"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "女士提到最近工作不顺利，被调到新部门，领导要求高，说明工作压力大。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "心理医生建议女士从哪方面开始改善？",
           "options": [
-            "药物治疗",
-            "运动减肥",
             "放松技巧",
-            "加班工作"
+            "加班工作",
+            "药物治疗",
+            "运动减肥"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "心理医生提到可以从放松技巧开始，比如深呼吸和冥想。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "这次咨询的主要目的是什么？",
           "options": [
-            "找工作",
             "减肥",
-            "改善人际关系",
-            "学习新技能"
+            "学习新技能",
+            "找工作",
+            "改善人际关系"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "女士希望有人能教她如何更好地融入新团队，说明主要目的是改善人际关系。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you here for counseling?",
+        "W: Yes, I'm under heavy pressure lately, and work keeps going wrong.",
+        "M: Could you tell me more? Where does the work pressure come from?",
+        "W: I was moved to a new department; colleagues are unfamiliar, and the boss sets high demands; I always feel I can't do it well.",
+        "M: I understand. What kind of help do you need most?",
+        "W: I hope someone can teach me ways to cope with stress and how to fit into the new team.",
+        "M: OK, we can start with relaxation techniques, like deep breathing and meditation. How many sessions can you attend weekly?",
+        "W: Twice a week; I hope things improve."
+      ],
+      "vocab": [
+        {
+          "term": "压力",
+          "pos": "名词",
+          "meaning": "精神压力。",
+          "note": "压力。",
+          "example": "压力很大。"
+        },
+        {
+          "term": "融入",
+          "pos": "动词",
+          "meaning": "融入群体。",
+          "note": "融入新团队。",
+          "example": "融入新团队。"
+        },
+        {
+          "term": "放松技巧",
+          "pos": "名词",
+          "meaning": "放松方法。",
+          "note": "放松技巧。",
+          "example": "放松技巧。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我希望有人能教我一些应对压力的方法，还有如何更好地融入新团队。",
+          "structure": "诉求：减压方法+融入团队。",
+          "translation": "Ways to cope with stress and fit into the new team.",
+          "note": "融入=fit in。"
         }
       ]
     }

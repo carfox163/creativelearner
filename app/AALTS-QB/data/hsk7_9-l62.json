@@ -24,12 +24,12 @@
           "type": "match",
           "q": "关于会议结果的看法。",
           "options": [
-            "结果很好，但时间管理需改进",
             "结果不理想，时间管理问题严重",
+            "结果很好，但时间管理需改进",
             "结果一般，无需改进",
             "结果很好，无需改进"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中，女性认为会议结果还不错，但需要在时间管理上更加严格。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "客户要求的特点。",
           "options": [
+            "比较复杂",
             "比较宽松",
             "比较紧急",
-            "比较复杂",
             "比较简单"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中，男性提到客户的要求比较紧急。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "下次会议的准备措施。",
           "options": [
-            "不需要准备",
             "提前做好详细准备",
-            "不需要反馈报告",
-            "重点修改PPT"
+            "不需要准备",
+            "重点修改PPT",
+            "不需要反馈报告"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中，女性提到下次会议需要提前做好更详细的准备。",
           "score": 1
         },
@@ -63,8 +63,8 @@
           "type": "match",
           "q": "PPT演示的重点。",
           "options": [
-            "时间管理",
             "客户要求",
+            "时间管理",
             "反馈报告",
             "重点内容"
           ],
@@ -76,14 +76,59 @@
           "type": "match",
           "q": "女性后续的行动。",
           "options": [
-            "整理反馈报告",
-            "修改PPT",
+            "无需行动",
             "提前准备",
-            "无需行动"
+            "整理反馈报告",
+            "修改PPT"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话中，女性提到她会整理一份详细的反馈报告。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What do you think of the outcome of this project meeting?",
+        "W: I think it's not bad, but I feel we need to be stricter with time management.",
+        "M: Right, especially the client's requirements are indeed quite urgent.",
+        "W: Yes, next time we have to prepare more detailed plans in advance.",
+        "M: Exactly, especially the PPT presentation part, which should highlight the key points more.",
+        "W: Hmm, I'll put together a detailed feedback report for everyone to refer to next time.",
+        "M: What do you think of the outcome of this project meeting?",
+        "W: I think it's not bad, but I feel we need to be stricter with time management.",
+        "M: Right, especially the client's requirements are indeed quite urgent.",
+        "W: Yes, next time we have to prepare more detailed plans in advance.",
+        "M: Exactly, especially the PPT presentation part, which should highlight the key points more.",
+        "W: Hmm, I'll put together a detailed feedback report for everyone to refer to next time."
+      ],
+      "vocab": [
+        {
+          "term": "时间管理",
+          "pos": "名词",
+          "meaning": "对时间进行计划和安排的能力。",
+          "note": "时间管理上更严格；做好时间管理。",
+          "example": "我们需要在时间管理上更加严格。"
+        },
+        {
+          "term": "反馈报告",
+          "pos": "名词",
+          "meaning": "汇总意见和建议的书面报告。",
+          "note": "整理反馈报告；详细的反馈报告。",
+          "example": "我会整理一份详细的反馈报告。"
+        },
+        {
+          "term": "演示",
+          "pos": "名词",
+          "meaning": "当众展示讲解作品或方案。",
+          "note": "PPT演示；演示部分。",
+          "example": "PPT的演示部分要更加突出重点。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "下次我们得提前做好更详细的准备。",
+          "structure": "建议：下次提前做更充分准备。",
+          "translation": "Next time we have to prepare more detailed plans in advance.",
+          "note": "提前=in advance；准备=prepare。"
         }
       ]
     }

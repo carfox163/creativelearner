@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "What is the weather forecast for Monday and Tuesday?",
           "options": [
-            "Sunny and warm",
             "Rainy and cold",
-            "Cloudy and windy",
-            "Snowy and freezing"
+            "Snowy and freezing",
+            "Sunny and warm",
+            "Cloudy and windy"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话，教授说周一和周二天气晴朗温暖。",
           "score": 1
         },
@@ -37,10 +37,10 @@
           "type": "ldialog",
           "q": "What does the professor suggest the student do?",
           "options": [
-            "Cancel the hiking trip",
+            "Buy an umbrella immediately",
             "Check the forecast again on Tuesday",
-            "Bring a swimsuit",
-            "Buy an umbrella immediately"
+            "Cancel the hiking trip",
+            "Bring a swimsuit"
           ],
           "ans": 1,
           "explain": "教授建议学生在周二下午再次查看天气预报。",
@@ -50,10 +50,10 @@
           "type": "ldialog",
           "q": "Why does the professor recommend bringing an umbrella?",
           "options": [
-            "Because it's always fun to have an umbrella",
             "Because the weather will be sunny",
+            "Because it's good exercise",
             "Because there's a chance of rain",
-            "Because it's good exercise"
+            "Because it's always fun to have an umbrella"
           ],
           "ans": 2,
           "explain": "教授建议带伞，因为有可能下雨。",
@@ -64,13 +64,56 @@
           "q": "What is the student's plan after talking to the professor?",
           "options": [
             "Go hiking alone",
-            "Tell his friends about the weather",
             "Buy a new umbrella",
-            "Cancel all outdoor plans"
+            "Cancel all outdoor plans",
+            "Tell his friends about the weather"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "学生计划告诉他的朋友们关于天气的信息。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：教授您好，您看过下周的天气预报了吗？",
+        "女：看过了。周一周二看起来晴朗暖和，但周三周四可能有雨。",
+        "男：哎呀，真不巧。我本来打算周三和朋友去徒步。我们该怎么办？",
+        "女：你们可以周二下午再查一次预报。天气预报会变，到时可能转晴。",
+        "男：好主意。另外，你觉得需要带伞吗？",
+        "女：建议备一把以防万一。为突发降雨做好准备总没错。",
+        "男：好，谢谢建议，我告诉朋友们。",
+        "女：不客气。天气好转的话，祝你们徒步愉快！",
+        "男：谢谢教授，祝您一天顺利！",
+        "女：你也是！"
+      ],
+      "vocab": [
+        {
+          "term": "forecast",
+          "pos": "n.",
+          "meaning": "预报；预测",
+          "note": "weather forecast 天气预报",
+          "example": "Have you checked the weather forecast?"
+        },
+        {
+          "term": "hiking",
+          "pos": "n.",
+          "meaning": "徒步；远足",
+          "note": "go hiking 徒步旅行",
+          "example": "I was planning to go hiking."
+        },
+        {
+          "term": "umbrella",
+          "pos": "n.",
+          "meaning": "雨伞",
+          "note": "防雨用具",
+          "example": "Do we need to bring umbrellas?"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Weather forecasts can change, and it might be clearer by then.",
+          "structure": "and 连接并列分句；前分句主语 forecasts，后分句主语 it，might be clearer 作表语，by then 作时间状语。",
+          "translation": "天气预报会变，到时可能转晴。",
+          "note": "by then 指到那时；clearer 指天气更晴朗。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "他们最后决定做什么？",
           "options": [
+            "去超市买东西",
             "去公园放风筝",
             "去图书馆看书",
-            "在家看电影",
-            "去超市买东西"
+            "在家看电影"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话最后，他们决定在家看电影。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "为什么公园可能不太适合他们？",
           "options": [
-            "公园太安静",
-            "公园有很多人",
             "公园没有电影院",
-            "公园没有超市"
+            "公园没有超市",
+            "公园有很多人",
+            "公园太安静"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话，W提到昨天公园有很多人。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "W更喜欢哪种活动？",
           "options": [
-            "看电影",
             "户外活动",
-            "安静的地方",
-            "去图书馆"
+            "看电影",
+            "去图书馆",
+            "安静的地方"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话，W表示更喜欢安静的地方。",
           "score": 1
         },
@@ -62,14 +62,57 @@
           "type": "ldialog",
           "q": "M提出了几个建议？",
           "options": [
-            "一个",
-            "两个",
             "三个",
-            "四个"
+            "两个",
+            "四个",
+            "一个"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话，M先后提出了公园、图书馆和电影院三个建议。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you have any plans for the weekend?",
+        "W: I haven't decided yet; do you have any good suggestions?",
+        "M: You can go to the park; there aren't many people, the air is fresh, good for a walk.",
+        "W: OK, sounds good, but I heard many people went there to fly kites yesterday.",
+        "M: Then we can go to the library to read; it's quiet and won't disturb others.",
+        "W: The library sounds like a good idea, but I prefer outdoor activities.",
+        "M: Then how about buying some snacks at the supermarket and going to the cinema?",
+        "W: The cinema is too noisy; I prefer quiet places.",
+        "M: Then let's watch a movie at home; I can cook a lot of good food for you.",
+        "W: OK, then let's go home and prepare dinner."
+      ],
+      "vocab": [
+        {
+          "term": "空气新鲜",
+          "pos": "n.",
+          "meaning": "户外洁净的空气",
+          "note": "公园人不多时的状态",
+          "example": "那里人不多，空气新鲜"
+        },
+        {
+          "term": "图书馆",
+          "pos": "n.",
+          "meaning": "藏书供阅读、借书的场所。",
+          "note": "安静学习处。",
+          "example": "那我们可以去图书馆看书。"
+        },
+        {
+          "term": "户外活动",
+          "pos": "n.",
+          "meaning": "在露天进行的活动。",
+          "note": "露天开展。",
+          "example": "很适合散步等户外活动。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以去公园，那里人不多，空气新鲜，很适合散步。",
+          "structure": "省略主语 I 的应答句；可以去公园 为建议，那里 为主语，人不多、空气新鲜、很适合散步 为并列补充。",
+          "translation": "You can go to the park; there aren't many people, the air is fresh, good for a walk.",
+          "note": "library 指图书馆；outdoor activity 指户外活动。"
         }
       ]
     }

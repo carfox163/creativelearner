@@ -21,13 +21,13 @@
           "type": "careful",
           "q": "根据短文，职场沟通的主要目的是什么？",
           "options": [
-            "提高个人收入",
             "促进团队合作",
             "增加工作时间",
+            "提高个人收入",
             "减少工作压力"
           ],
-          "ans": 1,
-          "explain": "解析：短文明确指出，有效的沟通能提高工作效率，促进团队合作。选项A、C、D与短文内容不符。",
+          "ans": 0,
+          "explain": "短文明确指出，有效的沟通能提高工作效率，促进团队合作。选项C、B、D与短文内容不符。",
           "layer": "mainidea",
           "score": 2
         },
@@ -37,11 +37,11 @@
           "options": [
             "穿着不正式",
             "语言表达不清",
-            "办公室噪音",
-            "午餐时间过长"
+            "午餐时间过长",
+            "办公室噪音"
           ],
           "ans": 1,
-          "explain": "解析：短文提到沟通障碍包括语言表达不清、倾听不够专注、缺乏反馈。选项B符合短文内容，而A、C、D与短文无关。",
+          "explain": "短文提到沟通障碍包括语言表达不清、倾听不够专注、缺乏反馈。选项B符合短文内容，而A、D、C与短文无关。",
           "layer": "detail",
           "score": 2
         },
@@ -50,12 +50,12 @@
           "q": "根据短文，如何提升职场沟通能力？",
           "options": [
             "频繁加班",
-            "培养语言表达和倾听能力",
             "避免与同事交流",
+            "培养语言表达和倾听能力",
             "只使用电子邮件沟通"
           ],
-          "ans": 1,
-          "explain": "解析：短文建议培养语言表达能力、倾听能力和反馈能力，选择合适的沟通方式。选项B符合短文建议，而A、C、D与短文内容不符。",
+          "ans": 2,
+          "explain": "短文建议培养语言表达能力、倾听能力和反馈能力，选择合适的沟通方式。选项C符合短文建议，而A、B、D与短文内容不符。",
           "layer": "infer",
           "score": 2
         },
@@ -63,13 +63,13 @@
           "type": "careful",
           "q": "短文对职场沟通的态度是什么？",
           "options": [
-            "认为沟通不重要",
-            "认为沟通是可有可无的",
+            "认为沟通只是形式",
             "认为沟通非常重要",
-            "认为沟通只是形式"
+            "认为沟通不重要",
+            "认为沟通是可有可无的"
           ],
-          "ans": 2,
-          "explain": "解析：短文多次强调沟通的重要性，如‘沟通的重要性日益凸显’、‘有效的沟通能提高工作效率，促进团队合作’。选项C符合短文态度，而A、B、D与短文态度相反。",
+          "ans": 1,
+          "explain": "短文多次强调沟通的重要性，如‘沟通的重要性日益凸显’、‘有效的沟通能提高工作效率，促进团队合作’。选项B符合短文态度，而C、D、A与短文态度相反。",
           "layer": "attitude",
           "score": 2
         },
@@ -79,13 +79,47 @@
           "options": [
             "面对面交流",
             "电话沟通",
-            "电子邮件",
-            "视频会议"
+            "视频会议",
+            "电子邮件"
           ],
-          "ans": 3,
-          "explain": "解析：短文提到面对面交流、电话沟通和电子邮件，但没有提到视频会议。选项D是正确答案。",
+          "ans": 2,
+          "explain": "短文提到面对面交流、电话沟通和电子邮件，但没有提到视频会议。选项C是正确答案。",
           "layer": "detail",
           "score": 2
+        }
+      ],
+      "translation": [
+        "In modern society, the importance of workplace communication has grown prominent. Effective communication not only improves efficiency but also promotes teamwork and builds a harmonious working atmosphere. However, many professionals face communication barriers such as unclear expression, inattentive listening and lack of feedback. These barriers often lead to misunderstanding and conflict and affect work progress. To improve communication skills, professionals should develop their ability to express, listen and give feedback. They should also learn to choose suitable channels such as face-to-face talk, phone call or email. In addition, respecting and understanding others is also key to effective communication. Through constant learning and practice, professionals can gradually overcome communication barriers and achieve more efficient work."
+      ],
+      "vocab": [
+        {
+          "term": "障碍",
+          "pos": "名词",
+          "meaning": "阻碍通行、进展的东西。",
+          "note": "搭配「沟通／障碍」；辨析：「障碍」偏具体或抽象阻碍，「阻碍」可作动词，词性不同。",
+          "example": "克服沟通障碍。"
+        },
+        {
+          "term": "反馈",
+          "pos": "名词",
+          "meaning": "回应对方信息的意见。",
+          "note": "管理用词；搭配「缺乏／反馈」；源自 feedback，不等于笼统的「回答」。",
+          "example": "沟通中缺乏反馈。"
+        },
+        {
+          "term": "冲突",
+          "pos": "名词",
+          "meaning": "意见利益相抵触。",
+          "note": "搭配「误解／冲突」；辨析：「矛盾」偏内在对立，「冲突」偏外在爆发，程度不同。",
+          "example": "障碍导致误解和冲突。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "然而，许多职场人士在沟通中存在障碍，如语言表达不清、倾听不够专注、缺乏反馈等。",
+          "structure": "转折连词「然而」领起；主谓句「存在障碍」，后接「如」列举三类具体障碍。",
+          "translation": "However, many professionals face communication barriers such as unclear expression, inattentive listening and lack of feedback.",
+          "note": "「沟通障碍」communication barriers；「表达不清」unclear expression；「反馈」feedback。"
         }
       ]
     }

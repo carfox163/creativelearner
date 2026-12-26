@@ -24,13 +24,49 @@
           "q": "What is the main topic of the conversation?",
           "options": [
             "A new mall opening",
-            "Comparing store prices",
             " electronics sales",
-            "Staff service quality"
+            "Staff service quality",
+            "Comparing store prices"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话主要围绕两个商店的价格比较展开。A只是背景信息；C是其中一个方面，但不是主要话题；D是讨论的一部分，但不是核心。",
+          "ans": 3,
+          "explain": "对话主要围绕两个商店的价格比较展开。A只是背景信息；B是其中一个方面，但不是主要话题；C是讨论的一部分，但不是核心。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，你去过市中心那家新商场吗？听说电子产品大促销。",
+        "女：去过，我昨天去了。价格很有竞争力，但服务不如本地这家店好。你觉得值得跑一趟吗？",
+        "男：我不确定。本地店价格稍高，但员工更热心。"
+      ],
+      "vocab": [
+        {
+          "term": "mall",
+          "pos": "n.",
+          "meaning": "商场；购物中心",
+          "note": "downtown mall 市中心商场",
+          "example": "Have you been to the new mall?"
+        },
+        {
+          "term": "competitive",
+          "pos": "adj.",
+          "meaning": "有竞争力的",
+          "note": "价格对比同业有优势",
+          "example": "The prices are really competitive."
+        },
+        {
+          "term": "staff",
+          "pos": "n.",
+          "meaning": "员工；工作人员",
+          "note": "店方服务人员",
+          "example": "The staff is more helpful here."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The prices at the local store are a bit higher, but the staff is more helpful.",
+          "structure": "but 连接并列分句；前分句主语 The prices，后分句主语 the staff，more helpful 作比较级表语。",
+          "translation": "本地店价格稍高，但员工更热心。",
+          "note": "a bit 修饰比较级 higher；local store 指本地门店。"
         }
       ]
     },
@@ -45,14 +81,51 @@
           "type": "sdialog",
           "q": "How much will the woman pay for the laptop if she shows her student ID?",
           "options": [
-            "$800",
-            "$700",
             "$900",
-            "$600"
+            "$800",
+            "$600",
+            "$700"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中提到原价是$800，学生可以打折，但未明确折扣金额，因此默认原价。A是正确答案；B、C、D没有依据。",
+          "ans": 3,
+          "explain": "对话中提到原价是$800，学生可以打折，但未明确折扣金额，因此默认原价。B是正确答案；D、A、C没有依据。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：嘿，我要买台新笔记本。旧的已经完全落伍了。",
+        "男：你看过数码店的笔记本吗？你想要的那款正在优惠。",
+        "女：真的？就是高分辨率屏幕、续航久的那款吗？多少钱？",
+        "男：促销价 800 美元，出示学生证还能再打折。"
+      ],
+      "vocab": [
+        {
+          "term": "outdated",
+          "pos": "adj.",
+          "meaning": "过时的；落伍的",
+          "note": "与 up-to-date 相对",
+          "example": "My old laptop is completely outdated."
+        },
+        {
+          "term": "deal",
+          "pos": "n.",
+          "meaning": "优惠；划算交易",
+          "note": "good deal 划算买卖",
+          "example": "They have a good deal on the model."
+        },
+        {
+          "term": "high-resolution",
+          "pos": "adj.",
+          "meaning": "高分辨率的",
+          "note": "屏幕清晰度高",
+          "example": "I want the high-resolution screen model."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "They have a good deal on the model you want.",
+          "structure": "主干 They have a good deal；on the model 作范围状语，you want 为省略关系代词的定语从句修饰 model。",
+          "translation": "你想要的那款正在优惠。",
+          "note": "deal 此处指优惠价；model 指具体型号。"
         }
       ]
     },
@@ -67,14 +140,51 @@
           "type": "sdialog",
           "q": "Where might the man find the best deal on a winter coat?",
           "options": [
+            "A local boutique",
             "The clothing store downtown",
             "Online",
-            "The mall",
-            "A local boutique"
+            "The mall"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中建议先在线上寻找，并提到线上可能有更好的折扣。A和C是可能的选项，但B是更推荐的地点；D没有提及。",
+          "ans": 2,
+          "explain": "对话中建议先在线上寻找，并提到线上可能有更好的折扣。B和D是可能的选项，但C是更推荐的地点；A没有提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：我在找一件新冬装外套。你去过市中心服装店吗？",
+        "女：去过。那边价格还行，但款式有限。我觉得你在网上或商场能找到更划算的。",
+        "男：我先在网上看看。你觉得最近有促销吗？",
+        "女：下周有大促销，但你需要订阅他们的电子通讯才能拿到折扣码。"
+      ],
+      "vocab": [
+        {
+          "term": "selection",
+          "pos": "n.",
+          "meaning": "款式选择；可供挑选范围",
+          "note": "limited selection 款式有限",
+          "example": "The selection is limited there."
+        },
+        {
+          "term": "sale",
+          "pos": "n.",
+          "meaning": "促销；打折活动",
+          "note": "big sale 大减价",
+          "example": "There is a big sale next week."
+        },
+        {
+          "term": "newsletter",
+          "pos": "n.",
+          "meaning": "电子通讯；订阅邮件",
+          "note": "商家定期推送的邮件",
+          "example": "Sign up for their newsletter to get the code."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The prices there are okay, but the selection is limited.",
+          "structure": "but 连接并列分句；前分句主语 The prices，后分句主语 the selection，limited 作表语。",
+          "translation": "那边价格还行，但款式有限。",
+          "note": "selection 此处指可供挑选的款式范围；limited 意为有限的。"
         }
       ]
     }

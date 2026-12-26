@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Who noticed the water dripping first?",
           "options": [
-            "Emma",
             "The speaker",
-            "Both of them",
-            "Neither of them"
+            "Emma",
+            "Neither of them",
+            "Both of them"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "艾玛首先注意到了水滴。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "Where is the pipe located?",
           "options": [
+            "In the living room",
             "In the kitchen",
             "In the basement",
-            "In the oven",
-            "In the living room"
+            "In the oven"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "管道位于地下室。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "What is the plumber's number?",
           "options": [
-            "25",
             "100",
             "202",
+            "25",
             "305"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "水管工的号码是25。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "match",
           "q": "What is the discount on pipes?",
           "options": [
-            "10%",
             "25%",
             "50%",
-            "75%"
+            "75%",
+            "10%"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "管道的折扣是25%。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨埃玛，注意到烤箱附近天花板漏水了吗？",
+        "女：注意到了，漏了好几天。得赶在造成更多损坏前修好。",
+        "男：我想可能是地下室水管的问题，去看看。",
+        "女：好，但地下室有点乱。你能处理吗？",
+        "男：我以前修过水管，尽量修。不行就叫水管工。",
+        "女：好，谢谢！顺便说，水管工电话 25，记牢。",
+        "男：好。若需换管，五金店水管在促销，本周七五折。",
+        "女：真的？划算。希望我们能自己修好。"
+      ],
+      "vocab": [
+        {
+          "term": "plumber",
+          "pos": "n.",
+          "meaning": "水管工；水暖工",
+          "note": "可数。",
+          "example": "Call a plumber."
+        },
+        {
+          "term": "basement",
+          "pos": "n.",
+          "meaning": "地下室；底层",
+          "note": "可数。",
+          "example": "Pipe in the basement."
+        },
+        {
+          "term": "hardware store",
+          "pos": "n.",
+          "meaning": "五金店",
+          "note": "可数。",
+          "example": "Hardware store."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "If not, we can call a plumber.",
+          "structure": "If not 省略条件句；plumber 水管工。",
+          "translation": "不行就叫水管工。",
+          "note": "plumber 水管工；basement 地下室。"
         }
       ]
     }

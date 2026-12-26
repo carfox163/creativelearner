@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "这位女士打算先去哪个国家旅行？",
           "options": [
+            "德国",
             "法国",
-            "意大利",
             "英国",
-            "德国"
+            "意大利"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "女士在对话中提到她想去法国看埃菲尔铁塔，所以答案是法国。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "女士计划如何从巴黎到罗马？",
           "options": [
-            "坐飞机",
             "坐火车",
+            "自驾",
             "坐轮船",
-            "自驾"
+            "坐飞机"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士在对话中提到她计划先飞到巴黎，然后坐火车去罗马，所以答案是坐火车。",
           "score": 1
         },
@@ -51,11 +51,11 @@
           "q": "女士计划什么时候出发旅行？",
           "options": [
             "今年秋天",
+            "今年冬天",
             "明年春天",
-            "明年夏天",
-            "今年冬天"
+            "明年夏天"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女士在对话中提到她计划明年春天出发，所以答案是明年春天。",
           "score": 1
         },
@@ -63,14 +63,48 @@
           "type": "ldialog",
           "q": "女士在旅行中会注意什么安全问题？",
           "options": [
-            "天气",
+            "独自旅行",
             "语言",
-            "住宿",
-            "独自旅行"
+            "天气",
+            "住宿"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "男士在对话中提到要注意安全，尤其是独自旅行，所以答案是独自旅行。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What's your plan after retirement? W: I plan to travel in Europe first and see those famous historic sites. M: How wonderful! Which countries do you plan to visit? W: I want to see the Eiffel Tower in France, the Colosseum in Rome, Italy, and the Tower of London in Britain. M: Sounds great. How do you plan to arrange your itinerary? W: I plan to fly to Paris first, then take the train to Rome, and finally return to China from London. M: What do you need to prepare? W: Of course a passport, a visa, and some common medicines. M: You should also watch your safety, especially when traveling alone. W: Yes, I'll find a reliable travel agency to arrange accommodation and transport. M: When are you setting off? W: I plan to leave next spring, when the weather is better. M: All right, have a pleasant trip! W: Thank you!"
+      ],
+      "vocab": [
+        {
+          "term": "历史遗迹",
+          "pos": "名词短语",
+          "meaning": "历史上留存下来的古迹",
+          "note": "historic site / historical relic",
+          "example": "他去欧洲看著名历史遗迹。"
+        },
+        {
+          "term": "行程",
+          "pos": "名词",
+          "meaning": "旅行路线和时间安排",
+          "note": "itinerary / route",
+          "example": "她打算先飞巴黎再坐火车。"
+        },
+        {
+          "term": "护照",
+          "pos": "名词",
+          "meaning": "出国使用的身份证明文件",
+          "note": "passport",
+          "example": "出国前要备好护照和签证。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我计划先飞到巴黎，然后坐火车去罗马，最后从伦敦回中国。",
+          "structure": "顺序承接句，“先……然后……最后……”依次交代行程的先后安排。",
+          "translation": "I plan to fly to Paris first, then take the train to Rome, and finally return to China from London.",
+          "note": "first / then / finally 对应先后顺序；“坐火车”译为 take the train。"
         }
       ]
     }

@@ -25,8 +25,8 @@
           "options": [
             "A new bus route",
             "Traffic congestion",
-            "Student complaints",
-            "Alternative transportation"
+            "Alternative transportation",
+            "Student complaints"
           ],
           "ans": 0,
           "explain": "对话主要讨论了新的公交线路变化。",
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "Which bus route does the man usually take?",
           "options": [
-            "Route 10",
             "Route 12",
+            "Route 10",
             "Route 15",
             "Route 8"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到男士通常乘坐 Route 12。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "What are the students on the east side complaining about?",
           "options": [
-            "The lack of transportation",
+            "The delay in implementation",
             "The high cost of bus tickets",
-            "The new route not passing near their dorms",
-            "The delay in implementation"
+            "The lack of transportation",
+            "The new route not passing near their dorms"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "对话中提到东边的学生抱怨新路线不经过他们的宿舍。",
           "score": 1
         },
@@ -63,13 +63,53 @@
           "q": "What does the administration promise to do?",
           "options": [
             "Increase bus fares",
-            "Offer alternative transportation",
             "Extend the implementation date",
+            "Offer alternative transportation",
             "Reduce the number of routes"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到行政管理部门承诺会调查并提供替代交通方案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，萨拉。你听说新的公交线路调整了吗？",
+        "女：听说了。学校和市议会决定合并三条线路，以缓解交通拥堵。",
+        "男：真的？太好了。我平时坐 12 路上课，现在会更方便。",
+        "女：不过并非人人都满意。住在东区的一些学生抱怨新线路不再经过他们宿舍附近。",
+        "男：哦，这是个问题。你觉得他们会提供替代交通方案吗？",
+        "女：希望如此，校方已承诺调查。但眼下很多人得调整日程。",
+        "男：挺遗憾的。等下月调整实施后，我们再看看情况吧。"
+      ],
+      "vocab": [
+        {
+          "term": "merge",
+          "pos": "v.",
+          "meaning": "合并；并入",
+          "note": "merge routes 合并线路",
+          "example": "They decided to merge three routes."
+        },
+        {
+          "term": "congestion",
+          "pos": "n.",
+          "meaning": "拥堵；拥挤",
+          "note": "traffic congestion 交通堵塞",
+          "example": "Merge routes to reduce congestion."
+        },
+        {
+          "term": "alternative",
+          "pos": "adj.",
+          "meaning": "替代的；备选的",
+          "note": "alternative options 替代方案",
+          "example": "They may offer alternative transportation options."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The university and the city council decided to merge three routes to reduce traffic congestion.",
+          "structure": "主干 The university and the city council decided；to merge three routes 作宾语，to reduce congestion 作目的状语。",
+          "translation": "学校和市议会决定合并三条线路，以缓解交通拥堵。",
+          "note": "city council 指市议会；reduce congestion 指缓解拥堵。"
         }
       ]
     }

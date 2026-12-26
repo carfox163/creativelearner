@@ -23,12 +23,12 @@
           "type": "match",
           "q": "这位女士最常用的出行方式是什么？",
           "options": [
-            "开车",
             "坐地铁",
+            "坐公交车",
             "骑自行车",
-            "坐公交车"
+            "开车"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，女士提到平时上班一般坐地铁。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "女士认为公交车最大的缺点是什么？",
           "options": [
-            "价格贵",
             "路线少",
             "容易堵车",
+            "价格贵",
             "车上有空调"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，女士提到公交车的路线不如地铁那么多。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "地铁最大的缺点是什么？",
           "options": [
-            "人多",
-            "价格贵",
             "路线少",
-            "不环保"
+            "不环保",
+            "价格贵",
+            "人多"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，女士提到高峰期地铁会非常拥挤。",
           "score": 1
         },
@@ -62,14 +62,57 @@
           "type": "match",
           "q": "女士住在哪里？",
           "options": [
+            "市中心",
             "离地铁站很近",
             "离地铁站很远",
-            "市中心",
             "郊区"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话内容，女士提到住得离地铁站不远。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How did you come to work today?",
+        "W: I came by subway; traffic was a bit jammed today, and the bus was too slow.",
+        "M: Oh, I know you don't live far from the station; it's convenient.",
+        "W: Yeah, though it's crowded sometimes, it's far less hassle than driving.",
+        "M: What downsides do you see to the subway?",
+        "W: It can be very crowded at rush hour, and if the place is far from the station, you still need to transfer, which is a bit troublesome.",
+        "M: What do you think of the bus?",
+        "W: Buses are cheap, but have fewer routes than the subway, and you sometimes hit traffic.",
+        "M: What's your most common way to travel?",
+        "W: I usually take the subway to work; on weekends I sometimes drive or ride a bike."
+      ],
+      "vocab": [
+        {
+          "term": "地铁",
+          "pos": "名词",
+          "meaning": "城市轨道。",
+          "note": "坐地铁。",
+          "example": "我坐地铁来的。"
+        },
+        {
+          "term": "换乘",
+          "pos": "动词",
+          "meaning": "转乘其他线路。",
+          "note": "需要换乘。",
+          "example": "还需要换乘。"
+        },
+        {
+          "term": "出行方式",
+          "pos": "名词",
+          "meaning": "交通方式。",
+          "note": "出行方式。",
+          "example": "最常用的出行方式。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "虽然有时候人多，但是比开车省心多了。",
+          "structure": "让步：人多但比开车省心。",
+          "translation": "Crowded at times, yet less hassle than driving.",
+          "note": "换乘=transfer。"
         }
       ]
     }

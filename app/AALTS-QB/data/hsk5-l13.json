@@ -24,40 +24,81 @@
           "type": "ldialog",
           "q": "关于这套房子，下列哪项正确？",
           "options": [
-            "在一楼，朝北。",
-            "三楼朝南，采光不错。",
             "只有一间卧室。",
-            "不能在屋里做饭。"
+            "不能在屋里做饭。",
+            "在一楼，朝北。",
+            "三楼朝南，采光不错。"
           ],
-          "ans": 1,
-          "explain": "B 正确：房子在三楼、朝南、采光好。A 楼层朝向相反；C 是两室一厅；D 厨房可以做饭。",
+          "ans": 3,
+          "explain": "D 正确：房子在三楼、朝南、采光好。C 楼层朝向相反；A 是两室一厅；B 厨房可以做饭。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "房租和押金的情况是？",
           "options": [
-            "月租一千八，押金一个月。",
             "月租一千八，押金两个月。",
-            "月租一千九，押金两个月。",
-            "水电全部包含在房租里。"
+            "月租一千八，押金一个月。",
+            "水电全部包含在房租里。",
+            "月租一千九，押金两个月。"
           ],
-          "ans": 1,
-          "explain": "B 正确：月租一千八、押金两个月，水费包含、电费另算。A 押金一个月错；C 短租才加一百；D 电费另算。",
+          "ans": 0,
+          "explain": "A 正确：月租一千八、押金两个月，水费包含、电费另算。B 押金一个月错；D 短租才加一百；C 电费另算。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "如果只租半年，会怎样？",
           "options": [
+            "不能使用厨房。",
             "必须另找房子。",
             "月租要再加一百。",
-            "押金可以退还一半。",
-            "不能使用厨房。"
+            "押金可以退还一半。"
           ],
-          "ans": 1,
-          "explain": "B 正确：短租半年租金每月加一百。A 不必另找；C 押金减半、D 禁厨房，未提及。",
+          "ans": 2,
+          "explain": "C 正确：短租半年租金每月加一百。B 不必另找；D 押金减半、A 禁厨房，未提及。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: Hello, I saw your rental listing and want to ask about the room.",
+        "M: Hello, it's a two-bedroom near the school, on the third floor, facing south, with good light.",
+        "W: What's the monthly rent? How are utilities counted?",
+        "M: Monthly rent 1,800, water included; electricity billed separately by the meter. The room has a bed, desk, and wardrobe, and the kitchen can be used for cooking.",
+        "W: How many months' deposit? Can I rent short-term for half a year?",
+        "M: Two months' deposit; the contract is usually one year. If renting only half a year, the rent goes up another 100.",
+        "W: I understand. If it's convenient on the weekend, I'd like to view the room.",
+        "M: Sure, I'm here after ten on Saturday morning; just send a message ahead."
+      ],
+      "vocab": [
+        {
+          "term": "租房",
+          "pos": "动词",
+          "meaning": "租赁住房",
+          "note": "租赁住房",
+          "example": "She is asking about the rental listing."
+        },
+        {
+          "term": "采光",
+          "pos": "名词",
+          "meaning": "房间日照条件",
+          "note": "房间日照条件",
+          "example": "The room faces south with good light."
+        },
+        {
+          "term": "押金",
+          "pos": "名词",
+          "meaning": "租房抵押金",
+          "note": "租房抵押金",
+          "example": "The deposit is two months' rent."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "屋里有床、书桌和衣柜，厨房可以做饭。",
+          "structure": "并列复句，并列屋内家具与可用厨房两项信息。",
+          "translation": "The room has a bed, desk, and wardrobe, and the kitchen can be used for cooking.",
+          "note": "「衣柜」指衣橱。"
         }
       ]
     }

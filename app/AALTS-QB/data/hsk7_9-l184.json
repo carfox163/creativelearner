@@ -23,53 +23,94 @@
           "type": "ldialog",
           "q": "根据对话，他们遇到的主要问题是什么？",
           "options": [
-            "A. 项目进度太慢",
             "B. 团队沟通不畅",
+            "A. 项目进度太慢",
             "C. 任务分配不合理",
             "D. 缺少技术支持"
           ],
-          "ans": 1,
-          "explain": "对话中提到‘团队沟通不太顺畅’，所以选B。",
+          "ans": 0,
+          "explain": "对话中提到‘团队沟通不太顺畅’，所以选A。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "小王提出了哪些改进措施？",
           "options": [
-            "A. 每周短会+在线协作平台",
-            "B. 加班加点赶进度",
             "C. 请客户方协助",
-            "D. 解雇不配合的同事"
+            "A. 每周短会+在线协作平台",
+            "D. 解雇不配合的同事",
+            "B. 加班加点赶进度"
           ],
-          "ans": 0,
-          "explain": "小王建议每周开短会，建立在线协作平台，所以选A。",
+          "ans": 1,
+          "explain": "小王建议每周开短会，建立在线协作平台，所以选B。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "M对小王的建议有什么顾虑？",
           "options": [
-            "A. 培训成本太高",
-            "B. 有些人不习惯网络工具",
+            "D. 需要额外招聘人员",
             "C. 时间安排太紧",
-            "D. 需要额外招聘人员"
+            "B. 有些人不习惯网络工具",
+            "A. 培训成本太高"
           ],
-          "ans": 1,
-          "explain": "M提到‘有些人可能不太习惯用网络工具’，所以选B。",
+          "ans": 2,
+          "explain": "M提到‘有些人可能不太习惯用网络工具’，所以选C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "他们计划什么时候开始实施改进措施？",
           "options": [
+            "D. 等项目完成后再说",
             "A. 立刻开始",
             "B. 下周",
-            "C. 下个月",
-            "D. 等项目完成后再说"
+            "C. 下个月"
           ],
-          "ans": 1,
-          "explain": "对话最后提到‘下周开始实施这些措施’，所以选B。",
+          "ans": 2,
+          "explain": "对话最后提到‘下周开始实施这些措施’，所以选C。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Xiao Wang, how's this project going lately?",
+        "W: Still in initial stage; we hit some problems, like poor team communication.",
+        "M: Yes, last meeting I felt major disagreements. Any suggestions?",
+        "W: We can hold weekly short meetings to sync progress, and build an online collaboration platform for anytime communication.",
+        "M: Good idea. But some aren't used to online tools; need more promotion.",
+        "W: Right, ask the tech team to train. Also clarify task allocation to avoid duplicate work.",
+        "M: OK, we'll implement these next week and see effects.",
+        "W: Hope to solve these soon so the project moves smoothly."
+      ],
+      "vocab": [
+        {
+          "term": "项目",
+          "pos": "名词",
+          "meaning": "有目标的工作任务。",
+          "note": "项目进展；项目问题。",
+          "example": "最近这个项目进展怎么样了？"
+        },
+        {
+          "term": "团队沟通",
+          "pos": "名词",
+          "meaning": "团队内部交流协作。",
+          "note": "团队沟通；沟通顺畅。",
+          "example": "团队沟通不太顺畅。"
+        },
+        {
+          "term": "协作平台",
+          "pos": "名词",
+          "meaning": "在线协作工具平台。",
+          "note": "在线协作平台；协作平台。",
+          "example": "建立在线协作平台。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得我们可以每周固定时间开短会，及时同步进度，另外建立在线协作平台，方便大家随时沟通。",
+          "structure": "建议每周短会同步进度，并建在线协作平台便于随时沟通。",
+          "translation": "We can hold weekly short meetings to sync progress, and build an online collaboration platform for anytime communication.",
+          "note": "“协作平台”用 collaboration platform；and 并列两措施；sync progress 指同步进度。"
         }
       ]
     }

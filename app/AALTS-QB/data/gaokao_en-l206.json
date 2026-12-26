@@ -21,56 +21,96 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the purpose of the call?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Order medicine online",
+            "Make a doctor's appointment",
+            "Book a hotel",
+            "Cancel a meeting"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "David is calling to make a doctor's appointment.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Why is David calling?"
         },
         {
-          "type": "ldialog",
-          "q": "When does the appointment be?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Friday at 3 PM",
+            "Tuesday at 3 PM",
+            "Thursday at 2 PM",
+            "Tuesday at 10 AM"
           ],
           "ans": 1,
           "explain": "The appointment is on Tuesday at 3 PM.",
-          "score": 1
+          "type": "ldialog",
+          "q": "When is the appointment?"
         },
         {
-          "type": "ldialog",
-          "q": "What is the call about?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Asking about hospital bills",
+            "Booking a flight",
+            "Making a routine check-up appointment",
+            "Reporting a serious accident"
           ],
           "ans": 2,
           "explain": "The call is about making a routine check-up appointment.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the call mainly about?"
         },
         {
-          "type": "ldialog",
-          "q": "Who is David calling?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "His own clinic",
+            "An insurance company",
+            "Dr. Smith's office",
+            "A pharmacy"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "David is calling Dr. Smith’s office.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Where is David calling?"
+        }
+      ],
+      "translation": [
+        "M：早上好，Smith 医生办公室，我是 David Miller。",
+        "W：早上好，Miller 先生，有什么能帮您？",
+        "M：如果可以，我想预约看 Smith 医生。",
+        "W：好，Miller 先生，您哪天几点方便？",
+        "M：我通常周二或周四下午 2 点后有空。",
+        "W：我看下日程……周二下午 3 点有空，您看行吗？",
+        "M：行，周二 3 点很好，非常感谢。",
+        "W：不客气，Miller 先生，我马上确认预约。您还有其他症状或想说明的顾虑吗？",
+        "M：没有，就是常规检查，周二见。",
+        "W：好，到时见，祝您愉快！",
+        "M：你也是，再见。"
+      ],
+      "vocab": [
+        {
+          "term": "appointment",
+          "pos": "n.",
+          "meaning": "预约",
+          "note": "可数，make an appointment 预约。",
+          "example": "Make an appointment to see the doctor.（预约看诊。）"
+        },
+        {
+          "term": "schedule",
+          "pos": "n.",
+          "meaning": "日程；时间表",
+          "note": "可数，动词 schedule。",
+          "example": "Check my schedule.（看日程。）"
+        },
+        {
+          "term": "symptom",
+          "pos": "n.",
+          "meaning": "症状",
+          "note": "可数，medical symptom 医疗症状。",
+          "example": "Any other symptoms or concerns.（其他症状或顾虑。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd like to make an appointment to see Dr. Smith, if possible.",
+          "structure": "主干 I'd like to make an appointment；to see 目的；if possible 条件状语。",
+          "translation": "如果可以，我想预约看 Smith 医生。",
+          "note": "appointment 预约；symptom 症状。"
         }
       ]
     }

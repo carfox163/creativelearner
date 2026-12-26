@@ -22,56 +22,95 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main problem mentioned in the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "主要问题是团队成员对电子邮件响应不及时，导致工作流程延误。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What solution does Mark suggest to improve communication?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Low salaries",
+            "A shortage of office space",
+            "Team members not responding promptly to emails, delaying the workflow",
+            "A broken printer"
           ],
           "ans": 2,
-          "explain": "马克建议使用Slack这样的实时沟通平台，允许实时更新和文件共享。",
-          "score": 1
+          "explain": "主要问题是团队成员对电子邮件响应不及时，导致工作流程延误。",
+          "type": "ldialog",
+          "q": "What is the main communication issue?"
         },
         {
-          "type": "ldialog",
-          "q": "Why are John and Emily often absent from meetings?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "对话中未明确提到约翰和艾米缺席会议的原因，因此此选项不正确。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What does the speaker think about teamwork?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Closing all meetings",
+            "A weekly paper report",
+            "More frequent email reminders alone",
+            "A structured real-time communication platform like Slack, with real-time updates and file sharing"
           ],
           "ans": 3,
+          "explain": "马克建议使用Slack这样的实时沟通平台，允许实时更新和文件共享。",
+          "type": "ldialog",
+          "q": "What tool does Mark recommend?"
+        },
+        {
+          "options": [
+            "The reason is not explicitly stated in the conversation",
+            "They dislike the project leader",
+            "They are on long business trips",
+            "They work from another city"
+          ],
+          "ans": 0,
+          "explain": "对话中未明确提到约翰和艾米缺席会议的原因，因此此选项不正确。",
+          "type": "ldialog",
+          "q": "Why are John and Amy absent from the meeting?"
+        },
+        {
+          "options": [
+            "Teams should never meet",
+            "Teamwork is key, and effective communication makes it smoother",
+            "Communication is the least important part",
+            "Teamwork is unnecessary"
+          ],
+          "ans": 1,
           "explain": "说话者认为团队合作是关键，但有效的沟通使其更加顺畅。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does the speaker say about teamwork and communication?"
+        }
+      ],
+      "translation": [
+        "男：嗨，Sarah，新项目进展如何？",
+        "女：嗨，Mark，进展顺利，但遇到一些沟通问题。",
+        "男：不会吧，什么问题？",
+        "女：有些团队成员邮件回复不及时，耽误了工作流程。",
+        "男：试过安排固定例会吗？",
+        "女：试过，但出勤不齐。John 和 Emily 经常缺席。",
+        "男：也许该上更结构化的沟通平台，比如 Slack，支持实时更新和文件共享。",
+        "女：好主意，我向组长建议。",
+        "男：很高兴我们想出了办法。团队协作是关键，但有效沟通让它更顺畅。",
+        "女：当然，希望这次能成。"
+      ],
+      "vocab": [
+        {
+          "term": "prompt",
+          "pos": "adv.",
+          "meaning": "及时地；迅速地",
+          "note": "副词 promptly，形容词 prompt。",
+          "example": "Reply promptly to emails.（及时回复邮件。）"
+        },
+        {
+          "term": "implement",
+          "pos": "v.",
+          "meaning": "推行；实施",
+          "note": "名词 implementation，近义 carry out。",
+          "example": "Implement a new platform.（推行新平台。）"
+        },
+        {
+          "term": "brainstorm",
+          "pos": "v.",
+          "meaning": "头脑风暴；集体讨论",
+          "note": "名词 brainstorm，brainstorm solutions 想办法。",
+          "example": "Brainstorm ideas together.（一起集思广益。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Maybe we should implement a more structured communication platform, like Slack.",
+          "structure": "主干 we should implement a platform；more structured 比较级定语；like Slack 举例。",
+          "translation": "也许该上更结构化的沟通平台，比如 Slack。",
+          "note": "should 应该；like 举例。"
         }
       ]
     }

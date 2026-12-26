@@ -20,56 +20,94 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "女士收到的是什么类型的邮件？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "女士提到她收到的是一些奇怪的邮件，里面包含中奖信息，让她点击链接填写个人信息，属于诈骗邮件。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "男士建议女士如何处理这些邮件？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "男士建议女士直接删除这些邮件，或者使用杀毒软件进行扫描，以防止被病毒或木马攻击。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "女士的电脑出现什么问题？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "朋友推荐的好书单",
+            "含中奖信息、诱导点击链接填写个人信息的诈骗邮件",
+            "公司发来的工作通知",
+            "银行的账单提醒"
           ],
           "ans": 1,
-          "explain": "女士提到她的电脑最近有点慢，怀疑是中毒了。",
-          "score": 1
+          "explain": "女士提到她收到的是一些奇怪的邮件，里面包含中奖信息，让她点击链接填写个人信息，属于诈骗邮件。",
+          "type": "ldialog",
+          "q": "女士收到的是什么样的邮件？"
         },
         {
-          "type": "ldialog",
-          "q": "男士建议女士如何解决电脑问题？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "回复对方索要奖品",
+            "直接删除，或用杀毒软件扫描",
+            "转发给所有联系人",
+            "点击链接填写信息"
           ],
-          "ans": 2,
+          "ans": 1,
+          "explain": "男士建议女士直接删除这些邮件，或者使用杀毒软件进行扫描，以防止被病毒或木马攻击。",
+          "type": "ldialog",
+          "q": "男士建议怎样处理这类邮件？"
+        },
+        {
+          "options": [
+            "电脑没有声音",
+            "电脑屏幕碎裂",
+            "电脑突然无法开机",
+            "电脑最近有点慢，怀疑中毒"
+          ],
+          "ans": 3,
+          "explain": "女士提到她的电脑最近有点慢，怀疑是中毒了。",
+          "type": "ldialog",
+          "q": "女士为什么怀疑电脑中毒？"
+        },
+        {
+          "options": [
+            "用杀毒软件全盘扫描，并更新操作系统和软件",
+            "只重启一次电脑",
+            "立即更换新电脑",
+            "卸载所有软件"
+          ],
+          "ans": 0,
           "explain": "男士建议女士使用杀毒软件进行全盘扫描，并更新操作系统和软件，以防止被黑客攻击。",
-          "score": 1
+          "type": "ldialog",
+          "q": "男士建议怎样给电脑杀毒？"
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help?",
+        "W: I keep getting strange emails claiming I won prizes, asking me to click a link and fill in personal info; I worry they're scams.",
+        "M: Don't click such emails; they may carry viruses or Trojans, and clicking could leak your info and account password. Delete them directly, or scan with antivirus software.",
+        "W: Understood. How can I tell if such an email is real or fake?",
+        "M: Check the sender address; a strange or irregular address likely means a scam. Also, official websites rarely ask for personal info by email.",
+        "W: Thanks, I'll watch out. My computer has been slow lately; is it infected?",
+        "M: It may be. Run a full antivirus scan soon and update your OS and software to prevent hacker attacks.",
+        "W: OK, I'll handle it soon. Thank you for your help!",
+        "M: You're welcome; protecting personal info matters a lot."
+      ],
+      "vocab": [
+        {
+          "term": "诈骗邮件",
+          "pos": "名词",
+          "meaning": "欺诈邮件。",
+          "note": "诈骗邮件。",
+          "example": "诈骗邮件。"
+        },
+        {
+          "term": "木马",
+          "pos": "名词",
+          "meaning": "木马程序。",
+          "note": "木马。",
+          "example": "病毒或者木马。"
+        },
+        {
+          "term": "杀毒软件",
+          "pos": "名词",
+          "meaning": "防毒程序。",
+          "note": "杀毒软件。",
+          "example": "杀毒软件进行扫描。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以观察邮件的发送地址，如果地址很奇怪或者不正规，那很可能就是诈骗邮件。",
+          "structure": "判断：地址奇怪即疑似诈骗。",
+          "translation": "Check sender; a strange address likely means a scam.",
+          "note": "木马=Trojan。"
         }
       ]
     }

@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Which phone has the longest battery life?",
           "options": [
+            "Google Pixel 8 Pro",
             "Apple iPhone 15 Pro",
             "Samsung Galaxy S24 Ultra",
-            "Huawei Mate 60 Pro",
-            "All of the above"
+            "Huawei Mate 60 Pro"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "苹果iPhone 15 Pro的电池寿命最长。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What is the price of the Samsung Galaxy S24 Ultra?",
           "options": [
-            "$999",
             "$1,199",
             "$899",
-            "$1,099"
+            "$1,099",
+            "$999"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "三星Galaxy S24 Ultra的价格是$1,199。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "Does the shop offer any discounts?",
           "options": [
-            "Yes, for students only",
-            "Yes, for all customers",
             "No, the prices are fixed",
-            "Yes, but only for cash payments"
+            "Yes, for all customers",
+            "Yes, but only for cash payments",
+            "Yes, for students only"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "商店为学生提供10%的折扣。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "match",
           "q": "How can the customer pay for the phone?",
           "options": [
-            "Only with cash",
-            "Only with credit card",
             "Either cash or credit card",
-            "Only with mobile payment"
+            "Only with mobile payment",
+            "Only with cash",
+            "Only with credit card"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "顾客可以用现金或信用卡支付。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我在找一部新智能手机。有什么推荐吗？",
+        "女：当然，我们这里有三款。苹果 iPhone 15 Pro 售价 999 美元，三星 Galaxy S24 Ultra 定价 1199 美元，华为 Mate 60 Pro 899 美元。",
+        "男：我在 iPhone 和三星之间犹豫。主要差别是什么？",
+        "女：iPhone 续航更长，三星则相机表现更好。不过两款处理器都很出色。",
+        "男：好，我想我选 iPhone。有折扣吗？",
+        "女：有的，学生享九折。您要申请吗？",
+        "男：好的，麻烦了。可以刷信用卡吗？",
+        "女：当然！在这儿签名，我们这就为您办理。"
+      ],
+      "vocab": [
+        {
+          "term": "processor",
+          "pos": "n.",
+          "meaning": "处理器；芯片",
+          "note": "决定手机运算性能的核心部件",
+          "example": "Both models have excellent processors."
+        },
+        {
+          "term": "performance",
+          "pos": "n.",
+          "meaning": "表现；性能",
+          "note": "camera performance 指相机成像表现",
+          "example": "The Samsung offers better camera performance."
+        },
+        {
+          "term": "discount",
+          "pos": "n.",
+          "meaning": "折扣；优惠",
+          "note": "10% discount 指九折",
+          "example": "Students get a 10% discount."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The iPhone has a longer battery life, while the Samsung offers better camera performance.",
+          "structure": "while 引导并列对比句，前后分句主谓宾对称；前句 has a longer battery life，后句 offers better camera performance。",
+          "translation": "iPhone 续航更长，三星则相机表现更好。",
+          "note": "while 此处表对比；battery life 指续航时间；performance 此处指成像表现。"
         }
       ]
     }

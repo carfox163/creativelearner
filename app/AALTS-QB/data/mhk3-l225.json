@@ -25,12 +25,12 @@
           "type": "match",
           "q": "关于厨余垃圾，王阿姨说了什么？",
           "options": [
-            "厨余垃圾包括剩饭剩菜",
-            "厨余垃圾包括电池",
             "厨余垃圾包括果皮菜叶",
-            "厨余垃圾包括电池和果皮菜叶"
+            "厨余垃圾包括电池",
+            "厨余垃圾包括电池和果皮菜叶",
+            "厨余垃圾包括剩饭剩菜"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "王阿姨提到厨房的剩饭剩菜应该扔在厨余垃圾箱里。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "电池应该扔在哪种垃圾箱里？",
           "options": [
-            "厨余垃圾箱",
-            "可回收垃圾箱",
+            "其他垃圾箱",
             "有害垃圾箱",
-            "其他垃圾箱"
+            "可回收垃圾箱",
+            "厨余垃圾箱"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "王阿姨提到电池要放在有害垃圾箱里。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "宣传垃圾分类的目的是什么？",
           "options": [
-            "减少垃圾数量",
-            "增加垃圾数量",
             "提高垃圾回收率",
-            "让垃圾分类更困难"
+            "增加垃圾数量",
+            "让垃圾分类更困难",
+            "减少垃圾数量"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话中提到大家都要养成垃圾分类的好习惯，目的是减少垃圾数量。",
           "score": 1
         },
@@ -64,14 +64,53 @@
           "type": "match",
           "q": "对话中的两位说话人是谁？",
           "options": [
-            "朋友",
             "邻居",
+            "朋友",
             "同事",
             "师生"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到王阿姨，暗示他们是邻居。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Auntie Wang! The community publicizes garbage sorting; do you know how to sort?",
+        "W: Yes; kitchen leftovers go in the kitchen-waste bin.",
+        "M: Right, fruit peels and vegetable leaves are also kitchen waste. What about batteries?",
+        "W: Batteries must not go in ordinary bins; put them in the hazardous-waste bin.",
+        "M: Understood, thanks for the reminder!",
+        "W: You're welcome; everyone should form good sorting habits."
+      ],
+      "vocab": [
+        {
+          "term": "厨余垃圾",
+          "pos": "名词",
+          "meaning": "餐厨废弃食物。",
+          "note": "厨余垃圾箱。",
+          "example": "厨余垃圾箱里。"
+        },
+        {
+          "term": "有害垃圾",
+          "pos": "名词",
+          "meaning": "危险废弃物。",
+          "note": "有害垃圾箱。",
+          "example": "有害垃圾箱里。"
+        },
+        {
+          "term": "垃圾分类",
+          "pos": "名词",
+          "meaning": "分类投放。",
+          "note": "垃圾分类。",
+          "example": "宣传垃圾分类。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "电池不能扔在普通垃圾桶里，要放在有害垃圾箱里。",
+          "structure": "规则：电池属有害垃圾。",
+          "translation": "Batteries go in the hazardous-waste bin, not ordinary bins.",
+          "note": "厨余垃圾=kitchen waste。"
         }
       ]
     }

@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Which painting is known for its emotional depth?",
           "options": [
+            "abstract paintings by a contemporary artist",
             "a self-portrait by a local artist",
             "landscape paintings by Monet",
-            "abstract paintings by a contemporary artist",
             "a collection of impressionist works"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "材料中提到第一间房间的左边的自画像因其情感深度而著名。",
           "score": 1
         },
@@ -38,11 +38,11 @@
           "q": "Where can you find the landscape paintings by Monet?",
           "options": [
             "in the first room on the left",
-            "across the hall in the impressionist section",
+            "on the third wall of the gallery",
             "in the modern art section",
-            "on the third wall of the gallery"
+            "across the hall in the impressionist section"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "材料中提到莫奈的风景画在印象派展区的大厅对面。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "What is the central piece in the modern art section?",
           "options": [
-            "a self-portrait by a local artist",
-            "landscape paintings by Monet",
             "abstract paintings by a contemporary artist",
-            "a collection of impressionist works"
+            "a collection of impressionist works",
+            "landscape paintings by Monet",
+            "a self-portrait by a local artist"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "材料中提到现代艺术区中央是一幅当代艺术家的抽象画。",
           "score": 1
         },
@@ -63,14 +63,54 @@
           "type": "match",
           "q": "Which section follows the impressionist works?",
           "options": [
-            "the self-portrait section",
             "the modern art section",
             "the abstract art section",
-            "the landscape painting section"
+            "the landscape painting section",
+            "the self-portrait section"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "材料中提到在印象派展区之后是现代艺术区。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：各位欢迎来到美术馆。今天看 19 世纪画作。先看这间，左侧是一位本地艺术家的自画像，以情感深度著称。",
+        "女：有意思，接下来呢？",
+        "男：大厅对面是印象派作品收藏，别错过莫奈的风景画，在第三面墙上。",
+        "女：好，我记住了。",
+        "男：看完印象派区，我们再看现代艺术。这里有几幅抽象画，中间那幅出自本地当代艺术家之手。",
+        "女：不错，谢谢讲解！",
+        "男：不客气。"
+      ],
+      "vocab": [
+        {
+          "term": "self-portrait",
+          "pos": "n.",
+          "meaning": "自画像",
+          "note": "可数，复合名词。",
+          "example": "A self-portrait.（一幅自画像。）"
+        },
+        {
+          "term": "impressionist",
+          "pos": "n.",
+          "meaning": "印象派画家/作品",
+          "note": "可数。",
+          "example": "Impressionist works.（印象派作品。）"
+        },
+        {
+          "term": "contemporary",
+          "pos": "adj.",
+          "meaning": "当代的；现代的",
+          "note": "反义词 ancient。",
+          "example": "A local contemporary artist.（本地当代艺术家。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Across the hall, there's a collection of impressionist works.",
+          "structure": "there be 句型；Across the hall 地点；of 介词短语作定语。",
+          "translation": "大厅对面是印象派作品收藏。",
+          "note": "self-portrait 自画像；contemporary 当代的。"
         }
       ]
     }

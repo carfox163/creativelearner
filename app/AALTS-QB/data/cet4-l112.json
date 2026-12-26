@@ -15,23 +15,19 @@
   },
   "passages": [
     {
-      "type": "ldialog",
-      "title": "Long Conversation",
-      "text": "W: Hello, I’m calling about the apartment you listed near the university.\nM: Hello, yes. It’s a two-room flat, on the third floor, close to the south gate.\nW: That sounds convenient. What about the rent?\nM: It’s nine hundred yuan a month, and you share the kitchen and bathroom with one other tenant.\nW: I see. Is there a bus stop nearby?\nM: Yes, two lines stop just across the street, and the campus is a fifteen-minute walk away.\nW: Are the rooms furnished?\nM: There’s a bed and a desk in each room, but you’d bring your own sheets and lamp.\nW: When can I view it?\nM: I’m free tomorrow afternoon, or Saturday morning. Let me know which suits you.",
-      "words": [],
       "answers": [],
       "quiz": [
         {
           "type": "ldialog",
           "q": "What kind of apartment is the woman interested in?",
           "options": [
+            "A studio downtown.",
             "A two-room flat near the university.",
             "A house with a private garden.",
-            "A single room in a hotel.",
-            "A studio downtown."
+            "A single room in a hotel."
           ],
-          "ans": 0,
-          "explain": "A 正确：女士咨询大学附近的两室公寓。B 带花园住宅、C 酒店单间、D 市中心单间，均不符。",
+          "ans": 1,
+          "explain": "B 正确：女士咨询大学附近的两室公寓。C 带花园住宅、D 酒店单间、A 市中心单间，均不符。",
           "score": 1
         },
         {
@@ -40,8 +36,8 @@
           "options": [
             "Nine hundred yuan.",
             "One thousand two hundred yuan.",
-            "Six hundred yuan.",
-            "Nine hundred and fifty yuan."
+            "Nine hundred and fifty yuan.",
+            "Six hundred yuan."
           ],
           "ans": 0,
           "explain": "A 正确：月租九百元。其余数额原文未支持。",
@@ -52,15 +48,88 @@
           "q": "What does the man say each room already has?",
           "options": [
             "A television and a wardrobe.",
-            "A bed and a desk.",
+            "A lamp and sheets.",
             "A kitchen and a balcony.",
-            "A lamp and sheets."
+            "A bed and a desk."
           ],
-          "ans": 1,
-          "explain": "B 正确：每个房间配床和书桌，床单、台灯需自备。A 电视衣柜、C 厨房阳台、D 台灯床单（需自备）不符。",
+          "ans": 3,
+          "explain": "D 正确：每个房间配床和书桌，床单、台灯需自备。A 电视衣柜、C 厨房阳台、B 台灯床单（需自备）不符。",
           "score": 1
         }
-      ]
+      ],
+      "words": [],
+      "text": "W: Hello, I’m calling about the apartment you listed near the university.\nM: Hello, yes. It’s a two-room flat, on the third floor, close to the south gate.\nW: That sounds convenient. What about the rent?\nM: It’s nine hundred yuan a month, and you share the kitchen and bathroom with one other tenant.\nW: I see. Is there a bus stop nearby?\nM: Yes, two lines stop just across the street, and the campus is a fifteen-minute walk away.\nW: Are the rooms furnished?\nM: There’s a bed and a desk in each room, but you’d bring your own sheets and lamp.\nW: When can I view it?\nM: I’m free tomorrow afternoon, or Saturday morning. Let me know which suits you.",
+      "vocab": [
+        {
+          "term": "list",
+          "pos": "v.",
+          "meaning": "（在列表、平台上）发布、登记（出租/出售信息）",
+          "note": "租房场景常用词，指房东把房源信息挂出供他人查看。",
+          "example": "The landlord listed the apartment online last week. 房东上周把这套公寓的信息发布到了网上。"
+        },
+        {
+          "term": "convenient",
+          "pos": "adj.",
+          "meaning": "方便的，便利的",
+          "note": "形容地点、时间对使用者来说省时省心，反义词为 inconvenient。",
+          "example": "The new subway station is very convenient for students. 新建的地铁站对学生来说非常方便。"
+        },
+        {
+          "term": "share ... with ...",
+          "pos": "phr.",
+          "meaning": "与……共用（空间、物品等）",
+          "note": "租房场景高频搭配，后接共用的对象和共同使用的另一方。",
+          "example": "I share the kitchen with two other roommates. 我和另外两位室友共用厨房。"
+        },
+        {
+          "term": "furnished",
+          "pos": "adj.",
+          "meaning": "配有家具的",
+          "note": "租房常用描述词，指房屋已配备基本家具，反义为 unfurnished。",
+          "example": "The furnished apartment includes a sofa and a dining table. 这套带家具的公寓配有沙发和餐桌。"
+        },
+        {
+          "term": "view",
+          "pos": "v.",
+          "meaning": "查看，实地察看（房屋）",
+          "note": "此处不是「观看风景」的意思，是租房场景中专指现场看房的用法。",
+          "example": "We arranged to view the flat on Sunday. 我们约好周日去看那套公寓。"
+        }
+      ],
+      "translation": [
+        "女：你好，我打电话来是想咨询你发布的那套靠近大学的公寓。",
+        "男：你好，是的。那是一套两居室公寓，在三楼，靠近南门。",
+        "女：听起来很方便。租金是多少？",
+        "男：每月九百元，你需要和另一位租客共用厨房和卫生间。",
+        "女：我知道了。附近有公交车站吗？",
+        "男：有的，两条公交线路就在街对面停靠，而且步行到校园只要十五分钟。",
+        "女：房间配有家具吗？",
+        "男：每个房间里有一张床和一张书桌，但你需要自带床单和台灯。",
+        "女：我什么时候可以看房？",
+        "男：我明天下午有空，或者周六上午也可以。告诉我哪个时间适合你就行。"
+      ],
+      "analysis": [
+        {
+          "sentence": "Hello, I’m calling about the apartment you listed near the university.",
+          "structure": "主句为 I’m calling about the apartment；you listed near the university 是省略了关系词的定语从句，修饰先行词 the apartment，说明公寓的来源和位置。",
+          "translation": "你好，我打电话来是想咨询你发布的那套靠近大学的公寓。",
+          "note": "定语从句省略关系词 that/which 是口语中常见的简化形式，you listed 直接跟在被修饰的名词后，不要误把 listed 理解为谓语动词。"
+        },
+        {
+          "sentence": "It’s nine hundred yuan a month, and you share the kitchen and bathroom with one other tenant.",
+          "structure": "这是由 and 连接的并列复合句，前半句主系表结构说明租金金额，后半句主谓宾结构说明共用设施的情况，with 短语引出共用的对象。",
+          "translation": "每月九百元，你需要和另一位租客共用厨房和卫生间。",
+          "note": "a month 表示「每月」，是价格、频率类表达的常用简化说法；share sth. with sb. 是固定搭配，表示与某人共用某物。"
+        },
+        {
+          "sentence": "There’s a bed and a desk in each room, but you’d bring your own sheets and lamp.",
+          "structure": "这是由 but 连接的并列复合句，前半句是 there be 句型，说明房间内已配备的物品；后半句 you’d 是 you would 的缩写，表示委婉的要求，说明租客需要自行准备的物品。",
+          "translation": "每个房间里有一张床和一张书桌，但你需要自带床单和台灯。",
+          "note": "there be 句型遵循就近原则，靠近 be 动词的 a bed 是单数，因此用 is；you’d 在此处不是过去将来时，而是口语中表建议、要求的委婉表达。"
+        }
+      ],
+      "type": "ldialog",
+      "title": "Long Conversation"
     }
   ]
 }

@@ -37,12 +37,12 @@
           "type": "match",
           "q": "关于周日天气的描述",
           "options": [
-            "晴天，适合户外活动",
-            "阴天，适合看电影",
             "下雨，适合散步",
-            "刮风，适合购物"
+            "晴天，适合户外活动",
+            "刮风，适合购物",
+            "阴天，适合看电影"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话内容，周日可能有小雨，适合散步。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "小明周六的计划",
           "options": [
-            "在家看电影",
             "去公园野餐",
+            "去图书馆看书",
             "去超市购物",
-            "去图书馆看书"
+            "在家看电影"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，小明周六计划去公园野餐。",
           "score": 1
         },
@@ -64,13 +64,52 @@
           "q": "小明周日的计划",
           "options": [
             "在家看电影",
-            "去公园野餐",
             "去超市购物",
+            "去公园野餐",
             "去图书馆看书"
           ],
           "ans": 0,
           "explain": "根据对话内容，小明周日计划在家看电影。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello Xiao Ming, how's the weekend weather?",
+        "W: Hello! According to the forecast, Saturday will be sunny, good for outdoor activities.",
+        "M: Great! I plan to have a picnic in the park.",
+        "W: What about Sunday?",
+        "M: Sunday may have a light rain, not good for outdoors; I plan to watch a movie at home.",
+        "W: Okay, have a nice weekend!"
+      ],
+      "vocab": [
+        {
+          "term": "户外活动",
+          "pos": "名词",
+          "meaning": "野外活动",
+          "note": "也称室外活动",
+          "example": "适合户外活动。"
+        },
+        {
+          "term": "野餐",
+          "pos": "名词/动词",
+          "meaning": "户外用餐",
+          "note": "也称野炊",
+          "example": "去公园野餐。"
+        },
+        {
+          "term": "晴天",
+          "pos": "名词",
+          "meaning": "晴朗天气",
+          "note": "也称晴日",
+          "example": "周六晴天。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "周日可能有小雨，不太适合户外，我准备在家看电影。",
+          "structure": "承接句：先写周日可能小雨、不适合户外，再接准备在家看电影。",
+          "translation": "Sunday may have a light rain, not good for outdoors; I plan to watch a movie at home.",
+          "note": "“准备”即打算。"
         }
       ]
     }

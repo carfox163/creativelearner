@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "What will the weather be like tomorrow?",
           "options": [
+            "Windy and rainy",
             "Partly cloudy with a chance of rain",
             "Mostly sunny with high temperatures",
-            "Windy and rainy",
             "Clear and cold"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "明天天气将是部分多云，下午有下雨的可能。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "What is the highest temperature expected tomorrow?",
           "options": [
-            "15 degrees Celsius",
             "20 degrees Celsius",
-            "22 degrees Celsius",
-            "25 degrees Celsius"
+            "25 degrees Celsius",
+            "15 degrees Celsius",
+            "22 degrees Celsius"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "预计明天最高气温为22摄氏度。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "Will it be windy tomorrow?",
           "options": [
-            "Yes, with a strong breeze",
             "Yes, with a gentle breeze",
-            "No, it will be calm",
-            "No, it will be very windy"
+            "No, it will be very windy",
+            "Yes, with a strong breeze",
+            "No, it will be calm"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "明天会有微风，大约每小时10公里。",
           "score": 1
         },
@@ -62,14 +62,53 @@
           "type": "ldialog",
           "q": "When is it expected to rain?",
           "options": [
-            "Morning",
+            "All day",
             "Afternoon",
             "Evening",
-            "All day"
+            "Morning"
           ],
           "ans": 1,
           "explain": "预计下午会下雨。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，能说下明天的天气预报吗？",
+        "女：好，明天多云间晴，最高 22℃，最低 15℃，下午可能有小雨，不会下太久。",
+        "男：不错，会刮风吗？",
+        "女：不会，微风，大概每小时 10 公里。",
+        "男：好，谢谢，上午会下雨吗？",
+        "女：不会，上午应该干燥，雨要下也在下午。"
+      ],
+      "vocab": [
+        {
+          "term": "breeze",
+          "pos": "n.",
+          "meaning": "微风；和风",
+          "note": "可数。",
+          "example": "A gentle breeze.（微风。）"
+        },
+        {
+          "term": "partly cloudy",
+          "pos": "n.",
+          "meaning": "多云间晴",
+          "note": "天气搭配。",
+          "example": "Partly cloudy.（多云间晴。）"
+        },
+        {
+          "term": "kilometer",
+          "pos": "n.",
+          "meaning": "公里；千米",
+          "note": "可数。",
+          "example": "10 kilometers per hour.（每小时 10 公里。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There will be a gentle breeze, probably around 10 kilometers per hour.",
+          "structure": "there be 将来时；probably 状语；around 数量状语。",
+          "translation": "微风，大概每小时 10 公里。",
+          "note": "breeze 微风；kilometer 公里。"
         }
       ]
     }

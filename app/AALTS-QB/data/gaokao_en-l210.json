@@ -20,56 +20,98 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main topic of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "A grocery shopping list",
+            "Booking a hotel",
+            "Cooking at home",
+            "A customer ordering at a restaurant"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话的主要话题是顾客在餐厅点餐。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is the conversation mainly about?"
         },
         {
-          "type": "ldialog",
-          "q": "What dish does the woman order as her main course?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Chicken Wings",
+            "Creamy Mushroom Pasta",
+            "Beef Steak",
+            "Grilled Salmon"
+          ],
+          "ans": 3,
+          "explain": "女士点的主菜是烤三文鱼。",
+          "type": "ldialog",
+          "q": "What main course does the woman order?"
+        },
+        {
+          "options": [
+            "Grilled Salmon",
+            "Mushroom pasta",
+            "White wine",
+            "Chicken Wings"
+          ],
+          "ans": 3,
+          "explain": "女士点的开胃菜是鸡翅。",
+          "type": "ldialog",
+          "q": "What appetizer does the woman order?"
+        },
+        {
+          "options": [
+            "White wine",
+            "Soft drink",
+            "Orange juice",
+            "Beer"
           ],
           "ans": 0,
-          "explain": "女士点的主菜是烤三文鱼。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What does the woman order as an appetizer?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "女士点的开胃菜是鸡翅。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What drink does the woman choose?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 2,
           "explain": "女士选择喝白葡萄酒。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What drink does the woman choose?"
+        }
+      ],
+      "translation": [
+        "M：晚上好，先生，欢迎 Golden Fork 餐厅，今晚有什么能帮您？",
+        "W：晚上好，想要两人桌。",
+        "M：好，两人桌，这边请，请跟我来。",
+        "W：谢谢，能推荐几道招牌菜吗？",
+        "M：当然，招牌菜有烤三文鱼、牛排、奶油蘑菇意面，想了解哪道？",
+        "W：我要烤三文鱼，前菜来份鸡翅。",
+        "M：好，烤三文鱼调味恰到好处，配柠檬黄油酱；鸡翅酥脆微辣，都很受顾客欢迎。",
+        "W：不错，饮品推荐什么？",
+        "M：选择很多，您要葡萄酒、啤酒还是软饮？",
+        "W：一杯白葡萄酒，谢谢。",
+        "M：好选择。您的三文鱼、鸡翅加一杯白葡萄酒共 65 元，就这些吗？",
+        "W：对，就这些，谢谢。",
+        "M：好，约 20 分钟上餐，祝您用餐愉快。"
+      ],
+      "vocab": [
+        {
+          "term": "specialty",
+          "pos": "n.",
+          "meaning": "招牌菜；特色",
+          "note": "可数，近义 special。",
+          "example": "Recommend some specialties.（推荐招牌菜。）"
+        },
+        {
+          "term": "signature",
+          "pos": "n.",
+          "meaning": "招牌；签名",
+          "note": "signature dish 招牌菜。",
+          "example": "Our signature dishes include Grilled Salmon, Beef Steak, and Creamy Mushroom Pasta."
+        },
+        {
+          "term": "appetizer",
+          "pos": "n.",
+          "meaning": "前菜；开胃菜",
+          "note": "可数，近义 starter。",
+          "example": "For my appetizer.（前菜。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Our signature dishes include Grilled Salmon, Beef Steak, and Creamy Mushroom Pasta.",
+          "structure": "主干 dishes include；并列三个菜名宾语。",
+          "translation": "我们的招牌菜有烤三文鱼、牛排、奶油蘑菇意面。",
+          "note": "specialty 招牌；appetizer 前菜。"
         }
       ]
     }

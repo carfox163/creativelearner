@@ -25,9 +25,9 @@
           "type": "match",
           "q": "What is the main topic of the conversation?",
           "options": [
-            "AI replacing human teachers",
-            "AI tools in education",
             "AI in medical field",
+            "AI tools in education",
+            "AI replacing human teachers",
             "AI ethics"
           ],
           "ans": 1,
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What is the professor's concern about AI?",
           "options": [
-            "AI can't replace human teachers",
             "AI will replace human teachers",
-            "AI is not effective",
-            "AI is expensive"
+            "AI is expensive",
+            "AI can't replace human teachers",
+            "AI is not effective"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "教授提到学生担心AI会取代教师。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "How does the professor think AI will change education?",
           "options": [
-            "AI will make education less inclusive",
-            "AI will make education more personalized",
+            "AI will make education less effective",
             "AI will reduce teacher workload",
-            "AI will make education less effective"
+            "AI will make education less inclusive",
+            "AI will make education more personalized"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "教授认为AI会使教育更具个性化。",
           "score": 1
         },
@@ -64,14 +64,53 @@
           "type": "match",
           "q": "What is the role of AI in the classroom?",
           "options": [
-            "AI is the main teacher",
-            "AI assists teachers",
+            "AI is not used in schools",
             "AI is only for grading",
-            "AI is not used in schools"
+            "AI is the main teacher",
+            "AI assists teachers"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到AI辅助教师，而不是取代教师。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，史密斯博士，听说您要做课堂人工智能的讲座？",
+        "女：对，我在探究 AI 工具如何帮学生更高效学习。",
+        "男：学生会不会担心 AI 取代老师？",
+        "女：这是常见顾虑。不过 AI 可通过自动批改、提供个性化反馈协助教师，让教育者专注更复杂的任务。",
+        "男：有意思，您认为 AI 会改变未来教学方式吗？",
+        "女：当然，AI 可适应每个学生的学习进度，让教育更包容、更有效。"
+      ],
+      "vocab": [
+        {
+          "term": "artificial intelligence",
+          "pos": "n.",
+          "meaning": "人工智能",
+          "note": "AI 智能技术",
+          "example": "A talk on artificial intelligence in the classroom."
+        },
+        {
+          "term": "automate",
+          "pos": "v.",
+          "meaning": "使自动化；自动处理",
+          "note": "auto-process 自动完成",
+          "example": "AI automates grading tasks."
+        },
+        {
+          "term": "personalized feedback",
+          "pos": "n.",
+          "meaning": "个性化反馈",
+          "note": "custom feedback 定制反馈",
+          "example": "Provide personalized feedback."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "However, AI can assist teachers by automating grading and providing personalized feedback, allowing educators to focus on more complex tasks.",
+          "structure": "主干 AI can assist teachers；by 引出两个并列动名词，allowing 现在分词作结果状语。",
+          "translation": "AI 可通过自动批改、提供个性化反馈协助教师，让教育者专注更复杂的任务。",
+          "note": "automate 指自动化；personalized 指个性化的。"
         }
       ]
     }

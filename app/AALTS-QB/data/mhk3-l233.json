@@ -24,14 +24,51 @@
           "type": "sdialog",
           "q": "王小姐快递到了吗？",
           "options": [
-            "A. 没有",
-            "B. 已经到了",
             "C. 不清楚",
-            "D. 还没寄出"
+            "D. 还没寄出",
+            "A. 没有",
+            "B. 已经到了"
           ],
-          "ans": 1,
-          "explain": "中文解析：根据对话中'M'说'您的快递到了，需要现在取件吗？'，可知王小姐的快递已经到了。",
+          "ans": 3,
+          "explain": "根据对话中'M'说'您的快递到了，需要现在取件吗？'，可知王小姐的快递已经到了。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, is this Miss Wang?",
+        "W: Yes, I am. What can I do for you?",
+        "M: Well, your package has arrived; shall I hand it over now?",
+        "W: OK, thank you. I'll come right over."
+      ],
+      "vocab": [
+        {
+          "term": "快递",
+          "pos": "名词",
+          "meaning": "快速递送的包裹邮件。",
+          "note": "快递到了；取快递。",
+          "example": "您的快递到了。"
+        },
+        {
+          "term": "取件",
+          "pos": "动词",
+          "meaning": "领取包裹快件。",
+          "note": "现在取件；上门取件。",
+          "example": "需要现在取件吗？"
+        },
+        {
+          "term": "马上",
+          "pos": "副词",
+          "meaning": "即刻、立刻。",
+          "note": "马上过来；马上到。",
+          "example": "我马上过来。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，麻烦了，我马上过来。",
+          "structure": "回应：道谢，马上来取件。",
+          "translation": "OK, thank you. I'll come right over.",
+          "note": "马上=right away。"
         }
       ]
     },
@@ -48,12 +85,49 @@
           "options": [
             "A. 1到2天",
             "B. 3到5天",
-            "C. 5到7天",
-            "D. 7到10天"
+            "D. 7到10天",
+            "C. 5到7天"
           ],
           "ans": 1,
-          "explain": "中文解析：根据对话中'W'说'一般情况下，3到5天就能到。'，可知国际快递大概需要3到5天。",
+          "explain": "根据对话中'W'说'一般情况下，3到5天就能到。'，可知国际快递大概需要3到5天。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, could you advise on the delivery time for international courier?",
+        "W: Of course. Which country would you send to?",
+        "M: The United States; about how long will it take?",
+        "W: Generally, it arrives in 3 to 5 days."
+      ],
+      "vocab": [
+        {
+          "term": "国际快递",
+          "pos": "名词",
+          "meaning": "跨国寄送的快件服务。",
+          "note": "国际快递；国际快递时效。",
+          "example": "咨询一下国际快递的时效。"
+        },
+        {
+          "term": "时效",
+          "pos": "名词",
+          "meaning": "完成事项所需的时间。",
+          "note": "快递时效；时效多久。",
+          "example": "国际快递的时效。"
+        },
+        {
+          "term": "寄往",
+          "pos": "动词",
+          "meaning": "把邮件包裹寄到某地。",
+          "note": "寄往哪个国家；寄到美国。",
+          "example": "您要寄往哪个国家？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "一般情况下，3到5天就能到。",
+          "structure": "答复：一般3到5天送达。",
+          "translation": "Generally, it arrives in 3 to 5 days.",
+          "note": "时效=delivery time。"
         }
       ]
     },
@@ -68,14 +142,51 @@
           "type": "sdialog",
           "q": "快递被损坏了吗？",
           "options": [
-            "A. 没有损坏",
-            "B. 被损坏了",
             "C. 不清楚",
-            "D. 还没收到"
+            "B. 被损坏了",
+            "D. 还没收到",
+            "A. 没有损坏"
           ],
           "ans": 1,
-          "explain": "中文解析：根据对话中'M'说'我收到的快递好像被损坏了，'，可知快递被损坏了。",
+          "explain": "根据对话中'M'说'我收到的快递好像被损坏了，'，可知快递被损坏了。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, my package seems damaged; can I exchange it for another?",
+        "W: When was it sent? Let me check.",
+        "M: It was sent yesterday; the tracking number is 123456789.",
+        "W: OK, I found it; an exchange has been arranged for you."
+      ],
+      "vocab": [
+        {
+          "term": "损坏",
+          "pos": "动词",
+          "meaning": "物品受损破坏。",
+          "note": "快递损坏；被损坏。",
+          "example": "我收到的快递好像被损坏了。"
+        },
+        {
+          "term": "换货",
+          "pos": "动词",
+          "meaning": "更换有问题的商品。",
+          "note": "安排换货；换货一件。",
+          "example": "已经为您安排换货。"
+        },
+        {
+          "term": "单号",
+          "pos": "名词",
+          "meaning": "快递包裹的编号。",
+          "note": "快递单号；登记单号。",
+          "example": "快递单号是123456789。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，我查到了，已经为您安排换货。",
+          "structure": "处理：查到，已安排换货。",
+          "translation": "OK, I found it; an exchange has been arranged for you.",
+          "note": "换货=exchange。"
         }
       ]
     }

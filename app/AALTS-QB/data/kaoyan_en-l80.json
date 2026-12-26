@@ -24,9 +24,9 @@
           "q": "Who is Alex?",
           "options": [
             "A student trying to register for classes",
+            "An administrator at the campus",
             "A registrar's office worker",
-            "A professor teaching Introduction to Psychology",
-            "An administrator at the campus"
+            "A professor teaching Introduction to Psychology"
           ],
           "ans": 0,
           "explain": "Alex is a student who is having trouble registering for classes.",
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "What is Alex's main problem?",
           "options": [
-            "He can't find the registrar's office",
             "He is already registered for all his classes",
             "The course he needs is full",
+            "He can't find the registrar's office",
             "He forgot to bring his student ID"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "Alex cannot enroll in the Introduction to Psychology course because the section is full.",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "What does the woman suggest Alex do?",
           "options": [
-            "Wait for the next semester",
-            "Take a different psychology course",
+            "Talk to the professor directly",
             "Add himself to the waitlist",
-            "Talk to the professor directly"
+            "Wait for the next semester",
+            "Take a different psychology course"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The woman advises Alex to add himself to the waitlist at the registrar's office.",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "match",
           "q": "What is the likelihood that Alex will get into the course?",
           "options": [
-            "He won't get in unless someone drops out",
-            "There's no chance since the section is full",
+            "He should take a different course now",
             "He will definitely get in next semester",
-            "He should take a different course now"
+            "He won't get in unless someone drops out",
+            "There's no chance since the section is full"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "The woman believes Alex has a good chance of getting into the course if someone drops out later.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，我是 Alex。我在选秋季学期的课，但遇到问题了。",
+        "W：这样，什么问题？",
+        "M：我找不到要选的课，心理学导论，但我想上的那个班满了。",
+        "W：我查一下，确实满了。试过加入候补名单吗？",
+        "M：没有，能加吗？",
+        "W：当然。去教务处，他们会帮你。",
+        "M：好，谢谢！你觉得我能选上吗？",
+        "W：如果学期中有人退课，机会很大。"
+      ],
+      "vocab": [
+        {
+          "term": "waitlist",
+          "pos": "n.",
+          "meaning": "候补名单；等候名单",
+          "note": "可数，复合词，也可作动词。",
+          "example": "Try adding yourself to the waitlist.（尝试加入候补名单。）"
+        },
+        {
+          "term": "registrar",
+          "pos": "n.",
+          "meaning": "教务处；注册管理员",
+          "note": "可数，registrar's office 教务处。",
+          "example": "Visit the registrar's office for help.（去教务处求助。）"
+        },
+        {
+          "term": "drop out",
+          "pos": "phr.",
+          "meaning": "退课；退学；退出",
+          "note": "短语动词，后接 of 课程。",
+          "example": "If someone drops out later, you may get in.（若有人退课，你可能选上。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There's a good chance if someone drops out later in the semester.",
+          "structure": "There's a good chance（很可能）；if 条件状语从句。",
+          "translation": "如果学期中有人退课，机会很大。",
+          "note": "chance 机会；semester 学期。"
         }
       ]
     }

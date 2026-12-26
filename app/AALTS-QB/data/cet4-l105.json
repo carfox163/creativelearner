@@ -34,13 +34,37 @@
           "explain": "A 正确：标价 320，打八折即 256 元。B 320 是原价；C 200、D 280 计算有误。",
           "score": 1
         }
+      ],
+      "translation": [
+        "男：这件夹克看起来不错。多少钱？",
+        "女：价格标签上写着三百二十元，但本周有八折优惠。"
+      ],
+      "vocab": [
+        {
+          "term": "price tag",
+          "pos": "n.",
+          "meaning": "价格标签",
+          "note": "指贴在商品上标明售价的小标签，是购物场景的常用表达。",
+          "example": "The price tag on the shirt says 99 yuan.（这件衬衫的价签上写着99元。）"
+        },
+        {
+          "term": "discount",
+          "pos": "n.",
+          "meaning": "折扣；优惠",
+          "note": "英语中百分比折扣指按原价扣除相应比例，如20% discount即支付原价的80%，也就是八折。",
+          "example": "All goods in the store are at a 30 percent discount this weekend.（本周末店内所有商品都打七折。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The price tag says three hundred and twenty yuan, but there is a twenty percent discount this week.",
+          "structure": "这是由转折连词but连接的并列复合句。前半句主语是The price tag，谓语是says，宾语是省略引导词的宾语从句three hundred and twenty yuan；后半句是there be句型，主语是a twenty percent discount，时间状语this week说明优惠的时间范围。",
+          "translation": "价格标签上写着三百二十元，但本周有八折优惠。",
+          "note": "英语中百分比折扣的表达与中文不同，20% discount指扣除20%的价款，实际支付原价的80%，对应中文的八折，理解时需要换算。"
+        }
       ]
     },
     {
-      "type": "sdialog",
-      "title": "Conversation 2",
-      "text": "W: I’m looking for a birthday gift for my brother. Something under two hundred yuan.\nM: You could choose a sports water bottle here; it’s practical and within your budget.",
-      "words": [],
       "answers": [],
       "quiz": [
         {
@@ -48,15 +72,67 @@
           "q": "What does the man recommend?",
           "options": [
             "An expensive sports bag.",
-            "A practical water bottle.",
+            "A pair of running shoes.",
             "A birthday cake.",
-            "A pair of running shoes."
+            "A practical water bottle."
           ],
-          "ans": 1,
-          "explain": "B 正确：男士推荐运动水壶，实用且在预算内。A 昂贵运动包超预算；C 蛋糕、D 跑鞋未提及。",
+          "ans": 3,
+          "explain": "D 正确：男士推荐运动水壶，实用且在预算内。A 昂贵运动包超预算；C 蛋糕、B 跑鞋未提及。",
           "score": 1
         }
-      ]
+      ],
+      "words": [],
+      "text": "W: I’m looking for a birthday gift for my brother. Something under two hundred yuan.\nM: You could choose a sports water bottle here; it’s practical and within your budget.",
+      "vocab": [
+        {
+          "term": "look for",
+          "pos": "phr.",
+          "meaning": "寻找；挑选",
+          "note": "侧重寻找的动作过程，不强调是否找到，区别于强调找到结果的 find。",
+          "example": "She is looking for a suitable coat for the coming winter. 她正在为即将到来的冬天挑选一件合适的外套。"
+        },
+        {
+          "term": "gift",
+          "pos": "n.",
+          "meaning": "礼物；赠品",
+          "note": "与 present 同义，gift 更正式，可指价值较高的礼物，也可指捐赠的物品。",
+          "example": "This notebook is a small gift from my best friend. 这本笔记本是我最好的朋友送的小礼物。"
+        },
+        {
+          "term": "practical",
+          "pos": "adj.",
+          "meaning": "实用的；切实可行的",
+          "note": "形容物品侧重具备实际使用价值，形容建议侧重可落地执行。",
+          "example": "This folding chair is very practical for outdoor trips. 这把折叠椅对户外出行来说非常实用。"
+        },
+        {
+          "term": "budget",
+          "pos": "n.",
+          "meaning": "预算；开支",
+          "note": "常用搭配 within budget 表示在预算内，over budget 表示超出预算。",
+          "example": "We finished the project within the budget. 我们在预算内完成了这个项目。"
+        }
+      ],
+      "translation": [
+        "女：我想给我弟弟挑一份生日礼物，预算在两百元以内。",
+        "男：您可以看看这里的运动水壶，它很实用，也在您的预算范围内。"
+      ],
+      "analysis": [
+        {
+          "sentence": "I’m looking for a birthday gift for my brother.",
+          "structure": "本句为简单句，主语是 I，谓语是现在进行时结构 am looking for，宾语是 a birthday gift，介词短语 for my brother 作目的状语，说明礼物的赠送对象。",
+          "translation": "我想给我弟弟挑一份生日礼物。",
+          "note": "现在进行时结构 am/is/are + 现在分词 可用来表达当下正在进行的动作，也可用于委婉表达当下的需求或意图。"
+        },
+        {
+          "sentence": "You could choose a sports water bottle here; it’s practical and within your budget.",
+          "structure": "本句由分号连接两个并列分句。前一分句主语是 You，谓语是 could choose，宾语是 a sports water bottle，here 作地点状语；后一分句主语是 it，指代前面的运动水壶，is 是系动词，practical 和介词短语 within your budget 并列表语。",
+          "translation": "您可以看看这里的运动水壶，它很实用，也在您的预算范围内。",
+          "note": "情态动词 could 在这里用来给出委婉的建议，语气比 can 更客气；分号可连接两个语义紧密相关的独立分句，无需额外连词。"
+        }
+      ],
+      "type": "sdialog",
+      "title": "Conversation 2"
     },
     {
       "type": "sdialog",
@@ -70,13 +146,47 @@
           "q": "Why won’t the woman buy five notebooks?",
           "options": [
             "She dislikes the notebooks.",
-            "She only needs two.",
             "The discount is too small.",
+            "She only needs two.",
             "She has no cash."
           ],
-          "ans": 1,
-          "explain": "B 正确：女生只需要两本，达不到五本的折扣量。A 不喜欢、C 折扣太小、D 没现金，均无依据。",
+          "ans": 2,
+          "explain": "C 正确：女生只需要两本，达不到五本的折扣量。A 不喜欢、B 折扣太小、D 没现金，均无依据。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：如果购买五本或更多，这家店会以半价出售这些笔记本。",
+        "女：我只需要两本，所以我就按正常价格付款。"
+      ],
+      "vocab": [
+        {
+          "term": "half price",
+          "pos": "名词短语",
+          "meaning": "半价",
+          "note": "指商品原价的一半，常用于促销语境；搭配介词 at 表示「以半价」。",
+          "example": "All the books in the shop are sold at half price this weekend.（这家店所有书籍本周末半价出售。）"
+        },
+        {
+          "term": "regular price",
+          "pos": "名词短语",
+          "meaning": "正常价格，原价",
+          "note": "与折扣价、促销价相对，指商品未打折时的常规售价。",
+          "example": "If you don't have a coupon, you have to pay the regular price.（如果你没有优惠券，就得按原价付款。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The store sells these notebooks at half price if you buy five or more.",
+          "structure": "主句为 The store sells these notebooks，at half price 是方式状语，if 引导条件状语从句。",
+          "translation": "如果购买五本或更多，这家店会以半价出售这些笔记本。",
+          "note": "if 引导的条件状语从句用一般现在时表将来，five or more 表示「五本或更多」。"
+        },
+        {
+          "sentence": "I only need two, so I’ll just pay the regular price.",
+          "structure": "so 连接并列句，前半句 I only need two 表原因，后半句 I’ll just pay the regular price 表结果。",
+          "translation": "我只需要两本，所以我就按正常价格付款。",
+          "note": "so 在此处是并列连词，表因果关系，意为「所以」。"
         }
       ]
     }

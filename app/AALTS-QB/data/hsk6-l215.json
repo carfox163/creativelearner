@@ -25,8 +25,8 @@
           "options": [
             "A. 增肌",
             "B. 减脂",
-            "C. 增强体质",
-            "D. 提高柔韧性"
+            "D. 提高柔韧性",
+            "C. 增强体质"
           ],
           "ans": 1,
           "explain": "女士在对话中明确提到她的主要健身目标是减脂，同时增强体质。",
@@ -37,11 +37,11 @@
           "q": "教练建议女士每周进行多少次有氧运动？",
           "options": [
             "A. 两次",
+            "D. 五次",
             "B. 三次",
-            "C. 四次",
-            "D. 五次"
+            "C. 四次"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "教练建议女士每周进行三次有氧运动，每次40分钟。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "教练建议女士每周进行多少次力量训练？",
           "options": [
-            "A. 一次",
-            "B. 两次",
+            "D. 四次",
             "C. 三次",
-            "D. 四次"
+            "A. 一次",
+            "B. 两次"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "教练建议女士每周进行两次力量训练，每次50分钟。",
           "score": 1
         },
@@ -62,14 +62,62 @@
           "type": "ldialog",
           "q": "教练对女士的饮食有什么建议？",
           "options": [
-            "A. 多吃高脂肪食物",
-            "B. 少吃蔬菜水果",
             "C. 多吃蔬菜水果，少吃高脂肪食物",
-            "D. 只吃蛋白质"
+            "B. 少吃蔬菜水果",
+            "D. 只吃蛋白质",
+            "A. 多吃高脂肪食物"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "教练建议女士多吃蔬菜水果，少吃高脂肪食物，保证蛋白质的摄入。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: Hello, I'd like to know how to make a fitness plan that suits me.",
+        "M: Of course. What's your current exercise level? For example, how many times a week do you work out?",
+        "W: I work out three times a week, but the results aren't especially obvious.",
+        "M: OK, do you have any chronic illnesses or joint problems?",
+        "W: No, I'm fairly healthy.",
+        "M: Then what's your main fitness goal? Fat loss or muscle gain?",
+        "W: Mainly I want to lose fat and improve my fitness.",
+        "M: Understood. Do you have time for high-intensity aerobic exercise, such as running or swimming?",
+        "W: I can run three times a week and swim once.",
+        "M: Then I'd suggest three aerobic sessions a week, 40 minutes each, plus two strength-training sessions, 50 minutes each. How does that sound?",
+        "W: Sounds good; I'll try it. What should I pay attention to in my diet?",
+        "M: I'd suggest eating more vegetables and fruit, cutting down on high-fat food, and ensuring enough protein intake.",
+        "W: OK, thank you for the advice; I'll follow your plan.",
+        "M: You're welcome. Contact me anytime you have questions."
+      ],
+      "vocab": [
+        {
+          "term": "健身计划",
+          "pos": "名词短语",
+          "meaning": "安排锻炼的方案",
+          "note": "fitness plan",
+          "example": "教练为她制定健身计划。"
+        },
+        {
+          "term": "有氧运动",
+          "pos": "名词",
+          "meaning": "提升心肺的耐力运动",
+          "note": "aerobic exercise",
+          "example": "跑步游泳属于有氧运动。"
+        },
+        {
+          "term": "力量训练",
+          "pos": "名词短语",
+          "meaning": "增强肌肉力量的训练",
+          "note": "strength training",
+          "example": "每周安排两次力量训练。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "那我建议您每周进行三次有氧运动，每次40分钟，再加上两次力量训练，每次50分钟。",
+          "structure": "建议句，先给出有氧次数与时长，再补充力量训练次数与时长。",
+          "translation": "Then I'd suggest three aerobic sessions a week, 40 minutes each, plus two strength-training sessions, 50 minutes each.",
+          "note": "suggest doing sth.；plus 连接两类训练；each 表每次时长。"
         }
       ]
     }

@@ -25,40 +25,103 @@
           "type": "ldialog",
           "q": "Why doesn't the man want to leave on the morning of the 30th?",
           "options": [
-            "Tickets are cheaper later.",
+            "He wants to travel with a friend.",
             "He has a class until five.",
-            "The hotel is not booked.",
-            "He wants to travel with a friend."
+            "Tickets are cheaper later.",
+            "The hotel is not booked."
           ],
           "ans": 1,
-          "explain": "B 正确：男士 30 日下午五点才下课，所以走不了早班车。A 是女士先说的事实，不是他的理由。",
+          "explain": "B 正确：男士 30 日下午五点才下课，所以走不了早班车。C 是女士先说的事实，不是他的理由。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "Why does the woman suggest a train arriving before eight?",
           "options": [
-            "The museum closes at eight.",
             "The man can still use the subway.",
+            "The museum closes at eight.",
             "The hotel check-in ends at eight.",
             "Tickets are cheaper before eight."
           ],
-          "ans": 1,
-          "explain": "B 正确：她想让男士到站后还能坐地铁去老城区住宿。",
+          "ans": 0,
+          "explain": "A 正确：她想让男士到站后还能坐地铁去老城区住宿。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "How will they spend the five days?",
           "options": [
-            "Two days in the old town, two in the mountains, one for shopping.",
             "Three days in the mountains.",
-            "Four days in the old town.",
-            "One day in the old town and four shopping."
+            "One day in the old town and four shopping.",
+            "Two days in the old town, two in the mountains, one for shopping.",
+            "Four days in the old town."
           ],
-          "ans": 0,
-          "explain": "A 正确：女士建议两天老城与博物馆、两天郊外山区，剩一天购物和吃火锅。",
+          "ans": 2,
+          "explain": "C 正确：女士建议两天老城与博物馆、两天郊外山区，剩一天购物和吃火锅。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：你已经规划好国庆假期的旅行了吗？",
+        "男：还没怎么规划。我原本想去成都，但那周的火车票太贵了。",
+        "女：那30号坐高铁去、4号回来怎么样？假期第一天之后票价就会降下来。",
+        "男：有道理，但我30号有课要上到五点。",
+        "女：那就坐晚上的火车。十点才到，是有点晚，但如果酒店离车站近的话也没问题。",
+        "男：我更想住在老城区，然后坐地铁出行。",
+        "女：那就订一班八点前到的火车，这样你还能赶上地铁。",
+        "男：我们该待几天呢？四天感觉太赶了。",
+        "女：要我说就住五晚。两天逛老城区和博物馆，两天去市郊的山里玩。",
+        "男：这样还剩一天可以购物和吃火锅。",
+        "女：太完美了。我今晚就找酒店，给你发三个每晚三百元以内的选项。"
+      ],
+      "vocab": [
+        {
+          "term": "high-speed train",
+          "pos": "名词词组",
+          "meaning": "高铁，高速列车",
+          "note": "日常出行场景高频词组，也可简称为HSR（high-speed rail），侧重指轨道交通系统；high-speed train侧重指单趟列车。",
+          "example": "Taking the high-speed train is much faster than driving for long-distance travel. 长途出行坐高铁比开车快得多。"
+        },
+        {
+          "term": "would rather",
+          "pos": "情态动词词组",
+          "meaning": "宁愿，更愿意",
+          "note": "后接动词原形，表达偏好选择；如果表示「宁愿做某事也不愿做另一件事」，常用would rather do... than do...结构。",
+          "example": "I would rather walk home than take a crowded bus after work. 下班后我宁愿走路回家也不想挤公交。"
+        },
+        {
+          "term": "rushed",
+          "pos": "形容词",
+          "meaning": "仓促的，赶时间的",
+          "note": "由动词rush（匆忙）的过去分词转化而来，既可以形容人忙碌急促，也可以形容行程、安排等过于紧凑。",
+          "example": "Don't make a rushed decision before you know all the details. 在了解所有细节之前，不要仓促做决定。"
+        },
+        {
+          "term": "feel",
+          "pos": "系动词",
+          "meaning": "给人……感觉，感觉起来",
+          "note": "此处不是「触摸」的实义动词用法，而是后接形容词作表语，表达主观感受或事物给人的印象。",
+          "example": "This room feels warm even in winter because of the sunlight. 因为有阳光，这个房间哪怕在冬天也感觉很暖和。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It arrives at ten, which is late but fine if the hotel is near the station.",
+          "structure": "主句是It arrives at ten，说明火车的到达时间；which引导非限制性定语从句，修饰前面整个主句的情况，从句里又包含if引导的条件状语从句，补充说明「没问题」的前提。",
+          "translation": "火车十点才到，是有点晚，但如果酒店离车站近的话也没问题。",
+          "note": "非限制性定语从句用which指代前面整件事，是口语里补充说明的常用结构；if条件句在这里表假设，翻译时可以提前说前提，更符合中文表达习惯。"
+        },
+        {
+          "sentence": "Then book a train that arrives before eight, so you can still use the subway.",
+          "structure": "主句是祈使句book a train，给出订票建议；that引导定语从句修饰train，说明火车的到达时间要求；so引导结果状语从句，点明这样做的好处。",
+          "translation": "那就订一班八点前到的火车，这样你还能赶上地铁。",
+          "note": "祈使句在对话里常用来提建议，语气比较自然；that引导的定语从句修饰事物时，在从句中作主语，不能省略。"
+        },
+        {
+          "sentence": "I'll look for hotels tonight and send you three choices under three hundred a night.",
+          "structure": "主句是I'll look for hotels... and send you three choices...，是并列的两个谓语动作；tonight是时间状语，under three hundred a night是后置定语修饰choices，说明价格范围。",
+          "translation": "我今晚就找酒店，给你发三个每晚三百元以内的选项。",
+          "note": "under加价格表示「低于、在……以内」，是描述预算的常用表达；send you three choices是双宾语结构，也可以说send three choices to you。"
         }
       ]
     }

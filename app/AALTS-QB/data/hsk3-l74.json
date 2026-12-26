@@ -23,12 +23,12 @@
           "type": "match",
           "q": "关于牛奶的对话内容是什么？",
           "options": [
-            "朋友忘了买牛奶",
             "朋友买了牛奶",
             "朋友不喜欢牛奶",
+            "朋友忘了买牛奶",
             "朋友买了水果和蔬菜"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话内容，W说'我记得你不喜欢喝牛奶，所以没买'，所以正确答案是'朋友不喜欢牛奶'。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "他们计划做什么？",
           "options": [
-            "一起看电影",
             "一起去超市",
             "一起做饭",
-            "一起购物"
+            "一起购物",
+            "一起看电影"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，M提议'我们一起去看电影吧！'，W同意了，所以正确答案是'一起看电影'。",
           "score": 1
         },
@@ -51,10 +51,10 @@
           "options": [
             "W不喜欢牛奶",
             "W忘了买",
-            "W不喜欢水果",
-            "W记得M不喜欢牛奶"
+            "W记得M不喜欢牛奶",
+            "W不喜欢水果"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "根据对话内容，W说'我记得你不喜欢喝牛奶，所以没买'，所以正确答案是'W记得M不喜欢牛奶'。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "match",
           "q": "M和W的关系是什么？",
           "options": [
-            "同事",
             "同学",
             "朋友",
+            "同事",
             "家人"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话内容，他们讨论日常事情并一起计划活动，所以他们是朋友关系。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Did you go to the supermarket yesterday?",
+        "W: Yes, I bought some fruit and vegetables.",
+        "M: Why didn't you buy milk?",
+        "W: I remember you don't like milk, so I didn't buy it.",
+        "M: Oh, by the way, are you free this afternoon?",
+        "W: I'm free. What's up?",
+        "M: Let's go see a movie together!",
+        "W: Sure, sure!"
+      ],
+      "vocab": [
+        {
+          "term": "超市",
+          "pos": "名词",
+          "meaning": "综合售卖食品日用品的商店",
+          "note": "也称超级市场",
+          "example": "你昨天去超市了吗？"
+        },
+        {
+          "term": "牛奶",
+          "pos": "名词",
+          "meaning": "乳类饮品",
+          "note": "常指鲜牛奶",
+          "example": "你为什么不买牛奶呢？"
+        },
+        {
+          "term": "有空",
+          "pos": "动词短语",
+          "meaning": "有空闲时间",
+          "note": "与忙碌相对",
+          "example": "你今天下午有空吗？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我记得你不喜欢喝牛奶，所以没买。",
+          "structure": "因果复句：“所以”连接，前句说记得对方不爱喝，后句给出没买牛奶的结果。",
+          "translation": "I remember you don't like milk, so I didn't buy it.",
+          "note": "“记得”指记住；“所以”表由此导致的结果。"
         }
       ]
     }

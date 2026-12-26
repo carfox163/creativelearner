@@ -24,14 +24,50 @@
           "type": "sdialog",
           "q": "这位男士计划什么时候去健身房？",
           "options": [
-            "这个周末",
             "上周",
-            "已经去了",
-            "不去了"
+            "不去了",
+            "这个周末",
+            "已经去了"
           ],
-          "ans": 0,
-          "explain": "中文解析：男士说打算这个周末去试试，因此答案是‘这个周末’。‘上周’是女士去的时间，‘已经去了’和‘不去了’与男士的计划不符。",
+          "ans": 2,
+          "explain": "男士说打算这个周末去试试，因此答案是‘这个周末’。‘上周’是女士去的时间，‘已经去了’和‘不去了’与男士的计划不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Have you been to the gym lately?",
+        "W: Yes, I went three times last week. What about you?",
+        "M: I haven't gone yet; I plan to try it this weekend."
+      ],
+      "vocab": [
+        {
+          "term": "健身房",
+          "pos": "n.",
+          "meaning": "进行体育锻炼的场所。",
+          "note": "锻炼场所。",
+          "example": "你最近去健身房了吗？"
+        },
+        {
+          "term": "上周",
+          "pos": "phr.",
+          "meaning": "上一个星期。",
+          "note": "前一周。",
+          "example": "嗯，上周去了三次。"
+        },
+        {
+          "term": "试试",
+          "pos": "v.",
+          "meaning": "先体验一次。",
+          "note": "尝试体验。",
+          "example": "打算这个周末去试试。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "嗯，上周去了三次。你呢？",
+          "structure": "省略主语的应答句；上周 为时间状语，三次 为频次补语；你呢 为反问。",
+          "translation": "Yes, I went three times last week. What about you?",
+          "note": "gym 指健身房；try 指尝试。"
         }
       ]
     },
@@ -47,13 +83,49 @@
           "q": "这位男士每周跑步几次？",
           "options": [
             "每天",
+            "不跑",
             "三次",
-            "两次",
-            "不跑"
+            "两次"
           ],
-          "ans": 1,
-          "explain": "中文解析：男士说每周跑三次，因此答案是‘三次’。‘每天’、‘两次’和‘不跑’都与男士的说法不符。",
+          "ans": 2,
+          "explain": "男士说每周跑三次，因此答案是‘三次’。‘每天’、‘两次’和‘不跑’都与男士的说法不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: Do you go running every day?",
+        "M: No, I run three times a week. What about you?",
+        "W: I hardly ever run; I like swimming."
+      ],
+      "vocab": [
+        {
+          "term": "跑步",
+          "pos": "n.",
+          "meaning": "慢跑锻炼。",
+          "note": "户外慢跑。",
+          "example": "你每天都跑步吗？"
+        },
+        {
+          "term": "几乎不",
+          "pos": "phr.",
+          "meaning": "很少、几乎从不。",
+          "note": "极少。",
+          "example": "我几乎不跑。"
+        },
+        {
+          "term": "游泳",
+          "pos": "n.",
+          "meaning": "在水中游动的运动。",
+          "note": "水上运动。",
+          "example": "我喜欢游泳。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我几乎不跑，我喜欢游泳。",
+          "structure": "我 为主语，几乎不跑 为谓语；后句 我 为主语，喜欢 为谓语，游泳 为宾语。",
+          "translation": "I hardly ever run; I like swimming.",
+          "note": "hardly ever 指几乎不；swimming 指游泳。"
         }
       ]
     },
@@ -70,12 +142,48 @@
           "options": [
             "跑步机",
             "椭圆机",
-            "都不好",
-            "不知道"
+            "不知道",
+            "都不好"
           ],
-          "ans": 2,
-          "explain": "中文解析：男士觉得椭圆机更好，因此答案是‘椭圆机’。‘跑步机’是女士觉得还可以的，‘都不好’和‘不知道’与男士的说法不符。",
+          "ans": 3,
+          "explain": "男士觉得椭圆机更好，因此答案是‘椭圆机’。‘跑步机’是女士觉得还可以的，‘都不好’和‘不知道’与男士的说法不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you think this treadmill works well?",
+        "W: It's all right, but I think the elliptical is better. Have you tried it?",
+        "M: I have, but I find it too tiring."
+      ],
+      "vocab": [
+        {
+          "term": "跑步机",
+          "pos": "n.",
+          "meaning": "室内跑步健身器械。",
+          "note": "跑步器械。",
+          "example": "你觉得这个跑步机好用吗？"
+        },
+        {
+          "term": "椭圆机",
+          "pos": "n.",
+          "meaning": "低冲击有氧训练器械。",
+          "note": "健身器械。",
+          "example": "我觉得那个椭圆机更好。"
+        },
+        {
+          "term": "太累",
+          "pos": "adj.",
+          "meaning": "使人很疲乏。",
+          "note": "疲倦费力。",
+          "example": "但是我觉得太累了。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "还可以，不过我觉得那个椭圆机更好。你试过吗？",
+          "structure": "应答句 还可以 为表语；不过 引出转折分句，我 为主语，觉得 为谓语，从句作宾语。",
+          "translation": "It's all right, but I think the elliptical is better. Have you tried it?",
+          "note": "treadmill 指跑步机；elliptical 指椭圆机。"
         }
       ]
     }

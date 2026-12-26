@@ -20,56 +20,97 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main purpose of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "面试官和应聘者之间的对话主要目的是进行初步的面试，了解应聘者的背景和动机。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What did the candidate do before joining the consulting firm?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "应聘者在加入咨询公司之前毕业于牛津大学，获得了商业管理学位。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "Why is the candidate interested in working for this company?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "A product launch meeting",
+            "A business negotiation",
+            "A preliminary interview to assess the candidate's background and motivation",
+            "A team-building workshop"
           ],
           "ans": 2,
-          "explain": "应聘者对公司的创新可持续商业实践印象深刻，并且看重团队合作和职业发展。",
-          "score": 1
+          "explain": "面试官和应聘者之间的对话主要目的是进行初步的面试，了解应聘者的背景和动机。",
+          "type": "ldialog",
+          "q": "What is the main purpose of the interview?"
         },
         {
-          "type": "ldialog",
-          "q": "How did the candidate handle a difficult project?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "She graduated from Oxford with a Business Administration degree",
+            "She worked at a hospital",
+            "She ran a family shop",
+            "She studied engineering"
+          ],
+          "ans": 0,
+          "explain": "应聘者在加入咨询公司之前毕业于牛津大学，获得了商业管理学位。",
+          "type": "ldialog",
+          "q": "What was the candidate's education background?"
+        },
+        {
+          "options": [
+            "Impressed by the company's innovative sustainable business practices, and values teamwork and professional growth",
+            "The office is near her home",
+            "The salary is the highest in town",
+            "The job requires no experience"
+          ],
+          "ans": 0,
+          "explain": "应聘者对公司的创新可持续商业实践印象深刻，并且看重团队合作和职业发展。",
+          "type": "ldialog",
+          "q": "What impresses the candidate about the company?"
+        },
+        {
+          "options": [
+            "Canceled the product line",
+            "Asked the client to postpone",
+            "Did the work entirely on her own",
+            "Coordinated with suppliers and found alternative solutions to meet the deadline"
           ],
           "ans": 3,
           "explain": "应聘者通过协调供应商并找到替代解决方案，帮助团队在紧张的截止日期前成功推出了新产品线。",
-          "score": 1
+          "type": "ldialog",
+          "q": "How did the candidate help the team meet the deadline?"
+        }
+      ],
+      "translation": [
+        "男：早上好，萨拉，欢迎来公司。我是 HR 经理马克。",
+        "女：早上好，马克，感谢邀请。",
+        "男：先介绍一下你自己和背景？",
+        "女：好，牛津大学工商管理专业毕业。毕业后在咨询公司工作三年，帮企业做市场分析和战略。现在想找新挑战，相信这个岗位很匹配我的技能。",
+        "男：有意思，为什么特别想进我们公司？",
+        "女：关注贵公司有段时间，可持续经营的创新做法令人印象深刻。另外了解到你们重视团队合作和职业成长，这对我很重要。",
+        "男：很好，描述一次你应对困难项目或客户的经历？",
+        "女：当然。上一份工作中，团队要在紧截止日前推出新产品线，遇到供应中断等意外挑战。我主动协调供应商、找替代方案，帮团队赶上截止日。项目成功，该季度销售额增长 15%。",
+        "男：不错，工作压力怎么应对？",
+        "女：保持清晰日程、短休息能让我专注。另外和团队坦诚沟通，及时解决问题。压力大时走开散散步，理清思路。",
+        "男：好，今天先到这，感谢来面试，很快联系你。",
+        "女：谢谢马克，等你回复。"
+      ],
+      "vocab": [
+        {
+          "term": "consulting",
+          "pos": "n.",
+          "meaning": "咨询；顾问服务",
+          "note": "动词 consult。",
+          "example": "A consulting firm.（咨询公司。）"
+        },
+        {
+          "term": "analysis",
+          "pos": "n.",
+          "meaning": "分析；解析",
+          "note": "可数/不可数。",
+          "example": "Market analysis.（市场分析。）"
+        },
+        {
+          "term": "supply chain",
+          "pos": "n.",
+          "meaning": "供应链",
+          "note": "固定搭配。",
+          "example": "Supply chain disruptions.（供应中断。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "After graduation, I worked for three years at a consulting firm, helping companies with market analysis and strategy.",
+          "structure": "after 时间状语；主谓宾；helping 现在分词伴随；at a firm 地点。",
+          "translation": "毕业后在咨询公司工作三年，帮企业做市场分析和战略。",
+          "note": "consulting 咨询；analysis 分析。"
         }
       ]
     }

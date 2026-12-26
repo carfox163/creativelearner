@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "他们为什么要租借语音导览设备？",
           "options": [
-            "A. 为了拍照留念",
             "B. 为了更好地了解展品",
+            "D. 为了学习中文",
             "C. 为了节省时间",
-            "D. 为了学习中文"
+            "A. 为了拍照留念"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "因为说话人提到租借语音导览设备能更好地了解展品。",
           "score": 1
         },
@@ -37,11 +37,11 @@
           "q": "陶器展厅在哪个方向？",
           "options": [
             "A. 右转走一段路",
-            "B. 前面拐弯左转",
             "C. 电梯上去",
+            "B. 前面拐弯左转",
             "D. 直接在入口处"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "因为说话人明确指出陶器展厅在前面拐弯左转。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "他们计划先去哪里参观？",
           "options": [
-            "A. 陶器展厅",
-            "B. 铜器展厅",
+            "D. 现代艺术展厅",
             "C. 书法展厅",
-            "D. 现代艺术展厅"
+            "A. 陶器展厅",
+            "B. 铜器展厅"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "因为说话人明确表示直接去陶器展厅。",
           "score": 1
         },
@@ -62,14 +62,56 @@
           "type": "ldialog",
           "q": "说话人是否愿意帮助他们？",
           "options": [
-            "A. 不愿意",
             "B. 只回答问题",
-            "C. 愿意随时回答问题",
-            "D. 已经走开了"
+            "A. 不愿意",
+            "D. 已经走开了",
+            "C. 愿意随时回答问题"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "因为说话人提到如果有什么问题可以随时问他。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you here to visit the museum?",
+        "W: Yes, we are. We're very interested in ancient Chinese relics.",
+        "M: Very good, this way please. You can rent audio guide devices so you can understand the exhibits better.",
+        "W: OK, thanks. Which direction is the pottery hall?",
+        "M: Turn left at the corner ahead, then walk a bit and you'll see the sign.",
+        "W: Got it, then let's go straight there.",
+        "M: OK, feel free to ask me anytime if you have questions.",
+        "W: OK, thank you very much.",
+        "M: You're welcome, hope you enjoy the visit!"
+      ],
+      "vocab": [
+        {
+          "term": "语音导览设备",
+          "pos": "n.",
+          "meaning": "可听取讲解的租借设备。",
+          "note": "音频解说器。",
+          "example": "你们可以租借语音导览设备。"
+        },
+        {
+          "term": "展品",
+          "pos": "n.",
+          "meaning": "陈列展出的物品。",
+          "note": "陈列品。",
+          "example": "这样能更好地了解展品。"
+        },
+        {
+          "term": "陶器",
+          "pos": "n.",
+          "meaning": "陶土烧制的器物。",
+          "note": "陶制品。",
+          "example": "请问陶器展厅在哪个方向？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你们可以租借语音导览设备，这样能更好地了解展品。",
+          "structure": "你们 为主语，可以租借 为谓语，语音导览设备 为宾语，这样能更好地了解展品 为目的从句。",
+          "translation": "You can rent audio guide devices so you can understand the exhibits better.",
+          "note": "audio guide 指语音导览；pottery 指陶器。"
         }
       ]
     }

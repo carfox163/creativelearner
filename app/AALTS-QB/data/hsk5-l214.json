@@ -24,11 +24,11 @@
           "q": "这位女士想要租什么样的房子？",
           "options": [
             "A. 一套单居室",
-            "B. 一套两居室",
             "C. 三居室",
-            "D. 公寓"
+            "D. 公寓",
+            "B. 一套两居室"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "这位女士明确表示想要租一套两居室的房子。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "女士对装修有什么要求？",
           "options": [
-            "A. 装修豪华",
             "B. 简单装修",
+            "A. 装修豪华",
             "C. 装修现代",
             "D. 不需要装修"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士表示对装修没什么特别的要求，简单装修就行。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "女士的月租金预算是多少？",
           "options": [
-            "A. 3000元",
-            "B. 4000元",
+            "D. 6000元",
             "C. 5000元",
-            "D. 6000元"
+            "A. 3000元",
+            "B. 4000元"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "女士明确表示每月租金在5000元左右。",
           "score": 1
         },
@@ -62,14 +62,60 @@
           "type": "ldialog",
           "q": "他们约定什么时间见面看房？",
           "options": [
+            "D. 傍晚六点",
             "A. 上午九点",
             "B. 中午十二点",
-            "C. 下午三点",
-            "D. 傍晚六点"
+            "C. 下午三点"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "男士表示下午三点见面。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what kind of place are you looking to rent?",
+        "W: I'd like a two-bedroom, preferably near the city center.",
+        "M: Any decoration requirements?",
+        "W: Nothing special; simple decoration is fine.",
+        "M: What's your budget?",
+        "W: Around 5,000 yuan a month.",
+        "M: We have one that fits your requirements; interested in seeing it?",
+        "W: Of course, can you tell me the exact location?",
+        "M: It's on XX Road, with convenient transport and full facilities nearby.",
+        "W: All right, can I view it tomorrow?",
+        "M: Sure, let's meet at three in the afternoon.",
+        "W: All right, thank you.",
+        "M: You're welcome, looking forward to your visit."
+      ],
+      "vocab": [
+        {
+          "term": "两居室",
+          "pos": "名词",
+          "meaning": "两间卧室住房",
+          "note": "两间卧室住房",
+          "example": "She wants a two-bedroom."
+        },
+        {
+          "term": "装修",
+          "pos": "名词",
+          "meaning": "房屋装饰修缮",
+          "note": "房屋装饰修缮",
+          "example": "Simple decoration is fine."
+        },
+        {
+          "term": "预算",
+          "pos": "名词",
+          "meaning": "可承受费用",
+          "note": "可承受费用",
+          "example": "Her budget is 5,000 yuan a month."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "它位于XX路，交通便利，周边设施齐全。",
+          "structure": "并列复句，并列位置、交通便利与周边设施三项信息。",
+          "translation": "It's on XX Road, with convenient transport and full facilities nearby.",
+          "note": "「设施齐全」指生活配套完备。"
         }
       ]
     }

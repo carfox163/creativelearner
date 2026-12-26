@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士每周去健身房几次？",
           "options": [
-            "每周一次",
             "每周三次",
-            "每周五次",
-            "每周两次"
+            "每周一次",
+            "每周两次",
+            "每周五次"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，女士说她是每周来三次健身房。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "这位男士喜欢哪种运动器械？",
           "options": [
-            "跑步机",
             "哑铃",
+            "椭圆机",
             "划船机",
-            "椭圆机"
+            "跑步机"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，男士说更喜欢做哑铃。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "女士是否偶尔会做力量训练？",
           "options": [
-            "是的，她经常做",
-            "不，她不喜欢",
             "是的，她偶尔会试试",
-            "没有提到"
+            "不，她不喜欢",
+            "没有提到",
+            "是的，她经常做"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话内容，女士说偶尔也会试试哑铃，哑铃属于力量训练。",
           "score": 1
         },
@@ -64,13 +64,54 @@
           "q": "他们计划做什么？",
           "options": [
             "一起吃饭",
-            "一起跑步",
+            "一起购物",
             "一起锻炼",
-            "一起购物"
+            "一起跑步"
           ],
           "ans": 2,
           "explain": "根据对话内容，男士和女士计划下次一起锻炼，互相监督。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you come to the gym often lately?",
+        "W: Yes, three times a week, mainly doing aerobic exercise and strength training.",
+        "M: Which exercise do you like?",
+        "W: I like the treadmill, because it lets me control speed and incline. Do you like the treadmill too?",
+        "M: Sometimes I do, but I prefer dumbbells. What about you?",
+        "W: I occasionally try dumbbells too, but I think the treadmill is more relaxing.",
+        "M: Oh, then we can exercise together next time and supervise each other.",
+        "W: Good idea!"
+      ],
+      "vocab": [
+        {
+          "term": "跑步机",
+          "pos": "名词",
+          "meaning": "走跑器械",
+          "note": "也称跑台",
+          "example": "喜欢跑步机。"
+        },
+        {
+          "term": "哑铃",
+          "pos": "名词",
+          "meaning": "手持负重器械",
+          "note": "也称哑铃",
+          "example": "做哑铃。"
+        },
+        {
+          "term": "监督",
+          "pos": "动词",
+          "meaning": "督促看管",
+          "note": "也称督促",
+          "example": "互相监督。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "有时候我喜欢，但更喜欢做哑铃。你呢？",
+          "structure": "转折句：先写有时候喜欢跑步机，用但转折说明更喜欢哑铃。",
+          "translation": "Sometimes I do, but I prefer dumbbells. What about you?",
+          "note": "“更喜欢”即偏好。"
         }
       ]
     }

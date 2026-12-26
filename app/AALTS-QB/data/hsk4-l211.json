@@ -24,13 +24,13 @@
           "type": "ldialog",
           "q": "他们周末计划一起做什么运动？",
           "options": [
-            "A. 跑步",
             "B. 游泳",
+            "D. 跳舞",
             "C. 打球",
-            "D. 跳舞"
+            "A. 跑步"
           ],
-          "ans": 1,
-          "explain": "根据对话内容，他们计划一起游泳，所以正确答案是B。",
+          "ans": 0,
+          "explain": "根据对话内容，他们计划一起游泳，所以正确答案是A。",
           "score": 1
         },
         {
@@ -50,27 +50,68 @@
           "type": "ldialog",
           "q": "他们计划什么时候见面？",
           "options": [
-            "A. 下午",
-            "B. 早上",
+            "D. 中午",
             "C. 晚上",
-            "D. 中午"
+            "B. 早上",
+            "A. 下午"
           ],
-          "ans": 1,
-          "explain": "对话中提到早上8点见面，所以正确答案是B。",
+          "ans": 2,
+          "explain": "对话中提到早上8点见面，所以正确答案是C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "他们为什么愿意一起运动？",
           "options": [
-            "A. 因为朋友",
             "B. 因为距离近",
-            "C. 因为都爱运动",
-            "D. 因为都想去健身房"
+            "A. 因为朋友",
+            "D. 因为都想去健身房",
+            "C. 因为都爱运动"
           ],
-          "ans": 1,
-          "explain": "对话中提到健身房和游泳馆离他们家都有一定距离，所以正确答案是B。",
+          "ans": 0,
+          "explain": "对话中提到健身房和游泳馆离他们家都有一定距离，所以正确答案是A。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you have any fitness plans for the weekend?",
+        "W: I plan to run at the gym; what about you?",
+        "M: I want to go swimming, but the gym is too far; would you mind going with me?",
+        "W: Of course not, but the swimming pool is also some distance from my home.",
+        "M: Then how about meeting at the subway station at 8 a.m.?",
+        "W: OK, I'll get my sports gear ready.",
+        "M: I'm ready too; then see you this weekend!",
+        "W: See you this weekend!"
+      ],
+      "vocab": [
+        {
+          "term": "健身",
+          "pos": "动词/名词",
+          "meaning": "锻炼身体",
+          "note": "也称锻炼",
+          "example": "健身计划。"
+        },
+        {
+          "term": "游泳馆",
+          "pos": "名词",
+          "meaning": "游泳的室内场馆",
+          "note": "也称游泳池",
+          "example": "游泳馆离我家也有一段距离。"
+        },
+        {
+          "term": "运动装备",
+          "pos": "名词",
+          "meaning": "运动时穿戴用品",
+          "note": "也称运动器材",
+          "example": "准备好运动装备。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "那我们早上8点在地铁站见面怎么样？",
+          "structure": "提议句：用那承接前文，用怎么样征询见面时间与地点。",
+          "translation": "Then how about meeting at the subway station at 8 a.m.?",
+          "note": "“见面怎么样”即征询意见。"
         }
       ]
     }

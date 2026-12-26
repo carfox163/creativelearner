@@ -21,56 +21,130 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the purpose of the woman's trip?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Attending a concert",
+            "Attending a business meeting",
+            "Going on a holiday trip",
+            "Visiting relatives in Shanghai"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "The woman mentions she is traveling for a business meeting.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Why is the woman traveling to Shanghai?"
         },
         {
-          "type": "ldialog",
-          "q": "Which airport will the woman depart from?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Shanghai Pudong International Airport",
+            "Guangzhou Baiyun International Airport",
+            "Chengdu Shuangliu International Airport",
+            "Beijing Capital International Airport"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "The man asks about the departure airport, and the woman says Beijing Capital International Airport.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Which airport will the woman depart from?"
         },
         {
-          "type": "ldialog",
-          "q": "When does the woman want to return?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "On the evening of the 20th",
+            "On the morning of the 15th",
+            "On the afternoon of the 15th",
+            "On the evening of the 15th"
           ],
           "ans": 0,
           "explain": "The woman says she wants to return on the evening of the 20th.",
-          "score": 1
+          "type": "ldialog",
+          "q": "When does the woman plan to return?"
         },
         {
-          "type": "ldialog",
-          "q": "How many passengers are traveling?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Her family",
+            "Her colleague",
+            "One friend of hers",
+            "Just herself"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "The man asks how many passengers are traveling, and the woman says just herself.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Who is traveling with the woman?"
+        }
+      ],
+      "translation": [
+        "男：您好，有什么我可以帮您的吗？",
+        "女：是的，我想预订下个月去上海的机票。我要去参加一个商务会议。",
+        "男：好的。您从哪个机场出发？",
+        "女：我从北京首都国际机场出发。",
+        "男：好的。您具体想什么时候出行？",
+        "女：我计划15号上午出发。",
+        "男：好的，您对返程航班有什么偏好吗？",
+        "女：是的，我更想20号晚上回来。",
+        "男：明白了。一共有多少位乘客出行？",
+        "女：只有我自己。",
+        "男：好的。您需要什么特殊服务吗，比如餐食或者额外行李额度？",
+        "女：不用，我不需要任何额外服务。",
+        "男：好的。我帮您查一下余票。请稍等。",
+        "女：好的。谢谢。",
+        "男：我查到有一班15号上午8点出发、20号下午6点返回的航班。这个时间可以吗？",
+        "女：可以，这个时间非常合适。",
+        "男：好的。总费用是800美元。您还有什么问题吗？",
+        "女：没有了，就这些。谢谢您的帮助。",
+        "男：不客气。祝您旅途愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "book",
+          "pos": "v.",
+          "meaning": "预订（机票、酒店等）",
+          "note": "日常出行场景的高频动词，名词形式为booking，指预订的订单。",
+          "example": "I would like to book a hotel room for two nights.（我想预订一间住两晚的酒店房间。）"
+        },
+        {
+          "term": "depart",
+          "pos": "v.",
+          "meaning": "出发，启程",
+          "note": "正式场合常用的出行类动词，名词形式为departure，对应反义词为arrive。",
+          "example": "The train to Guangzhou will depart from Platform 3 in ten minutes.（开往广州的火车将在十分钟后从3号站台出发。）"
+        },
+        {
+          "term": "preference",
+          "pos": "n.",
+          "meaning": "偏好，偏爱",
+          "note": "常用搭配为have a preference for sth，指对某事物有偏好。",
+          "example": "Do you have any preference for window seats or aisle seats?（您对靠窗座位还是靠过道座位有偏好吗？）"
+        },
+        {
+          "term": "extra baggage",
+          "pos": "phr.",
+          "meaning": "额外行李，超重行李",
+          "note": "机场出行场景的固定搭配，指超出免费托运额度的行李。",
+          "example": "You need to pay an extra fee for your extra baggage.（您的额外行李需要支付额外费用。）"
+        },
+        {
+          "term": "availability",
+          "pos": "n.",
+          "meaning": "可获得性，（票、位的）余票情况",
+          "note": "服务类场景常用词，指商品或服务是否还有剩余额度可供选择。",
+          "example": "Let me check the availability of the meeting room for this afternoon.（我查一下今天下午会议室是否还可用。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd like to book a flight to Shanghai for next month.",
+          "structure": "主句为I'd like to book a flight，不定式短语to book a flight作宾语，介词短语to Shanghai修饰flight，说明目的地，for next month说明出行时间。",
+          "translation": "我想预订下个月去上海的机票。",
+          "note": "I'd like to是礼貌提出需求的常用表达，比I want to更委婉正式，适合服务类场景。"
+        },
+        {
+          "sentence": "I have a flight departing at 8:00 AM on the 15th and returning at 6:00 PM on the 20th.",
+          "structure": "主句为I have a flight，现在分词短语departing...和returning...并列作后置定语，修饰flight，分别说明出发和返程的时间。",
+          "translation": "我查到有一班15号上午8点出发、20号下午6点返回的航班。",
+          "note": "现在分词作后置定语是听力中描述事物特征的常见结构，此处用来补充说明航班的具体时间信息。"
+        },
+        {
+          "sentence": "And do you need any special services, like meals or extra baggage?",
+          "structure": "主句为Do you need any special services，介词短语like meals or extra baggage作举例说明，列举特殊服务的具体类型。",
+          "translation": "您需要什么特殊服务吗，比如餐食或者额外行李额度？",
+          "note": "like在此处是介词，用来举例，相当于such as，是口语中列举事物的常用表达。"
         }
       ]
     }

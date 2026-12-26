@@ -25,12 +25,12 @@
           "type": "match",
           "q": "Who is Grace?",
           "options": [
-            "A research scientist in sleep science.",
             "A warehouse worker at the harbor.",
             "A colleague of the speaker.",
-            "A customer waiting for a document."
+            "A customer waiting for a document.",
+            "A research scientist in sleep science."
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "Grace is mentioned as a colleague of the speaker who works at the harbor.",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What caused the delay in the parcel delivery?",
           "options": [
-            "A warehouse accident.",
-            "Bad weather.",
+            "A holiday closure.",
             "A tracking error.",
-            "A holiday closure."
+            "Bad weather.",
+            "A warehouse accident."
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "The courier mentioned a delay due to bad weather.",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "Where was the parcel initially kept?",
           "options": [
-            "The company office.",
-            "The harbor storage.",
+            "The colleague's home.",
             "The lost and found section.",
-            "The colleague's home."
+            "The harbor storage.",
+            "The company office."
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The speaker and Grace found the parcel in the lost and found section.",
           "score": 1
         },
@@ -64,14 +64,55 @@
           "type": "match",
           "q": "What is the significance of the number 7?",
           "options": [
+            "It's the company's ID code.",
             "It's Grace's lucky number.",
             "It's the last digit of the tracking number.",
-            "It's the warehouse floor number.",
-            "It's the company's ID code."
+            "It's the warehouse floor number."
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "The tracking number ends with 7, which helped identify the parcel.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：打扰，见过贴编号 7 的包裹吗？是格蕾丝的。",
+        "女：我知道你说哪个。她在找昨晚到的包裹，追踪号尾号是 7。",
+        "男：太好了！能帮忙找到吗？",
+        "女：行，查二楼储物区。遗失包裹通常放那儿。",
+        "男：找到了！多谢。",
+        "女：不客气。仔细核对追踪信息，尤其送达时间异常时。",
+        "短文：",
+        "格蕾丝在港口一家小公司上班。上周她在等睡眠研究项目的一份重要文件，但没按时到。快递说因天气恶劣延误，追踪号尾号 7。包裹最终到时略有损坏，格蕾丝便报了遗失。她向同事核实，对方建议查仓库储物。他们在失物招领处找到，标签上的 7 确认是她的。"
+      ],
+      "vocab": [
+        {
+          "term": "parcel",
+          "pos": "n.",
+          "meaning": "包裹；小包",
+          "note": "可数。",
+          "example": "A parcel labeled 7."
+        },
+        {
+          "term": "tracking",
+          "pos": "n.",
+          "meaning": "追踪；跟踪",
+          "note": "不可数。",
+          "example": "Tracking number."
+        },
+        {
+          "term": "warehouse",
+          "pos": "n.",
+          "meaning": "仓库；货栈",
+          "note": "可数。",
+          "example": "Warehouse storage."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "They found it in the lost and found section, and the number 7 on the label confirmed it was hers.",
+          "structure": "and 连接并列句；it was hers 宾语从句。",
+          "translation": "他们在失物招领处找到，标签上的 7 确认是她的。",
+          "note": "parcel 包裹；warehouse 仓库。"
         }
       ]
     }

@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士通常早餐吃什么？",
           "options": [
+            "面包和水果",
             "一个鸡蛋和一杯牛奶",
-            "牛奶和面包",
             "水果和鸡蛋",
-            "面包和水果"
+            "牛奶和面包"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话原文，女士说她通常吃一个鸡蛋和一杯牛奶。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "这位女士觉得早餐可以增加什么？",
           "options": [
-            "更多的面包",
             "更多的牛奶",
             "更多的水果",
+            "更多的面包",
             "更多的鸡蛋"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话原文，女士说觉得可以多吃点水果。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "男士对水果有什么建议？",
           "options": [
-            "水果很好",
-            "水果不好",
             "水果不能多吃",
-            "水果要多吃"
+            "水果要多吃",
+            "水果很好",
+            "水果不好"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话原文，男士说水果好，但是不要吃太多糖分高的。",
           "score": 1
         },
@@ -63,14 +63,53 @@
           "type": "match",
           "q": "他们讨论的是不是早餐？",
           "options": [
-            "是的，他们在讨论早餐",
-            "不是的，他们在讨论午餐",
             "不是的，他们在讨论晚餐",
-            "他们在讨论水果"
+            "他们在讨论水果",
+            "不是的，他们在讨论午餐",
+            "是的，他们在讨论早餐"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话开头，男士问的是早餐吃什么，所以他们在讨论早餐。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What do you usually eat for breakfast?",
+        "W: I usually eat an egg and a glass of milk, and sometimes a little bread.",
+        "M: Do you think this is OK?",
+        "W: I think it's not bad, but I think I could eat more fruit.",
+        "M: Fruit is good, but don't eat too much that is high in sugar.",
+        "W: Um, I know."
+      ],
+      "vocab": [
+        {
+          "term": "早餐",
+          "pos": "名词",
+          "meaning": "早晨吃的餐",
+          "note": "也称早饭",
+          "example": "你早餐通常吃什么？"
+        },
+        {
+          "term": "鸡蛋",
+          "pos": "名词",
+          "meaning": "家禽卵，常作早餐食物",
+          "note": "常指水煮蛋、煎蛋",
+          "example": "我通常吃一个鸡蛋和一杯牛奶。"
+        },
+        {
+          "term": "糖分",
+          "pos": "名词",
+          "meaning": "食物中所含的糖",
+          "note": "常指高糖食物",
+          "example": "不要吃太多糖分高的。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "水果好，但是不要吃太多糖分高的。",
+          "structure": "转折复句：“但是”连接，前句肯定水果好，后句提醒不要吃太多高糖食物。",
+          "translation": "Fruit is good, but don't eat too much that is high in sugar.",
+          "note": "“糖分高的”指高糖食物；“太多”指过量。"
         }
       ]
     }

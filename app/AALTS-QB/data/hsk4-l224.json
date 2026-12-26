@@ -37,10 +37,10 @@
           "type": "match",
           "q": "景泰蓝是什么？",
           "options": [
-            "食物",
+            "饮料",
             "工艺品",
             "水果",
-            "饮料"
+            "食物"
           ],
           "ans": 1,
           "explain": "景泰蓝被描述为中国的传统工艺品。",
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "北京糕点属于什么类别？",
           "options": [
-            "传统工艺品",
             "食物",
-            "饮料",
-            "服装"
+            "服装",
+            "传统工艺品",
+            "饮料"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到北京糕点是特产，属于食物类别。",
           "score": 1
         },
@@ -63,14 +63,52 @@
           "type": "match",
           "q": "北京特产中，哪种东西非常漂亮？",
           "options": [
-            "烤鸭",
             "苹果",
             "牛肉",
-            "景泰蓝"
+            "景泰蓝",
+            "烤鸭"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "对话中明确提到景泰蓝非常漂亮。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you know what specialties Beijing has?",
+        "W: Beijing has many specialties, such as roast duck, cloisonne, and Beijing pastries.",
+        "M: Roast duck is famous, but cloisonne is also special.",
+        "W: Right, cloisonne is a traditional Chinese craft, very beautiful.",
+        "M: Hmm, Beijing's specialties are indeed worth tasting and buying."
+      ],
+      "vocab": [
+        {
+          "term": "特产",
+          "pos": "名词",
+          "meaning": "地方特色产品",
+          "note": "也称土产",
+          "example": "北京有什么特产。"
+        },
+        {
+          "term": "景泰蓝",
+          "pos": "名词",
+          "meaning": "铜胎珐琅工艺品",
+          "note": "也称铜胎掐丝珐琅",
+          "example": "景泰蓝。"
+        },
+        {
+          "term": "工艺品",
+          "pos": "名词",
+          "meaning": "手工工艺制品",
+          "note": "也称工艺",
+          "example": "传统工艺品。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，景泰蓝是中国的传统工艺品，非常漂亮。",
+          "structure": "判断句：先写对，再接景泰蓝是中国传统工艺品、很漂亮。",
+          "translation": "Right, cloisonne is a traditional Chinese craft, very beautiful.",
+          "note": "“传统”即世代相传。"
         }
       ]
     }

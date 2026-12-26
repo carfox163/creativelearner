@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "What time is the British Airways flight to London?",
           "options": [
+            "7:00 PM",
             "10:30 AM",
             "3:00 PM",
-            "5:00 PM",
-            "7:00 PM"
+            "5:00 PM"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，British Airways 有两个航班，10:30 AM 和 3:00 PM，问题中询问的是 3:00 PM 的航班。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "How much is the economy class flight?",
           "options": [
-            "$800",
-            "$1,200",
             "$1,500",
-            "$2,000"
+            "$2,000",
+            "$1,200",
+            "$800"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，经济舱票价是 $1,200。",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "ldialog",
           "q": "What time should the passenger arrive at the airport?",
           "options": [
-            "One hour before",
+            "Four hours before",
             "Two hours before",
             "Three hours before",
-            "Four hours before"
+            "One hour before"
           ],
           "ans": 1,
           "explain": "根据对话内容，乘客需要在航班前两小时到达机场。",
@@ -63,14 +63,57 @@
           "type": "ldialog",
           "q": "Which airline does the passenger choose?",
           "options": [
-            "Lufthansa",
-            "Air France",
             "British Airways",
-            "Emirates"
+            "Emirates",
+            "Air France",
+            "Lufthansa"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话内容，乘客选择了 British Airways。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：早上好，小姐，想订下月北京飞伦敦的机票。",
+        "女：好的先生，想选哪家航空？英航还是汉莎？",
+        "男：更偏好英航。航班时刻？",
+        "女：上午 10:30 直飞一班，下午 3:00 一班，要哪班？",
+        "男：下午 3:00 可以，多少钱？",
+        "女：经济舱 1200 美元，商务舱 2000 美元。",
+        "男：经济舱，需要付定金吗？",
+        "女：需要，200 美元。请提前两小时到机场。",
+        "男：明白，谢谢。",
+        "女：不客气。"
+      ],
+      "vocab": [
+        {
+          "term": "direct",
+          "pos": "adj.",
+          "meaning": "直飞的；直达的",
+          "note": "形容词。",
+          "example": "A direct flight."
+        },
+        {
+          "term": "economy",
+          "pos": "n.",
+          "meaning": "经济舱；节约",
+          "note": "不可数。",
+          "example": "Economy class."
+        },
+        {
+          "term": "deposit",
+          "pos": "n.",
+          "meaning": "定金；押金",
+          "note": "可数。",
+          "example": "Pay a deposit."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There's a direct flight at 10:30 AM and another at 3:00 PM.",
+          "structure": "there be 句型；and 并列；at 时间状语。",
+          "translation": "上午 10:30 直飞一班，下午 3:00 一班。",
+          "note": "direct 直飞的；deposit 定金。"
         }
       ]
     }

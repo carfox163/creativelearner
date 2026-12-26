@@ -1,0 +1,1287 @@
+# AARTS 阅读题库 · 复盘材料补全进度（云端跑批）
+
+> 机制：Agent 直写（不用用户的免费 API key）→ 写入 `tools/review_batches/batch-rNNN.json` → `python3 tools/apply_review_batch.py tools/review_batches/batch-rXXX.json --root app/AARTS-QB/data` 校验并落盘 → 提交 main。
+> 断点续跑清单：`python3 tools/qb_review_next.py --root app/AARTS-QB/data --level cet6 --type careful --limit 20`
+
+## 字段契约（前端直接读取，不再运行时调 AI）
+- `translation`：逐段译文，**段数必须等于 material 按换行切分的段数**
+- `vocab`：`{term,pos,meaning,note,example}`，每篇 3 条
+- `analysis`：`{sentence,structure,translation,note}`，`sentence` **必须与原文逐字一致**
+
+## 本轮已完成（2026-12-24，云主机）
+
+| 批次 | 内容 | 篇数 |
+|---|---|---|
+| batch-r001 | cet6 conclude 全 6 篇 | 6 |
+| batch-r002 | cet6 tf 全 8 篇 | 8 |
+| batch-r003 / r004 | cet6 short 全 22 篇 | 22 |
+| batch-r005 / r006 | cet6 summary 全 22 篇 | 22 |
+| batch-r007 | cet6 careful 短篇 5 篇（10/18/19/20/21） | 5 |
+| batch-r008 | cet6 careful 长篇真题式 5 篇（124-2/130-1/140-1/141-2/145-1） | 5 |
+| batch-r009 | cet6 careful 多段 3 篇（124-1/130-2/132-1） | 3 |
+| batch-r010 | cet6 careful 多段 3 篇（132-2/136-1/136-2） | 3 |
+| batch-r011 | cet6 careful 多段 3 篇（137-1/137-2/140-2） | 3 |
+| batch-r012 | cet6 careful 收尾 4 篇（141-1/144-1/144-2/145-2） | 4 |
+| batch-r013 | cet6 banked 5 篇（100/102/104/106/108） | 5 |
+| batch-r014 | cet6 banked 5 篇（110/112/114/116/118） | 5 |
+| batch-r015 | cet6 banked 8 篇（120/122/124/126/128/13/130/132） | 8 |
+| batch-r016 | cet6 banked 6 篇（134/135/137/139/15/17） | 6 |
+| batch-r017 | cet6 banked 8 篇（19/21/23/25/27/29/31/33） | 8 |
+| batch-r018 | cet6 banked 8 篇（35/37/39/41/43/45/47/49） | 8 |
+| batch-r019 | cet6 banked 8 篇（51/53/55/57/59/61/63/65） | 8 |
+| batch-r020 | cet6 banked 8 篇（67/69/71/73/75/77/79/81） | 8 |
+| batch-r021 | cet6 banked 收尾 8 篇（83/86/88/90/92/94/96/98） | 8 |
+| batch-r022 | cet6 matching 2 篇（101/103） | 2 |
+| batch-r023 | cet6 matching 2 篇（105/107） | 2 |
+| batch-r024 | daxue_zh careful 8 篇（中文档首批，英文译文口径） | 8 |
+| **合计** | 阅读复盘材料 | **155 篇** |
+
+累计（2026-12-24 定时任务轮次，脚本实测）：阅读库 3651 篇 **已全部补完（3651/3651，待补 0）**。六档英文尾部、中文九档、kaoyan_en 全档（careful/matching/banked/short/tf/conclude/summary）均已清零。
+
+### 定时任务批次
+- r509–r528：cet6 matching 20 篇（113/115/117/119/121/123/125/127/129/131/133/136/138/14/140/16/18/20/22/24）
+- r529–r548：cet6 matching 20 篇（26/28/30/32/34/36/38/40/42/44/46/48/50/52/54/56/58/60/62/64）
+- r549–r566：cet6 matching 18 篇（66/68/70/72/74/76/78/80/82/84/85/87/89/91/93/95/97/99），**cet6 matching 已清零**
+- r567–r584：cet4 matching 18 篇（252/254/256/258/260/262/264/266/268/270/272/274/276/278/280/282/284/286）
+- r585–r593：cet4 matching 25 篇（288/290/292 … 338/340/346）
+- r594：cet4 matching 收尾 1 篇（cet4-matching-real-91，38 段特殊分段），**cet4 matching 已清零**
+- r595–r604：kaoyan_en careful 30 篇（kaoyan_en-01…30）
+- r605–r610：kaoyan_en careful 18 篇（kaoyan_en-31…48）
+- r611–r617：kaoyan_en careful 21 篇（kaoyan_en-49…54、careful-1/2/3/4/5/6/7/8/9、real 真题卷），**careful 已清零**
+- r618–r621：kaoyan_en matching 12 篇（kaoyan_en-55/56/57/58/59、matching-1/10/11/12/13/14/15）
+- r622–r631：kaoyan_en matching 18 篇（matching-16…37），**matching 已清零**
+- r632–r637：kaoyan_en banked 31 篇（banked-11…50/8/9），**banked 已清零**，转入 short 档
+- r638–r641：kaoyan_en short 30 篇（short-1…30），**short 已清零**
+- r642–r645：kaoyan_en tf 30 篇（tf-1…30），**tf 已清零**
+- r646–r648：kaoyan_en conclude 25 篇（conclude-1…25），**conclude 已清零**
+- r649–r651：kaoyan_en summary 25 篇（summary-1…25），**summary 已清零，全库 3651 篇补完**
+
+## 缺口矩阵（剩余）
+
+| 档位 | 缺口 |
+|---|---|
+| cet6 | 已全部清零 |
+| cet4 | 已全部清零（matching 收尾 real-91） |
+| kaoyan_en | 已全部清零（careful/matching/banked/short/tf/conclude/summary） |
+| gaokao_en / ielts / tem4 / tem8 / toefl / zhongkao_en | 已全部清零（各 230 篇） |
+| 中文类九档（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh） | 已全部清零（各 150 篇） |
+
+## 跑批顺序（既定优先级）
+1. cet6 收尾：仅剩 matching 60
+2. cet4 matching 47（四级清零）
+3. kaoyan_en 全档 → gaokao_en → ielts/tem4/tem8/toefl/zhongkao_en
+4. 中文类各档 150 篇
+
+## 注意
+- 中文材料的译文按惯例译为**英文**；英文材料译为中文。
+- 部分源文里混有中文词（如「老师们」「故宫」），译文按语义处理，不改原文。
+- 每批写完立刻 `--dry` 试跑，通过才正式写入；每批提交一次 git，push 前 `git pull --rebase`。
+- 线上发布不在本流程内：Cloudflare / Netlify 自动构建均为停止状态，需用户手动触发。
+
+## 中文档译文口径（2026-12-24 用户拍板）
+
+中文类档位（daxue_zh、gaokao_zh、hsk4-6、mhk3-4、xingce_zh、zhongkao_zh，共 1050 篇）的 `translation` 字段填**英文译文**（双语对照）。`vocab` 取中文词语，`meaning` 给中文释义，`analysis` 的 `sentence` 为中文原句、`translation` 给该句英文对应表达。首批样例见 batch-r024。
+
+---
+
+# AALTS 听力题库 · 复盘材料补全进度（2026-12-24 起）
+
+> 机制同阅读库：Agent 直写三字段（translation/vocab/analysis），dry 校验→写入→本地 commit，中途不 push。
+> 取数脚本：`/tmp/aalts_next.py`（三字段任一为空即待补；AARTS 用 `tools/qb_review_next.py`）。
+> 口径：英文档（cet4/cet6/gaokao_en/ielts/kaoyan_en/tem4/tem8/toefl/zhongkao_en）译文填中文；中文档（hsk3/4/5/6/7_9、mhk3/4）译文填英文。
+
+## 现状（脚本实测）
+- AALTS 共 6013 篇；cet4 387、cet6 385 三字段已非空（仅 vocab/analysis 条数不规整，暂不回改）。
+- 三字段齐全 **1714** 篇，待补 **4299** 篇。已清零档位：cet4 387、cet6 385、kaoyan_en 386、gaokao_en 385。剩余分布：hsk3 396、hsk4 397、hsk5 391、hsk6 389、hsk7_9 366、ielts 189、mhk3 362、mhk4 365、tem4 362、tem8 361、toefl 361、zhongkao_en 360。
+- 当前推进 ielts：sdialog、ldialog 已清零；剩余 match 19、single 40、dictation 20、retelling 20、short 20、summary 20、tf 30、translation 20 待补。
+- 试题完整性：各题型 quiz 答案、解析齐全；short/dictation/summary/translation/retelling 本就无 options，属正常，非缺陷。
+
+## 本轮批次
+| 批次 | 内容 | 篇数 |
+|---|---|---|
+| batch-r652 | kaoyan_en/sdialog（l186–l189） | 12 |
+| batch-r653 | kaoyan_en/sdialog（l190–l193） | 12 |
+| batch-r654 | kaoyan_en/sdialog（l194/l195/l21/l22） | 12 |
+| batch-r655 | kaoyan_en/sdialog（l226/l227/l228/l229） | 12 |
+| batch-r656 | kaoyan_en/sdialog（l23/l230/l231/l232） | 12 |
+| batch-r657 | kaoyan_en/sdialog（l233/l234/l235/l24） | 12 |
+| batch-r658 | kaoyan_en/sdialog（l25/l26/l27/l28） | 12 |
+| batch-r659 | kaoyan_en/sdialog（l29/l30/l31/l32） | 12 |
+| batch-r660 | kaoyan_en/sdialog（l33/l34/l35/l36） | 12 |
+| batch-r661 | kaoyan_en/sdialog（l37/l38/l39/l40） | 12 |
+| batch-r662 | kaoyan_en/ldialog（l01/l02/l03/l04） | 4 |
+| batch-r663 | kaoyan_en/ldialog（l05/l06/l07/l08） | 4 |
+| batch-r664 | kaoyan_en/ldialog（l09/l10/l11/l12） | 4 |
+| batch-r665 | kaoyan_en/ldialog（l13/l14/l15/l16） | 4 |
+| batch-r666 | kaoyan_en/ldialog（l17/l176/l177/l178） | 4 |
+| batch-r667 | kaoyan_en/ldialog（l179/l18/l180/l181） | 4 |
+| batch-r668 | kaoyan_en/ldialog（l182/l183/l184/l185） | 4 |
+| batch-r669 | kaoyan_en/ldialog（l19/l20/l206/l207） | 4 |
+| batch-r670 | kaoyan_en/ldialog（l208/l209/l210/l211） | 4 |
+| batch-r671 | kaoyan_en/ldialog（l212/l213/l214/l215），**ldialog 已清零** | 4 |
+| batch-r672 | kaoyan_en/short（l131–l138） | 8 |
+| batch-r673 | kaoyan_en/short（l139–l145/l266） | 8 |
+| batch-r674 | kaoyan_en/short（l267/l268/l269/l270/l281–l285），**short 已清零** | 9 |
+| batch-r675 | kaoyan_en/single（l196/l197/l198/l199） | 4 |
+| batch-r676 | kaoyan_en/single（l200/l201/l202/l203） | 4 |
+| batch-r677 | kaoyan_en/single（l204/l205/l237/l239） | 4 |
+| batch-r678 | kaoyan_en/single（l236/l238/l242） | 3 |
+| batch-r679 | kaoyan_en/single（l243/l244/l245） | 3 |
+| batch-r680 | kaoyan_en/single（l41/l42/l45/l241p1） | 4 |
+| batch-r681 | kaoyan_en/single（l46/l47/l48/l49/l50） | 5 |
+| batch-r682 | kaoyan_en/single（l43/l44） | 2 |
+| batch-r683 | kaoyan_en/single（l240/l241p0/l51） | 3 |
+| batch-r684 | kaoyan_en/single（l52/l53/l54/l55/l56） | 5 |
+| batch-r685 | kaoyan_en/single（l57/l58/l59/l60），**single 已清零** | 4 |
+| batch-r686 | kaoyan_en/dictation（l101/l102/l103） | 3 |
+| batch-r687 | kaoyan_en/dictation（l105/l106/l107/l108/l111） | 5 |
+| batch-r688 | kaoyan_en/dictation（l112/l113/l115/l256/l257/l258） | 6 |
+| batch-r689 | kaoyan_en/dictation（l259/l301/l302/l303/l304/l305） | 6 |
+| batch-r690 | kaoyan_en/dictation（l104/l109/l110/l114/l260），**dictation 已清零** | 5 |
+| batch-r691 | kaoyan_en/match（l216/l217/l218/l219） | 4 |
+| batch-r692 | kaoyan_en/match（l220/l221/l222/l223） | 4 |
+| batch-r693 | kaoyan_en/match（l61/l62/l224） | 3 |
+| batch-r694 | kaoyan_en/match（l71/l74/l68/l77） | 4 |
+| batch-r695 | kaoyan_en/match（l63/l64/l65） | 3 |
+| batch-r696 | kaoyan_en/match（l225/l72） | 2 |
+| batch-r697 | kaoyan_en/match（l66/l67/l69/l70） | 4 |
+| batch-r698 | kaoyan_en/match（l73/l75/l79/l80） | 4 |
+| batch-r699 | kaoyan_en/match（l76/l78），**match 已清零** | 2 |
+| batch-r700 | kaoyan_en/retelling（l116/l117/l118/l119） | 4 |
+| batch-r701 | kaoyan_en/retelling（l120/l121/l122/l123） | 4 |
+| batch-r702 | kaoyan_en/retelling（l124/l125/l126/l127） | 4 |
+| batch-r703 | kaoyan_en/retelling（l128/l129/l130/l261） | 4 |
+| batch-r704 | kaoyan_en/retelling（l262/l263/l264/l265） | 4 |
+| batch-r705 | kaoyan_en/retelling（l296/l297/l298/l299/l300），**retelling 已清零** | 5 |
+| batch-r706 | kaoyan_en/summary（l146/l147/l148/l149） | 4 |
+| batch-r707 | kaoyan_en/summary（l150/l151/l152/l153） | 4 |
+| batch-r708 | kaoyan_en/summary（l154/l155/l156/l157） | 4 |
+| batch-r709 | kaoyan_en/summary（l158/l159/l160/l271） | 4 |
+| batch-r710 | kaoyan_en/summary（l272/l273/l274/l275） | 4 |
+| batch-r711 | kaoyan_en/summary（l286/l287/l288/l289/l290），**summary 已清零** | 5 |
+| batch-r712 | kaoyan_en/tf（l100/l246/l247/l248） | 4 |
+| batch-r713 | kaoyan_en/tf（l249/l250/l251/l252） | 4 |
+| batch-r714 | kaoyan_en/tf（l253/l254/l255/l81） | 4 |
+| batch-r715 | kaoyan_en/tf（l82/l83/l84/l85） | 4 |
+| batch-r716 | kaoyan_en/tf（l86/l87/l88/l89） | 4 |
+| batch-r717 | kaoyan_en/tf（l90/l91/l92/l93） | 4 |
+| batch-r718 | kaoyan_en/tf（l94/l95/l96/l97） | 4 |
+| batch-r719 | kaoyan_en/tf（l98/l99），**tf 已清零** | 2 |
+| batch-r720 | kaoyan_en/translation（l161/l162/l163/l164/l165/l166） | 6 |
+| batch-r721 | kaoyan_en/translation（l167/l168/l169/l170/l171/l172） | 6 |
+| batch-r722 | kaoyan_en/translation（l173/l174/l175/l276/l277/l278） | 6 |
+| batch-r723 | kaoyan_en/translation（l279/l280/l291/l292/l293/l294/l295），**kaoyan_en 已清零** | 7 |
+| batch-r724 | gaokao_en/sdialog（l186/l187/l188） | 9 |
+| batch-r725 | gaokao_en/sdialog（l189/l190/l191/l192） | 12 |
+| batch-r726 | gaokao_en/sdialog（l193/l194/l195/l21） | 12 |
+| batch-r727 | gaokao_en/sdialog（l22/l226/l227/l228） | 12 |
+| batch-r728 | gaokao_en/sdialog（l229/l23/l230/l231） | 12 |
+| batch-r729 | gaokao_en/sdialog（l232/l233/l234/l235 各 pid0/1/2） | 12 |
+| batch-r730 | gaokao_en/sdialog（l24/l25/l26/l27 各 pid0/1/2） | 12 |
+| batch-r731 | gaokao_en/sdialog（l28/l29/l30/l31 各 pid0/1/2） | 12 |
+| batch-r732 | gaokao_en/sdialog（l32/l33/l34/l35 各 pid0/1/2） | 12 |
+| batch-r733 | gaokao_en/sdialog（l36/l37/l38/l39 各 pid0/1/2） | 12 |
+| batch-r734 | gaokao_en/sdialog（l40 各 pid0/1/2），**sdialog 已清零** | 3 |
+| batch-r735 | gaokao_en/ldialog（l01/l02/l03/l04） | 4 |
+| batch-r736 | gaokao_en/ldialog（l05/l06/l07/l08） | 4 |
+| batch-r737 | gaokao_en/ldialog（l09/l10/l11/l12） | 4 |
+| batch-r738 | gaokao_en/ldialog（l13/l14/l15/l16） | 4 |
+| batch-r739 | gaokao_en/ldialog（l17/l176/l177/l178） | 4 |
+| batch-r740 | gaokao_en/ldialog（l179/l18/l180/l181） | 4 |
+| batch-r741 | gaokao_en/ldialog（l182/l183/l184/l185） | 4 |
+| batch-r742 | gaokao_en/ldialog（l19/l20/l206/l207） | 4 |
+| batch-r743 | gaokao_en/ldialog（l208/l209/l210/l211） | 4 |
+| batch-r744 | gaokao_en/ldialog（l212/l213/l214/l215），**ldialog 已清零** | 4 |
+| batch-r745 | gaokao_en/short（l131/l132/l133/l134/l135/l136/l137/l138） | 8 |
+| batch-r746 | gaokao_en/short（l139/l140/l141/l142/l143/l144/l145/l266/l267/l268） | 10 |
+| batch-r747 | gaokao_en/short（l269/l270/l281/l282/l283/l284/l285），**short 已清零** | 7 |
+| batch-r748 | gaokao_en/single（l197/l198/l199/l200/l201） | 5 |
+| batch-r749 | gaokao_en/single（l196 长对话） | 1 |
+| batch-r750 | gaokao_en/single（l202/l203/l204/l238） | 4 |
+| batch-r751 | gaokao_en/single（l205/l237/l239） | 3 |
+| batch-r752 | gaokao_en/single（l236 长对话） | 1 |
+| batch-r753 | gaokao_en/single（l240/l242 长对话） | 2 |
+| batch-r754 | gaokao_en/single（l241/l243/l244/l245） | 4 |
+| batch-r755 | gaokao_en/single（l41 长对话） | 1 |
+| batch-r756 | gaokao_en/single（l42/l43/l44/l45/l46） | 5 |
+| batch-r757 | gaokao_en/single（l48 长对话） | 1 |
+| batch-r758 | gaokao_en/single（l47/l49/l50/l51/l52/l53） | 6 |
+| batch-r759 | gaokao_en/single（l57 长对话） | 1 |
+| batch-r760 | gaokao_en/single（l54/l55/l56/l58/l59/l60），**single 已清零** | 6 |
+| batch-r761 | gaokao_en/dictation（l101/l102/l105/l106/l107/l108） | 6 |
+| batch-r762 | gaokao_en/dictation（l103/l104 三段） | 2 |
+| batch-r763 | gaokao_en/dictation（l109/l111/l112/l113/l114/l115） | 6 |
+| batch-r764 | gaokao_en/dictation（l110 三段） | 1 |
+| batch-r765 | gaokao_en/dictation（l256/l257/l258/l259/l301/l302/l303/l304/l305） | 9 |
+| batch-r766 | gaokao_en/dictation（l260 五段），**dictation 已清零** | 1 |
+| batch-r767–r785 | gaokao_en/match 收尾（match 已清零） | 30 |
+| batch-r786–r793 | gaokao_en/retelling 收尾（retelling 已清零） | 25 |
+| batch-r794–r801 | gaokao_en/summary 收尾（summary 已清零） | 25 |
+| batch-r802–r810 | gaokao_en/tf 收尾（tf 已清零） | 30 |
+| batch-r811–r818 | gaokao_en/translation 收尾（**gaokao_en 全题型清零**） | 25 |
+| batch-r819–r830 | ielts/sdialog（120 篇，sdialog 已清零） | 120 |
+| batch-r831–r838 | ielts/ldialog 30 篇（剩 10 篇，转下一轮） | 30 |
+| batch-r839 | ielts/ldialog 4 篇（l177/l178/l182/l183） | 4 |
+| batch-r840 | ielts/ldialog 6 篇（l184/l185/l208/l209/l210/l211，**ldialog 已清零**） | 6 |
+| batch-r841 | ielts/match 3 篇（l216/l217/l218） | 3 |
+| batch-r842 | ielts/match 3 篇（l219/l220/l221） | 3 |
+| batch-r843 | ielts/match 3 篇（l222/l223/l224） | 3 |
+| batch-r844 | ielts/match 2 篇（l61/l62；l225 超长篇转下一轮） | 2 |
+| batch-r845 | ielts/match 1 篇（l225 28 段长对话） | 1 |
+| batch-r846–r850 | ielts/match 收尾 17 篇（l63–l80，**match 已清零**） | 17 |
+| batch-r851–r861 | ielts/tf 收尾 30 篇（l81–l100/l246–l255，**tf 已清零**） | 30 |
+| batch-r862–r864 | ielts/dictation 20 篇（l101–l115/l256–l260，**dictation 已清零**） | 20 |
+| batch-r865–r869 | ielts/retelling 20 篇（l116–l130/l261–l265，**retelling 已清零**） | 20 |
+| batch-r870–r873 | ielts/short 20 篇（l131–l145/l266–l270，**short 已清零**） | 20 |
+| batch-r874–r875 | ielts/summary 12 篇（l146–l157，剩 8 篇转下一轮） | 12 |
+| batch-r876 | ielts/summary 3 篇（l158/l159/l160） | 3 |
+| batch-r877 | ielts/summary 5 篇（l271–l275，**summary 已清零**） | 5 |
+| batch-r878 | ielts/translation 10 篇（l161–l170） | 10 |
+| batch-r879 | ielts/translation 10 篇（l171–l175/l276–l280，**translation 已清零**） | 10 |
+| batch-r880 | ielts/single 10 篇（l196–l205） | 10 |
+| batch-r881 | ielts/single 10 篇（l236–l245） | 10 |
+| batch-r882 | ielts/single 10 篇（l41–l50） | 10 |
+| batch-r883 | ielts/single 10 篇（l51–l60，**single 已清零；ielts 全题型清零**） | 10 |
+| batch-r884 | tem4/sdialog 10 篇（l186–l189） | 10 |
+| batch-r885 | tem4/sdialog 10 篇（l189–l192） | 10 |
+| batch-r886 | tem4/sdialog 10 篇（l192–l195） | 10 |
+| batch-r887 | tem4/sdialog 10 篇（l21/l226/l227/l228） | 10 |
+| batch-r888 | tem4/sdialog 8 篇（l22 长对话/l228/l229） | 8 |
+| batch-r889 | tem4/sdialog 10 篇（l23/l230/l231/l232） | 10 |
+| batch-r890 | tem4/sdialog 10 篇（l232/l233/l234/l235） | 10 |
+| batch-r891 | tem4/sdialog 10 篇（l235/l24/l25/l26） | 10 |
+| batch-r892 | tem4/sdialog 9 篇（l27/l28/l29） | 9 |
+| batch-r893 | tem4/sdialog 9 篇（l30/l31/l32） | 9 |
+| batch-r894 | tem4/sdialog 9 篇（l33/l34/l35） | 9 |
+| batch-r895 | tem4/sdialog 9 篇（l36/l37/l38） | 9 |
+| batch-r896 | tem4/sdialog 6 篇（l39/l40，**sdialog 已清零**） | 6 |
+| batch-r897 | tem4/ldialog 2 篇（l01/l02） | 2 |
+| batch-r898 | tem4/ldialog 2 篇（l03/l04） | 2 |
+| batch-r899 | tem4/ldialog 2 篇（l05/l06） | 2 |
+| batch-r900 | tem4/ldialog 2 篇（l07/l08） | 2 |
+| batch-r901 | tem4/ldialog 2 篇（l09/l10） | 2 |
+| batch-r902 | tem4/ldialog 2 篇（l11/l12） | 2 |
+| batch-r903 | tem4/ldialog 2 篇（l13/l14） | 2 |
+| batch-r904 | tem4/ldialog 2 篇（l15/l16） | 2 |
+| batch-r905 | tem4/ldialog 2 篇（l17/l176） | 2 |
+| batch-r906 | tem4/ldialog 2 篇（l177/l178） | 2 |
+| batch-r907 | tem4/ldialog 2 篇（l179/l18） | 2 |
+| batch-r908 | tem4/ldialog 2 篇（l180/l181） | 2 |
+| batch-r909 | tem4/ldialog 2 篇（l182/l183） | 2 |
+| batch-r910 | tem4/ldialog 2 篇（l184/l185） | 2 |
+| batch-r911 | tem4/ldialog 2 篇（l19/l20） | 2 |
+| batch-r912 | tem4/ldialog 2 篇（l206/l207） | 2 |
+| batch-r913 | tem4/ldialog 2 篇（l208/l209） | 2 |
+| batch-r914 | tem4/ldialog 2 篇（l210/l211） | 2 |
+| batch-r915 | tem4/ldialog 2 篇（l212/l213） | 2 |
+| batch-r916 | tem4/ldialog 2 篇（l214/l215，**ldialog 已清零**） | 2 |
+| batch-r917 | tem4/tf 6 篇（l100/l246/l247/l248/l249/l250） | 6 |
+| batch-r918 | tem4/tf 6 篇（l251/l252/l253/l254/l255/l81） | 6 |
+| batch-r919 | tem4/tf 6 篇（l82/l83/l84/l85/l86/l87） | 6 |
+| batch-r920 | tem4/tf 6 篇（l88/l89/l90/l91/l92/l93） | 6 |
+| batch-r921 | tem4/tf 6 篇（l94/l95/l96/l97/l98/l99，**tf 已清零**） | 6 |
+| batch-r922 | tem4/short 8 篇（l131-l138） | 8 |
+| batch-r923 | tem4/short 8 篇（l139-l145/l266） | 8 |
+| batch-r924 | tem4/short 4 篇（l267/l268/l269/l270，**short 已清零**） | 4 |
+| batch-r925 | tem4/summary 8 篇（l146-l153） | 8 |
+| batch-r926 | tem4/summary 8 篇（l154-l160/l271） | 8 |
+| batch-r927 | tem4/summary 4 篇（l272/l273/l274/l275，**summary 已清零**） | 4 |
+| batch-r928 | tem4/dictation 8 篇（l101-l108） | 8 |
+| batch-r929 | tem4/dictation 8 篇（l109-l115/l256） | 8 |
+| batch-r930 | tem4/dictation 4 篇（l257/l258/l259/l260，**dictation 已清零**） | 4 |
+| batch-r931 | tem4/retelling 8 篇（l116-l123） | 8 |
+| batch-r932 | tem4/retelling 8 篇（l124-l130/l261） | 8 |
+| batch-r933 | tem4/retelling 4 篇（l262-l265，**retelling 已清零**） | 4 |
+| batch-r934 | tem4/translation 8 篇（l161-l168） | 8 |
+| batch-r935 | tem4/translation 8 篇（l169-l175/l276） | 8 |
+| batch-r936 | tem4/translation 4 篇（l277-l280，**translation 已清零**） | 4 |
+| batch-r937 | tem4/match 3 篇（l216-l218） | 3 |
+| batch-r938 | tem4/match 3 篇（l219-l221） | 3 |
+| batch-r939 | tem4/match 3 篇（l222-l224） | 3 |
+| batch-r940 | tem4/match 3 篇（l225/l61/l62） | 3 |
+| batch-r941 | tem4/match 3 篇（l63-l65） | 3 |
+| batch-r942 | tem4/match 3 篇（l66-l68） | 3 |
+| batch-r943 | tem4/match 3 篇（l69-l71） | 3 |
+| batch-r944 | tem4/match 3 篇（l72-l74） | 3 |
+| batch-r945 | tem4/match 3 篇（l75-l77） | 3 |
+| batch-r946 | tem4/match 3 篇（l78-l80，**match 已清零**） | 3 |
+| batch-r947 | tem4/single 3 篇（l196/l199/l200） | 3 |
+| batch-r948 | tem4/single 3 篇（l204/l236/l237） | 3 |
+| batch-r949 | tem4/single 3 篇（l242-l244） | 3 |
+| batch-r950 | tem4/single 3 篇（l245/l42/l43） | 3 |
+| batch-r951 | tem4/single 3 篇（l44/l45/l48） | 3 |
+| batch-r952 | tem4/single 3 篇（l49/l50/l54） | 3 |
+| batch-r953 | tem4/single 3 篇（l55/l57/l58） | 3 |
+| batch-r954 | tem4/single 3 篇（l59/l201/l46） | 3 |
+| batch-r955 | tem4/single 3 篇（l47/l205/l202） | 3 |
+| batch-r956 | tem4/single 3 篇（l198/l203/l240） | 3 |
+| batch-r957 | tem4/single 4 篇（l241 双篇/l51 双篇） | 4 |
+| batch-r958 | tem4/single 3 篇（l53/l56/l60） | 3 |
+| batch-r959 | tem4/single 2 篇（l41/l238） | 2 |
+| batch-r960 | tem4/single 2 篇（l197/l52） | 2 |
+| batch-r961 | tem4/single 1 篇（l239，**tem4 已清零**） | 1 |
+| batch-r962 | tem8/sdialog 10 篇（l186-l189） | 10 |
+| batch-r963 | tem8/sdialog 10 篇（l189-l192） | 10 |
+| batch-r964 | tem8/sdialog 10 篇（l192-l195） | 10 |
+| batch-r965 | tem8/sdialog 10 篇（l21/l22/l226/l227） | 10 |
+| batch-r966 | tem8/sdialog 10 篇（l227/l228/l229/l23） | 10 |
+| batch-r967 | tem8/sdialog 10 篇（l23/l230/l231/l232） | 10 |
+| batch-r968 | tem8/sdialog 10 篇（l233/l234/l235/l24） | 10 |
+| batch-r969 | tem8/sdialog 10 篇（l24/l25/l26/l27） | 10 |
+| batch-r970 | tem8/sdialog 10 篇（l27/l28/l29/l30） | 10 |
+| batch-r971 | tem8/sdialog 10 篇（l31/l32/l33/l34） | 10 |
+| batch-r972 | tem8/sdialog 10 篇（l34/l35/l36/l37） | 10 |
+| batch-r973 | tem8/sdialog 10 篇（l37/l38/l39/l40） | 10 |
+| batch-r974 | tem8/short 8 篇（l131-l138） | 8 |
+| batch-r975 | tem8/summary 8 篇（l146-l153） | 8 |
+
+| batch-r976 | tem8/short 6 篇（l139-l144） | 6 |
+| batch-r977 | tem8/short 6 篇（l145/l266-l270） | 6 |
+| batch-r978 | tem8/summary 6 篇（l154-l159） | 6 |
+| batch-r979 | tem8/summary 6 篇（l160/l271-l275） | 6 |
+| batch-r980 | tem8/single 3 篇（l196/l197/l199） | 3 |
+| batch-r981 | tem8/single 3 篇（l198/l200/l201） | 3 |
+| batch-r982 | tem8/single 3 篇（l202/l203/l204） | 3 |
+| batch-r983 | tem8/single 3 篇（l205/l236/l237） | 3 |
+| batch-r984 | tem8/single 3 篇（l238/l239/l240） | 3 |
+| batch-r985 | tem8/single 3 篇（l241/l242/l243） | 3 |
+| batch-r986 | tem8/single 3 篇（l244/l245/l41） | 3 |
+| batch-r987 | tem8/single 3 篇（l42/l43/l44） | 3 |
+| batch-r988 | tem8/single 4 篇（l45/l46/l47/l48） | 4 |
+| batch-r989 | tem8/single 4 篇（l49/l50/l51/l52） | 4 |
+| batch-r990 | tem8/single 3 篇（l53/l54/l55） | 3 |
+| batch-r991 | tem8/single 2 篇（l56/l57） | 2 |
+| batch-r992 | tem8/single 4 篇（l57p1/l58/l59/l60） | 4 |
+| batch-r993 | tem8/ldialog 4 篇（l01-l04） | 4 |
+| batch-r994 | tem8/ldialog 4 篇（l05-l08） | 4 |
+| batch-r995 | tem8/ldialog 4 篇（l09-l12） | 4 |
+| batch-r996 | tem8/ldialog 4 篇（l13-l16） | 4 |
+| batch-r997 | tem8/ldialog 4 篇（l17/l176-l178） | 4 |
+| batch-r998 | tem8/ldialog 4 篇（l179/l18/l180/l181） | 4 |
+| batch-r999 | tem8/ldialog 4 篇（l182-l185） | 4 |
+| batch-r1000 | tem8/ldialog 4 篇（l19/l20/l206/l207） | 4 |
+| batch-r1001 | tem8/ldialog 8 篇（l208-l215） | 8 |
+| batch-r1002 | tem8/tf 8 篇（l100/l246-l252） | 8 |
+| batch-r1003 | tem8/tf 8 篇（l253-l255/l81-l85） | 8 |
+| batch-r1004 | tem8/tf 8 篇（l86-l93） | 8 |
+| batch-r1005 | tem8/tf 6 篇（l94-l99） | 6 |
+| batch-r1006 | tem8/match 4 篇（l216-l219） | 4 |
+| batch-r1007 | tem8/match 4 篇（l220-l223） | 4 |
+| batch-r1008 | tem8/match 4 篇（l224/l225/l61/l62） | 4 |
+| batch-r1009 | tem8/match 4 篇（l63-l66） | 4 |
+| batch-r1010 | tem8/match 4 篇（l67-l70） | 4 |
+| batch-r1011 | tem8/match 4 篇（l71-l74） | 4 |
+| batch-r1012 | tem8/match 3 篇（l75-l77） | 3 |
+| batch-r1013 | tem8/match 3 篇（l78-l80） | 3 |
+| batch-r1014 | tem8/dictation 3 篇（l101-l103） | 3 |
+| batch-r1015 | tem8/dictation 3 篇（l104-l106） | 3 |
+| batch-r1016 | tem8/dictation 3 篇（l107-l109） | 3 |
+| batch-r1017 | tem8/dictation 3 篇（l110-l112） | 3 |
+| batch-r1018 | tem8/dictation 3 篇（l113-l115） | 3 |
+| batch-r1019 | tem8/dictation 3 篇（l256-l258） | 3 |
+| batch-r1020 | tem8/dictation 2 篇（l259-l260） | 2 |
+| batch-r1021 | tem8/retelling 4 篇（l116-l119） | 4 |
+| batch-r1022 | tem8/retelling 4 篇（l120-l123） | 4 |
+| batch-r1023 | tem8/retelling 4 篇（l124-l127） | 4 |
+| batch-r1024 | tem8/retelling 4 篇（l128-l130/l261） | 4 |
+| batch-r1025 | tem8/retelling 4 篇（l262-l265） | 4 |
+| batch-r1026 | tem8/translation 4 篇（l161-l164） | 4 |
+| batch-r1027 | tem8/translation 4 篇（l165-l168） | 4 |
+| batch-r1028 | tem8/translation 4 篇（l169-l172） | 4 |
+| batch-r1029 | tem8/translation 5 篇（l173-l175/l276-l277） | 5 |
+| batch-r1030 | tem8/translation 3 篇（l278-l280） | 3 |
+| batch-r1031 | toefl/sdialog 6 篇（l186-l187） | 6 |
+| batch-r1032 | toefl/sdialog 6 篇（l188-l189） | 6 |
+| batch-r1033 | toefl/sdialog 6 篇（l190-l191） | 6 |
+| batch-r1034 | toefl/sdialog 6 篇（l192-l193） | 6 |
+| batch-r1035 | toefl/sdialog 6 篇（l194-l195） | 6 |
+| batch-r1036 | toefl/sdialog 6 篇（l21-l22） | 6 |
+| batch-r1037 | toefl/sdialog 6 篇（l226-l227） | 6 |
+| batch-r1038 | toefl/sdialog 6 篇（l228-l229） | 6 |
+| batch-r1039 | toefl/sdialog 6 篇（l23/l230） | 6 |
+| batch-r1040 | toefl/sdialog 6 篇（l231-l232） | 6 |
+| batch-r1041 | toefl/sdialog 6 篇（l233-l234） | 6 |
+| batch-r1042 | toefl/sdialog 6 篇（l235/l24） | 6 |
+| batch-r1043 | toefl/sdialog 6 篇（l25-l26） | 6 |
+| batch-r1044 | toefl/sdialog 6 篇（l27-l28） | 6 |
+| batch-r1045 | toefl/sdialog 6 篇（l29-l30） | 6 |
+| batch-r1046 | toefl/sdialog 6 篇（l31-l32） | 6 |
+| batch-r1047 | toefl/sdialog 6 篇（l33-l34） | 6 |
+| batch-r1048 | toefl/sdialog 6 篇（l35-l36） | 6 |
+| batch-r1049 | toefl/sdialog 6 篇（l37-l38） | 6 |
+| batch-r1050 | toefl/sdialog 6 篇（l39-l40，**sdialog 已清零**） | 6 |
+| batch-r1051 | toefl/ldialog 2 篇（l01-l02） | 2 |
+| batch-r1052 | toefl/ldialog 2 篇（l03-l04） | 2 |
+| batch-r1053 | toefl/ldialog 2 篇（l05-l06） | 2 |
+| batch-r1054 | toefl/ldialog 2 篇（l07-l08） | 2 |
+| batch-r1055 | toefl/ldialog 2 篇（l09-l10） | 2 |
+| batch-r1056 | toefl/ldialog 2 篇（l11-l12） | 2 |
+| batch-r1057 | toefl/ldialog 2 篇（l14-l15） | 2 |
+| batch-r1058 | toefl/ldialog 1 篇（l16） | 1 |
+| batch-r1059 | toefl/ldialog 1 篇（l13） | 1 |
+| batch-r1060 | toefl/ldialog 2 篇（l177-l178） | 2 |
+| batch-r1061 | toefl/ldialog 2 篇（l17/l176） | 2 |
+| batch-r1062 | toefl/ldialog 2 篇（l18/l181） | 2 |
+| batch-r1063 | toefl/ldialog 2 篇（l179/l180） | 2 |
+| batch-r1064 | toefl/ldialog 1 篇（l182） | 1 |
+| batch-r1065 | toefl/ldialog 1 篇（l183） | 1 |
+| batch-r1066 | toefl/ldialog 1 篇（l184） | 1 |
+| batch-r1067 | toefl/ldialog 1 篇（l185） | 1 |
+| batch-r1068 | toefl/ldialog 2 篇（l19-l20） | 2 |
+| batch-r1069 | toefl/ldialog 2 篇（l206-l207） | 2 |
+| batch-r1070 | toefl/ldialog 2 篇（l208/l210） | 2 |
+| batch-r1071 | toefl/ldialog 2 篇（l209/l211） | 2 |
+| batch-r1072 | toefl/ldialog 2 篇（l212/l215） | 2 |
+| batch-r1073 | toefl/ldialog 2 篇（l213-l214，**ldialog 已清零**） | 2 |
+| batch-r1074 | toefl/tf 3 篇（l100/l246/l249） | 3 |
+| batch-r1075 | toefl/tf 3 篇（l247/l248/l250） | 3 |
+| batch-r1076 | toefl/tf 6 篇（l251-l255/l81） | 6 |
+| batch-r1077 | toefl/tf 4 篇（l82-l85） | 4 |
+| batch-r1078 | toefl/tf 4 篇（l86-l89） | 4 |
+| batch-r1079 | toefl/tf 6 篇（l90-l95，**tf 已清零**） | 6 |
+| batch-r1080 | toefl/dictation 6 篇（l101-l106） | 6 |
+| batch-r1081 | toefl/dictation 7 篇（l107-l113） | 7 |
+| batch-r1082 | toefl/dictation 7 篇（l114/l115/l256-l260，**dictation 已清零**） | 7 |
+| batch-r1083 | toefl/retelling 3 篇（l116-l118） | 3 |
+| batch-r1084 | toefl/retelling 3 篇（l119-l121，**retelling 已清零**） | 3 |
+| batch-r1085 | toefl/short 6 篇（l131-l136） | 6 |
+| batch-r1086 | toefl/short 6 篇（l137-l142） | 6 |
+| batch-r1087 | toefl/short 4 篇（l143-l145/l266） | 4 |
+| batch-r1088 | toefl/short 4 篇（l267-l270，**short 已清零**） | 4 |
+| batch-r1089 | toefl/summary 6 篇（l146-l151） | 6 |
+| batch-r1090 | toefl/summary 6 篇（l152-l157） | 6 |
+| batch-r1091 | toefl/summary 4 篇（l158/l159/l160/l271） | 4 |
+| batch-r1092 | toefl/summary 4 篇（l272-l275，**summary 已清零**） | 4 |
+| batch-r1093 | toefl/translation 6 篇（l161-l166） | 6 |
+| batch-r1094 | toefl/translation 6 篇（l167-l172） | 6 |
+| batch-r1095 | toefl/translation 4 篇（l173-l175/l276） | 4 |
+| batch-r1096 | toefl/translation 4 篇（l277/l278/l279/l280，**translation 已清零**） | 4 |
+| batch-r1097 | toefl/single 3 篇（l196 双篇/l197） | 3 |
+| batch-r1098 | toefl/retelling 7 篇（l122-l128） | 7 |
+| batch-r1099 | toefl/retelling 7 篇（l129/l130/l261-l265，**retelling 清零**） | 7 |
+| batch-r1100 | toefl/tf 4 篇（l96-l99，**tf 清零**） | 4 |
+| batch-r1101 | toefl/single 3 篇（l198-l200） | 3 |
+| batch-r1102 | toefl/single 3 篇（l201-l203） | 3 |
+| batch-r1103 | toefl/single 3 篇（l204/l205/l236） | 3 |
+| batch-r1104 | toefl/single 3 篇（l237-l239） | 3 |
+| batch-r1105 | toefl/single 3 篇（l240-l242） | 3 |
+| batch-r1106 | toefl/single 3 篇（l243-l245） | 3 |
+| batch-r1107 | toefl/single 3 篇（l41-l43） | 3 |
+| batch-r1108 | toefl/single 3 篇（l44-l46） | 3 |
+| batch-r1109 | toefl/single 3 篇（l47-l49） | 3 |
+| batch-r1110 | toefl/single 3 篇（l50-l52） | 3 |
+| batch-r1111 | toefl/single 3 篇（l53-l55） | 3 |
+| batch-r1112 | toefl/single 5 篇（l56-l60，**single 清零**） | 5 |
+| batch-r1113 | toefl/match 2 篇（l216/l217） | 2 |
+| batch-r1114 | toefl/match 2 篇（l218/l219） | 2 |
+| batch-r1115 | toefl/match 2 篇（l220/l221） | 2 |
+| batch-r1116 | toefl/match 2 篇（l222/l223） | 2 |
+| batch-r1117 | toefl/match 2 篇（l224/l225） | 2 |
+| batch-r1118–r1124 | toefl/match 14 篇（l61/l62 … l73/l74） | 14 |
+| batch-r1125 | toefl/match 3 篇（l75-l77） | 3 |
+| batch-r1126 | toefl/match 3 篇（l78-l80，**match 清零，toefl 档全题型清零**） | 3 |
+| batch-r1127–r1141 | zhongkao_en/sdialog 120 篇（l186-l195/l21-l40，**sdialog 清零**） | 120 |
+| batch-r1142–r1146 | zhongkao_en/tf 30 篇（l100/l246-l255/l81-l99，**tf 清零**） | 30 |
+| batch-r1147–r1149 | zhongkao_en/dictation 20 篇（l101-l115/l256-l260，**dictation 清零**） | 20 |
+| batch-r1150–r1152 | zhongkao_en/short 20 篇（l131-l145/l266-l270，**short 清零**） | 20 |
+| batch-r1153–r1155 | zhongkao_en/retelling 20 篇（l116-l130/l261-l265，**retelling 清零**） | 20 |
+| batch-r1156–r1157 | zhongkao_en/summary 16 篇（l146-l160/l271，剩 4 篇转下一轮） | 16 |
+| batch-r1158 | zhongkao_en/summary 4 篇（l272-l275，**summary 清零**） | 4 |
+| batch-r1159–r1161 | zhongkao_en/translation 20 篇（l161-l175/l276-l280，**translation 清零**） | 20 |
+| batch-r1162–r1168 | zhongkao_en/single 24 篇（l196-l205/l236-l245/l41，剩 19 篇） | 24 |
+| batch-r1169–r1171 | zhongkao_en/single 9 篇（l42-l50，剩 10 篇） | 9 |
+| batch-r1172–r1174 | zhongkao_en/single 10 篇（l51-l60，**single 清零**） | 10 |
+| batch-r1175–r1178 | zhongkao_en/ldialog 8 篇（l01-l08，剩 32 篇） | 8 |
+| batch-r1179–r1182 | zhongkao_en/ldialog 8 篇（l09-l16，剩 24 篇） | 8 |
+| batch-r1183–r1186 | zhongkao_en/ldialog 8 篇（l17-l18/l176-l181，剩 16 篇） | 8 |
+| batch-r1187–r1189 | zhongkao_en/ldialog 6 篇（l182-l185/l19-l20，剩 10 篇） | 6 |
+| batch-r1190–r1193 | zhongkao_en/ldialog 10 篇（l206-l215，ldialog 清零） | 10 |
+| batch-r1194–r1196 | zhongkao_en/match 10 篇（l216-l225，剩 20 篇） | 10 |
+| batch-r1197–r1198 | zhongkao_en/match 8 篇（l61-l68，剩 12 篇） | 8 |
+| batch-r1199–r1201 | zhongkao_en/match 12 篇（l69-l80，zhongkao_en 整档清零） | 12 |
+| batch-r1202–r1204 | hsk3/sdialog 30 段（l186-l195，hsk3 起步） | 30 |
+| batch-r1205–r1206 | hsk3/sdialog 24 段（l21-l28，hsk3 进行中） | 24 |
+| batch-r1207–r1208 | hsk3/sdialog 24 段（l29-l36，hsk3 进行中） | 24 |
+| batch-r1209 | hsk3/sdialog 12 段（l37-l40，hsk3 进行中） | 12 |
+| batch-r1210 | hsk3/sdialog 12 段（l226-l229，hsk3 进行中） | 12 |
+| batch-r1211 | hsk3/sdialog 12 段（l230-l233，hsk3 进行中） | 12 |
+| batch-r1212 | hsk3/sdialog 6 段（l234-l235，**hsk3 sdialog 清零**） | 6 |
+| batch-r1213 | hsk3/tf 8 篇（l100/l246-l252） | 8 |
+| batch-r1214 | hsk3/tf 8 篇（l253-l255/l81-l85） | 8 |
+| batch-r1215 | hsk3/tf 8 篇（l86-l93） | 8 |
+| batch-r1216 | hsk3/tf 6 篇（l94-l99，**hsk3 tf 清零**） | 6 |
+| batch-r1217 | hsk3/dictation 8 篇（l101-l108） | 8 |
+| batch-r1218 | hsk3/dictation 8 篇（l109-l115/l256） | 8 |
+| batch-r1219 | hsk3/dictation 9 篇（l257-l260/l301-l305，**dictation 清零**） | 9 |
+| batch-r1220 | hsk3/short 8 篇（l131-l138） | 8 |
+| batch-r1221 | hsk3/short 9 篇（l139-l145/l266-l267） | 9 |
+| batch-r1222 | hsk3/short 8 篇（l268-l270/l281-l285，**short 清零**） | 8 |
+| batch-r1223 | hsk3/retelling 8 篇（l116-l123） | 8 |
+| batch-r1224 | hsk3/retelling 9 篇（l124-l130/l261-l262） | 9 |
+| batch-r1225 | hsk3/retelling 8 篇（l263-l265/l296-l300，**retelling 清零**） | 8 |
+| batch-r1226 | hsk3/summary 8 篇（l146-l153） | 8 |
+| batch-r1227 | hsk3/summary 9 篇（l154-l160/l271-l272） | 9 |
+| batch-r1228 | hsk3/summary 8 篇（l273-l275/l286-l290，**summary 清零**） | 8 |
+| batch-r1229 | hsk3/translation 8 篇（l161-l168） | 8 |
+| batch-r1230 | hsk3/translation 9 篇（l169-l175/l276-l277） | 9 |
+| batch-r1231 | hsk3/translation 8 篇（l278-l280/l291-l295，**translation 清零**） | 8 |
+| batch-r1232 | hsk3/ldialog 4 篇（l01-l04） | 4 |
+| batch-r1233 | hsk3/ldialog 4 篇（l05-l08） | 4 |
+| batch-r1234 | hsk3/ldialog 4 篇（l09-l12） | 4 |
+| batch-r1235 | hsk3/ldialog 4 篇（l13-l16） | 4 |
+| batch-r1236 | hsk3/ldialog 4 篇（l17/l176-l178） | 4 |
+| batch-r1237 | hsk3/ldialog 4 篇（l179-l181） | 4 |
+| batch-r1238 | hsk3/ldialog 4 篇（l182-l185） | 4 |
+| batch-r1239 | hsk3/ldialog 4 篇（l19/l20/l206/l207） | 4 |
+| batch-r1240 | hsk3/ldialog 4 篇（l208-l211） | 4 |
+| batch-r1241 | hsk3/ldialog 4 篇（l212-l215，**ldialog 清零**） | 4 |
+| batch-r1242 | hsk3/single 3 篇（l196-l198） | 3 |
+| batch-r1243 | hsk3/single 3 篇（l199/l200×2） | 3 |
+| batch-r1244 | hsk3/single 3 篇（l201-l203） | 3 |
+| batch-r1245 | hsk3/single 3 篇（l204/l205/l236） | 3 |
+| batch-r1246 | hsk3/single 3 篇（l237×2/l238） | 3 |
+| batch-r1247 | hsk3/single 3 篇（l239/l240×2） | 3 |
+| batch-r1248 | hsk3/single 3 篇（l241-l243） | 3 |
+| batch-r1249 | hsk3/single 3 篇（l244/l245/l41） | 3 |
+| batch-r1250 | hsk3/single 3 篇（l41×2/l42/l43） | 3 |
+| batch-r1251 | hsk3/match 3 篇（l216-l218） | 3 |
+| batch-r1252 | hsk3/match 3 篇（l219-l221） | 3 |
+| batch-r1253 | hsk3/single 3 篇（l44-l46） | 3 |
+| batch-r1254 | hsk3/single 3 篇（l46p1/l47/l48） | 3 |
+| batch-r1255 | hsk3/single 3 篇（l48p1/l49/l50） | 3 |
+| batch-r1256 | hsk3/single 3 篇（l50p1/l51×2） | 3 |
+| batch-r1257 | hsk3/single 3 篇（l52-l54） | 3 |
+| batch-r1258 | hsk3/single 3 篇（l55×3） | 3 |
+| batch-r1259 | hsk3/single 3 篇（l56-l58） | 3 |
+| batch-r1260 | hsk3/single 3 篇（l59/l60×2） | 3 |
+| batch-r1261 | hsk3/match 3 篇（l222-l224） | 3 |
+| batch-r1262 | hsk3/match 3 篇（l225/l61/l62） | 3 |
+| batch-r1263 | hsk3/match 3 篇（l63-l65） | 3 |
+| batch-r1264 | hsk3/match 3 篇（l66-l68） | 3 |
+| batch-r1265 | hsk3/match 3 篇（l69-l71） | 3 |
+| batch-r1266 | hsk3/match 3 篇（l72-l74） | 3 |
+| batch-r1267 | hsk3/match 3 篇（l75-l77） | 3 |
+| batch-r1268 | hsk3/match 3 篇（l78-l80） | 3 |
+| batch-r1269 | hsk4/sdialog 6 篇（l186×3/l187×3） | 6 |
+| batch-r1270 | hsk4/sdialog 6 篇（l188/l189） | 6 |
+| batch-r1271 | hsk4/sdialog 6 篇（l190/l191） | 6 |
+| batch-r1272 | hsk4/sdialog 6 篇（l192/l193） | 6 |
+| batch-r1273 | hsk4/sdialog 6 篇（l194/l195） | 6 |
+| batch-r1274 | hsk4/sdialog 6 篇（l21/l22） | 6 |
+| batch-r1275 | hsk4/sdialog 6 篇（l226/l227） | 6 |
+| batch-r1276 | hsk4/sdialog 6 篇（l228/l229） | 6 |
+| batch-r1277 | hsk4/sdialog 6 篇（l23/l230） | 6 |
+| batch-r1278 | hsk4/sdialog 6 篇（l231/l232） | 6 |
+| batch-r1279 | hsk4/sdialog 6 篇（l233/l234） | 6 |
+| batch-r1280 | hsk4/sdialog 6 篇（l235/l24） | 6 |
+| batch-r1281 | hsk4/sdialog 6 篇（l25/l26） | 6 |
+| batch-r1282 | hsk4/sdialog 6 篇（l27/l28） | 6 |
+| batch-r1283 | hsk4/sdialog 6 篇（l29/l30） | 6 |
+| batch-r1284 | hsk4/sdialog 6 篇（l31/l32） | 6 |
+| batch-r1285 | hsk4/sdialog 6 篇（l33/l34） | 6 |
+| batch-r1286 | hsk4/sdialog 6 篇（l35/l36） | 6 |
+| batch-r1287 | hsk4/sdialog 6 篇（l37/l38） | 6 |
+| batch-r1288 | hsk4/sdialog 6 篇（l39/l40） | 6 |
+| batch-r1289 | hsk4/ldialog 2 篇（l01/l02） | 2 |
+| batch-r1290 | hsk4/ldialog 2 篇（l03/l04） | 2 |
+| batch-r1291 | hsk4/ldialog 2 篇（l05/l06） | 2 |
+| batch-r1292 | hsk4/ldialog 2 篇（l07/l08） | 2 |
+| batch-r1293 | hsk4/ldialog 2 篇（l09/l10） | 2 |
+| batch-r1294 | hsk4/ldialog 2 篇（l11/l12） | 2 |
+| batch-r1295 | hsk4/ldialog 2 篇（l13/l14） | 2 |
+| batch-r1296 | hsk4/ldialog 2 篇（l15/l16） | 2 |
+| batch-r1297 | hsk4/ldialog 2 篇（l17/l176） | 2 |
+| batch-r1298 | hsk4/ldialog 2 篇（l177/l178） | 2 |
+| batch-r1299 | hsk4/ldialog 2 篇（l179/l18） | 2 |
+| batch-r1300 | hsk4/ldialog 2 篇（l180/l181） | 2 |
+| batch-r1301 | hsk4/ldialog 2 篇（l182/l183） | 2 |
+| batch-r1302 | hsk4/ldialog 2 篇（l184/l185） | 2 |
+| batch-r1303 | hsk4/ldialog 2 篇（l19/l20） | 2 |
+| batch-r1304 | hsk4/ldialog 2 篇（l206/l207） | 2 |
+| batch-r1305 | hsk4/ldialog 2 篇（l208/l209） | 2 |
+| batch-r1306 | hsk4/ldialog 2 篇（l210/l211） | 2 |
+| batch-r1307 | hsk4/ldialog 2 篇（l212/l213） | 2 |
+| batch-r1308 | hsk4/ldialog 2 篇（l214/l215） | 2 |
+| batch-r1309 | hsk4/tf 6 篇（l100/l246/l247/l248/l249/l250） | 6 |
+| batch-r1310 | hsk4/tf 6 篇（l251/l252/l253/l254/l255/l81） | 6 |
+| batch-r1311 | hsk4/tf 6 篇（l82/l83/l84/l85/l86/l87） | 6 |
+| batch-r1312 | hsk4/tf 6 篇（l88/l89/l90/l91/l92/l93） | 6 |
+| batch-r1313 | hsk4/tf 6 篇（l94/l95/l96/l97/l98/l99） | 6 |
+| batch-r1314 | hsk4/dictation 6 篇（l101/l102/l103/l104/l105/l106） | 6 |
+| batch-r1315 | hsk4/dictation 6 篇（l107/l108/l109/l110/l111/l112） | 6 |
+| batch-r1316 | hsk4/dictation 6 篇（l113/l114/l115/l256/l257/l258） | 6 |
+| batch-r1317 | hsk4/dictation 7 篇（l259/l260/l301/l302/l303/l304/l305） | 7 |
+| batch-r1318 | hsk4/retelling 6 篇（l116/l117/l118/l119/l120/l121） | 6 |
+| batch-r1319 | hsk4/retelling 6 篇（l122/l123/l124/l125/l126/l127） | 6 |
+| batch-r1320 | hsk4/retelling 7 篇（l128/l129/l130/l261/l262/l263/l264） | 7 |
+| batch-r1321 | hsk4/retelling 6 篇（l265/l296/l297/l298/l299/l300） | 6 |
+| batch-r1322 | hsk4/short 6 篇（l131/l132/l133/l134/l135/l136） | 6 |
+| batch-r1323 | hsk4/short 6 篇（l137/l138/l139/l140/l141/l142） | 6 |
+| batch-r1324 | hsk4/short 6 篇（l143/l144/l145/l266/l267/l268） | 6 |
+| batch-r1325 | hsk4/short 7 篇（l269/l270/l281/l282/l283/l284/l285） | 7 |
+| batch-r1326 | hsk4/summary 6 篇（l146/l147/l148/l149/l150/l151） | 6 |
+| batch-r1327 | hsk4/summary 6 篇（l152/l153/l154×2/l155/l156） | 6 |
+| batch-r1328 | hsk4/summary 6 篇（l157/l158/l159/l160/l271/l272） | 6 |
+| batch-r1329 | hsk4/summary 8 篇（l273/l274/l275/l286/l287/l288/l289/l290） | 8 |
+| batch-r1330 | hsk4/translation 6 篇（l161/l162/l163/l164/l165/l166） | 6 |
+| batch-r1331 | hsk4/translation 6 篇（l167/l168/l169/l170/l171/l172） | 6 |
+| batch-r1332 | hsk4/translation 13 篇（l173/l174/l175/l276/l277/l278/l279/l280/l291/l292/l293/l294/l295） | 13 |
+| batch-r1333 | hsk4/single 3 篇（l196/l197×2） | 3 |
+| batch-r1334 | hsk4/single 3 篇（l198/l199×2） | 3 |
+| batch-r1335 | hsk4/single 3 篇（l200×2/l201） | 3 |
+| batch-r1336 | hsk4/single 3 篇（l201×2/l202×2） | 3 |
+| batch-r1337 | hsk4/single 3 篇（l203/l204/l205） | 3 |
+| batch-r1338 | hsk4/single 3 篇（l236/l237/l238） | 3 |
+| batch-r1339 | hsk4/single 3 篇（l238×2/l239/l240） | 3 |
+| batch-r1340 | hsk4/single 3 篇（l241/l242/l243） | 3 |
+| batch-r1341 | hsk4/single 3 篇（l244×2/l245） | 3 |
+| batch-r1342 | hsk4/single 3 篇（l41/l42/l43） | 3 |
+| batch-r1343 | hsk4/single 3 篇（l44/l45×2） | 3 |
+| batch-r1344 | hsk4/single 3 篇（l46/l47×2） | 3 |
+| batch-r1345 | hsk4/single 3 篇（l48/l49/l50） | 3 |
+| batch-r1346 | hsk4/single 3 篇（l51/l52×2） | 3 |
+| batch-r1347 | hsk4/single 3 篇（l53/l54/l55） | 3 |
+| batch-r1348 | hsk4/single 3 篇（l56/l57/l58） | 3 |
+| batch-r1349 | hsk4/single 3 篇（l58/p1/l59/l60） | 3 |
+| batch-r1350 | hsk4/match 6 篇（l216-l221） | 6 |
+| batch-r1351 | hsk4/match 6 篇（l222-l225/l61/l62） | 6 |
+| batch-r1352 | hsk4/match 6 篇（l63-l68） | 6 |
+| batch-r1353 | hsk4/match 6 篇（l69-l74） | 6 |
+| batch-r1354 | hsk4/match 6 篇（l75-l80） | 6 |
+| batch-r1355 | hsk5/sdialog 6 篇（l08×3/l09×3） | 6 |
+| batch-r1356 | hsk5/sdialog 6 篇（l10/l11 各 3） | 6 |
+| batch-r1357 | hsk5/sdialog 6 篇（l12/l196 各 3） | 6 |
+| batch-r1358 | hsk5/sdialog 6 篇（l197/l198 各 3） | 6 |
+| batch-r1359 | hsk5/sdialog 6 篇（l199/l200 各 3） | 6 |
+| batch-r1360 | hsk5/sdialog 6 篇（l226/l227 各 3） | 6 |
+| batch-r1361 | hsk5/sdialog 6 篇（l228/l229 各 3） | 6 |
+| batch-r1362 | hsk5/sdialog 6 篇（l230/l231 各 3） | 6 |
+| batch-r1363 | hsk5/sdialog 6 篇（l232/l233 各 3） | 6 |
+| batch-r1364 | hsk5/sdialog 6 篇（l234/l235 各 3） | 6 |
+| batch-r1365 | hsk5/sdialog 6 篇（l43/l44 各 3） | 6 |
+| batch-r1366 | hsk5/sdialog 6 篇（l45/l46 各 3） | 6 |
+| batch-r1367 | hsk5/sdialog 6 篇（l47/l48 各 3） | 6 |
+| batch-r1368 | hsk5/sdialog 6 篇（l49/l50 各 3） | 6 |
+| batch-r1369 | hsk5/sdialog 6 篇（l51/l52 各 3） | 6 |
+| batch-r1370 | hsk5/sdialog 6 篇（l53/l54 各 3） | 6 |
+| batch-r1371 | hsk5/sdialog 6 篇（l55/l56 各 3） | 6 |
+| batch-r1372 | hsk5/sdialog 6 篇（l57/l58 各 3） | 6 |
+| batch-r1373 | hsk5/sdialog 6 篇（l59/l60 各 3） | 6 |
+| batch-r1374 | hsk5/sdialog 6 篇（l61/l62 各 3） | 6 |
+| batch-r1375 | hsk5/single 6 篇（l18/l19/l20/l201/l202/l203） | 6 |
+| batch-r1376 | hsk5/single 6 篇（l204/l205/l21/l22/l236/l237） | 6 |
+| batch-r1377 | hsk5/single 6 篇（l238/l239/l240/l241/l242/l243） | 6 |
+| batch-r1378 | hsk5/single 6 篇（l243p1/l244/l245/l63/l64/l65） | 6 |
+| batch-r1379 | hsk5/single 6 篇（l66/l67/l68/l69/l70p0/l70p1） | 6 |
+| batch-r1380 | hsk5/single 6 篇（l71/l72p0/l72p1/l73/l74/l75） | 6 |
+| batch-r1381 | hsk5/single 6 篇（l76p0/l76p1/l77/l78/l79p0/l79p1） | 6 |
+| batch-r1382 | hsk5/single 4 篇（l80/l81/l82p0/l82p1） | 4 |
+| batch-r1383 | hsk5/ldialog 6 篇（l13/l14/l15/l16/l17/l191） | 6 |
+| batch-r1384 | hsk5/ldialog 6 篇（l192/l193/l194/l195/l206/l207） | 6 |
+| batch-r1385 | hsk5/ldialog 6 篇（l208/l209/l210/l211/l212/l213） | 6 |
+| batch-r1386 | hsk5/ldialog 6 篇（l214/l215/l23/l24/l25/l26） | 6 |
+| batch-r1387 | hsk5/ldialog 6 篇（l27/l28/l29/l30/l31/l32） | 6 |
+| batch-r1388 | hsk5/ldialog 6 篇（l33/l34/l35/l36/l37/l38） | 6 |
+| batch-r1389 | hsk5/ldialog 4 篇（l39/l40/l41/l42） | 4 |
+| batch-r1390 | hsk5/tf 6 篇（l01/l102/l103/l104/l105/l106） | 6 |
+| batch-r1391 | hsk5/tf 6 篇（l107/l108/l109/l110/l111/l112） | 6 |
+| batch-r1392 | hsk5/tf 6 篇（l113/l114/l115/l116/l117/l118） | 6 |
+| batch-r1393 | hsk5/tf 6 篇（l119/l120/l246/l247/l248/l249） | 6 |
+| batch-r1394 | hsk5/tf 6 篇（l250/l251/l252/l253/l254/l255） | 6 |
+| batch-r1395 | hsk5/match 6 篇（l02/l100/l101/l216/l217/l218） | 6 |
+| batch-r1396 | hsk5/match 6 篇（l219/l220/l221/l222/l223/l224） | 6 |
+| batch-r1397 | hsk5/match 6 篇（l225/l83/l84/l85/l86/l87） | 6 |
+| batch-r1398 | hsk5/match 6 篇（l88/l89/l90/l91/l92/l93） | 6 |
+| batch-r1399 | hsk5/match 6 篇（l94/l95/l96/l97/l98/l99） | 6 |
+| batch-r1400 | hsk5/dictation 6 篇（l03/l121/l122/l123/l124/l125） | 6 |
+| batch-r1401 | hsk5/dictation 6 篇（l126/l127/l128/l129/l130/l131） | 6 |
+| batch-r1402 | hsk5/dictation 6 篇（l132/l133/l134/l256/l257/l258） | 6 |
+| batch-r1403 | hsk5/dictation 7 篇（l259/l260/l301/l302/l303/l304/l305） | 7 |
+| batch-r1404 | hsk5/summary 6 篇（l04/l163/l164/l165/l166/l167） | 6 |
+| batch-r1405 | hsk5/summary 6 篇（l168/l169/l170/l171/l172/l173） | 6 |
+| batch-r1406 | hsk5/summary 6 篇（l174/l175/l176/l271/l272/l273） | 6 |
+| batch-r1407 | hsk5/summary 7 篇（l274/l275/l286/l287/l288/l289/l290） | 7 |
+| batch-r1408 | hsk5/translation 6 篇（l05/l177/l178/l179/l180/l181） | 6 |
+| batch-r1409 | hsk5/translation 6 篇（l182/l183/l184/l185/l186/l187） | 6 |
+| batch-r1410 | hsk5/translation 7 篇（l188/l189/l190/l276/l277/l278/l279） | 7 |
+| batch-r1411 | hsk5/translation 6 篇（l280/l291/l292/l293/l294/l295） | 6 |
+| batch-r1412 | hsk5/retelling 6 篇（l06/l135/l136/l137/l138/l139） | 6 |
+| batch-r1413 | hsk5/retelling 7 篇（l140/l141/l142/l143/l144/l145/l146） | 7 |
+| batch-r1414 | hsk5/retelling 6 篇（l147/l148/l261/l262/l263/l264） | 6 |
+| batch-r1415 | hsk5/retelling 6 篇（l265/l296/l297/l298/l299/l300） | 6 |
+| batch-r1416 | hsk5/short 6 篇（l07/l149/l150/l151/l152/l153） | 6 |
+| batch-r1417 | hsk5/short 7 篇（l154/l155/l156/l157/l158/l159/l160） | 7 |
+| batch-r1418 | hsk5/short 6 篇（l161/l162/l266/l267/l268/l269） | 6 |
+| batch-r1419 | hsk5/short 6 篇（l270/l281/l282/l283/l284/l285） | 6 |
+| batch-r1420 | hsk6/sdialog 6 篇（l186 p0/p1/p2、l187 p0/p1/p2） | 6 |
+| batch-r1421 | hsk6/sdialog 6 篇（l188 p0/p1/p2、l189 p0/p1/p2） | 6 |
+| batch-r1422 | hsk6/sdialog 6 篇（l190 p0/p1/p2、l191 p0/p1/p2） | 6 |
+| batch-r1423 | hsk6/sdialog 6 篇（l192 p0/p1/p2、l193 p0/p1/p2） | 6 |
+| batch-r1424 | hsk6/sdialog 6 篇（l194 p0/p1/p2、l195 p0/p1/p2） | 6 |
+| batch-r1425 | hsk6/sdialog 6 篇（l21 p0/p1/p2、l22 p0/p1/p2） | 6 |
+| batch-r1426 | hsk6/sdialog 6 篇（l226 p0/p1/p2、l227 p0/p1/p2） | 6 |
+| batch-r1427 | hsk6/sdialog 6 篇（l228 p0/p1/p2、l229 p0/p1/p2） | 6 |
+| batch-r1428 | hsk6/sdialog 6 篇（l23 p0/p1/p2、l230 p0/p1/p2） | 6 |
+| batch-r1429 | hsk6/sdialog 6 篇（l231 p0/p1/p2、l232 p0/p1/p2） | 6 |
+| batch-r1430 | hsk6/sdialog 6 篇（l233 p0/p1/p2、l234 p0/p1/p2） | 6 |
+| batch-r1431 | hsk6/sdialog 6 篇（l235 p0/p1/p2、l24 p0/p1/p2） | 6 |
+| batch-r1432 | hsk6/sdialog 6 篇（l25 p0/p1/p2、l26 p0/p1/p2） | 6 |
+| batch-r1433 | hsk6/sdialog 6 篇（l27 p0/p1/p2、l28 p0/p1/p2） | 6 |
+| batch-r1434 | hsk6/sdialog 6 篇（l29 p0/p1/p2、l30 p0/p1/p2） | 6 |
+| batch-r1435 | hsk6/sdialog 6 篇（l31 p0/p1/p2、l32 p0/p1/p2） | 6 |
+| batch-r1436 | hsk6/sdialog 12 篇（l33/l34/l35/l36 p0/p1/p2） | 12 |
+| batch-r1437 | hsk6/sdialog 12 篇（l37/l38/l39/l40 p0/p1/p2） | 12 |
+| batch-r1438 | hsk6/ldialog 3 篇（l01/l02/l03） | 3 |
+| batch-r1439 | hsk6/ldialog 3 篇（l04/l07/l08） | 3 |
+| batch-r1440 | hsk6/ldialog 3 篇（l179/l10/l15） | 3 |
+| batch-r1441 | hsk6/ldialog 3 篇（l180/l13/l14） | 3 |
+| batch-r1442 | hsk6/ldialog 3 篇（l18/l184/l185） | 3 |
+| batch-r1443 | hsk6/ldialog 3 篇（l09/l16/l176） | 3 |
+| batch-r1444 | hsk6/ldialog 3 篇（l19/l11/l178） | 3 |
+| batch-r1445 | hsk6/ldialog 3 篇（l181/l208/l211） | 3 |
+| batch-r1446 | hsk6/ldialog 3 篇（l212/l213/l12） | 3 |
+| batch-r1447 | hsk6/ldialog 3 篇（l17/l183/l207） | 3 |
+| batch-r1448 | hsk6/ldialog 3 篇（l06/l209/l177） | 3 |
+| batch-r1449 | hsk6/ldialog 3 篇（l214/l182/l20） | 3 |
+| batch-r1450 | hsk6/ldialog 3 篇（l215/l206/l210） | 3 |
+| batch-r1451 | hsk6/ldialog 1 篇（l05，ldialog 清零） | 1 |
+| batch-r1452–r1466 | hsk6/single 15 篇（l196–l205、l236–l245、l41、l54–l60） | 15 |
+| batch-r1467–r1474 | hsk6/short 25 篇（l131–l145、l266–l270、l281–l285，short 清零） | 25 |
+| batch-r1475–r1480 | hsk6/dictation 18 篇（l101–l115、l256–l258） | 18 |
+| batch-r1481–r1483 | hsk6/dictation 7 篇（l259、l260/l301/l302、l303/l304/l305） | 7 |
+| batch-r1484–r1493 | hsk6/match 18 篇（l216–l225、l61–l80，match 清零） | 18 |
+| batch-r1494–r1502 | hsk6/retelling 25 篇（l116–l130、l261–l265、l296–l300，retelling 清零） | 25 |
+| batch-r1503–r1511 | hsk6/summary 26 篇（l146–l160、l271–l275、l286–l290，summary 清零） | 26 |
+| batch-r1512–r1519 | hsk6/tf 24 篇（l100/l246/l247、l248/l249/l250、l251/l252/l253、l254/l255/l81、l82/l83/l84、l85/l86/l87、l88/l89/l90、l91/l92/l93） | 24 |
+| batch-r1520–r1521 | hsk6/tf 6 篇（l94/l95/l96、l97/l98/l99，tf 清零） | 6 |
+| batch-r1522–r1525 | hsk6/translation 9 篇（l161/l162/l163、l164/l165/l166、l167/l168/l169、l170/l171/l172） | 9 |
+| batch-r1526–r1527 | hsk6/translation 6 篇（l173/l174/l175、l276/l277/l278） | 6 |
+| batch-r1528 | hsk6/translation 3 篇（l279/l280/l291） | 3 |
+| batch-r1529–r1530 | hsk6/translation 4 篇（l292/l293/l294/l295，hsk6 闭环） | 4 |
+| batch-r1531 | hsk7_9/sdialog 3 篇（l186 p0/p1/p2） | 3 |
+| batch-r1532–r1533 | hsk7_9/sdialog 12 篇（l187/l188、l189/l190 各三段） | 12 |
+| batch-r1534–r1535 | hsk7_9/sdialog 12 篇（l191/l192、l193/l194 各三段） | 12 |
+| batch-r1536 | hsk7_9/sdialog 6 篇（l195/l21 各三段） | 6 |
+| batch-r1537 | hsk7_9/sdialog 6 篇（l22/l226 各三段） | 6 |
+| batch-r1538 | hsk7_9/sdialog 6 篇（l227/l228 各三段；l228 三段 M/W 挤同段，translation 长度=1） | 6 |
+| batch-r1539 | hsk7_9/sdialog 6 篇（l229/l23 各三段） | 6 |
+| batch-r1540 | hsk7_9/sdialog 6 篇（l230/l231 各三段） | 6 |
+| batch-r1541 | hsk7_9/sdialog 6 篇（l232/l233 各三段） | 6 |
+| batch-r1542 | hsk7_9/sdialog 6 篇（l234/l235 各三段） | 6 |
+| batch-r1543 | hsk7_9/sdialog 6 篇（l24/l25 各三段） | 6 |
+| batch-r1544 | hsk7_9/sdialog 6 篇（l26/l27 各三段） | 6 |
+| batch-r1545 | hsk7_9/sdialog 6 篇（l28/l29 各三段） | 6 |
+| batch-r1546 | hsk7_9/sdialog 6 篇（l30/l31 各三段；l30 p1 引号闭合符写直单引号以过句命中校验） | 6 |
+| batch-r1547 | hsk7_9/sdialog 6 篇（l32/l33 各三段） | 6 |
+| batch-r1548 | hsk7_9/sdialog 6 篇（l34/l35 各三段） | 6 |
+| batch-r1549 | hsk7_9/sdialog 6 篇（l36/l37 各三段） | 6 |
+| batch-r1550 | hsk7_9/sdialog 6 篇（l38/l39 各三段） | 6 |
+| batch-r1551 | hsk7_9/sdialog 3 篇（l40，hsk7_9/sdialog 清零） | 3 |
+| batch-r1552–r1561 | hsk7_9/ldialog 20 篇（l01/l02、l03/l04、l05/l06、l07/l08、l09/l10、l11/l12、l13/l14、l15/l16、l17/l18、l19/l20） | 20 |
+| batch-r1562–r1571 | hsk7_9/ldialog 20 篇（l176/l177、l178/l179、l180/l181、l182/l183、l184/l185、l206/l207、l208/l209、l210/l211、l212/l213、l214/l215，ldialog 清零） | 20 |
+| batch-r1572–r1583 | hsk7_9/single 46 篇（l41–l60、l196–l205、l236–l245、l281，含多段文件；single 清零） | 46 |
+| batch-r1584–r1588 | hsk7_9/short 20 篇（l131–l145、l266–l270，short 清零） | 20 |
+| batch-r1589–r1593 | hsk7_9/dictation 20 篇（l101–l115、l256–l260，dictation 清零） | 20 |
+| batch-r1594–r1610 | hsk7_9/retelling 20、tf 30、summary 20、translation 20、match 6（l116–l130、l261–l265、l81–l100、l246–l255、l146–l160、l271–l275、l161–l175、l276–l280、l216–l221；retelling、tf、summary、translation 清零；match 进行中） | 96 |
+| batch-r1611–r1614 | hsk7_9/match 24（l222–l225、l61–l80；match 清零，hsk7_9 整档闭环） | 24 |
+| batch-r1615 | mhk3/sdialog 9（l186–l188，每文件 3 passage） | 9 |
+| batch-r1616–r1624 | mhk3/sdialog 102（sdialog 清零） | 102 |
+| batch-r1625–r1630 | mhk3/single 35（l202–l205/l236/l237、l238–l245/l41–l49/l50–l60；single 清零） | 35 |
+| batch-r1631–r1632 | mhk3/dictation 21（l101–l115/l256–l260；dictation 清零） | 21 |
+| batch-r1633–r1634 | mhk3/ldialog 12（l01–l12） | 12 |
+| batch-r1635–r1639 | mhk3/ldialog 28（ldialog 清零） | 28 |
+| batch-r1640–r1644 | mhk3/match 30（match 清零） | 30 |
+| batch-r1645–r1646 | mhk3/retelling 20（retelling 清零） | 20 |
+| batch-r1647–r1648 | mhk3/short 20（short 清零） | 20 |
+| batch-r1649–r1650 | mhk3/summary 20（summary 清零） | 20 |
+| batch-r1651–r1654 | mhk3/tf 30（tf 清零） | 30 |
+| batch-r1655–r1656 | mhk3/translation 20（translation 清零，mhk3 整档闭环，362 篇自检 0 问题） | 20 |
+| batch-r1657–r1658 | mhk4/dictation 20（l101–l110、l111–l115/l256–l260；dictation 清零） | 20 |
+| batch-r1659–r1665 | mhk4/ldialog 40（l01–l20、l16–l17、l176–l178、l179/l18/l180–l185、l19–l20、l206–l215；ldialog 清零） | 40 |
+| batch-r1666–r1667 | mhk4/match 10（l216–l225；match 进行中，余 22） | 10 |
+| batch-r1668–r1674 | mhk4/match 22（l61–l64、l65–l72、l73–l78、l79–l80；match 整档清零） | 22 |
+| batch-r1675–r1678 | mhk4/retelling 20（l116–l130、l261–l265；retelling 整档清零） | 20 |
+| batch-r1679–r1692 | mhk4/sdialog 120（l186–l188、l189–l191、l192–l194、l195/l21–l22、l226–l228、l229–l230/l23、l231–l233、l234–l235/l24、l25–l27、l28–l30、l31–l33、l34–l36、l37–l39、l40；sdialog 整档清零） | 120 |
+| batch-r1693–r1699 | mhk4/short 20（l131–l133、l134–l136、l137–l139、l140–l142、l143–l145、l266–l268、l269–l270；short 整档清零） | 20 |
+| batch-r1700–r1713 | mhk4/single 43（l196–l198、l199–l201、l202–l204、l205/l236–l237、l238–l240、l241–l243、l244–l245/l41、l42–l44、l45–l47、l48–l50、l51–l53、l54–l56、l57–l59、l60；single 整档清零） | 43 |
+| batch-r1714–r1720 | mhk4/summary 20（l146–l148、l149–l151、l152–l154、l155–l157、l158–l160、l271–l273、l274–l275；summary 整档清零） | 20 |
+| batch-r1721–r1730 | mhk4/tf 30（l100、l246–l250、l251–l255、l81–l90、l91–l93、l94–l96、l97–l99；tf 整档清零） | 30 |
+| batch-r1731–r1736 | mhk4/translation 20（l161–l163、l164–l166、l167–l169、l170–l172、l173–l175、l276–l280；translation 整档清零，mhk4 整档闭环） | 20 |
+
+> 本轮实测（r1736 后）：AALTS 三字段齐全 **6013**、待补 **0**、总 **6013**，**AALTS 听力库复盘材料全部闭环**；已归并远端金考帮手册/主页入口增量并一次性推送 `main`（合并提交 dc7a1fee），未触发 Cloudflare/Netlify 构建。已清零档位：cet4/cet6/kaoyan_en/gaokao_en/hsk3/hsk4/hsk5/hsk6/hsk7_9/ielts/tem4/tem8/toefl/zhongkao_en/mhk3/mhk4 全 16 档。mhk4 本轮 253 篇（sdialog 120、short 20、single 43、summary 20、tf 30、translation 20）自检 0 问题（段数/五字段/四字段/句命中全过）。闭环后另起 r1737 批次完成历史遗留 6 条最小修复（见下节），双库自检 **AALTS 6013/0、AARTS 3651/0，0 问题**，已推送 main（提交 d2c9c041）。
+
+## 遗留质量项（历史篇目）
+
+### 已闭环：r1737 最小修复（2026-12-25，提交 d2c9c041，已推 main）
+> 复核更正：旧台账原把 cet4-l209、cet4-l227、cet6-l198 记为「撇号归一误报、剔除不追修」，逐条实读全文后**推翻该判断**——这三条与 cet6-l131/l146 同类，均为**句首前缀被删 / 首词大小写不符**导致解析句不命中，属可机械修复的真实小缺陷，非撇号问题。6 条修复清单：
+- cet6-l131：解析句补回前缀 `Yes, `（原文小写 they），整句与原文逐字命中。
+- cet6-l146：解析句首词改小写 `have you heard…`，取原文子串。
+- cet6-l178：补 3 条解析中文译文（句子/结构/注释原本齐全，仅 translation 空串）。
+- cet4-l209：解析句补回前缀 `And `（原文小写 do）。
+- cet4-l227：解析句取小写子串 `could you please tell me…`（去掉前缀 `Sure, `）。
+- cet6-l198：解析句取小写子串 `they mentioned…`（去掉前缀 `Yes, `）。
+- 批次包 `tools/review_batches/batch-r1737.json`；apply 整字段覆盖，已带完整 translation/vocab/analysis；dry 校验通过后正式写入，双库自检 0 问题。
+
+### 口径规整化：中文档 vocab.meaning 回改中文（2026-12-25 起，进行中）
+> 用户拍板口径：① **条数不固定**，不做 vocab/analysis 条数规整化；② **hsk/mhk/daxue_zh 等中文档词汇释义用中文**。回改规则：`term/note/example` 原样保留，仅将英文对译 `meaning` 回改为中文释义；apply 整字段覆盖，批次包带完整 translation/vocab/analysis；分批 dry 校验后本地提交，全部闭环后一次性 push，不触发构建。
+
+**本轮进度（本地提交，尚未 push）**：
+- r1738（AARTS daxue_zh 23 条）、r1739（AALTS mhk4 3 条）：提交 `10efb71d`。
+- r1740/r1741/r1742（hsk6 12 文件 108 条）：提交 `a83a3c7f`；r1743（hsk6 4 文件 36 条）：提交 `5092f257`。
+- r1744–r1747（hsk6 16 文件 144 条，**hsk6 清零**）：提交 `20f83541`。
+- r1748/r1749（hsk5 16 文件 54 条）：提交 `21c7e842`；r1750（hsk5 8 文件 30 条）：提交 `2566e0fc`。
+- r1753–r1784（hsk5 A 类续跑 32 批，约 1071 条，**hsk5 A 类清零**）：本地提交区间 `542bd615 … 86fd53e1`；双库自检 0 问题。
+- 复核剩余（meaning 非中文条目）：**hsk5 0、hsk3 1044**；AARTS daxue_zh、AALTS mhk4、AALTS hsk6、AALTS hsk5 已清零。双库自检仍 0 问题（AALTS 6013/0、AARTS 3651/0）。
+
+**待办与分级**：
+- **hsk5 A 类已闭环**：term 已是中文、note 多为中文的条目已全部回译 meaning，批次号至 r1784。
+- **hsk3 B 类（重做进行中，用户已拍板按豆包意见办）**：整条 vocab 为早期英文占位——term 英文、meaning=term 重复、note 英文、example 英文残句；从中文源文重提中文词条，补中文词性/释义/注释/例句，深拷贝原 translation/analysis，分批 dry 校验→写入→本地 commit。口径样例：term 中文词、pos 词性、meaning 中文释义、note 中文搭配/用法、example 优先摘源文原句。
+- r1785–r1798（hsk3 B 类重做 14 批，约 112 文件 336 条）：本地提交区间 `r1785 … r1798`；双库自检 0 问题。
+- r1799–r1807（hsk3 B 类重做 9 批，72 文件 117 篇 351 条）：本地提交区间 `r1799 … r1807`；五字段/段数/句命中自检 0 问题。
+- **r1808–r1818（hsk3 B 类闭环，11 批，92 文件 123 篇 369 条）**：本地提交区间 `r1808 … r1818`；全量自检 meaning 非中文 **0**、五字段缺失 **0**、translation 段数对齐 0 问题、analysis 句命中 0 问题。**hsk3 B 类 vocab 重做全部闭环**；双库三字段缺失仍 0（AALTS vocab 18415、AARTS 10953）。攒批未 push，待全部中文档闭环后一次性推送 main。
+- 已排除：cet4-l131 一带 meaning 误写英文——实读确认英文档（lang=en）meaning 0 条写英文，旧台账该项判断系误判。
+- **源文瑕疵，不改正文**：hsk4-l12 段4 混入俄语词「там」（意为“那里”），译文按“在那里”如实译出；hsk5-careful-real-5 断句异常，按原样保留。
+- 处置原则：集中复核、逐条最小修复并单独本地提交，便于回滚；不触碰试题正文。
+
+## WorkBuddy 修改版副本评估结论（2026-12-25，豆包决策：只读保留，暂不合入）
+
+- **副本位置**：本机 `C:\Users\Administrator\WorkBuddy\2026-12-24-22-20-24\CreativeLearner-WorkBuddy修改版\app\AARTS-QB\data`（3602 题文件 + index.json），含《改进说明.md》《第二轮独立复核报告.md》；**未推送 GitHub、未覆盖 main、未改动线上**。
+- **已达标项**：JSON 合法、下标无越界、index count 一致、占位词清零、225 篇 `answers` 与 `quiz.ans` 对齐、careful/tf 答案分布均衡、全同答案清零、译文段数与 analysis 句命中共契达标。
+- **副本引入/遗留缺陷（不得上线）**：
+  - R2-1/R2-2：选项重排后解析字母指代未全同步，报告口径 **403 题 / 187 文件**（含「正确项 X」断言错位与「排除/干扰项」联合列举含正确项），学生会看到答案与解析互相矛盾。
+  - R2-3：banked **49 篇**同一备选词重复填入多个空位（原版 88 → 累计 137）。
+  - 残余：69 篇空位≠题数；10 篇保留机械顺序；连接词类为主观「相对最优」；部分 `vocab.term` 派生词与原文不逐字一致（P2）；原版既有约 74 题解析字母矛盾未修。
+- **决策（豆包拍板，2026-12-25）**：
+  1. 副本**保持只读参考**，不复制、不合入 main、不触发 Cloudflare/Netlify 构建；本机副本目录保留不删。
+  2. **不在副本上逐题补字母**：根因是选项均衡脚本正则未覆盖联合列举，将来宜在 main 上重跑均衡时补齐解析同步规则；现修补会与 main 分叉、二次合并打架。
+  3. 处置排在 **AALTS 听力库 1867 篇补全闭环之后**；届时再评估：在 main 上直接重做机械修复，或先修副本 R2-1/2/3 并第三轮回归后再合入。
+  4. 原版旧矛盾约 74 题、69 篇空位不匹配，单列后续批次，本轮不动。
+
+### 答案分布均匀性：main 实测复核（2026-12-25）
+
+- **之前是否改过**：main 历史仅做过 P0 解析对齐/选项重复/语种错配修复（`tools/fix_qb_p0.py`），**没有任何答案位置均衡或选项打乱脚本**；tools 目录无 shuffle/均衡脚本。台账所载"careful/tf 答案分布均衡"是 WorkBuddy **副本侧**达标项，main 未做过重排。
+- **main 实测现状（按 level/题型统计 quiz.ans）**：
+  - **careful 四选一**：多数档位答案集中在 B（序号 1）、D（序号 3）偏少。典型偏斜：ielts 13/132/45/10、toefl 18/117/61/4、gaokao_en 16/112/67/5、cet6 35/123/58/24；仅 kaoyan_en 85/109/82/78、cet4 120/150/136/119 基本均衡。
+  - **tf 二选一**：多数偏向"对/第二项"（约 50:100），仅 cet4 77:73 均衡。
+  - **banked/matching 匹配题**：备选词前段集中、后段（编号 13–16）几乎为空，系备选清单长度与空位数量不匹配所致。
+- **判断与建议**：偏斜是生成期答案落位固定、未做选项随机化所致，**正确项与原文/解析本身对齐（非错题），不影响判分**；但学生可凭"答案多在 B"蒙题，考试体验失真。均衡必须"整体打乱 options + 同步移动 ans + 同步改写解析字母指代"三件事一起做——副本正是只打乱选项、解析字母未全同步，留下 403 题/187 文件的解析-答案矛盾（R2-1/2）。**结论：本轮不动；排在 hsk3 B 类 vocab 闭环后，在 main 上重做一套带解析字母同步与 dry 校验的均衡脚本，抽样人工核对解析一致性后分批写入；banked/matching 后段空位问题另案处理。**
+
+### 均衡脚本准备进展（2026-12-25，dry 验证，未写题库数据）
+
+- **适用范围实测**：双库四选一/二选一题共 17978，其中 **选项仅 A-D 字母占位、真实选项文本缺失 1271 题**（另案补选项，本轮排除）；**真实文本四选一 11739、真实文本二选一 4968**，可纳入打乱。
+- **脚本**：`tools/shuffle_qb_options.py`，默认 `--dry` 不写盘；按「文件路径+题号」播种可复现置换；同步规则——选项重排、ans 序号按旧→新映射同步、explain 中独立选项字母（两侧不接拉丁字母，避开人名/英文单词）按同一置换改写。内置校验：置换后 ans 指向文本与置换前一致、选项集合不变无重复。
+- **dry 抽样核对**：AARTS ielts careful 4 题置换前后对照，干扰项字母（A/C/D 等）映射改写后指向与新位置一致、正确项文本不变；tf 二选一选项固定为「正确/错误」，解析以"正确。/错误。"开头、不含 A/B 字母，打乱只需同步 ans，不改解析。
+- **simulate 均衡验证（不落盘）**：内存置换后分题型统计——四选一各档趋近 21%–27%（ielts 25/23/26/25、toefl 27/27/22/23、gaokao_en 21/25/27/26、cet6 24/25/24/25），二选一趋近对称（42%–53%）；确认随机置换可把原 B 档偏斜拉平。
+- **待办（写入 main 前）**：① 先在单一偏斜档小批量写盘 → 统计打乱后四档占比 → 人工抽样核对解析一致性，再推广其余档；② 1271 道字母占位题单列清单，另案补真实选项文本；③ banked/matching 备选词后段空位问题另案；④ 写入仍遵循攒批本地 commit、全量闭环后一次性 push，不触发构建。
+
+### 试题层只读审计（2026-12-25 定时轮，全量扫描，未写数据）
+
+- **复盘材料齐全度**：三字段（translation/vocab/analysis）缺失 0；vocab 五字段缺失 0；analysis 四字段缺失 0；analysis.sentence 句未命中 0；中文档 meaning 非中文 0。
+- **试题结构**：题干空 0；选项空 0；正文空 0；选项集合重复 0；解析缺失 0；ans 越界 0；ans 为空 0。
+- **index 对齐**：AALTS 4680 文件/条目、AARTS 3602 文件/条目；缺登记 0、多余 0、count 与实际 quiz 数不符 0。
+- **口径澄清（非问题）**：
+  - passage 层 `answers` 为空列表 `[]` 是未使用占位，答案以 `quiz.ans`（序号）为准，非缺失。
+  - 420 篇 `answers` 非空（长度 10×418、9×2）为 **banked 选词填空**：存填入答案英文词，`quiz.ans` 存备选词池序号；抽查 cet4-201 等，ans 序号指向的选项文本与 answers 单词一致，二者维度不同、**无对错**。
+  - 7557 道选项数≠2/3/4 的题为 banked 15 词备选池，属正常题型，非异常。
+- **结论**：试题层与复盘材料层低风险缺口均为 0；剩余待办仅答案均衡写盘（#392）、1271 占位题补选项、banked/matching 后段空位三项，均按既定流程另案处理，本轮不写盘、不构建。
+
+### 答案均衡写盘闭环（2026-12-25，全档落盘，映射保真 0 不符）
+
+- **验证路径**：先 AARTS ielts 单档小批量 `--write`，对照备份逐题校验（选项集合一致、正确项文本一致、解析字母按置换同步），通过后推广全档；每档写盘后跑保真校验。
+- **纳入规模**：AARTS **6755** 题、AALTS **9952** 题，合计 **16707** 题（四选一 13010、二选一 4968）；banked/matching 备选词池与主观空选项题不在本脚本范围。
+- **保真校验结果**：双库逐题对照备份，**映射不符 0**；置换后 ans 指向文本与置换前一致，选项集合无重复、无越界。
+- **打乱后分布**：
+  - AARTS 四选一 1010/1012/1023/1010；二选一 1321/1379。
+  - AALTS 四选一 1900/1942/1936/1906；二选一 1171/1097。
+  - 原 B 档（序号1）偏斜已拉平，四选一各档占比趋均；二选一随机波动内接近对称。
+- **解析字母同步**：英文/中文档解析中独立选项字母（"正确项为A""B项未提及"等）按同一置换改写；"3D"等含拉丁/数字词中的 D 因相邻拉丁字母不误映射；tf 二选一选项固定"正确/错误"，仅同步 ans。
+- **未纳入（另案）**：**1271** 道四选一选项仅 A-D 字母占位、真实选项文本缺失，未参与打乱；需另案从源文/解析补选项后再纳入均衡。banked/matching 备选词后段（编号13–16）空位问题另案。
+- **提交状态**：均衡写盘与脚本/台账共 6 个本地 commit，**未 push、未触发 Cloudflare/Netlify 构建**；按约定攒批，待用户统一构建前一次性推送 main。
+
+### 占位题选项补全进展（2026-12-25，ph-001~018）
+
+- **范围**：AALTS 听力库四选一选项仅 A-D 字母占位、真实文本缺失的题；AARTS 阅读库占位 0。
+- **已闭环**：cet4 49、cet6 90、gaokao_en 154（清零）、kaoyan_en 174（清零）、tem4 172（清零）、tem8 156（清零）、zhongkao_en 106（清零）、ielts 69（清零）、toefl 76（清零）、mhk3 60（清零）、mhk4 48（清零）、hsk6 21（清零）、hsk4 17（清零）、hsk7_9 17（清零）、hsk3 16（清零）、hsk5 16（清零），合计 **1271 题**；英文档占位已全部清零；落盘后复核：四选一 13010 题，选项重复 0、空选项 0、四选一 ans 越界 0、坏 JSON 0、占位残留 **0**（全部闭环）。
+- **口径**：正确项据解析/源文提炼，干扰项取源文其他细节或同类近义项；英文档选项英文，中文档（hsk/mhk）待办按中文；源文/解析瑕疵如实保留，不改题干与解析。
+- **落盘脚本** `tools/fill_placeholder_options.py`；批次包 `tools/placeholder_batches/ph-*.json`；校验：4 选项非空、无重复、ans 合法且与原值一致。
+- **剩余待办**：占位题 1271 题已全部清零，且新补题已用 `tools/balance_new_placeholder.py` 单独纳入答案位置均衡（仅打乱批次包内题，不二次置换已均衡题；内置正确项文本/选项集合/无重复保真校验）；另用 `tools/fill_quiz_type.py` 补齐 1271 道新补题缺失的 quiz.type（继承 passage.type，合法类型校验，已有类型题不动）。写盘后全量复核：AALTS 8955 题 A24/B25/C25/D24、AARTS 4055 题 A24/B24/C25/D24，占位 0、空选项 0、重复 0、ans 越界 0、type 缺失 0、坏 JSON 0。
+- **提交纪律**：批次本地 commit 攒批；主线闭环后已一次性推送 main（2285a99c），未触发 Cloudflare/Netlify 构建，由用户统一手动构建。
+- **另案遗留（main 侧只读摸底，未写盘）**：banked/matching 备选词池 ans 越界 0、同题 ans 重复填空 0，WorkBuddy 副本侧 R2-1/2/3 缺陷未带入 main；英文档少量历史截断句、WorkBuddy 修改版副本是否合入 main，仍待用户拍板，本轮不擅自改写。
+
+### 新补题题干(q字段)补全闭环（2026-12-26，qt-001~020，1271 题）
+
+- **范围**：上一批 1271 道占位四选一补全后，题集已有 options/ans/explain 但题干 `q` 为空；本轮据源文、解析与 ans 指向的正确项提炼题干，英文档（lang=en）题干用英文，中文档（hsk/mhk，lang=zh）题干用中文。
+- **已闭环档位**：cet4 49、cet6 90、kaoyan_en 174、gaokao_en 154、tem4 172、tem8 156、zhongkao_en 118、ielts 87、toefl 76、mhk3 60、mhk4 48、hsk3/4/5 49、hsk6 21、hsk7_9 17，合计 **1271 题**，题干缺口复核 **0**。
+- **落盘脚本** `tools/fill_question_text.py`；批次包 `tools/question_batches/qt-001~020.json`；内置校验：题干非空、仅当当前 q 为空才写入（不覆盖已有题干）、ans/options 不动。
+- **全量体检（双库）**：坏 JSON 0、空选项 0、重复选项 0、四选一 ans 越界 0、占位残留 0、type 缺失 0、题干空 **0**。
+- **提交状态**：20 个批次 + 台账共 21 个 commit 已一次性推送 main（`1f1ed3ec`），**未触发 Cloudflare/Netlify 构建**；由用户统一手动构建。
+- **另案遗留（未写盘、待拍板）**：WorkBuddy 修改版副本是否合入 main；英文档少量历史截断句；23 条中文档 vocab.meaning 含 AI/VR/PPT/CBT 等专有缩写是否回改口径。
+
+### 缩写释义回改与截断例句补全（2026-12-26，B类 7 条 + 例句 1 条）
+
+- **口径**：中文档 vocab.meaning 用中文；A 类（释义完整、缩写作简称括注，如"…简称 AI/VR/APP""…（PPT）"）保留；B 类（释义被缩写占位、中文残缺）回改为完整中文释义。
+- **回改 B 类（AALTS 7 条）**：hsk7_9-l08/l152/l29/l36/l43、mhk4-l17 共 6 条"人工智能"统一为"使计算机模拟、延伸和扩展人类智能的技术"（mhk4-l17 作"研究如何使计算机模拟人类智能的学科"）；hsk7_9-l155"认知行为疗法"改为"通过改变不合理认知和行为反应来改善情绪的心理疗法，简称 CBT"。
+- **截断例句（AARTS 1 条）**：kaoyan_en-short-29 `commitment` 例句补全为"Many students are expressing their commitment to environmental sustainability."（依源文原句）。
+- **校验**：dry 0 错误；写盘后 B 类残留 0、8282 个 JSON 坏 0；A 类括注未误改。脚本 `tools/fill_abbr_meaning.py`，内置旧值断言、不覆盖其他内容。
+- **未动（待拍板）**：WorkBuddy 修改版副本是否合入；cet6-51 英文档混中文释义的口径问题；note 字段内搭配缩写（与 A 类一致，保留）。
+
+### WorkBuddy 复核残留问题处置（2026-12-26，截断 / tf 顺序 / banked 词库 / vocab 甄别）
+
+- **截断补全（P0）**：题干 8 条、例句 4 条依源文完整句补全，保留 banked 空位标记；hsk3-l47「焦虑」中文省略号句完整，保留。脚本 `tools/fill_truncated.py`，旧值断言；写盘后 `...` 结尾题干 0、例句 0。
+- **tf 选项顺序统一（P1）**：2327 条 `["错误","正确"]` 复原为标准 `["正确","错误"]`，ans 下标 0↔1 翻转；解析按文案撰写、不绑定选项字母（仅 1 条 "University B" 为专有名词，非字母引用），保真校验正确项文本 0 不符。脚本 `tools/fix_tf_option_order.py`；复核 4968 条 tf 全部标准序、非标 0。
+- **banked 词库补齐（P1）**：kaoyan_en-banked-44、tem8-banked-30 两篇 14→15 项，篇章级 `words` 与 `quiz[].options` 同步追加干扰词（concentration / Pollution），ans 越界 0；复核 banked 全部 15 项、words 与 options 一致。脚本 `tools/fix_banked_wordpool.py`。
+- **vocab 脱节甄别（P0 存档，本轮不改 term）**：脚本口径不匹配合计英文 204、中文 252。英文拆分：同根词漏判 98（脚本变形规则不全）、无同根疑似真脱节 106（单词 90 + 短语 16）；中文 252 条多为近义/全称概括（如 晴天↔晴朗、伞↔雨伞、八折↔打折），教学可接受。真脱节清单存 `tools/question_batches/vocab_en_mismatch.json`，待后续单独排期逐条对照原文选词精修，不批量自动改写。
+- **全量体检**：坏 JSON 0、空选项 0、重复选项 0、ans 越界 0、占位残留 0、type 缺失 0、题干空 0、tf 非标 0。
+- **仍待拍板**：WorkBuddy 副本合入；cet6-51 中英混排口径；vocab 106 条真脱节精修排期；基线 40 套主观题是否扩量；跨文件/同文件通用指令重复可忽略。
+
+### vocab 校验脚本同根词口径修正（2026-12-26，纯脚本改进、不动数据）
+
+- **背景**：`tools/check_vocab_terms.py` 为提醒级辅助校验（退出码 1 不阻断入库；入库硬校验以双库 `validate-qb.js` 为准）。原脚本仅按屈折词形前缀匹配，把大量名词↔动词/形容词同根派生（conserve/conservation、dispose/disposal、transparent/transparency、productivity/productive、motivate/motivation、collaborate/collaboration、engage/engagement、regulate/regulation、mitigate/mitigation 等）误报为脱节。
+- **口径调整**：
+  1. 补充不规则复数/变形（curricula/analysis/crisis/database/media、overtook/overtaken/undertook 等）；
+  2. 同根判定在原前缀包含之外，增加"两词干长度均 ≥5 且共享前缀 ≥5"的派生归并；
+  3. 设异根黑名单 `diverge/divert`（偶然同形、实为异根，不按同根归并）；
+  4. **不做派生后缀剥离**：实测剥离 ate/ce/er 等会误伤 teammate→teamm、accessible→access 等词形，故仅保留屈折后缀（ing/ed/es/s）剥离。
+- **结果对比**：不匹配由 **456**（AALTS 353 + AARTS 103）降至 **377**（AALTS 329 + AARTS 48），合理归并 **79** 条真同根派生；逐条复核被吞条目，仅 diverge/divert 为异根误吞，已入黑名单回退。归并后剩余 377 条以真脱节与近义概括为主，106 条英文真脱节清单仍存 `tools/question_batches/vocab_en_mismatch.json`，待排期精修。
+- **校验**：本轮未改任何题库 JSON；双库 `validate-qb.js` 退出码均 **0**，无 error（仅通用指令重复提醒）。脚本改动随本地 commit 攒批，不推送、不触发构建。
+
+### 选项标号残留摸底（2026-12-26，AALTS 74 题，挂起待精修）
+
+- **摸底发现**：新增只读体检脚本 `tools/check_option_labels.py`（提醒级，不阻断入库），扫客观题 options 内夹杂的孤立单字母标号。实测 **AALTS 74 题 / 22 文件**（single 27、ldialog 44、sdialog 3），**AARTS 0**。
+- **问题性质**：四选一选项数组被字母标号穿插，真实文本仅 2–3 项（缺 1–2 个干扰项）；其中 **30 题 ans 下标落到字母标号上**（答案错位），44 题落到文本项但选项仍残缺。段匹配题（matching/banked/match）选项本即 A–M 全字母，属正常，已排除。
+- **处置**：清单存档 `tools/question_batches/option_label_residue.json`（含 file/passage/quiz/题型/文本数/ans 落点/选项/解析）。修复需对照原文与解析重建 4 个选项、对齐正确项并剥离标号，属中风险逐题精修，本轮**不批量自动改写**，与 106 条 vocab 真脱节同档挂起，待排期。
+- **校验**：本轮未改任何题库 JSON；`validate-qb.js` 双库退出码 **0**。新增体检脚本随本地 commit 攒批，不推送、不触发构建。
+
+### 双库复盘材料与选项格式复核（2026-12-26，只读体检，无数据改动）
+
+- **复盘材料字段**：9664 篇，空 translation / analysis / vocab 均 **0**，vocab term/meaning 缺字段 **0**；译文段数与原文对齐（仅 cet6-l142 末段空串占位，内容完整、分段口径差异，不影响判分）；10557 条 analysis 长难句归一化（弯引号/空格）后逐字命中原文 **0** 脱节。
+- **选项内嵌标号**：10904 条选项文本自带 `A. / B. / C. / D.` 前缀（ldialog/sdialog/single/match），前端 `sanitizeQuiz` 的 `stripPrefix` 渲染时已剥离，不会重复显示，**历史格式保留、无需清理**。
+- **结论**：除上述 74 题选项标号残留与存档的 106 条 vocab 真脱节外，双库复盘材料与选项格式无新增 P0/P1 问题；本轮未改任何题库 JSON。
+
+### 选项标号残留修复闭环（2026-12-26，AALTS 74 题 / 22 文件）
+
+- **范围**：上一节摸底的 74 道客观题（single 27、ldialog 44、sdialog 3），选项数组夹杂孤立字母标号、真实文本仅 2–3 项、30 题 ans 错位到字母标号。
+- **处置**：逐题对照原文与解析，剥离孤立字母、重建 4 选项（保留原有真实文本，缺失干扰项按原文语义补齐），按解析语义重定位 ans；`mhk3-l42` 4 条解析结论字母随新选项顺序同步（D→B、C→A、A→B 等）。批次包 `tools/question_batches/label_residue_fix.json`，落盘脚本 `tools/fix_label_residue.py`（dry 校验 4 选项非空/不重复/ans 合法，不做 ans 原值一致性断言——因原 ans 多已错位）。
+- **复核**：体检脚本 `check_option_labels.py` 双库残留 **0**；`validate-qb.js` 双库退出 **0**、无 ans 越界；本次 22 文件解析结论字母与 ans 对齐 **0** 不符。修复前原始文件备份于云主机 `/tmp/residue_backup/`（易失，重启后不可恢复）。
+- **说明**：全库另有存量历史解析措辞中描述干扰项字母（如"B、C 选项未提及"），属既有措辞、不影响判分，本轮未扩大改动；106 条 vocab 真脱节、200 套主观题缺口仍挂起待排期。
+
+### 英文 vocab 脱节甄别与精修（2026-12-26，分批处置，未推送）
+
+- **口径分层**：
+  1. **词库候选题型豁免**：`banked / matching / match / conclude` 的 vocab 为待选词库（含干扰项），天然不全在原文，校验脚本 `check_vocab_terms.py` 已加入 `POOL_TYPES` 白名单，不再做 term-原文匹配检查（纯脚本口径，不动数据）。
+  2. **普通篇近义/主题概括保留**：对话、single、short、summary、retelling、tf、careful、dictation、translation 等题型，term 为篇目核心词或近义/主题概括（如 deadline↔by Friday、congestion↔stuck in traffic、symptom↔fever and sore throat），教学可接受，**不强制逐字出现在原文**；中文档释义近义概括同口径保留。
+- **本轮处置明细（10 个数据文件，修复前备份于 `/tmp/vocab_fix_backup/`、`/tmp/vocab_del_backup/`、`/tmp/` 单文件备份，均易失）**：
+  - **格式断裂修复 1 条**：`cet6-careful-real-136-1.json` term `copings trategy` → `coping strategy`（原文 coping strategies）。
+  - **错位词替换为原文真实词 5 条**：
+    - `gaokao_en-l265.json` tablet → snacks（候机室看书篇）；
+    - `tem4-l131.json` database → study room（图书馆自习篇）；
+    - `cet6-short-12.json` diverge from → divert（时间被 diverted from study）；
+    - `gaokao_en-summary-20.json` leverage → carbon emissions（可再生能源篇）；
+    - `ielts-tf-24.json` faculty → workshop（面试工作坊篇）。
+  - **跨篇错配条目删除 4 条**（note/example 引用别篇语境、原文无对应词、篇内已有真实词覆盖）：
+    - `zhongkao_en-l233.json` p1 refund（值机篇，退票属 p2 延误篇）；
+    - `cet4-231.json` predictor（社会健康篇，example 讲 stress）；
+    - `cet4-242.json` prevalence（瓶装水篇，example 讲 flexible working）；
+    - `cet4-391.json` facade（自行车道篇，example 讲 green walls）。
+- **剩余定性**：按最新口径，普通篇英文脱节 **83** 条、中文 **241** 条，逐条复核为近义/主题概括或同根派生，教学可接受，不影响判分与入库；清单存档 `tools/question_batches/vocab_en_mismatch.json`（仅普通篇英文）。后续若需进一步收紧，可再逐条对照原文把概括词替换为原文词，属中风险精修，本轮不批量改写。
+- **校验**：双库 `validate-qb.js` 退出 **0**、无 error；`check_vocab_terms.py` 不匹配 AALTS 313、AARTS 11（含中文概括与英文概括，提醒级，不阻断入库）。本轮改动随本地 commit 攒批，**不推送、不触发 Cloudflare/Netlify 构建**。
+
+### 判断题（tf）答案错位复核与修复（2026-12-26，10 条 ans 反转）
+
+- **复核方法**：关键词粗筛解析与答案方向冲突候选（解析含矛盾/不符/相反却 ans=正确，或含一致/符合却 ans=错误），逐条读"题目 + 原文 + 解析"人工定性；区分 **ans 错位**（解析结论方向对、下标落反）与 **解析写反**（ans 对、解析结论相反）。
+- **已修复 ans 错位 10 条**（均为 ans `0` 正确 → `1` 错误，解析明确指向题目与原文矛盾/不符/未提及；选项固定 `["正确","错误"]`，反转不越界）：
+  - AALTS：`gaokao_en-l248` p0q0、`hsk4-l97` p0q2、`hsk6-l96` p0q2、`ielts-l255` p0q4、`kaoyan_en-l92` p0q4、`kaoyan_en-l95` p0q1、`mhk3-l255` p0q2、`tem4-l252` p0q1、`tem8-l100` p0q4、`toefl-l252` p0q1；
+  - 批次包 `tools/question_batches/tf_ans_fix.json`，修复前备份于 `/tmp/tf_fix_backup/`（易失）。
+- **解析方向冲突待核 9 条**（ans 与解析结论方向疑似相反，需对照原文再判定是改 ans 还是改解析，本轮未动解析文本）：清单 `tools/question_batches/tf_explain_conflict.json`。其中已确认 `hsk4-tf-19.json` p0q3：ans=0 与原文一致（正确），解析误写"与陈述矛盾"，属解析措辞写反，待后续修解析。
+- **冲突 9 条复核闭环**：逐条对照原文后，**ans 全部正确、无需反转**；其中 **2 条解析写反已修**（仅改解析文本，ans 不动）：`hsk4-tf-19.json` p0q3（矛盾→一致）、`hsk4-l89.json` p0q4（误归为小华说法→确为小明所说）。其余 **7 条低置信保留**（关键词误触或依据不足：`hsk5-l247`、`hsk6-l90`、`ielts-l93`、`kaoyan_en-l251`、`kaoyan_en-l95`、`tem4-l89`、`mhk3-tf-22`），清单 `status=kept-lowconf`。
+- **存疑保留**：`hsk4-l86`（小华/小丽观点混淆）、`ielts-l93`（1987 为说话者记忆非事实）、`kaoyan_en-l81`（A/B 指代需结合全文）、`kaoyan_en-l95`（现状习惯 vs 计划）、`tem4-l89`（摄像头依据不足）等低置信条目，ans 暂不动。
+- **校验**：双库 `validate-qb.js` 退出 **0**、无 ans 越界；`check_option_labels.py` 双库残留 **0**。本轮改动随本地 commit 攒批，**不推送、不构建**。
+
+### WorkBuddy 报告其余项复核结论（2026-12-26，只读甄别，未改数据）
+
+- **选词填空（banked）**：AARTS banked **4183** 题，**ans 越界 0**（无硬错）；编号空位 `___N___` 2609 条；答案词泄露词边界匹配候选 **353**（WorkBuddy 报 388，量级吻合）。错位/泄露需逐条对照句子语义与解析，纯脚本不可靠，**待高置信名单后再处理**，本轮不动。
+- **主观题 ans 纯数字占位**：AALTS **1638** 条 `ans='0'`（dictation/retelling 等参考答案未填），AARTS 4 条为真实年份答案。校验规则要求主观题 ans 为非空字符串，置空会触发硬错误；**口径待拍板**（回填参考答案 vs 放宽校验允许空占位），本轮维持现状。
+- **AARTS 82 卷 meta/index 不一致**：本地按 level/type/count 比对 **0** 不一致，未复现；需对方提供具体卷名清单与比对字段后再核，暂不改。
+- **vocab 不匹配 / 主观题基线缺口**：见上节与既有挂起项，非新问题。
+
+### 双库全面复核体检（2026-12-26，第二轮只读甄别，未改题库数据）
+
+> 体检脚本 `tools/audit_qb.py`（三级分类 ERROR/WARN/INFO），明细落 `tools/question_batches/audit_result.json`。目标：题库完整、正确、科学、合理；本轮**不推送、不触发 Cloudflare/Netlify 构建**，待仓库后台全部完成后由用户统一手动构建。
+
+**一、本轮复跑确认闭环（0 问题）**
+
+- **结构硬伤 ERROR = 0**：JSON 解析失败、meta.level/lang/title 缺失、正文 text 空、题干 q 空、客观题选项不足、ans 无法解析/越界、四选一非 4 项、复盘材料空字段，双库全部为 0。
+- **index 一致性**：AALTS **4680**、AARTS **3602** 卷；按 level/type/count/文件登记比对，**0 不一致、0 缺文件、0 未登记**（WorkBuddy 所报 82 卷 meta/index 不一致本地未复现）。
+- **复盘材料完整性**：translation 段数与原文逐段对齐；vocab 字段 term/meaning 齐全、无整体为空篇；analysis 长难句 **10557** 条全部命中原文，0 缺失、0 脱句、0 字段缺项。
+- **答案位置均衡**：四选一客观题 **11092** 道，四个位置占比 **24.7%–25.5%**，无明显偏斜（前序均衡打乱已生效）。
+- **banked 词库**：**4183** 题全部 15 项选项，0 条 14 项；客观 ans 越界 0。
+- **题干截断**：以 `...`/`…` 结尾的残缺题干 **0** 条；vocab 整体为空篇 **0**。
+- **官方硬校验**：双库 `validate-qb.js` 退出 **0**、无 error（提醒级重复题干 AALTS 418 / AARTS 672，多为通用指令模板与同文件自重复，可忽略）。
+
+**二、残留 WARN（分级，处置需拍板）**
+
+1. **主观题 ans 序号占位 1634 条**（AALTS 1638 含下列真实数字）：取值 0/1/2/3/4/5 序号占位（0 共 1027、1 共 334、2 共 215、3 共 56、4/5 各 1），dictation/retelling/summary 等参考答案未回填。另甄别出 **7 条为合法数字答案**（年份/价格/线路号，如 1985、2025、35、50、10），无需改动。**口径待拍板**：批量回填参考答案 vs 放宽校验允许空占位；本轮维持现状。
+2. **兜底选项 26 条**（AALTS 22、AARTS 4）：`None/All of the above`、`Both A and B` 等泄题式选项。清单见 audit_result.json；处置需逐题对照原文，并先确认 ans 是否落在兜底项，属中风险，本轮未动。
+3. **vocab 例句残句/省略 5 条**：句首截断 2 条（`kaoyan_en-l168` advent、`kaoyan_en-short-17` infrastructure）；句中/句尾省略或翻译括注 3 条（`gaokao_en-l210` signature、`hsk3-l47` 焦虑、`kaoyan_en-summary-21` blur）。需回原文补全，低风险小修，待批量处理。
+4. **vocab 与原文不匹配**：AALTS **313**、AARTS **11**（`check_vocab_terms.py` 退出 1，提醒级、不阻断入库）；已按同根词/派生/短语口径豁免，前序已精修 106 条真脱节，残留多为近义/主题概括，教学可接受。
+5. **banked 答案泄露/错位候选 386 条**（词边界粗筛，WorkBuddy 报 388，量级吻合）：含同根词/合法句中词误报，需逐条对照句子语义与解析定性，**待高置信名单后再处理**，本轮不动。
+
+**三、待用户拍板事项（本轮不擅自动）**
+
+- 1634 条主观题占位回填口径；26 条兜底项是否清理；5 条例句残句是否批量补全。
+- WorkBuddy 修改版副本是否合入 main；7 条低置信 tf 解析待核；banked 泄露/错位待高置信名单；82 卷 meta/index 存疑待对方提供卷名清单。
+- 既有另案遗留：cet6-51 英文档混中文释义、中文档 note 缩写是否中文化，均维持现状。
+
+### 主观题 ans 占位分批回填（2026-12-26，第一批 dictation 闭环）
+
+> 口径：听写题（dictation）参考答案=听到的文稿原稿；对话型（≥2 个说话人标签）保留全部标签与换行，独白型剥离开头说话人标签。脚本 `tools/fill_dictation_ans.py`。
+
+- **已回填 dictation 100 条**（对话保留标签 22、独白剥离开头标签 78）；双库 `validate-qb.js` 退出 **0**，diff 仅 ans 行变化、无全文件重排；回填前备份于 `/tmp/dictation_fix_backup/`（易失）。
+- **剩余主观占位 1541 条**（理解型开放题，需逐条生成参考答案并对照原文校验，未在本批机械回填）：
+  - short **842**（英 463 / 中 379）：wh-简答题，答案需从对话/原文定位信息并组织成完整句；
+  - summary **313**（英 167 / 中 146）：60–80 词概括；
+  - retelling **284**（英 169 / 中 115）：复述要点；
+  - translation **102**（英 24 / 中 78）：独立译文版本（与 `translation` 字段为另一版本，不可直接复制）。
+- **待确认口径**：剩余开放题参考答案的语言（随题目语言）、详略（要点句 vs 完整段）、是否引用原文；口径明确后按题型分批生成、逐条对照校验。本批仅 dictation 回填，**未推送、未构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第二批起，已推送 main、未构建）
+
+> 口径落地：答案语言随题目；short 给要点完整句；translation 复用该篇 `translation` 译文。通用回填脚本 `tools/apply_answer_batch.py`，批次清单存 `tools/question_batches/short_*.json`。
+
+- **translation 102 条已回填**：ans 取译文字段按元素空格拼接（`tools/fill_translation_ans.py`）。
+- **short 简答已回填 118 条**（对照原文 + 评分要点组织完整句）：
+  - cet4 **30**、cet6 **45**、zhongkao_en **43**；
+  - zhongkao_en 另 **2 条原文依据不足保留占位**（`zhongkao_en-l131` q0 工作日闭馆时间、`zhongkao_en-l135` q1 对话地点），不编造答案。
+- **剩余主观占位 1321 条**：short **724**、summary **313**、retelling **284**；后续按 ielts→kaoyan_en→tem4→tem8→toefl→gaokao_en→中文档 顺序分批生成、逐条对照校验。
+- **校验**：双库 `validate-qb.js` 退出 **0**；批次均本地 commit 后推送 main，**未触发 Cloudflare/Netlify 构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第三批 short 英文档，已推送 main、未构建）
+
+> 口径不变：答案语言随题目；short 给要点完整句；原文依据不足或低置信的题保留占位、不编造；合法数字答案（年份/价格/线路号）保留原值。
+
+- **short 简答本轮回填 218 条**：kaoyan_en **50**、tem4 **53**、tem8 **56**、toefl **59**；批次清单 `tools/question_batches/short_kaoyan.json`、`short_tem4.json`、`short_tem8.json`、`short_toefl.json`。
+- **保留占位（低置信，未编造）**：kaoyan_en 1 条（`kaoyan_en-l141` q2 雪豹濒危原因，原文未说明）、tem4 1 条（`tem4-l141` q2 图书馆拥挤原因）、tem8 1 条（`tem8-l131` q2 对话地点，原文未交代）、toefl 1 条（`toefl-l269` q2 Mr. Harrison 身份，上下文暗示未明确）；另 kaoyan_en 2 条真实价格（`l134` q1/q2，35/50）保留原值。
+- **剩余主观占位 1055 条**：short **458**、summary **313**、retelling **284**；short 剩余档位 gaokao_en 67、hsk3 54、hsk4 69、hsk5 51、hsk6 51、hsk7_9 49、mhk3 54、mhk4 51，及 ielts/zhongkao_en/kaoyan_en/tem4/tem8 各少量残留。
+- **校验**：双库 `validate-qb.js` 退出 **0**；本轮各批次本地 commit 后一次性 `git push origin main`，**未触发任何 Cloudflare/Netlify 构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第四批 short 英文档收尾 + 中文档 hsk3/hsk4，已推送 main、未构建）
+
+> 口径不变：答案语言随题目；short 给要点完整句；原文依据不足或低置信的题保留占位、不编造；合法数字答案保留原值；中文档答案用中文。
+
+- **short 简答本轮回填 187 条**：gaokao_en **65**、hsk3 **54**、hsk4 **68**；批次清单 `short_gaokao.json`、`short_hsk3.json`、`short_hsk4.json`。
+- **保留占位（低置信）**：gaokao_en 1 条（`gaokao_en-l141` q2 对话地点）、hsk4 1 条（`hsk4-l145` q1 说话人身份，仅问路场景）；另 gaokao_en `short-3` q0 年份 1985 为合法答案保留。
+- **剩余主观占位 868 条**：short **271**、summary **313**、retelling **284**。
+  - short 剩余：hsk5 51、hsk6 51、hsk7_9 49、mhk3 54、mhk4 51，及各档零星残留（已确认为合法数字或低置信保留）。
+- **后续顺序**：hsk5→hsk6→hsk7_9→mhk3→mhk4 续补 short；short 清零后再处理 summary（60–80 词概括）与 retelling（复述要点）。
+- **校验**：双库 `validate-qb.js` 退出 **0**；批次本地 commit 后 `git push origin main`，**未触发任何 Cloudflare/Netlify 构建**。
+
+### 主观题 ans 回填续跑（2026-12-26，第五批 short 中文档收尾 + cet4 summary/retelling，本地 commit、待统一推送）
+
+> 口径不变：答案语言随题目；short 给要点完整句；summary/retelling 给 60–80 词参考范文、覆盖评分要点；原文依据不足或低置信的题保留占位、不编造；合法数字答案（年份/价格/线路号）保留原值；中文档答案用中文。
+
+- **short 简答本批及前序未入账回填**：hsk5 **50**、hsk6 **51**、hsk7_9 **46**、mhk3 **54**、mhk4 **51**、hsk4 尾条 **1**；批次清单 `short_hsk5.json`、`short_hsk6.json`、`short_hsk7_9.json`、`short_mhk3.json`、`short_mhk4.json`、`short_hsk4_tail.json`。
+- **short 收尾保留占位（低置信/依据不足，未编造）**：gaokao_en 1、hsk5 1、hsk7_9 3、ielts 2、kaoyan_en 4、tem4 1、tem8 2、toefl 1、zhongkao_en 2、hsk4 1；另有 7 条合法数字答案（10 路公交、$35、$50、1985×2、2025×2）保留原值。
+- **summary / retelling 本批回填 cet4 各 10 条**：`summary_cet4.json`、`retelling_cet4.json`；范文均对照原文与 explain 要点组织。
+- **summary 追加回填 cet6 15、gaokao_en 23、hsk3 25、hsk4 25、hsk5 19 条**；**retelling 回填 cet4 10、gaokao_en 25 条**。
+- **剩余主观占位 445 条**：summary **196**、retelling **249**；short 已清零（剩余为上述保留占位与合法数字）。
+  - summary 剩余档位：hsk6 18、hsk7_9 19、ielts 19、kaoyan_en 20、mhk3 20、mhk4 20、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
+  - retelling 剩余档位：cet6 15、hsk3 19、hsk4 22、hsk5 17、hsk6 16、hsk7_9 14、ielts 20、kaoyan_en 19、mhk3 13、mhk4 14、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
+- **下一轮断点**：summary hsk6 起（中文档答案用中文），按 summary→retelling、档位逐批推进。
+  - retelling 剩余档位：cet6 15、gaokao_en 25、hsk3 19、hsk4 22、hsk5 17、hsk6 16、hsk7_9 14、ielts 20、kaoyan_en 19、mhk3 13、mhk4 14、tem4 20、tem8 20、toefl 20、zhongkao_en 20。
+- **下一轮断点**：从 summary cet6 起，按 summary→retelling、档位逐批推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
+- **校验**：双库 `validate-qb.js` 退出 **0**。
+
+### 三项遗留集中治理（2026-12-26，兜底选项 / 例句残句 / banked 泄露错位，已推送 main、未构建）
+
+> 口径：只做多源可互证的确定性修复，题干本身损坏、无法脚本安全定性的不盲改，逐条入账留待按原文改写。
+
+1. **兜底选项 26 条 WARN（25 题，AALTS 22 / AARTS 4）全部清除**：移除 `None/All of the above`、`Both A and B`、`Neither A nor B`，替换为基于原文的真实干扰项；同时去除选项内 `A./B./C./D.` 字母前缀与错序；对 `gaokao_en-l204 p0q3`、`gaokao_en-l221 p0q2`、`gaokao_en-l42 p0q0`、`ielts-l31 p0q0`、`ielts-l225 p0q2`、`zhongkao_en-l02 p0q3`、`gaokao_en-careful-2 p0q1`、`zhongkao_en-careful-15 p0q1`、`zhongkao_en-careful-18 p0q0` 等亦修正题干/解析使答案与原文一致。
+2. **vocab 例句残句 5 条全部按 `passage.text` 原句补全**：`kaoyan_en-l168` advent、`kaoyan_en-short-17` infrastructure、`gaokao_en-l210` signature、`hsk3-l47` 焦虑、`kaoyan_en-summary-21` blur。
+3. **banked 泄露/错位候选集中治理，共 558 处确定性修复（193 文件）**：
+   - **38 条空位紧邻重复泄题**：`___N___` 后紧跟 `options[ans]` 的重复词删除，同步修正 `passage.text`；
+   - **520 条 ans/explain 错位**：`explain` 唯一指向某选项词且该词不在题干其他位置时，重定 `ans` 并同步中文解析字母标号（其中 295 条与 `passage.answers[ph-1]` 互证，155 条属 `ans==空位编号` 的编号误用）。
+   - **剩余 250 条（106 文件）**：候选答案词残留在题干其他位置（源文生成期题干缺陷或合法句中词误报），无法脚本安全定性，明细入账 `tools/question_batches/banked_residual.json`，需逐条对照原文改写题干后另案处理。
+- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS 提醒 668、AALTS 提醒 396（均较上轮下降）；**未触发任何 Cloudflare/Netlify 构建**。
+
+### 分叉合并（2026-12-26，纳入远端三项治理 + 恢复被回退主观答案，本地 commit、未推送）
+
+> 背景：远端 `4b81c7c4`（WorkBuddy 三项治理）与本地 15 个主观回填批次分叉。合并口径：客观侧采用远端修复，主观侧保留本地已回填参考答案。
+
+- **合并结果**：纳入远端兜底选项、例句残句、banked 泄露/错位三项修复；客观题 `ans`/`options` 与远端一致。
+- **恢复被误清主观答案 204 条 / 169 卷**（全部 `options` 为空的纯主观题）：short **52**、summary **117**、retelling **35**；分档 cet4 20、cet6 15、gaokao_en 48、hsk3 25、hsk4 26、hsk5 19、mhk4 51；明细 `tools/question_batches/restore_subjective.json`。dictation 361、translation 360 未受影响。
+- **遗留观察（非合并引入，远端原状）**：`cet6-l72 p0q2`、`zhongkao_en-l14 p0q2` 选项含 `None/None.`，系数量题的"零个"语义干扰项，非"以上都不对"兜底项，暂保留；另 250 条 banked 题干损坏题仍在 `banked_residual.json` 另案。
+- **校验**：双库 `validate-qb.js` 退出 **0**；合并后本地 commit，**未推送 main、未触发任何 Cloudflare/Netlify 构建**。
+
+### summary 范文续跑（2026-12-26，hsk6 / hsk7_9 / ielts / kaoyan_en / mhk3 / mhk4 共 116 条，本地 commit、未推送）
+
+> 口径不变：答案语言随题目（英文档英文、中文档中文）；summary 给 60–80 词参考范文、覆盖 explain 要点；低置信/依据不足保留占位不编造。
+
+- **本批回填 summary 116 条**：hsk6 **18**、hsk7_9 **19**、ielts **19**、kaoyan_en **20**、mhk3 **20**、mhk4 **20**；批次清单 `summary_hsk6.json`、`summary_hsk7_9.json`、`summary_ielts.json`、`summary_kaoyan_en.json`、`summary_mhk3.json`、`summary_mhk4.json`。
+- **剩余主观占位 347 条**：summary **80**（tem4 20、tem8 20、toefl 20、zhongkao_en 20）、retelling **249**、short **18**（低置信/合法数字保留项，不再回填）。
+- **下一轮断点**：summary tem4 起，按 summary→retelling 逐档推进；批次本地 commit，全部闭环后再一次性 `git push origin main`，**不触发 Cloudflare/Netlify 构建**。
+- **校验**：双库 `validate-qb.js` 退出 **0**。
+
+### summary 收尾 + retelling 全量闭环 + short 残留处置（2026-12-26 凌晨，本地 commit、未推送）
+
+> 口径不变：答案语言随题目（英文档英文、中文档中文）；summary 给 60–80 词范文，retelling 按起因/经过/结果复述；原文依据不足或低置信的题保留占位，不编造。
+
+- **summary 清零**：本批回填 `zhongkao_en` **20** 条（`summary_zhongkao_en.json`）；此前 tem4/tem8/toefl 档已闭环，summary 主观占位 **0**。
+- **retelling 全部闭环，回填 249 条**：cet6 **15**、hsk3 **19**、hsk4 **22**、hsk5 **17**、hsk6 **16**、hsk7_9 **14**、ielts **20**、kaoyan_en **19**、mhk3 **13**、mhk4 **14**、tem4 **20**、tem8 **20**、toefl **20**、zhongkao_en **20**；批次清单 `retelling_*.json`（同目录）。
+- **short 残留 18 条复核处置**：
+  - 回填 **4** 条（`short_residual_backfill.json`）：hsk5-l160、hsk7_9-l138、toefl-l269、zhongkao_en-l135。
+  - **7 条保留占位（原文未给明确答案 / 低置信，待人工确认，未编造）**：gaokao_en-l141 p0q2（地点）、hsk7_9-l133 p0q2（气温升高原因）、hsk7_9-l139 p0q0（贴春联原因）、kaoyan_en-l141 p0q2（雪豹濒危原因）、tem4-l141 p0q2（图书馆拥挤原因）、tem8-l131 p0q2（对话地点）、zhongkao_en-l131 p0q0（工作日关门时间）。
+  - **7 条合法数字答案保留原值**：ielts-l142=10（公交线路号）、kaoyan_en-l134=35（折后价）/50（原价）、gaokao_en-short-3=1985、ielts-short-9=1985（建馆年份）、kaoyan_en-short-17=2025、tem8-short-23=2025（减排目标年份）。
+- **剩余主观占位**：仅上述 **7** 条 short 低置信占位；dictation / translation / summary / retelling / conclude 均已清零。
+- **推送纪律**：本地攒批 commit，**未 push main、未触发 Cloudflare/Netlify 构建**；待用户确认后一次性 `git push origin main`，由用户统一手动构建。
+- **校验**：双库 `validate-qb.js` 退出 **0**（提醒级重复题干可忽略）。
+
+### 客观侧残留只读摸底（2026-12-26，未改题库数据，待拍板）
+
+> 口径：先只读复核 WorkBuddy 另案遗留项的真实状态；确定性已闭环的记录在案，需口径选择/命题级判断的列清单，不批量盲改。基线清单 `tools/question_batches/vocab_mismatch_baseline.json`。
+
+**已闭环、本轮复测无残留**
+- 兜底选项、例句残句、banked 确定性泄露/错位：**0**；题干 `...` 截断 **0**、例句截断 **0**；banked 词库 **全部 15** 项。
+- tf 选项 **4968** 题全部标准 `["正确","错误"]`，ans 无越界；反向肯定错答 **0**。
+- 四选一答案位置分布 **25.0% / 24.8% / 25.5% / 24.7%**，均衡（前序打乱整改生效）。
+- 全库 `vocab.meaning` **统一中文释义**（29,364 条纯英文 0），cet6-l51 英文档用中文释义属全库统一口径，**非特例，不改**。
+- AALTS/AARTS 卷数=index 条目数，无缺条目、无孤儿卷；题数 count 与 index 全一致。
+
+**待拍板分级（均未写盘改题库）**
+1. **250 条 banked 题干损坏（106 文件，`banked_residual.json`）**：句首空位需衔接词、答案介词/搭配词残留在句中，属命题期答案错位，需逐条对照原文重选衔接词，脚本无法安全定性，列为专项。
+2. **vocab 与原文脱节候选 324 条**（脚本口径）：中文 **241**（hsk3/hsk6/mhk4/mhk3/hsk7_9/hsk5/hsk4，需中文子串复核同义词/变体）；英文 **83**（仅 1 条占位槽，**82** 条疑似真脱节，kaoyan_en16/ielts14/zhongkao_en14/cet610/toefl10/gaokao_en5/tem8 5/tem4 4/cet4 4）。处置口径待定：改 term 为原文实际词，还是保留教学词。
+3. **tf 低置信存疑 4 条**（`ans=0` 但解析为"未提及/记忆/暗示/现状"勉强支持）：cet6-l171 p0q0、ielts-l93 p0q1、kaoyan_en-l251 p0q3、kaoyan_en-l95 p0q0；需定"未提及类"判对还是判错口径。
+4. **AARTS 93 处 index/meta 文案差异**：仅 `title`/`source` 文案不一致（level/count 全一致），需定以 meta 还是 index 为准后同步。
+5. **AALTS 基线套数缺口 200 套**：hsk7_9/ielts/mhk3/mhk4/tem4/tem8/toefl/zhongkao_en 共 8 档 × short/summary/translation/retelling/dictation 5 题型 × 缺 5 套；属补量范畴，非题目错误。
+
+### tf 未提及误判判错修复（2026-12-26，本地 commit、未推送）
+
+> 口径："未提及/推断过度"类判错误（ans=1）；对话直接支持或合理推断的维持正确；边界存疑单列不改。
+
+- **改判错误 26 题 / 23 卷**：批次 `tf_wrongflag_batch.json`（25 题）+ kaoyan_en-l251 q0 补改；类型为未提及数字/专有断言、范围扩大（很多→所有、引入→全面推行）、地点/时态/意图不符、与原文相反。解析同步重写为"原文未提及/与原文不符，判错误"。
+- **边界存疑 5 题**（`tf_suspect_review.json`，未改判）：cet4-l249 q4（only 范围）、cet6-l249 q4（是否主动要求换电池）、ielts-l93 q1（1987 为记忆传闻）、mhk3-tf-22 q3（正式渠道归类）、tem8-l96 q0（more than 5 vs five years）。
+- **观察项**：改判后 tf 正确 1933（38.9%）/错误 3035（61.1%），错误占比偏高；系命题倾向，未为调比例强行改答案。
+- **校验**：双库 `validate-qb.js` 退出 **0**；未推送、未触发构建。
+
+### vocab 脱节词归位（2026-12-26，英文档闭环，本地 commit、未推送）
+
+> 口径：脱节词改为原文实际出现的实义关键词；原文挑不出对应词的整条重写（term+释义+例句）；条数按难度浮动（低多高少），现状全库固定 3 条，梯度待后续调整。
+
+- **本轮英文闭环 78 条**：zhongkao_en 14、gaokao_en/tem4 11、tem8/toefl 15、cet6 8、ielts 14、kaoyan_en 16；批次 JSON 存 `tools/question_batches/vocab_*.json`，落盘脚本 `apply_vocab_rewrite.py`（dryrun 校验新 term 原文可匹配）。
+- **脚本**：`check_vocab_terms.py` 补 `crept:creep`、`caught:catch` 不规则变形；新增 `check_vocab_zh.py` 中文子串复核。
+- **中文 241 条逐条甄别**（hsk3/4/5/6/7_9、mhk3/4，`check_vocab_zh.py` 子串复核 + 逐条读原文）：除 6 条真脱节外，其余均为同义概括/词形变体（如"大一新生↔大学一年级学生""羊群↔一群羊""松一口气↔松了一口气"），属正常教学词卡，保留不改。
+- **中文真脱节 6 条整条重写**（批次 `vocab_zh_real.json`）：hsk6-l190 标志→左转、hsk6-l293 推荐信→证明、mhk3-l187 雷阵雨→雨、mhk3-l193 加班→计划、mhk4-l226 小组讨论→报告、mhk4-l228 画展→书法。另 mhk3-l229 p1「酒吧」同篇实词已占（音乐/吵），无替代词，保留待议。
+- **题干笔误修复**：4 个听力文件 6 处"航班的价值"→"航班的值机"（hsk3-l209、hsk3-l269、hsk5-l230、mhk4-l234）；cet4/cet6 中"价值较高/使用价值/文化价值"为正常词义，未动。
+- **脚本误报 2 条英文短语变体**：cet6-l279（origins）、cet6-l304（empty stomach），词本身正确，未改。
+- **文本污染**：清理 tem8-l227 正文混入的中文"适度"（"In fact,适度 play"→"In fact, play"）。
+- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS vocab 校验清零；AALTS 残留为中文同义概括变体 + 2 条英文短语变体。未推送、未触发构建。
+
+### index/meta 文案同步 + banked 下标错位归位（2026-12-26，本地 commit、未推送）
+
+**AARTS index/meta 同步**
+- **title 81 条**：index 为通用占位、meta 为具体名，按更具体的 `meta.title` 回填 `index.title`（cet4 26/cet6 18/kaoyan_en 11/hsk4 16/hsk5 3/hsk6 7）。
+- **source 12 条**：11 条 kaoyan_en 域名分歧按全库主流 `english-exam.lazynote.cn`（meta 204 / index 193）回填 index；1 条 cet4-22 自编卷反向以 index 更全描述补全 meta.source。source 真实出处未经外部核实，仅按全库主流口径统一。
+- 残留 title/source 差异 **0**；双库 validate EXIT=0。
+
+**banked 选词填空下标错位**
+- 模型复核：`answers` 按空位序（编号档 `___N___` 用 `answers[ph-1]`，无编号中文档按 quiz 序 `answers[i]`），`quiz.ans` 指向 options 下标；解析 explain 引号首词为命题认定答案。
+- **已闭环 122 条**：`answers` 与解析双源一致、答案词在词库且下标唯一，仅 ans 下标绑错，已归位（59→60 文件）。commit `7fe23c7f`。
+- **剩余命题损坏 1052 条**（台账 `tools/question_batches/banked_damaged.json`，未盲改）：
+  - 答案词缺失于词库 **137**：answers/解析指向的词不在 options/words，需补词或重选；
+  - 引号词与 answers 真冲突 **751**：解析认定词与标准答案互相打架，需对照原文重定；
+  - 中文解析与 answers 冲突 **156**；answers 缺失 **8**。
+  - 此类属生成期命题损坏，answers/explain/text 三方不一致，脚本无法安全定性，需逐条对照原文重定答案或重写题干，列为专项。
+- **校验**：AARTS validate EXIT=0；未推送、未触发构建。
+
+### 主观题 ans 数字占位清零（2026-12-26，本地 commit、未推送）
+
+- 全库复盘材料三字段齐全性核验：translation / vocab / analysis 缺失 **0**，空壳题 **0**。
+- 主观题 ans 纯数字占位 **7 条**（AALTS short，题文错位：所问地点/原因/时间原文均未给出）已补**如实参考答案**，不编造具体信息；解析 explain 得分点保留。
+- 残留 7 条纯数字 ans 经逐条核对为**真实答案**，非占位：公交线路 10、价格 $35/$50、建馆/目标年份 1985/2025，均与原文一致。
+- **校验**：双库 validate EXIT=0；未推送、未触发构建。
+
+### 待用户拍板口径（均未写盘改题库）
+
+1. **banked 命题损坏 1052 条**（`banked_damaged.json`）：答案词缺词库 137、解析与标准答案真冲突 751、中文解析冲突 156、answers 缺失 8；需逐条对照原文重定答案或重写题干，脚本不可盲改。
+2. **AALTS 主观补量 199 套**（`aalts_subject_gap.json`）：hsk7_9/ielts/mhk3/mhk4/tem4/tem8/toefl/zhongkao_en 8 档五题型补至 25 套；待确认新题材材、长度与难度规范后分批生成。
+3. **vocab 条数难度梯度**：现状除 cet4/cet6 有 2/4/5 条历史遗留外，其余全库固定 3 条；待用户给出低/中/高各档具体条数后再统一调整。
+
+### AALTS 主观补量：mhk3 五题型闭环（2026-12-26，本地 commit、未推送）
+
+> 基线口径：主观五题型各 25 套；新卷按现有模板生成全套字段（text/quiz/ans/translation/vocab/analysis），同步 index.json。
+
+- **mhk3 补量 24 套**：dictation 4（l281-284 校园/端午/早餐/公交）、retelling 5（l285-289 志愿/中秋/登山/学车/晨跑）、short 5（l290-294 问路/购物/天气/就医/爱好）、summary 5（l295-299 交通/图书馆/饮食/节水/春节）、translation 5（l300-304 借书/就医/郊游/公交/食堂）。
+- 生成脚本存 `tools/gen_mhk3_*.py`；translation 逐句数组、summary 对话+范文段、其余单段英译，均经 validate 与中文 vocab 校验通过。
+- **剩余缺口 175 套**：hsk7_9 / ielts / mhk4 / tem4 / tem8 / toefl / zhongkao_en 共 7 档，五题型各缺 5 套；清单见 `aalts_subject_gap.json`。下一批优先中文档 mhk4、hsk7_9。
+
+### AALTS 主观补量：mhk4、hsk7_9 五题型闭环（2026-12-26，本地 commit、未推送）
+
+- **mhk4 补量 25 套**：dictation 5（l281-285）、retelling 5（l286-290）、short 5（l291-295）、summary 5（l296-300）、translation 5（l301-305）。
+- **hsk7_9 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。题材按 7-9 级书面化口径（学术/城建/终身学习/遗产/择业等），vocab 释义中文、term 均为原文子串。
+- 生成脚本存 `tools/gen_mhk4_*.py`、`tools/gen_hsk79_*.py`；双库 validate EXIT=0，中文 vocab 子串校验无 miss。
+- **剩余缺口 125 套**：ielts / tem4 / tem8 / toefl / zhongkao_en 共 5 个英文档，五题型各缺 5 套；英文档需英文题干与英文复盘材料，下一批核对现有英文档模板后生成。
+
+### AALTS 主观补量：ielts、tem4 五题型闭环（2026-12-26，本地 commit、未推送）
+
+- **ielts 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。英文档：text 英文、translation 中文数组段数对齐、vocab 英文 term+缩写+中文释义，ans 按题型分（dictation=text；retelling/summary=英文范文；translation=中文译文）。
+- **tem4 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。沿用 ielts 结构；short/translation 为 M/W 对话，脚本内置对话换行补回。
+- 生成脚本存 `tools/gen_ielts_*.py`、`tools/gen_tem4_*.py`；双库 validate EXIT=0，英文 vocab 子串/同根校验无脱节，translation ans 无 4 字母以上英文残留。
+- **剩余缺口 75 套**：tem8 / toefl / zhongkao_en 共 3 个英文档，五题型各缺 5 套。
+
+### AALTS 主观补量：tem8、toefl 五题型闭环（2026-12-26，本地 commit、未推送）
+
+- **tem8 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。专业八级口径：学术/社会/文化/翻译/批判思维等书面题材。
+- **toefl 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。北美校园/学术日常口径。
+- 生成脚本存 `tools/gen_tem8_*.py`、`tools/gen_toefl_*.py`；双库 validate EXIT=0，英文 vocab 无脱节，translation ans 无 4 字母以上英文残留。
+- **剩余缺口 25 套**：zhongkao_en 一档，五题型各缺 5 套（中考生活化口径）。
+
+### AALTS 主观补量：zhongkao_en 五题型闭环，主观缺口清零（2026-12-26，本地 commit、未推送）
+
+- **zhongkao_en 补量 25 套**：dictation 5（l282-286）、retelling 5（l287-291）、short 5（l292-296）、summary 5（l297-301）、translation 5（l302-306）。中考生活化口径：校园/家庭/爱好/天气/购物/出行等简单短句。
+- 生成脚本存 `tools/gen_zhongkao_*.py`；双库 validate EXIT=0，英文 vocab 无脱节，translation ans 无英文残留。
+- **至此 AALTS 主观五题型各 25 套基线全部达标，主观缺口 = 0**。
+
+### 复检：index 一致性修复与全库复核（2026-12-26，本地 commit、未推送）
+
+- 修复：此前多次 index 回滚备份导致 35 条新卷（tem8/toefl summary 与对话卷）磁盘存在但未登记 index.json；已全库扫描补齐，双库磁盘与 index 条目一一对应（AALTS 4879=4879、AARTS 3602=3602），无幽灵条目。
+- 复验：双库 validate EXIT=0；主观缺口=0；无 ans 越界/兜底/占位/截断硬错误；提醒仅为跨文件通用指令重复与少量 banked 自重复，非硬错误。
+- 遗留待拍板：banked 命题损坏 1052（missing_word 137 / conflict_quote 751 / conflict_cn 156 / answers_missing 8）+ banked_residual 250 条题干损坏；中文 vocab 子串 miss 244；英文历史短语脱节 2；vocab 条数难度梯度。
+
+### AALTS 中文文档 vocab 子串 miss 244 条全部归位（2026-12-26，本地 commit、未推送）
+
+- **范围**：hsk3 51、hsk6 47、mhk4 43、mhk3 41、hsk7_9 25、hsk5 23、hsk4 14，共 **244 条**。
+- **口径**：term 主干须为 passage.text 归一化连续子串；能换则 term 换成原文实义词/连续短语（含"的/了"等助词的原文完整形式），原文无对应词则整条重写（term+meaning+note+example 均中文）；避开被校验脚本剔除的阿拉伯数字导致主干与原文错位。
+- **工具**：`tools/fix_vocab_zh.py`（定向深拷贝单条、保留其余字段）；批次包存 `tools/question_batches/vocab_zh_fix_*.json`。
+- **复验**：`check_vocab_zh.py` 未命中 **0**；双库 validate EXIT=0；英文 vocab 仅余历史遗留 2 条（cet6-l279、cet6-l304，待拍板）。
+- **遗留待拍板**：banked 命题损坏 1052、banked_residual 250 题干损坏、英文历史短语脱节 2、vocab 条数难度梯度。
+
+### AARTS banked 命题损坏修复（2026-12-26，本地 commit、未推送、未构建）
+
+- **工具**：`tools/fix_banked_quiz.py`（整卷重建/定向更新/删题/插入；自动补 type/score/options 模板字段，同步 index.json count；校验 ans 越界、选词重复、字段非空、题空数一致）。
+- **answers_missing 8 条已闭环**：kaoyan_en-banked-27（整卷重建 14 空）、tem4-banked-26（重建 9 空、删 3 道无空冗余题）、toefl-banked-3（空位归位句中、重定 10 空）、toefl-banked-25（删 1 冗余题、S10 空移回句中、重定 10 空）。
+- **conflict_cn 已修 10 卷（本轮新增）**：zhongkao_en-17/10/18、tem4-39/38/13、kaoyan_en-8/41、ielts-17（14 空、补缺失 4 题）；加上轮 kaoyan-34、tem8-14、tem8-20、toefl-5，共 **14 卷**闭环。均按原文/句意定案，台账旧 truth 与原文有出入时以原文为准；整卷改题数已同步 index.json count。
+- **conflict_cn 待核 18 卷**：清单见 `tools/question_batches/banked_recheck_misaligned.json`；共性问题为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，暂不强行填，待后续决定是否整卷重配词库（补连接词/抽象主语/答案词）。
+- **口径**：答案必须出自该卷 options；词库内无对应词（缺副词/动词/形容词等）的空题登记待核，不强行填词；整卷题数变化时同步 index.json 条目 count。
+- **missing_word 已修 3 卷**：zhongkao_en-29、tem4-16、zhongkao_en-35（题干适配词库、删冗余题、重定 10/10/9 空）；其余 31 卷句首连接空/词库错位，并入待核清单。
+- **conflict_quote 已修 2 卷**：gaokao_en-2、gaokao_en-37（句中空、重定 10 空）；另有 23 卷结构对齐低句首候选待逐卷精修，140 卷句首/题空错位并入待核。
+- **待核清单 169 卷**：`tools/question_batches/banked_recheck_misaligned.json`；共性缺陷为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，需整卷重配词库（补连接词/动词/抽象主语）后再修。
+- **剩余未开工**：banked_residual 250 条题干损坏；待核 169 卷整卷重配词库，23 候选逐卷精修。
+- **纪律**：仅本地 commit，未 push、未触发 Cloudflare/Netlify 构建；全部闭环后由用户统一手动构建。
+
+### AARTS banked 全库分层盘点与本轮续修（2026-12-26）
+
+- **本轮新增闭环 3 卷**：tem4-banked-11（重定 10 空，S10 题干适配词库）、tem8-banked-15（重定 10 空答案与解析）、gaokao_en-banked-18（重定 10 空答案与解析）；双库 validate EXIT=0。
+- **全库 280 卷 banked 重扫分类**（`tools/question_batches/banked_full_classification.json`，按当前磁盘状态）：
+
+| 分类 | 卷数 | 缺陷性质 | 处置方式 |
+|---|---:|---|---|
+| 答案复用 | 81 | 同一答案词被两道及以上题选用 | 逐题对照原文重定，错位卷并入结构修复 |
+| 句首连接空 | 68 | 空在句首、缺 However/Furthermore/Moreover/Therefore 等连接词 | 整卷重配词库补连接词，或题干改写去句首空 |
+| 题空不等 | 63 | 题数≠text 占位数（冗余题或缺题） | 删冗余题/补题，题空对齐，同步 index count |
+| 相对可闭环 | 34 | 题空一致、句中空为主、无脏占位 | 逐卷通读重定答案（本轮已闭环 3，余 31 待精修） |
+| 部分句首 | 26 | 句首空占 30%–80% | 混合处置：句中空重定，句首空按连接词方案处理 |
+| 占位被清洗 | 7 | text 占位被清成下划线块、空数=0 | 先回填 `___N___` 占位号再重定答案 |
+| 词库脏占位 | 1 | options 含 w1/w2 等未填占位 | 词库补真实干扰词 |
+
+- **关键判断**：residual 250 条中 **205 条答案错位、203 条句首空**，与 damaged 1052 同根因（生成期题干/词库/答案错位）；纯题干泄露仅 27 条。句首连接空、动词/分词/抽象主语缺失的卷，单靠现有词库无法安全闭环，不强行填词。
+- **后续批次顺序**：① 先精修「相对可闭环」余 31 卷；② 7 卷占位清洗回填后重定；③ 63 卷题空不等对齐；④ 68+26 卷句首连接空整卷重配词库（补连接词/动词/抽象主语）或题干去空；⑤ 81 卷答案复用逐题重定；⑥ residual 250 条随所在卷一并闭环。
+- **纪律**：阶段性可 push main，但不调用 Cloudflare/Netlify 构建接口；全部题库闭环后由用户统一手动构建。

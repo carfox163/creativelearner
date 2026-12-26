@@ -22,56 +22,97 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "李强在哪家公司工作？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "李强在一家互联网公司工作。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "王丽目前的工作是什么？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 2,
-          "explain": "王丽目前在一家小公司做行政。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "李强建议王丽来试试什么职位？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "李强建议王丽来试试负责客户关系的职位。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "王丽对李强的建议有什么要求？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "一家出版社",
+            "一家小公司做行政",
+            "一家外企",
+            "一家互联网公司"
           ],
           "ans": 3,
+          "explain": "李强在一家互联网公司工作。",
+          "type": "ldialog",
+          "q": "李强在哪家公司工作？"
+        },
+        {
+          "options": [
+            "负责客户关系",
+            "在互联网公司做技术",
+            "自己开公司",
+            "在一家小公司做行政"
+          ],
+          "ans": 3,
+          "explain": "王丽目前在一家小公司做行政。",
+          "type": "ldialog",
+          "q": "王丽目前做什么工作？"
+        },
+        {
+          "options": [
+            "负责客户关系，需要很强沟通能力",
+            "负责仓库管理",
+            "负责前台接待",
+            "负责财务报表"
+          ],
+          "ans": 0,
+          "explain": "李强建议王丽来试试负责客户关系的职位。",
+          "type": "ldialog",
+          "q": "李强建议王丽应聘什么职位？"
+        },
+        {
+          "options": [
+            "对工作时长有要求",
+            "对同事性别有要求",
+            "对薪资有要求（关心薪资待遇）",
+            "对上班地点有要求"
+          ],
+          "ans": 2,
           "explain": "王丽对薪资有要求。",
-          "score": 1
+          "type": "ldialog",
+          "q": "王丽对什么有要求？"
+        }
+      ],
+      "translation": [
+        "M: Hello, Wang Li, long time no see!",
+        "W: Hi, Li Qiang! How have you been?",
+        "M: Not bad, working at an internet company; fairly busy.",
+        "W: Oh, I envy you! I'm still doing administration at a small company, pay not high.",
+        "M: Our company is hiring lately; would you consider trying?",
+        "W: Really? What position?",
+        "M: Mainly client relations; strong communication skills needed. I think you'd fit well.",
+        "W: Hmm, let me think. What about the pay requirements?",
+        "M: We can offer competitive pay, plus year-end bonus and stock options.",
+        "W: Sounds good. I'll consider it seriously. Thanks for the suggestion!",
+        "M: You're welcome, keep in touch! Goodbye!",
+        "W: Goodbye!"
+      ],
+      "vocab": [
+        {
+          "term": "客户关系",
+          "pos": "名词",
+          "meaning": "客户往来维护",
+          "note": "客户往来维护",
+          "example": "The role handles client relations."
+        },
+        {
+          "term": "沟通能力",
+          "pos": "名词",
+          "meaning": "表达交流能力",
+          "note": "表达交流能力",
+          "example": "Strong communication skills are required."
+        },
+        {
+          "term": "股票期权",
+          "pos": "名词",
+          "meaning": "股权激励",
+          "note": "股权激励",
+          "example": "The package includes stock options."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "主要负责客户关系，需要很强的沟通能力，我觉得你很合适。",
+          "structure": "并列+观点复句，先述岗位职责，再说明所需能力与匹配判断。",
+          "translation": "Mainly client relations; strong communication skills needed. I think you'd fit well.",
+          "note": "「合适」指能力与岗位匹配。"
         }
       ]
     }

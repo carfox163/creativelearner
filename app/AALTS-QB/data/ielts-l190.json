@@ -25,14 +25,48 @@
           "type": "sdialog",
           "q": "What day and time is the appointment?",
           "options": [
+            "Wednesday at 10 AM",
             "Monday at 9 AM",
-            "Monday at 10 AM",
             "Tuesday at 10 AM",
-            "Wednesday at 10 AM"
+            "Monday at 10 AM"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中明确提到预约时间是Monday at 10 AM。其他选项均为错误时间。",
+          "ans": 3,
+          "explain": "对话中明确提到预约时间是Monday at 10 AM。其他选项均为错误时间。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，能找史密斯医生吗？女：你好，这里是诊所，有什么能帮您？男：我想预约体检。女：好的，什么日期时间方便？男：周一上午 10 点怎么样？女：周一 10 点可以，我马上确认。男：好，谢谢！女：不客气，周一见。"
+      ],
+      "vocab": [
+        {
+          "term": "appointment",
+          "pos": "n.",
+          "meaning": "预约；约会",
+          "note": "可数。",
+          "example": "Book an appointment.（预约。）"
+        },
+        {
+          "term": "check-up",
+          "pos": "n.",
+          "meaning": "体检；检查",
+          "note": "可数。",
+          "example": "A check-up.（体检。）"
+        },
+        {
+          "term": "clinic",
+          "pos": "n.",
+          "meaning": "诊所",
+          "note": "可数。",
+          "example": "This is the clinic.（这里是诊所。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I need to book an appointment for a check-up.",
+          "structure": "主干 I need to book；appointment 宾语；for 目的状语。",
+          "translation": "我想预约体检。",
+          "note": "appointment 预约；check-up 体检。"
         }
       ]
     },
@@ -47,14 +81,48 @@
           "type": "sdialog",
           "q": "Is the flu vaccine mandatory for employees?",
           "options": [
-            "Yes, it is mandatory",
             "No, it is not mandatory",
             "Yes, but optional",
-            "No, but strongly recommended"
+            "No, but strongly recommended",
+            "Yes, it is mandatory"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中明确表示flu vaccine is not mandatory，但强烈推荐。正确选项为No, it is not mandatory。",
+          "ans": 0,
+          "explain": "对话中明确表示flu vaccine is not mandatory，但强烈推荐。正确选项为No, it is not mandatory。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：打扰一下，关于流感疫苗我有个问题。男：好的，想了解什么？女：员工必须接种疫苗吗？男：不强制，但出于公共卫生原因强烈建议接种。女：有什么副作用？男：常见副作用包括轻微发热和注射部位酸痛。女：明白，谢谢告知。男：不客气。"
+      ],
+      "vocab": [
+        {
+          "term": "mandatory",
+          "pos": "adj.",
+          "meaning": "强制的；义务的",
+          "note": "名词 mandate。",
+          "example": "Not mandatory.（不强制。）"
+        },
+        {
+          "term": "vaccinate",
+          "pos": "v.",
+          "meaning": "接种疫苗",
+          "note": "名词 vaccination。",
+          "example": "Get vaccinated.（接种疫苗。）"
+        },
+        {
+          "term": "side effect",
+          "pos": "n.",
+          "meaning": "副作用",
+          "note": "固定搭配，可数。",
+          "example": "Side effects.（副作用。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "No, it's not mandatory, but highly recommended for public health reasons.",
+          "structure": "but 转折；recommended 被动；for 原因状语。",
+          "translation": "不强制，但出于公共卫生原因强烈建议接种。",
+          "note": "mandatory 强制的；side effect 副作用。"
         }
       ]
     },
@@ -69,14 +137,48 @@
           "type": "sdialog",
           "q": "What should be limited in the diet?",
           "options": [
-            "Fruits",
             "Vegetables",
-            "Junk food",
-            "Whole grains"
+            "Whole grains",
+            "Fruits",
+            "Junk food"
           ],
-          "ans": 2,
-          "explain": "中文解析：对话中建议尽量减少junk food的摄入。其他选项都是推荐食用的。",
+          "ans": 3,
+          "explain": "对话中建议尽量减少junk food的摄入。其他选项都是推荐食用的。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：我想改善饮食以促进公共健康，有什么建议吗？女：当然！多吃果蔬和全谷物。男：垃圾食品呢？女：尽量少吃，选择更健康的替代品。男：零食呢？女：选坚果或酸奶，别吃薯片。男：有道理，谢谢！女：不客气！"
+      ],
+      "vocab": [
+        {
+          "term": "whole grain",
+          "pos": "n.",
+          "meaning": "全谷物",
+          "note": "固定搭配。",
+          "example": "Fruits, vegetables, and whole grains.（果蔬全谷物。）"
+        },
+        {
+          "term": "alternative",
+          "pos": "n.",
+          "meaning": "替代品",
+          "note": "形容词可替代的。",
+          "example": "Healthier alternatives.（更健康替代品。）"
+        },
+        {
+          "term": "yogurt",
+          "pos": "n.",
+          "meaning": "酸奶",
+          "note": "不可数，也作 yoghurt。",
+          "example": "Nuts or yogurt.（坚果或酸奶。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Choose nuts or yogurt instead of chips.",
+          "structure": "祈使句；nuts 与 yogurt 并列；instead of 替代状语。",
+          "translation": "选坚果或酸奶，别吃薯片。",
+          "note": "whole grain 全谷物；alternative 替代品。"
         }
       ]
     }

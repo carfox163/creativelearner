@@ -23,23 +23,23 @@
           "type": "ldialog",
           "q": "女士最近怎么了？",
           "options": [
-            "A. 工作压力大，失眠。",
+            "D. 经常感冒，咳嗽。",
             "B. 肚子疼，无法工作。",
-            "C. 腿受伤，不能运动。",
-            "D. 经常感冒，咳嗽。"
+            "A. 工作压力大，失眠。",
+            "C. 腿受伤，不能运动。"
           ],
-          "ans": 0,
-          "explain": "女士提到最近项目多，加班晚，导致失眠和心情不好，符合选项A。",
+          "ans": 2,
+          "explain": "女士提到最近项目多，加班晚，导致失眠和心情不好，符合选项C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "男士建议女士如何放松？",
           "options": [
-            "A. 多吃营养食物。",
-            "B. 每周运动，如跑步或瑜伽。",
             "C. 尽量少工作，多休息。",
-            "D. 尝试冥想，放松大脑。"
+            "B. 每周运动，如跑步或瑜伽。",
+            "D. 尝试冥想，放松大脑。",
+            "A. 多吃营养食物。"
           ],
           "ans": 1,
           "explain": "男士明确提到建议女士每周做些运动，如跑步或瑜伽，符合选项B。",
@@ -50,26 +50,67 @@
           "q": "女士最初为什么无法坚持运动？",
           "options": [
             "A. 没有时间运动。",
-            "B. 感觉太累了，没有力气。",
             "C. 运动太痛苦了，不想做。",
+            "B. 感觉太累了，没有力气。",
             "D. 没有合适的运动伙伴。"
           ],
-          "ans": 1,
-          "explain": "女士提到下班太累，连动一下的力气都没有，符合选项B。",
+          "ans": 2,
+          "explain": "女士提到下班太累，连动一下的力气都没有，符合选项C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "男士最后对女士说了什么？",
           "options": [
-            "A. 告诉她不要努力了，休息就好。",
             "B. 鼓励她保持积极心态，慢慢看到效果。",
+            "D. 建议她换一份轻松的工作。",
             "C. 让她找朋友倾诉，解决问题。",
-            "D. 建议她换一份轻松的工作。"
+            "A. 告诉她不要努力了，休息就好。"
           ],
-          "ans": 1,
-          "explain": "男士最后鼓励女士保持积极心态，慢慢看到效果，符合选项B。",
+          "ans": 0,
+          "explain": "男士最后鼓励女士保持积极心态，慢慢看到效果，符合选项A。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Is work stress getting to you lately? You're always sleepless and in low spirits.",
+        "W: Yeah, too many projects recently; I often work late into the night and feel run down.",
+        "M: You could set aside time for exercise each week, like running or yoga; it helps relax the mind.",
+        "W: I tried, but can't stick with it. Sometimes I'm too tired after work to move a muscle.",
+        "M: Then start small, like a 20-minute daily walk, or a weekend stroll in the park.",
+        "W: Hmm, sounds feasible. I'll start tomorrow.",
+        "M: OK, keep a positive mindset; you'll see results gradually.",
+        "W: Thanks, I'll try my best."
+      ],
+      "vocab": [
+        {
+          "term": "失眠",
+          "pos": "名词",
+          "meaning": "入睡困难。",
+          "note": "总是失眠。",
+          "example": "总是失眠。"
+        },
+        {
+          "term": "压力",
+          "pos": "名词",
+          "meaning": "精神负担。",
+          "note": "工作压力大。",
+          "example": "最近工作压力大吗。"
+        },
+        {
+          "term": "跑步或者瑜伽",
+          "pos": "名词",
+          "meaning": "两种运动方式",
+          "note": "减压放松建议",
+          "example": "比如跑步或者瑜伽"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "那你可以试试从小的运动开始，比如每天散步20分钟，或者周末去公园走走。",
+          "structure": "建议：从小运动起步，散步遛弯。",
+          "translation": "Start small: a 20-min walk daily or weekend stroll.",
+          "note": "积极心态=positive mindset。"
         }
       ]
     }

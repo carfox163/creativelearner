@@ -24,9 +24,9 @@
           "type": "ldialog",
           "q": "What is the reason for the flight delay?",
           "options": [
-            "Technical issues",
-            "Bad weather",
             "Lack of passengers",
+            "Bad weather",
+            "Technical issues",
             "Airline strike"
           ],
           "ans": 1,
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "How long is the delay expected to last?",
           "options": [
-            "30 minutes",
             "Several hours",
             "One day",
+            "30 minutes",
             "Several days"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The woman says, 'The delay could be several hours.'",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "What does the man decide to do?",
           "options": [
-            "Stay on the original flight",
-            "Change to a flight to London",
+            "Cancel the flight",
             "Change to a flight to New York",
-            "Cancel the flight"
+            "Change to a flight to London",
+            "Stay on the original flight"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "The man asks, 'Can I reschedule my flight to another time?' and the woman suggests changing to a flight to London.",
           "score": 1
         },
@@ -63,14 +63,56 @@
           "type": "ldialog",
           "q": "What does the woman provide to the man?",
           "options": [
-            "A new ticket",
             "A meal voucher",
             "An updated boarding pass",
+            "A new ticket",
             "A discount coupon"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The woman says, 'Here's your updated boarding pass.'",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：请问，我飞巴黎的航班为什么延误了？",
+        "W：很抱歉。延误是由于巴黎天气恶劣，航空公司不得不重新安排起飞时间。",
+        "M：不太妙。您估计要延误多久？",
+        "W：新的起飞时间还没确认，可能要几个小时。",
+        "M：我能改签到其他时间吗？",
+        "W：可以。要不要改成飞往伦敦的航班？",
+        "M：那太好了，谢谢你的协助。",
+        "W：不客气。这是更新后的登机牌。",
+        "M：谢谢。"
+      ],
+      "vocab": [
+        {
+          "term": "reschedule",
+          "pos": "v.",
+          "meaning": "重新安排；改签",
+          "note": "更改航班或事务的原定时间",
+          "example": "The airline had to reschedule the takeoff because of the weather."
+        },
+        {
+          "term": "departure",
+          "pos": "n.",
+          "meaning": "起飞；出发",
+          "note": "离开机场或出发地的时刻",
+          "example": "The new departure time has not been confirmed yet."
+        },
+        {
+          "term": "boarding pass",
+          "pos": "n.",
+          "meaning": "登机牌",
+          "note": "办理登机和登机所需的凭证",
+          "example": "Here is your updated boarding pass."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Would you like to change to a flight to London instead?",
+          "structure": "礼貌征询疑问句；Would you like to 为委婉意愿句式，不定式短语 change to a flight 作谓语，to London 为后置定语，instead 为状语。",
+          "translation": "要不要改成飞往伦敦的航班？",
+          "note": "would like to do 表委婉征询；instead 表示“改为、取而代之”。"
         }
       ]
     }

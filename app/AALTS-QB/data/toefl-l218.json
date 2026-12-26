@@ -23,12 +23,12 @@
           "type": "match",
           "q": "What is the main problem with the smartphone?",
           "options": [
-            "The battery is dead.",
             "The screen flickers and won’t turn on.",
-            "It can’t make calls.",
-            "It’s too old to fix."
+            "It’s too old to fix.",
+            "The battery is dead.",
+            "It can’t make calls."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The customer reports that the screen keeps flickering and the phone sometimes won’t turn on.",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "What is the first step the repair service suggests?",
           "options": [
-            "Replace the screen immediately.",
             "Charge the phone for a long time.",
             "Remove the battery and wait.",
-            "Take it to a different store."
+            "Take it to a different store.",
+            "Replace the screen immediately."
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The repair service advises the customer to remove the battery and wait for a few minutes before trying to turn it on.",
           "score": 1
         },
@@ -50,11 +50,11 @@
           "q": "What will happen if the troubleshooting doesn’t work?",
           "options": [
             "The customer will get a discount.",
+            "The service will be canceled.",
             "The phone will be replaced free of charge.",
-            "Further diagnosis is needed.",
-            "The service will be canceled."
+            "Further diagnosis is needed."
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "The repair service mentions that if the problem continues, they will need to diagnose whether the screen or battery needs replacement.",
           "score": 1
         },
@@ -62,14 +62,57 @@
           "type": "match",
           "q": "How will the customer be informed if additional action is needed?",
           "options": [
-            "In person.",
             "Through email.",
             "Over a phone call.",
+            "In person.",
             "By text message."
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "The repair service promises to call the customer back if more information or action is required.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我是迈克，智能手机出了问题。",
+        "女：你好，迈克，是什么情况？",
+        "男：屏幕一直闪，有时完全开不了机。",
+        "女：明白，最近摔过吗？",
+        "男：没有，我记得没有，昨天才开始出现。",
+        "女：好，先排查一下。请取下电池等几分钟，再尝试开机。",
+        "男：好，我试试。要是还不行呢？",
+        "女：问题持续的话，需要换屏或换电池，具体看诊断结果。",
+        "男：明白，谢谢帮忙。",
+        "女：不客气，需要更多信息会再联系您。"
+      ],
+      "vocab": [
+        {
+          "term": "flicker",
+          "pos": "v.",
+          "meaning": "闪烁；抖动",
+          "note": "flash 闪动",
+          "example": "The screen keeps flickering."
+        },
+        {
+          "term": "troubleshoot",
+          "pos": "v.",
+          "meaning": "排查故障",
+          "note": "diagnose 排查问题",
+          "example": "Let us troubleshoot the issue."
+        },
+        {
+          "term": "diagnosis",
+          "pos": "n.",
+          "meaning": "诊断；判断",
+          "note": "assessment 诊断结果",
+          "example": "It depends on the diagnosis."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It depends on the diagnosis.",
+          "structure": "简单句 It 作主语，depends on 作谓语，diagnosis 作宾语。",
+          "translation": "具体看诊断结果。",
+          "note": "flicker 指闪烁；persist 指持续。"
         }
       ]
     }

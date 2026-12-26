@@ -37,12 +37,12 @@
           "type": "match",
           "q": "What is the professor's main advice regarding the new policy?",
           "options": [
-            "Ignore it",
-            "Review settings and limit permissions",
             "Share more data",
-            "Use a different app"
+            "Use a different app",
+            "Ignore it",
+            "Review settings and limit permissions"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "教授的主要建议是检查设置并限制权限。",
           "score": 1
         },
@@ -52,8 +52,8 @@
           "options": [
             "They won't change their policies",
             "They might follow Instagram's lead",
-            "They are irrelevant",
-            "They are already more privacy-friendly"
+            "They are already more privacy-friendly",
+            "They are irrelevant"
           ],
           "ans": 1,
           "explain": "教授认为其他社交媒体平台可能会效仿Instagram。",
@@ -64,13 +64,49 @@
           "q": "What is the main topic of the conversation?",
           "options": [
             "Social media trends",
-            "Privacy concerns",
             "App usage statistics",
-            "Data collection methods"
+            "Data collection methods",
+            "Privacy concerns"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话的主要话题是隐私问题。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "学生：嗨，听说 Instagram 新隐私政策更新了吗？/学生：我觉得有点担心，他们收集的数据比以往更多。/教授：是的，新政策允许他们即使你没用 App 时也追踪你的位置，这是对隐私的严重侵犯。",
+        "学生：你觉得我们该怎么办？/教授：我们都应查看隐私设置、限制授予的权限，也应注意线上分享了什么。",
+        "学生：其他社交平台会跟风吗？/教授：很可能，它们都在争夺用户和数据，在隐私上是比谁更底线更低的竞争。"
+      ],
+      "vocab": [
+        {
+          "term": "privacy policy",
+          "pos": "n.",
+          "meaning": "隐私政策",
+          "note": "data policy 数据条款",
+          "example": "The privacy policy is updated."
+        },
+        {
+          "term": "location",
+          "pos": "n.",
+          "meaning": "位置；行踪",
+          "note": "whereabouts 所在地",
+          "example": "Track your location."
+        },
+        {
+          "term": "invasion of privacy",
+          "pos": "n.",
+          "meaning": "隐私侵犯",
+          "note": "privacy intrusion 隐私侵入",
+          "example": "A big invasion of privacy."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Well, we should all review our settings and limit the permissions we grant.",
+          "structure": "并列复合句 we should review and limit；we grant 作定语从句修饰 permissions。",
+          "translation": "我们都应查看隐私设置、限制授予的权限。",
+          "note": "permission 指权限；invasion 指侵犯。"
         }
       ]
     }

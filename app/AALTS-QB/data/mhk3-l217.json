@@ -23,12 +23,12 @@
           "type": "match",
           "q": "他们约好了什么？",
           "options": [
+            "参加聚会",
             "看电影",
             "去图书馆",
-            "参加聚会",
             "开会讨论"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据对话内容，他们约定明天下午两点半一起去看电影。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "电影是什么类型的？",
           "options": [
-            "动作片",
             "喜剧片",
-            "科幻片",
-            "纪录片"
+            "纪录片",
+            "动作片",
+            "科幻片"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到新上映了一部很不错的喜剧片。",
           "score": 1
         },
@@ -49,10 +49,10 @@
           "type": "match",
           "q": "他们在哪里见面？",
           "options": [
-            "家里",
-            "电影院门口",
             "学校",
-            "公园"
+            "电影院门口",
+            "公园",
+            "家里"
           ],
           "ans": 1,
           "explain": "对话中提到在电影院门口见。",
@@ -62,14 +62,48 @@
           "type": "match",
           "q": "他们约定几点见面？",
           "options": [
+            "中午十二点",
             "上午九点",
-            "下午两点半",
             "晚上七点",
-            "中午十二点"
+            "下午两点半"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到下午两点半见面。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiaoli, are you free tomorrow afternoon? W: Yes, what's up? M: I'd like to see a movie with you; a nice comedy has just come out. W: Sure, I hear it has good reviews; what time shall we meet? M: 2:30 p.m., at the cinema gate. W: OK, see you tomorrow!"
+      ],
+      "vocab": [
+        {
+          "term": "喜剧片",
+          "pos": "名词",
+          "meaning": "喜剧电影。",
+          "note": "喜剧片。",
+          "example": "一部很不错的喜剧片。"
+        },
+        {
+          "term": "新上映",
+          "pos": "形容词",
+          "meaning": "刚公映。",
+          "note": "新上映电影。",
+          "example": "最近新上映了一部很不错的喜剧片。"
+        },
+        {
+          "term": "电影院",
+          "pos": "名词",
+          "meaning": "放映影院。",
+          "note": "电影院门口。",
+          "example": "在电影院门口见。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我想约你一起去看电影，最近新上映了一部很不错的喜剧片。",
+          "structure": "邀约：同看新上映喜剧片。",
+          "translation": "I'd like to see a newly released comedy with you.",
+          "note": "喜剧片=comedy。"
         }
       ]
     }

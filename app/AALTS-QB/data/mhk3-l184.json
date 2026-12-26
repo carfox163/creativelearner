@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "他们周末计划做什么？",
           "options": [
-            "看电影",
             "去公园散步",
             "去逛街",
-            "去爬山"
+            "去爬山",
+            "看电影"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，他们计划周六下午去公园散步。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "小丽最初有什么打算？",
           "options": [
-            "去看电影",
+            "去爬山",
             "去公园散步",
             "去逛街",
-            "去爬山"
+            "去看电影"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，小丽最初建议去看电影。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "他们最终决定周六做什么？",
           "options": [
-            "看电影",
-            "去公园散步",
             "去逛街",
-            "去爬山"
+            "看电影",
+            "去爬山",
+            "去公园散步"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，他们最终决定周六下午去公园散步。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "ldialog",
           "q": "他们晚上有什么安排？",
           "options": [
+            "去爬山",
             "看电影",
-            "去公园散步",
             "一起吃饭",
-            "去爬山"
+            "去公园散步"
           ],
           "ans": 2,
           "explain": "根据对话内容，他们晚上计划一起吃饭。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiaoli, any plans this weekend?",
+        "W: Not decided yet; any suggestions?",
+        "M: I thought we could see a movie; a new release has good reviews.",
+        "W: Hmm, sounds OK, but I want a walk in the park to relax.",
+        "M: Alright, then the park Saturday afternoon, OK?",
+        "W: OK, that's settled. We can eat together in the evening.",
+        "M: Great, see you then!",
+        "W: See you then!"
+      ],
+      "vocab": [
+        {
+          "term": "新片",
+          "pos": "名词",
+          "meaning": "新上映电影。",
+          "note": "新片评价不错。",
+          "example": "最近有部新片评价不错。"
+        },
+        {
+          "term": "放松",
+          "pos": "动词",
+          "meaning": "舒缓身心。",
+          "note": "公园散步放松。",
+          "example": "去公园散散步，放松一下。"
+        },
+        {
+          "term": "看电影",
+          "pos": "名词",
+          "meaning": "观看影片",
+          "note": "周末安排",
+          "example": "我们可以去看电影"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "行，那就这么定了。晚上我们可以再一起吃饭。",
+          "structure": "约定：定下午后逛公园，晚间聚餐。",
+          "translation": "Settled; we can eat together in the evening.",
+          "note": "新片=new release。"
         }
       ]
     }

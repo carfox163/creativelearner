@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士喜欢哪些运动？",
           "options": [
-            "跑步和游泳",
-            "举重和瑜伽",
+            "篮球和羽毛球",
             "跑步和举重",
-            "篮球和羽毛球"
+            "举重和瑜伽",
+            "跑步和游泳"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话内容，女士提到她喜欢跑步和举重。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "match",
           "q": "女士是否已经请了私人教练？",
           "options": [
-            "已经请了",
-            "还没有请",
+            "请了但效果不好",
             "不想请",
-            "请了但效果不好"
+            "已经请了",
+            "还没有请"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女士提到她还没有请私人教练，想先自己练看看效果。",
           "score": 1
         },
@@ -65,12 +65,57 @@
           "options": [
             "只有跑步机",
             "只有哑铃",
-            "只有瑜伽垫",
-            "跑步机、哑铃、瑜伽垫"
+            "跑步机、哑铃、瑜伽垫",
+            "只有瑜伽垫"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "女士提到健身房里有跑步机、哑铃和瑜伽垫，所以设施很齐全。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Have you been to the gym recently?",
+        "W: Hmm, I went three times last week; I feel great.",
+        "M: What exercise do you like?",
+        "W: I like running and weightlifting; I feel full of energy.",
+        "M: What do you think matters most in fitness?",
+        "W: Persistence. Only by persisting can you see results.",
+        "M: What facilities are there in the gym?",
+        "W: Treadmills, dumbbells, and yoga mats; it's well equipped.",
+        "M: Will you hire a personal trainer?",
+        "W: Not yet. I want to train on my own first and see the results.",
+        "M: What fitness advice do you have?",
+        "W: Keep it moderate; don't overtrain, or you'll get injured."
+      ],
+      "vocab": [
+        {
+          "term": "举重",
+          "pos": "名词",
+          "meaning": "以杠铃、哑铃等锻炼上肢力量的运动。",
+          "note": "跑步和举重；举重训练。",
+          "example": "我喜欢跑步和举重，感觉很有活力。"
+        },
+        {
+          "term": "坚持",
+          "pos": "动词/名词",
+          "meaning": "持续不断、不轻易放弃。",
+          "note": "坚持锻炼；贵在坚持。",
+          "example": "只有坚持才能看到健身效果。"
+        },
+        {
+          "term": "过度训练",
+          "pos": "名词",
+          "meaning": "超出身体承受能力的训练。",
+          "note": "过度训练；避免过度训练。",
+          "example": "一定要适量，不要过度训练，以免受伤。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "一定要适量，不要过度训练，会受伤的。",
+          "structure": "先提出适量原则，再从反面提醒不可过度训练，末句说明后果：受伤。",
+          "translation": "Keep it moderate; don't overtrain, or you'll get injured.",
+          "note": "“适量”用 moderate；“过度训练”用 overtrain；or 引出后果。"
         }
       ]
     }

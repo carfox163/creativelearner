@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Who is interested in the volunteer program?",
           "options": [
-            "The woman",
-            "The man",
             "Both of them",
-            "Neither of them"
+            "Neither of them",
+            "The man",
+            "The woman"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男性和女性都提到了志愿者项目，但男性明确表示可能报名。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "What was discussed in the community meeting?",
           "options": [
-            "New housing developments",
-            "Improved public transportation",
             "A new park plan",
-            "Increased property taxes"
+            "New housing developments",
+            "Increased property taxes",
+            "Improved public transportation"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "对话中明确提到会议讨论了新的公园计划。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "What is the purpose of the volunteer program?",
           "options": [
-            "Fundraising for the park",
-            "Organizing events and maintaining facilities",
             "Building new playgrounds",
-            "Cleaning streets"
+            "Cleaning streets",
+            "Organizing events and maintaining facilities",
+            "Fundraising for the park"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到志愿者项目用于组织活动和维护新设施。",
           "score": 1
         },
@@ -62,14 +62,55 @@
           "type": "match",
           "q": "Why is the man hopeful about the funding?",
           "options": [
-            "He has a lot of money",
-            "Many residents support it",
             "The government will fund it",
-            "It’s already approved"
+            "It’s already approved",
+            "He has a lot of money",
+            "Many residents support it"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男性提到许多居民支持公园计划，因此他对资金审批充满希望。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，你参加关于新公园规划的社区会议了吗？",
+        "W：参加了，信息很丰富。提案包括增设游乐设施和一个小花园。",
+        "M：真的？听着不错。我还希望他们多考虑绿化空间。",
+        "W：他们也提到未来计划修更多步道。你觉得经费会获批吗？",
+        "M：希望会。很多居民都支持。",
+        "M：对了，你听说志愿者项目了吗？",
+        "W：听说了，他们需要人手组织活动、维护新设施。",
+        "M：我可能报名。这是认识邻居、为社区出力的好方式。"
+      ],
+      "vocab": [
+        {
+          "term": "playground",
+          "pos": "n.",
+          "meaning": "游乐场；操场",
+          "note": "可数，复合词 play+ground。",
+          "example": "The proposal adds playground equipment.（提案增设游乐设施。）"
+        },
+        {
+          "term": "trail",
+          "pos": "n.",
+          "meaning": "步道；小径",
+          "note": "可数，近义 path。",
+          "example": "Future plans include more walking trails.（未来计划修更多步道。）"
+        },
+        {
+          "term": "facility",
+          "pos": "n.",
+          "meaning": "设施；场所",
+          "note": "可数，常用复数 facilities。",
+          "example": "Volunteers maintain the new facilities.（志愿者维护新设施。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The proposal includes adding playground equipment and a small garden.",
+          "structure": "主干 The proposal includes adding...；and 并列两个动名词宾语。",
+          "translation": "提案包括增设游乐设施和一个小花园。",
+          "note": "proposal 提案；playground equipment 游乐设施。"
         }
       ]
     }

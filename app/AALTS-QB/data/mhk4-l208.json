@@ -24,9 +24,9 @@
           "type": "ldialog",
           "q": "这位乘客的航班号是什么？",
           "options": [
-            "CA1235",
-            "CA1234",
             "CA5678",
+            "CA1234",
+            "CA1235",
             "CA9012"
           ],
           "ans": 1,
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "这位乘客的托运行李有几个箱子？",
           "options": [
+            "四个",
             "一个",
             "两个",
-            "三个",
-            "四个"
+            "三个"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话内容，乘客提到有两个箱子。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "乘客的登机口是几号？",
           "options": [
+            "3号",
             "1号",
             "2号",
-            "3号",
             "4号"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话内容，乘客的登机口是3号门。",
           "score": 1
         },
@@ -63,14 +63,58 @@
           "type": "ldialog",
           "q": "乘客的登机时间是起飞前的多久？",
           "options": [
-            "30分钟",
-            "45分钟",
             "60分钟",
-            "75分钟"
+            "75分钟",
+            "30分钟",
+            "45分钟"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，乘客的登机时间是起飞前45分钟。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what can I do for you?",
+        "W: Hello, I'd like to check in for Shanghai. My flight is CA1234.",
+        "M: OK, may I have your ID number?",
+        "W: 331022199005101234.",
+        "M: Any checked baggage?",
+        "W: Two suitcases, about 20 kg each.",
+        "M: You pay baggage fee, 100 yuan per suitcase.",
+        "W: OK, no problem. Where is my gate?",
+        "M: Gate 3, boarding 45 minutes before departure.",
+        "W: OK, thanks.",
+        "M: You're welcome, have a pleasant trip."
+      ],
+      "vocab": [
+        {
+          "term": "值机",
+          "pos": "动词",
+          "meaning": "办理登机。",
+          "note": "值机。",
+          "example": "值机去上海。"
+        },
+        {
+          "term": "托运行李",
+          "pos": "名词",
+          "meaning": "交运行李。",
+          "note": "托运行李。",
+          "example": "托运行李。"
+        },
+        {
+          "term": "登机口",
+          "pos": "名词",
+          "meaning": "登机闸门。",
+          "note": "登机口。",
+          "example": "登机口是3号门。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "您的登机口是3号门，登机时间是起飞前45分钟。",
+          "structure": "信息：登机口与登机时间。",
+          "translation": "Gate 3, boarding 45 minutes before departure.",
+          "note": "值机=check in。"
         }
       ]
     }

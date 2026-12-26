@@ -23,14 +23,14 @@
       "quiz": [
         {
           "type": "match",
-          "q": "The main topic of the conversation is about...",
+          "q": "What is the main topic of the conversation?",
           "options": [
-            "library resources",
             "study preferences",
-            "exam stress",
-            "library renovations"
+            "library resources",
+            "library renovations",
+            "exam stress"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话主要讨论了双方在图书馆的学习偏好和习惯。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What does the man mainly use the library for?",
           "options": [
+            "reference books",
             "computers",
             "quiet study",
-            "group meetings",
-            "reference books"
+            "group meetings"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男士主要使用图书馆进行安静的学习。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "Where are the new study carrels located?",
           "options": [
-            "first floor",
             "second floor",
+            "first floor",
             "third floor",
             "ground floor"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "新的学习隔间位于二楼。",
           "score": 1
         },
@@ -64,14 +64,57 @@
           "type": "match",
           "q": "Why does the woman go to the library?",
           "options": [
-            "to attend workshops",
             "to borrow books",
-            "to study with friends",
-            "to use the internet"
+            "to attend workshops",
+            "to use the internet",
+            "to study with friends"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士去图书馆是为了借书。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，这周你去图书馆了吗？",
+        "W：去了，昨天去为研究项目借书。你更喜欢在图书馆还是在家学习？",
+        "M：当然图书馆。更安静，资源也更多。而且帮我保持专注。",
+        "M：你在图书馆通常做什么？",
+        "W：我大多看书记笔记，有时参加学习小组或用电脑做研究。你呢？",
+        "M：我主要用图书馆安静自习，偶尔参加他们办的工作坊。",
+        "W：你觉得图书馆座位够吗？",
+        "M：有时拥挤，尤其考试期间。不过他们最近新增了一些自习隔间。",
+        "W：真的？我没注意到。在哪？",
+        "M：二楼，参考资料区附近。"
+      ],
+      "vocab": [
+        {
+          "term": "carrel",
+          "pos": "n.",
+          "meaning": "自习隔间；单人小书房",
+          "note": "可数，图书馆自习隔间。",
+          "example": "New study carrels are on the second floor.（新增自习隔间在二楼。）"
+        },
+        {
+          "term": "reference",
+          "pos": "n.",
+          "meaning": "参考资料；参照",
+          "note": "不可数，reference section 参考资料区。",
+          "example": "The carrels are near the reference section.（隔间在参考区附近。）"
+        },
+        {
+          "term": "occasionally",
+          "pos": "adv.",
+          "meaning": "偶尔；有时",
+          "note": "形容词 occasional，近义 sometimes。",
+          "example": "I occasionally join workshops.（我偶尔参加工作坊。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Definitely the library. It's quieter and there are more resources available.",
+          "structure": "and 并列两句；available 后置定语修饰 resources。",
+          "translation": "当然图书馆。更安静，资源也更多。",
+          "note": "available 可获得的；resource 资源。"
         }
       ]
     }

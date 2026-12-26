@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "女的想买什么水果？",
           "options": [
-            "苹果和香蕉",
             "香蕉和葡萄",
-            "苹果和葡萄",
-            "香蕉和梨"
+            "苹果和香蕉",
+            "香蕉和梨",
+            "苹果和葡萄"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "女的告诉男的她想买苹果和香蕉。",
           "score": 1
         },
@@ -38,8 +38,8 @@
           "q": "男的推荐女的买什么水果？",
           "options": [
             "苹果和香蕉",
-            "香蕉和葡萄",
             "苹果和葡萄",
+            "香蕉和葡萄",
             "香蕉和梨"
           ],
           "ans": 0,
@@ -50,10 +50,10 @@
           "type": "ldialog",
           "q": "男的最后买了什么水果？",
           "options": [
-            "苹果",
             "香蕉",
+            "梨",
             "葡萄",
-            "梨"
+            "苹果"
           ],
           "ans": 2,
           "explain": "男的告诉女的他买点葡萄，酸酸甜甜的，也不错。",
@@ -63,14 +63,54 @@
           "type": "ldialog",
           "q": "女的提醒买水果要注意什么？",
           "options": [
-            "价格",
-            "数量",
             "清洗",
-            "产地"
+            "产地",
+            "价格",
+            "数量"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "女的说葡萄好，不过要注意清洗干净。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: You're buying so much fruit?",
+        "W: Yes, it's hot lately, eat more fruit, it's good for the body. I'd like some apples and bananas; any suggestions?",
+        "M: Apples are good, provide vitamins and aid digestion. Bananas are good too, provide energy, suitable after exercise. How much do you want?",
+        "W: I'll take some apples and two jin of bananas. And you?",
+        "M: I'll take some grapes; sour and sweet, also good.",
+        "W: OK, grapes are good too, but wash them clean. Let's go see.",
+        "M: OK, let's go."
+      ],
+      "vocab": [
+        {
+          "term": "葡萄",
+          "pos": "n.",
+          "meaning": "成串的紫色或绿色水果。",
+          "note": "水果名。",
+          "example": "我买点葡萄，酸酸甜甜的。"
+        },
+        {
+          "term": "维生素",
+          "pos": "n.",
+          "meaning": "身体所需的营养成分。",
+          "note": "营养成分。",
+          "example": "苹果好，补充维生素。"
+        },
+        {
+          "term": "能量",
+          "pos": "n.",
+          "meaning": "身体所需的精力。",
+          "note": "体力精力。",
+          "example": "香蕉也好，补充能量。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "苹果好，补充维生素，还助消化。香蕉也好，补充能量，适合运动后吃。",
+          "structure": "省略主语 I 的应答句；苹果 为主语，好、补充维生素、还助消化 为并列；香蕉 为主语，也好、补充能量、适合运动后吃 为并列。",
+          "translation": "Apples are good, provide vitamins and aid digestion. Bananas are good too, provide energy, suitable after exercise.",
+          "note": "grape 指葡萄；energy 指能量。"
         }
       ]
     }

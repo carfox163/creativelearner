@@ -25,12 +25,12 @@
           "type": "match",
           "q": "经常使用公共交通卡的人可能会觉得公交卡有哪些优点？",
           "options": [
-            "打折、方便",
+            "可以增加信用额度",
             "可以免费乘坐",
             "可以用来支付所有费用",
-            "可以增加信用额度"
+            "打折、方便"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，女性提到公交卡可以打折，而且不用找零钱，很方便。",
           "score": 1
         },
@@ -38,10 +38,10 @@
           "type": "match",
           "q": "根据对话，女性认为公交卡最大的缺点是什么？",
           "options": [
-            "价格太贵",
             "功能太少",
+            "容易损坏",
             "会丢失，补办麻烦",
-            "容易损坏"
+            "价格太贵"
           ],
           "ans": 2,
           "explain": "女性提到公交卡会丢失，补办比较麻烦，这是她认为的缺点。",
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "根据对话，女性对公共交通卡未来发展的看法是什么？",
           "options": [
-            "不会变化",
-            "会加入更多功能",
             "会变得更贵",
-            "会减少使用次数"
+            "会减少使用次数",
+            "会加入更多功能",
+            "不会变化"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女性提到未来公交卡可能会加入更多功能，比如可以用来支付其他费用。",
           "score": 1
         },
@@ -64,12 +64,12 @@
           "type": "match",
           "q": "根据对话，女性是否会推荐别人使用公交卡？为什么？",
           "options": [
-            "不会推荐，因为不方便",
-            "会推荐，因为很实用",
             "不会推荐，因为价格贵",
-            "会推荐，因为可以免费乘坐"
+            "不会推荐，因为不方便",
+            "会推荐，因为可以免费乘坐",
+            "会推荐，因为很实用"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女性明确表示会推荐别人使用公交卡，因为她觉得很实用。",
           "score": 1
         },
@@ -77,14 +77,59 @@
           "type": "match",
           "q": "根据对话，女性认为公交卡对环保有什么帮助？",
           "options": [
-            "没有帮助",
             "可以减少私家车的使用",
+            "可以减少噪音污染",
             "可以增加绿化面积",
-            "可以减少噪音污染"
+            "没有帮助"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女性提到公交卡可以减少私家车的使用，对环境更好。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you use the public transport card often lately?",
+        "W: Yes, I take the bus to work every day; the card is convenient.",
+        "M: What advantages do you see in the card?",
+        "W: It gives a discount, and no need to worry about loose change; convenient.",
+        "M: Any disadvantages?",
+        "W: It can be lost sometimes, and replacement is a hassle.",
+        "M: What changes might public transport cards see in the future?",
+        "W: They may add more functions, like paying other fees.",
+        "M: Would you recommend the card to others?",
+        "W: Sure; frequent bus riders will find it very practical.",
+        "M: How does the card help the environment?",
+        "W: It cuts private-car use, which is better for the environment."
+      ],
+      "vocab": [
+        {
+          "term": "公交卡",
+          "pos": "名词",
+          "meaning": "公共交通卡。",
+          "note": "公交卡方便。",
+          "example": "用公交卡很方便。"
+        },
+        {
+          "term": "找零钱",
+          "pos": "名词",
+          "meaning": "零钱找补。",
+          "note": "不用担心找零钱。",
+          "example": "不用担心找零钱。"
+        },
+        {
+          "term": "补办",
+          "pos": "动词",
+          "meaning": "遗失后重新办理。",
+          "note": "补办麻烦。",
+          "example": "补办比较麻烦。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以减少私家车的使用，对环境更好。",
+          "structure": "环保意义：减少私车，有益环境。",
+          "translation": "It cuts private-car use, better for the environment.",
+          "note": "补办=reissue。"
         }
       ]
     }

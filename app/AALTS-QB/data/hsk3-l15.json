@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "根据天气预报，周六适合做什么活动？",
           "options": [
-            "看电影",
+            "去爬山",
             "去公园野餐",
             "去游泳",
-            "去爬山"
+            "看电影"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "因为天气预报说周六会下雨，所以不适合去公园野餐，而是适合室内活动，比如看电影。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "他们决定周日做什么？",
           "options": [
-            "去看电影",
-            "去公园野餐",
+            "去爬山",
             "去游泳",
-            "去爬山"
+            "去公园野餐",
+            "去看电影"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "因为天气预报说周日晴天，很适合户外活动，所以他们决定周日去公园野餐。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "为什么周六不适合去公园野餐？",
           "options": [
-            "天气预报说会下雨",
-            "天气预报说会很热",
             "天气预报说会很冷",
-            "天气预报说会很风大"
+            "天气预报说会很风大",
+            "天气预报说会下雨",
+            "天气预报说会很热"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "因为天气预报说周六会下雨，所以去公园野餐不太适合。",
           "score": 1
         },
@@ -63,14 +63,54 @@
           "type": "ldialog",
           "q": "他们周末的主要活动是什么？",
           "options": [
-            "看电影",
             "去公园野餐",
             "去游泳",
+            "看电影",
             "去爬山"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "他们周末的主要活动是去公园野餐，因为天气预报说周日晴天，很适合户外活动。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, do you have any plans for the weekend?",
+        "W: I plan to picnic in the park. And you?",
+        "M: I might go to a movie; the weather forecast says it will rain Saturday, so a picnic may not be suitable.",
+        "W: Really? Then let's go to the park Sunday; the forecast says Sunday is sunny, good for outdoor activities.",
+        "M: Good idea! The forecast is quite accurate; thanks for reminding me.",
+        "W: You're welcome, happy weekend!",
+        "M: Happy weekend!"
+      ],
+      "vocab": [
+        {
+          "term": "野餐",
+          "pos": "n.",
+          "meaning": "在户外就餐的活动。",
+          "note": "郊外进餐。",
+          "example": "我打算去公园野餐。"
+        },
+        {
+          "term": "天气预报",
+          "pos": "n.",
+          "meaning": "预测天气的信息。",
+          "note": "气象预告。",
+          "example": "天气预报说周六会下雨。"
+        },
+        {
+          "term": "户外活动",
+          "pos": "n.",
+          "meaning": "在露天进行的活动。",
+          "note": "露天开展。",
+          "example": "很适合户外活动。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是吗？那我们周日再去公园吧，天气预报说周日晴天，很适合户外活动。",
+          "structure": "省略主语 I 的应答句；我们 为主语，周日再去公园吧 为谓语，天气预报说周日晴天、很适合户外活动 为补充从句。",
+          "translation": "Really? Then let's go to the park Sunday; the forecast says Sunday is sunny, good for outdoor activities.",
+          "note": "picnic 指野餐；outdoor activity 指户外活动。"
         }
       ]
     }

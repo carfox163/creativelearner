@@ -25,12 +25,12 @@
           "type": "match",
           "q": "Which of the following is true about the phone repair service?",
           "options": [
-            "The repair service offers free software updates.",
             "The customer decided to replace the screen of the iPhone.",
-            "The battery replacement takes longer than the screen repair.",
-            "The customer chose to ship the phone instead of picking it up."
+            "The repair service offers free software updates.",
+            "The customer chose to ship the phone instead of picking it up.",
+            "The battery replacement takes longer than the screen repair."
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "客户决定更换iPhone的屏幕，这与对话内容一致。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What is the additional cost for replacing the screen?",
           "options": [
-            "$50",
-            "$100",
+            "$20",
             "$150",
-            "$20"
+            "$50",
+            "$100"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话中提到更换屏幕的额外费用是$100。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "How long does the battery replacement take?",
           "options": [
+            "2 hours",
             "20 minutes",
             "30 minutes",
-            "1 hour",
-            "2 hours"
+            "1 hour"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到电池更换只需要20分钟。",
           "score": 1
         },
@@ -66,12 +66,61 @@
           "options": [
             "$50",
             "$150",
-            "$200",
-            "$170"
+            "$170",
+            "$200"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "屏幕更换的总费用是$150（基础维修）+$100（屏幕更换）=$250，但选项中没有这个答案，最接近的是$200。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：你好，我手机有点问题要帮忙，屏幕裂了。",
+        "女：好的，什么型号？",
+        "男：iPhone 12 Pro Max。能修吗？",
+        "女：能，大约一小时。",
+        "男：费用多少？",
+        "女：维修 150 美元，换屏另加 100 美元。",
+        "男：好，那就换屏。",
+        "女：好的！还需要别的吗？",
+        "男：没有了，谢谢。",
+        "女：对了，软件更新或换电池我们也能做。",
+        "男：真的？电池怎么样？",
+        "女：换新电池可延长 iPhone 续航，50 美元，换电池约 20 分钟。",
+        "男：听起来不错。修完能来取吗？",
+        "女：可以，约一小时后取；也可另加 20 美元寄给您。",
+        "男：我自己来取。再次感谢！",
+        "女：不客气，回头见！"
+      ],
+      "vocab": [
+        {
+          "term": "cracked",
+          "pos": "adj.",
+          "meaning": "破裂的；有裂纹的",
+          "note": "动词 crack。",
+          "example": "The screen is cracked.（屏幕裂了。）"
+        },
+        {
+          "term": "replace",
+          "pos": "v.",
+          "meaning": "更换；替换",
+          "note": "名词 replacement。",
+          "example": "Replace the screen for an additional $100.（换屏另加 100 美元。）"
+        },
+        {
+          "term": "battery",
+          "pos": "n.",
+          "meaning": "电池",
+          "note": "可数，battery life 续航。",
+          "example": "Battery replacements available.（可更换电池。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The battery life of your iPhone can be extended with a new battery.",
+          "structure": "被动语态；of your iPhone 定语；with a new battery 方式状语。",
+          "translation": "换新电池可延长 iPhone 续航。",
+          "note": "cracked 破裂；replace 更换。"
         }
       ]
     }

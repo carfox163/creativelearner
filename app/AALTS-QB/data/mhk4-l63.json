@@ -23,53 +23,93 @@
           "type": "match",
           "q": "小王遇到的主要问题是什么？",
           "options": [
-            "服务器配置问题",
             "团队成员合作不畅",
+            "服务器配置问题",
             "客户需求变更频繁",
             "项目时间安排紧张"
           ],
-          "ans": 0,
-          "explain": "材料中提到小王在数据分析环节遇到系统运行速度慢的问题，因此选项A是正确的。",
+          "ans": 1,
+          "explain": "材料中提到小王在数据分析环节遇到系统运行速度慢的问题，因此选项B是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "李经理建议小王如何解决技术难题？",
           "options": [
-            "直接联系客户解释情况",
-            "暂停项目等待技术部支持",
+            "重新制定项目计划",
             "先尝试调整参数再反馈结果",
-            "重新制定项目计划"
+            "暂停项目等待技术部支持",
+            "直接联系客户解释情况"
           ],
-          "ans": 2,
-          "explain": "李经理建议小王先尝试调整参数，如果不行再找技术部支持，因此选项C是正确的。",
+          "ans": 1,
+          "explain": "李经理建议小王先尝试调整参数，如果不行再找技术部支持，因此选项B是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "小王计划何时向李经理反馈处理结果？",
           "options": [
-            "今天",
-            "明天",
             "后天",
-            "周末"
+            "周末",
+            "今天",
+            "明天"
           ],
-          "ans": 1,
-          "explain": "材料中提到小王承诺明天给李经理反馈结果，因此选项B是正确的。",
+          "ans": 3,
+          "explain": "材料中提到小王承诺明天给李经理反馈结果，因此选项D是正确的。",
           "score": 1
         },
         {
           "type": "match",
           "q": "李经理对项目的整体进展有何看法？",
           "options": [
-            "项目进展非常顺利",
-            "项目进展不理想",
             "项目进展部分顺利部分困难",
-            "项目进展无法预测"
+            "项目进展不理想",
+            "项目进展无法预测",
+            "项目进展非常顺利"
           ],
-          "ans": 2,
-          "explain": "李经理提到项目进行得比较顺利，但遇到了技术难题，因此选项C是正确的。",
+          "ans": 0,
+          "explain": "李经理提到项目进行得比较顺利，但遇到了技术难题，因此选项A是正确的。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiao Wang, how's the project?",
+        "W: Hello, Manager Li, fairly smooth, but some technical problems.",
+        "M: Which exactly? Let's discuss.",
+        "W: Mainly in data analysis, the system runs slowly, hurting efficiency.",
+        "M: I see; the server may need optimizing. Adjust parameters first; if still poor, we'll ask tech for support.",
+        "W: OK, I'll handle it soon and report tomorrow.",
+        "M: Alright, thanks for your work."
+      ],
+      "vocab": [
+        {
+          "term": "数据分析",
+          "pos": "名词",
+          "meaning": "数据解读。",
+          "note": "数据分析。",
+          "example": "数据分析环节。"
+        },
+        {
+          "term": "服务器",
+          "pos": "名词",
+          "meaning": "服务主机。",
+          "note": "服务器。",
+          "example": "服务器配置。"
+        },
+        {
+          "term": "参数",
+          "pos": "名词",
+          "meaning": "配置参数。",
+          "note": "参数。",
+          "example": "调整一下参数。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "主要是在数据分析环节，系统运行速度有点慢，影响了效率。",
+          "structure": "问题：分析环节慢、影响效率。",
+          "translation": "System runs slowly in analysis, hurting efficiency.",
+          "note": "服务器=server。"
         }
       ]
     }

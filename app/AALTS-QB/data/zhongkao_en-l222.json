@@ -24,12 +24,12 @@
           "type": "match",
           "q": "Who is calling the parcel delivery service?",
           "options": [
-            "A customer asking about sending a package",
-            "A customer asking about receiving a package",
             "A customer complaining about a delayed package",
-            "A customer asking about insurance options"
+            "A customer asking about insurance options",
+            "A customer asking about sending a package",
+            "A customer asking about receiving a package"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "顾客打电话询问收件事宜。",
           "score": 1
         },
@@ -37,9 +37,9 @@
           "type": "match",
           "q": "What is the weight of the package the customer wants to send?",
           "options": [
-            "2 kilograms",
-            "5 kilograms",
             "10 kilograms",
+            "5 kilograms",
+            "2 kilograms",
             "15 kilograms"
           ],
           "ans": 1,
@@ -50,10 +50,10 @@
           "type": "match",
           "q": "What is the delivery deadline for the package?",
           "options": [
-            "Monday",
             "Wednesday",
+            "Sunday",
             "Friday",
-            "Sunday"
+            "Monday"
           ],
           "ans": 2,
           "explain": "顾客要求周五送达。",
@@ -63,14 +63,61 @@
           "type": "match",
           "q": "What service does the customer choose for delivery?",
           "options": [
-            "Express delivery",
-            "Standard delivery",
             "Overnight delivery",
-            "Same-day delivery"
+            "Standard delivery",
+            "Same-day delivery",
+            "Express delivery"
           ],
           "ans": 1,
           "explain": "顾客选择了标准递送服务。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，能寄个包裹到伦敦吗？",
+        "女：好，多重？",
+        "男：大约 5 公斤，周五前必须送到。",
+        "女：好，30 美元。要保价吗？",
+        "男：要的，多少钱？",
+        "女：另加 5 美元。要特快专递吗？",
+        "男：不用，普通就行。能在线支付吗？",
+        "女：可以，登录我们网站即可。这是您的运单号，感谢选择我们的服务！",
+        "男：嗨，我来电咨询最近的配送，包裹号 12345678。",
+        "女：查到了，已经发出三天，司机今天应该送到。",
+        "男：好！位置有更新吗？",
+        "女：有，正在运往您地址的路上，今天内应该能收到。",
+        "男：太好了，非常感谢！",
+        "女：不客气，祝您愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "package",
+          "pos": "n.",
+          "meaning": "包裹；包",
+          "note": "parcel 邮包",
+          "example": "Send a package to London."
+        },
+        {
+          "term": "insurance",
+          "pos": "n.",
+          "meaning": "保险；保价",
+          "note": "coverage 保障",
+          "example": "Do you want insurance."
+        },
+        {
+          "term": "tracking number",
+          "pos": "n.",
+          "meaning": "运单号；追踪号",
+          "note": "tracking code 物流单号",
+          "example": "Your tracking number."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "No, standard is fine. Can I pay online?",
+          "structure": "前句 standard 为主语，is 为系动词，fine 为表语；后句为情态动词疑问句，I 为主语，pay 为谓语，online 为状语。",
+          "translation": "不用，普通就行。能在线支付吗？",
+          "note": "insurance 指保险；tracking number 指运单号。"
         }
       ]
     }

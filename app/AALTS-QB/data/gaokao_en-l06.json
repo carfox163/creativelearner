@@ -21,56 +21,95 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What type of books does Sarah prefer?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "Sarah prefers fiction, especially science fiction.",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "How often does Sarah read?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "Sarah reads at least 30 minutes every day.",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "How does Sarah believe reading affects her studies?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Pure non-fiction only",
+            "Poetry only",
+            "Fiction, especially science fiction",
+            "Textbooks only"
           ],
           "ans": 2,
-          "explain": "Sarah believes reading improves her critical thinking skills and vocabulary.",
-          "score": 1
+          "explain": "Sarah prefers fiction, especially science fiction.",
+          "type": "ldialog",
+          "q": "What kind of books does Sarah prefer?"
         },
         {
-          "type": "ldialog",
-          "q": "What does Sarah suggest for someone who wants to improve their reading habits?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Once a week",
+            "Once a month",
+            "At least 30 minutes every day",
+            "Every weekend only"
           ],
-          "ans": 3,
+          "ans": 2,
+          "explain": "Sarah reads at least 30 minutes every day.",
+          "type": "ldialog",
+          "q": "How often does Sarah read?"
+        },
+        {
+          "options": [
+            "Improves critical thinking skills and vocabulary",
+            "Reduces exam scores",
+            "Harms concentration",
+            "Has no effect on studies"
+          ],
+          "ans": 0,
+          "explain": "Sarah believes reading improves her critical thinking skills and vocabulary.",
+          "type": "ldialog",
+          "q": "What does Sarah think reading improves?"
+        },
+        {
+          "options": [
+            "Set a small achievable goal and explore different genres",
+            "Read only one genre",
+            "Buy an expensive e-reader",
+            "Read as many books as possible in one day"
+          ],
+          "ans": 0,
           "explain": "Sarah suggests setting a small, achievable goal and exploring different genres.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does Sarah suggest to start reading?"
+        }
+      ],
+      "translation": [
+        "M：嗨，Sarah。我注意到你总在看书，你喜欢哪类书？",
+        "W：我喜欢各种类型，小说尤其是科幻是我的最爱，但也读很多非虚构来扩展知识。",
+        "M：不错。你多久读一次？",
+        "W：我尽量每天至少读 30 分钟，通勤或睡前都行。我觉得能放松，也提升专注力。",
+        "M：你觉得阅读习惯影响学习吗？",
+        "W：当然。阅读帮我培养了批判性思维、扩充了词汇；习惯分析不同视角后，课堂上更容易理解复杂话题。",
+        "M：参加过读书俱乐部或阅读小组吗？",
+        "W：参加过，我加入本地一个读书俱乐部，大家讨论书、分享推荐，是认识新朋友、发现新作者的好方式。",
+        "M：听起来有意思。对想改善阅读习惯的人有什么建议？",
+        "W：建议定个小而可行的目标，比如每天读一章；舒适的阅读环境也很重要，还要探索不同类型，找到自己最喜欢的。"
+      ],
+      "vocab": [
+        {
+          "term": "genre",
+          "pos": "n.",
+          "meaning": "类型；体裁",
+          "note": "可数，literary genre 文学体裁。",
+          "example": "A variety of genres.（各种类型。）"
+        },
+        {
+          "term": "critical",
+          "pos": "adj.",
+          "meaning": "批判的；关键的",
+          "note": "名词 criticism。",
+          "example": "Critical thinking skills.（批判性思维。）"
+        },
+        {
+          "term": "perspective",
+          "pos": "n.",
+          "meaning": "视角；观点",
+          "note": "可数，近义 viewpoint。",
+          "example": "Different perspectives.（不同视角。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Reading has helped me develop critical thinking skills and improves my vocabulary.",
+          "structure": "Reading 动名词主语；has helped and improves 并列谓语；develop 宾语。",
+          "translation": "阅读帮我培养了批判性思维、扩充了词汇。",
+          "note": "genre 类型；perspective 视角。"
         }
       ]
     }

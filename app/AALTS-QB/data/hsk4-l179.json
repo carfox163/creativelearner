@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "他们主要讨论什么？",
           "options": [
-            "旅游计划",
-            "北京烤鸭",
             "家庭聚会",
-            "天气情况"
+            "天气情况",
+            "旅游计划",
+            "北京烤鸭"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话主要围绕北京烤鸭的味道、吃法和订位展开，所以答案是北京烤鸭。",
           "score": 1
         },
@@ -36,10 +36,10 @@
           "type": "ldialog",
           "q": "吃烤鸭时通常会用到什么？",
           "options": [
-            "筷子",
+            "勺子",
             "荷叶饼",
-            "刀叉",
-            "勺子"
+            "筷子",
+            "刀叉"
           ],
           "ans": 1,
           "explain": "根据对话内容，吃烤鸭时会用荷叶饼卷着吃，所以答案是荷叶饼。",
@@ -62,14 +62,57 @@
           "type": "ldialog",
           "q": "M 最后说什么？",
           "options": [
-            "邀请W去他家吃饭",
-            "建议W去别的地方吃",
             "抱怨W不爱吃烤鸭",
-            "告诉W烤鸭的做法"
+            "建议W去别的地方吃",
+            "告诉W烤鸭的做法",
+            "邀请W去他家吃饭"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "M 最后说可以自己做给W吃，所以答案是邀请W去他家吃饭。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What Beijing dish do you like most?",
+        "W: I like Beijing roast duck most; the taste is especially authentic.",
+        "M: Yes, the duck has crispy skin and tender meat, and there are many ways to eat it.",
+        "W: Right, you can wrap it in a lotus-leaf pancake with sweet bean sauce and shredded scallion.",
+        "M: Sounds delicious; I must try it next time I go to Beijing.",
+        "W: Yeah, but book a table in advance, or there may be no seat.",
+        "M: OK, I'll book ahead.",
+        "W: Haha, enjoy your meal!",
+        "M: Thanks, you too. Come visit my home if you have a chance; I can cook it for you.",
+        "W: Sure, then I'll be waiting for your good news."
+      ],
+      "vocab": [
+        {
+          "term": "烤鸭",
+          "pos": "名词",
+          "meaning": "挂炉烤制的鸭菜",
+          "note": "也称北京鸭",
+          "example": "北京烤鸭。"
+        },
+        {
+          "term": "正宗",
+          "pos": "形容词",
+          "meaning": "合乎正统地道",
+          "note": "也称地道",
+          "example": "味道特别正宗。"
+        },
+        {
+          "term": "甜面酱",
+          "pos": "名词",
+          "meaning": "面食调味酱",
+          "note": "也称面酱",
+          "example": "加上甜面酱。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我最喜欢北京烤鸭，味道特别正宗。",
+          "structure": "说明句：先说最喜欢北京烤鸭，后句说明味道特别正宗。",
+          "translation": "I like Beijing roast duck most; the taste is especially authentic.",
+          "note": "“最喜欢”即最偏爱；“正宗”即地道。"
         }
       ]
     }

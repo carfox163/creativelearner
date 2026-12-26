@@ -25,12 +25,12 @@
           "type": "match",
           "q": "Which country is recommended for historical sites?",
           "options": [
-            "Italy",
-            "France",
             "Spain",
-            "Germany"
+            "Germany",
+            "Italy",
+            "France"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "意大利被推荐用于历史遗址，因为罗马和佛罗伦萨有很棒的历史景点。",
           "score": 1
         },
@@ -39,11 +39,11 @@
           "q": "How long will the traveler stay in Rome?",
           "options": [
             "3 days",
+            "6 days",
             "4 days",
-            "5 days",
-            "6 days"
+            "5 days"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "旅行者将在罗马停留5天。",
           "score": 1
         },
@@ -52,9 +52,9 @@
           "q": "Which city in Spain is mentioned?",
           "options": [
             "Barcelona",
-            "Madrid",
+            "Valencia",
             "Seville",
-            "Valencia"
+            "Madrid"
           ],
           "ans": 0,
           "explain": "文中提到了西班牙的巴塞罗那。",
@@ -64,14 +64,53 @@
           "type": "match",
           "q": "How will the traveler travel from Rome to Paris?",
           "options": [
-            "By plane",
-            "By train",
             "By bus",
-            "By car"
+            "By plane",
+            "By car",
+            "By train"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "旅行者将从罗马乘火车前往巴黎。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，欢迎光临阳光旅行社。今天有什么可以帮您？",
+        "女：嗨，我计划明年夏天去欧洲，想至少去三个国家。",
+        "男：好选择！欧洲可看的很多。您对哪些国家感兴趣？",
+        "女：考虑意大利、法国和西班牙。行程有什么推荐吗？",
+        "男：当然。意大利建议罗马和佛罗伦萨，历史遗迹很精彩。法国必去巴黎，西班牙巴塞罗那和马德里都很棒。需要帮您订机票和酒店吗？",
+        "女：好的。我想飞抵罗马，住五天，再坐火车去巴黎四天，最后飞巴塞罗那三天。"
+      ],
+      "vocab": [
+        {
+          "term": "itinerary",
+          "pos": "n.",
+          "meaning": "行程；路线安排",
+          "note": "可数，复数 itineraries。",
+          "example": "Recommendations for itineraries.（行程推荐。）"
+        },
+        {
+          "term": "must-see",
+          "pos": "n.",
+          "meaning": "必游之地；必看之物",
+          "note": "复合名词，也作 must see。",
+          "example": "Paris is a must-see.（巴黎是必游之地。）"
+        },
+        {
+          "term": "agency",
+          "pos": "n.",
+          "meaning": "代理机构；旅行社",
+          "note": "可数，travel agency。",
+          "example": "Sunshine Travel Agency.（阳光旅行社。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'm thinking of Italy, France, and Spain. Any recommendations for itineraries?",
+          "structure": "I'm thinking of 搭配；三个并列国家；第二句省略 Are there。",
+          "translation": "考虑意大利、法国和西班牙。行程有什么推荐吗？",
+          "note": "itinerary 行程；must-see 必游。"
         }
       ]
     }

@@ -20,56 +20,95 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "这位学生主要想提升什么能力？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "认识更多同学",
+            "提升自己的实践能力",
+            "拿到奖学金",
+            "提高数学考试分数"
           ],
           "ans": 1,
           "explain": "学生提到希望提升自己的实践能力，所以答案是B。",
-          "score": 1
+          "type": "ldialog",
+          "q": "学生希望通过选课提升什么？"
         },
         {
-          "type": "ldialog",
-          "q": "《数据分析》课程的老师是谁？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "对话中提到《数据分析》是李老师教的，所以答案是B。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "《人工智能导论》这门课的特点是什么？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "赵老师",
+            "张老师",
+            "李老师",
+            "王老师"
           ],
           "ans": 2,
-          "explain": "对话中提到《人工智能导论》比较难，但老师会提供很多学习资源，所以答案是C。",
-          "score": 1
+          "explain": "对话中提到《数据分析》是李老师教的，所以答案是C。",
+          "type": "ldialog",
+          "q": "《数据分析》是哪位老师教的？"
         },
         {
-          "type": "ldialog",
-          "q": "这位学生最终选择了哪门课？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "完全没有课后作业",
+            "比较难，但老师会提供很多学习资源",
+            "由业界专家任教",
+            "只讲理论不做项目"
           ],
           "ans": 1,
-          "explain": "对话最后提到学生决定选《数据分析》，所以答案是B。",
-          "score": 1
+          "explain": "对话中提到《人工智能导论》比较难，但老师会提供很多学习资源，所以答案是B。",
+          "type": "ldialog",
+          "q": "《人工智能导论》这门课怎么样？"
+        },
+        {
+          "options": [
+            "《数据分析》",
+            "《人工智能导论》",
+            "《市场营销》",
+            "《大学语文》"
+          ],
+          "ans": 0,
+          "explain": "对话最后提到学生决定选《数据分析》，所以答案是A。",
+          "type": "ldialog",
+          "q": "学生最后决定选哪门课？"
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help?",
+        "W: Hello, I'd like to ask about next semester's electives. Which courses are popular?",
+        "M: Popular ones: Marketing, Data Analysis, and Introduction to AI. Marketing is taught by Mr. Zhang, experienced; Data Analysis by Ms. Li, who recently published many papers; Introduction to AI by Mr. Wang, an industry expert.",
+        "W: All sound good; I mainly want to improve practical ability. What do you think of Data Analysis?",
+        "W: Data Analysis has many practical projects, fitting students wanting practical skills. But it demands strong math; are you ready?",
+        "W: Math is OK, I can try. Introduction to AI sounds appealing too, but I hear it's hard; is that right?",
+        "M: Introduction to AI is hard, but the teacher provides many resources; if you study hard, it should be fine. Which will you choose?",
+        "W: I'll go with Data Analysis. Thanks for the advice!",
+        "M: You're welcome, goodbye!",
+        "W: Bye!"
+      ],
+      "vocab": [
+        {
+          "term": "实践能力",
+          "pos": "名词",
+          "meaning": "动手能力。",
+          "note": "实践能力。",
+          "example": "提升实践能力。"
+        },
+        {
+          "term": "实践项目",
+          "pos": "名词",
+          "meaning": "实操项目。",
+          "note": "实践项目。",
+          "example": "很多实践项目。"
+        },
+        {
+          "term": "论文",
+          "pos": "名词",
+          "meaning": "学术论文。",
+          "note": "论文。",
+          "example": "发表了很多论文。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我想咨询一下下学期的选修课。",
+          "structure": "咨询：询问下学期选修课。",
+          "translation": "I'd like to ask about next semester's electives.",
+          "note": "实践能力=practical ability。"
         }
       ]
     }

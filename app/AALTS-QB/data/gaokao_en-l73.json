@@ -27,8 +27,8 @@
           "options": [
             "Morning",
             "Afternoon",
-            "Evening",
-            "Whole day"
+            "Whole day",
+            "Evening"
           ],
           "ans": 1,
           "explain": "根据对话，下午可能会下雨。",
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "What is the weather like tomorrow?",
           "options": [
-            "Sunny",
-            "Rainy",
             "Cloudy",
+            "Rainy",
+            "Sunny",
             "Windy"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话，明天将是多云，有下雨的可能。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "What is the weather like for the weekend?",
           "options": [
             "Rainy",
-            "Cloudy",
             "Sunny",
+            "Cloudy",
             "Snowy"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话，周末将是晴天。",
           "score": 1
         },
@@ -64,12 +64,12 @@
           "type": "match",
           "q": "What does the man plan to do in the morning?",
           "options": [
-            "Go to the beach",
-            "Read a book",
+            "Go hiking",
             "Watch TV",
-            "Go hiking"
+            "Read a book",
+            "Go to the beach"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话，男人计划早上去海滩。",
           "score": 1
         },
@@ -85,6 +85,47 @@
           "ans": 1,
           "explain": "根据对话，Jane建议男人带伞以防下雨。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，简。今天天气预报看了吗？",
+        "女：看了，上午晴，下午可能有雨。",
+        "男：真的？我本来打算去海滩。",
+        "女：或许带把伞以防万一。",
+        "男：好，谢谢。明天呢？",
+        "女：明天多云，下雨概率高，不适合户外活动。",
+        "男：明白了。周末天气有消息吗？",
+        "女：有，周末晴好，全天阳光明媚，适合徒步或野餐。"
+      ],
+      "vocab": [
+        {
+          "term": "cloudy",
+          "pos": "adj.",
+          "meaning": "多云的；阴天的",
+          "note": "名词 cloud。",
+          "example": "Tomorrow will be cloudy.（明天多云。）"
+        },
+        {
+          "term": "outdoor",
+          "pos": "adj.",
+          "meaning": "户外的；室外的",
+          "note": "也作 outdoors 副词。",
+          "example": "Outdoor activities.（户外活动。）"
+        },
+        {
+          "term": "picnic",
+          "pos": "n.",
+          "meaning": "野餐",
+          "note": "可数，也作动词。",
+          "example": "Perfect for hiking or a picnic.（适合徒步或野餐。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Tomorrow will be cloudy with a high chance of rain, so it's not a good day for outdoor activities.",
+          "structure": "so 并列因果句；with a high chance 伴随状语；cloudy 表语。",
+          "translation": "明天多云，下雨概率高，不适合户外活动。",
+          "note": "cloudy 多云；outdoor 户外。"
         }
       ]
     }

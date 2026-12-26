@@ -24,9 +24,9 @@
           "type": "ldialog",
           "q": "医生建议患者平时应该怎么做？",
           "options": [
-            "A. 多吃零食",
-            "B. 多吃蔬菜水果",
             "C. 经常吃宵夜",
+            "B. 多吃蔬菜水果",
+            "A. 多吃零食",
             "D. 少喝水"
           ],
           "ans": 1,
@@ -38,25 +38,25 @@
           "q": "患者平时经常做什么？",
           "options": [
             "A. 经常吃水果",
-            "B. 经常吃外卖",
+            "D. 经常运动",
             "C. 经常喝牛奶",
-            "D. 经常运动"
+            "B. 经常吃外卖"
           ],
-          "ans": 1,
-          "explain": "根据对话内容，患者说平时工作比较忙，经常吃外卖，所以选B。",
+          "ans": 3,
+          "explain": "根据对话内容，患者说平时工作比较忙，经常吃外卖，所以选D。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "医生建议患者每天做什么？",
           "options": [
-            "A. 多吃油腻食物",
             "B. 少吃油腻食物",
-            "C. 多喝咖啡",
-            "D. 少喝水"
+            "A. 多吃油腻食物",
+            "D. 少喝水",
+            "C. 多喝咖啡"
           ],
-          "ans": 1,
-          "explain": "医生建议患者少吃油腻食物，多吃蔬菜水果，所以选B。",
+          "ans": 0,
+          "explain": "医生建议患者少吃油腻食物，多吃蔬菜水果，所以选A。",
           "score": 1
         },
         {
@@ -64,13 +64,56 @@
           "q": "医生还建议患者注意什么？",
           "options": [
             "A. 经常熬夜",
+            "D. 不运动",
             "B. 早点睡觉",
-            "C. 晚上玩手机",
-            "D. 不运动"
+            "C. 晚上玩手机"
           ],
-          "ans": 1,
-          "explain": "医生建议患者早点睡觉，不要熬夜，所以选B。",
+          "ans": 2,
+          "explain": "医生建议患者早点睡觉，不要熬夜，所以选C。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How have you been lately? Still feeling unwell?",
+        "W: Yes, doctor, I've felt tired lately and often lose sleep.",
+        "M: What are your eating habits like? Anything you watch?",
+        "W: I'm busy at work, often have takeout, and rarely eat vegetables or fruit.",
+        "M: That's a problem. Long-term takeout is bad for you; eat more vegetables and fruit, less greasy food. Do you drink milk every day?",
+        "W: Occasionally, not regularly.",
+        "M: You should drink milk daily to supplement protein. Sleep matters too; go to bed early, don't stay up late.",
+        "W: All right, doctor, I'll watch that. Thank you!",
+        "M: You're welcome, remember to come back for a check-up on time.",
+        "W: Yes, I'll be sure to remember."
+      ],
+      "vocab": [
+        {
+          "term": "乏力",
+          "pos": "形容词",
+          "meaning": "疲倦无力",
+          "note": "疲倦无力",
+          "example": "She feels fatigued and loses sleep."
+        },
+        {
+          "term": "外卖",
+          "pos": "名词",
+          "meaning": "外卖餐食",
+          "note": "外卖餐食",
+          "example": "Long-term takeout is bad for health."
+        },
+        {
+          "term": "蛋白质",
+          "pos": "名词",
+          "meaning": "营养成分",
+          "note": "营养成分",
+          "example": "Milk supplements protein daily."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "长期吃外卖对身体不好，你应该多吃蔬菜水果，少吃油腻食物。",
+          "structure": "因果+建议复句，先指长期外卖有害，再给出多吃蔬果、少油腻的建议。",
+          "translation": "Long-term takeout is bad for you; eat more vegetables and fruit, less greasy food.",
+          "note": "「油腻食物」指高脂多油饮食。"
         }
       ]
     }

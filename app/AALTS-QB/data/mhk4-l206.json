@@ -23,13 +23,13 @@
           "type": "ldialog",
           "q": "周末的天气预报有什么特点？",
           "options": [
+            "D. 大雨，温度低",
             "A. 晴天，温度高",
             "B. 小雨，风力大",
-            "C. 小雨，风力不大",
-            "D. 大雨，温度低"
+            "C. 小雨，风力不大"
           ],
-          "ans": 2,
-          "explain": "对话中提到周末会有小雨，风力不大，所以选C。",
+          "ans": 3,
+          "explain": "对话中提到周末会有小雨，风力不大，所以选D。",
           "score": 1
         },
         {
@@ -37,39 +37,80 @@
           "q": "温度范围是多少？",
           "options": [
             "A. 10到15摄氏度",
-            "B. 15到20摄氏度",
             "C. 20到25摄氏度",
+            "B. 15到20摄氏度",
             "D. 25到30摄氏度"
           ],
-          "ans": 1,
-          "explain": "对话中提到温度在15到20摄氏度之间，所以选B。",
+          "ans": 2,
+          "explain": "对话中提到温度在15到20摄氏度之间，所以选C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "风力情况如何？",
           "options": [
-            "A. 5到6级",
-            "B. 3到4级",
             "C. 4到5级",
-            "D. 2到3级"
+            "A. 5到6级",
+            "D. 2到3级",
+            "B. 3到4级"
           ],
-          "ans": 1,
-          "explain": "对话中提到风力只有3到4级，所以选B。",
+          "ans": 3,
+          "explain": "对话中提到风力只有3到4级，所以选D。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "建议带伞出门吗？",
           "options": [
-            "A. 不用带",
             "B. 建议带",
+            "D. 风大带",
             "C. 不确定",
-            "D. 风大带"
+            "A. 不用带"
           ],
-          "ans": 1,
-          "explain": "对话中提到建议你带伞出门，所以选B。",
+          "ans": 0,
+          "explain": "对话中提到建议你带伞出门，所以选A。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what's the weekend forecast?",
+        "W: Hi, light rain expected this weekend, 15–20°C; bring an umbrella.",
+        "M: Oh, will it be cold on cloudy days?",
+        "W: Not very; the feels-like temperature is comfortable, but keep warm morning and evening.",
+        "M: Thanks, is it windy?",
+        "W: Light wind, level 3–4, so no worry about being blown away.",
+        "M: OK, thanks.",
+        "W: You're welcome, have a nice day!"
+      ],
+      "vocab": [
+        {
+          "term": "天气预报",
+          "pos": "名词",
+          "meaning": "天气预告。",
+          "note": "天气预报。",
+          "example": "天气预报怎么样。"
+        },
+        {
+          "term": "体感温度",
+          "pos": "名词",
+          "meaning": "主观感受温度。",
+          "note": "体感温度。",
+          "example": "体感温度舒服。"
+        },
+        {
+          "term": "保暖",
+          "pos": "动词",
+          "meaning": "保暖御寒。",
+          "note": "注意保暖。",
+          "example": "注意保暖。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "不太冷，体感温度会舒服一些，但早晚还是要注意保暖。",
+          "structure": "转折：体感舒服，早晚保暖。",
+          "translation": "Not cold; feels comfortable, but keep warm morning and evening.",
+          "note": "体感温度=feels-like temp。"
         }
       ]
     }

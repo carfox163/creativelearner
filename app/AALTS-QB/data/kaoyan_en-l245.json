@@ -24,11 +24,11 @@
           "q": "What does the man order to start with?",
           "options": [
             "Grilled chicken",
+            "Vegetables",
             "Salad",
-            "White wine",
-            "Vegetables"
+            "White wine"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "从对话中可以看出，男士首先点了一份沙拉。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "single",
           "q": "What does the woman ask the man before taking his order?",
           "options": [
-            "If he needs a table",
             "If he wants drinks",
-            "If he has any allergies",
-            "If he is hungry"
+            "If he needs a table",
+            "If he is hungry",
+            "If he has any allergies"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "女士在询问男士点菜之前问了他是否需要喝点东西。",
           "score": 1
         },
@@ -50,11 +50,11 @@
           "q": "What will the man have for his main course?",
           "options": [
             "Salad",
-            "Chicken",
+            "Vegetables",
             "Wine",
-            "Vegetables"
+            "Chicken"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男士在点完沙拉后说他会点烤鸡配蔬菜作为主菜。",
           "score": 1
         },
@@ -64,12 +64,53 @@
           "options": [
             "One",
             "Two",
-            "Three",
-            "Four"
+            "Four",
+            "Three"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "男士总共点了三样东西：沙拉、烤鸡配蔬菜和一杯白葡萄酒。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：晚上好，两位用餐。",
+        "W：好的先生，这边请。这是您的桌。想点什么？",
+        "M：先来一份沙拉，然后烤鸡配蔬菜。",
+        "W：好选择。要喝点什么吗？",
+        "M：要，来一杯白葡萄酒。",
+        "W：好的。您点了一份沙拉、烤鸡配蔬菜、一杯白葡萄酒。对吗？",
+        "M：对，谢谢。",
+        "W：不客气，餐点很快就好。"
+      ],
+      "vocab": [
+        {
+          "term": "grilled",
+          "pos": "adj.",
+          "meaning": "烤制的；烤炙的",
+          "note": "动词 grill 过去分词作定语。",
+          "example": "The grilled chicken comes with vegetables.（烤鸡配蔬菜。）"
+        },
+        {
+          "term": "salad",
+          "pos": "n.",
+          "meaning": "沙拉",
+          "note": "前菜。",
+          "example": "I'd like to start with a salad."
+        },
+        {
+          "term": "shortly",
+          "pos": "adv.",
+          "meaning": "很快；不久",
+          "note": "形容词 short，近义 soon。",
+          "example": "The food will be ready shortly.（餐点很快就好。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I'd like to start with a salad, and then I'll have the grilled chicken with vegetables.",
+          "structure": "and 连接两个并列分句；would like to 表意愿；start with 以……开场。",
+          "translation": "先来一份沙拉，然后烤鸡配蔬菜。",
+          "note": "start with 首先；grilled chicken 烤鸡。"
         }
       ]
     }

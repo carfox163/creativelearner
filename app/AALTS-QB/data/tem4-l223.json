@@ -23,26 +23,26 @@
           "type": "match",
           "q": "Which part of the AI system focuses on analyzing medical images?",
           "options": [
-            "Machine learning algorithms",
             "Database of medical cases",
-            "Human doctors",
-            "Ethical guidelines"
+            "Machine learning algorithms",
+            "Ethical guidelines",
+            "Human doctors"
           ],
-          "ans": 0,
-          "explain": "中文解析：AI系统使用机器学习算法来分析医学影像。",
+          "ans": 1,
+          "explain": "AI系统使用机器学习算法来分析医学影像。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the main concern regarding AI in medicine mentioned by Dr. Johnson?",
           "options": [
-            "Cost of development",
+            "Job replacement",
             "Patient privacy",
-            "Technical complexity",
-            "Job replacement"
+            "Cost of development",
+            "Technical complexity"
           ],
           "ans": 1,
-          "explain": "中文解析：Dr. Johnson提到的主要担忧是患者隐私问题。",
+          "explain": "Dr. Johnson提到的主要担忧是患者隐私问题。",
           "score": 1
         },
         {
@@ -55,34 +55,79 @@
             "By outsourcing development to another company"
           ],
           "ans": 1,
-          "explain": "中文解析：Dr. Smith通过多样化训练数据来解决AI的偏见问题。",
+          "explain": "Dr. Smith通过多样化训练数据来解决AI的偏见问题。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the role of human doctors in the AI system?",
           "options": [
-            "To supervise AI decisions",
-            "To completely replace AI",
             "To ignore AI recommendations",
-            "To train AI independently"
+            "To supervise AI decisions",
+            "To train AI independently",
+            "To completely replace AI"
           ],
-          "ans": 0,
-          "explain": "中文解析：人类医生在AI系统中的作用是监督AI的决策。",
+          "ans": 1,
+          "explain": "人类医生在AI系统中的作用是监督AI的决策。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What is the ultimate goal of the AI project mentioned in the conversation?",
           "options": [
-            "To completely automate healthcare",
             "To assist doctors in diagnosing diseases",
             "To reduce the number of doctors",
-            "To gather patient data"
+            "To gather patient data",
+            "To completely automate healthcare"
           ],
-          "ans": 1,
-          "explain": "中文解析：该项目最终的目标是帮助医生更准确地诊断疾病。",
+          "ans": 0,
+          "explain": "该项目最终的目标是帮助医生更准确地诊断疾病。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：史密斯医生，听说你在为医院做新人工智能项目。",
+        "女：是的。系统旨在辅助医生更准确诊断疾病。",
+        "男：听起来很厉害。怎么运作？",
+        "女：用机器学习分析医学影像，与数据库中成千上万病例比对。",
+        "男：明白。最终会取代人类医生吗？",
+        "女：不是取代，而是增强。它是辅助，不替代人类判断。",
+        "男：约翰逊医生，医学领域人工智能有哪些伦理顾虑？",
+        "女：患者隐私是主要问题，须确保数据安全、不被滥用。",
+        "男：偏见呢？",
+        "女：也是关键点。人工智能模型可能继承训练数据中的偏见，须持续监测调整。",
+        "男：有意思。打算怎么解决？",
+        "女：使训练数据多元化，并让伦理学者参与开发过程。"
+      ],
+      "vocab": [
+        {
+          "term": "diagnose",
+          "pos": "v.",
+          "meaning": "诊断；判断",
+          "note": "及物动词。",
+          "example": "Diagnose diseases."
+        },
+        {
+          "term": "bias",
+          "pos": "n.",
+          "meaning": "偏见；偏差",
+          "note": "可数。",
+          "example": "Inherit biases."
+        },
+        {
+          "term": "ethicist",
+          "pos": "n.",
+          "meaning": "伦理学者",
+          "note": "可数。",
+          "example": "Involving ethicists."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "By diversifying our training data and involving ethicists in the development process.",
+          "structure": "by 表示方式，后接动名词；diversifying 与 involving 并列。",
+          "translation": "使训练数据多元化，并让伦理学者参与开发过程。",
+          "note": "diagnose 诊断；bias 偏见。"
         }
       ]
     }

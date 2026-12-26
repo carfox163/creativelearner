@@ -23,14 +23,49 @@
           "type": "sdialog",
           "q": "服务员在问什么？",
           "options": [
+            "送饮料",
             "点菜",
-            "结账",
             "推荐菜",
-            "送饮料"
+            "结账"
           ],
-          "ans": 0,
-          "explain": "中文解析：服务员询问客人是否需要点菜，所以答案是'点菜'。'结账'、'推荐菜'、'送饮料'都不符合对话内容。",
+          "ans": 1,
+          "explain": "服务员询问客人是否需要点菜，所以答案是'点菜'。'结账'、'推荐菜'、'送饮料'都不符合对话内容。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how may I help you?",
+        "W: Yes, I'd like to order a few dishes. What do you recommend here?"
+      ],
+      "vocab": [
+        {
+          "term": "点几个菜",
+          "pos": "动词",
+          "meaning": "在餐馆点选菜肴",
+          "note": "顾客点餐",
+          "example": "我想点几个菜"
+        },
+        {
+          "term": "推荐",
+          "pos": "动词",
+          "meaning": "认为适宜而介绍给他人。",
+          "note": "有什么推荐；推荐菜品。",
+          "example": "你们这里有什么推荐的？"
+        },
+        {
+          "term": "几个菜",
+          "pos": "名词",
+          "meaning": "几道菜肴。",
+          "note": "点几个菜；几个菜。",
+          "example": "我想点几个菜。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是的，我想点几个菜。请问你们这里有什么推荐的？",
+          "structure": "点餐：想点几菜，问推荐。",
+          "translation": "Yes, I'd like a few dishes; what do you recommend?",
+          "note": "点菜=order dishes。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "女士在问什么？",
           "options": [
-            "加汤",
+            "加醋",
             "加菜",
             "加水",
-            "加醋"
+            "加汤"
           ],
-          "ans": 0,
-          "explain": "中文解析：女士询问男士是否需要再加一碗汤，所以答案是'加汤'。其他选项与对话内容无关。",
+          "ans": 3,
+          "explain": "女士询问男士是否需要再加一碗汤，所以答案是'加汤'。其他选项与对话内容无关。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: It tastes good, but my soup is almost finished.",
+        "W: No problem; shall I add another bowl?"
+      ],
+      "vocab": [
+        {
+          "term": "再加一碗",
+          "pos": "动词",
+          "meaning": "续添一碗汤",
+          "note": "汤快喝完时",
+          "example": "需要再加一碗吗"
+        },
+        {
+          "term": "喝完",
+          "pos": "动词",
+          "meaning": "把汤饮尽。",
+          "note": "快喝完了；喝完汤。",
+          "example": "我的汤好像快喝完了。"
+        },
+        {
+          "term": "一碗",
+          "pos": "名词",
+          "meaning": "一碗的量。",
+          "note": "再加一碗；一碗汤。",
+          "example": "需要再加一碗吗？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没问题，需要再加一碗吗？",
+          "structure": "应答：应允，问是否加汤。",
+          "translation": "No problem; shall I add another bowl?",
+          "note": "加汤=add soup。"
         }
       ]
     },
@@ -68,13 +138,48 @@
           "q": "男士在做什么？",
           "options": [
             "点菜",
+            "聊天",
             "加汤",
-            "买单",
-            "聊天"
+            "买单"
           ],
-          "ans": 2,
-          "explain": "中文解析：男士询问是否可以买单，所以答案是'买单'。其他选项与对话内容不符。",
+          "ans": 3,
+          "explain": "男士询问是否可以买单，所以答案是'买单'。其他选项与对话内容不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: I'm full; can I pay the bill?",
+        "W: Sure, your total is 85 yuan; would you pay in cash or by card?"
+      ],
+      "vocab": [
+        {
+          "term": "买单",
+          "pos": "动词",
+          "meaning": "结账付款。",
+          "note": "买单了吗；可以买单。",
+          "example": "我吃饱了，可以买单了吗？"
+        },
+        {
+          "term": "消费",
+          "pos": "名词",
+          "meaning": "花费的金额。",
+          "note": "总共消费；消费了85元。",
+          "example": "您总共消费了85元。"
+        },
+        {
+          "term": "现金",
+          "pos": "名词",
+          "meaning": "现款纸币硬币。",
+          "note": "支付现金；现金还是刷卡。",
+          "example": "需要支付现金还是刷卡？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "当然，您总共消费了85元，需要支付现金还是刷卡？",
+          "structure": "结账：共85元，问支付方式。",
+          "translation": "Sure, total 85 yuan; cash or card?",
+          "note": "买单=pay the bill。"
         }
       ]
     }

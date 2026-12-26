@@ -20,56 +20,92 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main reason Alice uses the new bus route?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "It is free of charge",
+            "It drops her at home door to door",
+            "It avoids all traffic lights",
+            "It is much faster than driving her car in the morning rush hour"
+          ],
+          "ans": 3,
+          "explain": "Alice uses the new bus route mainly because it is much faster than driving her car in the morning rush hour.",
+          "type": "ldialog",
+          "q": "Why does Alice use the new bus route?"
+        },
+        {
+          "options": [
+            "Every 15 minutes",
+            "Every 30 minutes",
+            "Every 5 minutes",
+            "Every hour"
           ],
           "ans": 0,
-          "explain": "Alice uses the new bus route mainly because it is much faster than driving her car in the morning rush hour.",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "How often do the buses run on the new route?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
           "explain": "The buses run every 15 minutes on the new route.",
-          "score": 1
+          "type": "ldialog",
+          "q": "How often do the buses run?"
         },
         {
-          "type": "ldialog",
-          "q": "What is one problem Alice has noticed with the new bus route?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "The service ends at noon",
+            "The fare is too high",
+            "Some bus stops are a bit far from the nearest buildings",
+            "The buses are overcrowded"
           ],
           "ans": 2,
           "explain": "Alice has noticed that some of the bus stops are a bit far from the nearest buildings.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What has Alice noticed about the bus stops?"
         },
         {
-          "type": "ldialog",
-          "q": "What does Alice save by using the bus route?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "No savings at all",
+            "Both time and money",
+            "Parking fees only",
+            "Fuel only"
           ],
-          "ans": 3,
+          "ans": 1,
           "explain": "Alice saves both time and money by using the bus route.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does Alice save by taking the bus?"
+        }
+      ],
+      "translation": [
+        "M：嗨，Alice！听说你每天坐新公交线路上班。",
+        "W：是的，早高峰比开车快多了，公交就停办公室外，很方便。",
+        "M：真的？发车频率怎样？你觉得可靠吗？",
+        "W：频率挺不错，每 15 分钟一班，运营到晚 10 点，我还没漏过车；车费也比打车或停车便宜。",
+        "M：听起来不错。新线路有什么问题吗？",
+        "W：唯一问题是有些站点离最近的建筑有点远，但总体我很满意，省了很多时间和钱。",
+        "M：太棒，我也试试。"
+      ],
+      "vocab": [
+        {
+          "term": "frequency",
+          "pos": "n.",
+          "meaning": "频率；班次密度",
+          "note": "不可数，形容词 frequent。",
+          "example": "The frequency of the buses.（发车频率。）"
+        },
+        {
+          "term": "reliable",
+          "pos": "adj.",
+          "meaning": "可靠的；准时的",
+          "note": "名词 reliability。",
+          "example": "Do you think it's reliable?（可靠吗？）"
+        },
+        {
+          "term": "fare",
+          "pos": "n.",
+          "meaning": "车费；票价",
+          "note": "可数，不可数看语境。",
+          "example": "The fare is cheaper.（车费更便宜。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The only issue is that some of the bus stops are a bit far from the nearest buildings.",
+          "structure": "主干 issue is that...；that 表语从句；far from 距离。",
+          "translation": "唯一问题是有些站点离最近的建筑有点远。",
+          "note": "frequency 频率；reliable 可靠。"
         }
       ]
     }

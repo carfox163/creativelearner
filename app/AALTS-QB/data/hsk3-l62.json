@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士告诉男士怎么去地铁站。",
           "options": [
-            "先沿着这条路一直走，然后左转，在第三个路口右转",
             "先右转，然后沿着这条路一直走，在第三个路口左转",
             "直接沿着这条路一直走就能看到地铁站",
-            "先沿着这条路一直走，然后右转，在第三个路口左转"
+            "先沿着这条路一直走，然后右转，在第三个路口左转",
+            "先沿着这条路一直走，然后左转，在第三个路口右转"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "男士问女士去地铁站怎么走，女士回答要先沿着这条路一直走，然后左转，在第三个路口右转，所以正确选项是第一项。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "男士和女士在什么情况下对话？",
           "options": [
-            "在地铁站",
-            "在街上问路",
+            "在学校",
             "在公交车站",
-            "在学校"
+            "在街上问路",
+            "在地铁站"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话内容是关于如何去地铁站，男士问女士怎么走，说明他们在街上问路，所以正确选项是第二项。",
           "score": 1
         },
@@ -52,10 +52,10 @@
           "options": [
             "左转",
             "右转",
-            "沿着这条路一直走",
-            "在第三个路口右转"
+            "在第三个路口右转",
+            "沿着这条路一直走"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "女士告诉男士先沿着这条路一直走，然后左转，在第三个路口右转，所以正确选项是第三项。",
           "score": 1
         },
@@ -63,14 +63,51 @@
           "type": "match",
           "q": "男士对女士的态度是什么？",
           "options": [
-            "生气",
             "满意",
-            "失望",
-            "惊讶"
+            "生气",
+            "惊讶",
+            "失望"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男士在对话结束时说'谢谢您！'，表明他对女士的态度是满意的，所以正确选项是第二项。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, could you tell me how to get to the subway station?",
+        "W: Sure, you can first go straight along this road, then turn left, turn right at the third intersection, and you'll see the subway station.",
+        "M: Thank you!",
+        "W: You're welcome."
+      ],
+      "vocab": [
+        {
+          "term": "地铁站",
+          "pos": "名词",
+          "meaning": "城市轨道交通的车站",
+          "note": "也称地铁车站",
+          "example": "请问去地铁站怎么走？"
+        },
+        {
+          "term": "路口",
+          "pos": "名词",
+          "meaning": "两条道路相交的地方",
+          "note": "也称交叉口",
+          "example": "在第三个路口右转。"
+        },
+        {
+          "term": "沿着",
+          "pos": "介词",
+          "meaning": "顺着、依照某方向",
+          "note": "常指路",
+          "example": "你可以先沿着这条路一直走。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，你可以先沿着这条路一直走，然后左转，在第三个路口右转，就能看到地铁站了。",
+          "structure": "承接路线句：“先……然后……”连接三个转弯动作，末句“就能看到……”给出到达标志。",
+          "translation": "Sure, you can first go straight along this road, then turn left, turn right at the third intersection, and you'll see the subway station.",
+          "note": "“沿着”表示顺着道路方向；“路口”即交叉口。"
         }
       ]
     }

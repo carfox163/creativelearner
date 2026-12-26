@@ -21,56 +21,91 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main topic of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "对话的主要话题是学生和教授讨论本学期不稳定的天气模式。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What does the professor say about the jet stream?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "教授提到平流层最近经常卡住，导致不同地区的极端温度。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "What is Sarah's concern about the weather?",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "A campus travel plan",
+            "A new climate textbook",
+            "The unpredictable weather patterns this semester",
+            "Outdoor sports clubs"
           ],
           "ans": 2,
-          "explain": "Sarah担心下学期会有更多暴风雨或随机温度波动。",
-          "score": 1
+          "explain": "对话的主要话题是学生和教授讨论本学期不稳定的天气模式。",
+          "type": "ldialog",
+          "q": "What is the conversation mainly about?"
         },
         {
-          "type": "ldialog",
-          "q": "What advice does the professor give about outdoor events?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "It is becoming warmer",
+            "It moves faster every year",
+            "It is getting stuck more often, causing extreme temperatures in different regions",
+            "It only affects the ocean"
+          ],
+          "ans": 2,
+          "explain": "教授提到平流层最近经常卡住，导致不同地区的极端温度。",
+          "type": "ldialog",
+          "q": "What does the professor say about the stratospheric conditions?"
+        },
+        {
+          "options": [
+            "How to pack for winter",
+            "Whether there will be more storms or random temperature swings next semester",
+            "Whether the campus has a heating system",
+            "Where to book a flight"
+          ],
+          "ans": 1,
+          "explain": "Sarah担心下学期会有更多暴风雨或随机温度波动。",
+          "type": "ldialog",
+          "q": "What does Sarah worry about next semester?"
+        },
+        {
+          "options": [
+            "Cancel all outdoor events",
+            "Move to a warmer city",
+            "Depend on outdoor plans only",
+            "Consider having backup indoor options in case of bad weather"
           ],
           "ans": 3,
           "explain": "教授建议考虑为户外活动准备室内备选方案。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does the professor advise for bad weather?"
+        }
+      ],
+      "translation": [
+        "男：教授，真不敢相信这学期天气这么难以捉摸。上周还热浪滚滚，现在又冷得要命。我以为冬天会比较温和。",
+        "女：这很有意思，萨拉。我跟踪天气模式多年，近来确实变化更多。急流更容易停滞，导致不同地区出现极端气温。",
+        "男：那对下学期意味着什么？会有更多风暴，还是只是气温随机波动？",
+        "女：很难确定，但按现有数据，风暴可能更频繁、强度却更低。总体趋势未必更恶劣，只是切换更频繁。",
+        "男：那就放心了。我还担心要应付持续降雪或飓风。我们需要调整户外活动计划吗？",
+        "女：可以考虑备一个室内备选，以防万一。但总体看风险可控，我们会持续监测预报，按需更新。"
+      ],
+      "vocab": [
+        {
+          "term": "unpredictable",
+          "pos": "adj.",
+          "meaning": "难以预测的；捉摸不定的",
+          "note": "天气变化无常",
+          "example": "The weather has been unpredictable."
+        },
+        {
+          "term": "jet stream",
+          "pos": "n.",
+          "meaning": "急流；高速气流",
+          "note": "影响天气的高空风带",
+          "example": "The jet stream is getting stuck more often."
+        },
+        {
+          "term": "extreme temperature",
+          "pos": "n.",
+          "meaning": "极端气温",
+          "note": "高温或低温",
+          "example": "It causes extreme temperatures in regions."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The jet stream is getting stuck more often, causing extreme temperatures in different regions.",
+          "structure": "主干 The jet stream is getting stuck；more often 作频率状语，现在分词 causing... 作结果状语。",
+          "translation": "急流更容易停滞，导致不同地区出现极端气温。",
+          "note": "get stuck 指停滞；现在分词短语引出随之产生的结果。"
         }
       ]
     }

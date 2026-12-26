@@ -21,13 +21,13 @@
           "type": "careful",
           "q": "文章主要讨论了什么？",
           "options": [
-            "城市交通拥堵的原因",
-            "新能源汽车的优势",
             "城市交通改善的多方面措施",
-            "自行车道建设的困难"
+            "城市交通拥堵的原因",
+            "自行车道建设的困难",
+            "新能源汽车的优势"
           ],
-          "ans": 2,
-          "explain": "解析：文章主要讨论了城市交通改善的多方面措施，包括推广新能源汽车、建设自行车道和步行街等。其他选项只是文章中提到的一部分内容，并非主要内容。",
+          "ans": 0,
+          "explain": "文章主要讨论了城市交通改善的多方面措施，包括推广新能源汽车、建设自行车道和步行街等。其他选项只是文章中提到的一部分内容，并非主要内容。",
           "layer": "mainidea",
           "score": 2
         },
@@ -35,13 +35,13 @@
           "type": "careful",
           "q": "根据文章，新能源汽车普及带来的挑战是什么？",
           "options": [
-            "减少了尾气排放",
-            "提高了市民健康水平",
+            "自行车道建设占用空间",
             "充电桩不足和电池技术限制",
-            "自行车道建设占用空间"
+            "减少了尾气排放",
+            "提高了市民健康水平"
           ],
-          "ans": 2,
-          "explain": "解析：文章明确提到新能源汽车普及带来的挑战包括充电桩不足和电池技术限制。其他选项是新能源汽车的优势或与其他措施相关的内容。",
+          "ans": 1,
+          "explain": "文章明确提到新能源汽车普及带来的挑战包括充电桩不足和电池技术限制。其他选项是新能源汽车的优势或与其他措施相关的内容。",
           "layer": "detail",
           "score": 2
         },
@@ -49,13 +49,13 @@
           "type": "careful",
           "q": "文章暗示了什么？",
           "options": [
+            "新能源汽车完全不需要充电",
             "新能源汽车是解决交通拥堵的唯一方法",
-            "城市交通改善需要综合考虑多种因素",
             "自行车道建设不会与机动车道冲突",
-            "新能源汽车完全不需要充电"
+            "城市交通改善需要综合考虑多种因素"
           ],
-          "ans": 1,
-          "explain": "解析：文章最后提到城市交通的改善需要综合考虑多种因素，寻找最佳的解决方案，暗示了解决交通拥堵问题需要多种措施而非单一方法。",
+          "ans": 3,
+          "explain": "文章最后提到城市交通的改善需要综合考虑多种因素，寻找最佳的解决方案，暗示了解决交通拥堵问题需要多种措施而非单一方法。",
           "layer": "infer",
           "score": 2
         },
@@ -64,12 +64,12 @@
           "q": "作者对城市交通改善的态度是什么？",
           "options": [
             "非常乐观",
-            "非常悲观",
             "认为需要综合考虑多种因素",
-            "认为自行车道建设是主要问题"
+            "认为自行车道建设是主要问题",
+            "非常悲观"
           ],
-          "ans": 2,
-          "explain": "解析：作者在文章中提到城市交通改善需要综合考虑多种因素，寻找最佳的解决方案，表明作者认为这是一个复杂的问题，需要多方面的努力。",
+          "ans": 1,
+          "explain": "作者在文章中提到城市交通改善需要综合考虑多种因素，寻找最佳的解决方案，表明作者认为这是一个复杂的问题，需要多方面的努力。",
           "layer": "attitude",
           "score": 2
         },
@@ -77,15 +77,49 @@
           "type": "careful",
           "q": "文章中提到的哪种出行方式是完全零排放的？",
           "options": [
+            "自行车",
             "新能源汽车",
             "摩托车",
-            "自行车",
             "公交车"
           ],
-          "ans": 2,
-          "explain": "解析：文章明确提到自行车和步行是完全零排放的出行方式。其他选项中，新能源汽车虽然环保，但并非完全零排放；摩托车和公交车的排放情况未在文章中提及。",
+          "ans": 0,
+          "explain": "文章明确提到自行车和步行是完全零排放的出行方式。其他选项中，新能源汽车虽然环保，但并非完全零排放；摩托车和公交车的排放情况未在文章中提及。",
           "layer": "detail",
           "score": 2
+        }
+      ],
+      "translation": [
+        "With urbanization accelerating, urban traffic congestion grows increasingly serious. To ease this, many cities promote new-energy vehicles and build more bike lanes and pedestrian streets. NEVs' eco-friendly features reduce exhaust emissions, while cycling and walking produce zero emission, helping improve air quality. In addition, these measures raise residents' health, as more people choose a healthier travel mode. Yet NEV popularization also brings challenges such as insufficient charging piles and battery limits. Meanwhile, bike-lane construction occupies urban space and may conflict with motor lanes. Therefore improving urban traffic needs comprehensive consideration of multiple factors to find the best solution."
+      ],
+      "vocab": [
+        {
+          "term": "拥堵",
+          "pos": "名词",
+          "meaning": "堵塞拥挤",
+          "note": "常说“交通拥堵”；区别于“堵塞”，堵塞指通道。",
+          "example": "城市交通拥堵严重。"
+        },
+        {
+          "term": "尾气",
+          "pos": "名词",
+          "meaning": "车辆排出废气",
+          "note": "对应 exhaust；区别于泛用“废气”。",
+          "example": "新能源汽车减少尾气排放。"
+        },
+        {
+          "term": "充电桩",
+          "pos": "名词",
+          "meaning": "充电设施",
+          "note": "对应 charging pile；区别于“插座”。",
+          "example": "充电桩不足。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "因此，城市交通的改善需要综合考虑多种因素，寻找最佳的解决方案。",
+          "structure": "承接句“因此”。",
+          "translation": "Therefore improving urban traffic needs comprehensive consideration of multiple factors to find the best solution.",
+          "note": "“综合考虑”译为 comprehensive consideration。"
         }
       ]
     }

@@ -25,13 +25,13 @@
           "type": "match",
           "q": "顾客寄快递的文件大小是？",
           "options": [
-            "小信封",
-            "A4大小",
+            "手提箱",
             "大包裹",
-            "手提箱"
+            "A4大小",
+            "小信封"
           ],
-          "ans": 1,
-          "explain": "根据对话，顾客提到'您的文件是A4大小的'，所以选项B正确。",
+          "ans": 2,
+          "explain": "根据对话，顾客提到'您的文件是D4大小的'，所以选项C正确。",
           "score": 1
         },
         {
@@ -39,25 +39,25 @@
           "q": "顾客选择的快递是？",
           "options": [
             "中通",
+            "EMS",
             "圆通",
-            "顺丰",
-            "EMS"
+            "顺丰"
           ],
-          "ans": 2,
-          "explain": "根据对话，顾客提到'我选顺丰'，所以选项C正确。",
+          "ans": 3,
+          "explain": "根据对话，顾客提到'我选顺丰'，所以选项D正确。",
           "score": 1
         },
         {
           "type": "match",
           "q": "顺丰快递需要多少时间？",
           "options": [
-            "一天",
-            "两天",
             "三天",
-            "四天"
+            "四天",
+            "两天",
+            "一天"
           ],
-          "ans": 1,
-          "explain": "根据对话，顺丰快递需要'两天时间'，所以选项B正确。",
+          "ans": 2,
+          "explain": "根据对话，顺丰快递需要'两天时间'，所以选项C正确。",
           "score": 1
         },
         {
@@ -66,12 +66,53 @@
           "options": [
             "20元",
             "30元",
-            "50元",
-            "60元"
+            "60元",
+            "50元"
           ],
-          "ans": 2,
-          "explain": "根据对话，顺丰快递费用是'50元'，所以选项C正确。",
+          "ans": 3,
+          "explain": "根据对话，顺丰快递费用是'50元'，所以选项D正确。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: I want to send a document to Shanghai; about how heavy is it?",
+        "M: Your document is A4 size, about one kilogram. Which courier would you like?",
+        "W: I hope it arrives fast, is that okay?",
+        "M: Yes, our fastest courier is SF Express, taking two days, costing 50 yuan.",
+        "W: Okay, I'll choose SF Express.",
+        "M: Please fill in the address and contact information.",
+        "W: Okay, thank you."
+      ],
+      "vocab": [
+        {
+          "term": "快递",
+          "pos": "名词",
+          "meaning": "速递服务",
+          "note": "也称速递",
+          "example": "寄什么快递。"
+        },
+        {
+          "term": "顺丰",
+          "pos": "名词",
+          "meaning": "快递品牌",
+          "note": "也称顺丰速运",
+          "example": "最快的快递是顺丰。"
+        },
+        {
+          "term": "联系方式",
+          "pos": "名词",
+          "meaning": "联系办法",
+          "note": "也称联络方式",
+          "example": "填写联系方式。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以，我们最快的快递是顺丰，需要两天时间，费用是50元。",
+          "structure": "承接句：先写可以，再接最快快递是顺丰、所需时间与费用。",
+          "translation": "Yes, our fastest courier is SF Express, taking two days, costing 50 yuan.",
+          "note": "“费用”即价钱。"
         }
       ]
     }

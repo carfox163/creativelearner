@@ -20,56 +20,93 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the location of the new dormitory?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Far from campus",
+            "Near the campus",
+            "In the city center",
+            "Near the airport"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "The dormitory is located near the campus.",
-          "score": 1
+          "type": "ldialog",
+          "q": "Where is the dormitory located?"
         },
         {
-          "type": "ldialog",
-          "q": "How many roommates has Sarah met?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Four",
+            "Five",
+            "Three",
+            "Two"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "Sarah has met three roommates.",
-          "score": 1
+          "type": "ldialog",
+          "q": "How many roommates has Sarah met?"
         },
         {
-          "type": "ldialog",
-          "q": "What amenities are available in the dormitory?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "A private swimming pool",
+            "A small kitchenette, a shared study area, a fitness center, and a laundry room",
+            "A rooftop garden only",
+            "A personal garage"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "Each room has a small kitchenette, a shared study area, a fitness center, and a laundry room.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What facilities does each room have?"
         },
         {
-          "type": "ldialog",
-          "q": "What is one of Sarah's roommates majoring in?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Computer science",
+            "Psychology",
+            "Medicine",
+            "Japanese language"
           ],
           "ans": 0,
           "explain": "One roommate is majoring in computer science.",
-          "score": 1
+          "type": "ldialog",
+          "q": "What does one roommate major in?"
+        }
+      ],
+      "translation": [
+        "男：嗨，萨拉，听说你下学期搬新宿舍。进展如何？",
+        "女：嗨，戴维，顺利！已签租约、付押金。宿舍在校园附近，很方便。",
+        "男：真的？太棒。室友呢？见过了吗？",
+        "女：见过三个，迎新活动时。人不错、友好。一个计算机专业，一个心理学，第三个是日本留学生。",
+        "男：搭配不错。房间有厨房或自习区之类的设施吗？",
+        "女：有，每间有小厨房，每层共享自习区。楼里还有健身中心和洗衣房。",
+        "男：太好了！本来担心设施。很高兴你满意，搬入需要帮忙说一声。",
+        "女：谢谢戴维，感激！"
+      ],
+      "vocab": [
+        {
+          "term": "dormitory",
+          "pos": "n.",
+          "meaning": "宿舍；寝室",
+          "note": "可数，常缩写 dorm。",
+          "example": "The new dormitory.（新宿舍。）"
+        },
+        {
+          "term": "lease",
+          "pos": "n.",
+          "meaning": "租约；租契",
+          "note": "可数。",
+          "example": "Signed the lease.（签了租约。）"
+        },
+        {
+          "term": "amenity",
+          "pos": "n.",
+          "meaning": "设施；便利条件",
+          "note": "可数，常复数。",
+          "example": "Room amenities.（房间设施。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "One is majoring in computer science, another in psychology, and the third one is an international student from Japan.",
+          "structure": "and 并列三项；major in；from Japan 定语；省略 is。",
+          "translation": "一个计算机专业，一个心理学，第三个是日本留学生。",
+          "note": "dormitory 宿舍；amenity 设施。"
         }
       ]
     }

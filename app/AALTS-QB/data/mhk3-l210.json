@@ -21,56 +21,98 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "王阿姨打算退休后先做什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "先报名学书法",
+            "先找一份新工作",
+            "先去旅游，看看外面的世界",
+            "先在家休息半年"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "王阿姨打算退休后先去旅游，看看外面的世界。",
-          "score": 1
+          "type": "ldialog",
+          "q": "王阿姨退休后有什么打算？"
         },
         {
-          "type": "ldialog",
-          "q": "王阿姨打算怎么去云南？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "自驾游",
+            "坐飞机去",
+            "跟团坐大巴",
+            "坐火车去，可欣赏沿途风景"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "王阿姨打算坐火车去云南，比较慢但可以欣赏沿途的风景。",
-          "score": 1
+          "type": "ldialog",
+          "q": "王阿姨打算怎么去云南？"
         },
         {
-          "type": "ldialog",
-          "q": "王阿姨打算什么时候出发去云南？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "下个月出发",
+            "明年春天出发",
+            "退休当天出发",
+            "本周出发"
           ],
           "ans": 0,
           "explain": "王阿姨打算下个月出发去云南，这样时间比较充裕。",
-          "score": 1
+          "type": "ldialog",
+          "q": "王阿姨打算什么时候出发？"
         },
         {
-          "type": "ldialog",
-          "q": "王阿姨退休后有什么爱好？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "摄影",
+            "下棋",
+            "打太极",
+            "唱歌"
           ],
           "ans": 0,
           "explain": "王阿姨喜欢摄影，打算退休后多拍些照片。",
-          "score": 1
+          "type": "ldialog",
+          "q": "王阿姨有什么爱好？"
+        }
+      ],
+      "translation": [
+        "M: Auntie Wang, any plans after retirement?",
+        "W: I plan to travel first and see the world.",
+        "M: Nice! Where do you want to go?",
+        "W: Yunnan; I hear the scenery there is beautiful.",
+        "M: Yunnan is nice; how do you plan to get there?",
+        "W: I'm considering the train; it's slower but lets me enjoy the scenery along the way.",
+        "M: When will you leave?",
+        "W: Next month, so time is ample.",
+        "M: How will you arrange your time after retirement?",
+        "W: I do tai chi every morning, take a park walk in the afternoon, and read or watch TV at night.",
+        "M: Sounds healthy! Any hobbies?",
+        "W: I like photography and plan to take more photos after retiring.",
+        "M: Your retired life will surely be colorful!"
+      ],
+      "vocab": [
+        {
+          "term": "云南",
+          "pos": "名词",
+          "meaning": "西南旅游省份",
+          "note": "退休出游地",
+          "example": "我想去云南"
+        },
+        {
+          "term": "摄影",
+          "pos": "名词",
+          "meaning": "拍摄照片。",
+          "note": "喜欢摄影。",
+          "example": "我喜欢摄影。"
+        },
+        {
+          "term": "沿途的风景",
+          "pos": "名词",
+          "meaning": "路上所见的景色",
+          "note": "坐火车欣赏",
+          "example": "可以欣赏沿途的风景"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我每天早上打太极，下午去公园散步，晚上看看书或者看电视。",
+          "structure": "安排：晨练太极，午后散步，晚间读书。",
+          "translation": "Tai chi morning, park walk afternoon, read or watch TV at night.",
+          "note": "摄影=photography。"
         }
       ]
     }

@@ -23,10 +23,10 @@
           "type": "match",
           "q": "What time is the rain expected to start today?",
           "options": [
-            "8 AM",
+            "4 PM",
             "12 PM",
             "2 PM",
-            "4 PM"
+            "8 AM"
           ],
           "ans": 2,
           "explain": "根据对话，下午2点开始有可能下雨。",
@@ -37,9 +37,9 @@
           "q": "What is the weather like tomorrow?",
           "options": [
             "Sunny",
-            "Rainy",
+            "Windy",
             "Cloudy",
-            "Windy"
+            "Rainy"
           ],
           "ans": 0,
           "explain": "根据短文，明天预计晴天。",
@@ -49,10 +49,10 @@
           "type": "match",
           "q": "What will the temperature be like?",
           "options": [
-            "Warmer",
+            "Hotter",
             "Cooler",
-            "Stable",
-            "Hotter"
+            "Warmer",
+            "Stable"
           ],
           "ans": 1,
           "explain": "根据对话，温度会显著下降。",
@@ -63,11 +63,11 @@
           "q": "What is the main topic of the conversation?",
           "options": [
             "Hiking plans",
-            "Weather forecast",
+            "Travel arrangements",
             "Clothing choices",
-            "Travel arrangements"
+            "Weather forecast"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话主要讨论天气预报。",
           "score": 1
         },
@@ -75,14 +75,58 @@
           "type": "match",
           "q": "When does the weather forecast suggest it will be sunny?",
           "options": [
-            "All day",
             "Morning only",
             "Afternoon only",
-            "Evening"
+            "Evening",
+            "All day"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据短文，今天上午预计晴天。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，简。你查今天的天气预报了吗？",
+        "女：查了。上午应该晴，但下午可能有雨。",
+        "男：真的吗？我本打算去公园徒步。我们该推迟吗？",
+        "女：也许。预报说下午两点左右可能下雨。我们可以晚点再查。",
+        "男：好，再等等看。明天怎么样？",
+        "女：看起来更晴，不会下雨。",
+        "女：对了，你注意到气温下降了吗？",
+        "男：注意到了，今天凉快多了。我得塞件夹克。",
+        "女：我也是。这里的天气挺难预料的。",
+        "短文：",
+        "今日天气预报预测上午晴好，下午两点前后可能转雨。明天预计更晴朗，无雨。气温将明显下降，建议穿一件夹克。"
+      ],
+      "vocab": [
+        {
+          "term": "forecast",
+          "pos": "n.",
+          "meaning": "预报；预测",
+          "note": "weather forecast 指天气预报",
+          "example": "The forecast says it may rain around 2 PM."
+        },
+        {
+          "term": "unpredictable",
+          "pos": "adj.",
+          "meaning": "难以预料的；多变的",
+          "note": "指无法提前准确预判",
+          "example": "The weather can be quite unpredictable here."
+        },
+        {
+          "term": "postpone",
+          "pos": "v.",
+          "meaning": "推迟；延期",
+          "note": "把计划往后顺延",
+          "example": "Should we postpone the hiking trip?"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Tomorrow is expected to be clearer with no rain.",
+          "structure": "被动语态主系表结构（Tomorrow is expected to be...）；with 介词短语补充说明伴随状况。",
+          "translation": "明天预计更晴朗，无雨。",
+          "note": "be expected to do 意为预计会；clearer 此处指天气更晴朗。"
         }
       ]
     }

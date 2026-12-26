@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "这位女士最喜欢的古典音乐家是谁？",
           "options": [
-            "A. 柴可夫斯基",
             "B. 莫扎特",
             "C. 贝多芬",
-            "D. 德彪西"
+            "D. 德彪西",
+            "A. 柴可夫斯基"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "根据对话内容，女士提到她最喜欢的古典音乐家是贝多芬。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "这位男士最喜欢的音乐类型是什么？",
           "options": [
-            "A. 摇滚乐",
-            "B. 爵士乐",
             "C. 电子音乐",
-            "D. 古典音乐"
+            "D. 古典音乐",
+            "B. 爵士乐",
+            "A. 摇滚乐"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话内容，男士明确表示他喜欢摇滚乐。",
           "score": 1
         },
@@ -49,8 +49,8 @@
           "type": "ldialog",
           "q": "他们两人都提到了哪位音乐家？",
           "options": [
-            "A. 柴可夫斯基",
             "B. 莫扎特",
+            "A. 柴可夫斯基",
             "C. 贝多芬",
             "D. 德彪西"
           ],
@@ -63,13 +63,56 @@
           "q": "他们计划做什么？",
           "options": [
             "A. 去看电影",
-            "B. 去听音乐会",
             "C. 去吃晚餐",
-            "D. 去旅行"
+            "D. 去旅行",
+            "B. 去听音乐会"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话最后，男士和女士提到下次一起去听音乐会。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you like classical music?",
+        "W: Yes, I quite like it. And you?",
+        "M: I like rock music. Who is your favorite classical composer?",
+        "W: Beethoven. His music is powerful.",
+        "M: I like Beethoven too, especially his Symphony No. 5 Fate. Have you heard it?",
+        "W: Yes, that piece is stunning.",
+        "M: Do you like other classical composers?",
+        "W: Tchaikovsky is also good; his Pathétique Symphony is moving.",
+        "M: Really? I like it too. Let's go to a concert together next time!",
+        "W: Sure, I'm looking forward to it!"
+      ],
+      "vocab": [
+        {
+          "term": "古典音乐",
+          "pos": "名词",
+          "meaning": "古典时期音乐",
+          "note": "古典时期音乐",
+          "example": "She likes classical music."
+        },
+        {
+          "term": "贝多芬",
+          "pos": "名词",
+          "meaning": "作曲家",
+          "note": "作曲家",
+          "example": "Beethoven's music is powerful."
+        },
+        {
+          "term": "交响曲",
+          "pos": "名词",
+          "meaning": "管弦乐大作",
+          "note": "管弦乐大作",
+          "example": "The Fate Symphony is stunning."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "柴可夫斯基也不错，他的《悲怆交响曲》很感人。",
+          "structure": "并列复句，先评价作曲家，再说明其作品感人。",
+          "translation": "Tchaikovsky is also good; his Pathétique Symphony is moving.",
+          "note": "「悲怆」指悲怆情感基调。"
         }
       ]
     }

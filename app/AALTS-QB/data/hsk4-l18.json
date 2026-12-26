@@ -24,13 +24,13 @@
           "type": "ldialog",
           "q": "李经理需要看什么？",
           "options": [
-            "A. 最终方案",
+            "D. 客户要求",
             "B. 电子版",
             "C. 项目进展",
-            "D. 客户要求"
+            "A. 最终方案"
           ],
-          "ans": 0,
-          "explain": "李经理提到需要看“方案”，而对话中明确提到是“电子版”方案，所以正确答案是A。",
+          "ans": 3,
+          "explain": "李经理提到需要看“方案”，而对话中明确提到是“电子版”方案，所以正确答案是D。",
           "score": 1
         },
         {
@@ -38,22 +38,22 @@
           "q": "客户有什么新的要求？",
           "options": [
             "A. 减少互动环节",
+            "D. 提高方案预算",
             "B. 增加互动环节",
-            "C. 缩短方案时间",
-            "D. 提高方案预算"
+            "C. 缩短方案时间"
           ],
-          "ans": 1,
-          "explain": "小王提到客户希望“增加一些互动环节”，所以正确答案是B。",
+          "ans": 2,
+          "explain": "小王提到客户希望“增加一些互动环节”，所以正确答案是C。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "团队如何讨论方案？",
           "options": [
-            "A. 一人负责全部",
+            "D. 先发邮件",
             "B. 分组讨论",
             "C. 直接开会",
-            "D. 先发邮件"
+            "A. 一人负责全部"
           ],
           "ans": 1,
           "explain": "小王提到“分成几个小组，分别负责不同的部分”，所以正确答案是B。",
@@ -63,14 +63,60 @@
           "type": "ldialog",
           "q": "李经理是否参加明天的会议？",
           "options": [
-            "A. 不参加",
-            "B. 参加并主持",
+            "D. 不确定",
             "C. 参加但不发言",
-            "D. 不确定"
+            "A. 不参加",
+            "B. 参加并主持"
           ],
-          "ans": 1,
-          "explain": "李经理提到“明天可以开个短会讨论一下，记得我也要参加”，所以正确答案是B。",
+          "ans": 3,
+          "explain": "李经理提到“明天可以开个短会讨论一下，记得我也要参加”，所以正确答案是D。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiao Wang, how's the project going lately?",
+        "W: Hello, Manager Li, progress is fairly good; we're preparing next quarter's proposal.",
+        "M: Is the proposal ready? I need to take a look.",
+        "W: Not finalized yet; I'll send you the electronic version this afternoon.",
+        "M: OK, additionally, does the client have any new requests?",
+        "W: The client hopes we add some interactive segments; I'm still considering how to design them.",
+        "M: Interactive segments are a good idea; they can increase user engagement. How has your team discussion gone?",
+        "W: We've split into several groups, each responsible for a different part; tomorrow we can hold a short meeting to discuss.",
+        "M: Good to meet tomorrow; remember I'll join too.",
+        "W: OK, I'll notify everyone in advance.",
+        "M: Then that's settled; I'll go handle other things first.",
+        "W: OK, goodbye.",
+        "M: Goodbye."
+      ],
+      "vocab": [
+        {
+          "term": "项目",
+          "pos": "名词",
+          "meaning": "有目标的工作任务",
+          "note": "也称工程",
+          "example": "项目进展。"
+        },
+        {
+          "term": "方案",
+          "pos": "名词",
+          "meaning": "工作计划与办法",
+          "note": "也称计划",
+          "example": "下个季度的方案。"
+        },
+        {
+          "term": "定稿",
+          "pos": "动词",
+          "meaning": "确定文稿终稿",
+          "note": "也称定稿",
+          "example": "最终定稿。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你好，李经理，进展还不错，我们正在准备下个季度的方案。",
+          "structure": "汇报句：先问候并说进展不错，后句说明正在准备下季度方案。",
+          "translation": "Hello, Manager Li, progress is fairly good; we're preparing next quarter's proposal.",
+          "note": "“进展”即进度；“方案”即计划。"
         }
       ]
     }

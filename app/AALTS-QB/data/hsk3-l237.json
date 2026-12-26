@@ -24,12 +24,12 @@
           "type": "single",
           "q": "女士知道哪些颜色的桶是用来放可回收物的？",
           "options": [
-            "蓝桶",
             "绿桶",
             "灰桶",
-            "红桶"
+            "红桶",
+            "蓝桶"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话，女士提到'可回收物要放蓝桶'。",
           "score": 1
         },
@@ -50,14 +50,53 @@
           "type": "single",
           "q": "女士是否理解了垃圾分类？",
           "options": [
-            "是的，她理解了",
-            "不，她还没理解",
             "她不确定",
-            "她不想做"
+            "不，她还没理解",
+            "她不想做",
+            "是的，她理解了"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话，女士说'我明白了。以后我会更注意分类的'。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Madam! We're promoting garbage sorting; do you know how to do it?",
+        "W: Well, I know a little. Recyclables go in the blue bin, kitchen waste in the green bin, other waste in the gray bin, and hazardous waste in the red bin.",
+        "M: Very good! Especially batteries and light bulbs are hazardous waste and can't be thrown away casually.",
+        "W: Right, I understand. I'll pay more attention to sorting in the future.",
+        "M: Thank you very much for your support!",
+        "W: You're welcome; protecting the environment is everyone's responsibility."
+      ],
+      "vocab": [
+        {
+          "term": "垃圾分类",
+          "pos": "n.",
+          "meaning": "按类别分开投放垃圾。",
+          "note": "废物分类。",
+          "example": "我们正在宣传垃圾分类。"
+        },
+        {
+          "term": "有害垃圾",
+          "pos": "n.",
+          "meaning": "有毒有害需单独处理的垃圾。",
+          "note": "危险废弃物。",
+          "example": "特别是电池和灯管，它们是有害垃圾。"
+        },
+        {
+          "term": "可回收物",
+          "pos": "n.",
+          "meaning": "可循环再利用的废弃物。",
+          "note": "回收再用。",
+          "example": "可回收物要放蓝桶。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可回收物要放蓝桶，厨余垃圾要放绿桶，其他垃圾放灰桶，有害垃圾放红桶。",
+          "structure": "可回收物、厨余垃圾、其他垃圾、有害垃圾 为并列主语，要放蓝桶、要放绿桶、放灰桶、放红桶 为并列谓语。",
+          "translation": "Recyclables go in the blue bin, kitchen waste in the green bin, other waste in the gray bin, and hazardous waste in the red bin.",
+          "note": "garbage sorting 指垃圾分类；hazardous waste 指有害垃圾。"
         }
       ]
     },
@@ -73,11 +112,11 @@
           "q": "游客在公园里应该做什么？",
           "options": [
             "乱扔垃圾",
-            "保持清洁",
             "捕捉动物",
+            "保持清洁",
             "吐痰"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据倡议，游客应该'将垃圾扔进垃圾桶'，而不是乱扔垃圾。",
           "score": 1
         },
@@ -85,12 +124,12 @@
           "type": "single",
           "q": "公园倡议中提到不要做什么？",
           "options": [
-            "吃零食",
-            "吐痰",
             "散步",
-            "捕捉动物"
+            "捕捉动物",
+            "吐痰",
+            "吃零食"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据倡议，'不要随地吐痰'。",
           "score": 1
         },
@@ -98,10 +137,10 @@
           "type": "single",
           "q": "倡议中提到如何保护动物？",
           "options": [
+            "忽视它们",
             "捕捉它们",
-            "伤害它们",
             "保护它们",
-            "忽视它们"
+            "伤害它们"
           ],
           "ans": 2,
           "explain": "根据倡议，'不要捕捉和伤害公园里的动物'。",
@@ -111,14 +150,48 @@
           "type": "single",
           "q": "倡议的目的是什么？",
           "options": [
-            "让游客乱扔垃圾",
+            "让游客吐痰",
             "保护公园环境",
-            "让游客捕捉动物",
-            "让游客吐痰"
+            "让游客乱扔垃圾",
+            "让游客捕捉动物"
           ],
           "ans": 1,
           "explain": "根据倡议，'保护这片美丽的绿色空间'。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Dear visitors, hello! Welcome to our park. To protect this beautiful green space, we need to work together. First, please don't litter in the park; every visitor should throw garbage into the trash bin. Second, don't spit anywhere; keep the park clean. Third, don't catch or harm the animals in the park; they are part of our ecological environment. Finally, if you see someone damaging the environment, stop it in time. Let's take action together to protect our park, so later generations can also enjoy this beautiful natural scenery. Thank you for your cooperation!"
+      ],
+      "vocab": [
+        {
+          "term": "游客",
+          "pos": "n.",
+          "meaning": "来公园参观的人。",
+          "note": "观光者。",
+          "example": "各位游客，大家好！"
+        },
+        {
+          "term": "生态环境",
+          "pos": "n.",
+          "meaning": "生物与环境组成的整体。",
+          "note": "自然环境。",
+          "example": "它们也是我们生态环境的一部分。"
+        },
+        {
+          "term": "配合",
+          "pos": "n.",
+          "meaning": "各方协作配合。",
+          "note": "协作支持。",
+          "example": "谢谢大家的配合！"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "首先，请勿在公园内乱扔垃圾，每个游客都应该将垃圾扔进垃圾桶。",
+          "structure": "首先 为顺序；请勿在公园内乱扔垃圾 为祈使句；每个游客 为主语，都应该将垃圾扔进垃圾桶 为谓语。",
+          "translation": "First, please don't litter in the park; every visitor should throw garbage into the trash bin.",
+          "note": "ecological 指生态；cooperation 指配合。"
         }
       ]
     }

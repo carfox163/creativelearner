@@ -23,10 +23,10 @@
           "type": "match",
           "q": "这位女士为什么对志愿者活动感兴趣？",
           "options": [
-            "因为她是志愿者负责人",
             "因为她有车并且擅长沟通",
+            "因为她不擅长沟通",
             "因为她想帮忙运送物资",
-            "因为她不擅长沟通"
+            "因为她是志愿者负责人"
           ],
           "ans": 2,
           "explain": "女士在对话中提到她对活动感兴趣，并且明确表示自己可以帮忙运送物资。",
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "这位女士最终报名了什么工作？",
           "options": [
+            "负责通知",
             "宣传工作",
             "运送物资",
-            "负责通知",
             "开车接送"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "男士在对话中明确提到女士可以报名参加运送物资的志愿者。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "志愿者活动是什么时候开始的？",
           "options": [
-            "下周",
-            "下周后",
             "本周",
-            "下下周"
+            "下周后",
+            "下下周",
+            "下周"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "男士在对话开头提到活动是下周开始的。",
           "score": 1
         },
@@ -62,14 +62,53 @@
           "type": "match",
           "q": "男士需要哪些方面的志愿者？",
           "options": [
-            "擅长沟通",
-            "有车",
             "有经验",
-            "有耐心"
+            "有耐心",
+            "有车",
+            "擅长沟通"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "男士在对话中明确提到需要擅长沟通的志愿者。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, we recruit volunteers for next week's community environmental event.",
+        "W: Hello, I'm interested. What kind of volunteers do you need?",
+        "M: We need some drivers to haul supplies, and some good communicators for publicity. Do you drive and communicate well?",
+        "W: I drive, but I'm not good at communication; I can help haul supplies.",
+        "M: Great, you can sign up as a supply-transport volunteer. We'll notify you of the time later.",
+        "W: OK, thanks!"
+      ],
+      "vocab": [
+        {
+          "term": "运送物资",
+          "pos": "动词",
+          "meaning": "运输物品物资。",
+          "note": "运送物资。",
+          "example": "帮忙运送物资。"
+        },
+        {
+          "term": "宣传",
+          "pos": "名词",
+          "meaning": "推广告知。",
+          "note": "负责宣传。",
+          "example": "负责宣传。"
+        },
+        {
+          "term": "沟通",
+          "pos": "名词",
+          "meaning": "交流表达。",
+          "note": "擅长沟通。",
+          "example": "擅长沟通。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我们需要一些有车的人帮忙运送物资，也需要一些擅长沟通的人负责宣传。",
+          "structure": "需求：司机运物资，善沟通做宣传。",
+          "translation": "Drivers haul supplies; communicators handle publicity.",
+          "note": "运送物资=haul supplies。"
         }
       ]
     }

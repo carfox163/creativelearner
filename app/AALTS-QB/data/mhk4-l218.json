@@ -24,12 +24,12 @@
           "type": "match",
           "q": "这位女士报名了什么课程？",
           "options": [
-            "书法",
             "绘画",
-            "舞蹈",
-            "音乐"
+            "书法",
+            "音乐",
+            "舞蹈"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "女士说她想去学书法，所以答案是书法。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "match",
           "q": "女士报的书法班是什么级别？",
           "options": [
-            "高级班",
             "中级班",
             "入门班",
-            "专业班"
+            "专业班",
+            "高级班"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "女士说她刚学，所以报的是入门班。",
           "score": 1
         },
@@ -51,9 +51,9 @@
           "q": "书法班每周几上课？",
           "options": [
             "周三和周六下午",
+            "周五下午",
             "周三上午",
-            "周六上午",
-            "周五下午"
+            "周六上午"
           ],
           "ans": 0,
           "explain": "男士提到入门班每周三和周六下午都有，所以答案是周三和周六下午。",
@@ -63,14 +63,55 @@
           "type": "match",
           "q": "女士报名时做了什么？",
           "options": [
+            "选了上课时间",
             "问了老师课程内容",
             "交了报名费",
-            "填了报名表",
-            "选了上课时间"
+            "填了报名表"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "男士让女士填一下报名表，所以答案是填了报名表。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, which course would you like to sign up for?",
+        "W: Calligraphy; I hear the teachers here are excellent.",
+        "M: The calligraphy class has three levels; which?",
+        "W: I'm new, so the beginner class.",
+        "M: Beginner meets Wednesday and Saturday afternoons; are you free?",
+        "W: Saturday afternoon, so the Saturday class.",
+        "M: OK, fill in this registration form.",
+        "W: OK, thanks."
+      ],
+      "vocab": [
+        {
+          "term": "书法",
+          "pos": "名词",
+          "meaning": "毛笔书法。",
+          "note": "书法。",
+          "example": "学书法。"
+        },
+        {
+          "term": "入门班",
+          "pos": "名词",
+          "meaning": "初级班。",
+          "note": "入门班。",
+          "example": "入门班。"
+        },
+        {
+          "term": "报名表",
+          "pos": "名词",
+          "meaning": "登记表。",
+          "note": "报名表。",
+          "example": "填一下这个报名表。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "入门班每周三和周六下午都有，您有时间吗？",
+          "structure": "说明：班次时间与确认。",
+          "translation": "Beginner meets Wed/Sat afternoons; are you free?",
+          "note": "入门班=beginner class。"
         }
       ]
     }

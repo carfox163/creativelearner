@@ -23,10 +23,10 @@
           "type": "match",
           "q": "以下哪项是儿子搬去北京的原因？",
           "options": [
-            "儿子觉得该独立了",
+            "父母强迫儿子搬家",
             "父母觉得儿子该独立了",
-            "儿子想离家更远",
-            "父母强迫儿子搬家"
+            "儿子觉得该独立了",
+            "儿子想离家更远"
           ],
           "ans": 1,
           "explain": "儿子在对话中提到他下个月要搬去北京工作，并表示父母觉得他该独立了。",
@@ -37,11 +37,11 @@
           "q": "父母希望儿子在搬去北京后做什么？",
           "options": [
             "立刻回家",
+            "不用联系",
             "常回家看看",
-            "少联系",
-            "不用联系"
+            "少联系"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "母亲在对话中明确表示希望儿子搬去北京后常回家看看，家里永远是他温暖的港湾。",
           "score": 1
         },
@@ -51,8 +51,8 @@
           "options": [
             "表示会照顾好自己",
             "表示会立刻回家",
-            "表示会联系父母",
-            "表示会搬回来"
+            "表示会搬回来",
+            "表示会联系父母"
           ],
           "ans": 0,
           "explain": "儿子在对话中回应父母时会照顾好自己，并会常联系家里。",
@@ -63,13 +63,56 @@
           "q": "父母对儿子的离开有何态度？",
           "options": [
             "不高兴",
-            "无所谓",
+            "担心",
             "高兴",
-            "担心"
+            "无所谓"
           ],
           "ans": 2,
           "explain": "父母在对话中明确表示为儿子的离开高兴，并希望他能照顾好自己。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Mom, I'm moving to Beijing for work next month; you and Dad think I should be independent, right?",
+        "W: Of course, son, we're happy for you, but remember to visit often; home will always be your warm harbor.",
+        "M: OK, I will; take care of your health.",
+        "W: We'll look after ourselves; look after yourself out there, and contact home anytime you need.",
+        "M: Got it, Dad, Mom, don't worry!",
+        "M: Dad, I'm moving to Beijing for work next month; you and Mom think I should be independent, right?",
+        "W: Of course, son, we're happy for you, but remember to visit often; home will always be your warm harbor.",
+        "M: OK, I will; take care of your health.",
+        "W: We'll look after ourselves; look after yourself out there, and contact home anytime you need.",
+        "M: Got it, Dad, Mom, don't worry!"
+      ],
+      "vocab": [
+        {
+          "term": "独立",
+          "pos": "形容词",
+          "meaning": "自主独立。",
+          "note": "独立。",
+          "example": "我该独立了。"
+        },
+        {
+          "term": "港湾",
+          "pos": "名词",
+          "meaning": "避风港湾。",
+          "note": "温暖的港湾。",
+          "example": "温暖的港湾。"
+        },
+        {
+          "term": "保重",
+          "pos": "动词",
+          "meaning": "珍重保养。",
+          "note": "保重身体。",
+          "example": "保重身体。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "当然，儿子，我们为你高兴，但你要记得常回家看看，家里永远是你温暖的港湾。",
+          "structure": "安慰：为你高兴，常回家、家是港湾。",
+          "translation": "We're happy for you; visit often, home is your warm harbor.",
+          "note": "港湾=harbor。"
         }
       ]
     }

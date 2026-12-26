@@ -24,12 +24,12 @@
           "type": "single",
           "q": "根据对话，女士今天准备穿什么衣服？",
           "options": [
+            "连衣裙",
             "短袖",
             "长袖",
-            "T恤",
-            "连衣裙"
+            "T恤"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "女士根据天气预报的温度，觉得有点热，所以准备穿长袖衣服。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "single",
           "q": "男士建议女士穿什么衣服？",
           "options": [
-            "短袖",
-            "长袖",
             "T恤",
-            "连衣裙"
+            "连衣裙",
+            "短袖",
+            "长袖"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "男士觉得下午可能会有点凉，建议女士穿长袖衣服。",
           "score": 1
         },
@@ -51,11 +51,11 @@
           "q": "男士今天准备穿什么衣服？",
           "options": [
             "短袖",
-            "长袖",
             "T恤",
+            "长袖",
             "连衣裙"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "男士说他穿T恤，不太热也不太冷。",
           "score": 1
         },
@@ -63,14 +63,53 @@
           "type": "single",
           "q": "女士和男士对天气预报的看法是什么？",
           "options": [
-            "都认为天气预报不准",
-            "都认为天气预报准",
             "女士认为准，男士认为不准",
-            "女士认为不准，男士认为准"
+            "都认为天气预报准",
+            "女士认为不准，男士认为准",
+            "都认为天气预报不准"
           ],
           "ans": 1,
           "explain": "女士说天气预报还是挺准的，他们都参考天气预报。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What clothes do you want to wear today?",
+        "W: The weather forecast says today's high is 28 degrees and the low is 18; it's a bit hot, so I plan to wear short sleeves.",
+        "M: I think long sleeves would suit you better; it might be a little cool in the afternoon.",
+        "W: All right, then I'll wear long sleeves. What about you?",
+        "M: I'll wear a T-shirt, not too hot and not too cold.",
+        "W: Um, I think that's fine. The forecast is quite accurate; we can take it as a reference."
+      ],
+      "vocab": [
+        {
+          "term": "天气预报",
+          "pos": "名词短语",
+          "meaning": "对天气变化的预报",
+          "note": "也称天气预告",
+          "example": "今天天气预报说最高温度是28度。"
+        },
+        {
+          "term": "短袖",
+          "pos": "名词",
+          "meaning": "袖子较短的上衣",
+          "note": "与长袖相对",
+          "example": "有点热，我打算穿短袖。"
+        },
+        {
+          "term": "参考",
+          "pos": "动词",
+          "meaning": "参照、对照作为依据",
+          "note": "常指天气预报",
+          "example": "天气预报还是挺准的，我们可以参考一下。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得你穿长袖更合适，下午可能会有点凉。",
+          "structure": "主从复合句：“我觉得”引出判断，主句说衣着建议，后一分句“可能会有点凉”补充理由。",
+          "translation": "I think long sleeves would suit you better; it might be a little cool in the afternoon.",
+          "note": "“合适”指符合气温与场合；“凉”指天气偏凉。"
         }
       ]
     },
@@ -85,12 +124,12 @@
           "type": "single",
           "q": "根据天气预报，明天会怎么样？",
           "options": [
-            "会下雨",
+            "会刮风",
             "会下雪",
-            "会出太阳",
-            "会刮风"
+            "会下雨",
+            "会出太阳"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "天气预报员说明天会有一个台风，所以会非常风大，而且可能会下雨。",
           "score": 1
         },
@@ -98,10 +137,10 @@
           "type": "single",
           "q": "天气预报建议大家明天做什么？",
           "options": [
-            "出门购物",
+            "去爬山",
             "待在家里",
-            "去游泳",
-            "去爬山"
+            "出门购物",
+            "去游泳"
           ],
           "ans": 1,
           "explain": "天气预报建议大家明天尽量待在家里，不要出门。",
@@ -111,12 +150,12 @@
           "type": "single",
           "q": "小明打电话给妈妈的原因是什么？",
           "options": [
-            "告诉妈妈明天要出门",
             "告诉妈妈天气预报",
-            "告诉妈妈明天要看电影",
-            "告诉妈妈明天要购物"
+            "告诉妈妈明天要购物",
+            "告诉妈妈明天要出门",
+            "告诉妈妈明天要看电影"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "小明听了天气预报，赶紧打电话给妈妈，告诉她明天不要出门。",
           "score": 1
         },
@@ -124,12 +163,12 @@
           "type": "single",
           "q": "小明妈妈同意小明的看法吗？",
           "options": [
-            "同意",
             "不同意",
+            "同意",
             "不确定",
             "不知道"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "小明妈妈也同意他的看法，说明天确实不适合出门。",
           "score": 1
         },
@@ -137,14 +176,48 @@
           "type": "single",
           "q": "小明和妈妈决定明天做什么？",
           "options": [
-            "出门购物",
             "待在家里",
+            "出门购物",
             "去游泳",
             "去爬山"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "他们决定明天在家看电影，享受一个安静的晚上。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Xiao Ming is watching the weather forecast this evening. The forecaster says a typhoon will hit our area tomorrow, so tomorrow it will be very windy and may also rain. Everyone is advised to stay at home tomorrow and avoid going out. If it is necessary to go out, be sure to take an umbrella and watch out for safety. After hearing the forecast, Xiao Ming quickly called his mother to tell her not to go out tomorrow and to close the windows at home. Xiao Ming's mother agreed with him, saying tomorrow really is not suitable for going out. They decided to watch a movie at home and enjoy a quiet evening."
+      ],
+      "vocab": [
+        {
+          "term": "台风",
+          "pos": "名词",
+          "meaning": "强烈的热带气旋",
+          "note": "大风天气灾害",
+          "example": "明天我们这里会有一个台风。"
+        },
+        {
+          "term": "安全",
+          "pos": "名词",
+          "meaning": "没有危险、平安",
+          "note": "常与注意搭配",
+          "example": "一定要带伞，并且注意安全。"
+        },
+        {
+          "term": "适合",
+          "pos": "动词",
+          "meaning": "符合实际、适宜",
+          "note": "常指出门、天气",
+          "example": "明天确实不适合出门。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "如果有必要出门，一定要带伞，并且注意安全。",
+          "structure": "假设复句：“如果”引出必要出门的条件，后一分句“一定要……并且……”并列两项提醒。",
+          "translation": "If it is necessary to go out, be sure to take an umbrella and watch out for safety.",
+          "note": "“必要”指需要、应当；“注意安全”为提醒平安的常用语。"
         }
       ]
     }

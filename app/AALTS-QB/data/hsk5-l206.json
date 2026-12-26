@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "李明最近在研究什么？",
           "options": [
-            "A. 中国书法和绘画",
-            "B. 中国音乐和舞蹈",
             "C. 中国历史和地理",
-            "D. 中国文学和诗歌"
+            "D. 中国文学和诗歌",
+            "A. 中国书法和绘画",
+            "B. 中国音乐和舞蹈"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话内容，李明提到他对中国的书法和绘画特别感兴趣。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "王教授建议李明做什么？",
           "options": [
-            "A. 多去博物馆看看",
             "B. 参加书法班",
+            "D. 观看书法展览",
             "C. 阅读书法书籍",
-            "D. 观看书法展览"
+            "A. 多去博物馆看看"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "王教授建议李明多去博物馆看看和参加书法班。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "王教授下周的讲座主题是什么？",
           "options": [
-            "A. 中国书法文化",
             "B. 中国茶文化",
-            "C. 中国绘画文化",
-            "D. 中国音乐文化"
+            "A. 中国书法文化",
+            "D. 中国音乐文化",
+            "C. 中国绘画文化"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "王教授提到她将在周三晚上做一个关于中国茶文化的讲座。",
           "score": 1
         },
@@ -62,14 +62,56 @@
           "type": "ldialog",
           "q": "李明会去听王教授的讲座吗？",
           "options": [
-            "A. 不会去",
+            "D. 还没决定",
             "B. 可能会去",
             "C. 一定去",
-            "D. 还没决定"
+            "A. 不会去"
           ],
           "ans": 2,
           "explain": "李明说太好了，他一定去听王教授的讲座。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Professor Wang! Long time no see, how have you been?",
+        "W: Hello, Li Ming! I'm fine, thanks for asking. And you? I heard you've been studying traditional Chinese culture lately?",
+        "M: Yes, I'm especially interested in Chinese calligraphy and painting. Any suggestions?",
+        "W: I suggest visiting museums more; they hold many precious relics. Also, you can take some calligraphy classes to improve your skill.",
+        "M: Good idea! I'll try. By the way, do you have a lecture next week?",
+        "W: Yes, I'll give a lecture on Chinese tea culture at the university hall Wednesday evening; you're welcome to come.",
+        "M: Great, I'll definitely go!",
+        "W: All right, looking forward to meeting! Goodbye!",
+        "M: Goodbye!"
+      ],
+      "vocab": [
+        {
+          "term": "传统文化",
+          "pos": "名词",
+          "meaning": "传统传承文化",
+          "note": "传统传承文化",
+          "example": "He studies traditional Chinese culture."
+        },
+        {
+          "term": "文物",
+          "pos": "名词",
+          "meaning": "历史遗存器物",
+          "note": "历史遗存器物",
+          "example": "Museums hold many precious relics."
+        },
+        {
+          "term": "讲座",
+          "pos": "名词",
+          "meaning": "专题讲授",
+          "note": "专题讲授",
+          "example": "The tea culture lecture is Wednesday evening."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我建议你多去博物馆看看，那里有很多珍贵的文物。",
+          "structure": "建议+承接复句，先建议参观博物馆，再说明其中珍贵文物。",
+          "translation": "I suggest visiting museums more; they hold many precious relics.",
+          "note": "「文物」指历史遗存。"
         }
       ]
     }

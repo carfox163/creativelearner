@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "这位男士对租的房子有什么要求？",
           "options": [
-            "面积要60平米左右，位置在市中心附近，价格不要太贵",
-            "面积要80平米以上，位置在郊区，价格越便宜越好",
+            "面积要小，位置在市中心，价格不要太贵",
             "面积不限，位置在市中心，价格越高越好",
-            "面积要小，位置在市中心，价格不要太贵"
+            "面积要80平米以上，位置在郊区，价格越便宜越好",
+            "面积要60平米左右，位置在市中心附近，价格不要太贵"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "男士明确表示希望面积在60平米左右，位置在市中心附近，价格不要太贵。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "这套公寓有什么特点？",
           "options": [
-            "两室一厅，带独立卫浴和厨房，装修比较新",
-            "一室一厅，带独立卫浴和厨房，装修比较旧",
             "三室两厅，带独立卫浴和厨房，装修比较新",
-            "两室一厅，不带独立卫浴和厨房，装修比较旧"
+            "两室一厅，不带独立卫浴和厨房，装修比较旧",
+            "两室一厅，带独立卫浴和厨房，装修比较新",
+            "一室一厅，带独立卫浴和厨房，装修比较旧"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "女士介绍这套公寓有两室一厅，带独立卫浴和厨房，装修比较新。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "男士什么时候来看房？",
           "options": [
-            "今天下午",
             "明天下午",
             "后天下午",
+            "今天下午",
             "没有确定时间"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "男士表示明天下午可以来看房。",
           "score": 1
         },
@@ -63,14 +63,59 @@
           "type": "ldialog",
           "q": "这套公寓的价格是多少？",
           "options": [
-            "每月2000元",
-            "每月3000元",
             "每月4000元",
-            "每月5000元"
+            "每月2000元",
+            "每月5000元",
+            "每月3000元"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "女士说明这套公寓的价格是每月3000元。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, do you have any flats for rent?",
+        "W: Yes, what are your requirements? Area, location, price, etc.",
+        "M: Around 60 sqm, preferably downtown, not too expensive.",
+        "W: Single or with family?",
+        "M: I live alone, so I need a flat with private bathroom and kitchen.",
+        "W: Let me check. We have an 80 sqm flat downtown, 3,000 yuan a month, fitting your needs.",
+        "M: Sounds good; tell me more?",
+        "W: Sure, two bedrooms, a living room, private bathroom and kitchen, fairly new decor, convenient transport, full amenities nearby.",
+        "M: Great, when can I see it?",
+        "W: Tomorrow afternoon; I'll arrange it.",
+        "M: OK, thanks!",
+        "W: You're welcome, looking forward to it."
+      ],
+      "vocab": [
+        {
+          "term": "房源",
+          "pos": "名词",
+          "meaning": "出租房源。",
+          "note": "房源。",
+          "example": "招租的房源。"
+        },
+        {
+          "term": "卫浴",
+          "pos": "名词",
+          "meaning": "卫生间浴室。",
+          "note": "独立卫浴。",
+          "example": "独立卫浴。"
+        },
+        {
+          "term": "设施齐全",
+          "pos": "短语",
+          "meaning": "配套完备。",
+          "note": "设施齐全。",
+          "example": "周边设施齐全。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "当然可以，这套公寓有两室一厅，带独立卫浴和厨房，装修比较新，交通便利，周边设施齐全。",
+          "structure": "介绍：房型、厨卫、装修、交通配套。",
+          "translation": "Two bedrooms, living room, private bath/kitchen, new decor, convenient transport.",
+          "note": "房源=housing。"
         }
       ]
     }

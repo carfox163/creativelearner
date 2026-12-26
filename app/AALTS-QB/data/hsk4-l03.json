@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "他们周末有什么计划？",
           "options": [
-            "A. 去爬山",
-            "B. 去看电影",
+            "D. 去公园散步",
             "C. 去图书馆",
-            "D. 去公园散步"
+            "B. 去看电影",
+            "A. 去爬山"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话中提到 M 想去爬山，W 想去公园散步，所以他们周末有去爬山和去公园散步的计划。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "为什么 M 考虑不去爬山？",
           "options": [
-            "A. 天气预报可能下雨",
-            "B. 他不喜欢爬山",
             "C. 他要去图书馆",
-            "D. 他想去公园"
+            "D. 他想去公园",
+            "A. 天气预报可能下雨",
+            "B. 他不喜欢爬山"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话中 M 提到天气预报说可能下雨，所以考虑不去爬山。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "W 通常周末喜欢做什么？",
           "options": [
-            "A. 去爬山",
             "B. 去看电影或咖啡馆",
-            "C. 去健身房",
-            "D. 去图书馆"
+            "A. 去爬山",
+            "D. 去图书馆",
+            "C. 去健身房"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中 W 提到她周末喜欢看电影或者去咖啡馆放松。",
           "score": 1
         },
@@ -70,6 +70,48 @@
           "ans": 2,
           "explain": "对话中 M 和 W 决定下次一起去健身房。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you have any plans this weekend?",
+        "W: I plan to read a new book at the library. And you?",
+        "M: I want to go hiking, but the forecast says it may rain. What should we do?",
+        "W: We can bring an umbrella, or go for a walk in the nearby park.",
+        "M: Good idea. The park is nice too. What do you usually like to do on weekends?",
+        "W: I like watching movies or going to a café to relax.",
+        "M: Me too, but lately I want to exercise more. Can we go to the gym together next time?",
+        "W: Of course. I'd be glad to go together.",
+        "M: Great, then see you then!"
+      ],
+      "vocab": [
+        {
+          "term": "计划",
+          "pos": "名词",
+          "meaning": "打算做的安排",
+          "note": "也称打算",
+          "example": "有什么计划吗？"
+        },
+        {
+          "term": "爬山",
+          "pos": "动词",
+          "meaning": "攀登山岭",
+          "note": "也称登山",
+          "example": "想去爬山。"
+        },
+        {
+          "term": "放松",
+          "pos": "动词",
+          "meaning": "解除紧张、舒缓",
+          "note": "也称舒缓",
+          "example": "去咖啡馆放松一下。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我打算去图书馆看一本新书，你呢？",
+          "structure": "问答句：先说自己打算去图书馆看新书，后句“你呢”反问对方。",
+          "translation": "I plan to read a new book at the library. And you?",
+          "note": "“打算”即计划；“你呢”即反问对方。"
         }
       ]
     }

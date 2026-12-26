@@ -26,12 +26,12 @@
           "type": "match",
           "q": "这段对话主要讨论的是什么？",
           "options": [
-            "洗澡时间过长",
-            "节约用水的方法",
             "浪费水的现象",
-            "环保的重要性"
+            "洗澡时间过长",
+            "环保的重要性",
+            "节约用水的方法"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "对话主要讨论了节约用水的方法，比如用淘米水浇花。",
           "score": 1
         },
@@ -39,12 +39,12 @@
           "type": "match",
           "q": "洗手时不关水龙头是一个什么问题？",
           "options": [
+            "保护环境",
             "节约水资源",
             "浪费水资源",
-            "保护环境",
             "节约时间"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "对话中提到洗手时不关水龙头是一个浪费水资源的问题。",
           "score": 1
         },
@@ -52,12 +52,12 @@
           "type": "match",
           "q": "淘米水可以用来做什么？",
           "options": [
-            "洗衣服",
             "浇花",
-            "做饭",
-            "洗碗"
+            "洗衣服",
+            "洗碗",
+            "做饭"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到淘米水可以用来浇花。",
           "score": 1
         },
@@ -65,14 +65,52 @@
           "type": "match",
           "q": "节约用水有什么好处？",
           "options": [
-            "保护环境",
-            "节约时间",
             "浪费水资源",
-            "提高生活成本"
+            "提高生活成本",
+            "节约时间",
+            "保护环境"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "对话中提到节约用水是为了环保和未来的生活。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Do you know how much water we waste every day?",
+        "W: Well, I think many people shower too long, wasting a lot of water.",
+        "M: Right, and many leave the tap running when washing hands, which is also a big problem.",
+        "W: Yes, we should build the habit of saving water, such as using rice-wash water to water flowers, which conserves water resources.",
+        "M: True, saving water is not only for the environment but also for our own future life."
+      ],
+      "vocab": [
+        {
+          "term": "节约用水",
+          "pos": "动词短语",
+          "meaning": "节约用水",
+          "note": "节约用水",
+          "example": "We should build the habit of saving water."
+        },
+        {
+          "term": "水龙头",
+          "pos": "名词",
+          "meaning": "出水龙头",
+          "note": "出水龙头",
+          "example": "Don't leave the tap running when washing hands."
+        },
+        {
+          "term": "水资源",
+          "pos": "名词",
+          "meaning": "可用水资源",
+          "note": "可用水资源",
+          "example": "Rice-wash water can conserve water resources."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没错，节约用水不仅是为了环保，也是为了我们自己未来的生活。",
+          "structure": "递进复句，「不仅…也…」由保护环境递进至保障自身未来生活。",
+          "translation": "Saving water is not only for the environment but also for our own future life.",
+          "note": "「环保」即环境保护。"
         }
       ]
     }

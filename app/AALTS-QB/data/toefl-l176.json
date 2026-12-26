@@ -21,26 +21,25 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the main topic of the conversation?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Booking a conference trip",
+            "Negotiating a library fine",
+            "Comparing two job offers, archivist and curator positions",
+            "Applying for a history degree"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "对话的主要话题是Grace在两个工作机会之间的比较。",
-          "score": 1
+          "type": "ldialog",
+          "q": "What is Grace comparing?"
         },
         {
           "type": "ldialog",
           "q": "How much does the curator position at the private museum pay?",
           "options": [
-            "A",
             "$55,000",
-            "B",
-            "$58,000"
+            "$58,000",
+            "$52,000",
+            "$62,000"
           ],
           "ans": 1,
           "explain": "对话中提到私人博物馆提供的策展职位薪水是$58,000。",
@@ -50,10 +49,10 @@
           "type": "ldialog",
           "q": "What does the National Archive offer that the private museum does not?",
           "options": [
-            "A",
             "Higher salary",
-            "B",
-            "Health insurance"
+            "Health insurance",
+            "Free meals on duty",
+            "Longer annual leave"
           ],
           "ans": 1,
           "explain": "对话中提到国家档案馆提供的是优秀的医疗保险，而私人博物馆没有提到。",
@@ -63,14 +62,59 @@
           "type": "ldialog",
           "q": "Why does Grace decide to choose the curator position?",
           "options": [
-            "A",
+            "The work-life balance is better",
             "The salary is higher",
-            "B",
-            "The work-life balance is better"
+            "Nearer to her home",
+            "More paid holidays"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "Grace选择策展职位是因为薪水更高且有机会出差。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：格蕾丝，欢迎来到国家档案馆。我是人事经理亚历克斯。你同时申请了档案员和策展人两个岗位。",
+        "女：亚历克斯你好，两个岗位我都很感兴趣。档案员的工作更偏文档实操，策展人岗位则在展览上有更多创作自由。",
+        "男：很好。两个岗位都要求扎实的历史背景。你收到其他offer了吗？",
+        "女：收到了。国家档案馆档案员岗位年薪 5.5 万美元，芝加哥市中心一家私人博物馆的策展人岗位开出 5.8 万美元。",
+        "男：5.8 万？差距不小。福利和工作生活平衡呢？",
+        "女：国家档案馆医保很好、时间灵活，但私人博物馆出差和参加会议的机会更多，还提到三年后有一次学术休假。",
+        "男：这选择不容易。这边档案员更稳定，策展人工作更有活力。你看过档案馆的设施了吗？",
+        "女：看过了，存放条件一流，团队也很支持。但策展人岗位有机会接触不同文化的文物。",
+        "男：我明白，你最终决定是什么？",
+        "女：我想选策展人岗位。更高的薪资和出差机会很有吸引力。",
+        "男：好，我们会通知其他候选人。",
+        "女：谢谢你，亚历克斯，感谢抽出时间。"
+      ],
+      "vocab": [
+        {
+          "term": "archivist",
+          "pos": "n.",
+          "meaning": "档案员；档案管理员",
+          "note": "整理保管档案资料",
+          "example": "The archivist role is more hands-on."
+        },
+        {
+          "term": "curator",
+          "pos": "n.",
+          "meaning": "策展人；馆长",
+          "note": "负责展览策划",
+          "example": "The curator position offers creative freedom."
+        },
+        {
+          "term": "sabbatical",
+          "pos": "n.",
+          "meaning": "学术休假；公休",
+          "note": "工作满一定年限的带薪休假",
+          "example": "They mentioned a sabbatical after three years."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The archivist role seems more hands-on with the documents, while the curator position offers more creative freedom in exhibitions.",
+          "structure": "while 连接并列对比分句；前分句主语 role，后分句主语 position，hands-on 与 creative freedom 并列对照。",
+          "translation": "档案员的工作更偏文档实操，策展人岗位则在展览上有更多创作自由。",
+          "note": "while 表对比；hands-on 指亲自动手实操。"
         }
       ]
     }

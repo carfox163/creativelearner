@@ -26,11 +26,11 @@
           "q": "How often does Sarah try to read?",
           "options": [
             "Once a week",
-            "At least one hour every day",
             "Every two days",
-            "Only when she has free time"
+            "Only when she has free time",
+            "At least one hour every day"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "Sarah says she tries to read at least one hour every day.",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "ldialog",
           "q": "What kind of books does Sarah enjoy the most?",
           "options": [
-            "Mystery novels",
-            "Fantasy and science fiction",
             "Biographies",
-            "Historical fiction"
+            "Mystery novels",
+            "Historical fiction",
+            "Fantasy and science fiction"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "Sarah mentions that she loves fantasy and science fiction.",
           "score": 1
         },
@@ -51,10 +51,10 @@
           "type": "ldialog",
           "q": "Does Sarah prefer physical books or e-books?",
           "options": [
-            "E-books",
-            "Physical books",
             "Both equally",
-            "Neither"
+            "Physical books",
+            "Neither",
+            "E-books"
           ],
           "ans": 1,
           "explain": "Sarah says she likes physical books better because of the feel of the paper and the smell of the ink.",
@@ -65,13 +65,58 @@
           "q": "Has Sarah ever joined a book club?",
           "options": [
             "Yes, she belongs to a local book club",
+            "She has never heard of book clubs",
             "No, she prefers to read alone",
-            "She has tried but found it boring",
-            "She has never heard of book clubs"
+            "She has tried but found it boring"
           ],
           "ans": 0,
           "explain": "Sarah confirms that she has joined a local book club.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：嗨，Sarah。看你在看书，讲的是什么？",
+        "W：一本小说，讲一个在小镇长大的女孩，她热爱读书，梦想成为作家。",
+        "M：有意思。你多久读一次？",
+        "W：尽量每天至少读一小时，哪怕只是几页。阅读帮我放松，也学到新东西。",
+        "M：你更喜欢实体书还是电子书？",
+        "W：更喜欢实体书，我喜欢纸的触感和墨水味；但电子书出门旅行方便。",
+        "M：你最喜欢哪类书？",
+        "W：奇幻和科幻，它们带我去不同世界，让我想象无限可能。",
+        "M：你有这么好的阅读习惯真不错。参加过读书俱乐部吗？",
+        "W：参加过，我加入本地一个俱乐部，大家讨论书、分享推荐，是认识同样爱读书的人的好方式。",
+        "M：听起来很棒，也许我也该办一个。",
+        "W：该办！既能提升阅读能力，又能交新朋友。"
+      ],
+      "vocab": [
+        {
+          "term": "fantasy",
+          "pos": "n.",
+          "meaning": "奇幻作品；幻想",
+          "note": "不可数/可数。",
+          "example": "Fantasy and science fiction.（奇幻和科幻。）"
+        },
+        {
+          "term": "endless",
+          "pos": "adj.",
+          "meaning": "无限的；无尽的",
+          "note": "名词 end。",
+          "example": "Endless possibilities.（无限可能。）"
+        },
+        {
+          "term": "physical",
+          "pos": "adj.",
+          "meaning": "实体的；有形的",
+          "note": "反义 digital/electronic。",
+          "example": "Physical books.（实体书。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I like physical books better because I enjoy the feel of the paper and the smell of the ink.",
+          "structure": "主干 I like physical books；because 原因状语从句；and 并列 feel 与 smell。",
+          "translation": "我更喜欢实体书，因为喜欢纸的触感和墨水味。",
+          "note": "fantasy 奇幻；physical 实体。"
         }
       ]
     }

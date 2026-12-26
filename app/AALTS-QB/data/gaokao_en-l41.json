@@ -23,12 +23,12 @@
           "type": "single",
           "q": "What does Sarah want to buy at the mall?",
           "options": [
+            "A smartphone",
             "A laptop",
             "A new car",
-            "A pair of jeans",
-            "A smartphone"
+            "A pair of jeans"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "Sarah mentions she wants to buy a new laptop for her studies.",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "single",
           "q": "What does the man suggest they check before going to the mall?",
           "options": [
-            "The weather forecast",
             "The sales flyer",
+            "The store hours",
             "The mall map",
-            "The store hours"
+            "The weather forecast"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The man suggests checking the sales flyer for discounts.",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "single",
           "q": "How much is the laptop on sale?",
           "options": [
-            "$799",
             "$999",
             "$799 off",
+            "$799",
             "$200 discount"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "The laptop is originally $999 but on sale for $799.",
           "score": 1
         },
@@ -62,14 +62,61 @@
           "type": "single",
           "q": "Where can they try out the laptop?",
           "options": [
+            "In the customer service office",
             "In the store window",
             "Next to the counter",
-            "In the customer service office",
             "In the food court"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "There is a small area next to the counter for testing the laptop.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，萨拉！准备好去购物了吗？",
+        "女：准备好了。我一直想买台新笔记本电脑学习用。你觉得商场里选择多吗？",
+        "男：当然，那里有好几家店，包括百思买和苹果店。除了笔记本你还打算买什么？",
+        "女：或许买双新鞋和几本书。那里价格通常公道。",
+        "男：没错。你看过促销传单了吗？这周末可能有折扣。",
+        "女：还没。我们去看看吧。",
+        "女：哦，看这台笔记本！打八折。",
+        "男：真的？太好了！现在多少钱？",
+        "女：原价 999 美元，打折后 799 美元。",
+        "男：太好了，就买这台。",
+        "女：好，你觉得有没有空位让我们试机？",
+        "男：有，柜台旁边有一小块区域可以测试。",
+        "女：好！你试机的时候我也去看看鞋区。",
+        "男：就这么定了。"
+      ],
+      "vocab": [
+        {
+          "term": "laptop",
+          "pos": "n.",
+          "meaning": "笔记本电脑",
+          "note": "可数，也作 notebook computer。",
+          "example": "Buy a new laptop for my studies.（买台学习用的新笔记本。）"
+        },
+        {
+          "term": "selection",
+          "pos": "n.",
+          "meaning": "选择；可供挑选的商品",
+          "note": "可数，a good selection。",
+          "example": "A good selection of stores.（丰富的店铺选择。）"
+        },
+        {
+          "term": "discount",
+          "pos": "n.",
+          "meaning": "折扣；优惠",
+          "note": "可数，on sale / 20% off。",
+          "example": "It's on sale for 20% off.（打八折出售。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "There are several stores there, including Best Buy and Apple.",
+          "structure": "There be 存在句；including 介词短语举例；several 修饰 stores。",
+          "translation": "那里有好几家店，包括百思买和苹果店。",
+          "note": "selection 选择；discount 折扣。"
         }
       ]
     }

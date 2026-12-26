@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "What is the expected weather in the morning?",
           "options": [
-            "Sunny",
             "Rainy",
-            "Cloudy",
-            "Windy"
+            "Sunny",
+            "Windy",
+            "Cloudy"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "根据原文，早上天气预报是晴天。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "What is the possibility of rain?",
           "options": [
+            "All day",
             "Morning",
-            "Afternoon",
             "Evening",
-            "All day"
+            "Afternoon"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据原文，下午有可能下雨。",
           "score": 1
         },
@@ -49,10 +49,10 @@
           "type": "ldialog",
           "q": "What is the suggested clothing for the trip?",
           "options": [
-            "T-shirt and shorts",
+            "Sweater and hat",
             "Jeans and a light jacket",
             "Dress and scarf",
-            "Sweater and hat"
+            "T-shirt and shorts"
           ],
           "ans": 1,
           "explain": "根据原文，建议穿牛仔裤和轻便夹克。",
@@ -62,14 +62,57 @@
           "type": "ldialog",
           "q": "What time does the bus leave?",
           "options": [
-            "7 AM",
-            "8 AM",
             "9 AM",
-            "10 AM"
+            "8 AM",
+            "10 AM",
+            "7 AM"
           ],
           "ans": 1,
           "explain": "根据原文，巴士早上8点出发。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，萨拉，明天实地考察准备好了吗？",
+        "女：嗨马克，准备好了。查天气预报了吗？",
+        "男：查了，上午晴，下午可能有雨。",
+        "女：但愿别下，我们要去植物园。",
+        "男：带把伞以防万一。公交几点发？",
+        "女：上午 8 点整发，早点走避开堵车。",
+        "男：好，要穿特定服装吗？",
+        "女：牛仔裤加薄外套就行，下午可能有点凉。",
+        "男：好，按这个准备。明天见！",
+        "女：见！"
+      ],
+      "vocab": [
+        {
+          "term": "field trip",
+          "pos": "n.",
+          "meaning": "实地考察；户外教学",
+          "note": "固定搭配。",
+          "example": "The field trip.（实地考察。）"
+        },
+        {
+          "term": "chilly",
+          "pos": "adj.",
+          "meaning": "凉的；微冷的",
+          "note": "近义词 cool。",
+          "example": "A bit chilly.（有点凉。）"
+        },
+        {
+          "term": "sharp",
+          "pos": "adv.",
+          "meaning": "整点；准时地",
+          "note": "形容词 sharp。",
+          "example": "At 8 AM sharp.（8 点整。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "It leaves at 8 AM sharp. We should leave early to avoid traffic.",
+          "structure": "两句；at 时间；should do；to avoid 目的。",
+          "translation": "上午 8 点整发，早点走避开堵车。",
+          "note": "field trip 实地考察；chilly 凉的。"
         }
       ]
     }

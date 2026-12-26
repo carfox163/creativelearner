@@ -23,7 +23,7 @@
           "type": "short",
           "q": "这位新生想选哪两门课？",
           "options": [],
-          "ans": "0",
+          "ans": "计算机科学和人工智能。",
           "explain": "得分点1：正确识别新生想选的科目；得分点2：用中文回答。",
           "score": 0
         },
@@ -31,7 +31,7 @@
           "type": "short",
           "q": "为什么新生觉得人工智能这门课很难？",
           "options": [],
-          "ans": "1",
+          "ans": "因为人工智能这门课本身难度较大，需要一定的编程基础；如果缺乏编程基础，学起来就会觉得吃力，所以新生在选课前担心这门课太难。",
           "explain": "得分点1：理解新生认为人工智能难的原因；得分点2：用中文回答。",
           "score": 0
         },
@@ -39,9 +39,48 @@
           "type": "short",
           "q": "老师给新生什么建议？",
           "options": [],
-          "ans": "2",
+          "ans": "先选计算机科学的基础课，为人工智能课打基础。",
           "explain": "得分点1：准确复述老师建议的选课顺序；得分点2：用中文回答。",
           "score": 0
+        }
+      ],
+      "translation": [
+        "M: Hello, are you a new student?",
+        "W: Yes, I'm this year's freshman. I'd like to ask about course selection.",
+        "M: Of course. Which majors' courses do you plan to take?",
+        "W: I plan to take computer science and AI, but I heard the AI course is difficult; any advice?",
+        "M: Well, AI is indeed hard, but it is easier if you have a programming base. You can first take the basic computer science course to lay a foundation for the AI course.",
+        "W: All right, thanks for the advice!"
+      ],
+      "vocab": [
+        {
+          "term": "选课",
+          "pos": "名词",
+          "meaning": "课程选修",
+          "note": "课程选修",
+          "example": "She asks about course selection."
+        },
+        {
+          "term": "人工智能",
+          "pos": "名词",
+          "meaning": "使机器模拟人类智能的技术，简称 AI",
+          "note": "AI",
+          "example": "She plans to take AI."
+        },
+        {
+          "term": "编程基础",
+          "pos": "名词",
+          "meaning": "编程功底",
+          "note": "编程功底",
+          "example": "A programming base helps."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "嗯，人工智能确实有难度，但是如果你有编程基础，会更容易一些。你可以先选计算机科学的基础课，为人工智能课打基础。",
+          "structure": "转折+建议复句，「但是」转折有难度与有基础更容易，后建议先修基础课打基础。",
+          "translation": "Well, AI is indeed hard, but it is easier if you have a programming base. You can first take the basic computer science course to lay a foundation for the AI course.",
+          "note": "「打基础」即奠定基础。"
         }
       ]
     }

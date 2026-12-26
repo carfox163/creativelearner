@@ -25,12 +25,12 @@
           "type": "match",
           "q": "谁买了苹果？",
           "options": [
-            "小明",
+            "小丽",
             "小红",
-            "小刚",
-            "小丽"
+            "小明",
+            "小刚"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话，小明买了苹果。",
           "score": 1
         },
@@ -38,10 +38,10 @@
           "type": "match",
           "q": "小红买了什么水果？",
           "options": [
-            "苹果",
-            "香蕉",
             "橙子",
-            "葡萄"
+            "香蕉",
+            "葡萄",
+            "苹果"
           ],
           "ans": 1,
           "explain": "根据对话，小红买了香蕉。",
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "他们讨论了什么？",
           "options": [
-            "学习计划",
             "健康饮食",
+            "学习计划",
             "旅游安排",
             "工作问题"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话，他们讨论了健康饮食。",
           "score": 1
         },
@@ -66,12 +66,53 @@
           "options": [
             "酸奶",
             "牛奶",
-            "果汁",
-            "汽水"
+            "汽水",
+            "果汁"
           ],
           "ans": 1,
           "explain": "根据对话，小红最后买了牛奶。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Are you buying this apple? It looks fresh.",
+        "W: I think it's a little expensive; how about bananas, which are good for health too.",
+        "M: Bananas do replenish energy fast, but I think apples are healthier.",
+        "W: Okay then, buy an apple.",
+        "M: Did you buy milk today?",
+        "W: Not yet; I plan to buy yogurt, the low-fat kind.",
+        "M: Yogurt is also good, but milk has higher calcium content.",
+        "W: Okay, let's buy milk; we happen to be out of milk at home."
+      ],
+      "vocab": [
+        {
+          "term": "酸奶",
+          "pos": "名词",
+          "meaning": "发酵乳制品",
+          "note": "也称酸乳",
+          "example": "买酸奶。"
+        },
+        {
+          "term": "低脂",
+          "pos": "形容词",
+          "meaning": "低脂肪",
+          "note": "也称脱脂",
+          "example": "低脂的。"
+        },
+        {
+          "term": "钙含量",
+          "pos": "名词",
+          "meaning": "含钙量",
+          "note": "也称钙质含量",
+          "example": "钙含量高。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "酸奶也不错，但是牛奶的钙含量高。",
+          "structure": "转折句：先写酸奶不错，用但是转折说明牛奶钙含量高。",
+          "translation": "Yogurt is also good, but milk has higher calcium content.",
+          "note": "“含量”即所含分量。"
         }
       ]
     }

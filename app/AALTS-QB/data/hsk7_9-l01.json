@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "根据对话，地铁最大的优点是什么？",
           "options": [
-            "A",
+            "直达",
             "准点",
-            "B",
-            "直达"
+            "速度最快",
+            "票价最低"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到地铁准点，不会像公交那样经常堵车。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "为什么说话者更喜欢公交？",
           "options": [
-            "A",
+            "可以看看窗外",
             "可以锻炼身体",
-            "B",
-            "可以看看窗外"
+            "车上人更少",
+            "可以躺着休息"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到公交可以看看窗外，听听音乐。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "共享单车适合什么情况使用？",
           "options": [
-            "A",
+            "长途旅行",
             "短距离出行",
-            "B",
-            "长途旅行"
+            "天气不好时",
+            "夜间长途"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "对话中提到共享单车在短距离出行时很方便。",
           "score": 1
         },
@@ -62,14 +62,53 @@
           "type": "ldialog",
           "q": "根据对话，哪种交通方式对环境更好？",
           "options": [
-            "A",
             "地铁",
-            "B",
-            "公交"
+            "公交",
+            "共享单车",
+            "出租车"
           ],
           "ans": 1,
           "explain": "对话中提到坐公交对环境更好，更环保。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Which do you think is more convenient, the subway or the bus?",
+        "W: I think the subway is more convenient because it's on time and doesn't get stuck in traffic like the bus. It also reaches many places directly and saves time.",
+        "M: But the subway is sometimes too crowded, especially at rush hour. I prefer the bus; though a bit slow, you can look out the window and listen to music.",
+        "W: You know, many cities are promoting dedicated bus lanes, so buses are faster too. Riding the bus is better for the environment and greener.",
+        "M: True, environmental matters. But lately I found a new transport: shared bikes, convenient for short trips.",
+        "W: Shared bikes? Sounds nice, but inconvenient in bad weather or too far. Overall, choose the right transport by the situation."
+      ],
+      "vocab": [
+        {
+          "term": "地铁",
+          "pos": "名词",
+          "meaning": "城市轨道交通。",
+          "note": "坐地铁；地铁方便。",
+          "example": "地铁和公交哪个更方便？"
+        },
+        {
+          "term": "准点",
+          "pos": "形容词",
+          "meaning": "按时不误点。",
+          "note": "准点到达；按时准点。",
+          "example": "它准点，不会像公交那样经常堵车。"
+        },
+        {
+          "term": "堵车",
+          "pos": "动词",
+          "meaning": "道路车辆拥堵。",
+          "note": "经常堵车；交通拥堵。",
+          "example": "不会像公交那样经常堵车。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我觉得地铁更方便，因为它准点，不会像公交那样经常堵车。而且地铁可以直达很多地方，节省时间。",
+          "structure": "说明地铁更方便的理由：准点不堵车、直达省时。",
+          "translation": "I think the subway is more convenient because it's on time and doesn't get stuck in traffic like the bus. It also reaches many places directly and saves time.",
+          "note": "“准点”用 on time；because 表原因；get stuck in traffic 指堵车。"
         }
       ]
     }

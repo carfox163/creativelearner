@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "What is the position Ms. Thompson is hiring for?",
           "options": [
-            "A marketing manager",
             "A senior marketing specialist",
-            "A digital marketing analyst",
-            "A product manager"
+            "A product manager",
+            "A marketing manager",
+            "A digital marketing analyst"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "Ms. Thompson mentions it's a senior marketing specialist role in digital marketing.",
           "score": 1
         },
@@ -50,10 +50,10 @@
           "type": "ldialog",
           "q": "What does Ms. Thompson mention about the company culture?",
           "options": [
-            "It is competitive and high-pressure",
-            "It is collaborative and supportive",
             "It is formal and strict",
-            "It is flexible and informal"
+            "It is collaborative and supportive",
+            "It is flexible and informal",
+            "It is competitive and high-pressure"
           ],
           "ans": 1,
           "explain": "Ms. Thompson describes the company culture as collaborative and supportive.",
@@ -63,14 +63,61 @@
           "type": "ldialog",
           "q": "What training opportunities does the company offer?",
           "options": [
-            "One-time workshops only",
             "No training opportunities",
             "Ongoing training and development programs",
+            "One-time workshops only",
             "Internship programs only"
           ],
-          "ans": 2,
+          "ans": 1,
           "explain": "Ms. Thompson mentions ongoing training and development programs for employees.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：早上好，汤普森女士。我是陈大卫，就是您邮件里提到的那位。",
+        "W：早上好，大卫。请坐。很高兴你能来。",
+        "M：谢谢。这个岗位具体是做什么的？",
+        "W：这是高级营销专员岗位。我们希望找一位具备丰富数字营销经验、并有成功营销案例实绩的人。",
+        "M：挺有意思。我有五年以上数字营销经验，为多个大客户操盘过几个成功的营销活动。",
+        "W：很好。你如何应对紧张的期限和高压局面？",
+        "M：我保持冷静，高效地安排任务优先级。我主张与团队充分沟通，确保大家步调一致。",
+        "W：这很好。我们也看重创造力和创新。能否举一个你主导的挑战性项目，以及你如何克服困难的例子？",
+        "M：当然。上一份工作中，一个重要活动的截止日期突然提前。我重新梳理团队分工、补充资源，并保持大家的积极性。我们赶上了期限，活动也大获成功。",
+        "W：很出色。你有什么想问我的吗？",
+        "M：有，能否多介绍一下公司文化和培训机会？",
+        "W：我们的文化协作互助。同时为员工提供持续的培训和发展项目。",
+        "M：太好了，感谢这次机会。",
+        "W：不客气。下一步安排我会尽快与你联系。"
+      ],
+      "vocab": [
+        {
+          "term": "prioritize",
+          "pos": "v.",
+          "meaning": "优先安排；排定优先级",
+          "note": "按重要和紧急程度处理任务",
+          "example": "I stay calm and prioritize tasks efficiently under pressure."
+        },
+        {
+          "term": "collaborative",
+          "pos": "adj.",
+          "meaning": "协作的；合作的",
+          "note": "强调团队配合、共同完成工作",
+          "example": "We have a collaborative and supportive culture."
+        },
+        {
+          "term": "track record",
+          "pos": "n.",
+          "meaning": "实绩记录；过往表现",
+          "note": "以往完成项目和取得成果的历史",
+          "example": "The role requires a proven track record of successful campaigns."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "We also offer ongoing training and development programs for our employees.",
+          "structure": "主谓宾结构；主语 We，谓语 offer，并列宾语 ongoing training and development programs，for our employees 为对象状语。",
+          "translation": "我们也为员工提供持续的培训和发展项目。",
+          "note": "ongoing 作定语修饰 programs；for 引出服务对象；training 与 development 并列修饰 programs。"
         }
       ]
     }

@@ -20,56 +20,92 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "这位女士为什么觉得坐地铁更方便？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "女士认为地铁不会堵车，时间固定，可以听书或看手机。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "这位男士通常怎么选择出行方式？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "地铁票价最便宜",
+            "地铁不堵车、时间固定，还可以听书或看手机",
+            "地铁可以多睡一会儿",
+            "地铁能欣赏街景"
           ],
           "ans": 1,
-          "explain": "男士通常选择坐公交车，因为可以多睡一会儿，并且公交车可以到达地铁站方便换乘。",
-          "score": 1
+          "explain": "女士认为地铁不会堵车，时间固定，可以听书或看手机。",
+          "type": "ldialog",
+          "q": "女士为什么觉得地铁方便？"
         },
         {
-          "type": "ldialog",
-          "q": "他们讨论的主要话题是什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "骑自行车上下班",
+            "通常坐地铁直达",
+            "通常坐公交车，可多睡一会儿，公交能到地铁站方便换乘",
+            "经常打车"
           ],
           "ans": 2,
-          "explain": "他们讨论的主要话题是公交和地铁哪种出行方式更方便。",
-          "score": 1
+          "explain": "男士通常选择坐公交车，因为可以多睡一会儿，并且公交车可以到达地铁站方便换乘。",
+          "type": "ldialog",
+          "q": "男士通常选择哪种出行方式，为什么？"
         },
         {
-          "type": "ldialog",
-          "q": "女士住在哪里？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "公交票价补贴",
+            "早餐怎么选",
+            "城市房价高低",
+            "公交和地铁哪种出行方式更方便"
           ],
           "ans": 3,
+          "explain": "他们讨论的主要话题是公交和地铁哪种出行方式更方便。",
+          "type": "ldialog",
+          "q": "对话主要讨论了什么？"
+        },
+        {
+          "options": [
+            "住得离公司最近",
+            "住在市中心，地铁站离家很近",
+            "离公交车站很近",
+            "住在地铁终点站"
+          ],
+          "ans": 1,
           "explain": "女士住在市中心，因为地铁站离家很近。",
-          "score": 1
+          "type": "ldialog",
+          "q": "女士住在什么地方？"
+        }
+      ],
+      "translation": [
+        "M: Bus or subway to work daily?",
+        "W: Subway; no traffic, fixed timing, and I can listen to books or use my phone.",
+        "M: But buses may be cheaper, and you can see the streetscape.",
+        "W: True, but I live downtown near the station, so subway saves time. How do you choose?",
+        "M: I usually bus, to sleep a little more, and the bus reaches the station, so subway transfer is easy.",
+        "W: Well, each has its pluses.",
+        "M: Right, it depends on personal needs."
+      ],
+      "vocab": [
+        {
+          "term": "地铁",
+          "pos": "名词",
+          "meaning": "城市轨道。",
+          "note": "坐地铁。",
+          "example": "坐地铁。"
+        },
+        {
+          "term": "街景",
+          "pos": "名词",
+          "meaning": "街道景色。",
+          "note": "街景。",
+          "example": "欣赏街景。"
+        },
+        {
+          "term": "换乘",
+          "pos": "动词",
+          "meaning": "转乘线路。",
+          "note": "换乘地铁。",
+          "example": "换乘地铁。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，关键是看个人需求。",
+          "structure": "结论：取决于个人需求。",
+          "translation": "It depends on personal needs.",
+          "note": "换乘=transfer。"
         }
       ]
     }

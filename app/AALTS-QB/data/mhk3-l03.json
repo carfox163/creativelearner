@@ -22,56 +22,96 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "这位女士为什么来参加志愿者招募？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "她本来就是社区工作人员",
+            "她来找朋友一起做志愿者",
+            "她想报名参加环保旅行",
+            "她在报纸上看到了广告，想了解具体内容"
+          ],
+          "ans": 3,
+          "explain": "女士在报纸上看到了广告，所以来了解具体内容。",
+          "type": "ldialog",
+          "q": "女士为什么来了解志愿者活动？"
+        },
+        {
+          "options": [
+            "年龄在三十岁以下",
+            "必须是在校大学生",
+            "要有相关工作经验",
+            "有爱心、有耐心，最好每周至少参加一次活动"
+          ],
+          "ans": 3,
+          "explain": "社区希望志愿者有爱心、有耐心，每周至少参加一次活动。",
+          "type": "ldialog",
+          "q": "社区希望志愿者具备什么条件？"
+        },
+        {
+          "options": [
+            "下周六上午九点",
+            "下周六下午三点",
+            "明天上午九点",
+            "本周日上午九点"
           ],
           "ans": 0,
-          "explain": "女士在报纸上看到了广告，所以来了解具体内容。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "社区需要什么样的志愿者？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 1,
-          "explain": "社区希望志愿者有爱心、有耐心，每周至少参加一次活动。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "第一次活动是什么时候？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 2,
           "explain": "第一次活动是下周六上午九点。",
-          "score": 1
+          "type": "ldialog",
+          "q": "第一次活动安排在什么时候？"
         },
         {
-          "type": "ldialog",
-          "q": "需要志愿者做什么？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "给老人做饭",
+            "组织学生补课",
+            "负责打扫社区办公室",
+            "帮助组织周末环保活动，如捡垃圾、宣传环保知识"
           ],
           "ans": 3,
           "explain": "志愿者需要帮助组织周末的环保活动，如捡垃圾、宣传环保知识。",
-          "score": 1
+          "type": "ldialog",
+          "q": "志愿者主要负责什么工作？"
+        }
+      ],
+      "translation": [
+        "M: Hello, are you here for the community volunteer recruitment?",
+        "W: Yes, I saw the ad in the newspaper and want to learn the details.",
+        "M: Glad you're interested. Our community needs volunteers to organize weekend environmental events, such as picking up litter and publicizing environmental knowledge.",
+        "W: Sounds meaningful. What kind of volunteers do you need?",
+        "M: We hope you're caring and patient, and can stick to at least one event a week. Age is open; students and office workers both welcome.",
+        "W: I'm a college student with flexible time. How do I sign up?",
+        "M: You can fill in this form or scan the QR code to join our volunteer group.",
+        "W: OK, I'll fill this out. When is the first event?",
+        "M: Next Saturday at 9 a.m., meeting at the community center. Wear comfortable shoes; we provide gloves and garbage bags.",
+        "W: Understood, thank you for the introduction!",
+        "M: You're welcome; looking forward to you joining!"
+      ],
+      "vocab": [
+        {
+          "term": "环保活动",
+          "pos": "名词",
+          "meaning": "保护环境的活动。",
+          "note": "周末环保活动。",
+          "example": "组织周末的环保活动。"
+        },
+        {
+          "term": "二维码",
+          "pos": "名词",
+          "meaning": "扫码识别图形。",
+          "note": "扫描二维码。",
+          "example": "扫描二维码添加志愿者群。"
+        },
+        {
+          "term": "志愿者群",
+          "pos": "名词",
+          "meaning": "志愿者交流群。",
+          "note": "志愿者群。",
+          "example": "添加我们的志愿者群。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "我们希望有爱心、有耐心，最好能坚持每周至少参加一次活动。",
+          "structure": "条件：有爱心耐心，每周至少一次。",
+          "translation": "Caring, patient, and at least one event a week.",
+          "note": "二维码=QR code。"
         }
       ]
     }

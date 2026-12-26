@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "博物馆的古代文物展在哪个展厅？",
           "options": [
-            "一楼",
+            "四楼",
             "二楼",
-            "三楼",
-            "四楼"
+            "一楼",
+            "三楼"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话中 '在三楼' 可以确定答案。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "展会上有什么特别的东西？",
           "options": [
-            "古代青铜器和瓷器",
-            "现代艺术品",
+            "古代雕塑",
             "欧洲绘画",
-            "古代雕塑"
+            "古代青铜器和瓷器",
+            "现代艺术品"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话中 '很多珍贵的青铜器和瓷器' 可以确定答案。",
           "score": 1
         },
@@ -51,9 +51,9 @@
           "q": "他们计划什么时候去参观？",
           "options": [
             "上午",
-            "中午",
+            "晚上",
             "下午",
-            "晚上"
+            "中午"
           ],
           "ans": 2,
           "explain": "根据对话中 '那我们下午再去看看吧' 可以确定答案。",
@@ -63,14 +63,53 @@
           "type": "ldialog",
           "q": "博物馆工作人员的态度如何？",
           "options": [
-            "不友好",
-            "一般",
             "友好",
-            "冷淡"
+            "冷淡",
+            "不友好",
+            "一般"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中 '谢谢！' 和 '欢迎常来参观！' 可以确定答案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, excuse me, which hall is the museum's ancient relic exhibition in?",
+        "W: On the third floor. Enter from the main entrance, walk straight along the corridor, and you'll see the sign marked 'Ancient Relic Exhibition'.",
+        "M: OK, thanks! Is there anything special at the exhibition?",
+        "W: There are many precious bronze vessels and porcelain, as well as some Tang Dynasty murals; well worth seeing.",
+        "M: Really? Then let's go and have a look in the afternoon.",
+        "W: OK, welcome to visit often!"
+      ],
+      "vocab": [
+        {
+          "term": "青铜器",
+          "pos": "n.",
+          "meaning": "铜锡合金铸成的古代器物。",
+          "note": "青铜为铜锡合金。",
+          "example": "有很多珍贵的青铜器和瓷器。"
+        },
+        {
+          "term": "瓷器",
+          "pos": "n.",
+          "meaning": "上釉烧制的陶瓷器物。",
+          "note": "陶瓷制品。",
+          "example": "有很多珍贵的青铜器和瓷器。"
+        },
+        {
+          "term": "壁画",
+          "pos": "n.",
+          "meaning": "画在墙壁上的画。",
+          "note": "如唐代壁画。",
+          "example": "还有一些唐代的壁画。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "有很多珍贵的青铜器和瓷器，还有一些唐代的壁画，非常值得一看。",
+          "structure": "省略主语 I 的应答句；有很多珍贵的青铜器和瓷器、还有一些唐代的壁画 为并列存在，非常值得一看 为评价。",
+          "translation": "There are many precious bronze vessels and porcelain, as well as some Tang Dynasty murals; well worth seeing.",
+          "note": "porcelain 指瓷器；mural 指壁画。"
         }
       ]
     }

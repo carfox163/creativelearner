@@ -23,10 +23,10 @@
           "type": "ldialog",
           "q": "What is the main purpose of the conversation?",
           "options": [
-            "A booking a hotel room",
-            "B booking a flight",
             "C arranging a car rental",
-            "D inquiring about visa requirements"
+            "B booking a flight",
+            "D inquiring about visa requirements",
+            "A booking a hotel room"
           ],
           "ans": 1,
           "explain": "对话的主要目的是预订从北京到伦敦的航班。",
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "Which airline does Wang Mei prefer?",
           "options": [
-            "A Air China",
+            "D Emirates",
             "B British Airways",
             "C Lufthansa",
-            "D Emirates"
+            "A Air China"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "王梅更喜欢中国航空公司。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "What time does Wang Mei prefer to travel?",
           "options": [
-            "A Morning",
+            "D Any time",
             "B Afternoon",
             "C Evening",
-            "D Any time"
+            "A Morning"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "王梅更喜欢早上出行。",
           "score": 1
         },
@@ -63,13 +63,59 @@
           "q": "How many checked bags are included in business class?",
           "options": [
             "A One",
-            "B Two",
+            "D Four",
             "C Three",
-            "D Four"
+            "B Two"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "商务舱包括两个托运行李。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M：早上好，TravelEase 航空。请问有什么可以帮您？",
+        "W：早上好。我想订一张下个月从北京到伦敦的机票。",
+        "M：好的。麻烦提供您的姓名和联系方式。",
+        "W：我叫王梅。电话 123-456-7890 可以联系到我。",
+        "M：谢谢。这趟行程您偏好哪家航空公司？",
+        "W：如果可以，我想坐国航。",
+        "M：国航有几个航班可选。您想早上还是晚上出发？",
+        "W：早上最好。还能帮我看看有没有可升级的舱位吗？",
+        "M：当然。我们提供商务舱升级，需另付费用。您要办理吗？",
+        "W：好的，麻烦了。商务舱的行李额度是多少？",
+        "M：商务舱含两件托运行李和一件随身行李。还有别的需要协助吗？",
+        "W：没有了，就这些。谢谢你的帮助。",
+        "M：不客气。您的预订已确认。祝您旅途愉快。"
+      ],
+      "vocab": [
+        {
+          "term": "contact details",
+          "pos": "n.",
+          "meaning": "联系方式",
+          "note": "姓名、电话、邮箱等联络信息",
+          "example": "Please provide your name and contact details."
+        },
+        {
+          "term": "allowance",
+          "pos": "n.",
+          "meaning": "限额；额度",
+          "note": "允许携带的行李重量或件数上限",
+          "example": "What is the baggage allowance for business class?"
+        },
+        {
+          "term": "carry-on",
+          "pos": "n.",
+          "meaning": "随身行李",
+          "note": "可带进客舱、不托运的行李",
+          "example": "Business class includes one carry-on."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Business class includes two checked bags and one carry-on.",
+          "structure": "简单句，主语 Business class，谓语 includes，并列宾语 two checked bags 与 one carry-on。",
+          "translation": "商务舱含两件托运行李和一件随身行李。",
+          "note": "checked bags 指托运行李；carry-on 指随身携带登机的行李。"
         }
       ]
     }

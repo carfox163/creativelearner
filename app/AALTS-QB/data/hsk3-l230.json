@@ -23,14 +23,49 @@
           "type": "sdialog",
           "q": "这位女士告诉男士水费是多少？",
           "options": [
-            "20元",
             "30元",
-            "40元",
-            "50元"
+            "50元",
+            "20元",
+            "40元"
           ],
-          "ans": 1,
-          "explain": "中文解析：男士问水费多少，女士回答用了15吨水，每吨2元，一共是30元，所以正确答案是30元。20、40、50元是干扰项，与原文不符。",
+          "ans": 0,
+          "explain": "男士问水费多少，女士回答用了15吨水，每吨2元，一共是30元，所以正确答案是30元。20、40、50元是干扰项，与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how much is the water fee?",
+        "W: You used 15 tons of water last month, 2 yuan per ton, 30 yuan in total. Please pay here."
+      ],
+      "vocab": [
+        {
+          "term": "水费",
+          "pos": "n.",
+          "meaning": "使用自来水的费用。",
+          "note": "用水费用。",
+          "example": "请问水费是多少？"
+        },
+        {
+          "term": "吨",
+          "pos": "n.",
+          "meaning": "计量重量或水的单位。",
+          "note": "计量单位。",
+          "example": "你上个月用了15吨水。"
+        },
+        {
+          "term": "交费",
+          "pos": "v.",
+          "meaning": "缴纳应付的费用。",
+          "note": "缴费付款。",
+          "example": "请在这里交费。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你上个月用了15吨水，每吨2元，一共是30元。请在这里交费。",
+          "structure": "你 为主语，上个月 为时间状语，用了 为谓语，15吨水 为宾语；一共 为范围状语；请交费 为祈使句。",
+          "translation": "You used 15 tons of water last month, 2 yuan per ton, 30 yuan in total. Please pay here.",
+          "note": "water fee 指水费；ton 指吨。"
         }
       ]
     },
@@ -45,14 +80,49 @@
           "type": "sdialog",
           "q": "女士建议男士用什么方式缴纳电费？",
           "options": [
-            "去银行柜台",
-            "用手机支付",
             "用现金支付",
-            "不用支付"
+            "不用支付",
+            "去银行柜台",
+            "用手机支付"
           ],
-          "ans": 1,
-          "explain": "中文解析：男士问电费怎么交，女士建议可以用手机支付，并解释了具体操作，所以正确答案是手机支付。去银行柜台、用现金支付、不用支付是干扰项，与原文不符。",
+          "ans": 3,
+          "explain": "男士问电费怎么交，女士建议可以用手机支付，并解释了具体操作，所以正确答案是手机支付。去银行柜台、用现金支付、不用支付是干扰项，与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How do I pay the electricity bill? Can I pay by phone?",
+        "W: Yes, many banks now support paying the electricity bill by phone. You only need to download the corresponding APP, bind your electricity account, and you can pay."
+      ],
+      "vocab": [
+        {
+          "term": "电费",
+          "pos": "n.",
+          "meaning": "使用电力的费用。",
+          "note": "用电费用。",
+          "example": "电费怎么交？"
+        },
+        {
+          "term": "绑定",
+          "pos": "v.",
+          "meaning": "把账户与应用连接起来。",
+          "note": "关联账户。",
+          "example": "然后绑定你的电费账户就可以支付了。"
+        },
+        {
+          "term": "APP",
+          "pos": "n.",
+          "meaning": "手机上的应用程序。",
+          "note": "应用程序。",
+          "example": "你只需要下载对应的APP。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "可以的，现在很多银行都支持手机支付电费，你只需要下载对应的APP，然后绑定你的电费账户就可以支付了。",
+          "structure": "省略主语的应答句；很多银行 为主语，支持 为谓语，支付电费 为宾语；你 为主语，下载、绑定、支付 为连贯谓语。",
+          "translation": "Yes, many banks now support paying the electricity bill by phone. You only need to download the corresponding APP, bind your electricity account, and you can pay.",
+          "note": "electricity bill 指电费；bind 指绑定。"
         }
       ]
     },
@@ -67,14 +137,49 @@
           "type": "sdialog",
           "q": "根据对话，张三的水电费为什么被扣滞纳金？",
           "options": [
-            "他忘记缴费",
-            "他缴费晚了",
             "他缴费方式错误",
-            "他用水用电过多"
+            "他缴费晚了",
+            "他用水用电过多",
+            "他忘记缴费"
           ],
           "ans": 1,
-          "explain": "中文解析：男士问为什么被扣滞纳金，女士解释是因为水费和电费都逾期了，所以正确答案是缴费晚了。忘记缴费、缴费方式错误、用水用电过多是干扰项，与原文不符。",
+          "explain": "男士问为什么被扣滞纳金，女士解释是因为水费和电费都逾期了，所以正确答案是缴费晚了。忘记缴费、缴费方式错误、用水用电过多是干扰项，与原文不符。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, I'm Zhang San. Why was a late fee deducted from my water and electricity charges?",
+        "W: Both your water and electricity bills are overdue this month; the water bill is 5 days overdue, the electricity bill 3 days, so a late fee must be deducted. Please pay the overdue charges as soon as possible."
+      ],
+      "vocab": [
+        {
+          "term": "逾期",
+          "pos": "adj.",
+          "meaning": "超过了规定期限。",
+          "note": "过期拖欠。",
+          "example": "你这个月的水费和电费都逾期了。"
+        },
+        {
+          "term": "滞纳金",
+          "pos": "n.",
+          "meaning": "逾期交费的罚款。",
+          "note": "延期罚金。",
+          "example": "为什么我的水电费被扣了滞纳金？"
+        },
+        {
+          "term": "扣除",
+          "pos": "v.",
+          "meaning": "从费用中扣下。",
+          "note": "扣减收取。",
+          "example": "所以需要扣除滞纳金。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你这个月的水费和电费都逾期了，水费逾期5天，电费逾期3天，所以需要扣除滞纳金。你尽快补交费用吧。",
+          "structure": "你 为主语，水费和电费 为主语，逾期 为表语；所以 引出结果，需要扣除滞纳金 为谓语；后句 你 为主语，补交费用 为谓语。",
+          "translation": "Both your water and electricity bills are overdue this month; the water bill is 5 days overdue, the electricity bill 3 days, so a late fee must be deducted. Please pay the overdue charges as soon as possible.",
+          "note": "overdue 指逾期；deduct 指扣除。"
         }
       ]
     }

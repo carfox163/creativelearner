@@ -24,7 +24,7 @@
           "type": "short",
           "q": "乘客要买什么票？",
           "options": [],
-          "ans": "0",
+          "ans": "一张从上海到北京的硬座票。",
           "explain": "要点1：明确提到硬座票；要点2：说明是从上海到北京。",
           "score": 0
         },
@@ -32,7 +32,7 @@
           "type": "short",
           "q": "乘客要乘坐哪一班火车？",
           "options": [],
-          "ans": "0",
+          "ans": "下周一的T13次列车。",
           "explain": "要点1：提到T13次列车；要点2：说明是下周一的。",
           "score": 0
         },
@@ -40,9 +40,49 @@
           "type": "short",
           "q": "T13次列车的出发时间是几点？",
           "options": [],
-          "ans": "0",
+          "ans": "早上七点十五分在上海站发车。",
           "explain": "要点1：明确指出早上七点十五分；要点2：说明在上海站发车。",
           "score": 0
+        }
+      ],
+      "translation": [
+        "M: Hello, how do I buy the train ticket to Beijing?",
+        "W: Which class do you want? Hard seat or soft seat?",
+        "M: I want one hard-seat ticket from Shanghai to Beijing, for next Monday.",
+        "W: There's no direct train next Monday; you can take Train T13 at nine in the morning and transfer at Nanjing.",
+        "M: Okay, what time does Train T13 depart from Shanghai?",
+        "W: It departs Shanghai station at seven fifteen in the morning; you should arrive at the station early.",
+        "M: Okay, thank you."
+      ],
+      "vocab": [
+        {
+          "term": "火车票",
+          "pos": "名词",
+          "meaning": "乘车凭证",
+          "note": "也称车票",
+          "example": "火车票怎么买。"
+        },
+        {
+          "term": "硬座",
+          "pos": "名词",
+          "meaning": "较硬的座位",
+          "note": "也称硬座位",
+          "example": "硬座还是软座。"
+        },
+        {
+          "term": "换车",
+          "pos": "动词",
+          "meaning": "途中换乘另一列车",
+          "note": "南京中转",
+          "example": "在南京换车"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "下周一没有直达的火车了，您可以乘坐上午九点的T13次列车，在南京换车。",
+          "structure": "承接句：先说下周一没有直达火车，再给出乘 T13、南京换车的方案。",
+          "translation": "There's no direct train next Monday; you can take Train T13 at nine in the morning and transfer at Nanjing.",
+          "note": "“直达”即中途不换车。"
         }
       ]
     }

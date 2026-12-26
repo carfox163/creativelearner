@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "What are the main interests of the person planning the trip?",
           "options": [
-            "A. Adventure and nature",
-            "B. History and art",
+            "D. Sports and music",
             "C. Shopping and food",
-            "D. Sports and music"
+            "B. History and art",
+            "A. Adventure and nature"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "The person mentions loving history and art and wanting to see museums and historical sites.",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "Which city is recommended for visiting the Vatican?",
           "options": [
+            "C. Venice",
             "A. Florence",
             "B. Rome",
-            "C. Venice",
             "D. Milan"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "The conversation states Rome has the Vatican and the Colosseum.",
           "score": 1
         },
@@ -60,16 +60,59 @@
         },
         {
           "type": "ldialog",
-          "q": "What are the options for accommodations mentioned?",
+          "q": "What kind of accommodations does the advisor say are available?",
           "options": [
-            "A. Only luxury hotels",
-            "B. Only hostels",
-            "C. Luxury hotels and hostels",
-            "D. None of the above"
+            "Luxury hotels and hostels",
+            "Only luxury hotels",
+            "Only hostels",
+            "Only campsites"
           ],
-          "ans": 2,
-          "explain": "The advisor mentions choosing from luxury hotels to hostels.",
+          "ans": 0,
+          "explain": "顾问说 \"You can choose from luxury hotels to hostels\"，即豪华酒店和旅舍都有。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，能帮我规划一次意大利旅行吗？我明年夏天去。",
+        "女：当然，很乐意帮忙。你对什么感兴趣？",
+        "男：我喜欢历史和艺术，想看著名博物馆和历史古迹。",
+        "女：好极了，罗马和佛罗伦萨很适合。罗马有梵蒂冈和斗兽场，佛罗伦萨有乌菲兹美术馆。",
+        "男：听起来太棒了。你建议待多久？",
+        "女：我觉得 10 天比较理想，罗马 5 天、佛罗伦萨 5 天。",
+        "男：完美。住宿方面呢？",
+        "女：可以从豪华酒店到青年旅社任意选择，罗马市中心附近选择很多，佛罗伦萨交通也很便利。",
+        "男：谢谢，非常感谢你的帮助！",
+        "女：不客气，旅途愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "historical site",
+          "pos": "n.",
+          "meaning": "历史古迹；历史遗址",
+          "note": "historic site 古迹",
+          "example": "Famous museums and historical sites."
+        },
+        {
+          "term": "accommodation",
+          "pos": "n.",
+          "meaning": "住宿；膳宿",
+          "note": "lodging 食宿",
+          "example": "What about accommodations?"
+        },
+        {
+          "term": "hostel",
+          "pos": "n.",
+          "meaning": "青年旅社；廉价旅馆",
+          "note": "guesthouse 民宿旅舍",
+          "example": "From luxury hotels to hostels."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Rome has the Vatican and the Colosseum, while Florence has the Uffizi Gallery.",
+          "structure": "while 连接对比并列分句；Rome 与 Florence 分别为两分句主语，has 为并列谓语，the Vatican/Colosseum 与 the Uffizi Gallery 为并列宾语。",
+          "translation": "罗马有梵蒂冈和斗兽场，佛罗伦萨有乌菲兹美术馆。",
+          "note": "historical 指历史的；accommodation 指住宿。"
         }
       ]
     }

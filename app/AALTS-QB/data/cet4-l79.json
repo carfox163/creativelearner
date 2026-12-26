@@ -25,40 +25,102 @@
           "type": "ldialog",
           "q": "For how long should the man avoid running?",
           "options": [
-            "Three days.",
-            "One week.",
+            "Three months.",
             "Three weeks.",
-            "Three months."
+            "One week.",
+            "Three days."
           ],
-          "ans": 2,
-          "explain": "C 正确：医生说扭伤要三周才能跑步，否则会变成长期问题。",
+          "ans": 1,
+          "explain": "B 正确：医生说扭伤要三周才能跑步，否则会变成长期问题。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "Which activities are still allowed?",
           "options": [
-            "Jumping and turning.",
-            "Swimming and cycling.",
             "Sprinting.",
-            "Playing in the school games."
+            "Playing in the school games.",
+            "Jumping and turning.",
+            "Swimming and cycling."
           ],
-          "ans": 1,
-          "explain": "B 正确：游泳和骑车不扭脚踝，可以继续；跳跃和突然转向不行。",
+          "ans": 3,
+          "explain": "D 正确：游泳和骑车不扭脚踝，可以继续；跳跃和突然转向不行。",
           "score": 1
         },
         {
           "type": "ldialog",
           "q": "How can he tell the ankle has recovered?",
           "options": [
+            "The shoes fit again.",
             "He can jump again.",
             "He can stand on one foot for thirty seconds without pain.",
-            "The shoes fit again.",
             "He can run for ten minutes."
           ],
-          "ans": 1,
-          "explain": "B 正确：能单脚站立 30 秒不痛、早晨不再肿，才算恢复。",
+          "ans": 2,
+          "explain": "C 正确：能单脚站立 30 秒不痛、早晨不再肿，才算恢复。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "女：你的脚踝还肿着。你又去跑步了吗？",
+        "男：只跑了两次，而且我穿了你让我穿的那双紧鞋。",
+        "女：跑两次也完全不行。扭伤需要休养三周才能跑步，不然会变成长期问题。",
+        "男：但十天后就是校运动会了，我是校队的。",
+        "女：那你就告诉教练。你还可以游泳和骑自行车，因为这些运动不会扭伤脚踝。",
+        "男：我至少能练习传球吧？",
+        "女：站着不动传球是可以的，但不能跳，也不能突然转身。",
+        "男：我怎么才能知道它好了呢？",
+        "女：等你能单脚站立三十秒不疼，而且早上起来肿胀消了的时候。",
+        "男：那可能得花两周时间。我今天就告诉教练。"
+      ],
+      "vocab": [
+        {
+          "term": "swollen",
+          "pos": "形容词",
+          "meaning": "肿胀的，肿起来的",
+          "note": "由动词swell（肿胀）的过去分词转化而来，常用来描述身体部位因受伤、发炎而鼓起的状态。",
+          "example": "My eyes were swollen after I cried for a long time. 我哭了很久之后眼睛肿了。"
+        },
+        {
+          "term": "sprain",
+          "pos": "名词",
+          "meaning": "扭伤",
+          "note": "既可作名词也可作动词，作动词时表示「扭伤（关节）」，常见搭配为sprain one's ankle/wrist（扭伤脚踝/手腕）。",
+          "example": "She suffered a bad ankle sprain when she fell down the stairs. 她摔下楼梯时脚踝严重扭伤了。"
+        },
+        {
+          "term": "long-term",
+          "pos": "形容词",
+          "meaning": "长期的，长远的",
+          "note": "为复合形容词，反义词是short-term（短期的），通常放在名词前作定语。",
+          "example": "Smoking can cause many long-term health problems. 吸烟会引发很多长期健康问题。"
+        },
+        {
+          "term": "twist",
+          "pos": "动词",
+          "meaning": "扭伤，扭曲",
+          "note": "表示「扭伤」时和sprain意思相近，但twist更侧重「扭转导致受伤」的动作，也可表示「缠绕、歪曲」的含义。",
+          "example": "Be careful not to twist your ankle on the uneven road. 小心别在坑洼的路上扭伤脚踝。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "A sprain needs three weeks before any running, or it becomes a long-term problem.",
+          "structure": "本句由并列连词or连接两个并列分句；前一个分句的主干是A sprain needs three weeks，before any running是时间状语；后一个分句的主干是it becomes a long-term problem。",
+          "translation": "扭伤需要休养三周才能跑步，不然会变成长期问题。",
+          "note": "or在这里表示「否则，不然」，引出不做前面的事会产生的后果；before any running直译为「在任何跑步之前」，翻译时调整为「才能跑步」更符合中文表达习惯。"
+        },
+        {
+          "sentence": "When you can stand on one foot for thirty seconds without pain, and the swelling is gone in the morning.",
+          "structure": "本句是when引导的时间状语从句，从句内部由and连接两个并列的谓语部分：第一个是you can stand on one foot for thirty seconds without pain，第二个是the swelling is gone in the morning。",
+          "translation": "等你能单脚站立三十秒不疼，而且早上起来肿胀消了的时候。",
+          "note": "这是对上文问题的回答，省略了主句（完整形式可理解为You will know it's better when...）；without pain是伴随状语，说明站立时的状态。"
+        },
+        {
+          "sentence": "Standing still and passing is fine, but no jumping and no sudden turns.",
+          "structure": "本句由转折连词but连接两个并列部分；前半部分的主语是动名词短语Standing still and passing，系动词是is，表语是fine；后半部分是省略结构，完整形式可理解为but you must do no jumping and no sudden turns。",
+          "translation": "站着不动传球是可以的，但不能跳，也不能突然转身。",
+          "note": "动名词短语作主语时，谓语动词用单数形式；no + 动名词/名词是常用的禁止类表达，相当于you must not do sth。"
         }
       ]
     }

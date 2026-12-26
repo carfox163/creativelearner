@@ -21,56 +21,92 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "李女士对社区组织的环保活动有什么反应？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ],
-          "ans": 0,
-          "explain": "李女士表示很有兴趣，认为垃圾分类活动很有意义，愿意参加。",
-          "score": 1
-        },
-        {
-          "type": "ldialog",
-          "q": "环保活动的具体内容包括哪些？",
-          "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "完全不感兴趣，拒绝参加",
+            "很有兴趣，认为活动有意义，愿意参加",
+            "觉得活动毫无意义",
+            "只愿旁观不参与"
           ],
           "ans": 1,
-          "explain": "活动包括垃圾分类知识讲座和实际操作演练，并提供手套、垃圾袋等工具。",
-          "score": 1
+          "explain": "李女士表示很有兴趣，认为垃圾分类活动很有意义，愿意参加。",
+          "type": "ldialog",
+          "q": "李女士对垃圾分类活动持什么态度？"
         },
         {
-          "type": "ldialog",
-          "q": "环保活动的举办时间和地点是什么时候？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "垃圾分类知识讲座和实际操作演练，提供手套、垃圾袋等工具",
+            "组织居民外出植树",
+            "举办垃圾分类摄影展",
+            "上门收集所有垃圾并代为分类"
+          ],
+          "ans": 0,
+          "explain": "活动包括垃圾分类知识讲座和实际操作演练，并提供手套、垃圾袋等工具。",
+          "type": "ldialog",
+          "q": "活动包含哪些内容，提供什么工具？"
+        },
+        {
+          "options": [
+            "下周二下午3点，图书馆",
+            "本周六上午10点，社区广场",
+            "下周三下午2点，小区活动中心",
+            "下周五晚上7点，养老院"
           ],
           "ans": 2,
           "explain": "活动定在下周三下午2点，在小区活动中心。",
-          "score": 1
+          "type": "ldialog",
+          "q": "活动定在什么时候、什么地点？"
         },
         {
-          "type": "ldialog",
-          "q": "活动结束后有什么奖励措施？",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "安排免费旅游",
+            "活动结束后发环保小礼品",
+            "发放现金奖金",
+            "赠送全年公交卡"
           ],
-          "ans": 3,
+          "ans": 1,
           "explain": "活动结束后会发环保小礼品。",
-          "score": 1
+          "type": "ldialog",
+          "q": "活动结束后有什么安排？"
+        }
+      ],
+      "translation": [
+        "M: Hello, Ms. Li. The community organizes a garbage-sorting environmental event; are you interested?",
+        "W: Oh? Yes, I hear it's meaningful. Waste disposal in our neighborhood is indeed serious; if we all work together, it should improve.",
+        "M: Right. The event includes a sorting-knowledge talk and practical drill. We provide gloves, garbage bags and tools; just bring your own waste.",
+        "W: OK, it's next Wednesday at 2 p.m. in the neighborhood activity center, right? I'll definitely join!",
+        "M: Great! Also, we'll give out small environmental gifts after the event.",
+        "W: Really? Then I can't miss it. I'll prepare the waste and see you then!",
+        "M: OK, looking forward to your participation!"
+      ],
+      "vocab": [
+        {
+          "term": "垃圾分类",
+          "pos": "名词",
+          "meaning": "垃圾分类投放。",
+          "note": "垃圾分类环保活动。",
+          "example": "垃圾分类知识讲座。"
+        },
+        {
+          "term": "知识讲座",
+          "pos": "名词",
+          "meaning": "知识宣讲会。",
+          "note": "垃圾分类知识讲座。",
+          "example": "垃圾分类知识讲座。"
+        },
+        {
+          "term": "环保活动",
+          "pos": "名词",
+          "meaning": "保护环境的集体活动",
+          "note": "社区组织",
+          "example": "组织一项关于垃圾分类的环保活动"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "活动内容包括垃圾分类知识讲座和实际操作演练。我们会提供手套、垃圾袋等工具，您只要带上自己的垃圾来就行。",
+          "structure": "内容：讲座+演练，工具自备垃圾。",
+          "translation": "Talk and drill provided; bring only your own waste.",
+          "note": "垃圾分类=garbage sorting。"
         }
       ]
     }

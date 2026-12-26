@@ -26,13 +26,51 @@
           "q": "What is the purpose of the call?",
           "options": [
             "A booking a new appointment",
-            "B confirming an existing appointment",
             "C canceling a previous appointment",
+            "B confirming an existing appointment",
             "D asking for medical advice"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中提到‘confirm my appointment for tomorrow’，因此目的是确认现有预约。A为错误，因为对话是确认而非新预约。C为错误，因为对话没有提到取消。D为错误，因为对话仅涉及预约确认。",
+          "ans": 2,
+          "explain": "对话中提到‘confirm my appointment for tomorrow’，因此目的是确认现有预约。A为错误，因为对话是确认而非新预约。B为错误，因为对话没有提到取消。D为错误，因为对话仅涉及预约确认。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: 嗨，是史密斯医生的办公室吗？",
+        "W: 是的，请讲。有什么可以帮您？",
+        "M: 我想确认明天下午 3 点的预约，能电话确认吗？",
+        "W: 当然。请问您的姓名和预约编号？",
+        "M: 我叫戴维·李，编号 789-0123。"
+      ],
+      "vocab": [
+        {
+          "term": "appointment",
+          "pos": "名词",
+          "meaning": "预约",
+          "note": "与医生约定的就诊时间",
+          "example": "Confirm the appointment for tomorrow."
+        },
+        {
+          "term": "reference number",
+          "pos": "名词短语",
+          "meaning": "预约编号",
+          "note": "识别预约的编号",
+          "example": "The reference number is 789-0123."
+        },
+        {
+          "term": "confirm",
+          "pos": "动词",
+          "meaning": "确认",
+          "note": "核实并确定预约",
+          "example": "Confirm the appointment over the phone."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "My name is David Lee, and the reference number is 789-0123.",
+          "structure": "and 连接并列句，身份信息并列。",
+          "translation": "我叫戴维·李，编号 789-0123。",
+          "note": "两句身份信息并列。"
         }
       ]
     },
@@ -47,14 +85,52 @@
           "type": "sdialog",
           "q": "What does the woman ask the doctor?",
           "options": [
-            "A What time is the appointment?",
             "B Whether she needs to bring medical records",
+            "A What time is the appointment?",
             "C How long the consultation will take",
             "D If the doctor is available next week"
           ],
-          "ans": 1,
-          "explain": "中文解析：对话中女人明确询问‘if I should bring any medical records with me’，因此是询问是否需要带医疗记录。A为错误，因为时间已在预约中。C为错误，因为对话未涉及咨询时长。D为错误，因为对话未问医生是否下周有空。",
+          "ans": 0,
+          "explain": "对话中女人明确询问‘if I should bring any medical records with me’，因此是询问是否需要带医疗记录。B为错误，因为时间已在预约中。C为错误，因为对话未涉及咨询时长。D为错误，因为对话未问医生是否下周有空。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "W: 早上好，约翰逊医生办公室，我是玛丽亚·加西亚。",
+        "M: 早上好，加西亚女士，今天有什么可以帮您？",
+        "W: 我预约了下周二就诊，想问一下是否需要带病历。",
+        "M: 是的，请带上。以往就诊记录或近期检查结果对本次会诊会有帮助。",
+        "W: 明白了，谢谢。"
+      ],
+      "vocab": [
+        {
+          "term": "medical record",
+          "pos": "名词短语",
+          "meaning": "病历",
+          "note": "就诊健康记录",
+          "example": "Bring medical records to the visit."
+        },
+        {
+          "term": "consultation",
+          "pos": "名词",
+          "meaning": "会诊，问诊",
+          "note": "医生看诊咨询",
+          "example": "Records help the consultation."
+        },
+        {
+          "term": "previous",
+          "pos": "形容词",
+          "meaning": "以前的，先前的",
+          "note": "此前发生的",
+          "example": "Previous visit records are helpful."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Any records from your previous visits or recent test results would be helpful for the consultation.",
+          "structure": "主谓宾结构，or 并列主语，helpful for 为搭配。",
+          "translation": "以往就诊记录或近期检查结果对本次会诊会有帮助。",
+          "note": "helpful for 表示对……有帮助。"
         }
       ]
     },
@@ -70,13 +146,52 @@
           "q": "What problem does the man report?",
           "options": [
             "A A missed appointment",
-            "B A new medical condition",
+            "D A request for a prescription refill",
             "C Side effects from medication",
-            "D A request for a prescription refill"
+            "B A new medical condition"
           ],
           "ans": 2,
-          "explain": "中文解析：对话中男人提到‘noticed some side effects from the new medication’，因此是药物副作用问题。A为错误，因为对话未提错过预约。B为错误，因为对话未提新病情。D为错误，因为对话未提续方需求。",
+          "explain": "对话中男人提到‘noticed some side effects from the new medication’，因此是药物副作用问题。A为错误，因为对话未提错过预约。D为错误，因为对话未提新病情。B为错误，因为对话未提续方需求。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: 嗨，我是汤姆·威尔逊，来复诊。",
+        "W: 欢迎，威尔逊先生。上次就诊后身体怎么样？",
+        "M: 总体还行，但注意到新药有些副作用。",
+        "W: 我看看你的处方，必要时可以调整。",
+        "M: 好，也许我该减少剂量？",
+        "W: 这可以作为方案，接下来几周我们会跟踪你的进展。"
+      ],
+      "vocab": [
+        {
+          "term": "follow-up",
+          "pos": "名词",
+          "meaning": "复诊，随访",
+          "note": "再次就诊跟进",
+          "example": "He comes for a follow-up appointment."
+        },
+        {
+          "term": "side effect",
+          "pos": "名词短语",
+          "meaning": "副作用",
+          "note": "药物附带的不良作用",
+          "example": "She noticed side effects from the medication."
+        },
+        {
+          "term": "prescription",
+          "pos": "名词",
+          "meaning": "处方",
+          "note": "医生开具的用药单",
+          "example": "We can adjust the prescription if needed."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Welcome, Mr. Wilson. How have you been since your last visit?",
+          "structure": "现在完成时疑问句，since 为时间状语。",
+          "translation": "上次就诊后身体怎么样？",
+          "note": "since 表示自从。"
         }
       ]
     }

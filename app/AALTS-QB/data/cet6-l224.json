@@ -23,12 +23,12 @@
           "type": "match",
           "q": "Who is the first speaker?",
           "options": [
+            "A visitor",
             "A volunteer",
             "A participant",
-            "An organizer",
-            "A visitor"
+            "An organizer"
           ],
-          "ans": 0,
+          "ans": 1,
           "explain": "The first speaker is discussing the possibility of volunteering, indicating he is a volunteer.",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "match",
           "q": "Where is the charity event taking place?",
           "options": [
-            "A school",
             "A community center",
             "A park",
-            "A library"
+            "A library",
+            "A school"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The text explicitly states that the event is at the community center.",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "match",
           "q": "What are the volunteer tasks mentioned?",
           "options": [
-            "Cooking meals",
-            "Managing the registration desk",
+            "Giving speeches",
             "Cleaning the venue",
-            "Giving speeches"
+            "Cooking meals",
+            "Managing the registration desk"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "The speakers mention that the tasks include organizing activities and managing the registration desk.",
           "score": 1
         },
@@ -62,14 +62,59 @@
           "type": "match",
           "q": "When and where do the speakers plan to meet?",
           "options": [
-            "At the center tomorrow morning",
             "At the library next week",
             "At the park today",
+            "At the center tomorrow morning",
             "At the school this weekend"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "The speakers agree to meet at the center tomorrow morning at 9 AM.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，我在看社区中心即将举办的慈善活动的介绍。你打算去做志愿者吗？",
+        "女：打算，我也在考虑参加。他们需要人帮忙组织活动、管理登记台。",
+        "男：听起来是个好机会。你看过活动的时间安排了吗？",
+        "女：看了。有三个班次，我想我能承担上午那班。",
+        "男：太好了！我们明天上午九点在中心见吧，到时候再商量细节。",
+        "女：好，明天见！",
+        "男：再见！",
+        "短文：",
+        "1. 两人正在讨论去当地慈善活动做志愿者的可能性。",
+        "2. 该慈善活动在社区中心举办。",
+        "3. 志愿工作包括组织活动和管理登记台。",
+        "4. 两人已约定第二天在中心见面。"
+      ],
+      "vocab": [
+        {
+          "term": "charity event",
+          "pos": "phr.",
+          "meaning": "慈善活动",
+          "note": "charity 指慈善事业或慈善机构，此处作定语。",
+          "example": "The school held a charity event for the flood victims."
+        },
+        {
+          "term": "shift",
+          "pos": "n.",
+          "meaning": "（轮班的）班次",
+          "note": "morning shift 早班、night shift 夜班；也可指「转变」。",
+          "example": "She works the morning shift at the hospital."
+        },
+        {
+          "term": "commit to",
+          "pos": "phr.",
+          "meaning": "承诺投入；承担",
+          "note": "commit to sth/doing sth，名词 commitment。",
+          "example": "Can you commit to two hours a week?"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "They need help with organizing the activities and managing the registration desk.",
+          "structure": "主谓宾 + 介词短语：need help with + 并列动名词 organizing… and managing…",
+          "translation": "他们需要人帮忙组织活动、管理登记台。",
+          "note": "help with doing 是固定搭配，不能写 help to doing；两个动名词由 with 统辖，朗读时 and 前略停。"
         }
       ]
     }

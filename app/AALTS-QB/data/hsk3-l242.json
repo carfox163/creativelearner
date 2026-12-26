@@ -25,10 +25,10 @@
           "type": "single",
           "q": "小明为什么打电话给快递公司？",
           "options": [
+            "包裹地址错误",
             "包裹破损",
-            "包裹丢失",
             "包裹未及时送达",
-            "包裹地址错误"
+            "包裹丢失"
           ],
           "ans": 2,
           "explain": "根据对话内容，小明打电话是因为他的快递包裹一直没有送到。",
@@ -39,9 +39,9 @@
           "q": "快递员重新寄了什么？",
           "options": [
             "新的包裹",
+            "快递费",
             "退款",
-            "快递单",
-            "快递费"
+            "快递单"
           ],
           "ans": 0,
           "explain": "根据对话内容，快递员重新寄了一份新的包裹。",
@@ -52,13 +52,55 @@
           "q": "小明对快递公司的态度是什么？",
           "options": [
             "很生气",
-            "很满意",
+            "很无所谓",
             "很失望",
-            "很无所谓"
+            "很满意"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话内容，小明表示不麻烦，并谢谢快递公司，说明他很满意。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Xiaoming has shopped online often lately, and his express packages always aren't delivered on time. One day he called the courier company to ask why.",
+        "M: Hello, this is Xiaoming; my express package still hasn't been delivered.",
+        "W: Hello, Mr. Xiaoming, when was the package sent?",
+        "M: It was sent three days ago; I scheduled delivery for tomorrow afternoon.",
+        "W: OK, let me check. Oh, it turns out your address was wrong; we sent a replacement.",
+        "M: Oh, I see, then sorry to trouble you.",
+        "W: No trouble, it was our mistake; we'll deliver it to you as soon as possible.",
+        "M: OK, thank you.",
+        "Xiaoming hung up, thinking that next time he must check the address carefully when sending a courier. The next day, the courier did bring the new package."
+      ],
+      "vocab": [
+        {
+          "term": "快递包裹",
+          "pos": "n.",
+          "meaning": "快递寄送的包裹。",
+          "note": "快件包裹。",
+          "example": "我的快递包裹一直没有送到。"
+        },
+        {
+          "term": "快递公司",
+          "pos": "n.",
+          "meaning": "承接快递配送的公司。",
+          "note": "配送企业。",
+          "example": "他打电话给快递公司询问原因。"
+        },
+        {
+          "term": "地址",
+          "pos": "n.",
+          "meaning": "收件的地点。",
+          "note": "收货地点。",
+          "example": "请填写收件地址。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "小明挂了电话，心想以后寄快递一定要仔细核对地址。",
+          "structure": "小明 为主语，挂了电话、心想 为连贯谓语，以后寄快递一定要仔细核对地址 为心理活动从句。",
+          "translation": "Xiaoming hung up, thinking that next time he must check the address carefully when sending a courier.",
+          "note": "express package 指快递包裹；address 指地址。"
         }
       ]
     }

@@ -25,12 +25,12 @@
           "type": "match",
           "q": "顾客想了解什么？",
           "options": [
-            "维修费用",
+            "维修流程",
             "维修时间",
-            "维修地点",
-            "维修流程"
+            "维修费用",
+            "维修地点"
           ],
-          "ans": 3,
+          "ans": 0,
           "explain": "顾客问的是维修流程，对话开头明确提到。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "维修手机大概需要多长时间？",
           "options": [
+            "整天",
             "1小时",
-            "半小时",
             "1分钟",
-            "整天"
+            "半小时"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "维修人员提到检查手机需要大约半小时。",
           "score": 1
         },
@@ -52,11 +52,11 @@
           "q": "顾客的什么坏了？",
           "options": [
             "手机电池",
-            "手机屏幕",
             "手机摄像头",
+            "手机屏幕",
             "手机充电器"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "顾客明确说手机屏幕坏了。",
           "score": 1
         },
@@ -64,14 +64,53 @@
           "type": "match",
           "q": "维修完成后顾客如何取手机？",
           "options": [
-            "直接来店取",
-            "快递寄回家",
             "网上远程取",
+            "快递寄回家",
+            "直接来店取",
             "由维修人员送上门"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "维修人员提到修好之后会通知顾客来取。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, how can I help you?",
+        "W: My phone screen is broken; I'd like to ask about the repair process.",
+        "M: No problem. First register here, then we'll check the phone, about half an hour. We'll notify you to pick it up after it's fixed.",
+        "W: Okay, how much is the fee?",
+        "M: The fee varies by phone model and damage; please show me the phone first.",
+        "W: Okay."
+      ],
+      "vocab": [
+        {
+          "term": "维修",
+          "pos": "动词",
+          "meaning": "修理维护",
+          "note": "也称修理",
+          "example": "维修流程。"
+        },
+        {
+          "term": "屏幕",
+          "pos": "名词",
+          "meaning": "显示屏幕",
+          "note": "也称显示屏",
+          "example": "手机屏幕坏了。"
+        },
+        {
+          "term": "损坏",
+          "pos": "动词/名词",
+          "meaning": "破损毁坏",
+          "note": "也称破损",
+          "example": "损坏情况。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "根据手机型号和损坏情况，费用不同，您先给我看看手机吧。",
+          "structure": "条件句：先写根据型号与损坏情况费用不同，再接先看看手机。",
+          "translation": "The fee varies by phone model and damage; please show me the phone first.",
+          "note": "“根据”即依据。"
         }
       ]
     }

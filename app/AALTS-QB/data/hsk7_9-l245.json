@@ -24,12 +24,12 @@
           "type": "single",
           "q": "患者最近出现了什么症状？",
           "options": [
+            "发热",
             "头痛",
-            "头晕",
             "咳嗽",
-            "发热"
+            "头晕"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话中患者的回答'最近有些头晕，早上起来特别明显'，可知患者最近出现了头晕的症状。",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "single",
           "q": "医生建议患者每天监测什么？",
           "options": [
+            "心率",
             "体温",
-            "血压和血糖",
             "血常规",
-            "心率"
+            "血压和血糖"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话中医生的回答'建议你每天监测一次血压和血糖'，可知医生建议患者每天监测血压和血糖。",
           "score": 1
         },
@@ -50,9 +50,9 @@
           "type": "single",
           "q": "医生建议患者下周做什么？",
           "options": [
-            "换药",
-            "继续观察",
             "住院治疗",
+            "继续观察",
+            "换药",
             "手术治疗"
           ],
           "ans": 1,
@@ -64,13 +64,54 @@
           "q": "患者是否需要调整药物？",
           "options": [
             "需要立即调整",
-            "暂时不需要调整",
+            "需要减少剂量",
             "需要增加剂量",
-            "需要减少剂量"
+            "暂时不需要调整"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话中医生的回答'目前先不用调整，继续观察'，可知患者暂时不需要调整药物。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: How are you lately? Is blood pressure under control?",
+        "W: OK, but lately dizzy, especially on waking.",
+        "M: Have you checked blood sugar?",
+        "W: Yes, fasting sugar a bit high, but not serious.",
+        "M: Monitor blood pressure and sugar once daily, watch diet, cut greasy and sweet, exercise more.",
+        "W: OK, I'll watch it. Should I adjust medication?",
+        "M: Not yet; keep observing, come back next week for review.",
+        "W: OK, thanks doctor."
+      ],
+      "vocab": [
+        {
+          "term": "血压",
+          "pos": "名词",
+          "meaning": "血管压力。",
+          "note": "血压控制；监测血压。",
+          "example": "血压控制得好吗？"
+        },
+        {
+          "term": "血糖",
+          "pos": "名词",
+          "meaning": "血液葡萄糖含量。",
+          "note": "监测血糖；血糖高。",
+          "example": "有没有测量过血糖？"
+        },
+        {
+          "term": "空腹",
+          "pos": "形容词",
+          "meaning": "未进食状态。",
+          "note": "空腹血糖；空腹。",
+          "example": "空腹血糖有点高。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "建议你每天监测一次血压和血糖，注意饮食，少吃油腻和甜食，多运动。",
+          "structure": "医嘱并列：监测指标、注意饮食、多运动。",
+          "translation": "Monitor blood pressure and sugar once daily, watch diet, cut greasy and sweet, exercise more.",
+          "note": "“监测”用 monitor；油腻=greasy；甜食=sweet。"
         }
       ]
     },
@@ -85,12 +126,12 @@
           "type": "single",
           "q": "患者挂号时需要提供哪些证件？",
           "options": [
-            "学生证",
             "身份证和医保卡",
-            "驾驶证",
-            "护照"
+            "护照",
+            "学生证",
+            "驾驶证"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据文中的描述'挂号时需要提供身份证和医保卡，如果没有医保卡可以提供社保卡'，可知患者挂号时需要提供身份证和医保卡。",
           "score": 1
         },
@@ -98,12 +139,12 @@
           "type": "single",
           "q": "普通门诊的挂号费是多少？",
           "options": [
-            "5元",
-            "10元",
             "20元",
-            "50元"
+            "50元",
+            "5元",
+            "10元"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据文中的描述'普通门诊一般是10元'，可知普通门诊的挂号费是10元。",
           "score": 1
         },
@@ -111,12 +152,12 @@
           "type": "single",
           "q": "患者挂好号后需要做什么？",
           "options": [
-            "直接就诊",
-            "领取挂号单并按时间就诊",
             "支付费用",
-            "等待叫号"
+            "等待叫号",
+            "直接就诊",
+            "领取挂号单并按时间就诊"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据文中的描述'挂好号后，患者可以领取挂号单，按照挂号单上的时间到相应科室就诊'，可知患者挂好号后需要领取挂号单并按时间就诊。",
           "score": 1
         },
@@ -124,14 +165,48 @@
           "type": "single",
           "q": "现在很多医院实现了什么服务？",
           "options": [
-            "手动挂号",
             "一站式服务",
             "自助挂号",
+            "手动挂号",
             "在线预约"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据文中的描述'现在很多医院都实现了一站式服务，患者可以在一个窗口完成挂号、缴费、取号等所有操作'，可知现在很多医院实现了一站式服务。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Today we explain hospital registration. First, register at the counter or self-service machine. Many hospitals support online booking via website or app. Registration needs ID and medical insurance card; without it, a social security card works. The fee varies by department: general clinic 10 RMB, specialty 20–50. After registering, take the slip and see the doctor by its time. For tests, pay at the window then go to the test department. Many hospitals now offer one-stop service: register, pay and collect the number at one window, very convenient."
+      ],
+      "vocab": [
+        {
+          "term": "挂号",
+          "pos": "动词",
+          "meaning": "登记就诊手续。",
+          "note": "挂号窗口；网上预约挂号。",
+          "example": "患者需要到挂号窗口挂号。"
+        },
+        {
+          "term": "医保卡",
+          "pos": "名词",
+          "meaning": "医保凭证。",
+          "note": "医保卡；社保卡。",
+          "example": "挂号时需要提供身份证和医保卡。"
+        },
+        {
+          "term": "一站式服务",
+          "pos": "名词",
+          "meaning": "单点办完多项业务。",
+          "note": "一站式服务；一个窗口。",
+          "example": "实现了一站式服务。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "现在很多医院都实现了一站式服务，患者可以在一个窗口完成挂号、缴费、取号等所有操作，非常方便。",
+          "structure": "说明服务便利：一站式完成挂号缴费取号。",
+          "translation": "Many hospitals now offer one-stop service: register, pay and collect the number at one window, very convenient.",
+          "note": "“一站式”=one-stop；缴费=pay；取号=collect the number。"
         }
       ]
     }

@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "这家酒店的位置在哪里？",
           "options": [
-            "A. 在郊区",
             "B. 在市中心附近",
+            "A. 在郊区",
             "C. 在机场附近",
             "D. 在火车站附近"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话中的描述，这家酒店的位置很好，就在市中心附近。",
           "score": 1
         },
@@ -36,12 +36,12 @@
           "type": "ldialog",
           "q": "这家酒店的服务怎么样？",
           "options": [
-            "A. 服务很差",
-            "B. 服务一般",
             "C. 服务还不错",
-            "D. 服务非常差"
+            "D. 服务非常差",
+            "A. 服务很差",
+            "B. 服务一般"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中的描述，酒店的服务还不错，前台工作人员态度很好。",
           "score": 1
         },
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "这家酒店的价格如何？",
           "options": [
-            "A. 很便宜",
-            "B. 有点贵",
+            "D. 价格适中",
             "C. 非常贵",
-            "D. 价格适中"
+            "B. 有点贵",
+            "A. 很便宜"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话中的描述，价格有点贵，但考虑到它的位置和服务，还是值得的。",
           "score": 1
         },
@@ -62,14 +62,59 @@
           "type": "ldialog",
           "q": "旅行者去了哪些景点？",
           "options": [
-            "A. 故宫和长城",
-            "B. 颐和园和天安门",
             "C. 故宫和颐和园",
-            "D. 天安门和长城"
+            "B. 颐和园和天安门",
+            "D. 天安门和长城",
+            "A. 故宫和长城"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中的描述，旅行者去了故宫和颐和园。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Which hotel did you stay at last night?",
+        "W: One called Oriental Dream; good location, near downtown.",
+        "M: How was the service?",
+        "W: Pretty good, front desk staff nice, room clean and comfortable.",
+        "M: How's the price?",
+        "W: A bit pricey, but considering location and service, worth it.",
+        "M: What other sights did you visit?",
+        "W: The Forbidden City and Summer Palace, both magnificent.",
+        "M: What's your impression of the trip?",
+        "W: Overall pleasant, especially the hotel's location and room facilities impressed me.",
+        "M: Would you choose this hotel again?",
+        "W: If I come to Beijing again, I may consider it."
+      ],
+      "vocab": [
+        {
+          "term": "酒店",
+          "pos": "名词",
+          "meaning": "供住宿的场所。",
+          "note": "住酒店；酒店位置。",
+          "example": "你昨晚在哪家酒店住的？"
+        },
+        {
+          "term": "市中心",
+          "pos": "名词",
+          "meaning": "城市中心区域。",
+          "note": "市中心附近；靠近市中心。",
+          "example": "位置很好，就在市中心附近。"
+        },
+        {
+          "term": "设施",
+          "pos": "名词",
+          "meaning": "配备的设备装置。",
+          "note": "房间设施；酒店设施。",
+          "example": "房间设施让我印象深刻。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "服务还不错，前台工作人员态度很好，房间也很干净舒适。",
+          "structure": "评价服务不错，前台态度好，房间干净舒适。",
+          "translation": "Pretty good, front desk staff nice, room clean and comfortable.",
+          "note": "“前台”用 front desk；并列服务与房间评价；comfortable 表舒适。"
         }
       ]
     }

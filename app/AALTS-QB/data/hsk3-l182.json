@@ -25,9 +25,9 @@
           "type": "ldialog",
           "q": "根据对话，王女士在网上购物时最注意什么？",
           "options": [
-            "A. 价格",
-            "B. 商品评价",
             "C. 商品颜色",
+            "B. 商品评价",
+            "A. 价格",
             "D. 卖家地址"
           ],
           "ans": 1,
@@ -39,11 +39,11 @@
           "q": "对话中提到的支付方式是哪几种？",
           "options": [
             "A. 银行卡和支付宝",
+            "D. 支付宝和现金",
             "B. 微信支付和支付宝",
-            "C. 储蓄卡和微信支付",
-            "D. 支付宝和现金"
+            "C. 储蓄卡和微信支付"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "王女士提到她一般用支付宝或者微信支付。",
           "score": 1
         },
@@ -53,10 +53,10 @@
           "options": [
             "A. 不和卖家沟通",
             "B. 立即退货",
-            "C. 及时和卖家沟通",
-            "D. 忽略问题"
+            "D. 忽略问题",
+            "C. 及时和卖家沟通"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "对话中提到遇到问题要及时和卖家沟通。",
           "score": 1
         },
@@ -64,14 +64,60 @@
           "type": "ldialog",
           "q": "卖家可能会怎么做来刷好评？",
           "options": [
-            "A. 提供优惠价格",
             "B. 刷好评",
+            "A. 提供优惠价格",
             "C. 提供免费样品",
             "D. 提供送货上门服务"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "对话中提到有些卖家会刷好评。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Have you bought anything online lately?",
+        "W: Yes, I bought a piece of clothing lately, but I'm a bit worried about quality.",
+        "M: When shopping online, do you pay attention to the product reviews?",
+        "W: Yes, I usually look at other buyers' reviews, as well as product pictures and details.",
+        "M: Then watch out for some fake reviews; some sellers buy good reviews.",
+        "W: OK, I also check the seller's reputation; if the reputation is bad, I won't buy.",
+        "M: Right, reputation matters. Also, choose a regular payment method when paying.",
+        "W: Yes, I usually use Alipay or WeChat Pay, which feels safer.",
+        "M: If you run into problems, communicate with the seller in time, don't delay.",
+        "W: Right, communication matters; it can avoid a lot of trouble.",
+        "M: What do you think?",
+        "W: I think online shopping is convenient, but watch safety too.",
+        "M: That's right, safety first."
+      ],
+      "vocab": [
+        {
+          "term": "评价",
+          "pos": "n.",
+          "meaning": "买家对商品的打分留言。",
+          "note": "买家反馈。",
+          "example": "我通常会看看其他买家的评价。"
+        },
+        {
+          "term": "信誉",
+          "pos": "n.",
+          "meaning": "商家的口碑可信度。",
+          "note": "信用口碑。",
+          "example": "我还会看看卖家的信誉。"
+        },
+        {
+          "term": "支付方式",
+          "pos": "n.",
+          "meaning": "付款的渠道。",
+          "note": "如支付宝、微信。",
+          "example": "付款的时候要选择正规的支付方式。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "对，信誉很重要。还有，付款的时候要选择正规的支付方式。",
+          "structure": "省略主语 I 的应答句；信誉 为主语，很重要 为表语；付款的时候 为时间，要选择 为谓语，正规的支付方式 为宾语。",
+          "translation": "Right, reputation matters. Also, choose a regular payment method when paying.",
+          "note": "reputation 指信誉；payment method 指支付方式。"
         }
       ]
     }

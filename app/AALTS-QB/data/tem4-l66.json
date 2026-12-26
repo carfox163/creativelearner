@@ -24,39 +24,39 @@
           "type": "match",
           "q": "What is the main reason for the delay in the parcel delivery?",
           "options": [
+            "A holiday closure",
             "A technical issue at the sorting center",
             "Heavy traffic on the delivery route",
-            "A customs inspection",
-            "A holiday closure"
+            "A customs inspection"
           ],
-          "ans": 0,
-          "explain": "中文解析：包裹延误的主要原因是分拣中心的技術問題。",
+          "ans": 1,
+          "explain": "包裹延误的主要原因是分拣中心的技術問題。",
           "score": 1
         },
         {
           "type": "match",
           "q": "When is the parcel expected to be delivered?",
           "options": [
-            "Today",
-            "Tomorrow",
             "Next week",
-            "Next month"
+            "Next month",
+            "Today",
+            "Tomorrow"
           ],
-          "ans": 1,
-          "explain": "中文解析：包裹預計明天到達。",
+          "ans": 3,
+          "explain": "包裹預計明天到達。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What does Chloe do for the company?",
           "options": [
-            "She is a delivery driver",
-            "She works at the sorting center",
             "She is a customer service representative",
-            "She is a project manager"
+            "She is a project manager",
+            "She works at the sorting center",
+            "She is a delivery driver"
           ],
-          "ans": 2,
-          "explain": "中文解析：克洛伊是公司的客戶服務代表。",
+          "ans": 0,
+          "explain": "克洛伊是公司的客戶服務代表。",
           "score": 1
         },
         {
@@ -64,13 +64,52 @@
           "q": "What number is mentioned in the conversation?",
           "options": [
             "42",
-            "73",
+            "256",
             "108",
-            "256"
+            "73"
           ],
-          "ans": 1,
-          "explain": "中文解析：對話中提到數字73。",
+          "ans": 3,
+          "explain": "對話中提到數字73。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：早上好克洛伊，我的包裹有消息了吗？",
+        "女：早上好，我查下追踪系统。分拣中心技术问题导致延误，明天前应能送达。",
+        "男：哦，希望如此，我等着它赶关键项目截止日期。",
+        "女：理解。若明天还没到，告诉我，我升级处理。",
+        "男：谢谢克洛伊，真感谢帮忙。",
+        "女：不客气，祝愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "sorting center",
+          "pos": "n.",
+          "meaning": "分拣中心；分拨中心",
+          "note": "可数。",
+          "example": "Sorting center."
+        },
+        {
+          "term": "deadline",
+          "pos": "n.",
+          "meaning": "截止日期；最后期限",
+          "note": "可数。",
+          "example": "Project deadline."
+        },
+        {
+          "term": "escalate",
+          "pos": "v.",
+          "meaning": "升级处理；上报",
+          "note": "及物动词。",
+          "example": "Escalate the matter."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "I see... there was a delay due to a technical issue at the sorting center.",
+          "structure": "there be 句型；due to 引出原因。",
+          "translation": "分拣中心技术问题导致延误。",
+          "note": "sorting center 分拣中心；deadline 截止日期。"
         }
       ]
     }

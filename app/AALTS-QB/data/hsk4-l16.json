@@ -36,10 +36,10 @@
           "type": "ldialog",
           "q": "志愿者需要做什么准备？",
           "options": [
-            "不需要任何准备",
+            "需要自己找老人",
             "需要自己准备礼物",
             "需要接受培训",
-            "需要自己找老人"
+            "不需要任何准备"
           ],
           "ans": 2,
           "explain": "根据对话内容，志愿者中心会进行培训，所以需要接受培训。",
@@ -49,10 +49,10 @@
           "type": "ldialog",
           "q": "报名方式是什么？",
           "options": [
+            "发邮件报名",
             "打电话报名",
-            "去中心报名",
             "加微信报名",
-            "发邮件报名"
+            "去中心报名"
           ],
           "ans": 2,
           "explain": "根据对话内容，报名方式是加微信然后回复“报名”。",
@@ -63,13 +63,55 @@
           "q": "这位女士是否同意参加？",
           "options": [
             "同意参加",
+            "需要考虑一下",
             "不同意参加",
-            "不确定是否参加",
-            "需要考虑一下"
+            "不确定是否参加"
           ],
           "ans": 0,
           "explain": "根据对话内容，这位女士表示周末有时间，并且说“太好了”，说明她同意参加。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, are you looking for volunteer work?",
+        "W: Yes, lately I want to find volunteer work and help with something.",
+        "M: Our center is organizing a weekend visit to the senior home to keep the elderly company; if you have time you can join.",
+        "W: Sure, I have time on weekends, but I don't know much about the elderly; is that OK?",
+        "M: No problem. We'll give some training, and other volunteers will be there too; it won't be too hard.",
+        "W: Great, then how do I sign up?",
+        "M: You can add this WeChat and reply \"sign up\".",
+        "W: OK, thank you!",
+        "M: You're welcome. We look forward to you joining us!"
+      ],
+      "vocab": [
+        {
+          "term": "志愿者",
+          "pos": "名词",
+          "meaning": "义务服务的人",
+          "note": "也称义工",
+          "example": "志愿者工作。"
+        },
+        {
+          "term": "敬老院",
+          "pos": "名词",
+          "meaning": "养老居住场所",
+          "note": "也称养老院",
+          "example": "去敬老院陪伴老人。"
+        },
+        {
+          "term": "报名",
+          "pos": "动词",
+          "meaning": "登记参加",
+          "note": "也称报上名",
+          "example": "怎么报名呢？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "是的，我最近想找一份志愿者工作，可以帮忙做些什么。",
+          "structure": "承接句：先肯定在找志愿者工作，后句说明想帮忙做些事情。",
+          "translation": "Yes, lately I want to find volunteer work and help with something.",
+          "note": "“志愿者”即义工；“帮忙”即协助。"
         }
       ]
     }

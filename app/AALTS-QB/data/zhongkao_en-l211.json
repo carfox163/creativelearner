@@ -21,56 +21,97 @@
       "answers": [],
       "quiz": [
         {
-          "type": "ldialog",
-          "q": "What is the man doing at the bank?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Applying for a credit card",
+            "Opening a savings account",
+            "Exchanging foreign currency",
+            "Taking out a loan"
           ],
-          "ans": 0,
-          "explain": "他在银行开户。",
-          "score": 1
+          "ans": 1,
+          "explain": "原文开头男士说 I would like to open a savings account，即他要在银行开一个储蓄账户。",
+          "type": "ldialog",
+          "q": "What does the man want to do at the bank?"
         },
         {
-          "type": "ldialog",
-          "q": "How much money does the man plan to deposit?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "8000 yuan",
+            "1000 yuan",
+            "3000 yuan",
+            "5000 yuan"
           ],
-          "ans": 0,
-          "explain": "他计划存5000元。",
-          "score": 1
+          "ans": 3,
+          "explain": "原文男士说明计划存入 5000 元，其余金额属干扰项。",
+          "type": "ldialog",
+          "q": "How much does the man plan to deposit?"
         },
         {
-          "type": "ldialog",
-          "q": "Does the man sign up for online banking?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "He uses the offline branch only",
+            "No, he declines it",
+            "Yes, he signs up for online banking",
+            "He only asks about it"
           ],
-          "ans": 0,
-          "explain": "他签了名上网银行服务。",
-          "score": 1
+          "ans": 2,
+          "explain": "原文女士询问后男士同意开通网上银行并签名办理，因此答「是」。",
+          "type": "ldialog",
+          "q": "Does he sign up for online banking?"
         },
         {
-          "type": "ldialog",
-          "q": "How long will it take to get the account card?",
           "options": [
-            "A",
-            "B",
-            "C",
-            "D"
+            "Two weeks",
+            "One week",
+            "The same day",
+            "Three business days"
           ],
-          "ans": 0,
-          "explain": "需要三天时间。",
-          "score": 1
+          "ans": 3,
+          "explain": "原文说明账户卡需要三天后领取，注意区分当场可取的其他材料。",
+          "type": "ldialog",
+          "q": "How long until the account card is ready?"
+        }
+      ],
+      "translation": [
+        "男：早上好，小姐，我想开一个储蓄账户。",
+        "女：早上好，先生，没问题，我们可以帮您办理。您带证件了吗？",
+        "男：带了，这是我的身份证和护照。",
+        "女：好的。麻烦填一下这张表，只要几分钟。",
+        "男：好。[停顿] 填好了。",
+        "女：谢谢。请问您最初想存多少钱？",
+        "男：我想存 5000 元。",
+        "女：好的。我们还提供网上银行服务，需要开通吗？",
+        "男：好的，我想在网上管理账户。",
+        "女：好的，我们会处理您的申请，账户号和卡片三个工作日内寄到。可以吗？",
+        "男：可以，没问题。非常感谢。",
+        "女：不客气，祝您愉快！"
+      ],
+      "vocab": [
+        {
+          "term": "savings account",
+          "pos": "n.",
+          "meaning": "储蓄账户",
+          "note": "deposit account 存款账户",
+          "example": "Open a savings account."
+        },
+        {
+          "term": "identification",
+          "pos": "n.",
+          "meaning": "身份证明",
+          "note": "ID 证件",
+          "example": "Any identification with you."
+        },
+        {
+          "term": "deposit",
+          "pos": "v./n.",
+          "meaning": "存入；存款",
+          "note": "put in 存入",
+          "example": "Deposit initially."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "We also offer online banking services.",
+          "structure": "We 为主语，offer 为谓语，online banking services 为宾语，also 为程度状语。",
+          "translation": "我们还提供网上银行服务。",
+          "note": "identification 指身份证明；deposit 指存入。"
         }
       ]
     }

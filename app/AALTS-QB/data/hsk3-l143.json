@@ -24,7 +24,7 @@
           "type": "short",
           "q": "去地铁站应该先怎么走？",
           "options": [],
-          "ans": "0",
+          "ans": "先沿着这条路走，然后左转。",
           "explain": "得分点1：理解左转；得分点2：理解走两个路口；得分点3：识别问路场景",
           "score": 0
         },
@@ -32,7 +32,7 @@
           "type": "short",
           "q": "去地铁站需要左转吗？",
           "options": [],
-          "ans": "1",
+          "ans": "需要左转。",
           "explain": "得分点1：识别左转信息；得分点2：判断是否为必经之路",
           "score": 0
         },
@@ -40,9 +40,45 @@
           "type": "short",
           "q": "去地铁站需要走几个路口？",
           "options": [],
-          "ans": "2",
+          "ans": "需要走两个路口。",
           "explain": "得分点1：理解两个路口；得分点2：区分数字信息",
           "score": 0
+        }
+      ],
+      "translation": [
+        "M: Hello, excuse me, how do I get to the subway station?",
+        "W: OK, you can first walk along this road, then turn left, and after two intersections you'll see the subway station.",
+        "M: Oh, I see, thanks!"
+      ],
+      "vocab": [
+        {
+          "term": "地铁站",
+          "pos": "n.",
+          "meaning": "城市地铁的乘车站点。",
+          "note": "地铁车站。",
+          "example": "再走两个路口，就能看到地铁站了。"
+        },
+        {
+          "term": "路口",
+          "pos": "n.",
+          "meaning": "道路交叉的地方。",
+          "note": "十字交叉口。",
+          "example": "再走两个路口。"
+        },
+        {
+          "term": "左转",
+          "pos": "phr.",
+          "meaning": "朝左手方向转弯。",
+          "note": "即向左拐。",
+          "example": "然后左转。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "好的，你可以先沿着这条路走，然后左转，再走两个路口，就能看到地铁站了。",
+          "structure": "省略主语 I 的应答句；你 为主语，可以先沿着这条路走、然后左转、再走两个路口 为连贯谓语，就能看到地铁站 为结果。",
+          "translation": "OK, you can first walk along this road, then turn left, and after two intersections you'll see the subway station.",
+          "note": "subway station 指地铁站；intersection 指路口。"
         }
       ]
     }

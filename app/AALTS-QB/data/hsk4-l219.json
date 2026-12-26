@@ -25,12 +25,12 @@
           "type": "match",
           "q": "这位乘客是第一次坐飞机吗？",
           "options": [
-            "是的，她很紧张",
             "不是，她经常坐飞机",
             "她不确定是否紧张",
-            "她没有行李要托运"
+            "她没有行李要托运",
+            "是的，她很紧张"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "根据对话中 '这是我第一次坐飞机，有点紧张' 可以确定答案。",
           "score": 1
         },
@@ -38,10 +38,10 @@
           "type": "match",
           "q": "乘客要去哪里？",
           "options": [
-            "北京",
             "广州",
+            "深圳",
             "上海",
-            "深圳"
+            "北京"
           ],
           "ans": 2,
           "explain": "根据对话中 '我要值机去上海' 可以确定答案。",
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "乘客有多少行李要托运？",
           "options": [
+            "超过20公斤",
             "没有行李",
             "一个箱子",
-            "两个箱子",
-            "超过20公斤"
+            "两个箱子"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话中 '有两个箱子，大概20公斤' 可以确定答案。",
           "score": 1
         },
@@ -64,14 +64,55 @@
           "type": "match",
           "q": "值机员询问乘客什么问题？",
           "options": [
+            "乘客是否第一次坐飞机",
             "乘客的年龄",
             "乘客的航班号",
-            "乘客是否第一次坐飞机",
             "乘客的住址"
           ],
-          "ans": 2,
+          "ans": 0,
           "explain": "根据对话中 '您是第一次乘坐我们航空公司的航班吗？' 可以确定答案。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, what business would you like to handle?",
+        "W: I want to check in for Shanghai.",
+        "M: Hello, please show me your passport and ticket. Is this your first flight with our airline?",
+        "W: Yes, this is my first time flying, I'm a little nervous.",
+        "M: No problem, we'll help you board smoothly. Do you have baggage to check?",
+        "W: Two suitcases, about twenty kilograms.",
+        "M: Okay, please weigh them.",
+        "W: Thank you, hope everything goes smoothly."
+      ],
+      "vocab": [
+        {
+          "term": "值机",
+          "pos": "动词",
+          "meaning": "办理登机",
+          "note": "也称办理登机",
+          "example": "值机去上海。"
+        },
+        {
+          "term": "护照",
+          "pos": "名词",
+          "meaning": "身份证件",
+          "note": "也称通行证件",
+          "example": "护照和机票。"
+        },
+        {
+          "term": "托运",
+          "pos": "动词",
+          "meaning": "交运行李",
+          "note": "也称交运",
+          "example": "行李要托运。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "没关系，我们会帮您顺利登机的。",
+          "structure": "安慰句：先写没关系，再接会帮您顺利登机。",
+          "translation": "No problem, we'll help you board smoothly.",
+          "note": "“顺利登机”即平安登机。"
         }
       ]
     }

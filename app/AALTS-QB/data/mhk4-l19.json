@@ -24,9 +24,9 @@
           "type": "ldialog",
           "q": "女士接到银行客服电话时，对方声称什么？",
           "options": [
-            "A. 她的账户有存款奖励",
-            "B. 她的卡涉嫌洗钱",
             "C. 她需要升级银行账户",
+            "B. 她的卡涉嫌洗钱",
+            "A. 她的账户有存款奖励",
             "D. 她中了彩票大奖"
           ],
           "ans": 1,
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "男士是如何判断电话是诈骗的？",
           "options": [
+            "D. 因为电话是前天打来的",
             "A. 因为对方说得太专业",
-            "B. 因为银行不会要求转账",
             "C. 因为女士很慌张",
-            "D. 因为电话是前天打来的"
+            "B. 因为银行不会要求转账"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "根据对话原文，男士认为银行不会通过电话要求转账，所以判断是诈骗。",
           "score": 1
         },
@@ -50,12 +50,12 @@
           "type": "ldialog",
           "q": "根据对话，男士建议女士以后遇到类似情况怎么做？",
           "options": [
-            "A. 直接相信对方",
             "B. 挂掉电话并核实",
+            "A. 直接相信对方",
             "C. 立即转账",
             "D. 回拨对方电话"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话原文，男士建议女士挂掉电话，直接去银行柜台或者官网查询。",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "对话中提到，网络安全防范最重要的是什么？",
           "options": [
-            "A. 学会使用网络工具",
+            "D. 购买网络安全保险",
             "B. 保护好自己的财产安全",
             "C. 经常更换密码",
-            "D. 购买网络安全保险"
+            "A. 学会使用网络工具"
           ],
           "ans": 1,
           "explain": "根据对话原文，网络安全防范最重要的是保护好自己的财产安全。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Have you had a call claiming to be a bank clerk, saying your account is abnormal?",
+        "W: Yes, the day before yesterday: it said my card was tied to money laundering, and asked me to transfer to their safe account.",
+        "M: That's surely a scam! Banks never ask for transfers by phone.",
+        "W: I felt off, but panicked a little; luckily I didn't transfer.",
+        "M: Next time, verify first; hang up, and go to the branch or official website to check.",
+        "W: Right, I'll watch out. Online scams are so many, hard to guard against.",
+        "M: Yes, learn more and stay alert.",
+        "W: Right, protecting property matters most."
+      ],
+      "vocab": [
+        {
+          "term": "诈骗",
+          "pos": "名词",
+          "meaning": "欺诈行为。",
+          "note": "诈骗。",
+          "example": "网络诈骗。"
+        },
+        {
+          "term": "洗钱",
+          "pos": "动词",
+          "meaning": "非法洗白资金。",
+          "note": "洗钱。",
+          "example": "涉嫌洗钱。"
+        },
+        {
+          "term": "警惕性",
+          "pos": "名词",
+          "meaning": "防备警觉。",
+          "note": "提高警惕性。",
+          "example": "提高警惕性。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "你以后遇到这种情况，一定要先核实，可以挂掉电话，直接去银行柜台或者官网查询。",
+          "structure": "处置：先核实、挂断、柜台/官网查。",
+          "translation": "Verify first; hang up, check branch or official website.",
+          "note": "洗钱=money laundering。"
         }
       ]
     }

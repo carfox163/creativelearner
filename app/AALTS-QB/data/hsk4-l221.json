@@ -25,12 +25,12 @@
           "type": "match",
           "q": "李阿姨之前学过什么？",
           "options": [
-            "书法",
             "绘画",
-            "电脑",
-            "摄影"
+            "摄影",
+            "书法",
+            "电脑"
           ],
-          "ans": 0,
+          "ans": 2,
           "explain": "根据对话第一轮，李阿姨提到之前喜欢书法。",
           "score": 1
         },
@@ -38,12 +38,12 @@
           "type": "match",
           "q": "王老师建议李阿姨报什么班？",
           "options": [
+            "摄影班",
             "书法班",
             "绘画班",
-            "电脑班",
-            "摄影班"
+            "电脑班"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话第二轮，王老师建议李阿姨报电脑班。",
           "score": 1
         },
@@ -51,12 +51,12 @@
           "type": "match",
           "q": "李阿姨最终报了什么班？",
           "options": [
+            "摄影班",
             "书法班",
             "绘画班",
-            "电脑班",
-            "摄影班"
+            "电脑班"
           ],
-          "ans": 2,
+          "ans": 3,
           "explain": "根据对话最后一轮，李阿姨报名了电脑班。",
           "score": 1
         },
@@ -65,13 +65,51 @@
           "q": "王老师认为摄影班怎么样？",
           "options": [
             "很轻松",
-            "老师不耐心",
             "不适合李阿姨",
+            "老师不耐心",
             "推荐给李阿姨"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "根据对话第三轮，王老师提到摄影班老师很耐心，但暗示电脑班更适合李阿姨，暗示摄影班可能不适合。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "Aunt Li: Teacher Wang, I'd like to sign up for a class next term; do you have any good suggestions?",
+        "M: You used to like calligraphy; now you can try our computer class, many elderly learn it well.",
+        "W: Computer? I'm a little worried I won't learn it well. What about the photography class?",
+        "M: The photography class is also good, the teacher is patient, but the computer class may suit you better.",
+        "Aunt Li: Okay, I'll sign up for the computer class to give it a try."
+      ],
+      "vocab": [
+        {
+          "term": "书法",
+          "pos": "名词",
+          "meaning": "毛笔书写",
+          "note": "也称书法艺术",
+          "example": "喜欢书法。"
+        },
+        {
+          "term": "摄影班",
+          "pos": "名词",
+          "meaning": "摄影培训班",
+          "note": "也称摄影课",
+          "example": "摄影班怎么样。"
+        },
+        {
+          "term": "耐心",
+          "pos": "形容词",
+          "meaning": "不厌烦",
+          "note": "也称耐烦",
+          "example": "老师很耐心。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "摄影班也不错，老师很耐心，但电脑班可能更适合你。",
+          "structure": "转折句：先写摄影班不错、老师耐心，用但转折说明电脑班更适合。",
+          "translation": "The photography class is also good, the teacher is patient, but the computer class may suit you better.",
+          "note": "“适合”即合宜。"
         }
       ]
     }

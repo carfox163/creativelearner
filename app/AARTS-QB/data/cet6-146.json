@@ -5,7 +5,11 @@
     "lang": "en",
     "title": "Algorithms and Information Choice（自编 · 算法推荐）",
     "source": "自编练习",
-    "tags": ["科技", "媒体", "社会现象"],
+    "tags": [
+      "科技",
+      "媒体",
+      "社会现象"
+    ],
     "year": "",
     "note": "自编仔细阅读练习，参考 CET-6 常见科技与社会题材及难度，未引用特定公开篇目；题目与答案由我方编写。"
   },
@@ -21,13 +25,13 @@
           "type": "careful",
           "q": "What do recommendation algorithms primarily aim to predict?",
           "options": [
-            "Which content is most accurate and fair",
-            "Which items will hold a user's attention longest",
             "Which sources pay the platform for promotion",
-            "Which opinions are shared by experts"
+            "Which opinions are shared by experts",
+            "Which items will hold a user's attention longest",
+            "Which content is most accurate and fair"
           ],
-          "ans": 1,
-          "explain": "第一段说明系统预测哪类内容最能留住用户注意力；A、D 是后文提到平台应兼顾却未必被算法优先的标准，C 原文未提及。",
+          "ans": 2,
+          "explain": "第一段说明系统预测哪类内容最能留住用户注意力；D、B 是后文提到平台应兼顾却未必被算法优先的标准，A 原文未提及。",
           "layer": "detail",
           "score": 2
         },
@@ -35,13 +39,13 @@
           "type": "careful",
           "q": "Which advantage of recommendation systems is mentioned in the passage?",
           "options": [
-            "They guarantee that all news is verified before display",
-            "They remove advertisements from users' feeds",
             "They help smaller creators reach a suitable audience",
-            "They force users to read opposing opinions"
+            "They force users to read opposing opinions",
+            "They remove advertisements from users' feeds",
+            "They guarantee that all news is verified before display"
           ],
-          "ans": 2,
-          "explain": "第二段提到小型创作者无需投放广告即可触达匹配受众；A、B、D 均与文意不符。",
+          "ans": 0,
+          "explain": "第二段提到小型创作者无需投放广告即可触达匹配受众；D、C、B 均与文意不符。",
           "layer": "detail",
           "score": 2
         },
@@ -49,12 +53,12 @@
           "type": "careful",
           "q": "What does a \"filter bubble\" refer to in the passage?",
           "options": [
-            "A technical fault that hides content from users",
-            "A limited view where most content confirms one's existing beliefs",
+            "A storage system that saves favorite articles",
             "A community of creators sharing similar backgrounds",
-            "A storage system that saves favorite articles"
+            "A technical fault that hides content from users",
+            "A limited view where most content confirms one's existing beliefs"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "第三段解释过滤气泡：用户觉得自己信息充足，实际看到的多来自单一方向，与既有信念一致；其余选项为字面或无关理解。",
           "layer": "infer",
           "score": 2
@@ -63,12 +67,12 @@
           "type": "careful",
           "q": "Why can exaggerated or false material spread faster than measured reporting?",
           "options": [
-            "It is checked more carefully by platform editors",
             "It draws stronger reactions and clicks, which the algorithm rewards",
             "It appeals mainly to expert readers",
-            "It takes less space on the screen"
+            "It takes less space on the screen",
+            "It is checked more carefully by platform editors"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "第四段指出强烈观点或惊人说法更易获得点击，算法奖励反应，夸大内容因此上升更快；其余选项原文未提及。",
           "layer": "infer",
           "score": 2
@@ -78,14 +82,52 @@
           "q": "What is the author's overall attitude toward recommendation algorithms?",
           "options": [
             "Fully supportive, since they make the web personal",
-            "Strongly critical, demanding their removal",
+            "Indifferent, regarding the issue as outside users' control",
             "Balanced: acknowledging benefits while warning about their narrowing effects",
-            "Indifferent, regarding the issue as outside users' control"
+            "Strongly critical, demanding their removal"
           ],
           "ans": 2,
-          "explain": "作者先肯定个性化与便利，再指出信息窄化、失实扩散等风险，末段探讨可能改进方向，态度中立辩证；A、B、D 均失之偏颇。",
+          "explain": "作者先肯定个性化与便利，再指出信息窄化、失实扩散等风险，末段探讨可能改进方向，态度中立辩证；A、D、B 均失之偏颇。",
           "layer": "attitude",
           "score": 2
+        }
+      ],
+      "translation": [
+        "当人们打开新闻应用或视频平台时，所看到的内容极少是随机挑选的。在屏幕背后，算法分析用户看过、点赞和分享过什么，再估算哪些内容能最久地留住他们的注意力。这套系统为预测参与度而构建，而且通常很成功：符合用户既有口味的故事与视频会一个接一个地送来。",
+        "这种安排有明显优点。读者不必翻阅成千上万的页面去寻找自己关心的题材，较小的创作者也能在不投广告的情况下触达与其风格相符的受众。曾属于小众爱好的信息，如今可以抵达广泛而气味相投的社群。从这个意义上说，推荐系统让网络显得个性化、易于浏览。",
+        "然而同一套逻辑也可能收窄人们接触的范围。如果模型奖励那些印证观看者既有信念的内容，陌生的观点就可能被悄悄推到一边。主要只看一类意见的用户很少遇到对立看法，久而久之他们的世界图景会比现实更平滑。研究者有时把这称为过滤气泡：用户感到信息充足，可所见大多来自同一个方向。",
+        "更糟的是，参与度并不等于准确性。强烈的主张或惊悚的说法往往比审慎平衡的叙述更稳定地带来点击。由于算法奖励反应，夸张材料可能比克制的报道上升得更快，虚假传言也可能在任何核实来源之前广泛流传。因此平台面临压力：不仅要衡量什么能让用户持续观看，还要衡量什么才是真实与公正的。",
+        "一些服务已开始增加选择，让用户丰富自己的信息流，例如关注新话题、收藏较少出现的来源，或选择更广的推荐组合。这些做法本身都不能解决问题，很大程度上取决于平台是否把多样性视为与注意力并列的目标。底层的问题是：引导我们阅读的工具，究竟只是映照我们的习惯，还是帮助我们遇见本不会遇到的视角。"
+      ],
+      "vocab": [
+        {
+          "term": "engagement",
+          "pos": "n.",
+          "meaning": "（用户）参与度；互动量",
+          "note": "算法优化的核心指标，指观看、点赞、停留等。",
+          "example": "The system is built to predict engagement."
+        },
+        {
+          "term": "filter bubble",
+          "pos": "phr.",
+          "meaning": "过滤气泡",
+          "note": "指算法只推送同质信息形成的封闭环境。",
+          "example": "Researchers describe this as a filter bubble."
+        },
+        {
+          "term": "diversify",
+          "pos": "v.",
+          "meaning": "使多样化",
+          "note": "diversify one's feeds 让信息流更多元。",
+          "example": "Users can diversify their feeds."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The underlying question is whether the tools that guide our reading will merely mirror our habits, or help us meet views we would otherwise never have found.",
+          "structure": "主系表（is + whether 表语从句，从句内含 that 定语从句与 or 并列谓语）",
+          "translation": "底层的问题是：引导我们阅读的工具，究竟只是映照我们的习惯，还是帮助我们遇见本不会遇到的视角。",
+          "note": "whether... or... 引导表语从句；would otherwise never have found 为虚拟语气，表与事实相反的假设。"
         }
       ]
     }

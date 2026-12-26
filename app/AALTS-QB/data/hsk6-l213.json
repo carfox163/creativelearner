@@ -23,12 +23,12 @@
           "type": "ldialog",
           "q": "她每天工作多长时间？",
           "options": [
+            "C. 9小时",
             "A. 7小时",
             "B. 8小时",
-            "C. 9小时",
             "D. 10小时"
           ],
-          "ans": 1,
+          "ans": 2,
           "explain": "她每天早上工作3小时，下午工作4小时，共7小时。",
           "score": 1
         },
@@ -36,10 +36,10 @@
           "type": "ldialog",
           "q": "她每天复习多长时间？",
           "options": [
+            "D. 2.5小时",
             "A. 1小时",
-            "B. 1.5小时",
             "C. 2小时",
-            "D. 2.5小时"
+            "B. 1.5小时"
           ],
           "ans": 2,
           "explain": "她晚上复习2小时。",
@@ -49,12 +49,12 @@
           "type": "ldialog",
           "q": "她每天午休多长时间？",
           "options": [
-            "A. 1小时",
             "B. 1.5小时",
-            "C. 2小时",
-            "D. 2.5小时"
+            "D. 2.5小时",
+            "A. 1小时",
+            "C. 2小时"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "她午休一个半小时。",
           "score": 1
         },
@@ -62,14 +62,57 @@
           "type": "ldialog",
           "q": "她感觉压力怎么样？",
           "options": [
-            "A. 很大",
             "B. 一般",
             "C. 没有压力",
-            "D. 不确定"
+            "D. 不确定",
+            "A. 很大"
           ],
-          "ans": 0,
+          "ans": 3,
           "explain": "她说有时候觉得压力很大。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: What have you been busy with lately? You always look so busy.",
+        "W: Yes, I've been preparing for an important project and also reviewing for an exam at the same time.",
+        "M: Then how do you plan to arrange your time?",
+        "W: Each morning I work three hours first, then take an hour and a half for lunch, work another four hours in the afternoon, and review for two hours in the evening.",
+        "M: Sounds tight; can you manage?",
+        "W: It's OK. I try to improve efficiency and sometimes work overtime, but I think this way I can complete tasks better.",
+        "M: How do you feel about this time arrangement?",
+        "W: It's all right, but sometimes I feel a lot of pressure; I hope the project goes smoothly.",
+        "M: Yeah, I hope you succeed too.",
+        "W: Thank you, I'll work hard."
+      ],
+      "vocab": [
+        {
+          "term": "复习",
+          "pos": "动词",
+          "meaning": "重温所学内容备考",
+          "note": "review / revise",
+          "example": "晚上抽时间复习准备考试。"
+        },
+        {
+          "term": "效率",
+          "pos": "名词",
+          "meaning": "单位时间完成工作的成效",
+          "note": "efficiency",
+          "example": "尽量提高工作效率。"
+        },
+        {
+          "term": "加班",
+          "pos": "动词",
+          "meaning": "在规定时间外继续工作",
+          "note": "work overtime",
+          "example": "任务紧的时候有时要加班。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "还好，我尽量提高效率，有时候会加班，但是我觉得这样可以更好地完成任务。",
+          "structure": "转折复句，“但是”前说明应对方式，后表达对完成任务的判断。",
+          "translation": "It's OK. I try to improve efficiency and sometimes work overtime, but I think this way I can complete tasks better.",
+          "note": "try to do 表尽量；work overtime 为固定搭配；this way 表这样。"
         }
       ]
     }

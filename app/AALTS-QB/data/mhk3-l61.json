@@ -24,36 +24,36 @@
           "type": "match",
           "q": "李华咨询宿舍的事情。",
           "options": [
-            "A. 李华想租校外公寓。",
             "B. 李华想了解宿舍情况。",
             "C. 李华已经找到室友了。",
+            "A. 李华想租校外公寓。",
             "D. 李华想住单人间。"
           ],
-          "ans": 1,
-          "explain": "李华是新生，咨询宿舍情况，选项B正确。",
+          "ans": 0,
+          "explain": "李华是新生，咨询宿舍情况，选项A正确。",
           "score": 1
         },
         {
           "type": "match",
           "q": "宿舍有几种类型？",
           "options": [
-            "A. 只有单人间。",
             "B. 只有多人间。",
-            "C. 有单人间和多人间。",
-            "D. 没有宿舍。"
+            "D. 没有宿舍。",
+            "A. 只有单人间。",
+            "C. 有单人间和多人间。"
           ],
-          "ans": 2,
-          "explain": "对话中提到宿舍有单人间和多人间，选项C正确。",
+          "ans": 3,
+          "explain": "对话中提到宿舍有单人间和多人间，选项D正确。",
           "score": 1
         },
         {
           "type": "match",
           "q": "李华选择住在几楼？",
           "options": [
-            "A. 一楼。",
-            "B. 三楼。",
             "C. 五楼。",
-            "D. 六楼。"
+            "B. 三楼。",
+            "D. 六楼。",
+            "A. 一楼。"
           ],
           "ans": 1,
           "explain": "李华选择住在三楼，选项B正确。",
@@ -63,14 +63,56 @@
           "type": "match",
           "q": "李华叫什么名字？",
           "options": [
+            "D. 刘强。",
             "A. 王明。",
             "B. 张丽。",
-            "C. 李华。",
-            "D. 刘强。"
+            "C. 李华。"
           ],
-          "ans": 2,
-          "explain": "对话中提到李华叫李华，选项C正确。",
+          "ans": 3,
+          "explain": "对话中提到李华叫李华，选项D正确。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, may I help you?",
+        "W: Yes, I'm this year's freshman; I'd like to ask about dorms.",
+        "M: No problem; we have single and multi-person rooms. Which do you want?",
+        "W: Multi-person is cheaper; I can live with classmates, OK?",
+        "M: Of course; we have six- and eight-person rooms. Which floor?",
+        "W: The third floor is quieter; is that OK?",
+        "M: The third floor has beds left; OK. What's your name?",
+        "W: I'm Li Hua.",
+        "M: OK, Li Hua, fill in this form; we'll arrange it."
+      ],
+      "vocab": [
+        {
+          "term": "大一新生",
+          "pos": "名词",
+          "meaning": "一年级新生。",
+          "note": "刚入学的大一新生。",
+          "example": "今年刚入学的大一新生。"
+        },
+        {
+          "term": "多人间",
+          "pos": "名词",
+          "meaning": "多人合住房间。",
+          "note": "多人间便宜。",
+          "example": "多人间的价格便宜一些。"
+        },
+        {
+          "term": "床位",
+          "pos": "名词",
+          "meaning": "住宿铺位。",
+          "note": "空床位。",
+          "example": "三楼还有空床位。"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "多人间的价格便宜一些，可以和同学一起住，行吗？",
+          "structure": "选择：选多人间，与同学合住。",
+          "translation": "Multi-person is cheaper; may I live with classmates?",
+          "note": "床位=bed。"
         }
       ]
     }

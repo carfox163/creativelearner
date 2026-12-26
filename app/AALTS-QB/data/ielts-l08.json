@@ -24,12 +24,12 @@
           "type": "ldialog",
           "q": "Where does Sarah usually study in the library?",
           "options": [
-            "A. Near the entrance",
             "B. In the reading rooms",
-            "C. By the computers",
-            "D. In the café"
+            "D. In the café",
+            "A. Near the entrance",
+            "C. By the computers"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "Sarah mentions she prefers studying in the reading rooms because they are less distracting.",
           "score": 1
         },
@@ -37,12 +37,12 @@
           "type": "ldialog",
           "q": "What does the man find confusing about the library’s digital lending system?",
           "options": [
-            "A. The speed of the printers",
             "B. The library’s website interface",
+            "A. The speed of the printers",
             "C. The number of books available",
             "D. The opening hours"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "The man says the interface of the digital lending system is confusing.",
           "score": 1
         },
@@ -63,14 +63,55 @@
           "type": "ldialog",
           "q": "How often does the woman use the library’s online resources?",
           "options": [
-            "A. Rarely",
-            "B. Never",
             "C. Sometimes",
-            "D. Very frequently"
+            "B. Never",
+            "D. Very frequently",
+            "A. Rarely"
           ],
-          "ans": 3,
+          "ans": 2,
           "explain": "Sarah says she uses the databases very often for finding academic articles.",
           "score": 1
+        }
+      ],
+      "translation": [
+        "男：嗨，萨拉，最近去过图书馆吗？",
+        "女：去了，昨天借论文用的书。图书馆很安静，我喜欢。",
+        "男：常在那儿学习吗？",
+        "女：有时。更喜欢阅览室，干扰少。你找到好位置了吗？",
+        "男：没，常坐窗边，自然光帮我集中注意力。常用图书馆在线资源吗？",
+        "女：常用，数据库找学术文章很有帮助。新的数字借阅系统好用吗？",
+        "男：还行，但界面有时让人犯懵，希望尽快改进。图书馆噪音有办法吗？",
+        "女：我用降噪耳机，自带水，少跑咖啡馆，很管用。"
+      ],
+      "vocab": [
+        {
+          "term": "database",
+          "pos": "n.",
+          "meaning": "数据库",
+          "note": "可数，复数 databases。",
+          "example": "The databases.（数据库。）"
+        },
+        {
+          "term": "academic",
+          "pos": "adj.",
+          "meaning": "学术的；学业的",
+          "note": "名词 academy。",
+          "example": "Academic articles.（学术文章。）"
+        },
+        {
+          "term": "distracting",
+          "pos": "adj.",
+          "meaning": "干扰的；分心的",
+          "note": "动词 distract。",
+          "example": "Less distracting.（干扰更少。）"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "The databases are very helpful for finding academic articles.",
+          "structure": "主系表；for finding 范围；academic 定语。",
+          "translation": "数据库找学术文章很有帮助。",
+          "note": "database 数据库；academic 学术的。"
         }
       ]
     }

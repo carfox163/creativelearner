@@ -26,12 +26,12 @@
           "type": "match",
           "q": "小王估计什么时候完成项目报告？",
           "options": [
-            "上午十点",
             "下午三点",
+            "晚上七点",
             "下午五点",
-            "晚上七点"
+            "上午十点"
           ],
-          "ans": 1,
+          "ans": 0,
           "explain": "根据对话内容，小王说下午三点前可以完成报告。",
           "score": 1
         },
@@ -41,8 +41,8 @@
           "options": [
             "打印报告",
             "发电子版报告",
-            "开会",
-            "打电话"
+            "打电话",
+            "开会"
           ],
           "ans": 1,
           "explain": "李经理让小王发一份电子版报告给他。",
@@ -52,10 +52,10 @@
           "type": "match",
           "q": "小张在做什么？",
           "options": [
-            "开会",
-            "整理销售数据",
             "写项目报告",
-            "打电话"
+            "整理销售数据",
+            "打电话",
+            "开会"
           ],
           "ans": 1,
           "explain": "对话中提到小张正在整理这个月的销售数据。",
@@ -65,14 +65,55 @@
           "type": "match",
           "q": "李经理为什么需要销售数据？",
           "options": [
+            "打电话",
             "发报告",
-            "开会",
             "做计划",
-            "打电话"
+            "开会"
           ],
-          "ans": 1,
+          "ans": 3,
           "explain": "李经理说下午开会要用销售数据。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "M: Hello, Xiao Wang, when does today's project report need to be finished?",
+        "W: Hi, Manager Li, I estimate it can be done before 3 PM.",
+        "M: Great, then please send me an electronic copy, thanks.",
+        "W: No problem, I'll send it to you.",
+        "M: Xiao Zhang, have you organized this month's sales data?",
+        "W: Yes, I'm organizing it; about another hour needed.",
+        "M: OK, then finish it as soon as possible; I need it for the afternoon meeting.",
+        "W: OK, Manager Li."
+      ],
+      "vocab": [
+        {
+          "term": "项目报告",
+          "pos": "n.",
+          "meaning": "关于项目情况的书面汇报。",
+          "note": "工作汇报。",
+          "example": "今天这个项目报告需要什么时候完成？"
+        },
+        {
+          "term": "电子版",
+          "pos": "n.",
+          "meaning": "数字文件版本。",
+          "note": "电子文件。",
+          "example": "那麻烦你发给我一份电子版。"
+        },
+        {
+          "term": "销售数据",
+          "pos": "n.",
+          "meaning": "销售业绩的统计数字。",
+          "note": "销售业绩。",
+          "example": "这个月的销售数据你整理了吗？"
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "行，那你尽快弄好，我下午开会要用。",
+          "structure": "省略主语 I 的应答句；你 为主语，尽快弄好 为谓语，我 为主语，下午开会要用 为补充。",
+          "translation": "OK, then finish it as soon as possible; I need it for the afternoon meeting.",
+          "note": "project report 指项目报告；sales data 指销售数据。"
         }
       ]
     }

@@ -24,13 +24,13 @@
           "type": "match",
           "q": "What does Anna borrow?",
           "options": [
+            "Modern novels.",
             "History biographies.",
             "Science popular books.",
-            "Travel guides.",
-            "Modern novels."
+            "Travel guides."
           ],
-          "ans": 0,
-          "explain": "A 正确：Anna 借历史传记，尤其早期科学家生平。B 是 Bob、C 是 Cathy、D 是 Dan 的读物。",
+          "ans": 1,
+          "explain": "B 正确：Anna 借历史传记，尤其早期科学家生平。C 是 Bob、D 是 Cathy、A 是 Dan 的读物。",
           "score": 1
         },
         {
@@ -39,38 +39,76 @@
           "options": [
             "Science popular books.",
             "History biographies.",
-            "Modern novels.",
-            "Travel guides."
+            "Travel guides.",
+            "Modern novels."
           ],
           "ans": 0,
-          "explain": "A 正确：Bob 借科普书，讲解日常技术。B 是 Anna、C 是 Dan、D 是 Cathy 的读物。",
+          "explain": "A 正确：Bob 借科普书，讲解日常技术。B 是 Anna、D 是 Dan、C 是 Cathy 的读物。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What kind of guides does Cathy take?",
           "options": [
-            "Travel guides.",
             "History biographies.",
             "Science popular books.",
-            "Modern novels."
+            "Modern novels.",
+            "Travel guides."
           ],
-          "ans": 0,
-          "explain": "A 正确：Cathy 借旅行指南，规划尚未成行的旅行。B 是 Anna、C 是 Bob、D 是 Dan 的读物。",
+          "ans": 3,
+          "explain": "D 正确：Cathy 借旅行指南，规划尚未成行的旅行。A 是 Anna、B 是 Bob、C 是 Dan 的读物。",
           "score": 1
         },
         {
           "type": "match",
           "q": "What does Dan read each weekend?",
           "options": [
-            "Modern novels.",
+            "Travel guides.",
             "Science popular books.",
-            "History biographies.",
-            "Travel guides."
+            "Modern novels.",
+            "History biographies."
           ],
-          "ans": 0,
-          "explain": "A 正确：Dan 读现代小说，通常每周末一本。B 是 Bob、C 是 Anna、D 是 Cathy 的读物。",
+          "ans": 2,
+          "explain": "C 正确：Dan 读现代小说，通常每周末一本。B 是 Bob、D 是 Anna、A 是 Cathy 的读物。",
           "score": 1
+        }
+      ],
+      "translation": [
+        "四名学生在聊他们借的书。",
+        "安娜偏爱历史传记，尤其是早期科学家的生平。",
+        "鲍勃借科普书，讲日常技术怎么运作。",
+        "凯茜借旅行指南，规划她还没去过的旅行。",
+        "丹读现代小说，通常每个周末前读完一本。"
+      ],
+      "vocab": [
+        {
+          "term": "biography",
+          "pos": "n.",
+          "meaning": "传记",
+          "note": "与 autobiography 自传相对；复数 biographies。",
+          "example": "She prefers history biographies."
+        },
+        {
+          "term": "check out",
+          "pos": "phr.",
+          "meaning": "借出（图书）",
+          "note": "图书馆借书用 check out，美式高频。",
+          "example": "He checked out three books."
+        },
+        {
+          "term": "popular science",
+          "pos": "phr.",
+          "meaning": "科普",
+          "note": "science popular books 指面向大众的科普读物。",
+          "example": "Popular science books explain technology."
+        }
+      ],
+      "analysis": [
+        {
+          "sentence": "Bob checks out science popular books that explain everyday technology.",
+          "structure": "主谓宾 + that 定语从句（主谓宾）",
+          "translation": "鲍勃借科普书，讲日常技术怎么运作。",
+          "note": "that 从句修饰 books，不修饰 Bob；everyday 为形容词「日常的」。"
         }
       ]
     }
