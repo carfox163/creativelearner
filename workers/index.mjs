@@ -97,9 +97,19 @@ export default {
         return json(200, {
           ok: true,
           runtime: "cloudflare-workers",
+          rev: "20261227-alias",
           functions: FUNCTIONS,
           cache: "workers-cache-api",
-          configured
+          configured,
+          // 只报「这几个常见命名有没有配」，绝不回显值，方便定位换平台后的变量名不一致
+          candidates: {
+            SUPABASE_SECRET_KEY: !!(env && env.SUPABASE_SECRET_KEY),
+            SUPABASE_SERVICE_ROLE_KEY: !!(env && env.SUPABASE_SERVICE_ROLE_KEY),
+            SUPABASE_SERVICE_KEY: !!(env && env.SUPABASE_SERVICE_KEY),
+            SB_SECRET_KEY: !!(env && env.SB_SECRET_KEY),
+            ADMIN_PASS: !!(env && env.ADMIN_PASS),
+            ADMIN_PASSWORD: !!(env && env.ADMIN_PASSWORD)
+          }
         });
       }
 
