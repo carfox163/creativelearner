@@ -1340,3 +1340,10 @@
 - **已重建**：`kaoyan-33`（校园生活）、`ielts-26`（团队协作）、`ielts-13`（社媒）、`zhongkao-7`（野生动物）、`zhongkao-4`（饮食健康）、`zhongkao-31`（团队）、`zhongkao-1`（团队）、`zhongkao-3`（可再生能源）、`zhongkao-5`（文化交流）、`zhongkao-6`（饮食）。均整卷重建：text/quiz 10 空对齐、选词不重复、本题答案零泄露、邻题答案词不交叉复现、译文占位已清理；validate EXIT=0。
 - **剩余分层（当前磁盘口径，台账 `banked_damaged_now.json`）**：题空不等 **58 卷**、复现/残缺/多空串行 **102 卷**、干净卷 **120**；待补词重建 1 套 `kaoyan_en-banked-4`。
 - 纪律：全程仅本地 commit（本地领先 origin/main 44 个提交），未 push、未触发 Cloudflare/Netlify 构建。
+
+### 第八批（2026-12-26，累计 47 套）
+
+- **体检基线**：双库 `validate-qb.js` 均 EXIT=0（AARTS 3601 卷 / 18564 题，AALTS 4880 卷 / 13885 题）；EN vocab 0 不匹配、ZH vocab 0 未命中，无硬错误。
+- **已重建**：`zhongkao-13`（团队）、`zhongkao-16`（文化）、`zhongkao-15`（睡眠）、`zhongkao-9`（野生动物）、`zhongkao-36`（在线学习）、`zhongkao-25`（城市交通）。整卷重建 10 空对齐、选词不重复、零答案泄露、邻题答案词不交叉复现、译文占位清理；9z 由 11 题收敛为 10 题并同步 index count。
+- **剩余分层（当前磁盘口径）**：题空不等 **52 卷**、复现/残缺/多空串行 **102 卷**、干净卷 **126**；待补词重建 1 套 `kaoyan_en-banked-4`。
+- 纪律：仅本地 commit（领先 origin/main 47 个提交），未 push、未触发构建。
