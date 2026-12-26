@@ -1204,3 +1204,11 @@
 1. **banked 命题损坏 1052 条**（`banked_damaged.json`）：答案词缺词库 137、解析与标准答案真冲突 751、中文解析冲突 156、answers 缺失 8；需逐条对照原文重定答案或重写题干，脚本不可盲改。
 2. **AALTS 主观补量 199 套**（`aalts_subject_gap.json`）：hsk7_9/ielts/mhk3/mhk4/tem4/tem8/toefl/zhongkao_en 8 档五题型补至 25 套；待确认新题材材、长度与难度规范后分批生成。
 3. **vocab 条数难度梯度**：现状除 cet4/cet6 有 2/4/5 条历史遗留外，其余全库固定 3 条；待用户给出低/中/高各档具体条数后再统一调整。
+
+### AALTS 主观补量：mhk3 五题型闭环（2026-12-26，本地 commit、未推送）
+
+> 基线口径：主观五题型各 25 套；新卷按现有模板生成全套字段（text/quiz/ans/translation/vocab/analysis），同步 index.json。
+
+- **mhk3 补量 24 套**：dictation 4（l281-284 校园/端午/早餐/公交）、retelling 5（l285-289 志愿/中秋/登山/学车/晨跑）、short 5（l290-294 问路/购物/天气/就医/爱好）、summary 5（l295-299 交通/图书馆/饮食/节水/春节）、translation 5（l300-304 借书/就医/郊游/公交/食堂）。
+- 生成脚本存 `tools/gen_mhk3_*.py`；translation 逐句数组、summary 对话+范文段、其余单段英译，均经 validate 与中文 vocab 校验通过。
+- **剩余缺口 175 套**：hsk7_9 / ielts / mhk4 / tem4 / tem8 / toefl / zhongkao_en 共 7 档，五题型各缺 5 套；清单见 `aalts_subject_gap.json`。下一批优先中文档 mhk4、hsk7_9。
