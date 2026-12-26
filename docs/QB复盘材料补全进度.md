@@ -1686,3 +1686,11 @@
 - **处置**：联网核对真题原文后补全——`cet6-90`（2022-09 六级第一套）收尾 1899 并追加第 4 段（specimen 空位）；`cet4-297`（2017-12 四级第三套）收尾 2016 并追加 EFK 网站两句（graduating、career 空位）。
 - **自检**：补后空位数=answers=quiz=10；与 HEAD 语义比对除 text 外零改动；两端 validate EXIT=0；banked 对齐问题清零；规模基线不变（AARTS 3599/18559/10938，AALTS 4880/13884/18954）。
 - **工具**：`tools/question_batches/health_round2.py`（第二轮综合体检，只读扫描），报告 `health_round2.json`。
+
+### 第四十九批（2026-12-26，P1 无标记并写译文按话轮拆段，#443）
+
+- **背景**：第二轮体检 10 篇译文无说话人标记整段并写，逐篇核对 text 话轮序列与译文归属。
+- **处置**：9 篇按话轮归位拆段——tem4-l122(6)/l219(8)/l221(7)/l260(6)/l262(10)/l65(8)/l78(6)，tem8-l100(6，旁白/莎拉/马克)、tem8-l92(4，旁白/馆长/参观者/策展人)；脚本 `fix_unmarked_join.py` 内置无损校验（去角色前缀、去空白后拼接==原译文）与话轮数核对，dry-run 全过后 `--apply` 写回。
+- **保留**：`tem8-l105` 为独白卷（7 句全 M），按既有口径独白译文整段保留，不拆。
+- **自检**：与 HEAD 逐篇比对，除 translation 外 meta/quiz/options/ans/explain/vocab/analysis 零改动；两端 validate EXIT=0；规模基线不变（AARTS 3599/3647/18559/10938，AALTS 4880/6213/13884/18954）；段数差异 46→36，剩余为既有导语/并句/独白口径差，不自动对齐。
+- **工具**：`tools/question_batches/unmarked_join_segments.json`（人工归位清单）、`fix_unmarked_join.py`（无损拆段脚本）。
