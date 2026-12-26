@@ -1928,3 +1928,12 @@
   - **25 题作者态度**三源分歧（考研帮 D / 233 解析 C / 51test A），无权威共识，保留库内 **A** 并单列存疑，待纸质官方答案再定。
 - **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、analysis_summary 0；leak 2（ielts-banked-33、tem4-banked-29 前序判定合法保留）；truncated 4159 宽口径误报，真截断 0。
 - **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；中文 vocab 未命中 0；规模基线零增删；index.json 未改动；主页 v1.63 未触碰，未触发构建。
+
+### 第七十六批（2026-12-27，离线维度复扫：分布/语言/截断/重复甄别，#403）
+
+- **答案位置分布**：全局四选一 12999 题，A 24.9% / B 25.0% / C 25.3% / D 24.7%，整体均衡；单卷 5 题小样本 4:1 属正常波动，不脚本盲打乱（避免破坏选项与解析字母对应）。
+- **语言残留复扫**：四选一选项标号前缀残留 0；客观题题干括号外夹中文 0；非 tf 选项夹中文 0；剩余中文均为合法口径——tf 固定“正确/错误”、主观题中文指令、dictation 听写指令、英文档括号内中文助读注解。
+- **截断甄别**：truncated 4159 条为宽口径误报（中文句号、引语引号、信函落款、匹配题标号空位未纳入终止集）；逐条收紧后真未完句仅 **cet4-307** 一处，引语段末缺句号，已补为 `___."`；其余信函落款（Best regards/Committee/Office）、matching 段末 `___ ____` 标号、标题收尾均为合法结构。
+- **跨文件题干重复 2 对**：tem8-banked-23 ↔ toefl-banked-15（气候主题 banked 首句模板复用，答案词不同）；gaokao_en-l83 ↔ zhongkao_en-l91（气候变化两篇独立自编对话，城市名、题目、答案均不同）。均判定为主题模板复用，非整卷重复，保留不删。
+- **结构合法性**：tf 答案取值全部在 0/1 内；主观题（summary/conclude/short/retelling/translation）options 均为空。
+- **校验**：双库 validate EXIT=0；体检 hard_errors/misalign/seg_diff/unmarked_join/missing_line/analysis_summary 全 0；规模基线零增删；主页 v1.63 未触碰，未触发构建。
