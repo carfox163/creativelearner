@@ -1503,3 +1503,11 @@
 - **口径确认**：中文对话 translation 按话轮/整段翻译，拆行不改变译文对应关系；英文档对话卷无粘连，未受影响。
 - 校验：两端 validate EXIT=0；英文 vocab 不匹配 0；规模 AARTS 3599/18559、AALTS 4880/13884，差集 0。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第二十九批（2026-12-26，英文档选项中英混排清理）
+
+- **扫描定位**：排除 tf 固定选项与括号内中文助读注解后，英文档非 tf 选项内中英混排共 13 条候选。
+- **修复**：夹中文实词/词缀的干扰项与正确项逐条译为英文（监督→supervise、证→ID、考试→exam、反对→oppose、延长→extending、拖延→Procrastinating）；地名中文按题库惯例译为 Gansu/Sichuan/Yunnan/Tibet；`tem8-l226` P1 四个选项整组英译（Ordering a new dish / Canceling the order / Asking about the menu / Paying the bill），ans 位置不变。
+- **涉及卷**：`gaokao_en-careful-16`、`cet6-l220`、`gaokao_en-l08`、`gaokao_en-l195`、`ielts-l79`、`kaoyan_en-l31`、`tem4-l41`、`tem8-l39`、`tem8-l72`、`tem8-l226`；改前备份归档。
+- 校验：两端 validate EXIT=0；复扫非 tf 选项夹中文残留 0；规模不变，index 差集 0。
+- 纪律：仅本地 commit，未 push、未触发构建。
