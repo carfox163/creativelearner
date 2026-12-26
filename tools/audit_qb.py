@@ -104,7 +104,10 @@ def audit_root(root):
                     if not isinstance(a, str) or not a.strip():
                         res['ERROR'].append((base, where + ' 主观题 ans 为空'))
                     elif NUM_PLACE.match(a.strip()):
-                        res['WARN'].append((base, where + ' 主观题 ans 纯占位: %r' % a.strip()))
+                        # 纯数字答案多半是“填数字”类真题（年份/价格/线路号）：能在原文找到即视为合法答案，不再报占位
+                        src = ' '.join([str(ps.get('text') or '')] + [str(w) for w in (ps.get('words') or [])])
+                        if a.strip() not in src:
+                            res['WARN'].append((base, where + ' 主观题 ans 纯占位: %r' % a.strip()))
                 else:
                     obj_total += 1
                     if len(opts) < 2:
