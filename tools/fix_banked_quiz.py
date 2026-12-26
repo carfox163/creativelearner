@@ -59,6 +59,9 @@ def main():
             for idx, item in (blk.get("insert_after") or {}).items():
                 quiz.insert(int(idx) + 1, dict(item))
 
+        if "text" in blk:
+            p["text"] = blk["text"]
+
         # 校验
         answords = []
         for i, q in enumerate(quiz):
