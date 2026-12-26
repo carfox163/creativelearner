@@ -1593,3 +1593,22 @@
 - **终检**：两端 validate EXIT=0；英文/中文 vocab 不匹配 0；规模基线不变（AARTS 3599/18559/10938，AALTS 4880/13884/18954）；index 双向差集 0；补卷未增删题/词。
 - **补充**：复扫段数不一致残留，另清理 `cet6-l142`（AALTS match）TEXT 首行残留空说话人标记行（`M: W: M: W:` 无台词），6 个真实话轮与译文 6 段对齐；现全库段数不一致仅剩 cet6-90（banked 保留口径）。
 - 纪律：改前均备份归档；仅本地 commit，未触发构建。
+
+### 第三十九批（2026-12-26，双库全面精校扫描与修复，#433 闭环）
+
+- **背景**：两端官方 validate EXIT=0 后，补充官方脚本未覆盖的维度扫描：选项标号残留、占位选项、答案均衡、vocab 脱节、混入块/垃圾残留、analysis 子串命中、段数对齐、解析字母一致性、正文截断。
+- **混入题目块/垃圾残留清理 6 卷**：
+  - `cet4-222`（AARTS matching）：M 段截断 `This is up from 13% in`，真题（2023-06 CET4 第一套 Section B）补全为 `2009. No wonder using mobile phones while driving causes more crashes a year than drink driving, says the U.S. National Safety Council.`
+  - `cet6-72`（AARTS matching）：K 段截断 `up from 1 per cent in`，真题（2020-12 CET6 第二套 Slow Hope）补全为 `2014. As more people realise that 'eating is an agricultural act', as the US poet and environmental activist Wendell Berry put it in 1989, slow hope advances.`
+  - `cet4-07`（AARTS careful p3）：删尾部垃圾字符 `{：`，`cant’` 归一为 `can't`。
+  - `tem8-l53`（AALTS single）：删正文后混入的整套 4 题题干+选项块；原 analysis 句子系被清掉的题干，重写为正文长难句 `Scientists warn that if we don't take immediate action, many species will go extinct within our lifetime.`，配套 structure/translation/note 一并重写，子串命中 True。
+  - `hsk6-l114`（AALTS dictation）：删末尾孤立重复行“市政府”。
+  - `toefl-l217`（AALTS match）：删正文后混入的 4 套题干 + `Options: A)–D)` 块。
+- **客观题答案错位真题复核 11 题**（解析标注字母与 ans 冲突，逐题联网核对真题原文与标准答案后定向修正；选项顺序与真题一致）：
+  - `cet4-05`：p0q3 驯狗→3（willingness to obey，D）；p1q1 工程学生→3（broaden horizons，D）；p3q3 回收→3（other methods more expensive，D）。
+  - `cet4-06`：p0q3 海堤→0（too costly and endanger，A）；p1q0 倦怠→2（reduce mental stress，C）；p3q2 产品周期→1（marketing policies，B）。
+  - `cet4-09` p3q3 El Al→3（staff retraining，D）；`cet4-17` p0q4 简历格式→2（recipient preference，C）；`cet4-18` p1q4 Ana Castro→3（fate uncertain，D）；`cet4-19` p1q1 健康定义→0（more than not being ill，A）；`cet4-20` p1q0 性别歧视→1（fed up with discrimination，B）。
+  - 同步重写两篇与答案冲突的解析：cet4-05 p0q3、cet4-06 p1q0。
+- **待定稿 1 题（未改动）**：`cet4-05` p1q0（工程学生选文科大学原因，真题 26 题两源答案分歧：combination of engineer and humanist / sensible student with noble ideals），现 ans=2，解析指 D，列入专项待人工定稿。`cet6-l157` p0q0 系正则把“故选AI”误判为字母 A，ans=3 正确，忽略。
+- **终检**：两端 validate EXIT=0；英文 vocab AARTS 7068 / AALTS 17467 不匹配 0，中文 vocab 未命中 0；规模基线不变（AARTS 3599/18559/10938，AALTS 4880/13884/18954）；index 双向差集 0；ans 越界、tf 选项/答案异常、占位选项均 0。
+- 纪律：改前均备份归档；仅本地 commit，未触发 Cloudflare/Netlify 构建。
