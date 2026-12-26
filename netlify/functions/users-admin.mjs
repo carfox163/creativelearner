@@ -125,6 +125,34 @@ async function fetchRecordMap() {
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
 
+  // ---------- 老师账号登录（不走 x-admin-pass 口令门）----------
+  // 后台「添加老师」只是往 public.admins 写一行 name + pass，并不是 Supabase Auth 用户，
+  // 所以老师在 /app/00-账号登录/ 用账号密码走 auth 登录一定失败（报「账号或密码不正确」）。
+  // 这里给登录页一个专门的入口：按 name + pass 校验 admins 表，成功后前端记住口令并跳管理后台。
+  if (req.method === "POST" && (new URL(req.url, "http://localhost").searchParams.get("action") || "") === "teacher-login") {
+    let tb = {};
+    try { tb = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
+    const tname = String(tb.name || tb.account || "").trim();
+    const tpass = String(tb.pass || tb.password || "");
+    if (!tname || !tpass) return json(400, { error: "请填写账号与密码" });
+    const tq = SUPABASE_URL + "/rest/v1/admins?select=id,name,scope_classes&name=eq." +
+      encodeURIComponent(tname) + "&pass=eq." + encodeURIComponent(tpass) + "&active=eq.true&limit=1";
+    const tup = await fetch(tq, { headers: sbHeaders() });
+    if (!tup.ok) return json(401, { error: "账号或密码不正确" });
+    const trows = await tup.json().catch(function () { return []; });
+    const trow = Array.isArray(trows) ? trows[0] : null;
+    if (!trow) return json(401, { error: "账号或密码不正确" });
+    try {
+      await fetch(SUPABASE_URL + "/rest/v1/admins?id=eq." + encodeURIComponent(trow.id), {
+        method: "PATCH", headers: sbHeaders(), body: JSON.stringify({ last_login_at: new Date().toISOString() })
+      });
+    } catch (e) { /* 记录最近登录失败不影响登录本身 */ }
+    return json(200, {
+      ok: true,
+      teacher: { name: trow.name, scope_classes: Array.isArray(trow.scope_classes) ? trow.scope_classes : [] }
+    });
+  }
+
   let resolved;
   try {
     resolved = await resolveActor(req);

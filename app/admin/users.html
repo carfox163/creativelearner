@@ -506,6 +506,15 @@
     URL.revokeObjectURL(a.href);
   }
 
+  // 从「账号登录」页以老师身份登录过的，直接带口令进后台，免二次输入
+  (function(){
+    try{
+      var raw = localStorage.getItem("cl_teacher");
+      var t = raw ? JSON.parse(raw) : null;
+      if(t && t.pass && !getPass()) setPass(t.pass);
+    }catch(e){}
+  })();
+
   if(getPass()){ bootstrap(); } else { showGate(); }
 })();
 </script>

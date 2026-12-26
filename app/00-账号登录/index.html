@@ -104,15 +104,54 @@
     <button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>
   </div>
 
+  <!-- 老师账号（由管理后台「添加老师」创建，凭账号 + 口令登录） -->
+  <div class="card" id="teacherCard" style="display:none;margin-top:18px">
+    <h1>老师账号</h1>
+    <div class="me" style="margin-top:14px">
+      <div class="row"><b>账号</b><span id="tchName">—</span></div>
+      <div class="row"><b>身份</b><span id="tchRole">二级老师</span></div>
+      <div class="row"><b>管辖班级</b><span id="tchScope">全部班级</span></div>
+      <div><span class="badge">● 已登录 · 可进入用户管理后台</span></div>
+    </div>
+    <button class="btn btn-primary" type="button" id="tchEnter">进入用户管理后台</button>
+    <button class="btn btn-ghost" type="button" id="tchLogout">退出老师登录</button>
+  </div>
+
   <p class="foot-tip">仅保存账号、实名、手机、邮箱，以及昵称 / QQ / 班级（选填）与学习练习记录；密码由服务端加密托管。如有问题请通过留言板反馈。</p>
-  <p class="foot-tip" style="margin-top:10px">教师 / 管理员入口：<a href="../admin/users.html" style="color:var(--brand)">用户管理后台</a>（凭口令进入）</p>
+  <p class="foot-tip" style="margin-top:10px">老师账号：由管理后台「添加老师」创建，在上方直接用<strong>账号 + 口令</strong>登录即可进入用户管理后台；站主人也可直接访问 <a href="../admin/users.html" style="color:var(--brand)">用户管理后台</a> 凭口令进入。</p>
 </div>
 
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var authCard=$("authCard"), meCard=$("meCard");
+  var authCard=$("authCard"), meCard=$("meCard"), teacherCard=$("teacherCard");
+  var TKEY="cl_teacher";
+
+  function getTeacher(){ try{ return JSON.parse(localStorage.getItem(TKEY)||"null"); }catch(e){ return null; } }
+  function setTeacher(t){ try{ if(t) localStorage.setItem(TKEY,JSON.stringify(t)); else localStorage.removeItem(TKEY); }catch(e){} }
+
+  function showTeacher(t){
+    authCard.style.display="none"; meCard.style.display="none"; teacherCard.style.display="block";
+    $("tchName").textContent=t.name||"—";
+    $("tchRole").textContent=(t.name&&t.name.toLowerCase()==="creativelearner")?"站主人 / 老师":"二级老师";
+    var sc=t.scope_classes||[];
+    $("tchScope").textContent=sc.length?sc.join("、"):"全部班级";
+  }
+
+  // 老师账号不是 Supabase Auth 用户，走服务端 admins 表校验
+  async function teacherLogin(name, pass){
+    try{
+      var res=await fetch("/api/users-admin?action=teacher-login",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name:name, pass:pass})
+      });
+      var data=await res.json().catch(function(){return{}});
+      if(!res.ok) return {ok:false, error:data.error||"账号或密码不正确"};
+      return {ok:true, teacher:data.teacher||{}};
+    }catch(e){ return {ok:false, error:"登录服务暂不可用，请检查网络后重试"}; }
+  }
   var tabLogin=$("tabLogin"), tabReg=$("tabReg");
   var loginForm=$("loginForm"), regForm=$("regForm");
 
@@ -140,6 +179,8 @@
   }
 
   async function refresh(){
+    var t=getTeacher();
+    if(t){ showTeacher(t); return; }
     var session=await CLAuth.getSession();
     if(!session){ authCard.style.display="block"; meCard.style.display="none"; return; }
     var profile=await CLAuth.getProfile(true);
@@ -160,8 +201,19 @@
     $("loginErr").textContent="";
     var btn=$("loginBtn"); btn.disabled=true; btn.textContent="登录中…";
     var r=await CLAuth.signIn($("loginNo").value, $("loginPwd").value);
+    if(!r.ok){
+      // 学生/管理员账号走 Supabase Auth 失败时，再按「老师账号」校验一次（admins 表）
+      var t=await teacherLogin($("loginNo").value.trim(), $("loginPwd").value);
+      btn.disabled=false; btn.textContent="登录";
+      if(t.ok){
+        setTeacher({ name:t.teacher.name, pass:$("loginPwd").value, scope_classes:t.teacher.scope_classes||[] });
+        $("loginErr").textContent="";
+        showTeacher(getTeacher());
+        return;
+      }
+      $("loginErr").textContent=r.error; return;
+    }
     btn.disabled=false; btn.textContent="登录";
-    if(!r.ok){ $("loginErr").textContent=r.error; return; }
     await refresh();
   });
 
@@ -193,6 +245,13 @@
   });
 
   CLAuth.onChange(function(){ refresh(); });
+  $("tchEnter").addEventListener("click",function(){ location.href="../admin/users.html"; });
+  $("tchLogout").addEventListener("click",function(){
+    setTeacher(null);
+    teacherCard.style.display="none";
+    authCard.style.display="block";
+    switchTab("login");
+  });
   refresh();
 })();
 </script>
