@@ -1262,6 +1262,7 @@
 - **conflict_cn 待核 18 卷**：清单见 `tools/question_batches/banked_recheck_misaligned.json`；共性问题为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，暂不强行填，待后续决定是否整卷重配词库（补连接词/抽象主语/答案词）。
 - **口径**：答案必须出自该卷 options；词库内无对应词（缺副词/动词/形容词等）的空题登记待核，不强行填词；整卷题数变化时同步 index.json 条目 count。
 - **missing_word 已修 3 卷**：zhongkao_en-29、tem4-16、zhongkao_en-35（题干适配词库、删冗余题、重定 10/10/9 空）；其余 31 卷句首连接空/词库错位，并入待核清单。
-- **待核清单 44 卷**：`tools/question_batches/banked_recheck_misaligned.json`；共性缺陷为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，需整卷重配词库（补连接词/动词/抽象主语）后再修。
-- **剩余未开工**：conflict_quote 751、residual 250；待核 44 卷整卷重配词库。
+- **conflict_quote 已修 2 卷**：gaokao_en-2、gaokao_en-37（句中空、重定 10 空）；另有 23 卷结构对齐低句首候选待逐卷精修，140 卷句首/题空错位并入待核。
+- **待核清单 169 卷**：`tools/question_batches/banked_recheck_misaligned.json`；共性缺陷为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，需整卷重配词库（补连接词/动词/抽象主语）后再修。
+- **剩余未开工**：banked_residual 250 条题干损坏；待核 169 卷整卷重配词库，23 候选逐卷精修。
 - **纪律**：仅本地 commit，未 push、未触发 Cloudflare/Netlify 构建；全部闭环后由用户统一手动构建。
