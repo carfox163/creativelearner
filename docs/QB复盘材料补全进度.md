@@ -1445,3 +1445,10 @@
 - **待重建/甄别 15 卷**（清单 `tools/question_batches/banked_residual.json`，重复 ans 为主，含多空/碎片）：`gaokao_en-16`、`ielts-30`、`ielts-41`、`ielts-9`、`kaoyan_en-46`、`tem8-22`、`tem8-27`、`tem8-31`、`tem8-7`、`toefl-20`、`toefl-32`、`toefl-36`、`zhongkao_en-28`、`zhongkao_en-33`、`zhongkao_en-38`。
 - 复扫口径：多空 12、碎片 6、重复 ans 14 卷；其余为通用指令模板，按口径忽略。两端 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17467）。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第二十二批（2026-12-26，banked 残留卷整卷重建清零）
+
+- **整卷重建 15 卷**（重配 15 项选项池与答案，修正错位/重复 ans、碎片与多空题干，破损句同步修 text）：`gaokao_en-16`、`ielts-41`、`ielts-9`、`kaoyan_en-46`、`tem8-22`、`tem8-27`、`tem8-7`、`ielts-30`、`toefl-32`、`toefl-36`、`zhongkao_en-33`、`zhongkao_en-38`、`zhongkao_en-28`、`tem8-31`、`toefl-20`。
+- **复扫全库 banked（420 卷）**：重复 ans 0、题内多空 0、碎片（题干无空位）0、选项非 15 项 0；清单 `banked_residual.json` 已清空。
+- 校验：两端 validate EXIT=0（AARTS 提醒 409 / AALTS 363）；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17467），中文 vocab 未命中 0。
+- 纪律：仅本地 commit（本地领先 origin/main 99 个提交），未 push、未触发 Cloudflare/Netlify 构建。
