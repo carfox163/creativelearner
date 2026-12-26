@@ -1261,5 +1261,7 @@
 - **conflict_cn 已修 10 卷（本轮新增）**：zhongkao_en-17/10/18、tem4-39/38/13、kaoyan_en-8/41、ielts-17（14 空、补缺失 4 题）；加上轮 kaoyan-34、tem8-14、tem8-20、toefl-5，共 **14 卷**闭环。均按原文/句意定案，台账旧 truth 与原文有出入时以原文为准；整卷改题数已同步 index.json count。
 - **conflict_cn 待核 18 卷**：清单见 `tools/question_batches/banked_recheck_misaligned.json`；共性问题为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，暂不强行填，待后续决定是否整卷重配词库（补连接词/抽象主语/答案词）。
 - **口径**：答案必须出自该卷 options；词库内无对应词（缺副词/动词/形容词等）的空题登记待核，不强行填词；整卷题数变化时同步 index.json 条目 count。
-- **剩余**：conflict_cn 待核 18 卷、missing_word 137、conflict_quote 751、residual 250；待核卷需整卷重配词库后再修。
+- **missing_word 已修 3 卷**：zhongkao_en-29、tem4-16、zhongkao_en-35（题干适配词库、删冗余题、重定 10/10/9 空）；其余 31 卷句首连接空/词库错位，并入待核清单。
+- **待核清单 44 卷**：`tools/question_batches/banked_recheck_misaligned.json`；共性缺陷为句首连接副词/抽象主语缺失、题空不等、下划线块占位被清洗，答案词不在 options 内，需整卷重配词库（补连接词/动词/抽象主语）后再修。
+- **剩余未开工**：conflict_quote 751、residual 250；待核 44 卷整卷重配词库。
 - **纪律**：仅本地 commit，未 push、未触发 Cloudflare/Netlify 构建；全部闭环后由用户统一手动构建。
