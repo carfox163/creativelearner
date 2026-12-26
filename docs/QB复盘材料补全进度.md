@@ -1887,3 +1887,10 @@
   - 20 题（作者态度）：库内 A「怀疑家中藏氢弹自保必要性」；tingroom 答案区及部分文库误标 D，考研帮/hqwx/高校教材解析三源均为 A（D 中 nuclear weapons 复数指军用核武器，与私人拥枪语境不符），保留 A。
 - **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 index.html v1.63 未触碰，未触发任何构建。
 - **#434 剩余遗留**：cet4-02 p0 两题源间冲突保留原值；其余早期真题卷前序批次已闭环。
+
+### 第七十二批（2026-12-27，banked analysis 脱节句对齐 + 命题层遗留挂账，#403/#445）
+
+- **kaoyan_en-banked-21（AARTS-QB，自编选词填空）analysis 对齐**：原 analysis 长难句写成 "Digital technology has revolutionized the way..."，与原文 "Digital technology has ___5___ transformed the way..." 逐字不符（体检 analysis_summary 唯一遗留）。已按"句子须逐字命中原文"口径改为原文空位句，结构/译文/note 据实同步；text、words、answers、quiz、translation、vocab 字段零改动，改前已备份 `.bak`。
+- **命题层遗留挂账（未盲改正文/答案，待人工命题复核）**：该卷空5 答案为 revolutionized（过去分词），回填后与正文 transformed 连用成双谓语 "has revolutionized transformed the way"，语法不通。命题本意应为"空5 作谓语、正文 transformed 多余"或"空5 应为副词、revolutionized 错配"两种修法，均需结合原卷命题依据确认，本轮不自动改写。
+- **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、**analysis_summary 1→0**；leak 4（ielts-banked-33、tem4-banked-29 为前序判定合法 false/在位保留；tem8-banked-12、zhongkao_en-banked-20 为命题层遗留）；truncated 4160 为尾部非终止标点宽口径误报，真截断 0。
+- **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 v1.63 未触碰，未触发构建。
