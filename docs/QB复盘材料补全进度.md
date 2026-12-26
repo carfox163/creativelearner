@@ -1908,6 +1908,7 @@
 
 - **复核范围**：全 AALTS 段内连续同一说话人条目 63 对（dictation 16、tf 17、match 15、summary 8、single 2、retelling 2、translation 3）；先按空行切段剔除跨段开场误报，再逐对甄别"一方连说"与"应答标记错配"。
 - **判定结论**：绝大多数为合法——dictation/tf/summary/retelling 为单人独白或复述；match 卷中后句为反问、追问、工作人员连说两句，或跨段由 M 开场；话轮问答配对与 quiz 答案一致，未做改动。
-- **修复 1 处真错配**：**tem8-l218**（match，值机场景段5）行28 工作人员答复句 "I'm sorry, sir. This is the check-in line for flight AZ789..." 被误标 M，应为 W（与行26 工作人员 W 一致，行29 乘客 W 致谢对应）；对应中文译文 "M：抱歉先生，这是 AZ789..." 同步改为 W。改前已备份 `.bak`；仅该句标记改动，text 其余部分、quiz、答案零漂移。
+- **修复 2 处真错配**：**tem8-l218**（match，值机场景段5）角色口径为乘客=M、工作人员=W。行28 工作人员答复句 "I'm sorry, sir. This is the check-in line for flight AZ789..." 原误标 M，应为 W；行29 乘客致谢句 "Oh, thank you. I appreciate it." 原误标 W，应为 M。正文与对应中文译文（译文24/25）同步修正，段5 恢复 M-W-M-W-M 交替。改前已备份 `.bak`；仅这两句标记改动，text 其余部分、quiz、答案零漂移。
+- **段内连续同人复扫**：剔除跨段开场后，全库 match/single 段内连续对 16 处，逐条语义甄别均合法——一方先陈述再回答、补充转话题、反问追问、工作人员连说两句、单人连续介绍或 single 独白；dictation/tf/summary/retelling/translation 为单人独白，标记合法。
 - **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、analysis_summary 0；leak 4（2 卷合法保留 + 2 卷命题层遗留）；truncated 4160 宽口径误报，真截断 0。
 - **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 v1.63 未触碰，未触发构建。
