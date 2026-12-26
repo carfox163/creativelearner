@@ -1511,3 +1511,10 @@
 - **涉及卷**：`gaokao_en-careful-16`、`cet6-l220`、`gaokao_en-l08`、`gaokao_en-l195`、`ielts-l79`、`kaoyan_en-l31`、`tem4-l41`、`tem8-l39`、`tem8-l72`、`tem8-l226`；改前备份归档。
 - 校验：两端 validate EXIT=0；复扫非 tf 选项夹中文残留 0；规模不变，index 差集 0。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第三十批（2026-12-26，主观题 ans 占位回填）
+
+- **定位**：全库主观题 ans 空/占位/纯说话人标记扫描，发现 `tem4-l278`（translation）ans 残留损坏占位 `M:`；材料已有中文译文（translation 字段 1 条）。
+- **修复**：将 ans 回填为与 translation 一致的中文参考译文；改前备份归档。复扫全库 ans 纯说话人标记/空/占位 0。
+- 校验：AALTS validate EXIT=0；主观题 ans 异常 0；规模不变。
+- 纪律：仅本地 commit，未 push、未触发构建。
