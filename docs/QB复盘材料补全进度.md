@@ -1161,3 +1161,14 @@
 - **边界存疑 5 题**（`tf_suspect_review.json`，未改判）：cet4-l249 q4（only 范围）、cet6-l249 q4（是否主动要求换电池）、ielts-l93 q1（1987 为记忆传闻）、mhk3-tf-22 q3（正式渠道归类）、tem8-l96 q0（more than 5 vs five years）。
 - **观察项**：改判后 tf 正确 1933（38.9%）/错误 3035（61.1%），错误占比偏高；系命题倾向，未为调比例强行改答案。
 - **校验**：双库 `validate-qb.js` 退出 **0**；未推送、未触发构建。
+
+### vocab 脱节词归位（2026-12-26，英文档闭环，本地 commit、未推送）
+
+> 口径：脱节词改为原文实际出现的实义关键词；原文挑不出对应词的整条重写（term+释义+例句）；条数按难度浮动（低多高少），现状全库固定 3 条，梯度待后续调整。
+
+- **本轮英文闭环 78 条**：zhongkao_en 14、gaokao_en/tem4 11、tem8/toefl 15、cet6 8、ielts 14、kaoyan_en 16；批次 JSON 存 `tools/question_batches/vocab_*.json`，落盘脚本 `apply_vocab_rewrite.py`（dryrun 校验新 term 原文可匹配）。
+- **脚本**：`check_vocab_terms.py` 补 `crept:creep`、`caught:catch` 不规则变形；新增 `check_vocab_zh.py` 中文子串复核。
+- **中文 241 条**（hsk3/4/5/6/7_9、mhk3/4）：抽样均为同义概括/词形变体（如"大一新生↔大学一年级学生""羊群↔一群羊""松一口气↔松了一口气"），属正常教学词卡，非真脱节；**暂不批量重写**，待口径拍板。
+- **脚本误报 2 条英文短语变体**：cet6-l279（origins）、cet6-l304（empty stomach），词本身正确，未改。
+- **文本污染**：清理 tem8-l227 正文混入的中文"适度"（"In fact,适度 play"→"In fact, play"）。
+- **校验**：双库 `validate-qb.js` 退出 **0**；AARTS vocab 校验清零；AALTS 残留仅中文 241 + 2 条英文短语变体。未推送、未触发构建。
