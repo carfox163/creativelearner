@@ -1452,3 +1452,14 @@
 - **复扫全库 banked（420 卷）**：重复 ans 0、题内多空 0、碎片（题干无空位）0、选项非 15 项 0；清单 `banked_residual.json` 已清空。
 - 校验：两端 validate EXIT=0（AARTS 提醒 409 / AALTS 363）；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17467），中文 vocab 未命中 0。
 - 纪律：仅本地 commit（本地领先 origin/main 99 个提交），未 push、未触发 Cloudflare/Netlify 构建。
+
+### 第二十三批（2026-12-26，重复卷/水印/混入块清理 + 基线缺口补齐）
+
+- **重复卷归档移除**：AARTS matching 两组同篇重复（相似度≥0.99、题干与 ans 序列全同），保留完整度更高的一份，另一份归档 `tools/question_batches/archive/` 后删除并同步 index：`cet4-262`、`cet4-324`。
+- **正文残留清理**：en 档段尾中文标签（如"陈述句与逐句解析"）132 卷；文末 `Unit NN` 单元号水印 18 卷；孤立水印（单字、花括号垃圾）2 卷；`cet6-l189` 尾部混入废弃 quiz JSON 段；听力材料尾部误粘题干+选项块 7 卷截除。
+- **残缺卷处置**：`tem8-l74`（AALTS match）对话材料全失、text 仅剩题目块，离线不可重建，归档备份后移除并同步 index。
+- **格式清理**：题干/选项首尾空白 strip 8 卷；双空格+空位属正常排版保留。
+- **基线缺口补齐**：AALTS tem8/match 缺 1 套，自编重建 `tem8-l74.json`（对话 14 行逐行对照，match 4 题 ans 0/1/2/3 均衡，vocab 3 条、analysis 1 条），登记 index。
+- **语种口径统一**：10 卷 summary 中英混排指令统一为纯中文"用60-80字概括。"；`toefl-l273` 保留英文说明译为中文；`tem8-l267` 题干"云南"改 Yunnan。
+- **终检规模**：AARTS 3599 卷 / 18559 题；AALTS 4880 卷 / 13885 题；登记-磁盘双向差集 0。两端 validate EXIT=0（AARTS 389 提醒 / AALTS 362 提醒）；英文 vocab 不匹配 0（7068 / 17467），中文 vocab 未命中 0；meta/index 不一致 0、ans 越界 0、解析缺 0、截断 0、tf 方向冲突 0。
+- 纪律：仅本地 commit，未 push、未触发 Cloudflare/Netlify 构建。
