@@ -1134,3 +1134,21 @@
 - **剩余主观占位**：仅上述 **7** 条 short 低置信占位；dictation / translation / summary / retelling / conclude 均已清零。
 - **推送纪律**：本地攒批 commit，**未 push main、未触发 Cloudflare/Netlify 构建**；待用户确认后一次性 `git push origin main`，由用户统一手动构建。
 - **校验**：双库 `validate-qb.js` 退出 **0**（提醒级重复题干可忽略）。
+
+### 客观侧残留只读摸底（2026-12-26，未改题库数据，待拍板）
+
+> 口径：先只读复核 WorkBuddy 另案遗留项的真实状态；确定性已闭环的记录在案，需口径选择/命题级判断的列清单，不批量盲改。基线清单 `tools/question_batches/vocab_mismatch_baseline.json`。
+
+**已闭环、本轮复测无残留**
+- 兜底选项、例句残句、banked 确定性泄露/错位：**0**；题干 `...` 截断 **0**、例句截断 **0**；banked 词库 **全部 15** 项。
+- tf 选项 **4968** 题全部标准 `["正确","错误"]`，ans 无越界；反向肯定错答 **0**。
+- 四选一答案位置分布 **25.0% / 24.8% / 25.5% / 24.7%**，均衡（前序打乱整改生效）。
+- 全库 `vocab.meaning` **统一中文释义**（29,364 条纯英文 0），cet6-l51 英文档用中文释义属全库统一口径，**非特例，不改**。
+- AALTS/AARTS 卷数=index 条目数，无缺条目、无孤儿卷；题数 count 与 index 全一致。
+
+**待拍板分级（均未写盘改题库）**
+1. **250 条 banked 题干损坏（106 文件，`banked_residual.json`）**：句首空位需衔接词、答案介词/搭配词残留在句中，属命题期答案错位，需逐条对照原文重选衔接词，脚本无法安全定性，列为专项。
+2. **vocab 与原文脱节候选 324 条**（脚本口径）：中文 **241**（hsk3/hsk6/mhk4/mhk3/hsk7_9/hsk5/hsk4，需中文子串复核同义词/变体）；英文 **83**（仅 1 条占位槽，**82** 条疑似真脱节，kaoyan_en16/ielts14/zhongkao_en14/cet610/toefl10/gaokao_en5/tem8 5/tem4 4/cet4 4）。处置口径待定：改 term 为原文实际词，还是保留教学词。
+3. **tf 低置信存疑 4 条**（`ans=0` 但解析为"未提及/记忆/暗示/现状"勉强支持）：cet6-l171 p0q0、ielts-l93 p0q1、kaoyan_en-l251 p0q3、kaoyan_en-l95 p0q0；需定"未提及类"判对还是判错口径。
+4. **AARTS 93 处 index/meta 文案差异**：仅 `title`/`source` 文案不一致（level/count 全一致），需定以 meta 还是 index 为准后同步。
+5. **AALTS 基线套数缺口 200 套**：hsk7_9/ielts/mhk3/mhk4/tem4/tem8/toefl/zhongkao_en 共 8 档 × short/summary/translation/retelling/dictation 5 题型 × 缺 5 套；属补量范畴，非题目错误。
