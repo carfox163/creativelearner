@@ -1937,3 +1937,20 @@
 - **跨文件题干重复 2 对**：tem8-banked-23 ↔ toefl-banked-15（气候主题 banked 首句模板复用，答案词不同）；gaokao_en-l83 ↔ zhongkao_en-l91（气候变化两篇独立自编对话，城市名、题目、答案均不同）。均判定为主题模板复用，非整卷重复，保留不删。
 - **结构合法性**：tf 答案取值全部在 0/1 内；主观题（summary/conclude/short/retelling/translation）options 均为空。
 - **校验**：双库 validate EXIT=0；体检 hard_errors/misalign/seg_diff/unmarked_join/missing_line/analysis_summary 全 0；规模基线零增删；主页 v1.63 未触碰，未触发构建。
+
+### 第七十七批（2026-12-27，#434 早期 CET4 阅读卷答案逐套联网复核，#403）
+
+- **复核口径**：库内选项曾做位置均衡，判定一律按**选项文本对应**而非固定字母；多源互证（考研帮、51test、233、和谐英语 hxen、新东方/koolearn、人民网/新浪成套答案）；站点字母标注与解析冲突时以原文语义+逐题解析为准，存疑单列不盲改。
+- **本轮闭环卷（全对、零写回）**：cet4-03、04、07、08、13、15、17、19（03 公路错觉/Amtrak/奶油研究；04 世界杯裁判/福利改革/制服/人际关系；07 未来汽车/猎狐/老年学/道德下滑；08 Holmes-Rahe 压力/健忘/蓝鲸监听/spas；13 感冒流感/日美学前教育/铅沉积/运动减肥；15 薯片全球化/Vrain 学区/可控压力/教孩子道歉；17 国际职业/教育女孩/防盗车/年长父母；19 瓶装水/健康观）。多源答案按文本逐项比对，库内 ans 全部正确。
+- **cet4-18（2006-06 新四级 Section B，2 篇 10 题）修复 4 题错位**：
+  - P0 Hancock 通信说谎：**59** 原 D（most practised）→ **A（afraid of leaving traces / hold them to account）**；**61** 原 B（more employers use emails）→ **C（suitable media chosen for different purposes）**。57D/58C/60B 原本正确。
+  - P1 理想立国移民：**64** 原 D（helping hide terrorists）→ **C（terrorists might take advantage of illegal status / open to blackmail）**；**65** 原 B（examine laws different way）→ **A（turn a blind eye to illegal status / look the other way）**。62D/63B/66D 原本正确。
+  - 4 题 ans 与 explain 均重写落盘；改前 `.bak` 备份。修复后 P0 ans D,C,A,A,C；P1 ans D,B,C,A,D。
+- **cet4-20（2007-06，2 篇 10 题）修复 1 题错位**：
+  - P0 写作篇（creative vs critical / free writing）：**60** 原 D（does not help think clearly）→ **B（it takes too much time to edit afterwards，对应 this will take more time than you actually have）**；57D/58B/59C/61A 原本正确。
+  - P1 女天体物理学家篇：62B/63A/64C/65D/66C 逐项比对全对，零写回。
+- **cet4-21（2007-12，2 篇 10 题）修复 2 题错位**：
+  - P0 网络远程教育：**58** 原 B（save traveling/boarding expenses）→ **D（work on the required courses whenever and wherever，对应 in your pajamas 便利=时间灵活）**；56A/57C/59C/60B 原本正确。
+  - P1 Rebecca 写作竞赛：**61** 原 D（voice their opinions，曲解 find their own voices）→ **B（children should be allowed freedom to grow through experience，对应 room to experiment, grow）**；57D/58B/59C/60A 原本正确。
+- **存疑单列**：cet4-02 第 25 题作者态度三源分歧（考研帮 D / 233 解析 C / 51test A），无权威共识，保留库内 A 待纸质官方答案再定，未盲改。
+- **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；规模基线零增删（AARTS 3599/3647/18559/10938；AALTS 4880/6213/13884/18899）；index.json 未改动；主页 v1.63 未触碰，未触发 Cloudflare/Netlify 构建。
