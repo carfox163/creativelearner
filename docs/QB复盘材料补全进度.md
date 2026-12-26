@@ -1903,3 +1903,11 @@
 - **话轮连续同人复核**：全 AALTS 对话卷中 96 卷存在同一说话人连续两句，多为 match/retelling/summary 口语连说，前序 #436/#440/#446 已完成同行粘连与标记规范；本轮抽样判定连续同人不属批量缺陷，未做改动；独白型卷单说话人标记合法。
 - **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、analysis_summary 0；leak 4（2 卷合法保留 + 2 卷命题层遗留）；truncated 4160 宽口径误报，真截断 0。
 - **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0（AARTS 7068 / AALTS 17416）；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 v1.63 未触碰，未触发构建。
+
+### 第七十四批（2026-12-27，AALTS 对话话轮标记专项复核，#403/#436/#446）
+
+- **复核范围**：全 AALTS 段内连续同一说话人条目 63 对（dictation 16、tf 17、match 15、summary 8、single 2、retelling 2、translation 3）；先按空行切段剔除跨段开场误报，再逐对甄别"一方连说"与"应答标记错配"。
+- **判定结论**：绝大多数为合法——dictation/tf/summary/retelling 为单人独白或复述；match 卷中后句为反问、追问、工作人员连说两句，或跨段由 M 开场；话轮问答配对与 quiz 答案一致，未做改动。
+- **修复 1 处真错配**：**tem8-l218**（match，值机场景段5）行28 工作人员答复句 "I'm sorry, sir. This is the check-in line for flight AZ789..." 被误标 M，应为 W（与行26 工作人员 W 一致，行29 乘客 W 致谢对应）；对应中文译文 "M：抱歉先生，这是 AZ789..." 同步改为 W。改前已备份 `.bak`；仅该句标记改动，text 其余部分、quiz、答案零漂移。
+- **复跑体检**：hard_errors 0、banked_misalign 0、seg_diff 0、unmarked_join 0、missing_line 0、analysis_summary 0；leak 4（2 卷合法保留 + 2 卷命题层遗留）；truncated 4160 宽口径误报，真截断 0。
+- **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0；规模基线零增删（AARTS 3599/3647/18559；AALTS 4880/6213/13884）；index.json 未改动；主页 v1.63 未触碰，未触发构建。
