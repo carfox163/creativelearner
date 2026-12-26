@@ -36,6 +36,7 @@ IRREGULAR = {
     "chose": "choose", "chosen": "choose", "wrote": "write", "written": "write", "came": "come", "become": "become", "began": "begin",
     "begun": "begin", "rose": "rise", "risen": "rise", "drove": "drive", "driven": "drive",
     "overtook": "overtake", "overtaken": "overtake", "undertook": "undertake",
+    "crept": "creep", "caught": "catch",
 }
 
 
