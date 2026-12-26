@@ -1541,3 +1541,24 @@
 - **修复**：11 卷题干 q 中 Yunnan 统一改为"云南"；改前备份归档。APP/CRM/PPT/CEO 等通用外来词与缩写保留。
 - 校验：AALTS validate EXIT=0；拼音地名残留 0。
 - 纪律：仅本地 commit，未 push、未触发构建。
+
+### 第三十四批（2026-12-26，translation ans 重组 + 对话译文逐话轮拆分对齐）
+
+- **定位**：83 卷 translation 主观题 ans 只覆盖前 N 话轮；59 卷 match/ldialog/sdialog 对话译文合并为单段或少数段，未按话轮拆数组。
+- **修复**：①83 卷 ans 以 passage.translation 全段按话轮换行重组；②28 卷 match + 31 卷对话卷按 M:/W: 说话人边界机械拆分对齐（校验说话人标记数==话轮数）。改前备份归档。
+- **另甄别**：hsk4-l112 delicious→美味的；hsk7_9-l85 deal→划算的东西；hsk5-l85 整段英文错位回译为中文对话（translation 保留英文对照）；gaokao_en-l162 首行空 M: 标记与空译文段清除、text/translation 四段对齐。
+- **存量（5 卷，译文段序错位/混入/残缺，需逐卷重译，未盲改）**：
+  - cet4-300、cet6-58：matching 译文段序错位、多一段结论/混入段。
+  - cet6-90：banked 挖空致 translation 多一段，属 banked 特性，保留。
+  - hsk5-l27：ldialog 译文漏译部分话轮且说话人错位。
+  - hsk7_9-l80：对话末尾混入 summary 短文块，对话译文残缺。
+  - kaoyan_en-56：七选五（题型标 matching）5 段中 3 段正文缺句、translation 标"原文此处缺一句"，段落数据残缺，需检索真题原文复原，未盲改。
+- 校验：两端 validate EXIT=0；英文/中文 vocab 不匹配 0；index/meta 零改动。
+- 纪律：仅本地 commit（领先 origin/main 115），未 push、未触发构建。
+
+### 第三十五批（2026-12-26，补齐 banked words/answers 漏同步 91 卷）
+
+- **定位**：第三十一批同步时漏覆盖 7 个英文档（zhongkao_en/gaokao_en/ielts/kaoyan_en/tem4/toefl/tem8）共 91 卷，`words` 与 `quiz.options` 为同集合顺序差异（词不同 0），`answers` 未同步。
+- **修复**：沿用第三十一批口径，以 quiz 为准——`words=quiz[0].options`，`answers[i]=options[ans]`；同步前校验各题 options 一致、ans 无越界。改前备份归档。
+- **结果**：420 卷 banked words/answers 全部对齐，不一致 0；AARTS validate EXIT=0；quiz 选项/答案未改动。
+- 纪律：仅本地 commit（领先 origin/main 116），未 push、未触发构建。
