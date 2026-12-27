@@ -82,6 +82,13 @@ button.btn,a.btn,.clu-btn{display:inline-flex;align-items:center;justify-content
 
 /* ---------- 操作列折叠：全端一致，只露首个主操作 + "更多操作"，危险动作常显 ---------- */
 td.ops,td.clu-acts{white-space:nowrap;min-width:236px}
+/* 桌面端：操作列吸右，横向滚动时也始终可见 */
+@media(min-width:721px){
+  table:not(.clu-plain) td.ops,table:not(.clu-plain) td.clu-acts{position:sticky;right:0;background:#fff;z-index:2;
+    box-shadow:-10px 0 10px -10px rgba(16,58,70,.18)}
+  table:not(.clu-plain) thead th:last-child{position:sticky;right:0;background:#fff;z-index:3;
+    box-shadow:-10px 0 10px -10px rgba(16,58,70,.18)}
+}
 td.ops .btn,td.clu-acts .btn{padding:6px 10px;font-size:12.5px;min-height:32px;white-space:nowrap}
 @media(max-width:720px){ td.ops,td.clu-acts{min-width:0;white-space:normal}
   td.ops .btn,td.clu-acts .btn{padding:10px 15px;font-size:14.5px;min-height:44px} }

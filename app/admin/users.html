@@ -48,6 +48,12 @@
   .badge.owner{color:var(--brand-d);background:#e6f1f3}
   .badge.teacher{color:#8a5a00;background:#fdf3e0}
   .row-ops{display:flex;gap:6px;flex-wrap:wrap}
+  /* 学情表列多：收紧内边距与字号，尽量一屏放下（手机端由 cl-ui 卡片化接管） */
+  @media(min-width:721px){
+    #stuTable th,#stuTable td{padding:9px 6px;font-size:12.8px}
+    #stuTable td.ops .btn,#stuTable td.clu-acts .btn{padding:5px 8px;font-size:12px;min-height:30px}
+    #stuTable td.ops,#stuTable td.clu-acts{min-width:206px}
+  }
   .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
   .hidden{display:none!important}
   h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:6px}
@@ -194,10 +200,7 @@
       </details>
 
       <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:34px" data-label="选择"><input type="checkbox" id="pickAll" title="全选本页"></th>
+        <table id="stuTable"><thead><tr><th style="width:34px" data-label="选择"><input type="checkbox" id="pickAll" title="全选本页"></th>
               <th>账号</th><th>学号</th><th>实名</th><th>昵称</th><th>手机</th><th>邮箱</th><th>QQ</th>
               <th>班级</th><th>身份</th><th>状态</th>
               <th>练习条数</th><th>平均</th><th>最近登录</th><th>操作</th>
@@ -375,6 +378,15 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     function p(n){ return (n<10?"0":"")+n; }
     return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
+  // 表格内时间：同年显示「MM-DD HH:MM」，跨年才带年份（列宽紧张，完整值放 title）
+  function fmtShort(iso){
+    if(!iso) return "—";
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return iso;
+    function p(n){ return (n<10?"0":"")+n; }
+    var same = d.getFullYear() === new Date().getFullYear();
+    return (same ? "" : (d.getFullYear()+"-")) + p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
   function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"教师账户":"学生"); }
 
   /* ---------- 主题化弹窗（替代原生 prompt/alert，手机上不再是浏览器原生小窗） ---------- */
@@ -477,7 +489,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         "<td>"+banBadge+"</td>"+
         "<td>"+esc(s.record_count)+"</td>"+
         "<td>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
-        "<td class='sub'>"+fmtTime(s.last_login_at)+"</td>";
+        "<td class='sub' title='"+fmtTime(s.last_login_at)+"'>"+fmtShort(s.last_login_at)+"</td>";
       var opsTd = document.createElement("td"); opsTd.className = "ops";
       opsTd.appendChild(ops);
       tr.appendChild(opsTd);
@@ -885,7 +897,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         "<td>"+roleBadge+"</td>"+
         "<td>"+esc(scope)+"</td>"+
         "<td>"+status+"</td>"+
-        "<td class='sub'>"+fmtTime(a.last_login_at)+"</td>";
+        "<td class='sub' title='"+fmtTime(a.last_login_at)+"'>"+fmtShort(a.last_login_at)+"</td>";
       var opsTd2 = document.createElement("td"); opsTd2.className = "ops";
       opsTd2.appendChild(ops);
       tr.appendChild(opsTd2);
