@@ -95,6 +95,7 @@
     if(!token || !profile){ document.getElementById("gate").classList.remove("hidden"); return; }
 
     myClass = (profile.class_name || "").trim();
+    if(!myClass && Array.isArray(profile.scope_classes) && profile.scope_classes.length) myClass = String(profile.scope_classes[0] || "").trim();
     document.getElementById("gate").classList.add("hidden");
     document.getElementById("panel").classList.remove("hidden");
 

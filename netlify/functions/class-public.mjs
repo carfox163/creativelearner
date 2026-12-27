@@ -49,7 +49,7 @@ async function resolveUser(req) {
     if (!user || !user.id) return null;
     const pu = await fetch(
       SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
-        "&select=id,student_no,real_name,nickname,class_name,role,banned&limit=1",
+        "&select=id,student_no,real_name,nickname,class_name,role,scope_classes,banned&limit=1",
       { headers: sbHeaders() }
     );
     const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
@@ -75,6 +75,10 @@ export default async (req) => {
       const auth = await resolveUser(req);
       if (!auth) return json(401, { error: "登录已过期，请重新登录", needLogin: true });
       cls = clean(auth.profile.class_name, 40);
+      // 教师账户通常没有 class_name，用管辖班级的第一个兜底，免得「没有班级」进不去
+      if (!cls && Array.isArray(auth.profile.scope_classes) && auth.profile.scope_classes.length) {
+        cls = clean(auth.profile.scope_classes[0], 40);
+      }
     }
     if (!cls) return json(400, { error: "请指定班级，或登录后使用 mine=1 读取本班内容" });
 
