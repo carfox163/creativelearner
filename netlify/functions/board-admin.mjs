@@ -6,8 +6,9 @@
 //   POST   : body { id, action }
 //              action = approve  → 置为 approved，记录审核时间与审核人
 //              action = reject   → 置为 rejected
+//              action = reply    → 写入站主人回复（自动置为 approved 并记录回复时间）
 //              action = delete   → 物理删除该留言
-// 管理员口令不写进前端页面、不进入公开仓库；只配置在 Netlify 后台环境变量。
+// 鉴权凭据一律来自账号登录后的短效令牌，页面不保存任何独立口令。
 
 import { resolveActor, json, supabaseHeaders, supabaseConfigured } from "./_actor.mjs";
 
@@ -61,7 +62,7 @@ export default async (req) => {
     }
     const id = Number(body.id);
     const action = String(body.action || "");
-    if (!id || !["approve", "reject", "delete"].includes(action)) {
+    if (!id || !["approve", "reject", "reply", "delete"].includes(action)) {
       return json(400, { error: "参数不合法" });
     }
 
@@ -74,6 +75,28 @@ export default async (req) => {
         return json(upstream.status, { error: "删除失败", detail: data });
       }
       return json(200, { ok: true, message: "留言已删除" });
+    }
+
+    if (action === "reply") {
+      const replyText = String(body.reply == null ? "" : body.reply).trim().slice(0, 800);
+      if (!replyText) return json(400, { error: "请填写回复内容" });
+      const ranked = await fetch(target, {
+        method: "PATCH",
+        headers: supabaseHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify({
+          reply: replyText,
+          replied_at: new Date().toISOString(),
+          status: "approved",
+          approved_at: new Date().toISOString(),
+          moderated_by: resolved.actor.account || "owner"
+        })
+      });
+      if (!ranked.ok) {
+        const data = await ranked.json().catch(() => ({}));
+        return json(ranked.status, { error: "回复失败", detail: data });
+      }
+      const row = await ranked.json().catch(() => ({}));
+      return json(200, { ok: true, message: "已回复并公开该留言", row });
     }
 
     const patch =

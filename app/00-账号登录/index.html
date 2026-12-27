@@ -214,8 +214,16 @@
   var tabLogin=$("tabLogin"), tabReg=$("tabReg");
   var loginForm=$("loginForm"), regForm=$("regForm");
 
+  var CUR_TAB="login";
   function switchTab(which){
     var isLogin=which==="login";
+    CUR_TAB=isLogin?"login":"reg";
+    // 页签状态同步进地址栏，退出登录 / 刷新后不丢 ?tab=
+    try{
+      var u=new URL(location.href);
+      if(isLogin) u.searchParams.delete("tab"); else u.searchParams.set("tab","reg");
+      history.replaceState(null,"",u.pathname+(u.search||"")+(u.hash||""));
+    }catch(e){}
     tabLogin.classList.toggle("active",isLogin);
     tabReg.classList.toggle("active",!isLogin);
     loginForm.style.display=isLogin?"block":"none";
@@ -322,7 +330,7 @@
 
   $("logoutBtn").addEventListener("click",async function(){
     await CLAuth.signOut();
-    switchTab("login");
+    switchTab(CUR_TAB);   // 保留当前页签（例如 ?tab=reg），不再强制跳回「登录」
     await refresh();
   });
 
@@ -333,7 +341,7 @@
     await CLAuth.signOut();
     teacherCard.style.display="none";
     authCard.style.display="block";
-    switchTab("login");
+    switchTab(CUR_TAB);
   });
   if(Q.get("tab")==="reg") switchTab("reg");
   refresh();
