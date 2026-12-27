@@ -9,7 +9,7 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
 
-const ROLE_LABEL = { owner: "站主人（一级管理员）", teacher: "二级老师", student: "学生" };
+const ROLE_LABEL = { owner: "站主人（一级管理员）", teacher: "教师账户", student: "学生" };
 
 export function supabaseConfigured() {
   return !!(SUPABASE_URL && SUPABASE_KEY);

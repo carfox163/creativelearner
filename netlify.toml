@@ -75,6 +75,12 @@
   to = "/.netlify/functions/users-admin"
   status = 200
 
+# 班级公告 / 讨论板：登录学生读本班内容并发言（服务端 service_role 读写）
+[[redirects]]
+  from = "/api/class-public"
+  to = "/.netlify/functions/class-public"
+  status = 200
+
 # AI 助教课堂管理：班级 / 签到 / 成绩 / 讨论 / 互评
 [[redirects]]
   from = "/api/classroom"

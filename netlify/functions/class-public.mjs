@@ -1,0 +1,132 @@
+// =============================================================
+// 班级公告 / 讨论板 · 公开（登录）端
+//   GET  ?class=<班级>  ：读取该班通知 / 公告 / 讨论主题（公开可读，无需登录）
+//   GET  ?mine=1        ：带 Bearer 令牌，按本人 profiles.class_name 自动取本班内容
+//   POST {action:"post", class_name, title, content}
+//                       ：登录后在本班发起讨论（通知 / 公告只能由教师在后台发布）
+//
+// 教师 / 站主人发布通知与公告、删除内容，走 /api/users-admin（add-post / delete-post）。
+// service_role 只在服务端环境变量，绝不下发前端。
+// =============================================================
+
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_KEY =
+  process.env.SUPABASE_SECRET_KEY ||
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_SERVICE_KEY;
+
+function json(status, obj) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+  });
+}
+
+function sbHeaders(extra) {
+  return {
+    "Content-Type": "application/json",
+    apikey: SUPABASE_KEY,
+    Authorization: "Bearer " + SUPABASE_KEY,
+    ...(extra || {})
+  };
+}
+
+function clean(s, max) {
+  return String(s == null ? "" : s).trim().slice(0, max);
+}
+
+async function resolveUser(req) {
+  const raw = String(req.headers.get("authorization") || "");
+  const m = raw.match(/^Bearer\s+(.+)$/i);
+  if (!m) return null;
+  const token = m[1].trim();
+  try {
+    const up = await fetch(SUPABASE_URL + "/auth/v1/user", {
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token }
+    });
+    if (!up.ok) return null;
+    const user = await up.json();
+    if (!user || !user.id) return null;
+    const pu = await fetch(
+      SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
+        "&select=id,student_no,real_name,nickname,class_name,role,banned&limit=1",
+      { headers: sbHeaders() }
+    );
+    const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+    const p = Array.isArray(rows) ? rows[0] : null;
+    if (!p || p.banned) return null;
+    return { id: user.id, profile: p };
+  } catch (e) {
+    return null;
+  }
+}
+
+export default async (req) => {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
+  }
+
+  const url = new URL(req.url, "http://localhost");
+
+  // ---------- 读：本班通知 / 公告 / 讨论 ----------
+  if (req.method === "GET") {
+    let cls = clean(url.searchParams.get("class"), 40);
+    if (!cls && url.searchParams.get("mine") === "1") {
+      const auth = await resolveUser(req);
+      if (!auth) return json(401, { error: "登录已过期，请重新登录", needLogin: true });
+      cls = clean(auth.profile.class_name, 40);
+    }
+    if (!cls) return json(400, { error: "请指定班级，或登录后使用 mine=1 读取本班内容" });
+
+    const u = SUPABASE_URL + "/rest/v1/class_posts?class_name=eq." + encodeURIComponent(cls) +
+      "&select=id,class_name,kind,title,content,author_name,author_role,pinned,created_at,reply_count" +
+      "&order=pinned.desc,created_at.desc&limit=200";
+    const up = await fetch(u, { headers: sbHeaders() });
+    if (!up.ok) return json(502, { error: "读取班级内容失败" });
+    const rows = await up.json().catch(function () { return []; });
+    return json(200, { class_name: cls, posts: Array.isArray(rows) ? rows : [] });
+  }
+
+  // ---------- 写：学生 / 教师在本班发起讨论 ----------
+  if (req.method === "POST") {
+    const auth = await resolveUser(req);
+    if (!auth) return json(401, { error: "请先登录账号", needLogin: true });
+
+    let body = {};
+    try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
+
+    const action = String(body.action || "post");
+    if (action !== "post") return json(400, { error: "未知操作" });
+
+    const myClass = clean(auth.profile.class_name, 40);
+    const cls = clean(body.class_name || myClass, 40);
+    if (!cls) return json(400, { error: "你的账号还没有班级，无法参与班级讨论" });
+    if (cls !== myClass) return json(403, { error: "只能在本班讨论板发言" });
+
+    const content = clean(body.content, 2000);
+    if (!content) return json(400, { error: "请填写发言内容" });
+    const title = clean(body.title, 80);
+
+    const up = await fetch(SUPABASE_URL + "/rest/v1/class_posts", {
+      method: "POST",
+      headers: sbHeaders({ Prefer: "return=representation" }),
+      body: JSON.stringify({
+        class_name: cls,
+        kind: "discussion",
+        title: title || null,
+        content: content,
+        author_id: auth.id,
+        author_name: auth.profile.nickname || auth.profile.real_name || auth.profile.student_no || "同学",
+        author_role: auth.profile.role || "student",
+        pinned: false
+      })
+    });
+    if (!up.ok) {
+      const d = await up.json().catch(function () { return {}; });
+      return json(502, { error: "发言失败", detail: d });
+    }
+    return json(200, { ok: true, message: "已发布到本班讨论板" });
+  }
+
+  return json(405, { error: "仅支持 GET / POST 请求" });
+};

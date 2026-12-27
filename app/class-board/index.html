@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<title>班级空间 · CreativeLearner</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
+    --brand:#1f7a8c; --brand-d:#155866; --good:#2e9e6b; --bad:#c0392b; --warn:#e8a33d;
+    --shadow:0 2px 12px rgba(20,60,70,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:8px}
+  .tip{font-size:12.5px;color:var(--sub);margin-bottom:12px;line-height:1.7}
+  .btn{border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  input,textarea,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:96px;resize:vertical}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  .msg{font-size:13px;min-height:18px;margin-top:8px}
+  .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+  .post{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .post-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub);margin-bottom:6px}
+  .post-title{font-size:14px;font-weight:800;color:var(--brand-d);margin-bottom:4px}
+  .post-body{font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+  .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:6px;background:#e6f1f3;color:var(--brand-d)}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:26px 0}
+  .hidden{display:none!important}
+  @media(max-width:640px){.wrap{padding:14px 12px 46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../index.html">← 返回主页</a>
+    <h1>📢 班级空间</h1>
+  </div>
+
+  <section class="card" id="gate">
+    <h2>需要登录</h2>
+    <p class="tip">班级空间展示本班的通知、公告与讨论板。请先用账号登录；账号里填了班级，就会自动对上你的班级。</p>
+    <a class="btn btn-primary" href="../00-账号登录/?next=/app/class-board/">去账号登录页登录</a>
+  </section>
+
+  <section id="panel" class="hidden">
+    <div class="card">
+      <h2 id="clsTitle">本班通知与讨论</h2>
+      <p class="tip" id="clsTip">通知与公告由老师发布；讨论板本班同学都能发言。</p>
+      <div id="postList"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card" id="postBox">
+      <h2>在讨论板发言</h2>
+      <label for="pTitle">标题（选填）</label>
+      <input id="pTitle" type="text" maxlength="80" placeholder="如 关于本周听写的疑问">
+      <label for="pContent">内容</label>
+      <textarea id="pContent" maxlength="2000" placeholder="把问题或想法写清楚，老师和同学都能看到"></textarea>
+      <div class="msg" id="pMsg"></div>
+      <div style="margin-top:10px"><button class="btn btn-primary" type="button" id="pBtn">发布到本班讨论板</button></div>
+    </div>
+  </section>
+</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script>
+(function(){
+  "use strict";
+  var KIND = { notice:"通知", announcement:"公告", discussion:"讨论" };
+  var token = "", profile = null, myClass = "";
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function fmtTime(iso){
+    if(!iso) return "";
+    var d = new Date(iso); if(isNaN(d.getTime())) return iso;
+    function p(n){ return (n<10?"0":"")+n; }
+    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+  }
+
+  async function boot(){
+    var waited = 0;
+    while(!window.CLAuth && waited < 4000){ await new Promise(function(r){setTimeout(r,100);}); waited += 100; }
+    if(!window.CLAuth){ document.getElementById("gate").classList.remove("hidden"); return; }
+
+    token = (await CLAuth.getAccessToken().catch(function(){return "";})) || "";
+    profile = await CLAuth.getProfile(true).catch(function(){ return null; });
+    if(!token || !profile){ document.getElementById("gate").classList.remove("hidden"); return; }
+
+    myClass = (profile.class_name || "").trim();
+    document.getElementById("gate").classList.add("hidden");
+    document.getElementById("panel").classList.remove("hidden");
+
+    var title = document.getElementById("clsTitle");
+    if(myClass) title.textContent = myClass + " · 通知与讨论";
+    else {
+      title.textContent = "你的账号还没有班级";
+      document.getElementById("clsTip").textContent = "请联系老师或管理员，在个人资料里补上班级后再看本班内容。";
+      document.getElementById("postBox").classList.add("hidden");
+      document.getElementById("postList").innerHTML = '<div class="empty">暂无班级信息</div>';
+      return;
+    }
+    loadPosts();
+  }
+
+  async function loadPosts(){
+    var list = document.getElementById("postList");
+    list.innerHTML = '<div class="empty">加载中…</div>';
+    var res = await fetch("/api/class-public?mine=1", { headers: { Authorization: "Bearer " + token } });
+    var data = await res.json().catch(function(){ return {}; });
+    if(!res.ok){ list.innerHTML = '<div class="empty">' + esc(data.error || "读取失败") + '</div>'; return; }
+    var posts = data.posts || [];
+    if(!posts.length){ list.innerHTML = '<div class="empty">本班还没有通知或讨论，你可以先在下面发起一个话题。</div>'; return; }
+    list.innerHTML = "";
+    posts.forEach(function(p){
+      var el = document.createElement("div"); el.className = "post";
+      var head = document.createElement("div"); head.className = "post-head";
+      var left = document.createElement("span");
+      left.innerHTML = (p.pinned ? "📌 " : "") + '<span class="tag">' + esc(KIND[p.kind] || p.kind) + '</span>' + esc(p.author_name || "老师");
+      var right = document.createElement("span"); right.textContent = fmtTime(p.created_at);
+      head.appendChild(left); head.appendChild(right);
+      el.appendChild(head);
+      if(p.title){ var t = document.createElement("div"); t.className="post-title"; t.textContent = p.title; el.appendChild(t); }
+      var body = document.createElement("div"); body.className = "post-body"; body.textContent = p.content; el.appendChild(body);
+      list.appendChild(el);
+    });
+  }
+
+  document.getElementById("pBtn").addEventListener("click", async function(){
+    var msg = document.getElementById("pMsg");
+    msg.className = "msg"; msg.textContent = "";
+    var content = document.getElementById("pContent").value.trim();
+    if(!content){ msg.className = "msg err"; msg.textContent = "请填写发言内容"; return; }
+    var btn = this; btn.disabled = true; btn.textContent = "发布中…";
+    try{
+      var res = await fetch("/api/class-public", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+        body: JSON.stringify({ action:"post", class_name: myClass, title: document.getElementById("pTitle").value.trim(), content: content })
+      });
+      var data = await res.json().catch(function(){ return {}; });
+      if(!res.ok){ msg.className = "msg err"; msg.textContent = data.error || "发布失败"; return; }
+      msg.className = "msg ok"; msg.textContent = data.message || "已发布";
+      document.getElementById("pTitle").value = ""; document.getElementById("pContent").value = "";
+      loadPosts();
+    } finally { btn.disabled = false; btn.textContent = "发布到本班讨论板"; }
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

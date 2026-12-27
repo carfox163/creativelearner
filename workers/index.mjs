@@ -26,6 +26,7 @@ const LOADERS = {
   "board-admin": () => import("../netlify/functions/board-admin.mjs"),
   "users-signup": () => import("../netlify/functions/users-signup.mjs"),
   "users-admin": () => import("../netlify/functions/users-admin.mjs"),
+  "class-public": () => import("../netlify/functions/class-public.mjs"),
   "classroom": () => import("../netlify/functions/classroom.mjs"),
   "tts-warm": () => import("../netlify/functions/tts-warm.mjs"),
   "papers-public": () => import("../netlify/functions/papers-public.mjs"),

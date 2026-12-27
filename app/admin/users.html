@@ -84,7 +84,7 @@
   <!-- 登录门：未登录不放行 -->
   <section class="card" id="gate">
     <h2>需要登录</h2>
-    <div class="tip">本页仅限<strong>站主人（一级管理员）</strong>与<strong>二级老师</strong>进入，鉴权使用账号登录后的短效令牌，不再使用后台口令。</div>
+    <div class="tip">本页仅限<strong>站主人（一级管理员）</strong>与<strong>教师账户</strong>进入，鉴权使用账号登录后的短效令牌，不再使用后台口令。</div>
     <div class="msg" id="gateMsg"></div>
     <div class="toolbar" style="margin-top:14px">
       <a class="btn btn-primary" href="../00-账号登录/" style="text-decoration:none;display:inline-block">去账号登录页登录</a>
@@ -129,6 +129,33 @@
         <button class="btn btn-ghost" type="button" id="exportListBtn">导出名单 CSV</button>
         <button class="btn btn-primary" type="button" id="exportRecBtn">导出成绩表 CSV</button>
       </div>
+      <details class="init" id="addStuBox">
+        <summary>＋ 添加学生账号（教师账户只能在本班建号）</summary>
+        <div class="grid" style="margin-top:12px">
+          <div class="field">
+            <label for="asAccount">账号</label>
+            <input id="asAccount" type="text" placeholder="3–30 位字母/数字/._-" spellcheck="false" maxlength="30">
+          </div>
+          <div class="field">
+            <label for="asReal">姓名</label>
+            <input id="asReal" type="text" placeholder="学生真实姓名" maxlength="30">
+          </div>
+          <div class="field">
+            <label for="asClass">班级</label>
+            <input id="asClass" type="text" list="classOpts" placeholder="如 2026级五班" maxlength="30">
+            <datalist id="classOpts"></datalist>
+          </div>
+          <div class="field">
+            <label for="asPwd">初始密码</label>
+            <input id="asPwd" type="text" placeholder="至少 6 位" spellcheck="false">
+          </div>
+          <div class="field">
+            <button class="btn btn-primary" type="button" id="asBtn">创建学生账号</button>
+          </div>
+        </div>
+        <div class="msg" id="asMsg"></div>
+      </details>
+
       <div class="table-scroll">
         <table>
           <thead>
@@ -144,16 +171,52 @@
       <p class="foot-tip">老师账号仅能查看、导出和管理本人管辖班级的学生；停用后该账号无法登录，删除会同时清除档案与练习记录。</p>
     </div>
 
-    <!-- 管理员 / 老师账号管理（仅站主人） -->
+    <!-- 班级通知 / 公告 / 讨论板（教师限本班，owner 全部） -->
+    <div class="card" id="classPanel">
+      <h2>班级通知与讨论板</h2>
+      <div class="tip">教师账户在本班发布通知 / 公告、维护讨论主题；学生登录后可在「班级空间」查看通知并参与讨论。站主人可对任意班级发布。</div>
+      <div class="toolbar">
+        <select id="cpClass" style="max-width:240px"></select>
+        <span class="spacer"></span>
+        <a class="btn btn-ghost" href="../class-board/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">打开班级空间页 ↗</a>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="cpKind">类型</label>
+          <select id="cpKind">
+            <option value="notice">通知</option>
+            <option value="announcement">公告</option>
+            <option value="discussion">讨论主题</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cpTitle">标题（选填）</label>
+          <input id="cpTitle" type="text" placeholder="如 本周四听写范围" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="cpPin">置顶</label>
+          <select id="cpPin"><option value="">否</option><option value="1">是</option></select>
+        </div>
+      </div>
+      <label for="cpContent">内容</label>
+      <textarea id="cpContent" style="min-height:96px;font-family:inherit;font-size:13.5px" placeholder="写清时间、范围与要求"></textarea>
+      <div class="toolbar" style="margin-top:10px;align-items:center">
+        <button class="btn btn-primary" type="button" id="cpBtn">发布到本班</button>
+        <span class="msg" id="cpMsg" style="margin-top:0"></span>
+      </div>
+      <div id="cpList" style="margin-top:14px"><div class="empty">加载中…</div></div>
+    </div>
+
+    <!-- 管理员 / 教师账户管理（仅站主人） -->
     <div class="card hidden" id="adminsPanel">
-      <h2>管理员与老师账号</h2>
-      <div class="tip">站主人（一级管理员）拥有最高权限，可创建其他站主人与二级老师；二级老师只能进入本后台管理本班学生，同时保留学生身份的全部练习功能。密码由 Supabase Auth 哈希托管，页面不保存任何明文口令。</div>
+      <h2>管理员与教师账户</h2>
+      <div class="tip">站主人（一级管理员）拥有最高权限，可创建其他站主人与教师账户；教师账户只能进入本后台管理本班学生（建号、改班、重置、停用、删除、发布通知与公告、维护讨论板），同时保留学生身份的全部练习功能。密码由 Supabase Auth 哈希托管，页面不保存任何明文口令。</div>
 
       <div class="grid">
         <div class="field">
           <label for="newRole">角色</label>
           <select id="newRole">
-            <option value="teacher">二级老师</option>
+            <option value="teacher">教师账户</option>
             <option value="owner">站主人（一级管理员）</option>
           </select>
         </div>
@@ -246,7 +309,7 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
     function p(n){ return (n<10?"0":"")+n; }
     return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
-  function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"二级老师":"学生"); }
+  function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"教师账户":"学生"); }
 
   async function waitAuth(maxMs){
     var waited=0;
@@ -305,6 +368,10 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
         bn.addEventListener("click", function(){ actStudent(s,"ban"); });
         ops.appendChild(bn);
       }
+      var cc = document.createElement("button"); cc.className="btn btn-ghost"; cc.type="button"; cc.textContent="改班级";
+      cc.addEventListener("click", function(){ editStudentClass(s); });
+      ops.appendChild(cc);
+
       var rp = document.createElement("button"); rp.className="btn btn-ghost"; rp.type="button"; rp.textContent="重置密码";
       rp.addEventListener("click", function(){ resetPwd(s); });
       ops.appendChild(rp);
@@ -353,7 +420,7 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
     if(!res.ok) throw new Error(data.error||"加载失败");
     students = data.students||[];
     classes = data.classes||[];
-    renderStudents(); renderClasses();
+    renderStudents(); renderClasses(); renderCpClasses();
   }
 
   // ---------- 明细 ----------
@@ -433,6 +500,128 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
     if(r){ alert(r.message||"已删除"); loadStudents(); loadAccounts(); }
   }
 
+  async function editStudentClass(s){
+    var name = s.nickname || s.real_name || s.student_no;
+    var v = prompt("设置 "+name+"（"+s.student_no+"）的班级：", s.class_name || "");
+    if(v===null) return;
+    if(!v.trim()){ alert("班级不能为空"); return; }
+    var r = await postAction({ action:"update-student", id:s.id, class_name:v.trim() });
+    if(r){ alert(r.message||"已更新"); loadStudents(); }
+  }
+
+  // ---------- 添加学生账号（教师限本班） ----------
+  document.getElementById("asBtn").addEventListener("click", async function(){
+    var msg = document.getElementById("asMsg");
+    msg.className="msg"; msg.textContent="";
+    var account = document.getElementById("asAccount").value.trim();
+    var real = document.getElementById("asReal").value.trim();
+    var cls = document.getElementById("asClass").value.trim();
+    var pwd = document.getElementById("asPwd").value;
+    if(!account || !real || !cls){ msg.className="msg err"; msg.textContent="请填写账号、姓名与班级"; return; }
+    if(pwd.length<6){ msg.className="msg err"; msg.textContent="初始密码至少 6 位"; return; }
+    var btn=this; btn.disabled=true; btn.textContent="创建中…";
+    var r = await postAction({ action:"create-student", account:account, real_name:real, class_name:cls, password:pwd });
+    btn.disabled=false; btn.textContent="创建学生账号";
+    if(!r) return;
+    msg.className="msg ok"; msg.textContent=(r.message||"已创建")+"　账号："+r.account+"　班级："+cls;
+    document.getElementById("asAccount").value="";
+    document.getElementById("asReal").value="";
+    document.getElementById("asPwd").value="";
+    loadStudents();
+  });
+
+  // ---------- 班级通知 / 公告 / 讨论板 ----------
+  var cpPosts = [];
+
+  function cpClassList(){
+    var set = [];
+    (classes||[]).forEach(function(c){ if(c) set.push(c); });
+    if(me && me.scope) me.scope.forEach(function(c){ if(c) set.push(c); });
+    return Array.from(new Set(set)).sort();
+  }
+
+  function renderCpClasses(){
+    var sel = document.getElementById("cpClass");
+    var cur = sel.value;
+    sel.innerHTML = "";
+    var list = cpClassList();
+    if(!list.length){
+      var o0 = document.createElement("option"); o0.value=""; o0.textContent="（暂无班级，先建学生或填班级）"; sel.appendChild(o0);
+      return;
+    }
+    list.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); });
+    if(cur && list.indexOf(cur)>=0) sel.value = cur;
+
+    var dl = document.getElementById("classOpts");
+    if(dl){ dl.innerHTML=""; list.forEach(function(c){ var o=document.createElement("option"); o.value=c; dl.appendChild(o); }); }
+    var asC = document.getElementById("asClass");
+    if(asC && !asC.value && list.length) asC.value = list[0];
+  }
+
+  var KIND_LABEL = { notice:"通知", announcement:"公告", discussion:"讨论" };
+
+  function renderCpPosts(){
+    var box = document.getElementById("cpList");
+    box.innerHTML = "";
+    if(!cpPosts.length){ box.innerHTML = '<div class="empty">该班级还没有通知或讨论，先发布一条。</div>'; return; }
+    cpPosts.forEach(function(p){
+      var rec = document.createElement("div"); rec.className="rec";
+      var head = document.createElement("div"); head.className="rec-head";
+      var left = document.createElement("span");
+      left.textContent = (p.pinned?"📌 ":"") + (KIND_LABEL[p.kind]||p.kind) + (p.title?("：" + p.title):"") + "　—　" + (p.author_name||"老师");
+      var right = document.createElement("span"); right.textContent = fmtTime(p.created_at);
+      head.appendChild(left); head.appendChild(right);
+      var body = document.createElement("div"); body.className="rec-body"; body.textContent = p.content;
+      var ops = document.createElement("div"); ops.className="row-ops"; ops.style.marginTop="8px";
+      var del = document.createElement("button"); del.className="btn btn-bad"; del.type="button"; del.textContent="删除";
+      del.addEventListener("click", async function(){
+        if(!confirm("确认删除这条内容？")) return;
+        var r = await postAction({ action:"delete-post", id:p.id });
+        if(r){ loadClassPosts(); }
+      });
+      ops.appendChild(del);
+      rec.appendChild(head); rec.appendChild(body); rec.appendChild(ops);
+      box.appendChild(rec);
+    });
+  }
+
+  async function loadClassPosts(){
+    var sel = document.getElementById("cpClass");
+    var cls = sel ? sel.value : "";
+    await freshToken();
+    var res = await api("class-posts", { query: cls ? ("class=" + encodeURIComponent(cls)) : "" });
+    if(res.status===401||res.status===403){ return; }
+    var data = await res.json().catch(function(){return{}});
+    if(!res.ok){ document.getElementById("cpList").innerHTML = '<div class="empty">'+esc(data.error||"读取失败")+'</div>'; return; }
+    cpPosts = data.posts||[];
+    if(data.classes && data.classes.length){
+      data.classes.forEach(function(c){ if(classes.indexOf(c)<0) classes.push(c); });
+      renderCpClasses();
+    }
+    renderCpPosts();
+  }
+
+  document.getElementById("cpClass").addEventListener("change", function(){ loadClassPosts(); });
+
+  document.getElementById("cpBtn").addEventListener("click", async function(){
+    var msg = document.getElementById("cpMsg");
+    msg.className="msg"; msg.textContent="";
+    var cls = document.getElementById("cpClass").value;
+    var kind = document.getElementById("cpKind").value;
+    var title = document.getElementById("cpTitle").value.trim();
+    var content = document.getElementById("cpContent").value.trim();
+    var pin = document.getElementById("cpPin").value === "1";
+    if(!cls){ msg.className="msg err"; msg.textContent="请选择班级"; return; }
+    if(!content){ msg.className="msg err"; msg.textContent="请填写内容"; return; }
+    var btn=this; btn.disabled=true; btn.textContent="发布中…";
+    var r = await postAction({ action:"add-post", class_name:cls, kind:kind, title:title, content:content, pinned:pin });
+    btn.disabled=false; btn.textContent="发布到本班";
+    if(!r) return;
+    msg.className="msg ok"; msg.textContent="已发布";
+    document.getElementById("cpTitle").value=""; document.getElementById("cpContent").value="";
+    loadClassPosts();
+  });
+
   // ---------- 管理员 / 老师账号 ----------
   async function loadAccounts(){
     if(!me || me.role!=="owner"){ document.getElementById("adminsPanel").classList.add("hidden"); return; }
@@ -451,7 +640,7 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
       var status = a.banned ? '<span class="badge ban">停用</span>' : '<span class="badge ok">正常</span>';
       var roleBadge = a.role==="owner"
         ? '<span class="badge owner">站主人</span>'
-        : '<span class="badge teacher">二级老师</span>';
+        : '<span class="badge teacher">教师账户</span>';
       var ops = document.createElement("div"); ops.className="row-ops";
 
       var rp = document.createElement("button"); rp.className="btn btn-ghost"; rp.type="button"; rp.textContent="重置密码";
@@ -773,6 +962,8 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
       (me.role==="owner" ? "" : (" · 管辖："+(me.scope&&me.scope.length?esc(me.scope.join("、")):"全部班级")));
     showPanel();
     await loadStudents();
+    renderCpClasses();
+    loadClassPosts();
     await loadAccounts();
   }
 
