@@ -2012,3 +2012,15 @@
 - **2008 年**：权威 21A 22D 23C 24B 25D 26D 27C 28A 29A 30B 31A 32C 33B 34D 35C 36D 37B 38C 39A 40B。库内 47–50 逐题按文本比对**全部正确，零写回**。
 - **备注**：55 及以后部分卷 ans 含 4/5/6 越界下标，属匹配题（matching，选项多于 4），不在四选一答案核对范围；四选一核对继续 51 起 2009 卷。
 - **校验**：双库 validate EXIT=0；kaoyan 数据文件零写回；规模基线零增删；主页 v1.63 未触碰，未触发 Cloudflare/Netlify 构建。
+
+### 第八十三批（2026-12-27，#434 考研英语 2009 + 2024/2025/2026 近年阅读真题复核，#403）
+
+- **复核范围**：AARTS `kaoyan_en-51~54`（2009 四篇）+ `kaoyan_en-careful-real-2024e1/2025e1/2026e1` 共 11 卷（2024 三卷 t1/t3/t4、2025 四卷 t1-t4、2026 四卷 t1-t4），每篇 4-5 题。
+- **口径**：按选项文本对应；成套权威多源互证（懒笔记、eduaah PDF、研招网、BrushUP cnies.org、51test、启航、新东方在线、优路、N诺、海文、static.kaoyan.cn、iqihang PDF、faiusr PDF）。
+- **2009 年**：权威 21C 22D 23A 24D 25A 26A 27C 28D 29A 30B 31D 32B 33B 34A 35C 36B 37B 38D 39A 40C。库内 51–54 逐题按文本比对**全部正确，零写回**。
+- **2024 英一**：权威 21D 22D 23A 24B 25A；26A 27B 28D 29C 30B；31B 32C 33C 34D 35A；36A 37B 38A 39D 40B。库内 t1/t4 全对；**t3 修复 1 题**：34 题权威 C=strengthen relationships（与博物馆/艺术家建合作），库内误标 D=adopt different strategy，ans 3→2，explain 据实重写；t3 缺 33 题（Rutkowski 搜索同名作品），现存 4 题对应 31/32/34/35，命中正确。
+- **2025 英一**：权威 21C 22A 23A 24B 25A；26B 27D 28C 29A 30C；31D 32A 33A 34C 35D；36C 37B 38B 39C 40D。库内 t1–t4 逐题按文本比对**全部正确，零写回**。存疑：faiusr 22C/25C、static.kaoyan 37D 为速查偏差，以 BrushUP 逐题解析（22A 25A 37B）为准。
+- **2026 英一**：权威 21C 22D 23A 24B 25B；26D 27A 28B 29C 30A；31A 32A 33C 34B 35D；36D 37C 38B 39D 40C。库内 t1–t4 逐题按文本比对**全部正确，零写回**。
+- **修复记录**：`kaoyan_en-careful-real-2024e1-t3.json` 第 34 题 ans 3→2；改前备份 `tools/question_batches/archive/kaoyan_en-careful-real-2024e1-t3.json.bak`。
+- **校验**：双库 validate EXIT=0；英文 vocab 不匹配 0；规模基线零增删（AARTS 3599 卷/3647 篇/18559 题/10938 词；AALTS 4880 卷/6213 篇/13884 题/18899 词）；主页 v1.63 未触碰，未触发 Cloudflare/Netlify 构建。
+- **kaoyan 英一四选一真题复核结论**：1998–2009 共 52 卷 + 2024/2025/2026 共 11 卷，全部闭环；其余 careful/conclude/short/summary/tf/banked/matching 卷为自编或其他题型，不在四选一答案核对范围。
