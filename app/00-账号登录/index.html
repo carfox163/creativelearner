@@ -155,15 +155,14 @@
 
   <!-- 老师 / 管理员账号（统一走 Supabase Auth 登录，按 profiles.role 分流） -->
   <div class="card" id="teacherCard" style="display:none;margin-top:18px">
-    <h1>老师 / 管理员账号</h1>
+    <h1>教师 / 管理员账号</h1>
     <div class="me" style="margin-top:14px">
       <div class="row"><b>账号</b><span id="tchName">—</span></div>
       <div class="row"><b>身份</b><span id="tchRole">教师账户</span></div>
       <div class="row"><b>管辖班级</b><span id="tchScope">全部班级</span></div>
-      <div><span class="badge">● 已登录 · 可查看本班练习明细与成绩，也可像学生一样练习</span></div>
+      <div><span class="badge">● 已登录 · 教师与管理员不在此页操作，请进入管理控制台</span></div>
     </div>
-    <button class="btn btn-primary" type="button" id="tchEnter">本班练习明细与成绩导出</button>
-    <button class="btn btn-ghost" type="button" id="tchPractice">去练习（学生身份同样可用）</button>
+    <button class="btn btn-primary" type="button" id="tchEnter">进入管理控制台 →</button>
     <div class="pwbox" id="tchPwBox" style="display:none;margin-top:12px">
       <label>原密码</label><input type="text" class="pw-mask" id="tchPwOld" autocomplete="current-password" placeholder="当前密码" spellcheck="false" autocapitalize="off">
       <label>新密码</label><input type="text" class="pw-mask" id="tchPwNew" autocomplete="new-password" placeholder="至少 6 位" spellcheck="false" autocapitalize="off">
@@ -194,7 +193,7 @@
     $("tchName").textContent=profile.student_no||profile.nickname||"—";
     $("tchRole").textContent=CLAuth.roleLabel(profile.role);
     var sc=profile.scope_classes||[];
-    $("tchScope").textContent=(profile.role==="owner")?"不限（全部班级）":(sc.length?sc.join("、"):"全部班级");
+    $("tchScope").textContent=(profile.role==="owner")?"全部班级":(sc.length?(sc.indexOf("*")>=0?"全部班级":sc.join("、")):"暂无（联系站主人指派）");
   }
 
   // 密码显隐
@@ -288,9 +287,9 @@
       location.replace(NEXT);
       return;
     }
-    // 站主人（一级管理员）登录后默认直接进用户管理后台；教师账户留在本页（可先练习，也可一键进后台）
-    if(profile && profile.role==="owner"){
-      location.replace("../admin/users.html");
+    // 站主人与教师账户登录后统一进入管理控制台（教师只看到本班数据）
+    if(profile && (profile.role==="owner"||profile.role==="teacher")){
+      location.replace("../admin/");
       return;
     }
     await refresh();
@@ -354,8 +353,7 @@
   });
 
   CLAuth.onChange(function(){ refresh(); });
-  $("tchEnter").addEventListener("click",function(){ location.href="../admin/users.html"; });
-  $("tchPractice").addEventListener("click",function(){ location.href="../../index.html"; });
+  $("tchEnter").addEventListener("click",function(){ location.href="../admin/"; });
   $("tchLogout").addEventListener("click",async function(){
     await CLAuth.signOut();
     teacherCard.style.display="none";

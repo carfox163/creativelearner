@@ -75,9 +75,17 @@
 </head>
 <body>
 <div class="wrap">
+  <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;margin-bottom:12px">
+    <a href="../admin/" style="color:#155866;text-decoration:none">← 管理控制台</a>
+    <a href="users/" style="color:#1f7a8c;text-decoration:none">用户与账号</a>
+    <a href="homework/" style="color:#1f7a8c;text-decoration:none">作业与考试</a>
+    <a href="scores/" style="color:#1f7a8c;text-decoration:none">成绩汇总</a>
+    <a href="../class-board/" style="color:#1f7a8c;text-decoration:none">班级空间</a>
+    <a href="../messages/" style="color:#1f7a8c;text-decoration:none">站内私信</a>
+    <a href="../help/teacher/" style="color:#1f7a8c;text-decoration:none">说明书</a>
+  </nav>
   <div class="top">
-    <a href="../../index.html">← 返回主页</a>
-    <h1>🛠 用户管理后台</h1>
+    <h1>👥 用户与账号管理</h1>
     <span class="who" id="whoAmI"></span>
   </div>
 
@@ -1058,7 +1066,9 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
   async function exportCsv(type){
     var cls = document.getElementById("classFilter").value;
     await freshToken();
+    if(!token){ showGate("登录已失效，请从管理控制台重新进入，或重新登录一次"); return; }
     var res = await api("export", { query:"type="+type+"&class="+encodeURIComponent(cls) });
+    if(res.status===401){ showGate("登录已失效，请从管理控制台重新进入，或重新登录一次"); return; }
     if(!res.ok){ var d; try{ d=await res.json(); }catch(e){ d={}; } alert(d.error||"导出失败"); return; }
     var blob = await res.blob();
     var a = document.createElement("a");

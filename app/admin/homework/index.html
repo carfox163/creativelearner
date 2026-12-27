@@ -62,16 +62,18 @@
     </div>
     <div style="display:flex;gap:12px;align-items:center">
       <span class="who" id="whoAmI">加载中…</span>
-      <a href="../users/">← 用户管理</a>
-      <a href="../scores/">成绩汇总</a>
+      <a href="../admin/">← 管理控制台</a>
+      <a href="../admin/users/">用户与账号</a>
+      <a href="../admin/scores/">成绩汇总</a>
     </div>
   </div>
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
-    <p class="tip">本页仅站主人与教师账户可用。</p>
+    <p class="tip">本页仅站主人与教师账户可用。若已登录，请点「返回管理控制台」重新进入，或重新登录一次。</p>
     <p class="msg err" id="gateMsg"></p>
-    <p><a class="btn btn-primary" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去登录</a></p>
+    <p><a class="btn btn-primary" href="../admin/" style="text-decoration:none;display:inline-block">返回管理控制台</a>
+       <a class="btn btn-ghost" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去账号登录</a></p>
   </div>
 
   <div id="panel" class="hidden">

@@ -62,17 +62,19 @@
       <h1>本班成绩汇总</h1>
       <div class="who">按人聚合练习条数与平均分、作业/考试完成情况与最近登录 · 支持一键导出 Excel</div>
     </div>
-    <div style="display:flex;gap:12px;align-items:center">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <span class="who" id="whoAmI">加载中…</span>
-      <a href="../users/">← 回到用户管理</a>
+      <a href="../admin/">← 管理控制台</a>
+      <a href="../admin/users/">用户与账号</a>
     </div>
   </div>
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
-    <p class="tip">本页仅站主人及教师账户可用。请先到「账号登录」页登录。</p>
+    <p class="tip">本页仅站主人及教师账户可用。若已登录，请点「返回管理控制台」重新进入，或重新登录一次。</p>
     <p class="msg err" id="gateMsg"></p>
-    <p><a class="btn btn-primary" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去登录</a></p>
+    <p><a class="btn btn-primary" href="../admin/" style="text-decoration:none;display:inline-block">返回管理控制台</a>
+       <a class="btn btn-ghost" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去账号登录</a></p>
   </div>
 
   <div id="panel" class="hidden">
@@ -223,11 +225,14 @@
     hwRecs=d.records||[];
   }
 
+  function needLogin(){ showGate("登录已失效或尚未登录：请从管理控制台重新进入，或重新登录一次。"); }
+
   async function load(){
     say("加载中…");
     await freshToken();
     var res=await api("scores");
     var d=await res.json().catch(function(){return{};});
+    if(res.status===401){ needLogin(); return; }
     if(!res.ok){ say(d.error||"加载失败",false); return; }
     allRows=d.students||[];
     classFilter.innerHTML='<option value="">全部班级</option>';
@@ -244,6 +249,8 @@
 
   async function exportAll(){
     say("正在生成 Excel…");
+    await freshToken();
+    if(!token){ needLogin(); return; }
     await loadHwRecs();
     var wb=XLSX.utils.book_new();
     var info=allRows.map(function(r){
@@ -291,6 +298,8 @@
   }
 
   async function exportInfo(){
+    await freshToken();
+    if(!token){ needLogin(); return; }
     await loadHwRecs();
     var wb=XLSX.utils.book_new();
     var data=allRows.map(function(r){
@@ -304,6 +313,8 @@
   }
 
   async function exportHw(){
+    await freshToken();
+    if(!token){ needLogin(); return; }
     await loadHwRecs();
     var wb=XLSX.utils.book_new();
     var data=hwRecs.map(function(x){
