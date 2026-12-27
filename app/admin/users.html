@@ -126,6 +126,7 @@
         <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 昵称 / 手机 / 邮箱 / QQ / 班级">
         <select id="classFilter"><option value="">全部班级</option></select>
         <span class="spacer"></span>
+        <button class="btn btn-ghost" type="button" id="renameClsBtn">整班改名</button>
         <button class="btn btn-ghost" type="button" id="exportListBtn">导出名单 CSV</button>
         <button class="btn btn-primary" type="button" id="exportRecBtn">导出成绩表 CSV</button>
       </div>
@@ -528,6 +529,21 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
     document.getElementById("asReal").value="";
     document.getElementById("asPwd").value="";
     loadStudents();
+  });
+
+  // ---------- 整班改名 ----------
+  document.getElementById("renameClsBtn").addEventListener("click", async function(){
+    var from = prompt("要把哪个班级改名？（填现有班级名）", document.getElementById("classFilter").value || "");
+    if(from===null) return;
+    from = from.trim();
+    if(!from){ alert("请填写原班级名称"); return; }
+    var to = prompt("改名为：", from);
+    if(to===null) return;
+    to = to.trim();
+    if(!to || to===from){ alert("新班级名称需与原名不同"); return; }
+    if(!confirm("确认把「"+from+"」改名为「"+to+"」？\n该班全部学生、班级通知与讨论会一起调整。")) return;
+    var r = await postAction({ action:"rename-class", from:from, to:to });
+    if(r){ alert(r.message||"已改名"); loadStudents(); loadClassPosts(); }
   });
 
   // ---------- 班级通知 / 公告 / 讨论板 ----------

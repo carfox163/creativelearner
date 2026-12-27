@@ -537,6 +537,38 @@ export default async (req) => {
       return json(200, { ok: true, message: "学生信息已更新" });
     }
 
+    // 整班改名（把 A 班全部学生与班级内容改为 B 班）
+    if (action2 === "rename-class") {
+      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或站主人可修改班级名称" });
+      const from = clean(body.from, 30);
+      const to = clean(body.to, 30);
+      if (!from || !to) return json(400, { error: "请填写原班级与新班级名称" });
+      if (from === to) return json(400, { error: "新班级名称与原名称相同" });
+      if (!classAllowed(actor, from)) return json(403, { error: "原班级不在你的管辖范围" });
+      if (!classAllowed(actor, to)) return json(403, { error: "目标班级不在你的管辖范围" });
+
+      const upA = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(from) + "&select=id", {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify({ class_name: to })
+      });
+      if (!upA.ok) { const dA = await upA.json().catch(function () { return {}; }); return json(502, { error: "班级改名失败", detail: dA }); }
+      const moved = await upA.json().catch(function () { return []; });
+
+      // 班级公告 / 讨论一起跟着搬
+      await fetch(SUPABASE_URL + "/rest/v1/class_posts?class_name=eq." + encodeURIComponent(from), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ class_name: to })
+      });
+
+      // 教师自己的管辖班级同步改名
+      if (actor.role === "teacher" && actor.scope.indexOf(from) >= 0) {
+        const newScope = actor.scope.map(function (c) { return c === from ? to : c; });
+        const newScope2 = Array.from(new Set(newScope));
+        await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(actor.id), {
+          method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ scope_classes: newScope2 })
+        });
+      }
+      return json(200, { ok: true, moved: Array.isArray(moved) ? moved.length : 0, message: "已把「" + from + "」改名为「" + to + "」，共 " + (Array.isArray(moved) ? moved.length : 0) + " 名学生随之调整" });
+    }
+
     // 发布班级通知 / 公告 / 讨论主题（教师限本班）
     if (action2 === "add-post") {
       const cls = clean(body.class_name, 30);
