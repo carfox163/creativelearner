@@ -98,7 +98,7 @@
   function buildUser(host, dark, profile) {
     var role = profile.role === "owner" ? "owner" : (profile.role === "teacher" ? "teacher" : "student");
     var roleText = role === "owner" ? "校管理员" : (role === "teacher" ? "老师" : "学生");
-    var name = profile.nickname || profile.real_name || profile.student_no || "我的账号";
+    var name = profile.real_name || profile.nickname || profile.student_no || "我的账号";
     var initial = String(name).trim().slice(0, 1) || "我";
 
     var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText +

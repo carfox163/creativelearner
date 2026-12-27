@@ -12,6 +12,11 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
   .wrap{max-width:980px;margin:0 auto;padding:20px 16px 70px}
+  .due-banner{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px 14px;margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#9a3412;font-size:14px}
+  .due-banner b{color:#b91c1c}
+  .due-banner a{margin-left:auto;color:#9a3412;text-decoration:underline}
+  .due-banner .db-x{margin-left:8px;cursor:pointer;color:#a16207;font-size:12px;text-decoration:underline;background:none;border:0;padding:0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
   h2{font-size:15.5px;font-weight:900;color:var(--brand-d);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-bottom:18px}
@@ -70,6 +75,8 @@
       <div class="stat"><b id="kAvg">—</b><span>作业均分（百分制）</span></div>
       <div class="stat"><b id="kDm">—</b><span>未读私信</span></div>
     </div>
+
+    <div class="due-banner hidden" id="dueBanner"></div>
 
     <div class="card">
       <h2>📌 待完成与最近发布 <a class="btn btn-ghost" href="../homework/" style="margin-left:auto">全部作业 →</a></h2>
@@ -132,7 +139,7 @@
 
     $("main").classList.remove("hidden");
     token = (await CLAuth.getAccessToken()) || "";
-    var name = me.nickname || me.real_name || me.student_no || "同学";
+    var name = me.real_name || me.nickname || me.student_no || "同学";
     $("hello").textContent = "你好，" + name;
     $("subLine").textContent = (me.class_name ? "班级：" + me.class_name + " · " : "尚未加入班级（可到「我的账号」用班级码入班） · ")
       + "账号：" + (me.student_no || "—");
@@ -165,6 +172,25 @@
         (due ? " · 截止 " + esc(due) : "") + " " + tag + "</div></div>" +
         '<a class="btn ' + (finished ? "btn-ghost" : "btn-primary") + '" href="../homework/">' + (finished ? "查看" : "去作答") + "</a></div>";
     });
+    // 截止提醒横幅：24 小时内到期且尚未提交的作业/考试
+    (function paintBanner(){
+      var box=$("dueBanner"); if(!box) return;
+      var soon=[];
+      var now=Date.now();
+      items.forEach(function(it){
+        var sub=subs[it.id]; if(sub && sub.submitted_at) return;
+        if(it.status!=="published" || !it.due_at) return;
+        var t=new Date(it.due_at).getTime(); if(!isFinite(t)) return;
+        if(t-now<=24*3600*1000) soon.push({it:it, t:t});
+      });
+      if(!soon.length){ box.classList.add("hidden"); return; }
+      soon.sort(function(a,b){ return a.t-b.t; });
+      var names=soon.slice(0,3).map(function(x){ return "《"+esc(x.it.title||"")+"》"; }).join("、");
+      box.classList.remove("hidden");
+      box.innerHTML="⏰ 你有 <b>"+soon.length+"</b> 份作业/考试将在 24 小时内截止（或已过截止时间）："+names+
+        (soon.length>3?" 等":"")+"　最近一份 "+esc(fmt(soon[0].it.due_at))+
+        '<a href="../homework/">现在去作答 →</a>';
+    })();
     $("kTodo").textContent = todo;
     $("kDone").textContent = done;
     $("kAvg").textContent = cnt ? (Math.round(sum / cnt * 10) / 10) : "—";

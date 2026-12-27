@@ -182,3 +182,10 @@ nav.clu-nav a.clu-home-link:hover{color:var(--cl-brand)}
 .clu-psg-q:last-child{border-bottom:none}
 .clu-psg-ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 @media(max-width:720px){ .clu-psg-ops .btn{flex:1 1 0} .clu-psg{flex-wrap:wrap} .clu-psg > .btn{width:100%} }
+
+/* 操作列展开：次要按钮落到下一行，避免撑宽表格把其它列挤窄 */
+tr.clu-acts-open td.clu-acts .clu-act.clu-act-secondary,tr.clu-acts-open td.ops .clu-act.clu-act-secondary{display:inline-flex!important}
+tr.clu-extra>td.clu-extra-td,tr.clu-extra>td{padding:8px 11px;background:#f8fbfc;border-bottom:1px solid var(--line,#e3ecef)}
+.clu-extra-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.clu-extra-box .btn{padding:6px 10px;font-size:12.5px;min-height:32px}
+@media(max-width:720px){ tr.clu-extra{display:none!important} }

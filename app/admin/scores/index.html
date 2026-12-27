@@ -74,6 +74,15 @@
     <h1>📊 本班成绩汇总</h1>
     <span class="clu-who" id="whoAmI"></span>
   </div>
+  <style>
+  .exp-menu{position:relative}
+  .exp-menu>summary{list-style:none;cursor:pointer}
+  .exp-menu>summary::-webkit-details-marker{display:none}
+  .exp-menu-list{position:absolute;z-index:30;margin-top:6px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;
+    box-shadow:0 10px 26px rgba(15,23,42,.12);padding:6px;min-width:320px;display:flex;flex-direction:column;gap:2px}
+  .exp-item{text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;color:#0f172a}
+  .exp-item:hover{background:#f1f5f9}
+  </style>
   <div class="clu-sub">按人聚合练习条数与平均分、作业/考试完成情况与最近登录 · 支持一键导出 Excel</div>
 
   <div id="gate" class="card hidden">
@@ -103,14 +112,20 @@
         <span class="tip">（按当前筛选班级保存；留空＝三项平均）</span>
         <button class="btn btn-ghost" id="saveWeightsBtn" type="button">保存比例</button>
         <button class="btn btn-primary" id="convertBtn" type="button">成绩换算</button>
-        <a class="btn btn-ghost" href="../28-百分制成绩转换器/" target="_blank" rel="noopener">去转换器调参数</a>
+        <a class="btn btn-ghost" href="../../28-百分制成绩转换器/" target="_blank" rel="noopener">去转换器调参数</a>
         <span class="tip" id="wState"></span>
       </div>
       <div class="clu-group">
         <span class="clu-group-label">导出</span>
-        <button class="btn btn-primary" id="expAllBtn" type="button">一键导出 Excel（汇总表）</button>
-        <button class="btn btn-ghost" id="expInfoBtn" type="button">导出学生名单</button>
-        <button class="btn btn-ghost" id="expHwBtn" type="button">导出作业成绩明细</button>
+        <details class="exp-menu">
+          <summary class="btn btn-primary">导出 ▾</summary>
+          <div class="exp-menu-list">
+            <button class="exp-item" id="expAllBtn" type="button">汇总表 Excel（学生信息＋练习汇总＋作业明细＋练习明细）</button>
+            <button class="exp-item" id="expInfoBtn" type="button">学生信息名单</button>
+            <button class="exp-item" id="expHwBtn" type="button">作业成绩明细</button>
+          </div>
+        </details>
+        <span class="tip">按当前筛选的班级导出；三种内容不同，合在一个菜单里</span>
       </div>
       <div class="table-scroll">
         <table>
@@ -370,7 +385,7 @@
     await loadHwRecs();
     var wb=XLSX.utils.book_new();
     var info=allRows.map(function(r){
-      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||"", "昵称":r.nickname||"",
+      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
         "班级":r.class_name||"", "状态":r.banned?"停用":"正常" };
     });
     var sum=allRows.map(function(r){
@@ -423,7 +438,7 @@
     await loadHwRecs();
     var wb=XLSX.utils.book_new();
     var data=allRows.map(function(r){
-      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||"", "昵称":r.nickname||"",
+      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
         "班级":r.class_name||"", "状态":r.banned?"停用":"正常", "练习条数":r.record_count,
         "练习均分":r.avg_score==null?"":r.avg_score, "作业/考试次数":r.hw_done, "最近登录":fmt(r.last_login_at) };
     });
@@ -453,9 +468,14 @@
   searchBox.addEventListener("input",render);
   document.getElementById("saveWeightsBtn").addEventListener("click",saveWeights);
   document.getElementById("convertBtn").addEventListener("click",doConvert);
-  document.getElementById("expAllBtn").addEventListener("click",exportAll);
-  document.getElementById("expInfoBtn").addEventListener("click",exportInfo);
-  document.getElementById("expHwBtn").addEventListener("click",exportHw);
+  document.getElementById("expAllBtn").addEventListener("click",function(){ closeExpMenu(); exportAll(); });
+  document.getElementById("expInfoBtn").addEventListener("click",function(){ closeExpMenu(); exportInfo(); });
+  document.getElementById("expHwBtn").addEventListener("click",function(){ closeExpMenu(); exportHw(); });
+  function closeExpMenu(){ var d=document.querySelector(".exp-menu"); if(d) d.open=false; }
+  document.addEventListener("click", function(e){
+    var d=document.querySelector(".exp-menu");
+    if(d && d.open && !d.contains(e.target)) d.open=false;
+  });
 
   (async function boot(){
     var auth=await waitAuth(4000);

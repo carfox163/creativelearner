@@ -81,7 +81,7 @@ async function resolveUser(req) {
     actor: {
       id: p.id,
       account: p.student_no || "",
-      name: p.nickname || p.real_name || p.student_no || "用户",
+      name: p.real_name || p.nickname || p.student_no || "用户",
       realName: p.real_name || "",
       role: p.role || "student",
       class_name: p.class_name || "",

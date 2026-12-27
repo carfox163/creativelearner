@@ -82,7 +82,7 @@ export async function resolveActor(req, opts) {
     actor: {
       id: user.id,
       account: p.student_no || "",
-      name: p.nickname || p.real_name || p.student_no || "已登录用户",
+      name: p.real_name || p.nickname || p.student_no || "已登录用户",
       role: p.role,
       roleLabel: ROLE_LABEL[p.role] || p.role
     }

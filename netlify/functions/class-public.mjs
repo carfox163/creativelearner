@@ -167,7 +167,7 @@ export default async (req) => {
         title: title || null,
         content: content,
         author_id: auth.id,
-        author_name: auth.profile.nickname || auth.profile.real_name || auth.profile.student_no || "同学",
+        author_name: auth.profile.real_name || auth.profile.nickname || auth.profile.student_no || "同学",
         author_role: auth.profile.role || "student",
         pinned: pinned
       })

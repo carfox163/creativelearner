@@ -67,7 +67,7 @@
   <div id="main" class="hidden">
     <div class="card">
       <h2>账号信息</h2>
-      <p class="tip">账号（登录名）、实名姓名、班级由老师或管理员维护；昵称、手机、邮箱、QQ、学号可自行修改。</p>
+      <p class="tip">本站<strong>不使用昵称</strong>，站内一律显示真实姓名。账号（登录名）与班级由老师或管理员维护；手机、邮箱、QQ、学号可自行修改，实名可自行更正（教师上传名单后以教师名单为准）。</p>
       <div class="row"><b>账号</b><span id="vNo">—</span></div>
       <div class="row"><b>实名</b><span id="vReal">—</span></div>
       <div class="row" id="rowClass"><b>班级</b><span id="vClass">—</span></div>
@@ -87,8 +87,8 @@
       <h2>资料维护</h2>
       <div class="grid">
         <div>
-          <label for="fNick">昵称</label>
-          <input id="fNick" type="text" maxlength="20" placeholder="怎么称呼你">
+          <label for="fReal">实名姓名</label>
+          <input id="fReal" type="text" maxlength="30" placeholder="请输入真实姓名（必填）">
         </div>
         <div id="fieldCode">
           <label for="fCode">学号</label>
@@ -160,7 +160,7 @@
     $("vReal").textContent=me.real_name||"—";
     $("vClass").textContent=me.class_name||"未加入班级";
     $("vCode").textContent=me.student_code||"未填写";
-    $("fNick").value=me.nickname||"";
+    $("fReal").value=me.realName||me.real_name||"";
     $("fCode").value=me.student_code||"";
     $("fPhone").value=me.phone||"";
     $("fEmail").value=me.email||"";
@@ -191,7 +191,7 @@
   $("saveBtn").addEventListener("click",async function(){
     var btn=this; btn.disabled=true;
     var r=await api({ action:"me-update",
-      nickname:$("fNick").value, phone:$("fPhone").value, email:$("fEmail").value,
+      real_name:$("fReal").value.trim(), phone:$("fPhone").value, email:$("fEmail").value,
       qq:$("fQq").value, student_code:$("fCode").value });
     btn.disabled=false;
     if(!r.ok){ setMsg($("saveMsg"), r.data.error||"保存失败", false); return; }

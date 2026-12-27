@@ -64,7 +64,37 @@
             more.type = "button";
             more.className = "clu-more btn btn-ghost";
             more.textContent = "更多操作";
-            more.addEventListener("click", function () { tr.classList.toggle("clu-acts-open"); });
+            var secs = Array.prototype.filter.call(td.querySelectorAll(".clu-act-secondary"), function (x) { return x !== more; });
+            var anchors = [];
+            more.addEventListener("click", function (e) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              var open = tr.classList.toggle("clu-acts-open");
+              var ex = tr.nextElementSibling && tr.nextElementSibling.classList && tr.nextElementSibling.classList.contains("clu-extra") ? tr.nextElementSibling : null;
+              if (!open) {                       // 收起：按钮按原位放回，删掉附加行
+                if (ex) {
+                  var box = ex.querySelector(".clu-extra-box");
+                  if (box) anchors.forEach(function (a) { if (a.node && a.node.parentNode) a.node.parentNode.replaceChild(a.el, a.node); });
+                  ex.parentNode.removeChild(ex);
+                }
+                return;
+              }
+              if (ex) return;
+              anchors = [];
+              Array.prototype.forEach.call(secs, function (el, k) {
+                var mark = document.createComment("act-" + k);
+                el.parentNode.insertBefore(mark, el);
+                anchors.push({ el: el, node: mark });
+              });
+              var tr2 = document.createElement("tr");
+              tr2.className = "clu-extra";
+              var td2 = document.createElement("td");
+              td2.colSpan = cells.length;
+              var box = document.createElement("div");
+              box.className = "clu-extra-box";
+              secs.forEach(function (el) { box.appendChild(el); });
+              td2.appendChild(box); tr2.appendChild(td2);
+              tr.parentNode.insertBefore(tr2, tr.nextSibling);
+            });
             if (prim && prim.parentNode) prim.parentNode.insertBefore(more, prim.nextSibling);
             else td.insertBefore(more, td.firstChild);
           }

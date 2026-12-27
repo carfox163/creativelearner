@@ -182,7 +182,7 @@ async function resolveActor(req, allowStudent) {
       id: p.id,
       role: role,
       account: p.student_no || "",
-      name: p.nickname || p.real_name || p.student_no || "未命名",
+      name: p.real_name || p.nickname || p.student_no || "未命名",
       scope: Array.isArray(p.scope_classes) ? p.scope_classes : [],
       class_name: p.class_name || "",
       student_code: p.student_code || "",
@@ -439,10 +439,11 @@ export default async (req) => {
 
       if (actS === "me-update") {
         const patch = {};
-        if (bodyS.nickname != null) {
-          const nn = clean(bodyS.nickname, 20).replace(/[<>]/g, "");
-          if (!nn) return json(400, { error: "昵称不能为空" });
-          patch.nickname = nn;
+        if (bodyS.real_name != null) {
+          const rn = clean(bodyS.real_name, 30).replace(/[<>]/g, "");
+          if (rn.length < 2) return json(400, { error: "请填写真实姓名（至少 2 个字）" });
+          patch.real_name = rn;
+          patch.nickname = rn;   // 兼容旧字段：昵称与实名同值，站内不再单独显示昵称
         }
         if (bodyS.phone != null) {
           const ph = clean(bodyS.phone, 20);
@@ -685,8 +686,17 @@ export default async (req) => {
       if (m0) unread = Number(m0[1]) || 0;
       else { const rows0 = urg.ok ? await urg.json().catch(function () { return []; }) : []; unread = Array.isArray(rows0) ? rows0.length : 0; }
     } catch (e) { unread = 0; }
+    // 今日到期（北京时间当天），用于首屏「今日到期」格
+    function cnDay(iso) {
+      if (!iso) return "";
+      const t = new Date(iso).getTime();
+      if (!isFinite(t)) return "";
+      return new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    const dueToday = items.filter(function (x) { return x.missing > 0 && cnDay(x.due_at) === today; }).length;
     return json(200, { students: students.length, classes: classes.length, homework: hws.length,
-      unsubmitted: unsubmitted, toGrade: toGrade, unread: unread, items: items.slice(0, 6) });
+      unsubmitted: unsubmitted, toGrade: toGrade, unread: unread, dueToday: dueToday, items: items.slice(0, 6) });
   }
 
   if (req.method === "GET" && action === "scores") {
@@ -1212,14 +1222,23 @@ export default async (req) => {
         if (!no) { outcomes.push({ line: i + 1, student_no: "", ok: false, error: "缺学号" }); continue; }
         if (!cls) { outcomes.push({ line: i + 1, student_no: no, ok: false, error: "缺班级" }); continue; }
         if (!inScope(actor, cls)) { outcomes.push({ line: i + 1, student_no: no, ok: false, error: "不在你管辖的班级" }); continue; }
-        // 只匹配：查是否已有该学号的学生账号
-        const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?student_no=eq." + encodeURIComponent(no) +
-          "&select=id,student_no,real_name,class_name&limit=1", { headers: sbHeaders() });
+        // 只匹配：学号优先匹配学生自填的 student_code，其次匹配账号 student_no
+        const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?or=(" +
+          "student_code.eq." + encodeURIComponent(no) + ",student_no.eq." + encodeURIComponent(no) + ")" +
+          "&select=id,student_no,student_code,real_name,nickname,class_name&limit=1", { headers: sbHeaders() });
         const pr = pu.ok ? await pu.json().catch(function () { return []; }) : [];
         const prof = Array.isArray(pr) ? pr[0] : null;
-        let state = "pending", joinedAt = null, pid = null;
+        let state = "pending", joinedAt = null, pid = null, renamed = false;
         if (prof) {
           pid = prof.id;
+          // 教师上传的姓名优先：学生自填姓名与名单不一致时以名单为准
+          if (nm && String(prof.real_name || "") !== nm) {
+            const rn = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(prof.id), {
+              method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+              body: JSON.stringify({ real_name: nm, nickname: nm })
+            });
+            if (rn.ok) renamed = true;
+          }
           if (prof.class_name === cls) { state = "joined"; joinedAt = new Date().toISOString(); }
           else if (!prof.class_name) {
             // 有账号但没班：按名单直接入班（不覆盖已有班级）
@@ -1237,14 +1256,17 @@ export default async (req) => {
             profile_id: pid, joined_at: joinedAt, created_by: actor.name }])
         });
         outcomes.push({ line: i + 1, student_no: no, real_name: nm, class_name: cls,
-          ok: upsert.ok, state: state, error: upsert.ok ? "" : "写入名单失败" });
+          ok: upsert.ok, state: state, renamed: renamed, error: upsert.ok ? "" : "写入名单失败" });
       }
       const okCount = outcomes.filter(function (x) { return x.ok; }).length;
       const joinedCount = outcomes.filter(function (x) { return x.state === "joined"; }).length;
+      const renamedCount = outcomes.filter(function (x) { return x.renamed; }).length;
       await auditLog(req, actor, "roster-import", { type: "batch", id: null, account: "" }, { total: outcomes.length, success: okCount });
       return json(200, { ok: true, total: outcomes.length, success: okCount, joined: joinedCount,
         pending: okCount - joinedCount,
-        message: "名单已导入：" + okCount + " 条，其中已加入班级 " + joinedCount + " 人、未加入 " + (okCount - joinedCount) + " 人（学生注册后按学号自动匹配）",
+        renamed: renamedCount,
+        message: "名单已导入：" + okCount + " 条，其中已加入班级 " + joinedCount + " 人、未加入 " + (okCount - joinedCount) + " 人（学生注册后按学号自动匹配）" +
+          (renamedCount ? ("；已按名单更正 " + renamedCount + " 名学生的姓名") : ""),
         results: outcomes });
     }
 

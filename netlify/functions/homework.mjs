@@ -105,7 +105,7 @@ async function resolveUser(req) {
       id: p.id,
       account: p.student_no || "",
       studentCode: p.student_code || "",
-      name: p.nickname || p.real_name || p.student_no || "用户",
+      name: p.real_name || p.nickname || p.student_no || "用户",
       realName: p.real_name || "",
       role: p.role || "student",
       class_name: p.class_name || "",
@@ -220,6 +220,32 @@ async function runRemindTick() {
       sent[key] = 1;
     });
   });
+
+  // 教师侧：每份到期作业给任课教师发一条缺交汇总（与学生提醒同样只发一次）
+  const hwMissing = {};
+  rows.forEach(function (r) {
+    hwMissing[r.hid] = hwMissing[r.hid] || [];
+    hwMissing[r.hid].push(r.to_name || "学生");
+  });
+  const teacherRows = [];
+  hws.forEach(function (h) {
+    const miss = hwMissing[h.id] || [];
+    if (!miss.length || !h.author_id) return;
+    const key = "t|" + h.id + "|" + h.author_id;
+    if (sent[key]) return;
+    sent[key] = 1;
+    const kindLabel = h.kind === "exam" ? "考试" : "作业";
+    teacherRows.push({
+      hid: h.id,
+      from_id: h.author_id, from_name: "系统提醒", from_role: "teacher",
+      to_id: h.author_id, to_name: h.author_name || "任课教师", to_role: "teacher",
+      class_name: h.class_name || "",
+      content: "【" + kindLabel + "截止提醒】《" + String(h.title || "") + "》将于 " + fmtCnDate(h.due_at) +
+        " 截止，" + String(h.class_name || "") + " 还有 " + miss.length + " 人未交：" + miss.slice(0, 12).join("、") +
+        (miss.length > 12 ? " 等" : "") + "。系统已同步私信提醒未交学生。"
+    });
+  });
+  rows = rows.concat(teacherRows);
 
   let okCount = 0;
   for (let i = 0; i < rows.length; i += 100) {
@@ -381,7 +407,7 @@ export default async (req) => {
     if (!inScope(actor, hw.class_name)) return json(403, { error: "不在你的管辖班级范围" });
 
     const su = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=eq." + encodeURIComponent(id) +
-      "&select=student_id,student_no,student_name,score,auto_score,manual_score,graded,late,duration_sec,submitted_at,answers&order=score.desc.nullslast", { headers: sbHeaders() });
+      "&select=id,student_id,student_no,student_name,score,auto_score,manual_score,manual_items,ai_score,ai_items,ai_comment,graded,late,duration_sec,submitted_at,answers&order=score.desc.nullslast", { headers: sbHeaders() });
     const subs = su.ok ? await su.json().catch(function () { return []; }) : [];
 
     const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(hw.class_name) +
@@ -689,14 +715,8 @@ export default async (req) => {
   }
 
   // ---------------- 教师批改 ----------------
-  // 主观题 AI 建议：给出建议人工分 + 评语，写入 ai_* 三列，不自动改分
-  // 校管理员手动跑一次截止提醒（便于验证，也可当兜底）
-  if (action2 === "remind-tick") {
-    if (actor.role !== "owner") return json(403, { error: "仅校管理员可手动触发提醒任务" });
-    try { return json(200, await runRemindTick()); }
-    catch (e) { return json(500, { error: "提醒任务失败", detail: (e && e.message) || String(e) }); }
-  }
-
+  // 主观题 AI 建议（逐题）：给出每题建议分 + 逐题评语，写入 ai_items/ai_comment/ai_score，不自动改分
+  //   body: { submission_id, qno? }   qno 有值 = 只评这一题（前端串行队列调用，规避限流）
   if (action2 === "ai-grade") {
     if (!isStaff) return json(403, { error: "仅教师与校管理员可使用 AI 批阅" });
     const sid0 = clean(body.submission_id, 40);
@@ -721,59 +741,96 @@ export default async (req) => {
     const key = process.env.SILICONFLOW_API_KEY || "";
     if (!key) return json(400, { error: "AI 批阅未配置密钥（SILICONFLOW_API_KEY），请先在后台配置后再用" });
 
-    const parts = subj.map(function (q) {
+    const only = body.qno != null ? Number(body.qno) : null;
+    const targets = (only != null) ? subj.filter(function (q) { return Number(q.no) === only; }) : subj;
+    if (!targets.length) return json(400, { error: "没有找到第 " + only + " 题（该题不是主观题）" });
+
+    // 已有结果（逐题累积）
+    let aiItems = [];
+    if (Array.isArray(sub0.ai_items)) aiItems = sub0.ai_items.slice();
+    else if (sub0.ai_comment) {
+      try { const p0 = JSON.parse(sub0.ai_comment); if (p0 && Array.isArray(p0.items)) aiItems = p0.items.slice(); } catch (e) {}
+    }
+    const putItem = function (it) {
+      aiItems = aiItems.filter(function (x) { return Number(x.no) !== Number(it.no); });
+      aiItems.push(it);
+      aiItems.sort(function (a, b) { return Number(a.no) - Number(b.no); });
+    };
+
+    // 逐题串行调用（单次请求只评 1 题；整卷也逐题排队，避免触发 RPM）
+    const results = [];
+    let lastErr = "";
+    for (let i = 0; i < targets.length; i++) {
+      const q = targets[i];
       const pts = Number(q.score || 0);
-      return "【第" + q.no + "题｜" + String(q.type || "subjective") + "｜满分" + pts + "分】\n题目：" + String(q.stem || "").slice(0, 1200) +
-        (q.passage ? "\n材料：" + String(q.passage).slice(0, 1500) : "") +
-        "\n参考答案：" + String(q.answer || "（未提供）").slice(0, 1200) +
-        "\n学生作答：" + String(givenMap[String(q.no)] || "（未作答）").slice(0, 1500);
-    }).join("\n\n");
-
-    const sysMsg = "你是大学英语教师，负责批改翻译/写作等主观题。严格按参考答案与语言质量打分，评语具体、克制、可执行。只输出 JSON，不要任何多余文字。";
-    const userMsg = "作业：" + String(hw0.title || "") + "（" + String(hw0.kind || "homework") + "）\n主观题合计满分：" + subjTotal + "分\n\n" + parts +
-      "\n\n请给出：1) 建议人工分（0 到 " + subjTotal + " 之间，可含一位小数）；2) 40-120 字中文评语，指出亮点与主要问题；3) 逐题要点。\n" +
-      '输出格式：{"score": 数字, "comment": "评语", "points": ["第1题…", "第2题…"]}';
-
-    let aiJson = null, rawText = "";
-    try {
-      const r = await fetch("https://api.siliconflow.cn/v1/chat/completions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-        body: JSON.stringify({
-          model: process.env.AI_MODEL || "THUDM/GLM-4-9B-0414",
-          messages: [{ role: "system", content: sysMsg }, { role: "user", content: userMsg }],
-          temperature: 0.2, max_tokens: 1600
-        })
-      });
-      const d0 = await r.json().catch(function () { return {}; });
-      rawText = (d0 && d0.choices && d0.choices[0] && d0.choices[0].message && d0.choices[0].message.content) || "";
-      if (!r.ok) return json(502, { error: "AI 服务返回异常", detail: (d0 && d0.message) || ("HTTP " + r.status) });
-      const m0 = rawText.match(/\{[\s\S]*\}/);
-      if (m0) { try { aiJson = JSON.parse(m0[0]); } catch (e) { aiJson = null; } }
-    } catch (e) {
-      return json(502, { error: "AI 服务不可达", detail: (e && e.message) || String(e) });
+      const userMsg = "作业：" + String(hw0.title || "") + "（" + String(hw0.kind || "homework") + "）\n" +
+        "题目类型：" + String(q.type || "subjective") + "，本题满分 " + pts + " 分\n" +
+        "题目：" + String(q.stem || "").slice(0, 1500) + "\n" +
+        (q.passage ? ("材料：" + String(q.passage).slice(0, 2000) + "\n") : "") +
+        "参考答案：" + String(q.answer || "（未提供）").slice(0, 1500) + "\n" +
+        "学生作答：" + String(givenMap[String(q.no)] || "（未作答）").slice(0, 2000) + "\n\n" +
+        "请给本题打分（0 到 " + pts + " 之间，可含一位小数）并写 30-80 字中文评语，指出亮点与主要问题。\n" +
+        '只输出 JSON：{"score": 数字, "comment": "评语"}';
+      let okThis = false, attempt = 0;
+      while (!okThis && attempt < 3) {
+        attempt += 1;
+        try {
+          const r = await fetch("https://api.siliconflow.cn/v1/chat/completions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+            body: JSON.stringify({
+              model: process.env.AI_MODEL || "THUDM/GLM-4-9B-0414",
+              messages: [
+                { role: "system", content: "你是大学英语教师，负责批改翻译/写作等主观题。严格按参考答案与语言质量打分，评语具体、克制、可执行。只输出 JSON。" },
+                { role: "user", content: userMsg }
+              ],
+              temperature: 0.2, max_tokens: 700
+            })
+          });
+          const d0 = await r.json().catch(function () { return {}; });
+          if (!r.ok) {
+            lastErr = (d0 && (d0.message || d0.error)) || ("HTTP " + r.status);
+            const limited = /RPM|rate|limit|429/i.test(String(lastErr));
+            if (limited && attempt < 3) { await new Promise(function (rs) { setTimeout(rs, 1500 * attempt); }); continue; }
+            break;
+          }
+          const txt = (d0 && d0.choices && d0.choices[0] && d0.choices[0].message && d0.choices[0].message.content) || "";
+          const m0 = txt.match(/\{[\s\S]*\}/);
+          let j0 = null;
+          if (m0) { try { j0 = JSON.parse(m0[0]); } catch (e) { j0 = null; } }
+          let sc = j0 ? Number(j0.score) : NaN;
+          if (!isFinite(sc)) sc = null; else sc = Math.max(0, Math.min(pts, Math.round(sc * 10) / 10));
+          const cm = (j0 && String(j0.comment || "")) || String(txt || "").slice(0, 300);
+          const it = { no: Number(q.no), score: sc, max: pts, comment: cm.slice(0, 800) };
+          putItem(it); results.push(it);
+          okThis = true;
+        } catch (e) {
+          lastErr = (e && e.message) || String(e);
+          if (attempt < 3) { await new Promise(function (rs) { setTimeout(rs, 1200 * attempt); }); }
+        }
+      }
+      if (!okThis) results.push({ no: Number(q.no), score: null, max: pts, comment: "", error: lastErr || "AI 调用失败" });
     }
-    if (!aiJson) {
-      // 解析失败也保留原文，教师可人工判断
-      const up0 = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0), {
-        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
-        body: JSON.stringify({ ai_comment: String(rawText || "AI 未返回可解析结果").slice(0, 2000), ai_at: new Date().toISOString() })
-      });
-      return json(200, { ok: true, parsed: false, score: null, comment: String(rawText || "").slice(0, 2000),
-        subjective_total: subjTotal, message: "AI 返回内容已保存为评语，但没能解析出分数，请人工给分", saved: up0.ok });
-    }
-    let aiScore = Number(aiJson.score);
-    if (!isFinite(aiScore)) aiScore = null;
-    if (aiScore != null) aiScore = Math.max(0, Math.min(subjTotal, Math.round(aiScore * 10) / 10));
-    const comment = (String(aiJson.comment || "") + (Array.isArray(aiJson.points) && aiJson.points.length ? "\n" + aiJson.points.join("\n") : "")).slice(0, 2000);
+
+    const scored = aiItems.filter(function (x) { return x.score != null; });
+    const aiTotal = Math.round(scored.reduce(function (a, x) { return a + Number(x.score || 0); }, 0) * 10) / 10;
+    const allDone = subj.every(function (q) { return aiItems.some(function (x) { return Number(x.no) === Number(q.no) && x.score != null; }); });
+    const commentText = "AI 逐题建议（满分合计 " + subjTotal + "）：\n" + aiItems.map(function (x) {
+      return "第" + x.no + "题 " + (x.score == null ? "未给分" : (x.score + "/" + x.max)) + (x.comment ? ("　" + x.comment) : "");
+    }).join("\n");
 
     const up = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0), {
       method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
-      body: JSON.stringify({ ai_score: aiScore, ai_comment: comment, ai_at: new Date().toISOString() })
+      body: JSON.stringify({ ai_items: aiItems, ai_score: allDone ? aiTotal : null, ai_comment: commentText, ai_at: new Date().toISOString() })
     });
     if (!up.ok) return json(up.status, { error: "AI 建议保存失败" });
-    return json(200, { ok: true, parsed: true, score: aiScore, comment: comment, subjective_total: subjTotal,
-      message: "AI 建议：" + (aiScore == null ? "未给分" : (aiScore + " / " + subjTotal + " 分")) + "，教师可一键采纳或改分" });
+    return json(200, {
+      ok: true, items: results, all_items: aiItems, subjective_total: subjTotal,
+      ai_total: allDone ? aiTotal : null, done: allDone,
+      message: only != null
+        ? ("第" + only + "题 AI 建议：" + (results[0] && results[0].score != null ? (results[0].score + "/" + results[0].max + " 分") : "未给分"))
+        : ("AI 逐题建议：" + scored.length + "/" + subj.length + " 题已给分，合计 " + aiTotal + " / " + subjTotal)
+    });
   }
 
   if (action2 === "grade") {
@@ -791,12 +848,24 @@ export default async (req) => {
     if (!hw) return json(404, { error: "作业不存在" });
     if (!inScope(actor, hw.class_name)) return json(403, { error: "不在你的管辖班级范围" });
 
-    const manual = Number(body.manual_score);
+    let manualItems = null;
+    if (Array.isArray(body.items) && body.items.length) {
+      manualItems = body.items.map(function (x) {
+        const it = { no: Number(x.no), score: Math.max(0, Math.min(9999, Number(x.score || 0))) };
+        if (x.max != null) it.max = Math.max(0, Number(x.max) || 0);
+        const cm = String(x.comment == null ? "" : x.comment).trim().slice(0, 500);
+        if (cm) it.comment = cm;
+        return it;
+      }).filter(function (x) { return isFinite(x.no); });
+    }
+    const manual = manualItems
+      ? Math.round(manualItems.reduce(function (a, x) { return a + x.score; }, 0) * 10) / 10
+      : Number(body.manual_score);
     if (!isFinite(manual) || manual < 0) return json(400, { error: "请给出有效的主观题/整卷人工分" });
     const total = Math.round((Number(sub.auto_score || 0) + manual) * 10) / 10;
     const up = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid), {
       method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
-      body: JSON.stringify({ manual_score: manual, score: total, graded: true, graded_at: new Date().toISOString(), graded_by: actor.name })
+      body: JSON.stringify({ manual_score: manual, manual_items: manualItems, score: total, graded: true, graded_at: new Date().toISOString(), graded_by: actor.name })
     });
     if (!up.ok) return json(up.status, { error: "批改失败" });
     return json(200, { ok: true, score: total, percent: pct(total, Number(hw.total_score || 0)),

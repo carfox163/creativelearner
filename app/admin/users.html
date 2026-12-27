@@ -144,14 +144,29 @@
     </details>
   </section>
 
+  <style>
+  .nav-more{position:relative;display:inline-block}
+  .nav-more>summary{list-style:none;cursor:pointer;color:#155866;font-weight:600;padding:6px 4px}
+  .nav-more>summary::-webkit-details-marker{display:none}
+  .nav-more-list{position:absolute;z-index:30;background:#fff;border:1px solid #e2e8f0;border-radius:10px;
+    box-shadow:0 10px 26px rgba(15,23,42,.12);padding:6px;min-width:230px;display:flex;flex-direction:column;gap:2px}
+  .nav-more-list a{padding:8px 10px;border-radius:8px;text-decoration:none;color:#0f172a;font-size:13px}
+  .nav-more-list a:hover{background:#f1f5f9}
+  </style>
   <!-- 主面板 -->
   <section id="panel" class="hidden">
     <div class="sec-nav">
       <a href="#cardStud">① 本班名册</a>
       <a href="#cardCls">② 班级与班级码</a>
       <a href="#cardNotice">③ 通知与讨论板</a>
-      <a href="#cardImport">⑤ 预建账号</a>
-      <a href="#cardAcc" id="secAccLink" class="hidden">⑤ 管理员与教师账户</a>
+      <a href="#cardRoster">④ 班级名单</a>
+      <details class="nav-more">
+        <summary>更多 ▾</summary>
+        <div class="nav-more-list">
+          <a href="#cardImport">⑤ 预建账号（批量建号，少用）</a>
+          <a href="#cardAcc" id="secAccLink" class="hidden">⑥ 管理员与教师账户</a>
+        </div>
+      </details>
     </div>
     <div class="card" id="cardStud">
       <h2>① 本班名册（含已录入但未注册的学生）</h2>
@@ -516,7 +531,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       dl.addEventListener("click", function(){ delAccount(s, true); });
       ops.appendChild(dl);
 
-      var name = s.nickname || s.real_name || s.student_no || "未命名";
+      var name = s.real_name || s.nickname || s.student_no || "未命名";
       var codeCell = s.student_code ? esc(s.student_code)
         : '<span style="color:#c0392b;font-weight:700">待补填</span>';
       tr.innerHTML =
@@ -758,7 +773,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   // ---------- 明细 ----------
   async function openRecords(s){
     var list = document.getElementById("recList");
-    document.getElementById("recTitle").textContent = "练习明细 · " + (s.nickname || s.real_name || s.student_no) + "（" + s.student_no + "）";
+    document.getElementById("recTitle").textContent = "练习明细 · " + (s.real_name || s.nickname || s.student_no) + "（" + s.student_no + "）";
     list.innerHTML = '<div class="empty">加载中…</div>';
     document.getElementById("recModal").classList.remove("hidden");
     await freshToken();
@@ -814,7 +829,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   }
 
   async function resetPwd(s){
-    var name = s.nickname || s.real_name || s.student_no;
+    var name = s.real_name || s.nickname || s.student_no;
     var pwd = await uiPrompt("为 "+name+" 设置新密码（至少 6 位，建议只用英文字母、数字、英文标点）：","");
     if(pwd===null) return;
     if(pwd.length<6){ await uiAlert("密码至少 6 位"); return; }
@@ -823,7 +838,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   }
 
   async function delAccount(s, isStudent){
-    var name = s.nickname || s.real_name || s.student_no;
+    var name = s.real_name || s.nickname || s.student_no;
     var warn = isStudent
       ? "确认删除学生 "+name+"（"+s.student_no+"）？\n其档案与全部练习记录将一并清除，此操作不可恢复。"
       : "确认删除账号 "+name+"（"+s.student_no+"）？\n删除后该账号立即无法登录，此操作不可恢复。";
@@ -833,7 +848,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   }
 
   async function editStudentCode(s){
-    var name = s.nickname || s.real_name || s.student_no;
+    var name = s.real_name || s.nickname || s.student_no;
     var v = await uiPrompt("设置 "+name+"（"+s.student_no+"）的学号：", s.student_code || "");
     if(v===null) return;
     if(!v.trim()){ await uiAlert("学号不能为空"); return; }
@@ -861,7 +876,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   });
 
   async function editStudentClass(s){
-    var name = s.nickname || s.real_name || s.student_no;
+    var name = s.real_name || s.nickname || s.student_no;
     var v = await uiPrompt("设置 "+name+"（"+s.student_no+"）的班级：", s.class_name || "");
     if(v===null) return;
     if(!v.trim()){ await uiAlert("班级不能为空"); return; }

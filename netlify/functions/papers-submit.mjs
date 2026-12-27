@@ -219,7 +219,7 @@ export default async (req) => {
       return json(up.status, { error: "读取投稿失败", detail: data });
     }
     const papers = await up.json().catch(() => []);
-    return json(200, { papers, me: { id: user.id, nickname: (profile && (profile.nickname || profile.real_name)) || "" } });
+    return json(200, { papers, me: { id: user.id, nickname: (profile && (profile.real_name || profile.nickname)) || "" } });
   }
 
   // ---------- POST：投稿 ----------
@@ -236,7 +236,7 @@ export default async (req) => {
   const category = CATEGORIES.includes(body.category) ? body.category : "论文";
   const org = clean(body.org, 60);
   const contact = clean(body.contact, 60);
-  const authorName = clean(body.author_name, 30) || (profile && (profile.nickname || profile.real_name)) || "匿名作者";
+  const authorName = clean(body.author_name, 30) || (profile && (profile.real_name || profile.nickname)) || "匿名作者";
 
   // 允许两种投稿方式：整篇粘贴正文（不需要链接）或只给链接
   if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头" });

@@ -619,7 +619,7 @@ function openAuthModal(mode){
       else{
         const noEl=$('#ejNo'), nmEl=$('#ejName');
         if(noEl && !noEl.value) noEl.value = no;
-        if(nmEl && !nmEl.value) nmEl.value = (AUTH.profile&&(AUTH.profile.nickname||AUTH.profile.real_name||''))||'';
+        if(nmEl && !nmEl.value) nmEl.value = (AUTH.profile&&(AUTH.profile.real_name||AUTH.profile.nickname||''))||'';
         closeModal(); toast('已登录，请填写班级码加入课堂');
       }
     };

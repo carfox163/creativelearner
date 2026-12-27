@@ -297,6 +297,10 @@ const QTYPE_META={
   sdialog:{label:"短对话",en:"Short Conversation",kind:"objective",score:1},
   ldialog:{label:"长对话",en:"Long Conversation",kind:"objective",score:1},
   single:{label:"篇章听力",en:"Passage",kind:"objective",score:1},
+  passage:{label:"听力短文",en:"Passage",kind:"objective",score:1},
+  lecture:{label:"听力讲座",en:"Lecture",kind:"objective",score:2},
+  news:{label:"听力新闻",en:"News Report",kind:"objective",score:1},
+  listening:{label:"听力综合",en:"Listening Set",kind:"objective",score:1},
   match:{label:"匹配题",en:"Matching",kind:"objective",score:1},
   tf:{label:"判断正误",en:"True / False",kind:"objective",score:1},
   dictation:{label:"听写",en:"Dictation",kind:"subjective",score:0},
@@ -309,8 +313,8 @@ const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="ob
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
 
 /* 篇目标题：按题型分组内序号，不显示材料原文标题；中文套题一律用中文标题 */
-const OBJ_HEADING={sdialog:"Short Conversation",ldialog:"Long Conversation",single:"Passage"};
-const OBJ_HEADING_ZH={sdialog:"短对话",ldialog:"长对话",single:"篇章听力"};
+const OBJ_HEADING={sdialog:"Short Conversation",ldialog:"Long Conversation",single:"Passage",passage:"Passage",lecture:"Lecture",news:"News Report",listening:"Listening"};
+const OBJ_HEADING_ZH={sdialog:"短对话",ldialog:"长对话",single:"篇章听力",passage:"听力短文",lecture:"听力讲座",news:"听力新闻",listening:"听力综合"};
 function levelIsZh(){
   const l=(current&&current.meta&&current.meta.lang)||"en";
   return l==="zh";

@@ -70,6 +70,7 @@
       <span class="tb-title">本班待办</span>
       <a class="tb-item" id="tbUnsub" href="homework/"><b id="tUnsub">—</b> 份作业/考试有人未交</a>
       <a class="tb-item" id="tbGrade" href="scores/"><b id="tGrade">—</b> 份主观题待你批</a>
+      <a class="tb-item" id="tbDue" href="../homework/"><b id="tDue">—</b> 份今日到期</a>
       <a class="tb-item" id="tbDm" href="../messages/"><b id="tDm">—</b> 条未读私信</a>
       <span class="tb-sub" id="todoHint"></span>
     </div>
@@ -210,8 +211,9 @@
     }).catch(function(){});
     api("/api/users-admin","todo").then(function(r){return r.json();}).then(function(x){
       if(!x) return;
-      var u=Number(x.unsubmitted)||0, g=Number(x.toGrade)||0;
+      var u=Number(x.unsubmitted)||0, g=Number(x.toGrade)||0, td=Number(x.dueToday)||0;
       $("tUnsub").textContent=u; $("tGrade").textContent=g;
+      if($("tDue")){ $("tDue").textContent=td; if(!td) $("tbDue").classList.add("zero"); }
       if(u===0) $("tbUnsub").classList.add("zero");
       if(g===0) $("tbGrade").classList.add("zero");
       if(typeof x.unread==="number"){ $("tDm").textContent=x.unread; if(!x.unread)$("tbDm").classList.add("zero"); }

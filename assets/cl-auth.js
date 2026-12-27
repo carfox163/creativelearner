@@ -90,7 +90,7 @@
   // 展示称呼：昵称优先，留空则用实名
   function displayName(profile) {
     if (!profile) return "";
-    return profile.nickname || profile.real_name || profile.student_no || "未命名";
+    return profile.real_name || profile.nickname || profile.student_no || "未命名";
   }
 
   // 读取当前会话；未登录 / SDK 不可用时返回 null
