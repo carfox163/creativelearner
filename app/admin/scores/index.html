@@ -205,9 +205,13 @@
   }
   async function loadWeights(){
     await freshToken();
-    var res=await api("grade-weights");
-    var d=await res.json().catch(function(){return{};});
-    weights=(d&&d.weights)||{};
+    // 注意：比例存在 /api/homework，本页 api() 默认打 /api/users-admin，这里必须显式指定
+    var hp={"Content-Type":"application/json"}; if(token) hp["Authorization"]="Bearer "+token;
+    try{
+      var res=await fetch("/api/homework?action=grade-weights",{headers:hp});
+      var d=await res.json().catch(function(){return{};});
+      weights=(res.ok&&d&&d.weights)?d.weights:{};
+    }catch(e){ weights={}; }
     paintWeights();
   }
   async function saveWeights(){
