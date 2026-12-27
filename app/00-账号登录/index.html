@@ -238,6 +238,7 @@
   }
 
   async function refresh(){
+    authCard.style.display="none";   // 先隐藏，避免已登录时闪一下登录表单
     var session=await CLAuth.getSession();
     if(!session){ authCard.style.display="block"; meCard.style.display="none"; teacherCard.style.display="none"; return; }
     var profile=await CLAuth.getProfile(true);
