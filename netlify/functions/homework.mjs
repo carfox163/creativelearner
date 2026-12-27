@@ -475,9 +475,11 @@ export default async (req) => {
         stem: clean(q.stem, 4000),
         passage: clean(q.passage, 20000),
         options: Array.isArray(q.options) ? q.options.map(function (o) { return clean(o, 500); }).slice(0, 8) : [],
-        answer: clean(q.answer, 500),
+        answer: clean(q.answer, 900),
         explain: clean(q.explain, 4000),
-        score: Math.max(0, Math.min(100, Number(q.score || 0)))
+        score: Math.max(0, Math.min(100, Number(q.score || 0))),
+        glisten: !!q.glisten,
+        glang: (q.glang === "zh" ? "zh" : "en")
       };
     });
     const paper = { title: title, instructions: clean(body.instructions, 4000), questions: questions };
@@ -542,9 +544,12 @@ export default async (req) => {
         stem: clean(q.stem, 4000),
         passage: clean(q.passage, 20000),
         options: Array.isArray(q.options) ? q.options.map(function (o) { return clean(o, 500); }).slice(0, 8) : [],
-        answer: clean(q.answer, 500),
+        answer: clean(q.answer, 900),
         explain: clean(q.explain, 4000),
-        score: Math.max(0, Math.min(100, Number(q.score || 0)))
+        score: Math.max(0, Math.min(100, Number(q.score || 0))),
+        // 听力篇：学生端不展示文字稿（朗读/播放仍用 passage 原文）
+        glisten: !!q.glisten,
+        glang: (q.glang === "zh" ? "zh" : "en")
       };
     });
     const totalScore = questions.reduce(function (a, b) { return a + b.score; }, 0);

@@ -268,6 +268,57 @@ export default async (req) => {
   const contact = clean(body.contact, 60);
   const authorName = clean(body.author_name, 30) || (profile && (profile.real_name || profile.nickname)) || "匿名作者";
 
+  // ---------- 草稿：保存 / 更新 / 删除（不查重、不计当日配额、不跑 AI 初审） ----------
+  const draftIdIn = Number(body.draft_id) || 0;
+  const wantDraft = !!body.draft && !body.publish;
+  if (body.action === "delete-draft") {
+    const did = Number(body.id) || 0;
+    if (!did) return json(400, { error: "缺少草稿编号" });
+    const del = await fetch(
+      SUPABASE_URL + "/rest/v1/papers?id=eq." + did + "&author_id=eq." + user.id + "&status=eq.draft&select=id",
+      { method: "DELETE", headers: sbHeaders({ Prefer: "return=representation" }) }
+    );
+    const dd = del.ok ? await del.json().catch(() => []) : [];
+    if (!del.ok) return json(del.status, { error: "删除草稿失败", detail: dd });
+    if (!Array.isArray(dd) || !dd.length) return json(404, { error: "草稿不存在或已不是草稿" });
+    return json(200, { ok: true, message: "草稿已删除" });
+  }
+  if (wantDraft) {
+    if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头" });
+    if (!fullText && !url) return json(400, { error: "草稿至少要有正文或链接" });
+    const dTitle = title || inferTitle(fullText) || (url ? ("链接草稿：" + url.replace(/^https?:\/\//, "").slice(0, 50)) : "（未命名草稿）");
+    const rec = {
+      title: dTitle, url: url, summary: summary, category: category, org: org, contact: contact,
+      content: fullText.slice(0, 120000), author_id: user.id, author_name: authorName,
+      status: "draft", ai_status: null, sort: 0
+    };
+    if (draftIdIn) {
+      const own = await fetch(
+        SUPABASE_URL + "/rest/v1/papers?id=eq." + draftIdIn + "&author_id=eq." + user.id + "&status=eq.draft&select=id",
+        { headers: sbHeaders() }
+      );
+      const ownRows = own.ok ? await own.json().catch(() => []) : [];
+      if (!Array.isArray(ownRows) || !ownRows.length) return json(404, { error: "草稿不存在或已提交，无法继续编辑" });
+      const upd = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + draftIdIn, {
+        method: "PATCH",
+        headers: sbHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify(rec)
+      });
+      const ud = upd.ok ? await upd.json().catch(() => []) : [];
+      if (!upd.ok) return json(upd.status, { error: "草稿保存失败", detail: ud });
+      const urow = Array.isArray(ud) ? ud[0] : ud;
+      return json(200, { ok: true, paper: { id: (urow && urow.id) || draftIdIn, status: "draft" }, message: "草稿已更新" });
+    }
+    const ins = await fetch(SUPABASE_URL + "/rest/v1/papers", {
+      method: "POST", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(rec)
+    });
+    const idata = ins.ok ? await ins.json().catch(() => []) : [];
+    if (!ins.ok) return json(ins.status, { error: "草稿保存失败", detail: idata });
+    const irow = Array.isArray(idata) ? idata[0] : idata;
+    if (!irow || !irow.id) return json(500, { error: "草稿保存失败：未取得条目编号" });
+    return json(200, { ok: true, paper: { id: irow.id, status: "draft" }, message: "已存草稿，可在「我的投稿」里继续编辑后提交" });
+  }
+
   // 允许两种投稿方式：整篇粘贴正文（不需要链接）或只给链接
   if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头" });
   if (url) {
@@ -291,7 +342,7 @@ export default async (req) => {
   if (dupUp.ok) {
     const rows = await dupUp.json().catch(() => []);
     const dup = (Array.isArray(rows) ? rows : []).find((p) =>
-      p.status !== "rejected" &&
+      p.id !== draftIdIn && p.status !== "rejected" && p.status !== "draft" &&
       ((norm && normUrl(p.url) === norm) || clean(p.title, 120).replace(/\s+/g, "") === title.replace(/\s+/g, ""))
     );
     if (dup) return json(409, { error: "该文章或链接已收录，请勿重复投稿" });
@@ -323,17 +374,37 @@ export default async (req) => {
     ai_status: "reviewing",
     sort: 0
   };
-  const insertUp = await fetch(SUPABASE_URL + "/rest/v1/papers", {
-    method: "POST",
-    headers: sbHeaders(),
-    body: JSON.stringify(record)
-  });
-  if (!insertUp.ok) {
-    const data = await insertUp.json().catch(() => ({}));
-    return json(insertUp.status, { error: "投稿失败", detail: data });
+  let row = null;
+  if (draftIdIn) {
+    // 发布草稿：改成正式投稿（内容以本次提交为准），不进新条目
+    const own = await fetch(
+      SUPABASE_URL + "/rest/v1/papers?id=eq." + draftIdIn + "&author_id=eq." + user.id + "&status=eq.draft&select=id",
+      { headers: sbHeaders() }
+    );
+    const ownRows = own.ok ? await own.json().catch(() => []) : [];
+    if (!Array.isArray(ownRows) || !ownRows.length) return json(404, { error: "草稿不存在或已提交" });
+    const upd = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + draftIdIn, {
+      method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(record)
+    });
+    if (!upd.ok) {
+      const data = await upd.json().catch(() => ({}));
+      return json(upd.status, { error: "投稿失败", detail: data });
+    }
+    const ud = await upd.json().catch(() => []);
+    row = Array.isArray(ud) ? ud[0] : ud;
+  } else {
+    const insertUp = await fetch(SUPABASE_URL + "/rest/v1/papers", {
+      method: "POST",
+      headers: sbHeaders(),
+      body: JSON.stringify(record)
+    });
+    if (!insertUp.ok) {
+      const data = await insertUp.json().catch(() => ({}));
+      return json(insertUp.status, { error: "投稿失败", detail: data });
+    }
+    const inserted = await insertUp.json().catch(() => []);
+    row = Array.isArray(inserted) ? inserted[0] : inserted;
   }
-  const inserted = await insertUp.json().catch(() => []);
-  const row = Array.isArray(inserted) ? inserted[0] : inserted;
   if (!row || !row.id) return json(500, { error: "投稿失败：未取得条目编号" });
 
   // AI 初审（不可用则留待人工复核）

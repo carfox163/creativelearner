@@ -75,8 +75,9 @@
   function findHost() {
     var slot = document.getElementById("cl-account-slot");
     if (slot) return { el: slot, dark: !!slot.closest("header.hero,.hero,.dark") };
-    var brand = document.querySelector("header.hero .brand-row");
-    if (brand) return { el: brand, dark: true };
+    // 深色头图页：header.hero / header.top 里的 .brand-row（题库页用的是 header.top）
+    var brand = document.querySelector("header.hero .brand-row, header.top .brand-row");
+    if (brand) return { el: brand, dark: !!brand.closest("header.hero,.hero,.dark,header.top") };
     var top = document.querySelector(".top");
     if (top) return { el: top, dark: false };
     return null;

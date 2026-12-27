@@ -70,6 +70,10 @@
   .st.approved{color:var(--good);background:#e7f4ee}
   .st.rejected{color:var(--bad);background:#fbeae8}
   .st.reviewing{color:var(--brand);background:#e6f2f4}
+  .st.draft{color:#6b7280;background:#eef1f4}
+  .mine-ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mine-ops .btn{padding:6px 12px;font-size:12.5px}
+  .mine-ops .btn.danger{background:#fbeae8;color:var(--bad)}
   /* 阅读 / 预览器（右上角关闭、可切底色、自动排版） */
   .reader-mask{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:18px}
   .reader{background:#fff;border-radius:16px;max-width:880px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.35)}
@@ -152,6 +156,7 @@
       <div class="decl">投稿即表示你确认内容为原创或已取得转载授权；文章仅代表作者观点，AI 辅助审核，不代表平台立场。</div>
       <div class="form-actions">
         <button type="button" class="btn btn-ghost" id="formPreview">👁 预览</button>
+        <button type="button" class="btn btn-ghost" id="formDraft">💾 存草稿</button>
         <button type="button" class="btn btn-ghost" id="formCancel">取消</button>
         <button type="submit" class="btn btn-primary" id="formSave">提交投稿</button>
       </div>
@@ -460,12 +465,36 @@
       fSummary=document.getElementById("fSummary"),fCategory=document.getElementById("fCategory"),
       fAuthor=document.getElementById("fAuthor"),fOrg=document.getElementById("fOrg"),fContact=document.getElementById("fContact");
 
+  var draftEditId=0;      // 正在编辑的草稿 id（0 = 新建）
   function msg(cls,text){formMsg.className="msg "+cls;formMsg.textContent=text;}
+  function collect(){
+    return {
+      title:fTitle.value.trim(),url:fUrl.value.trim(),content:document.getElementById("fContent").value.trim(),
+      summary:fSummary.value.trim(),category:fCategory.value,author_name:fAuthor.value.trim(),
+      org:fOrg.value.trim(),contact:fContact.value.trim()
+    };
+  }
+  function openFormForDraft(p){
+    draftEditId=p.id;
+    fTitle.value=p.title&&p.title.indexOf("（未命名草稿）")<0?p.title:"";
+    fUrl.value=p.url||"";
+    document.getElementById("fContent").value=p.content||"";
+    fSummary.value=p.summary||"";
+    if(p.category&&[].some.call(fCategory.options,function(o){return o.value===p.category;})) fCategory.value=p.category;
+    fAuthor.value=p.author_name||"";
+    fOrg.value=p.org||"";
+    fContact.value=p.contact||"";
+    submitForm.classList.remove("hidden");
+    mineBox.classList.add("hidden");
+    msg("ok","已载入草稿 #"+p.id+"，改完可「存草稿」或直接「提交投稿」。");
+    submitForm.scrollIntoView({behavior:"smooth",block:"start"});
+  }
   async function getSession(){
     if(!window.CLAuth) return null;
     return await CLAuth.getSession();
   }
   function statusView(p){
+    if(p.status==="draft") return {cls:"draft",text:"草稿"};
     if(p.status==="approved") return {cls:"approved",text:"已上线"};
     if(p.status==="rejected") return {cls:"rejected",text:"已驳回"};
     if(p.ai_status==="reviewing") return {cls:"reviewing",text:"AI 审核中"};
@@ -508,6 +537,28 @@
       box.className="msg ok"; box.textContent="已读取 "+(d.length||0)+" 字，可在下面正文框里修改后再提交。";
       document.getElementById("fContent").scrollIntoView({behavior:"smooth",block:"center"});
     }catch(e){ box.className="msg err"; box.textContent="读取失败："+e.message; }
+  });
+
+  // —— 存草稿：不查重、不计当日配额、不跑 AI 初审；可反复覆盖同一份草稿 ——
+  var draftBtn=document.getElementById("formDraft");
+  if(draftBtn) draftBtn.addEventListener("click",async function(){
+    var s=await requireSession(); if(!s) return;
+    var p=collect();
+    if(!p.content && !p.url && !p.title){ msg("err","草稿至少要有一点内容：正文、链接或标题。"); return; }
+    if(draftEditId) p.draft_id=draftEditId;
+    p.draft=true;
+    msg("","正在保存草稿…");
+    try{
+      var res=await fetch("/api/papers-submit",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token},
+        body:JSON.stringify(p)
+      });
+      var data=await res.json();
+      if(!res.ok) throw new Error(data.error||"保存失败");
+      if(data.paper&&data.paper.id) draftEditId=data.paper.id;
+      msg("ok",(data.message||"已存草稿")+(draftEditId?("（草稿 #"+draftEditId+"）"):""));
+    }catch(e){ msg("err","保存草稿失败："+e.message); }
   });
 
   // 预览：与阅读界面同一套渲染（右上角关闭、可切底色）
@@ -558,18 +609,18 @@
     if(!body && !url){msg("err","请粘贴正文，或填写文章链接。");fContent.focus();return;}
     msg("","提交中…");
     try{
+      var payload=collect();
+      payload.title=title; payload.content=body;
+      if(draftEditId){ payload.draft_id=draftEditId; payload.publish=true; }
       var res=await fetch("/api/papers-submit",{
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token},
-        body:JSON.stringify({
-          title:title,url:url,content:body,summary:fSummary.value.trim(),category:fCategory.value,
-          author_name:fAuthor.value.trim(),org:fOrg.value.trim(),contact:fContact.value.trim()
-        })
+        body:JSON.stringify(payload)
       });
       var data=await res.json();
       if(!res.ok) throw new Error(data.error||"投稿失败");
       msg("ok",data.message||"投稿已提交。");
-      paperForm.reset();
+      paperForm.reset();draftEditId=0;
       submitForm.classList.add("hidden");
       loadMine();
       mineBox.classList.remove("hidden");
@@ -591,6 +642,26 @@
       if(p.ai_score!=null) meta.textContent+=" · AI 评分 "+p.ai_score;
       item.appendChild(meta);
       if(p.ai_feedback){var fb=document.createElement("div");fb.className="mine-feedback";fb.textContent="审核意见："+esc(p.ai_feedback);item.appendChild(fb);}
+      if(p.status==="draft"){
+        var ops=document.createElement("div");ops.className="mine-ops";
+        var edit=document.createElement("button");edit.type="button";edit.className="btn btn-ghost";edit.textContent="✎ 继续编辑";
+        edit.addEventListener("click",function(){ openFormForDraft(p); });
+        var send=document.createElement("button");send.type="button";send.className="btn btn-primary";send.textContent="提交投稿";
+        send.addEventListener("click",function(){ openFormForDraft(p); msg("","确认无误后点「提交投稿」即可送审。"); });
+        var del=document.createElement("button");del.type="button";del.className="btn danger";del.textContent="删除草稿";
+        del.addEventListener("click",async function(){
+          if(!confirm("删除这份草稿？删除后不可恢复。")) return;
+          var ss=await getSession(); if(!ss) return;
+          del.disabled=true;
+          try{
+            var rr=await fetch("/api/papers-submit",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+ss.access_token},body:JSON.stringify({action:"delete-draft",id:p.id})});
+            var dd=await rr.json().catch(function(){return{};});
+            if(!rr.ok) throw new Error(dd.error||"删除失败");
+            loadMine();
+          }catch(e){ alert("删除失败："+e.message); del.disabled=false; }
+        });
+        ops.appendChild(edit);ops.appendChild(send);ops.appendChild(del);item.appendChild(ops);
+      }
       mineList.appendChild(item);
     });
   }

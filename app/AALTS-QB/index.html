@@ -16,6 +16,11 @@
   img.logo{height:42px;width:auto;border-radius:10px;background:#fff;padding:4px;flex:none;box-shadow:var(--shadow)}
   .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.85}
   .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .qb-stat{display:inline-block;margin-top:7px;font-size:12.5px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);border-radius:9px;padding:3px 10px;font-weight:800;letter-spacing:.2px}
+  .qb-stat b{font-size:14px}
+  .edge-warn{margin-top:9px;display:flex;gap:9px;align-items:flex-start;background:#fff4e5;color:#8a5a00;border:1px solid #f0d9b8;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;line-height:1.6}
+  .edge-warn b{color:#b45309}
+  .edge-warn.hidden{display:none}
   a.home-link{margin-left:auto;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;color:#fff;text-decoration:none;font-weight:700;font-size:13px;flex:none}
   a.home-link:hover{background:rgba(255,255,255,.24)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:18px}
@@ -148,7 +153,9 @@
     <a class="home-link" href="bank.html">📊 听力题库一览</a>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为 <b>CreativeLearner 自建题库</b>：听力材料、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。</div>
+  <div class="edge-note">💡 本题库为 <b>CreativeLearner 自建题库</b>：听力材料、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。<br><span class="qb-stat" id="qbStat">题库统计加载中…</span></div>
+  <div class="edge-warn hidden" id="edgeWarn">⚠ <span><b>听力无法播放</b>：本页听力朗读使用 Microsoft Edge 的在线语音（Edge 浏览器内置），当前浏览器不支持。
+    请改用 <b>Microsoft Edge</b> 打开本页再练习；Chrome / 火狐 / Safari 只能做题、听不到音频。</span></div>
 </div></header>
 
 <div class="wrap">
@@ -231,6 +238,7 @@
 
 <div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练听力版（AALTS-QB）· v1.4</div>
 
+<script src="../../assets/cl-listen.js"></script>
 <script src="/assets/tts-studio.js"></script>
 <script>
 /* ================= 基础工具 ================= */
@@ -439,10 +447,30 @@ const TYPE_ALIAS={matching:"match",qa:"short",banked:"single",careful:"single"};
 function normType(t){ return TYPE_ALIAS[t]||t; }
 function setBankStatus(msg,type){ const el=$("bankStatus"); if(!msg){ el.className="status"; el.textContent=""; return; } el.className="status "+(type||"info"); el.textContent=msg; }
 
+/* 题库统计：与「题库一览（bank.html）」同源同口径 —— 套数=index 条目数，题数=各卷 count 之和 */
+function paintQbStat(items){
+  const el=document.getElementById("qbStat"); if(!el) return;
+  const list=Array.isArray(items)?items:[];
+  const sets=list.length;
+  const quiz=list.reduce((n,it)=>n+(Number(it.count)||0),0);
+  const stamp=new Date();
+  const hh=String(stamp.getHours()).padStart(2,"0"),mm=String(stamp.getMinutes()).padStart(2,"0");
+  el.innerHTML="当前题库：<b>"+sets+"</b> 套 / <b>"+quiz+"</b> 题"
+    +"　<span style=\"opacity:.75;font-weight:600\">实时统计 · "+hh+":"+mm+" 更新 · 与「题库一览」同源</span>";
+}
+async function refreshQbStat(){
+  try{
+    const r=await fetch("data/index.json?ts="+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d=await r.json(); paintQbStat(d.items||[]);
+  }catch(e){ /* 静默：不影响答题 */ }
+}
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) refreshQbStat(); });
+
 async function loadBank(){
   try{
     const r=await fetch("data/index.json"); const d=await r.json();
-    bankItems=d.items||[]; initCfg(); renderBankPanel();
+    bankItems=d.items||[]; initCfg(); renderBankPanel(); paintQbStat(bankItems);
   }catch(e){
     setBankStatus("题库清单加载失败："+(e.message||""),"err");
   }
@@ -1375,6 +1403,12 @@ document.addEventListener("click",e=>{
 });
 
 loadBank();
+/* 听力能力检测：非 Edge（且无在线神经语音）时给出换 Edge 的明确提示，避免学生以为题目坏了 */
+(function(){
+  var box=document.getElementById("edgeWarn"); if(!box) return;
+  var ok=!!(window.CLListen&&window.CLListen.canListen());
+  if(ok){ box.classList.add("hidden"); } else { box.classList.remove("hidden"); }
+})();
 </script>
 <div id="voiceOverlay" class="voice-overlay" style="display:none" onclick="closeVoicePanel()">
   <div class="voice-panel" role="dialog" aria-label="朗读人选择" onclick="event.stopPropagation()">

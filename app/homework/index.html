@@ -34,6 +34,33 @@
   .q input[type=text]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px}
   .q textarea{width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit}
   .passage{background:#f3f7f8;border-left:3px solid var(--brand);border-radius:10px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap;margin-bottom:10px;max-height:320px;overflow:auto}
+  /* —— 与自主训练一致的答题界面 —— */
+  .ptools{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:10px 12px;margin:4px 0 14px;
+    background:#eef6f8;border:1px solid #d7e9ec;border-radius:12px}
+  .ptools .lab{font-size:12.5px;color:var(--sub);display:inline-flex;align-items:center;gap:6px}
+  .ptools input[type=range]{width:104px}
+  .pwarn{display:flex;gap:9px;align-items:flex-start;margin:4px 0 14px;padding:11px 13px;border-radius:12px;
+    background:#fdf3e0;border:1px solid #f0d9b8;color:#8a5a00;font-size:13px;font-weight:700;line-height:1.6}
+  .pwarn.hidden{display:none}
+  .pgroup{margin:0 0 18px}
+  .pgroup-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-weight:900;font-size:14.5px;color:var(--brand-d)}
+  .pgroup-h .tag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:#e7f4ee;color:#1f7a8c}
+  .pmaterial{background:#f3f9fa;border:1px dashed #cfe3e7;border-radius:12px;padding:12px 14px;font-size:14.5px;
+    line-height:1.95;margin-bottom:10px;max-height:56vh;overflow:auto}
+  .pmaterial p{text-indent:2em;margin:0 0 9px}.pmaterial p:last-child{margin-bottom:0}
+  .pmaterial.listen{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#f6fbfc}
+  .qcard{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:10px}
+  .qcard .stem{font-weight:700;font-size:14.5px;margin-bottom:9px;line-height:1.7}
+  .qcard .score{font-size:12px;font-weight:800;color:var(--sub);background:#f0f4f5;border-radius:999px;padding:1px 8px;margin-left:6px}
+  .opt{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer;font-size:14px;line-height:1.6}
+  .opt:hover{border-color:var(--brand)}
+  .opt.sel{border-color:var(--brand);background:#e3f1f3}
+  .opt input{width:auto;margin:3px 0 0}
+  .qcard textarea,.qcard input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit}
+  .qcard textarea{min-height:96px}
+  .ansline{margin-top:8px;font-size:12.5px;font-weight:700}
+  .ansline.ok{color:var(--good)}.ansline.bad{color:var(--bad)}.ansline.wait{color:#8a5a00}
+  .exline{margin-top:6px;padding:9px 11px;background:#eef6f8;border-radius:10px;font-size:12.5px;color:var(--sub);line-height:1.75}
   .sticky{position:sticky;bottom:0;background:rgba(244,247,249,.95);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .score{font-size:26px;font-weight:900;color:var(--brand-d)}
   .msg{margin-top:10px;font-size:13px} .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
@@ -72,6 +99,17 @@
     </div>
     <p class="tip" id="pMeta"></p>
     <p class="tip" id="pInstr" style="margin:8px 0 14px"></p>
+    <div class="pwarn hidden" id="pWarn">⚠ <span id="pWarnTx"></span></div>
+    <div class="ptools" id="pTools">
+      <button class="btn btn-primary" id="playAllBtn" type="button">▶ 播放听力 / 朗读材料</button>
+      <button class="btn btn-ghost" id="pauseBtn" type="button">⏸ 暂停</button>
+      <button class="btn btn-ghost" id="stopBtn" type="button">⏹ 停止</button>
+      <label class="lab">语速
+        <input type="range" id="pRate" min="0.6" max="1.5" step="0.05" value="1">
+        <span id="pRateLab">1.00×</span>
+      </label>
+      <span class="tip" id="pListenTip"></span>
+    </div>
     <div id="pBody"></div>
     <div class="sticky">
       <button class="btn btn-good" id="submitBtn" type="button">提交</button>
@@ -91,6 +129,7 @@
 
 <script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
+<script src="../../assets/cl-listen.js"></script>
 <script>
 (function(){
   "use strict";
@@ -160,36 +199,135 @@
     document.getElementById("pInstr").textContent=cur.instructions||"";
     var qs=(cur.paper_json&&cur.paper_json.questions)||[];
     var body=document.getElementById("pBody");body.innerHTML="";
-    var lastPassage="";
-    qs.forEach(function(q){
-      if(q.passage&&q.passage!==lastPassage){
-        var pv=document.createElement("div");pv.className="passage";pv.textContent=q.passage;body.appendChild(pv);lastPassage=q.passage;
-      }
-      var div=document.createElement("div");div.className="q";
-      var html='<div class="stem">'+q.no+'. '+esc(q.stem)+'（'+q.score+' 分）</div>';
-      if(q.type==="single"||q.type==="multiple"){
-        (q.options||[]).forEach(function(o,i){
-          html+='<label class="opt"><input type="'+(q.type==="multiple"?"checkbox":"radio")+'" name="q'+q.no+'" value="'+("ABCDEFGH"[i])+'">'+esc(o)+'</label>';
-        });
-      } else if(q.type==="judge"){
-        html+='<label class="opt"><input type="radio" name="q'+q.no+'" value="T"> 正确 T</label>'+
-              '<label class="opt"><input type="radio" name="q'+q.no+'" value="F"> 错误 F</label>';
-      } else if(q.type==="fill"){
-        html+='<input type="text" name="q'+q.no+'" placeholder="填写答案">';
-      } else {
-        html+='<textarea name="q'+q.no+'" placeholder="请作答（由教师批改）"></textarea>';
-      }
-      div.innerHTML=html;body.appendChild(div);
+    // 按篇分组：与自主训练一致——一篇=一个固定单位，先材料（或音频）再小题
+    var groups=[],gmap={};
+    qs.forEach(function(q,qi){
+      var key=String(q.gid||q.passage||("_"+qi));
+      if(!gmap[key]){ gmap[key]={key:key,passage:q.passage||"",listen:!!q.glisten,lang:q.glang||q.lang||"en",items:[]}; groups.push(gmap[key]); }
+      gmap[key].items.push(q);
     });
+    var TYPE_CN={single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答",summary:"概要写作",conclude:"结论推断",
+      translation:"翻译",retelling:"复述",writing:"写作",dictation:"听写",banked:"选词填空",careful:"仔细阅读",matching:"长篇匹配"};
+    function passageHtml(t){
+      return String(t||"").split(/\n{2,}/).map(function(p){
+        return "<p>"+esc(p.replace(/\n/g," ").trim())+"</p>";
+      }).join("");
+    }
+    groups.forEach(function(g,gi){
+      var gd=document.createElement("div");gd.className="pgroup";
+      var gh=document.createElement("div");gh.className="pgroup-h";
+      gh.innerHTML="<span>第 "+(gi+1)+" 篇</span>"+
+        (g.listen?'<span class="tag" style="background:#fdf3e0;color:#8a5a00">🎧 听力 · 不提供文字稿</span>':'<span class="tag">📄 阅读材料</span>')+
+        '<span class="tip">'+g.items.length+" 题</span>";
+      gd.appendChild(gh);
+      if(g.listen){
+        var lm=document.createElement("div");lm.className="pmaterial listen";
+        lm.innerHTML="<span>🎧 听力材料：点右侧播放，按考试要求只听不看</span>";
+        var lb=document.createElement("button");lb.type="button";lb.className="btn btn-ghost";lb.textContent="▶ 播放本篇";
+        lb.addEventListener("click",function(){ playGroup(g); });
+        lm.appendChild(lb);gd.appendChild(lm);
+        g.playBtn=lb;
+      } else if(g.passage){
+        var rm=document.createElement("div");rm.className="pmaterial";rm.innerHTML=passageHtml(g.passage);
+        gd.appendChild(rm);
+      }
+      body.appendChild(gd);
+      g.items.forEach(function(q){
+        var subj=["single","multiple","judge","fill","blank"].indexOf(String(q.type||""))<0;
+        var d=document.createElement("div");d.className="qcard";d.setAttribute("data-no",String(q.no));
+        var html='<div class="stem">'+q.no+". "+esc(q.stem)+
+          '<span class="score">'+Number(q.score||0)+' 分 · '+(TYPE_CN[q.type]||(subj?"主观题":"客观题"))+'</span></div>';
+        if(q.type==="single"||q.type==="multiple"){
+          html+=(q.options||[]).map(function(o,i){
+            return '<label class="opt"><input type="'+(q.type==="multiple"?"checkbox":"radio")+'" name="q'+q.no+'" value="'+("ABCDEFGH"[i])+'"><span>'+esc(o)+"</span></label>";
+          }).join("");
+        } else if(q.type==="judge"){
+          html+='<label class="opt"><input type="radio" name="q'+q.no+'" value="T"><span>正确 T</span></label>'+
+                '<label class="opt"><input type="radio" name="q'+q.no+'" value="F"><span>错误 F</span></label>';
+        } else if(q.type==="fill"){
+          html+='<input type="text" name="q'+q.no+'" placeholder="填写答案">';
+        } else {
+          html+='<textarea name="q'+q.no+'" placeholder="请作答（主观题，提交后由 AI 给出建议分与评语，教师可采纳或改分）"></textarea>';
+        }
+        d.innerHTML=html;
+        d.querySelectorAll(".opt input").forEach(function(inp){
+          inp.addEventListener("change",function(){
+            if(inp.type==="radio"){
+              d.querySelectorAll(".opt").forEach(function(l){l.classList.remove("sel");});
+            }
+            var lab=inp.closest(".opt"); if(lab) lab.classList.toggle("sel",inp.checked);
+          });
+        });
+        gd.appendChild(d);
+      });
+    });
+    // —— 听力能力检测：有听力题但浏览器不是 Edge（且无在线神经语音）→ 明确提示换 Edge ——
+    var hasListen=groups.some(function(g){ return g.listen; });
+    var canListen=!!(window.CLListen&&CLListen.canListen());
+    var warn=document.getElementById("pWarn"),tipEl=document.getElementById("pListenTip");
+    var playAll=document.getElementById("playAllBtn");
+    if(hasListen&&!canListen){
+      document.getElementById("pWarnTx").textContent=(window.CLListen?CLListen.advice():"当前浏览器无法播放听力，请改用 Microsoft Edge 浏览器。")
+        +"（阅读类题目不受影响，可照常作答）";
+      warn.classList.remove("hidden");
+      tipEl.textContent="听力不可用";
+      playAll.disabled=true;
+      groups.forEach(function(g){ if(g.playBtn) g.playBtn.disabled=true; });
+    } else {
+      warn.classList.add("hidden");
+      tipEl.textContent=hasListen?("听力可用 · "+(CLListen.isEdge()?"Edge 在线语音":"在线语音已就绪")):"本卷无听力题";
+    }
+    function playGroup(g){
+      if(!window.CLListen) return;
+      if(g.listen&&!CLListen.canListen()){ alert(CLListen.advice()); return; }
+      var segs=[];
+      if(g.passage) segs.push({text:g.passage,lang:g.lang});
+      g.items.forEach(function(q){ segs.push({text:q.stem,lang:g.lang}); });
+      CLListen.play(segs,{rate:Number(document.getElementById("pRate").value)||1});
+    }
+    function playAllGroups(){
+      if(!window.CLListen) return;
+      if(hasListen&&!CLListen.canListen()){ alert(CLListen.advice()); return; }
+      var segs=[];
+      groups.forEach(function(g){
+        if(g.passage) segs.push({text:g.passage,lang:g.lang});
+        g.items.forEach(function(q){ segs.push({text:q.stem,lang:g.lang}); });
+      });
+      CLListen.play(segs,{rate:Number(document.getElementById("pRate").value)||1});
+    }
+    playAll.onclick=playAllGroups;
+    document.getElementById("pauseBtn").onclick=function(){ if(window.CLListen) CLListen.pause(); };
+    document.getElementById("stopBtn").onclick=function(){ if(window.CLListen) CLListen.stop(); };
+    document.getElementById("pRate").oninput=function(){
+      document.getElementById("pRateLab").textContent=(Number(this.value)||1).toFixed(2)+"×";
+      if(window.CLListen) CLListen.rate=Number(this.value)||1;
+    };
+    if(window.CLListen){ CLListen.stop(); CLListen.rate=1; }
     // 已提交：回显并锁定
     var locked=!!sub;
     if(locked){
       var ans=(sub.answers&&sub.answers.raw)||{};
       body.querySelectorAll("[name]").forEach(function(el){
         var v=String(ans[el.name.replace("q","")]||"");
-        if(el.type==="radio"||el.type==="checkbox"){ el.checked = v.indexOf(el.value)>=0; }
+        if(el.type==="radio"||el.type==="checkbox"){ el.checked = v.indexOf(el.value)>=0; if(el.checked&&el.closest(".opt")) el.closest(".opt").classList.add("sel"); }
         else el.value=v;
         el.disabled=true;
+      });
+      // 已提交：按训练界面同款复盘，逐题给「你的答案 / 正确答案 / 解析」
+      groups.forEach(function(g){
+        g.items.forEach(function(q){
+          var card=body.querySelector('[data-no="'+q.no+'"]'); if(!card) return;
+          var subjQ=["single","multiple","judge","fill","blank"].indexOf(String(q.type||""))<0;
+          var okd=null;
+          ((sub&&sub.answers&&sub.answers.detail)||[]).forEach(function(x){ if(String(x.no)===String(q.no)) okd=x; });
+          var line=document.createElement("div");
+          line.className="ansline "+(subjQ?"wait":(okd&&okd.ok?"ok":"bad"));
+          line.textContent=subjQ
+            ? ("主观题：已提交，待教师批改"+((q.answer)?("　参考答案："+String(q.answer).slice(0,120)+(String(q.answer).length>120?"…":"")):""))
+            : ("你的答案："+((okd&&okd.given)||"（空）")+"　正确答案："+(q.answer||"—"));
+          card.appendChild(line);
+          if(q.explain){ var ex=document.createElement("div");ex.className="exline";ex.textContent="解析："+q.explain;card.appendChild(ex); }
+        });
       });
       document.getElementById("submitBtn").classList.add("hidden");
       document.getElementById("pMsg").className="msg ok";
@@ -220,6 +358,11 @@
       if(q.type==="multiple"){
         var vals=els.filter(function(e){return e.checked;}).map(function(e){return e.value;}).join("");
         answers[q.no]=vals; if(!vals)blank++;
+      } else if(q.type==="single"||q.type==="judge"){
+        // 单选/判断：必须取被勾选那一项，不能拿第一个 input 的值
+        var pick=els.filter(function(e){return e.checked;})[0];
+        var v1=pick?String(pick.value||"").trim():"";
+        answers[q.no]=v1; if(!v1)blank++;
       } else {
         var el=els[0]; var v=el?String(el.value||"").trim():"";
         answers[q.no]=v; if(!v)blank++;

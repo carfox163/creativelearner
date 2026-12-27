@@ -716,8 +716,8 @@ D"></textarea>
     var f=qbFilters();
     return all.filter(function(it){
       if(f.level && String(it.level||"")!==f.level) return false;
-      if(f.type && String(it.type||"")!==f.type) return false;
-      if(f.type && BIG_TYPES[String(it.type||"")]) return false;
+      if(f.type && itemTypesOf(it).indexOf(f.type)<0) return false;
+      if(f.type && BIG_TYPES[f.type]) return false;
       if(f.kw){
         var hay=((it.title||"")+" "+(it.file||"")+" "+((it.tags||[]).join(" "))).toLowerCase();
         if(hay.indexOf(f.kw)<0) return false;
@@ -725,36 +725,69 @@ D"></textarea>
       return true;
     });
   }
+  /* ---------- 使用热度：本机记录老师实际筛过/加过的难度与题型，常用的自动置顶 ---------- */
+  var QB_USE_KEY="cl_qb_use";
+  function qbUseMap(){
+    try{ var m=JSON.parse(localStorage.getItem(QB_USE_KEY)||"{}"); return (m&&typeof m==="object")?m:{}; }
+    catch(e){ return {}; }
+  }
+  function qbUseBump(kind,key){
+    if(!key) return;
+    var m=qbUseMap(); m[kind]=m[kind]||{}; m[kind][key]=(m[kind][key]||0)+1;
+    try{ localStorage.setItem(QB_USE_KEY,JSON.stringify(m)); }catch(e){}
+  }
+  function qbSortByHeat(list,kind,stockOf){
+    var m=qbUseMap()[kind]||{};
+    return list.slice().sort(function(a,b){
+      var ua=Number(m[a]||0), ub=Number(m[b]||0);
+      if(ua!==ub) return ub-ua;                       // 用过的优先
+      var sa=stockOf(a), sb=stockOf(b);
+      if(sa!==sb) return sb-sa;                       // 库存多的优先
+      return String(a).localeCompare(String(b),"zh");
+    });
+  }
   function fillQbFilters(){
     var bank=document.getElementById("qbBank").value;
     var all=qbIndex[bank]||[];
-    var lv={},tp={};
-    all.forEach(function(it){ if(it.level) lv[it.level]=1; if(it.type && !BIG_TYPES[it.type]) tp[it.type]=1; });
+    var lvN={},tpN={};
+    all.forEach(function(it){
+      if(it.level) lvN[it.level]=(lvN[it.level]||0)+1;
+      itemTypesOf(it).forEach(function(t){ if(!BIG_TYPES[t]) tpN[t]=(tpN[t]||0)+1; });
+    });
     var lsel=document.getElementById("qbLevel"), tsel=document.getElementById("qbType");
     var LV={cet4:"四级",cet6:"六级",kaoyan:"考研",kaoyan_en:"考研英语",gaokao:"高考",gaokao_en:"高考英语",gaokao_zh:"高考语文",
       zhongkao:"中考",zhongkao_en:"中考英语",zhongkao_zh:"中考语文",hsk3:"HSK 三级",hsk4:"HSK 四级",hsk5:"HSK 五级",hsk6:"HSK 六级",hsk7_9:"HSK 七至九级",
       mhk3:"MHK 三级",mhk4:"MHK 四级",daxue_zh:"大学语文",xingce_zh:"行政职业能力测验",ielts:"雅思",toefl:"托福",tem4:"英语专业四级",tem8:"英语专业八级",other:"其他"};
-    var TY={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",tf:"判断正误",short:"简答",summary:"概要写作",conclude:"结论推断",
+    var TY={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",tf:"判断正误",short:"简答（主观）",summary:"概要写作（主观）",conclude:"结论推断（主观）",
       sdialog:"短对话",ldialog:"长对话",passage:"听力短文",lecture:"听力讲座",news:"听力新闻",listening:"听力综合",
-      match:"信息匹配",dictation:"听写",translation:"翻译",retelling:"复述",writing:"写作",cloze:"完形",fast:"快速阅读"};
+      match:"信息匹配",dictation:"听写（主观）",translation:"翻译（主观）",retelling:"复述（主观）",writing:"写作（主观）",cloze:"完形",fast:"快速阅读"};
     var cn=function(map,k){ return map[k] || String(k).replace(/_/g,"·"); };
+    var keepL=lsel.value, keepT=tsel.value;
     lsel.innerHTML='<option value="">全部难度</option>';
-    var lvKeys=Object.keys(lv).sort(function(a,b){ return cn(LV,a).localeCompare(cn(LV,b),"zh"); });
+    var lvKeys=qbSortByHeat(Object.keys(lvN),"level",function(k){ return lvN[k]||0; });
+    var useL=qbUseMap().level||{};
     lvKeys.forEach(function(k){
-      var o=document.createElement("option");o.value=k;o.textContent=cn(LV,k);lsel.appendChild(o);
+      var o=document.createElement("option");o.value=k;
+      o.textContent=(useL[k]?"★ ":"")+cn(LV,k)+"（"+(lvN[k]||0)+"）";
+      lsel.appendChild(o);
     });
     tsel.innerHTML='<option value="">全部题型</option>';
-    var tpKeys=Object.keys(tp).sort(function(a,b){ return cn(TY,a).localeCompare(cn(TY,b),"zh"); });
+    var tpKeys=qbSortByHeat(Object.keys(tpN),"type",function(k){ return tpN[k]||0; });
+    var useT=qbUseMap().type||{};
     tpKeys.forEach(function(k){
-      var o=document.createElement("option");o.value=k;o.textContent=cn(TY,k);tsel.appendChild(o);
+      var o=document.createElement("option");o.value=k;
+      o.textContent=(useT[k]?"★ ":"")+cn(TY,k)+"（"+(tpN[k]||0)+"）";
+      tsel.appendChild(o);
     });
+    if(keepL && lvN[keepL]) lsel.value=keepL;
+    if(keepT && tpN[keepT]) tsel.value=keepT;
   }
 
   // ---------- 按篇浏览：一份试卷列出它的篇目，一篇＝一个固定单位（20 分） ----------
   // 题型相对分值预设（CET 真题口径；都只是相对分，最终统一换算百分制）
   var TYPE_SCORE = { banked:0.5, matching:1, match:1, careful:2, conclude:2, short:2,
     translation:2, retelling:2, tf:1, summary:1, dictation:1, sdialog:1, ldialog:1,
-    passage:2, lecture:2, news:1, listening:1 };
+    passage:2, lecture:2, news:1, listening:1, writing:15, essay:15 };
   function presetScore(level, type, title){
     var t = String(title||""), ty = String(type||"").toLowerCase();
     if(/选词填空/.test(t)) return 0.5;
@@ -764,6 +797,7 @@ D"></textarea>
     if(/听力篇章|短文|篇章/.test(t)) return (level==="cet6" ? 1 : 2);
     if(/长对话/.test(t)) return 1;
     if(/短对话|短篇新闻|新闻/.test(t)) return 1;
+    if(/写作|作文|writing/i.test(t)) return 15;
     if(ty==="single") return (level==="cet6" ? 1 : 2);
     return TYPE_SCORE[ty] || 1;
   }
@@ -805,7 +839,11 @@ D"></textarea>
         var each=scoreOf(qs[0], level, ptype, ptitle, per);
         var sum=0; qs.forEach(function(q){ sum+=scoreOf(q, level, ptype, ptitle, per); });
         var row=document.createElement("div");row.className="clu-psg";
-        row.innerHTML='<div class="clu-psg-main"><b>第 '+(pi+1)+' 篇</b>'+
+        var subjTag=(isSubjType(ptype)||qs.some(function(q){return qIsSubjective(q,ptype);}))
+          ? '<span class="badge" style="background:#fdf3e0;color:#8a5a00;margin-left:6px">主观 · AI 批阅</span>' : "";
+        var listenTag=(isListenType(ptype)||String(bank).indexOf("AALTS")>=0)
+          ? '<span class="badge" style="background:#e7f4ee;color:#1f7a8c;margin-left:6px">听力 · 不给文字稿</span>' : "";
+        row.innerHTML='<div class="clu-psg-main"><b>第 '+(pi+1)+' 篇</b>'+subjTag+listenTag+
           '<span class="clu-psg-title">'+esc(ptitle||"（无标题）")+'</span>'+
           '<span class="tip">'+qs.length+' 题 · 共 '+(Math.round(sum*100)/100)+' 分'+
           (each!==scoreOf(qs[qs.length-1], level, ptype, ptitle, per)?'':' · 每题 '+each+' 分')+'</span></div>';
@@ -818,17 +856,46 @@ D"></textarea>
   }
   function passageGid(bank, file, pi){ return bank+"|"+file+"|"+pi; }
   function hasPassage(gid){ return basket.some(function(x){ return x.gid===gid; }); }
+  // 主观题型：ans 存参考答案文本，作答交 AI 给建议分 + 教师一键采纳
+  var SUBJ_TYPES={short:1,summary:1,conclude:1,writing:1,translation:1,retelling:1,essay:1,qa:1,dictation:1};
+  // 听力类题型：学生答题时不展示文字稿（只放音频）
+  var LISTEN_TYPES={passage:1,ldialog:1,sdialog:1,lecture:1,news:1,listening:1,dictation:1,match:1,retelling:1};
+  function itemTypesOf(it){ return (Array.isArray(it.types)&&it.types.length)?it.types:(it.type?[it.type]:[]); }
+  function isSubjType(t){ return !!SUBJ_TYPES[String(t||"").toLowerCase()]; }
+  function isListenType(t){ return !!LISTEN_TYPES[String(t||"").toLowerCase()]; }
+  /* 单题是否主观：题型属主观，或 ans 是文本（非纯字母/下标）且无 options */
+  function qIsSubjective(q,ptype){
+    if(isSubjType(ptype)) return true;
+    var o=(q&&q.options)||[];
+    if(o.length) return false;
+    var a=(q&&q.ans);
+    if(Array.isArray(a)) return false;
+    var s=String(a==null?"":a).trim();
+    if(!s) return true;                       // 无答案无选项 → 按主观题处理
+    if(/^[A-Ha-h]$/.test(s)) return false;    // 单字母答案 → 客观单选
+    if(/^\d+$/.test(s)) return false;         // 纯数字（选项下标）
+    return true;
+  }
   function buildPassageItems(pv, bank, pi, level, dType, gid){
     var qs=(pv&&pv.quiz)||[]; if(!qs.length) return [];
     var per=perBox(), ptype=pv.type||dType||"", ptitle=pv.title||("第 "+(Number(pi)+1)+" 篇");
+    var glisten=isListenType(ptype)||String(bank||"").indexOf("AALTS")>=0;
+    var glang=(/[\u4e00-\u9fff]/.test(String(pv.text||"").slice(0,200))?"zh":"en");
     var out=[], sum=0;
     qs.forEach(function(q){
-      var opts=(q.options||[]).map(function(o,i){return "ABCDEFGH"[i]+". "+o;});
+      var subj=qIsSubjective(q,ptype);
+      var opts=subj?[]:(q.options||[]).map(function(o,i){return "ABCDEFGH"[i]+". "+o;});
       var sc=scoreOf(q, level, ptype, ptitle, per);
       sum+=sc;
-      out.push({type:Array.isArray(q.ans)?"multiple":"single",stem:q.q,passage:pv.text||"",options:opts,
-        answer:letterOf(q.ans),explain:q.explain||"",score:sc,
-        gid:gid,gtitle:ptitle,gbank:bank,gscore:Math.round(sum*100)/100,gper:per?"set":"auto"});
+      out.push({
+        type: subj ? (isSubjType(ptype)?String(ptype).toLowerCase():(isSubjType(dType)?String(dType).toLowerCase():"short"))
+                   : (Array.isArray(q.ans)?"multiple":"single"),
+        stem:q.q, passage:pv.text||"", options:opts,
+        answer: subj ? (Array.isArray(q.ans)?q.ans.join("；"):String(q.ans==null?"":q.ans)) : letterOf(q.ans),
+        explain:q.explain||"", score:sc,
+        gid:gid,gtitle:ptitle,gbank:bank,gscore:Math.round(sum*100)/100,gper:per?"set":"auto",
+        glisten:!!glisten, glang:glang
+      });
     });
     return out;
   }
@@ -841,6 +908,7 @@ D"></textarea>
     items.forEach(function(x){ basket.push(x); });
     renderBasket();
     var sum=items.reduce(function(a,b){return a+Number(b.score||0);},0);
+    qbUseBump("level",level); qbUseBump("type",String(dType||"").toLowerCase());
     say(edMsg,"已添加本题："+(pv.title||"一篇")+"（"+items.length+" 题 / "+(Math.round(sum*100)/100)+" 分）",true);
     document.getElementById("basketBox").scrollIntoView({behavior:"smooth",block:"center"});
   }
@@ -1099,30 +1167,51 @@ D"></textarea>
         '<span class="tip">'+g.items.length+' 题 · '+(Math.round(g.score*10)/10)+' 分'+
         (g.items[0]&&g.items[0].gper==="set"?"（教师设定）":"（按题型预设）")+'</span>';
       card.appendChild(head);
-      // 材料（文章）：教师视角直接展示全文，学生视角同样能看到文章
+      // 材料（文章）：教师视角直接展示全文；听力篇对学生只提示「播放音频」，不给文字稿
       var pass=(g.items[0]&&g.items[0].passage)||"";
+      var glisten=!!(g.items[0]&&g.items[0].glisten);
       if(pass){
-        var pb=document.createElement("details");pb.className="clu-psg-pass";
-        pb.innerHTML='<summary class="tip">📄 阅读/听力材料（'+(String(pass).length)+' 字）</summary>'+
-          '<div class="clu-psg-passbox">'+esc(String(pass))+'</div>';
-        pb.firstChild.textContent="📄 阅读/听力材料（"+String(pass).length+" 字）· 点开查看全文";
-        if(pvMode==="teacher") pb.open=true;
-        card.appendChild(pb);
+        if(glisten && pvMode!=="teacher"){
+          var lg=document.createElement("div");lg.className="tip";
+          lg.style.cssText="margin:6px 0;padding:8px 10px;border:1px dashed #cfe3e7;border-radius:10px;background:#f6fbfc";
+          lg.textContent="🎧 听力材料：答题时用音频播放，不提供文字稿（听力部分按考试要求只听不看）";
+          card.appendChild(lg);
+        } else {
+          var pb=document.createElement("details");pb.className="clu-psg-pass";
+          pb.innerHTML='<summary class="tip">'+(glisten?"🎧 听力材料原文（教师视角）":"📄 阅读材料")+'（'+(String(pass).length)+' 字）</summary>'+
+            '<div class="clu-psg-passbox">'+esc(String(pass))+'</div>';
+          pb.firstChild.textContent=(glisten?"🎧 听力材料原文（教师视角）":"📄 阅读材料")+"（"+String(pass).length+" 字）· 点开查看全文";
+          if(pvMode==="teacher") pb.open=true;
+          card.appendChild(pb);
+        }
       }
       g.items.forEach(function(q,qi){
         var d=document.createElement("div");d.className="clu-psg-q";
-        var head='<div class="stem">'+(qi+1)+'. ['+({single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答",banked:"选词填空",careful:"仔细阅读",matching:"长篇匹配",ldialog:"长对话",sdialog:"短对话",passage:"听力短文",lecture:"听力讲座",news:"听力新闻",match:"信息匹配",translation:"翻译",writing:"写作"}[q.type]||q.type||"客观题")+'] '+esc(q.stem)+
+        var subj=isSubjType(q.type);
+        var TN={single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答",summary:"概要写作",conclude:"结论推断",
+          banked:"选词填空",careful:"仔细阅读",matching:"长篇匹配",ldialog:"长对话",sdialog:"短对话",passage:"听力短文",
+          lecture:"听力讲座",news:"听力新闻",match:"信息匹配",translation:"翻译",retelling:"复述",writing:"写作",dictation:"听写"};
+        var head='<div class="stem">'+(qi+1)+'. ['+(TN[q.type]||q.type||"客观题")+(subj?" · 主观题":"")+'] '+esc(q.stem)+
           '<span class="tip">（'+Number(q.score||0)+' 分）</span></div>';
         var opts=(q.options&&q.options.length)?('<div class="opt">'+q.options.map(function(o,k){
           var letter=String.fromCharCode(65+k);
           var mark="";
-          if(pvMode==="teacher" && q.type==="single" && String(q.answer||"").trim().toUpperCase()===letter) mark=" ✅";
+          if(pvMode==="teacher" && !subj && String(q.answer||"").trim().toUpperCase()===letter) mark=" ✅";
           return esc(String(o).match(/^[A-H][.、]/)?String(o):(letter+". "+o))+mark;
         }).join("<br>")+'</div>'):"";
-        var ans=(pvMode==="teacher")
-          ? ('<div class="ans">答案：'+esc(q.answer||"（待批）")+'</div>'+
-             (q.explain?('<div class="tip" style="margin-top:2px">解析：'+esc(q.explain)+'</div>'):""))
-          : (q.options&&q.options.length? "" : '<div class="tip" style="margin-top:6px">学生在此作答（预览不可编辑）</div>');
+        var ans;
+        if(subj){
+          ans=(pvMode==="teacher")
+            ? ('<div class="ans">参考答案：'+esc(q.answer||"（未提供参考答案，按评分要点批改）")+'</div>'+
+               (q.explain?('<div class="tip" style="margin-top:2px">评分要点：'+esc(q.explain)+'</div>'):"")+
+               '<div class="tip" style="margin-top:2px">主观题：学生提交后由 AI 逐题给建议分与评语，教师可一键采纳或改分</div>')
+            : ('<div class="tip" style="margin-top:6px;padding:8px 10px;border:1px dashed #cfe3e7;border-radius:10px;background:#f6fbfc">✍ 学生在此输入作答（主观题，AI 辅助批阅）</div>');
+        } else {
+          ans=(pvMode==="teacher")
+            ? ('<div class="ans">答案：'+esc(q.answer||"（待批）")+'</div>'+
+               (q.explain?('<div class="tip" style="margin-top:2px">解析：'+esc(q.explain)+'</div>'):""))
+            : (q.options&&q.options.length? "" : '<div class="tip" style="margin-top:6px">学生在此作答（预览不可编辑）</div>');
+        }
         d.innerHTML=head+opts+ans;
         card.appendChild(d);
       });
@@ -1190,7 +1279,7 @@ D"></textarea>
     if(!basket.length){say(edMsg,"试卷还没有篇目，请先「添加本题」",false);return;}
     var title=document.getElementById("cTitle").value.trim();
     if(!title){ title=autoTitle(); document.getElementById("cTitle").value=title; }
-    var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0)};});
+    var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0),glisten:!!q.glisten,glang:q.glang||"en"};});
     var body={
       action:"create",title:title,class_name:cls,kind:document.getElementById("cKind").value,
       instructions:document.getElementById("cInstr").value,
@@ -1304,13 +1393,21 @@ D"></textarea>
   document.getElementById("newBtn").addEventListener("click",function(){
     document.getElementById("editor").classList.remove("hidden");
     document.getElementById("editor").scrollIntoView({behavior:"smooth",block:"start"});
-    if(!document.getElementById("qbFile").options.length)fillQbFiles();
+    // 首次打开：先载入题库索引（填试卷列表），再填充难度/题型下拉
+    if(!document.getElementById("qbFile").options.length){
+      fillQbFiles().then(fillQbFilters).catch(function(){ fillQbFilters(); });
+    } else {
+      fillQbFilters();
+    }
   });
   document.getElementById("closeEditor").addEventListener("click",function(){document.getElementById("editor").classList.add("hidden");});
   document.getElementById("publishBtn").addEventListener("click",function(){publish("published");});
   document.getElementById("shareAfterBtn").addEventListener("click",shareCurrentPaper);
   ["qbLevel","qbType"].forEach(function(id){
-    document.getElementById(id).addEventListener("change",async function(){ await fillQbFiles(); loadQbPassages(); });
+    document.getElementById(id).addEventListener("change",async function(){
+      qbUseBump(id==="qbLevel"?"level":"type",this.value);
+      await fillQbFiles(); loadQbPassages();
+    });
   });
   document.getElementById("qbKw").addEventListener("input",function(){
     clearTimeout(window.__qbKwT);
