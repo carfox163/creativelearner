@@ -556,7 +556,7 @@ export default async (req) => {
         managed: actor.role === "owner" ? true : classAllowed(actor, c.name || "")
       });
     }
-    return json(200, { classes: out, can_create: actor.role === "owner" });
+    return json(200, { classes: out, can_create: (actor.role === "owner" || actor.role === "teacher") });
   }
 
   // ---------- 审计日志（仅校管理员）----------
@@ -979,7 +979,7 @@ export default async (req) => {
 
     // ---------- 班级主数据：建班（仅校管理员）----------
     if (action2 === "class-create") {
-      if (actor.role !== "owner") return json(403, { error: "仅校管理员可创建班级" });
+      if (!(actor.role === "owner" || actor.role === "teacher")) return json(403, { error: "仅校管理员与教师可创建班级" });
       const name = clean(body.name, 30);
       const term = clean(body.term, 20);
       if (!name) return json(400, { error: "请填写班级名称" });
@@ -991,7 +991,10 @@ export default async (req) => {
       if (Array.isArray(dRows) && dRows.length) return json(409, { error: "该班级已存在（同名同学期）" });
       const payload = { name: name, term: term, code: newClassCode() };
       const head = clean(body.head_teacher_account, 30);
-      if (head) {
+      if (actor.role === "teacher") {
+        // 教师自己建的班：自动成为班主任，并把该班加入本人管辖范围
+        payload.head_teacher_id = actor.id;
+      } else if (head) {
         const hr = await fetch(
           SUPABASE_URL + "/rest/v1/profiles?student_no=eq." + encodeURIComponent(head.toLowerCase()) + "&role=in.(teacher,owner)&select=id&limit=1",
           { headers: sbHeaders() }
@@ -1007,6 +1010,17 @@ export default async (req) => {
       const rows = up.ok ? await up.json().catch(function () { return []; }) : [];
       const cls = Array.isArray(rows) ? rows[0] : null;
       if (!cls) { const d = await up.json().catch(function () { return {}; }); return json(502, { error: "建班失败", detail: d }); }
+      // 教师建班后把班名并入本人 scope_classes，否则列表里看不到自己建的班
+      if (actor.role === "teacher") {
+        const scope = Array.isArray(actor.scope) ? actor.scope.slice() : [];
+        if (scope.indexOf("*") < 0 && scope.indexOf(cls.name) < 0) {
+          scope.push(cls.name);
+          await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(actor.id), {
+            method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+            body: JSON.stringify({ scope_classes: scope })
+          }).catch(function () {});
+        }
+      }
       await auditLog(req, actor, "class-create", { type: "class", id: cls.id, account: name }, { term: term, code: cls.code });
       return json(200, { ok: true, class: { id: cls.id, name: cls.name, term: cls.term, code: cls.code },
         message: "班级已创建，班级码 " + cls.code + "（发给学生即可入班）" });

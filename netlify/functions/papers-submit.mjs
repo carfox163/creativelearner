@@ -23,7 +23,19 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SERVICE_KEY;
 
 const CATEGORIES = ["论文", "讲座", "讲义", "概念"];
-const DAILY_LIMIT = 3; // 每人每日投稿上限（风控防刷）
+// 每日投稿上限：管理员不限、教师 5 篇、学生 2 篇（按北京时间自然日计）
+const DAILY_LIMIT_BY_ROLE = { owner: 0, teacher: 5, student: 2 };
+function dailyLimitOf(profile) {
+  const role = profile && profile.role === "owner" ? "owner" : (profile && profile.role === "teacher" ? "teacher" : "student");
+  return DAILY_LIMIT_BY_ROLE[role];
+}
+// 北京时间当天 00:00 对应的 UTC ISO 字符串
+function bjDayStartIso() {
+  const now = Date.now();
+  const bj = new Date(now + 8 * 3600 * 1000);
+  const startUtc = Date.UTC(bj.getUTCFullYear(), bj.getUTCMonth(), bj.getUTCDate()) - 8 * 3600 * 1000;
+  return new Date(startUtc).toISOString();
+}
 
 const PROVIDERS = {
   siliconflow: {
@@ -148,53 +160,71 @@ async function authenticate(req) {
 }
 
 // ---------- AI 初审：返回 { pass, score, reason }；不可用时返回 null 转人工 ----------
-async function aiReview({ title, url, summary, category }) {
+// 关键改进（2026-12-28）：之前只把「标题/链接/摘要」发给模型，摘要常为空 → 模型判定「内容空洞」
+// 一律驳回，用户看到的就是「AI 审稿总是失效」。现在改为：
+//   ① 把正文片段（前 1600 字）一起送去判；
+//   ② 策略放宽——只有明确的广告/违规/跑题才驳回，内容偏少或读不到正文时给「通过 + 低分 + 建议」；
+//   ③ 15 秒超时、失败重试 1 次、兼容 ```json 代码块包裹。
+function pickAiText(content, summary, title) {
+  const body = String(content || "").replace(/\s+/g, " ").trim();
+  const head = body.slice(0, 1600);
+  return "标题：" + String(title || "") + "\n摘要：" + String(summary || "") + "\n正文（前 1600 字）：" + head;
+}
+
+async function aiReview({ title, url, summary, category, content }) {
   const name = process.env.AI_PROVIDER || "siliconflow";
   const prov = PROVIDERS[name] || PROVIDERS.siliconflow;
   const key = process.env[prov.envKey];
   if (!key) return null;
 
   const system = [
-    "你是外语教育网站的稿件审核编辑。只审核投稿是否适合收录到「AI 赋能语言教育 / 外语教学 / 学习方法 / 讲座讲义 / 学习心得」栏目。",
-    "判定标准：主题相关、内容非广告与违规、非纯链接导航、表述基本完整。",
-    "严格输出 JSON：{\"pass\": true|false, \"score\": 0到100的数字, \"reason\": \"不超过80字的中文理由\"}。",
-    "跑题、广告、违规、内容空洞或纯引流链接判 pass=false。"
-  ].join(" ");
+    "你是外语教育网站的稿件收录编辑。判断投稿是否适合收录到「AI 赋能语言教育 / 外语教学 / 学习方法 / 讲座讲义 / 学习心得」栏目。",
+    "只有三种情况才判 pass=false：①明显广告或引流（卖课、卖资料、拉群）；②违法违规或人身攻击；③与外语教育完全无关（如纯产品说明书、娱乐八卦）。",
+    "正文偏短、只有链接、只有摘要、表述一般都不算不合格：这类一律 pass=true，给 60-75 分，并在 reason 里写一句改进建议。",
+    "严格只输出 JSON：{\"pass\": true 或 false, \"score\": 0到100的整数, \"reason\": \"不超过60字的中文理由\"}。不要输出任何其他文字。"
+  ].join("");
 
-  let upstream;
-  try {
-    upstream = await fetch(prov.url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-      body: JSON.stringify({
-        model: prov.defaultModel,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: JSON.stringify({ title, url, summary, category }) }
-        ],
-        temperature: 0.2,
-        max_tokens: 300,
-        response_format: { type: "json_object" }
-      })
-    });
-  } catch (e) {
-    return null;
+  const userMsg = pickAiText(content, summary, title) + "\n分类：" + category + (url ? ("\n链接：" + url) : "");
+
+  async function once() {
+    const ctl = new AbortController();
+    const timer = setTimeout(function () { ctl.abort(); }, 15000);
+    try {
+      const up = await fetch(prov.url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify({
+          model: prov.defaultModel,
+          messages: [{ role: "system", content: system }, { role: "user", content: userMsg }],
+          temperature: 0.2,
+          max_tokens: 300
+        }),
+        signal: ctl.signal
+      });
+      if (!up.ok) return null;
+      const data = await up.json().catch(function () { return {}; });
+      const content2 = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";
+      if (!content2) return null;
+      const txt = String(content2).replace(/^```(?:json)?/i, "").replace(/```$/,'').trim();
+      const brace = txt.indexOf("{");
+      const last = txt.lastIndexOf("}");
+      const body = brace >= 0 && last > brace ? txt.slice(brace, last + 1) : txt;
+      const j = JSON.parse(body);
+      return {
+        pass: j.pass === undefined ? true : !!j.pass,
+        score: Math.max(0, Math.min(100, Number(j.score) || 60)),
+        reason: clean(j.reason, 200) || ""
+      };
+    } catch (e) {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
-  if (!upstream.ok) return null;
-  const data = await upstream.json().catch(() => ({}));
-  const content = data.choices && data.choices[0] && data.choices[0].message
-    ? data.choices[0].message.content : "";
-  if (!content) return null;
-  try {
-    const j = JSON.parse(content);
-    return {
-      pass: !!j.pass,
-      score: Math.max(0, Math.min(100, Number(j.score) || 0)),
-      reason: clean(j.reason, 200)
-    };
-  } catch (e) {
-    return null;
-  }
+
+  let r = await once();
+  if (!r) { await new Promise(function (res) { setTimeout(res, 1200); }); r = await once(); }
+  return r;
 }
 
 export default async (req) => {
@@ -267,16 +297,19 @@ export default async (req) => {
     if (dup) return json(409, { error: "该文章或链接已收录，请勿重复投稿" });
   }
 
-  // 风控：当日投稿上限
-  const since = encodeURIComponent(new Date(Date.now() - 24 * 3600 * 1000).toISOString());
-  const dayUp = await fetch(
-    SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id + "&created_at=gte." + since + "&select=id",
-    { headers: sbHeaders() }
-  );
-  if (dayUp.ok) {
-    const today = await dayUp.json().catch(() => []);
-    if (Array.isArray(today) && today.length >= DAILY_LIMIT) {
-      return json(429, { error: "今日投稿已达上限（" + DAILY_LIMIT + " 篇），请明天再投" });
+  // 风控：当日投稿上限（管理员不限 / 教师 5 / 学生 2，北京自然日）
+  const limit = dailyLimitOf(profile);
+  if (limit > 0) {
+    const since = encodeURIComponent(bjDayStartIso());
+    const dayUp = await fetch(
+      SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id + "&created_at=gte." + since + "&select=id",
+      { headers: sbHeaders() }
+    );
+    if (dayUp.ok) {
+      const today = await dayUp.json().catch(() => []);
+      if (Array.isArray(today) && today.length >= limit) {
+        return json(429, { error: "今日投稿已达上限（" + limit + " 篇），请明天再投" });
+      }
     }
   }
 
@@ -304,13 +337,14 @@ export default async (req) => {
   if (!row || !row.id) return json(500, { error: "投稿失败：未取得条目编号" });
 
   // AI 初审（不可用则留待人工复核）
-  const review = await aiReview({ title, url, summary, category });
+  const review = await aiReview({ title, url, summary, category, content: fullText });
   let patch;
   if (review) {
     if (review.pass) {
       patch = { ai_status: "approved", ai_score: review.score, ai_feedback: review.reason, status: "pending" };
     } else {
-      patch = { ai_status: "rejected", ai_score: review.score, ai_feedback: review.reason, status: "rejected" };
+      // AI 不通过不再直接驳回（一次误判就永久失效）：标记 AI 建议驳回，仍交人工复核
+      patch = { ai_status: "rejected", ai_score: review.score, ai_feedback: review.reason, status: "pending" };
     }
   } else {
     patch = { ai_status: "reviewing", ai_feedback: "AI 初审暂不可用，转人工复核" };

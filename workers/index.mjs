@@ -34,6 +34,7 @@ const LOADERS = {
   "papers-public": () => import("../netlify/functions/papers-public.mjs"),
   "papers-admin": () => import("../netlify/functions/papers-admin.mjs"),
   "papers-submit": () => import("../netlify/functions/papers-submit.mjs"),
+  "papers-fetch": () => import("../netlify/functions/papers-fetch.mjs"),
   // WorkBuddy 优化：与 netlify.toml 的 13 条 /api/* 重写对齐，补齐金考帮三条映射
   "shares-public": () => import("../netlify/functions/shares-public.mjs"),
   "shares-admin": () => import("../netlify/functions/shares-admin.mjs"),

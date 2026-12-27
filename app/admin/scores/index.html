@@ -182,6 +182,13 @@
 
   function showGate(t){ panel.classList.add("hidden"); gate.classList.remove("hidden"); gateMsg.textContent=t||""; }
 
+  // 成绩统一保留一位小数（null / 空 → —）
+  function n1(v){
+    if(v==null||v==="") return "—";
+    var n=Number(v);
+    if(!isFinite(n)) return "—";
+    return n.toFixed(1);
+  }
   // 综合作业成绩：自主学习 / 作业 / 考试 按班级比例加权；未设置则三项平均（缺项按已有项平均）
   function weightOf(cls){
     var w = weights[cls] || weights["_default"] || null;
@@ -300,11 +307,11 @@
       var code = r.student_code ? esc(r.student_code) : '<span class="badge warn">待补填</span>';
       tr.innerHTML =
         "<td>"+code+"</td><td>"+esc(r.student_no)+"</td><td>"+esc(r.real_name||r.nickname||"—")+"</td><td>"+esc(r.class_name||"—")+"</td>"+
-        '<td class="num">'+r.record_count+'</td><td class="num">'+(r.avg_score==null?"—":r.avg_score)+'</td>'+
-        '<td class="num">'+(r.homework_count||0)+'</td><td class="num">'+(r.homework_avg==null?"—":r.homework_avg)+'</td>'+
-        '<td class="num">'+(r.exam_count||0)+'</td><td class="num">'+(r.exam_avg==null?"—":r.exam_avg)+'</td>'+
-        '<td class="num"><b>'+(composite(r)==null?"—":composite(r))+'</b></td>'+
-        '<td class="num">'+(convMap[r.id]==null?"—":convMap[r.id])+'</td><td class="num">'+r.hw_late+'</td>'+
+        '<td class="num">'+r.record_count+'</td><td class="num">'+n1(r.avg_score)+'</td>'+
+        '<td class="num">'+(r.homework_count||0)+'</td><td class="num">'+n1(r.homework_avg)+'</td>'+
+        '<td class="num">'+(r.exam_count||0)+'</td><td class="num">'+n1(r.exam_avg)+'</td>'+
+        '<td class="num"><b>'+n1(composite(r))+'</b></td>'+
+        '<td class="num">'+n1(convMap[r.id])+'</td><td class="num">'+r.hw_late+'</td>'+
         "<td>"+(r.last_submit?fmt(r.last_submit):"—")+"</td><td>"+fmt(r.last_login_at)+"</td><td>"+st+"</td>";
       var td=document.createElement("td");
       var b=document.createElement("button"); b.className="btn btn-ghost"; b.type="button"; b.textContent="明细";
@@ -390,11 +397,11 @@
     });
     var sum=allRows.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"", "班级":r.class_name||"",
-        "练习条数":r.record_count, "自主学习均分":r.avg_score==null?"":r.avg_score,
-        "作业次数":r.homework_count||0, "作业均分(百分制)":r.homework_avg==null?"":r.homework_avg,
-        "考试次数":r.exam_count||0, "考试均分(百分制)":r.exam_avg==null?"":r.exam_avg,
-        "作业/考试次数":r.hw_done, "作业考试综合均分":r.hw_avg==null?"":r.hw_avg,
-        "综合作业成绩":(composite(r)==null?"":composite(r)), "换算后成绩":(convMap[r.id]==null?"":convMap[r.id]),
+        "练习条数":r.record_count, "自主学习均分":r.avg_score==null?"":Number(Number(r.avg_score).toFixed(1)),
+        "作业次数":r.homework_count||0, "作业均分(百分制)":r.homework_avg==null?"":Number(Number(r.homework_avg).toFixed(1)),
+        "考试次数":r.exam_count||0, "考试均分(百分制)":r.exam_avg==null?"":Number(Number(r.exam_avg).toFixed(1)),
+        "作业/考试次数":r.hw_done, "作业考试综合均分":r.hw_avg==null?"":Number(Number(r.hw_avg).toFixed(1)),
+        "综合作业成绩":(composite(r)==null?"":Number(Number(composite(r)).toFixed(1))), "换算后成绩":(convMap[r.id]==null?"":Number(Number(convMap[r.id]).toFixed(1))),
         "迟交次数":r.hw_late,
         "最近提交":r.last_submit?fmt(r.last_submit):"", "最近登录":fmt(r.last_login_at) };
     });

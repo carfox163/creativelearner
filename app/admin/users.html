@@ -229,14 +229,14 @@
       <p class="foot-tip">老师账号仅能查看、导出和管理本人管辖班级的学生；未指派班级的老师看不到学生与作业。停用后该账号无法登录，删除会同时清除档案与练习记录。</p>
     </div>
 
-    <!-- 班级主数据与班级码（校管理员建班；教师可查看本人管辖班级码） -->
+    <!-- 班级主数据与班级码（校管理员与教师均可建班；教师只看本人管辖班级） -->
     <div class="card" id="cardCls">
       <h2>② 班级与班级码</h2>
-      <div class="tip">学生注册时不能自填班级，只能凭 8 位班级码入班；教师可在本班范围内把学生拉入 / 转出。校管理员可建班、改名、换码、停用。</div>
+      <div class="tip">学生注册时不能自填班级，只能凭 8 位班级码入班；教师在本人班级内可把学生拉入 / 转出。<b>校管理员和教师都可以建班</b>：教师建的班自动归到自己名下（自动当班主任 + 加入本人管辖范围），班级码当场生成；改名、换码、停用由校管理员操作。</div>
       <div id="classCreateBox" class="toolbar" style="display:none">
         <input id="clsName" type="text" placeholder="新班级名称，如 2026级五班" maxlength="30" style="max-width:220px">
         <input id="clsTerm" type="text" placeholder="学期（选填）如 2026-2027-1" maxlength="20" style="max-width:200px">
-        <input id="clsHead" type="text" placeholder="班主任账号（选填）" maxlength="30" style="max-width:180px">
+        <input id="clsHead" type="text" placeholder="班主任账号（选填；教师建班自动为自己）" maxlength="30" style="max-width:200px">
         <button class="btn btn-primary" type="button" id="clsCreateBtn">创建班级</button>
       </div>
       <div class="msg" id="clsMsg"></div>
@@ -679,7 +679,9 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     if(!res.ok){ box.innerHTML = '<tr><td colspan="6" class="empty">班级列表加载失败</td></tr>'; return; }
     var data = await res.json().catch(function(){ return {}; });
     classMaster = data.classes || [];
-    document.getElementById("classCreateBox").style.display = (data.can_create && me && me.role==="owner") ? "flex" : "none";
+    document.getElementById("classCreateBox").style.display = (data.can_create && me && (me.role==="owner"||me.role==="teacher")) ? "flex" : "none";
+    var headBox=document.getElementById("clsHead");
+    if(headBox) headBox.style.display = (me && me.role==="owner") ? "" : "none";
     if(!classMaster.length){ box.innerHTML = '<tr><td colspan="6" class="empty">还没有班级，先在上面创建</td></tr>'; return; }
     box.innerHTML = classMaster.map(function(c){
       var ops = '<button class="btn btn-ghost" type="button" data-copy="'+esc(c.code)+'">复制班级码</button>';
