@@ -245,7 +245,7 @@ async function runRemindTick() {
         (miss.length > 12 ? " 等" : "") + "。系统已同步私信提醒未交学生。"
     });
   });
-  rows = rows.concat(teacherRows);
+  Array.prototype.push.apply(rows, teacherRows);
 
   let okCount = 0;
   for (let i = 0; i < rows.length; i += 100) {
