@@ -269,26 +269,28 @@ grant all on public.cl_classrooms, public.cl_members, public.cl_checkin_sessions
             public.cl_exams, public.cl_exam_records, public.cl_feedback
        to service_role;
 
--- ---------- Realtime 秒级同步：允许 anon 只读订阅互动表 ----------
--- 说明：互动数据（签到/答题/讨论/问答）在课堂上本就要投屏展示，只读开放可接受；
---       所有写操作仍只经服务端函数（service_role），学生端无写权限。
---       前端订阅时按 classroom id 过滤，只接收本班变化。
+-- ---------- Realtime 秒级同步：仅登录用户可读，且须执行 fix-rls 收紧到本班 ----------
+-- 说明：2026-12-27 安全加固后不再对 anon 开放；本班范围与 sign_salt 列隔离
+--       由 migration-20261227-fix-rls.sql 统一覆盖，禁止重跑本文件回退为全表公开。
 grant usage on schema public to anon, authenticated;
+revoke select on public.cl_checkins, public.cl_checkin_sessions, public.cl_quiz_answers,
+              public.cl_discussions, public.cl_qa, public.cl_feedback
+       from anon;
 grant select on public.cl_checkins, public.cl_checkin_sessions, public.cl_quiz_answers,
               public.cl_discussions, public.cl_qa, public.cl_feedback
-       to anon, authenticated;
+       to authenticated;
 drop policy if exists "cl_realtime_read" on public.cl_checkins;
-create policy "cl_realtime_read" on public.cl_checkins for select to anon, authenticated using (true);
+create policy "cl_realtime_read" on public.cl_checkins for select to authenticated using (true);
 drop policy if exists "cl_realtime_read" on public.cl_checkin_sessions;
-create policy "cl_realtime_read" on public.cl_checkin_sessions for select to anon, authenticated using (true);
+create policy "cl_realtime_read" on public.cl_checkin_sessions for select to authenticated using (true);
 drop policy if exists "cl_realtime_read" on public.cl_quiz_answers;
-create policy "cl_realtime_read" on public.cl_quiz_answers for select to anon, authenticated using (true);
+create policy "cl_realtime_read" on public.cl_quiz_answers for select to authenticated using (true);
 drop policy if exists "cl_realtime_read" on public.cl_discussions;
-create policy "cl_realtime_read" on public.cl_discussions for select to anon, authenticated using (true);
+create policy "cl_realtime_read" on public.cl_discussions for select to authenticated using (true);
 drop policy if exists "cl_realtime_read" on public.cl_qa;
-create policy "cl_realtime_read" on public.cl_qa for select to anon, authenticated using (true);
+create policy "cl_realtime_read" on public.cl_qa for select to authenticated using (true);
 drop policy if exists "cl_realtime_read" on public.cl_feedback;
-create policy "cl_realtime_read" on public.cl_feedback for select to anon, authenticated using (true);
+create policy "cl_realtime_read" on public.cl_feedback for select to authenticated using (true);
 
 -- 把互动表加入 realtime publication（幂等：重复执行不影响）
 do $$

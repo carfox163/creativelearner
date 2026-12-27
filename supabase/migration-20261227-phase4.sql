@@ -83,10 +83,12 @@ create policy "hw_sub_read_own" on public.homework_submissions for select to aut
 
 -- 6) 显式授权（Management API 建表后 postgres 之外的角色默认拿不到权限，
 --    否则 PostgREST 会报 42501 permission denied）
-grant select, insert, update, delete on public.homework to anon, authenticated, service_role;
-grant select, insert, update, delete on public.homework_submissions to anon, authenticated, service_role;
-grant select, insert, update, delete on public.messages_dm to anon, authenticated, service_role;
-grant select, update on public.profiles to anon, authenticated, service_role;
+-- 最小授权：写一律只经 service_role 服务端函数，profiles 仅允许本人改昵称/班级
+grant select on public.homework to authenticated;
+grant select, insert, update, delete on public.homework, public.homework_submissions,
+      public.messages_dm to service_role;
+grant select on public.profiles to anon, authenticated, service_role;
+grant update (nickname, class_name) on public.profiles to authenticated;
 
 notify pgrst, 'reload schema';
 

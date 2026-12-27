@@ -40,7 +40,7 @@ export default async (req) => {
   if (req.method === "GET") {
     const url = SUPABASE_URL +
       "/rest/v1/messages?status=eq.approved" +
-      "&select=guest_name,contact,content,reply,replied_at,approved_at,created_at" +
+      "&select=guest_name,content,reply,replied_at,approved_at,created_at" +
       "&order=created_at.desc&limit=200";
     let upstream;
     try {

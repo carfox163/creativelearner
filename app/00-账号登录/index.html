@@ -213,11 +213,19 @@
 
   // URL 参数：tab=reg 直接进注册；next= 登录后回跳；notice= 顶部提示
   var Q=new URLSearchParams(location.search);
-  var NEXT=Q.get("next")||"";
-  if(NEXT){
+  // 只允许站内绝对路径，防止 ?next=https://evil.example 开放重定向
+  var rawNext=Q.get("next")||"";
+  var NEXT="";
+  if(rawNext && rawNext.charAt(0)==="/" && rawNext.charAt(1)!=="/" && !/^\\/.test(rawNext)){
+    try{
+      var nu=new URL(rawNext,location.origin);
+      if(nu.origin===location.origin) NEXT=nu.pathname+nu.search+nu.hash;
+    }catch(e){}
+  }
+  if(rawNext){
     var nEl=$("authNotice");
     nEl.classList.add("show");
-    nEl.textContent="登录或注册成功后即可继续访问刚才的页面（"+NEXT+"）。";
+    nEl.textContent="登录或注册成功后即可继续访问刚才的页面（"+(NEXT||"站内首页")+"）。";
   }
   if(Q.get("notice")){
     var n2=$("authNotice"); n2.classList.add("show"); n2.textContent=Q.get("notice");
@@ -287,8 +295,12 @@
       location.replace(NEXT);
       return;
     }
-    // 站主人与教师账户登录后统一进入管理控制台（教师只看到本班数据）
-    if(profile && (profile.role==="owner"||profile.role==="teacher")){
+    // 站主人登录后直达用户管理后台；教师账户进入管理控制台（只看到本班数据）
+    if(profile && profile.role==="owner"){
+      location.replace("../admin/users.html");
+      return;
+    }
+    if(profile && profile.role==="teacher"){
       location.replace("../admin/");
       return;
     }

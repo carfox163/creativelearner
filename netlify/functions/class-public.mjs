@@ -103,13 +103,23 @@ export default async (req) => {
     if (action !== "post") return json(400, { error: "未知操作" });
 
     // 教师账户通常没有 class_name，用管辖班级的第一个兜底（与 GET ?mine=1 口径一致）
+    const role = auth.profile.role || "student";
+    const scope = (Array.isArray(auth.profile.scope_classes) ? auth.profile.scope_classes : [])
+      .map(function (s) { return clean(s, 40); }).filter(Boolean);
     let myClass = clean(auth.profile.class_name, 40);
-    if (!myClass && Array.isArray(auth.profile.scope_classes) && auth.profile.scope_classes.length) {
-      myClass = clean(auth.profile.scope_classes[0], 40);
-    }
+    if (!myClass && scope.length) myClass = scope[0];
     const cls = clean(body.class_name || myClass, 40);
     if (!cls) return json(400, { error: "你的账号还没有班级，无法参与班级讨论" });
-    if (cls !== myClass) return json(403, { error: "只能在本班讨论板发言" });
+
+    // 站主人可进入任意班级；教师账户可在任一管辖班级发言；学生严格限本班
+    if (role === "owner") {
+      // 全部班级放行
+    } else if (role === "teacher") {
+      const allowed = scope.indexOf("*") >= 0 || scope.indexOf(cls) >= 0 || (myClass && cls === myClass);
+      if (!allowed) return json(403, { error: "只能在本班讨论板发言" });
+    } else if (cls !== myClass) {
+      return json(403, { error: "只能在本班讨论板发言" });
+    }
 
     const content = clean(body.content, 2000);
     if (!content) return json(400, { error: "请填写发言内容" });

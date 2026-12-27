@@ -56,11 +56,12 @@ alter table public.profiles enable row level security;
 alter table public.activity_records enable row level security;
 alter table public.session_stats enable row level security;
 
--- profiles：本人可读、可改昵称/班级（学号、角色不允许前端自改）
+-- profiles：本人可读、仅可改昵称/班级（学号、角色等敏感列由服务端与迁移 fix-rls 守卫）
 drop policy if exists "profiles_self_read" on public.profiles;
 create policy "profiles_self_read" on public.profiles for select using (auth.uid() = id);
 drop policy if exists "profiles_self_update" on public.profiles;
-create policy "profiles_self_update" on public.profiles for update using (auth.uid() = id);
+create policy "profiles_self_update" on public.profiles
+  for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
 
 -- activity_records：本人增删改查
 drop policy if exists "activity_self_read" on public.activity_records;
@@ -141,7 +142,9 @@ create policy "messages_public_insert" on public.messages
 -- ---------- 基础表权限授权（RLS 策略之上仍需授予 DML 权限） ----------
 grant usage on schema public to anon, authenticated, service_role;
 
-grant select, insert, update, delete on public.profiles            to anon, authenticated, service_role;
+grant select on public.profiles to anon, authenticated, service_role;
+grant update (nickname, class_name) on public.profiles to authenticated;
+grant insert, update, delete on public.profiles to service_role;
 grant select, insert, update, delete on public.activity_records    to anon, authenticated, service_role;
 grant select, insert, update, delete on public.session_stats        to anon, authenticated, service_role;
 grant select, insert, update, delete on public.messages             to anon, authenticated, service_role;

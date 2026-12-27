@@ -35,9 +35,12 @@ function sbHeaders(extra) {
 const clean = (v, max) => String(v == null ? "" : v).trim().slice(0, max);
 const normLower = (v) => clean(v, 200).toLowerCase();
 
-// 账号 slug：用于内部伪邮箱映射，字符集与注册校验一致（字母数字 . _ -）
-function slugAccount(account) {
-  return String(account).trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+// 账号 → 无碰撞的内部伪邮箱前缀（逐字节 hex，避免 a.b 与 a_b 这类 slug 碰撞）
+function hexAccount(account) {
+  const bytes = new TextEncoder().encode(String(account).trim().toLowerCase());
+  let out = "";
+  for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+  return out;
 }
 
 const RE_ACCOUNT = /^[a-zA-Z0-9._-]{3,30}$/;
@@ -77,33 +80,28 @@ export default async (req) => {
   const accountKey = account.toLowerCase();
   const emailKey = email.toLowerCase();
 
-  // ---------- 查重：账号 / 手机 / 邮箱 ----------
-  const probe = await fetch(
-    SUPABASE_URL + "/rest/v1/profiles?select=student_no,phone,email",
-    { headers: sbHeaders() }
-  );
-  if (!probe.ok) {
-    const d = await probe.json().catch(() => ({}));
-    return json(502, { error: "查重服务暂不可用", detail: d });
-  }
-  const exist = await probe.json().catch(() => []);
-  if (Array.isArray(exist) && exist.some(function (hit) {
-    return String(hit.student_no || "").toLowerCase() === accountKey ||
-      String(hit.phone || "") === phone ||
-      String(hit.email || "").toLowerCase() === emailKey;
-  })) {
-    const hit = exist.find(function (h) {
-      return String(h.student_no || "").toLowerCase() === accountKey ||
-        String(h.phone || "") === phone ||
-        String(h.email || "").toLowerCase() === emailKey;
-    });
-    if (String(hit.student_no || "").toLowerCase() === accountKey) return json(409, { error: "该账号已被注册，请更换" });
-    if (String(hit.phone || "") === phone) return json(409, { error: "该手机号已被注册，请更换" });
-    return json(409, { error: "该邮箱已被注册，请更换" });
+  // ---------- 查重：账号 / 手机 / 邮箱（精确过滤，避免全表拉取超过 PostgREST 1000 行上限） ----------
+  const checks = [
+    { q: "student_no=ilike." + encodeURIComponent(accountKey), msg: "该账号已被注册，请更换" },
+    { q: "phone=eq." + encodeURIComponent(phone), msg: "该手机号已被注册，请更换" },
+    { q: "email=eq." + encodeURIComponent(emailKey), msg: "该邮箱已被注册，请更换" }
+  ];
+  for (const c of checks) {
+    const q = c.q;
+    const probe = await fetch(
+      SUPABASE_URL + "/rest/v1/profiles?select=id&" + q + "&limit=1",
+      { headers: sbHeaders() }
+    );
+    if (!probe.ok) {
+      const d = await probe.json().catch(() => ({}));
+      return json(502, { error: "查重服务暂不可用", detail: d });
+    }
+    const hit = await probe.json().catch(() => []);
+    if (Array.isArray(hit) && hit.length) return json(409, { error: c.msg });
   }
 
   // ---------- 创建 Auth 用户 ----------
-  const authEmail = slugAccount(account) + "@student.local";
+  const authEmail = hexAccount(account) + "@student.local";
   const meta = {
     student_no: accountKey,
     real_name: realName,

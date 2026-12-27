@@ -594,7 +594,7 @@ function openAuthModal(mode){
       if(!window.CLAuth){ $('#atErr').textContent='账号服务不可用，请检查网络'; return; }
       if(isUp){
         // 完整注册（实名 / 手机 / 邮箱必填）统一到主账号注册页，避免两套表单
-        location.href="../../00-账号登录/index.html";
+        location.href="../00-账号登录/index.html";
         return;
       }
       if(!no||!pwd){ $('#atErr').textContent='请填写账号与密码'; return; }
