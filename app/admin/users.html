@@ -148,12 +148,13 @@
           </div>
           <div class="field">
             <label for="asPwd">初始密码</label>
-            <input id="asPwd" type="text" placeholder="至少 6 位" spellcheck="false">
+            <input id="asPwd" type="text" placeholder="至少 6 位；建议只用英文字母、数字、英文标点" spellcheck="false">
           </div>
           <div class="field">
             <button class="btn btn-primary" type="button" id="asBtn">创建学生账号</button>
           </div>
         </div>
+        <p class="foot-tip" style="margin-top:8px">口令只建议用<strong>英文字母、数字、英文标点</strong>：中文输入法容易带出全角字符，学生复制后登录会提示「账号或密码不正确」。</p>
         <div class="msg" id="asMsg"></div>
       </details>
 
@@ -231,7 +232,7 @@
         </div>
         <div class="field">
           <label for="newPwd">初始密码</label>
-          <input id="newPwd" type="text" placeholder="至少 6 位，可自行设置" spellcheck="false">
+          <input id="newPwd" type="text" placeholder="至少 6 位；建议只用英文字母、数字、英文标点" spellcheck="false">
         </div>
         <div class="field">
           <label for="newScope">管辖班级（逗号分隔，留空=全部）</label>
@@ -241,11 +242,12 @@
           <button class="btn btn-primary" type="button" id="newAccBtn">创建账号</button>
         </div>
       </div>
+      <p class="foot-tip" style="margin-top:8px">口令只建议用<strong>英文字母、数字、英文标点</strong>（如 <code>Cl2026#ok</code>）；中文输入法的全角字符会让对方登录时报「账号或密码不正确」。</p>
       <div class="msg" id="newAccMsg"></div>
 
       <details class="init">
         <summary>批量导入老师 / 学生账号（Excel / CSV 文件 或 粘贴文本）</summary>
-        <p class="tip" style="margin-top:10px">表格列顺序：<strong>账号、姓名、班级、角色、初始密码</strong>（有表头时按表头识别，顺序可乱）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。密码必须逐条指定（至少 6 位）。<br>
+        <p class="tip" style="margin-top:10px">表格列顺序：<strong>账号、姓名、班级、角色、初始密码</strong>（有表头时按表头识别，顺序可乱）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。密码必须逐条指定（至少 6 位，建议只用英文字母、数字、英文标点）。<br>
           <strong>文件导入：单次最多 5000 人</strong>（支持 .xlsx / .xls / .csv，可拖入）；<strong>文本框导入：单次最多 500 行</strong>。</p>
 
         <div class="drop" id="impDrop">
@@ -484,7 +486,7 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
 
   async function resetPwd(s){
     var name = s.nickname || s.real_name || s.student_no;
-    var pwd = prompt("为 "+name+" 设置新密码（至少 6 位）：","");
+    var pwd = prompt("为 "+name+" 设置新密码（至少 6 位，建议只用英文字母、数字、英文标点）：","");
     if(pwd===null) return;
     if(pwd.length<6){ alert("密码至少 6 位"); return; }
     var r = await postAction({ action:"reset-password", id:s.id, password:pwd });

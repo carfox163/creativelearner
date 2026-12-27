@@ -54,12 +54,17 @@
   <section id="panel" class="hidden">
     <div class="card">
       <h2 id="clsTitle">本班通知与讨论</h2>
+      <div id="clsPickBox" class="hidden" style="margin-bottom:10px">
+        <label for="clsPick">切换班级</label>
+        <select id="clsPick"></select>
+      </div>
       <p class="tip" id="clsTip">通知与公告由老师发布；讨论板本班同学都能发言。</p>
       <div id="postList"><div class="empty">加载中…</div></div>
     </div>
 
     <div class="card" id="postBox">
       <h2>在讨论板发言</h2>
+      <p class="tip" id="postHint">发言会显示给本班同学与老师。</p>
       <label for="pTitle">标题（选填）</label>
       <input id="pTitle" type="text" maxlength="80" placeholder="如 关于本周听写的疑问">
       <label for="pContent">内容</label>
@@ -108,13 +113,21 @@
       document.getElementById("postList").innerHTML = '<div class="empty">暂无班级信息</div>';
       return;
     }
+    var scope = Array.isArray(profile.scope_classes) ? profile.scope_classes.filter(Boolean) : [];
+    if(scope.length > 1){
+      var box = document.getElementById("clsPickBox"), sel = document.getElementById("clsPick");
+      box.classList.remove("hidden");
+      scope.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); });
+      sel.value = myClass;
+      sel.addEventListener("change", function(){ myClass = sel.value; document.getElementById("clsTitle").textContent = myClass + " · 通知与讨论"; loadPosts(); });
+    }
     loadPosts();
   }
 
   async function loadPosts(){
     var list = document.getElementById("postList");
     list.innerHTML = '<div class="empty">加载中…</div>';
-    var res = await fetch("/api/class-public?mine=1", { headers: { Authorization: "Bearer " + token } });
+    var res = await fetch("/api/class-public?class=" + encodeURIComponent(myClass), { headers: { Authorization: "Bearer " + token } });
     var data = await res.json().catch(function(){ return {}; });
     if(!res.ok){ list.innerHTML = '<div class="empty">' + esc(data.error || "读取失败") + '</div>'; return; }
     var posts = data.posts || [];

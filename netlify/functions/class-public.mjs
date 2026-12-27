@@ -102,7 +102,11 @@ export default async (req) => {
     const action = String(body.action || "post");
     if (action !== "post") return json(400, { error: "未知操作" });
 
-    const myClass = clean(auth.profile.class_name, 40);
+    // 教师账户通常没有 class_name，用管辖班级的第一个兜底（与 GET ?mine=1 口径一致）
+    let myClass = clean(auth.profile.class_name, 40);
+    if (!myClass && Array.isArray(auth.profile.scope_classes) && auth.profile.scope_classes.length) {
+      myClass = clean(auth.profile.scope_classes[0], 40);
+    }
     const cls = clean(body.class_name || myClass, 40);
     if (!cls) return json(400, { error: "你的账号还没有班级，无法参与班级讨论" });
     if (cls !== myClass) return json(403, { error: "只能在本班讨论板发言" });
