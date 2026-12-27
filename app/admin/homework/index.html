@@ -117,7 +117,10 @@
 
       <div class="clu-group" style="margin-top:6px">
         <span class="clu-group-label">共享</span>
-        <span class="tip" style="flex:1 1 100%">其他教师与校管理员公开分享的现成试卷（含分享人），可预览后一键布置。</span>
+        <select id="shBank" style="max-width:150px"><option value="">全部题库</option></select>
+        <select id="shType" style="max-width:150px"><option value="">全部题型</option></select>
+        <select id="shSharer" style="max-width:170px"><option value="">全部分享人</option></select>
+        <span class="tip" style="flex:1 1 100%">其他教师与校管理员公开分享的现成试卷（含分享人），可预览后一键布置。你自己公开分享的卷在上方「我的」里标为 [公开]。</span>
       </div>
       <div id="sharedPapers" class="clu-shared-list"><p class="tip">正在读取共享试卷…</p></div>
       <p class="msg" id="customMsg"></p>
@@ -310,7 +313,9 @@ D"></textarea>
   }
 
   // ---------- 教师自建试题库 ----------
+  var sharedFiltersBound=false;
   async function loadCustomPapers(){
+    if(!sharedFiltersBound){ sharedFiltersBound=true; bindSharedFilters(); }
     await freshToken();
     var res=await api("custom-papers"); var d=await res.json().catch(function(){return{};});
     customPapers=Array.isArray(d.items)?d.items:[];
@@ -431,14 +436,17 @@ D"></textarea>
     var html='<div class="modal"><h3>'+esc(x.title)+' · 提交情况</h3><p class="tip">'+esc(x.class_name)+' · '+x.question_count+' 题 / '+x.total_score+' 分</p>';
     html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分(百分制)</th><th>卷面分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
     var subs=d.submissions||[];
+    var subMap={};
     var done={};
     subs.forEach(function(s){
       done[s.student_id]=1;
+      subMap[s.id]=s;
       html+='<tr><td>'+esc((d.students.filter(function(p){return p.id===s.student_id;})[0]||{}).student_code||"")+'</td>'+
         '<td>'+esc(s.student_name||s.student_no)+'</td><td>'+(s.percent==null?"—":s.percent)+'</td><td>'+(s.score==null?"—":(s.score+" / "+(x.total_score||"—")))+'</td><td>'+(s.auto_score==null?"":s.auto_score)+'</td>'+
         '<td>'+(s.manual_score==null?"":s.manual_score)+'</td><td>'+(s.late?"是":"否")+'</td>'+
         '<td>'+(s.graded?'<span class="badge ok">已判</span>':'<span class="badge warn">待批</span>')+'</td><td>'+fmt(s.submitted_at)+'</td>'+
-        '<td><button class="btn btn-ghost btn-sm" data-grade="'+esc(s.id)+'" data-auto="'+(s.auto_score||0)+'">给分</button></td></tr>';
+        '<td><button class="btn btn-ghost btn-sm" data-grade="'+esc(s.id)+'" data-auto="'+(s.auto_score||0)+'">批改</button>'+
+          (s.ai_score!=null||s.ai_comment?'<span class="badge warn" style="margin-left:6px">有 AI 建议</span>':'')+'</td></tr>';
     });
     (d.students||[]).forEach(function(p){
       if(done[p.id])return;
@@ -451,18 +459,69 @@ D"></textarea>
       if(e.target===mask||e.target.classList.contains("close")){document.body.removeChild(mask);return;}
       var b=e.target.closest&&e.target.closest("[data-grade]");
       if(!b)return;
-      var auto=Number(b.getAttribute("data-auto")||0);
-      var v=prompt("给这份提交打人工分（自动分 "+auto+"，卷面总分 "+x.total_score+"；卷面总分＝自动分＋人工分，学生成绩按卷面得分÷总分×100 显示为百分制）：","0");
-      if(v===null)return;
-      var n=Number(v);
-      if(!isFinite(n)||n<0){alert("请输入非负数字");return;}
-      await freshToken();
-      var r=await api("grade",null,{method:"POST",body:JSON.stringify({action:"grade",submission_id:b.getAttribute("data-grade"),manual_score:n})});
-      var dd=await r.json().catch(function(){return{};});
-      if(!r.ok){alert(dd.error||"批改失败");return;}
-      document.body.removeChild(mask);alert(dd.message||"已批改");openResults(x);
+      var sidG=b.getAttribute("data-grade");
+      document.body.removeChild(mask);
+      openGrade(subMap[sidG]||{id:sidG}, x);
     });
     document.body.appendChild(mask);
+  }
+
+  // ---------- 批改面板（AI 建议 + 人工分） ----------
+  function openGrade(s, x){
+    var mask=document.createElement("div");mask.className="modal-mask";
+    var auto=Number(s.auto_score||0), tot=Number(x.total_score||0);
+    var initM=(s.manual_score!=null?s.manual_score:(s.ai_score!=null?s.ai_score:0));
+    mask.innerHTML='<div class="modal" style="max-width:660px">'+
+      '<h3>批改 · '+esc(s.student_name||s.student_no||"")+'</h3>'+
+      '<p class="tip">'+esc(x.title||"")+' · 自动分 '+auto+' · 卷面总分 '+tot+' · 学生成绩＝卷面得分÷卷面总分×100</p>'+
+      '<div class="clu-group" style="margin-top:10px"><button class="btn btn-primary btn-sm" type="button" id="gAi">AI 给建议</button><span class="tip" id="gAiMsg">主观题可先用 AI 给分与评语，再人工确认</span></div>'+
+      '<div id="gAiBox" class="hidden" style="margin-top:8px"><p class="tip">AI 建议分：<b id="gAiScore">—</b> <button class="btn btn-ghost btn-sm" type="button" id="gAdopt">采纳此分</button></p>'+
+      '<pre id="gAiText" style="white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;max-height:220px;overflow:auto;font-size:13px"></pre></div>'+
+      '<div class="clu-group" style="margin-top:12px"><label for="gManual">人工分</label><input id="gManual" type="number" min="0" step="0.5" value="'+initM+'" style="max-width:120px"><span class="tip">＝主观题得分；客观题自动分已计入</span></div>'+
+      '<div class="clu-group" style="margin-top:10px"><button class="btn btn-primary btn-sm" type="button" id="gSave">保存批改</button><button class="btn btn-ghost btn-sm" type="button" id="gClose">关闭</button></div>'+
+      '<p class="msg" id="gMsg"></p></div>';
+    document.body.appendChild(mask);
+    var msg=document.getElementById("gMsg");
+    if(s.ai_comment){
+      document.getElementById("gAiBox").classList.remove("hidden");
+      document.getElementById("gAiScore").textContent=(s.ai_score!=null?s.ai_score+" 分":"未给分");
+      document.getElementById("gAiText").textContent=s.ai_comment;
+    }
+    mask.addEventListener("click", async function(e){
+      if(e.target===mask||e.target.id==="gClose"){ document.body.removeChild(mask); return; }
+      if(e.target.id==="gAi"){
+        var btn=e.target; btn.disabled=true; btn.textContent="AI 批阅中…";
+        msg.textContent=""; msg.className="msg";
+        try{
+          await freshToken();
+          var r=await api("ai-grade",null,{method:"POST",body:JSON.stringify({action:"ai-grade",submission_id:s.id})});
+          var d=await r.json().catch(function(){return{};});
+          if(!r.ok){ msg.className="msg err"; msg.textContent=d.error||"AI 批阅失败"; btn.disabled=false; btn.textContent="AI 给建议"; return; }
+          document.getElementById("gAiBox").classList.remove("hidden");
+          document.getElementById("gAiScore").textContent=(d.score!=null? d.score+" 分 / 主观满分 "+(d.subjective_total||"") : "未给分");
+          document.getElementById("gAiText").textContent=d.comment||"（无评语）";
+          if(d.score!=null) document.getElementById("gManual").value=d.score;
+          msg.className="msg"; msg.textContent=d.message||"已获取 AI 建议";
+        }catch(err){ msg.className="msg err"; msg.textContent="AI 请求失败："+err; }
+        btn.disabled=false; btn.textContent="AI 给建议";
+        return;
+      }
+      if(e.target.id==="gAdopt"){
+        var v=document.getElementById("gAiScore").textContent.replace(/[^0-9.]/g,"");
+        if(v) document.getElementById("gManual").value=v;
+        return;
+      }
+      if(e.target.id==="gSave"){
+        var n=Number(document.getElementById("gManual").value);
+        if(!isFinite(n)||n<0){ msg.className="msg err"; msg.textContent="请输入非负数字"; return; }
+        await freshToken();
+        var r2=await api("grade",null,{method:"POST",body:JSON.stringify({action:"grade",submission_id:s.id,manual_score:n})});
+        var d2=await r2.json().catch(function(){return{};});
+        if(!r2.ok){ msg.className="msg err"; msg.textContent=d2.error||"批改失败"; return; }
+        document.body.removeChild(mask);
+        openResults(x);
+      }
+    });
   }
 
   // ---------- 题库载入 ----------
@@ -654,15 +713,49 @@ D"></textarea>
   }
 
   // ---------- 共享试卷库（他人公开分享的现成卷，一键布置） ----------
+  var BANKS_NAME={qb:"题库",custom:"自建",template:"模板",jinbang:"金榜",cet4:"四级",cet6:"六级",kaoyan:"考研"};
+  var TYPES_NAME={single:"单选",multiple:"多选",judge:"判断",fill:"填空",blank:"选词填空",short:"简答",translation:"翻译",writing:"写作",essay:"作文",reading:"阅读"};
+  function bankName(b){ return BANKS_NAME[b]||b; }
+  function typeName(t){ return TYPES_NAME[t]||t; }
+  function fillSharedFilters(all){
+    function fill(id, vals, allLabel, fmt){
+      var sel=document.getElementById(id); if(!sel) return;
+      var cur=sel.value;
+      var uniq=[]; (vals||[]).forEach(function(v){ if(v && uniq.indexOf(v)<0) uniq.push(v); });
+      sel.innerHTML='<option value="">'+allLabel+'</option>'+uniq.sort().map(function(v){ return '<option value="'+esc(v)+'">'+esc(fmt?fmt(v):v)+'</option>'; }).join("");
+      sel.value = uniq.indexOf(cur)>=0 ? cur : "";
+    }
+    var banks=[], types=[], sharers=[];
+    (all||[]).forEach(function(p){ (p.banks||[]).forEach(function(b){ banks.push(b); }); (p.types||[]).forEach(function(t){ types.push(t); }); if(p.sharer) sharers.push(p.sharer); });
+    fill("shBank", banks, "全部题库", bankName);
+    fill("shType", types, "全部题型", typeName);
+    fill("shSharer", sharers, "全部分享人");
+  }
+  function bindSharedFilters(){
+    ["shBank","shType","shSharer"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) el.addEventListener("change", function(){ renderShared(); });
+    });
+  }
   function renderShared(){
     var box=document.getElementById("sharedPapers");
-    var list=(customPapers||[]).filter(function(p){ return !p.mine; });
-    if(!list.length){ box.innerHTML='<p class="tip">暂时没有其他教师公开分享的试卷。你发布后点「公开分享给其他教师」，别人就能在这里一键布置。</p>'; return; }
+    var all=(customPapers||[]).filter(function(p){ return !p.mine; });
+    fillSharedFilters(all);
+    var fb=(document.getElementById("shBank")||{}).value||"", ft=(document.getElementById("shType")||{}).value||"", fs=(document.getElementById("shSharer")||{}).value||"";
+    var list=all.filter(function(p){
+      var bs=p.banks||[], ts=p.types||[];
+      if(fb && bs.indexOf(fb)<0) return false;
+      if(ft && ts.indexOf(ft)<0) return false;
+      if(fs && String(p.sharer||"")!==fs) return false;
+      return true;
+    });
+    if(!all.length){ box.innerHTML='<p class="tip">暂时没有其他教师公开分享的试卷。你发布后点「公开分享给其他教师」，别人就能在这里一键布置。</p>'; return; }
+    if(!list.length){ box.innerHTML='<p class="tip">当前筛选条件下没有匹配的共享试卷，换一个筛选条件试试。</p>'; return; }
     box.innerHTML="";
     list.forEach(function(p){
       var row=document.createElement("div");row.className="clu-shared-item";
       row.innerHTML='<div class="clu-shared-main"><b>'+esc(p.label||p.title)+'</b>'+
-        '<span class="tip">'+esc(p.question_count||0)+' 题 · 分享人：'+esc(p.sharer||p.owner_name||"教师")+'</span></div>';
+        '<span class="tip">'+esc(p.question_count||0)+' 题 · '+esc((p.banks||[]).map(bankName).join("+")||"题库")+' · '+esc((p.types||[]).map(typeName).join("/")||"混合")+' · 分享人：'+esc(p.sharer||p.owner_name||"教师")+'</span></div>';
       var ops=document.createElement("div");ops.className="clu-shared-ops";
       var b1=document.createElement("button");b1.type="button";b1.className="btn btn-ghost btn-sm";b1.textContent="预览";
       b1.addEventListener("click",async function(){

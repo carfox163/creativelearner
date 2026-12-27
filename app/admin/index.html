@@ -12,6 +12,12 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
   .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+  .todo-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid #e3ecef;border-left:4px solid #1f7a8c;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+  .todo-bar .tb-title{font-weight:700;color:#14505e}
+  .todo-bar a.tb-item{display:inline-flex;align-items:baseline;gap:4px;padding:4px 10px;border-radius:999px;background:#f2f8fa;color:#14505e;text-decoration:none;font-size:13px}
+  .todo-bar a.tb-item b{font-size:16px;color:#c2410c}
+  .todo-bar a.tb-item.zero b{color:#0f766e}
+  .todo-bar .tb-sub{font-size:12px;color:#64748b;margin-left:auto}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
   .stat{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
   .stat b{display:block;font-size:24px;font-weight:900;color:var(--brand-d);line-height:1.2}
@@ -60,6 +66,13 @@
     </div>
     <div class="clu-sub" id="roleLine">按角色显示可用功能：教师账户只看到本人管辖班级的学生、作业与成绩；校管理员向下兼容全部班级。</div>
 
+    <div class="todo-bar" id="todoBar">
+      <span class="tb-title">本班待办</span>
+      <a class="tb-item" id="tbUnsub" href="homework/"><b id="tUnsub">—</b> 份作业/考试有人未交</a>
+      <a class="tb-item" id="tbGrade" href="scores/"><b id="tGrade">—</b> 份主观题待你批</a>
+      <a class="tb-item" id="tbDm" href="../messages/"><b id="tDm">—</b> 条未读私信</a>
+      <span class="tb-sub" id="todoHint"></span>
+    </div>
     <div class="stats">
       <div class="stat"><b id="nStu">—</b><span>管辖学生数</span></div>
       <div class="stat"><b id="nCls">—</b><span>班级数</span></div>
@@ -194,6 +207,18 @@
     }).catch(function(){});
     api("/api/messages","unread").then(function(r){return r.json();}).then(function(x){
       if(x&&typeof x.unread==="number")$("nDm").textContent=x.unread;
+    }).catch(function(){});
+    api("/api/users-admin","todo").then(function(r){return r.json();}).then(function(x){
+      if(!x) return;
+      var u=Number(x.unsubmitted)||0, g=Number(x.toGrade)||0;
+      $("tUnsub").textContent=u; $("tGrade").textContent=g;
+      if(u===0) $("tbUnsub").classList.add("zero");
+      if(g===0) $("tbGrade").classList.add("zero");
+      if(typeof x.unread==="number"){ $("tDm").textContent=x.unread; if(!x.unread)$("tbDm").classList.add("zero"); }
+      var top=(x.items||[]).filter(function(i){return i.missing>0;})[0];
+      $("todoHint").textContent = u||g
+        ? ("优先处理："+(top?("《"+top.title+"》还差 "+top.missing+" 人"):"主观题待批 "+g+" 份"))
+        : "本班暂无待办，干得漂亮";
     }).catch(function(){});
     if(window.CLUI) CLUI.navCurrent();
   })();

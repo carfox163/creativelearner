@@ -119,20 +119,46 @@ async function proxyToUpstream(req, url, name) {
   return new Response(resp.body, { status: resp.status, headers: out });
 }
 
+function applyEnvShim(env) {
+  // process.env 垫片（nodejs_compat 已自动填充，这里只是兜底，值相同则无副作用）
+  // 只搬字符串型绑定，避免把 ASSETS 之类的绑定对象塞进 process.env
+  try {
+    if (typeof process !== "undefined" && process.env && env) {
+      for (const k of Object.keys(env)) {
+        const v = env[k];
+        if (typeof v === "string") process.env[k] = v;
+      }
+    }
+  } catch (e) { /* 忽略 */ }
+}
+
 export default {
+  // 每日定时：作业/考试截止前 24 小时给未交学生发站内私信（wrangler.jsonc triggers.crons）
+  async scheduled(event, env, ctx) {
+    applyEnvShim(env);
+    const secret = env && (env.SUPABASE_SECRET_KEY || env.SUPABASE_SERVICE_ROLE_KEY || env.SUPABASE_SERVICE_KEY);
+    if (!secret) { console.log("[cron] 缺少 Supabase 服务端密钥，跳过截止提醒"); return; }
+    const load = LOADERS["homework"];
+    if (!load) { console.log("[cron] homework 函数未注册"); return; }
+    try {
+      const mod = await load();
+      const handler = mod.default || mod.handler;
+      const req = new Request("https://creativelearner.internal/api/homework?action=remind-tick", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-cl-cron-key": secret },
+        body: "{}"
+      });
+      const res = await handler(req, { env: env, waitUntil: (ctx && ctx.waitUntil) ? ctx.waitUntil.bind(ctx) : function (p) { return p; } });
+      const d = await res.json().catch(function () { return {}; });
+      console.log("[cron] 截止提醒：" + JSON.stringify(d));
+    } catch (e) {
+      console.log("[cron] 截止提醒失败：" + ((e && e.message) || String(e)));
+    }
+  },
+
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-
-    // process.env 垫片（nodejs_compat 已自动填充，这里只是兜底，值相同则无副作用）
-    // 只搬字符串型绑定，避免把 ASSETS 之类的绑定对象塞进 process.env
-    try {
-      if (typeof process !== "undefined" && process.env && env) {
-        for (const k of Object.keys(env)) {
-          const v = env[k];
-          if (typeof v === "string") process.env[k] = v;
-        }
-      }
-    } catch (e) { /* 忽略 */ }
+    applyEnvShim(env);
 
     const m = url.pathname.match(/^\/api\/([a-z0-9_-]+)\/?$/i);
     if (m) {

@@ -160,9 +160,99 @@ function gradeOne(q, given) {
   return alts.indexOf(mine) >= 0 ? Number(q.score || 0) : 0;
 }
 
+// =============================================================
+// 截止前 24 小时站内私信提醒
+//   触发：Cloudflare Worker 每日 scheduled（带 x-cl-cron-key: <SUPABASE_SECRET_KEY>）或校管理员手动
+//   去重：homework_reminders(homework_id, student_id) 唯一，每份作业每人只提醒一次
+// =============================================================
+function fmtCnDate(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso || "");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mi = String(d.getMinutes()).padStart(2, "0");
+  return mm + "-" + dd + " " + hh + ":" + mi;
+}
+async function runRemindTick() {
+  const now = Date.now();
+  const horizon = new Date(now + 24 * 3600 * 1000).toISOString();
+  const nowIso = new Date(now).toISOString();
+  const hurl = SUPABASE_URL + "/rest/v1/homework?status=eq.published&due_at=gt." + encodeURIComponent(nowIso) +
+    "&due_at=lte." + encodeURIComponent(horizon) +
+    "&select=id,title,kind,class_name,due_at,author_id,author_name&limit=100";
+  const hr = await fetch(hurl, { headers: sbHeaders() });
+  const hws = hr.ok ? await hr.json().catch(function () { return []; }) : [];
+  if (!Array.isArray(hws) || !hws.length) return { ok: true, checked: 0, sent: 0, message: "未来 24 小时内没有到期的作业或考试" };
+  const ids = hws.map(function (h) { return h.id; });
+  const classes = Array.from(new Set(hws.map(function (h) { return h.class_name; }).filter(Boolean)));
+  if (!classes.length) return { ok: true, checked: hws.length, sent: 0, message: "到期作业没有绑定班级" };
+
+  const pr = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&banned=eq.false&class_name=in.(" +
+    classes.map(encodeURIComponent).join(",") + ")&select=id,class_name,real_name,nickname,student_no&limit=5000", { headers: sbHeaders() });
+  const studs = pr.ok ? await pr.json().catch(function () { return []; }) : [];
+  const sr = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=in.(" + ids.map(encodeURIComponent).join(",") +
+    ")&select=homework_id,student_id&limit=20000", { headers: sbHeaders() });
+  const subs = sr.ok ? await sr.json().catch(function () { return []; }) : [];
+  const done = {};
+  (Array.isArray(subs) ? subs : []).forEach(function (x) { done[x.homework_id + "|" + x.student_id] = 1; });
+  const rr = await fetch(SUPABASE_URL + "/rest/v1/homework_reminders?homework_id=in.(" + ids.map(encodeURIComponent).join(",") +
+    ")&select=homework_id,student_id&limit=20000", { headers: sbHeaders() });
+  const rem = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+  const sent = {};
+  (Array.isArray(rem) ? rem : []).forEach(function (x) { sent[x.homework_id + "|" + x.student_id] = 1; });
+
+  const rows = [];
+  hws.forEach(function (h) {
+    (Array.isArray(studs) ? studs : []).forEach(function (p) {
+      if (p.class_name !== h.class_name) return;
+      const key = h.id + "|" + p.id;
+      if (done[key] || sent[key]) return;
+      const kindLabel = h.kind === "exam" ? "考试" : "作业";
+      const content = "【" + kindLabel + "截止提醒】《" + String(h.title || "") + "》将于 " + fmtCnDate(h.due_at) +
+        " 截止，系统显示你还没有提交。请尽快完成，逾期是否可交以教师设置为准。";
+      rows.push({
+        hid: h.id,
+        from_id: h.author_id || null, from_name: h.author_name || "系统提醒", from_role: "teacher",
+        to_id: p.id, to_name: p.real_name || p.nickname || p.student_no || "", to_role: "student",
+        class_name: p.class_name || "", content: content
+      });
+      sent[key] = 1;
+    });
+  });
+
+  let okCount = 0;
+  for (let i = 0; i < rows.length; i += 100) {
+    const chunk = rows.slice(i, i + 100).map(function (r) {
+      return { from_id: r.from_id, from_name: r.from_name, from_role: r.from_role,
+        to_id: r.to_id, to_name: r.to_name, to_role: r.to_role, class_name: r.class_name, content: r.content };
+    });
+    const ins = await fetch(SUPABASE_URL + "/rest/v1/messages_dm", {
+      method: "POST", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(chunk)
+    });
+    if (ins.ok) okCount += chunk.length;
+  }
+  // 记录已提醒（无论发送成败都记账，避免重复轰炸；失败会提示数量）
+  const marks = rows.map(function (r) { return { homework_id: r.hid, student_id: r.to_id }; });
+  if (marks.length) {
+    await fetch(SUPABASE_URL + "/rest/v1/homework_reminders?on_conflict=homework_id,student_id", {
+      method: "POST", headers: sbHeaders({ Prefer: "resolution=ignore-duplicates,return=minimal" }), body: JSON.stringify(marks)
+    }).catch(function () {});
+  }
+  return { ok: true, checked: hws.length, candidates: rows.length, sent: okCount,
+    message: "检查 " + hws.length + " 份 24 小时内到期的作业，向 " + okCount + " 名未交学生发送了截止提醒" };
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   const action = url.searchParams.get("action") || "list";
+  // 定时任务（Cloudflare Worker scheduled）：用服务端密钥作内部凭据，外部无法伪造
+  const cronKey = String(req.headers.get("x-cl-cron-key") || "");
+  const cronSecret = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || "";
+  if (action === "remind-tick" && cronSecret && cronKey === cronSecret) {
+    try { return json(200, await runRemindTick()); }
+    catch (e) { return json(500, { error: "提醒任务失败", detail: (e && e.message) || String(e) }); }
+  }
   const au = await resolveUser(req);
   if (!au.ok) return json(au.status, { error: au.error, needLogin: !!au.needLogin });
   const actor = au.actor;
@@ -196,7 +286,15 @@ export default async (req) => {
         label: r.title,
         sharer: r.owner_name || "教师",
         mine: !!(actor && r.owner_id === actor.id),
-        question_count: (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions.length : 0
+        question_count: (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions.length : 0,
+        banks: (function () {
+          const qs0 = (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions : [];
+          return Array.from(new Set(qs0.map(function (q) { return String(q.bank || q.source || "qb"); })));
+        })(),
+        types: (function () {
+          const qs0 = (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions : [];
+          return Array.from(new Set(qs0.map(function (q) { return String(q.type || "single"); })));
+        })()
       };
     });
     return json(200, { items: items });
@@ -591,6 +689,93 @@ export default async (req) => {
   }
 
   // ---------------- 教师批改 ----------------
+  // 主观题 AI 建议：给出建议人工分 + 评语，写入 ai_* 三列，不自动改分
+  // 校管理员手动跑一次截止提醒（便于验证，也可当兜底）
+  if (action2 === "remind-tick") {
+    if (actor.role !== "owner") return json(403, { error: "仅校管理员可手动触发提醒任务" });
+    try { return json(200, await runRemindTick()); }
+    catch (e) { return json(500, { error: "提醒任务失败", detail: (e && e.message) || String(e) }); }
+  }
+
+  if (action2 === "ai-grade") {
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可使用 AI 批阅" });
+    const sid0 = clean(body.submission_id, 40);
+    if (!sid0) return json(400, { error: "缺少提交记录 id" });
+    const su0 = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0) + "&limit=1", { headers: sbHeaders() });
+    const srows0 = su0.ok ? await su0.json().catch(function () { return []; }) : [];
+    const sub0 = Array.isArray(srows0) ? srows0[0] : null;
+    if (!sub0) return json(404, { error: "提交记录不存在" });
+    const hup0 = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(sub0.homework_id) + "&limit=1", { headers: sbHeaders() });
+    const hrows0 = hup0.ok ? await hup0.json().catch(function () { return []; }) : [];
+    const hw0 = Array.isArray(hrows0) ? hrows0[0] : null;
+    if (!hw0) return json(404, { error: "作业不存在" });
+    if (!inScope(actor, hw0.class_name)) return json(403, { error: "不在你的管辖班级范围" });
+
+    const qs0 = (hw0.paper_json && Array.isArray(hw0.paper_json.questions)) ? hw0.paper_json.questions : [];
+    const subj = qs0.filter(function (q) { return !isObjective(q); });
+    if (!subj.length) return json(400, { error: "这份作业没有主观题：客观题已由系统自动判分，不需要 AI 批阅" });
+    const subjTotal = Math.round(subj.reduce(function (a, q) { return a + Number(q.score || 0); }, 0) * 10) / 10;
+    const givenMap = {};
+    ((sub0.answers && sub0.answers.detail) || []).forEach(function (d) { givenMap[String(d.no)] = d.given; });
+
+    const key = process.env.SILICONFLOW_API_KEY || "";
+    if (!key) return json(400, { error: "AI 批阅未配置密钥（SILICONFLOW_API_KEY），请先在后台配置后再用" });
+
+    const parts = subj.map(function (q) {
+      const pts = Number(q.score || 0);
+      return "【第" + q.no + "题｜" + String(q.type || "subjective") + "｜满分" + pts + "分】\n题目：" + String(q.stem || "").slice(0, 1200) +
+        (q.passage ? "\n材料：" + String(q.passage).slice(0, 1500) : "") +
+        "\n参考答案：" + String(q.answer || "（未提供）").slice(0, 1200) +
+        "\n学生作答：" + String(givenMap[String(q.no)] || "（未作答）").slice(0, 1500);
+    }).join("\n\n");
+
+    const sysMsg = "你是大学英语教师，负责批改翻译/写作等主观题。严格按参考答案与语言质量打分，评语具体、克制、可执行。只输出 JSON，不要任何多余文字。";
+    const userMsg = "作业：" + String(hw0.title || "") + "（" + String(hw0.kind || "homework") + "）\n主观题合计满分：" + subjTotal + "分\n\n" + parts +
+      "\n\n请给出：1) 建议人工分（0 到 " + subjTotal + " 之间，可含一位小数）；2) 40-120 字中文评语，指出亮点与主要问题；3) 逐题要点。\n" +
+      '输出格式：{"score": 数字, "comment": "评语", "points": ["第1题…", "第2题…"]}';
+
+    let aiJson = null, rawText = "";
+    try {
+      const r = await fetch("https://api.siliconflow.cn/v1/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+        body: JSON.stringify({
+          model: process.env.AI_MODEL || "THUDM/GLM-4-9B-0414",
+          messages: [{ role: "system", content: sysMsg }, { role: "user", content: userMsg }],
+          temperature: 0.2, max_tokens: 1600
+        })
+      });
+      const d0 = await r.json().catch(function () { return {}; });
+      rawText = (d0 && d0.choices && d0.choices[0] && d0.choices[0].message && d0.choices[0].message.content) || "";
+      if (!r.ok) return json(502, { error: "AI 服务返回异常", detail: (d0 && d0.message) || ("HTTP " + r.status) });
+      const m0 = rawText.match(/\{[\s\S]*\}/);
+      if (m0) { try { aiJson = JSON.parse(m0[0]); } catch (e) { aiJson = null; } }
+    } catch (e) {
+      return json(502, { error: "AI 服务不可达", detail: (e && e.message) || String(e) });
+    }
+    if (!aiJson) {
+      // 解析失败也保留原文，教师可人工判断
+      const up0 = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+        body: JSON.stringify({ ai_comment: String(rawText || "AI 未返回可解析结果").slice(0, 2000), ai_at: new Date().toISOString() })
+      });
+      return json(200, { ok: true, parsed: false, score: null, comment: String(rawText || "").slice(0, 2000),
+        subjective_total: subjTotal, message: "AI 返回内容已保存为评语，但没能解析出分数，请人工给分", saved: up0.ok });
+    }
+    let aiScore = Number(aiJson.score);
+    if (!isFinite(aiScore)) aiScore = null;
+    if (aiScore != null) aiScore = Math.max(0, Math.min(subjTotal, Math.round(aiScore * 10) / 10));
+    const comment = (String(aiJson.comment || "") + (Array.isArray(aiJson.points) && aiJson.points.length ? "\n" + aiJson.points.join("\n") : "")).slice(0, 2000);
+
+    const up = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0), {
+      method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+      body: JSON.stringify({ ai_score: aiScore, ai_comment: comment, ai_at: new Date().toISOString() })
+    });
+    if (!up.ok) return json(up.status, { error: "AI 建议保存失败" });
+    return json(200, { ok: true, parsed: true, score: aiScore, comment: comment, subjective_total: subjTotal,
+      message: "AI 建议：" + (aiScore == null ? "未给分" : (aiScore + " / " + subjTotal + " 分")) + "，教师可一键采纳或改分" });
+  }
+
   if (action2 === "grade") {
     if (!isStaff) return json(403, { error: "仅教师与校管理员可批改" });
     const sid = clean(body.submission_id, 40);

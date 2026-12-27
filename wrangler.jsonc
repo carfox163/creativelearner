@@ -24,6 +24,9 @@
 
   "observability": { "enabled": true },
 
+  // 每日 UTC 01:00（北京时间 09:00）跑一次「作业截止前 24 小时提醒」
+  "triggers": { "crons": ["0 1 * * *"] },
+
   // 普通非密变量（Secret 仍在 Workers 控制台/`wrangler secret` 管理，不写进本文件）
   "vars": {
     "AI_PROVIDER": "siliconflow",

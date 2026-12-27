@@ -627,6 +627,68 @@ export default async (req) => {
   }
 
   // ---------- 本班成绩汇总（按人聚合：练习 + 作业/考试）----------
+  // ---------- 首屏待办：未交人数 / 待批主观题 ----------
+  if (req.method === "GET" && action === "todo") {
+    const profiles = await fetchAllProfiles(actor);
+    const students = profiles.filter(function (p) { return (p.role || "student") === "student"; });
+    const clsSet = {};
+    students.forEach(function (p) { if (p.class_name) clsSet[p.class_name] = 1; });
+    const classes = Object.keys(clsSet);
+    let hws = [];
+    if (classes.length || actor.role === "owner") {
+      let q = SUPABASE_URL + "/rest/v1/homework?select=id,title,kind,class_name,status,due_at,question_count&status=eq.published&limit=200&order=created_at.desc";
+      if (classes.length) q += "&class_name=in.(" + classes.map(encodeURIComponent).join(",") + ")";
+      const r = await fetch(q, { headers: sbHeaders() });
+      const rr = r.ok ? await r.json().catch(function () { return []; }) : [];
+      hws = Array.isArray(rr) ? rr : [];
+    }
+    const hwIds = hws.map(function (x) { return x.id; });
+    let subs = [];
+    if (hwIds.length && students.length) {
+      for (let i = 0; i < hwIds.length; i += 80) {
+        const c = hwIds.slice(i, i + 80).map(encodeURIComponent).join(",");
+        const up = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=in.(" + c +
+          ")&select=homework_id,student_id,graded&limit=5000", { headers: sbHeaders() });
+        if (up.ok) {
+          const rows = await up.json().catch(function () { return []; });
+          subs = subs.concat(Array.isArray(rows) ? rows : []);
+        }
+      }
+    }
+    const stuIds = {}; students.forEach(function (p) { stuIds[p.id] = 1; });
+    const perHw = {};
+    let toGrade = 0;
+    subs.forEach(function (s) {
+      if (!stuIds[s.student_id]) return;
+      perHw[s.homework_id] = (perHw[s.homework_id] || 0) + 1;
+      if (s.graded === false) toGrade += 1;
+    });
+    let unsubmitted = 0;
+    const items = [];
+    hws.forEach(function (h) {
+      const clsCount = students.filter(function (p) { return (p.class_name || "") === (h.class_name || ""); }).length;
+      if (!clsCount) return;
+      const done = perHw[h.id] || 0;
+      const miss = Math.max(0, clsCount - done);
+      unsubmitted += miss;
+      items.push({ id: h.id, title: h.title, kind: h.kind, class_name: h.class_name, due_at: h.due_at,
+        total: clsCount, done: done, missing: miss });
+    });
+    items.sort(function (a, b) { return (b.missing - a.missing) || String(a.due_at || "").localeCompare(String(b.due_at || "")); });
+    // 未读私信条数（首屏待办里显示，省一次点击）
+    let unread = 0;
+    try {
+      const urg = await fetch(SUPABASE_URL + "/rest/v1/messages_dm?to_id=eq." + encodeURIComponent(actor.id) +
+        "&read_at=is.null&select=id", { headers: sbHeaders({ Prefer: "count=exact" }) });
+      const cr = urg.headers.get("content-range") || "";
+      const m0 = cr.match(/\/(\d+)/);
+      if (m0) unread = Number(m0[1]) || 0;
+      else { const rows0 = urg.ok ? await urg.json().catch(function () { return []; }) : []; unread = Array.isArray(rows0) ? rows0.length : 0; }
+    } catch (e) { unread = 0; }
+    return json(200, { students: students.length, classes: classes.length, homework: hws.length,
+      unsubmitted: unsubmitted, toGrade: toGrade, unread: unread, items: items.slice(0, 6) });
+  }
+
   if (req.method === "GET" && action === "scores") {
     const profiles = await fetchAllProfiles(actor);
     const recordMap = await fetchRecordMap();

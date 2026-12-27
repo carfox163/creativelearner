@@ -127,7 +127,7 @@
         </table>
       </div>
       <p class="msg" id="msg"></p>
-      <p class="tip">说明：自主学习均分＝平台练习记录平均分；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均，缺项自动按已有项平均）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
+      <p class="tip">说明：自主学习均分＝平台练习记录平均分；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均；<strong>缺交记 0 分</strong>；某项全班都还没有记录时不参与）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
     </div>
   </div>
 </div>
@@ -173,15 +173,28 @@
     if(w && (Number(w.practice)+Number(w.homework)+Number(w.exam))>0) return w;
     return { practice:1, homework:1, exam:1 };
   }
+  // 缺交记 0 分：某项全班已有记录 → 本人没做按 0 分计入；
+  // 某项全班都还没有任何记录（如本学期还没布置过考试）→ 该维度不参与，避免整班被无端扣分
+  var dimOn={practice:false,homework:false,exam:false};
+  function computeDimOn(list){
+    var p=false,h=false,e=false;
+    (list||[]).forEach(function(r){
+      if(r.avg_score!=null) p=true;
+      if(r.homework_avg!=null||Number(r.homework_count||0)>0) h=true;
+      if(r.exam_avg!=null||Number(r.exam_count||0)>0) e=true;
+    });
+    dimOn={practice:p,homework:h,exam:e};
+  }
   function composite(r){
     var w = weightOf(r.class_name||"");
     var parts=[], ws=[];
-    if(r.avg_score!=null){ parts.push(Number(r.avg_score)); ws.push(Number(w.practice)); }
-    if(r.homework_avg!=null){ parts.push(Number(r.homework_avg)); ws.push(Number(w.homework)); }
-    if(r.exam_avg!=null){ parts.push(Number(r.exam_avg)); ws.push(Number(w.exam)); }
-    if(!parts.length) return null;
+    function add(v,wt,on){ if(!on) return; parts.push(v==null?0:Number(v)); ws.push(Number(wt)); }
+    add(r.avg_score, w.practice, dimOn.practice);
+    add(r.homework_avg, w.homework, dimOn.homework);
+    add(r.exam_avg, w.exam, dimOn.exam);
+    if(!ws.length) return null;
     var sw=0, sv=0;
-    for(var i=0;i<parts.length;i++){ sw+=ws[i]; sv+=parts[i]*ws[i]; }
+    for(var i=0;i<ws.length;i++){ sw+=ws[i]; sv+=parts[i]*ws[i]; }
     if(!sw) return null;
     return Math.round(sv/sw*10)/10;
   }
@@ -262,6 +275,7 @@
       if(!q) return true;
       return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
     });
+    computeDimOn(rows);
     renderStats(rows);
     if(!rows.length){ body.innerHTML='<tr><td colspan="17" class="empty">暂无学生数据。</td></tr>'; return; }
     body.innerHTML="";
