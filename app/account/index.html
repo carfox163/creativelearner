@@ -38,13 +38,22 @@
   .hint{font-size:12px;color:var(--sub)}
   @media(max-width:640px){.wrap{padding:14px 12px 46px}.grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <a href="../../index.html">← 返回主页</a>
+  <nav class="clu-nav">
+    <a class="is-home" href="../../index.html">← 返回主页</a>
+    <a href="../student/">学习台</a>
+    <a href="../homework/">作业与考试</a>
+    <a href="../class-board/">班级空间</a>
+    <a href="../messages/">站内私信</a>
+    <a href="./">我的账号</a>
+  </nav>
+  <div class="clu-top">
     <h1>我的账号</h1>
     <span class="badge" id="roleBadge">—</span>
+    <div id="cl-account-slot"></div>
   </div>
 
   <div class="card" id="needLogin" style="display:none">
@@ -59,8 +68,8 @@
       <p class="tip">账号（登录名）、实名姓名、班级由老师或管理员维护；昵称、手机、邮箱、QQ、学号可自行修改。</p>
       <div class="row"><b>账号</b><span id="vNo">—</span></div>
       <div class="row"><b>实名</b><span id="vReal">—</span></div>
-      <div class="row"><b>班级</b><span id="vClass">—</span></div>
-      <div class="row"><b>学号</b><span id="vCode">—</span></div>
+      <div class="row" id="rowClass"><b>班级</b><span id="vClass">—</span></div>
+      <div class="row" id="rowCode"><b>学号</b><span id="vCode">—</span></div>
     </div>
 
     <div class="card" id="joinCard" style="display:none">
@@ -79,7 +88,7 @@
           <label for="fNick">昵称</label>
           <input id="fNick" type="text" maxlength="20" placeholder="怎么称呼你">
         </div>
-        <div>
+        <div id="fieldCode">
           <label for="fCode">学号</label>
           <input id="fCode" type="text" maxlength="30" placeholder="如 20260151242">
         </div>
@@ -98,7 +107,7 @@
       </div>
       <div class="msg" id="saveMsg"></div>
       <button class="btn btn-primary" type="button" id="saveBtn">保存资料</button>
-      <span class="hint">学号全站唯一，加入班级后必须填写。</span>
+      <span class="hint" id="codeHint">学号全站唯一，加入班级后必须填写。</span>
     </div>
 
     <div class="card">
@@ -114,6 +123,7 @@
     </div>
 
     <div class="card">
+      <a class="btn btn-ghost" id="quickHome" href="../student/">我的学习台</a>
       <a class="btn btn-ghost" href="../class-board/">班级空间</a>
       <a class="btn btn-ghost" href="../homework/">我的作业与考试</a>
       <a class="btn btn-ghost" href="../messages/">站内私信</a>
@@ -122,6 +132,7 @@
   </div>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
@@ -154,6 +165,13 @@
     $("fQq").value=me.qq||"";
     var isStudent=(me.role==="student");
     $("joinCard").style.display=(isStudent && !me.class_name)?"block":"none";
+    // 教师与站主人没有学号与班级归属：隐藏相关字段，避免语义错位
+    $("rowClass").style.display = isStudent ? "flex" : "none";
+    $("rowCode").style.display  = isStudent ? "flex" : "none";
+    $("fieldCode").style.display = isStudent ? "block" : "none";
+    $("codeHint").textContent = isStudent ? "学号全站唯一，加入班级后必须填写。" : "";
+    if(isStudent){ $("quickHome").href="../student/"; $("quickHome").textContent="我的学习台"; }
+    else { $("quickHome").href="../admin/"; $("quickHome").textContent="管理控制台"; }
   }
 
   async function boot(){

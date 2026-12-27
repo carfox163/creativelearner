@@ -39,12 +39,20 @@
   .msg{margin-top:10px;font-size:13px} .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
   .timer{font-weight:800;color:var(--brand-d)}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
+  <nav class="clu-nav">
+    <a class="is-home" href="../student/">← 学习台</a>
+    <a href="./">作业与考试</a>
+    <a href="../class-board/">班级空间</a>
+    <a href="../messages/">站内私信</a>
+    <a href="../account/">我的账号</a>
+  </nav>
+  <div class="clu-top">
     <h1>我的作业与考试</h1>
-    <div style="display:flex;gap:12px"><a href="../class-board/">班级空间</a><a href="../">← 返回平台</a></div>
+    <div id="cl-account-slot"></div>
   </div>
 
   <div id="gate" class="card hidden"><p class="tip">请先登录学生账号。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
@@ -79,6 +87,7 @@
   </div>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
@@ -98,10 +107,25 @@
     var res=await api("list");
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){ document.getElementById("listBox").innerHTML='<p class="msg err">'+(d.error||"加载失败")+'</p>'; return; }
-    if(d.role!=="student"){ document.getElementById("listBox").innerHTML='<p class="tip">当前是教师/管理员账号。请到 <a href="../admin/homework/">作业与考试管理</a>。</p>'; return; }
-    if(!d.my_class){ document.getElementById("listBox").innerHTML='<p class="tip">你的账号还没有加入班级。请联系老师把账号加入班级后再看作业。</p>'; return; }
+    if(d.role!=="student"){
+      document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">这是学生作答页</div>'+
+        '<div class="clu-empty-d">当前登录的是教师或站主人账号，请到管理端组卷、发布与批改。</div>'+
+        '<div class="clu-empty-a"><a class="btn btn-primary" href="../admin/homework/">作业与考试管理</a>'+
+        '<a class="btn btn-ghost" href="../admin/">管理控制台</a></div></div>';
+      return;
+    }
+    if(!d.my_class){
+      document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">还没有加入班级</div>'+
+        '<div class="clu-empty-d">用老师发的 8 位邀请码入班后，就能看到本班发布的作业与考试。</div>'+
+        '<div class="clu-empty-a"><a class="btn btn-primary" href="../account/">用邀请码入班</a>'+
+        '<a class="btn btn-ghost" href="../messages/">找老师要邀请码</a></div></div>';
+      return;
+    }
     var items=d.items||[],subs=d.submissions||{};
-    if(!items.length){ document.getElementById("listBox").innerHTML='<p class="tip">'+esc(d.my_class)+' 暂时没有发布的作业或考试。</p>'; return; }
+    if(!items.length){ document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">暂无作业</div>'+
+      '<div class="clu-empty-d">'+esc(d.my_class)+' 暂时没有发布的作业或考试，老师发布后会自动出现。</div>'+
+      '<div class="clu-empty-a"><a class="btn btn-primary" href="../AALTS-QB/">去听力题库</a>'+
+      '<a class="btn btn-ghost" href="../AARTS-QB/">去阅读题库</a></div></div>'; return; }
     var box=document.getElementById("listBox");box.innerHTML="";
     items.forEach(function(x){
       var sub=subs[x.id];

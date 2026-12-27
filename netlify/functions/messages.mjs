@@ -105,6 +105,7 @@ export default async (req) => {
         "&select=id,student_no,real_name,nickname,role,scope_classes,class_name&limit=200", { headers: sbHeaders() });
       const staff = tu.ok ? await tu.json().catch(function () { return []; }) : [];
       (Array.isArray(staff) ? staff : []).forEach(function (p) {
+        if (p.id === actor.id) return;   // 不给本人出现在收件人里
         if (p.role === "owner") { out.push({ id: p.id, name: (p.nickname || p.real_name || p.student_no) + "（站主人）", role: "owner" }); return; }
         const sc = normScope(p.scope_classes);
         if (sc.indexOf("*") >= 0 || (sc.length && sc.indexOf(actor.class_name) >= 0)) {
@@ -120,11 +121,13 @@ export default async (req) => {
         { headers: sbHeaders() });
       const st = su.ok ? await su.json().catch(function () { return []; }) : [];
       (Array.isArray(st) ? st : []).forEach(function (p) {
+        if (p.id === actor.id) return;
         out.push({ id: p.id, name: (p.real_name || p.nickname || p.student_no) + "（" + (p.class_name || "未分班") + "）", role: "student" });
       });
       const ou = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.owner&select=id,student_no,real_name,nickname&limit=20", { headers: sbHeaders() });
       const owners = ou.ok ? await ou.json().catch(function () { return []; }) : [];
       (Array.isArray(owners) ? owners : []).forEach(function (p) {
+        if (p.id === actor.id) return;
         out.push({ id: p.id, name: (p.nickname || p.real_name || p.student_no) + "（站主人）", role: "owner" });
       });
     }

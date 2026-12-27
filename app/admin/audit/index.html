@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<meta name="robots" content="noindex,nofollow">
+<title>操作审计 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;
+    --good:#2e9e6b;--bad:#c0392b;--shadow:0 2px 12px rgba(20,60,70,.10);--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  h2{font-size:15.5px;font-weight:900;color:var(--brand-d);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:920px}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--sub);font-size:12px;font-weight:700;white-space:nowrap}
+  td{white-space:normal;word-break:break-word}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--sub)}
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:#e6f1f3;color:var(--brand-d)}
+  .badge.owner{background:#e6f1f3;color:#155866}
+  .badge.teacher{background:#fdf3e0;color:#8a5a00}
+  .badge.student{background:#eef3f5;color:#5b707c}
+  .gate{max-width:460px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px;text-align:center}
+  .gate h2{font-size:17px;margin-bottom:8px}
+  .gate p{font-size:13px;color:var(--sub);margin-bottom:14px}
+  .hidden{display:none!important}
+  .foot-tip{margin-top:10px;font-size:12.5px;color:var(--sub);line-height:1.7}
+</style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
+</head>
+<body>
+<div class="wrap">
+  <div id="gate" class="gate hidden">
+    <h2>需要登录</h2>
+    <p id="gateMsg">操作审计仅站主人（一级管理员）可查看。</p>
+    <a class="btn btn-primary" href="../../00-账号登录/?next=/app/admin/audit/">去账号登录</a>
+  </div>
+
+  <div id="main" class="hidden">
+    <nav class="clu-nav">
+      <a class="is-home" href="../">← 管理控制台</a>
+      <a href="../users.html">用户与账号</a>
+      <a href="../scores/">成绩汇总</a>
+      <a href="../homework/">作业与考试</a>
+      <a href="../messages/">站内私信</a>
+      <a href="./" >操作审计</a>
+    </nav>
+
+    <div class="clu-top">
+      <h1>🧾 操作审计日志</h1>
+      <span class="clu-who" id="whoLine"></span>
+    </div>
+    <div class="clu-sub">记录建号、改班、重置密码、停用、删除、通知发布等后台动作，保留操作人、对象与时间，便于回溯。</div>
+
+    <div class="card">
+      <div class="clu-group">
+        <select id="limitSel" style="max-width:150px">
+          <option value="100">最近 100 条</option>
+          <option value="200" selected>最近 200 条</option>
+          <option value="500">最近 500 条</option>
+        </select>
+        <input id="kw" type="text" placeholder="按操作人 / 对象 / 动作筛选" style="max-width:240px">
+        <button class="btn btn-primary" type="button" id="reloadBtn">刷新</button>
+      </div>
+      <div id="msg" class="foot-tip"></div>
+      <div class="table-scroll" style="margin-top:8px">
+        <table>
+          <thead><tr><th>时间</th><th>操作人</th><th>角色</th><th>动作</th><th>对象</th><th>详情</th><th>IP</th></tr></thead>
+          <tbody id="body"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="foot-tip">目前保留全部历史记录；如需按时间归档或清理，请告知，我再加筛选与导出。</p>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/cl-ui.js"></script>
+<script src="/assets/cl-auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var token = "", logs = [];
+
+  var ACTION_LABEL = {
+    "account.create": "创建账号", "account.import": "批量导入", "account.update": "修改账号",
+    "account.reset-password": "重置密码", "account.ban": "停用账号", "account.unban": "启用账号",
+    "account.delete": "删除账号", "class.create": "创建班级", "class.update": "修改班级",
+    "class.rename": "整班改名", "class.code": "更换邀请码", "class.disable": "停用班级",
+    "class.join": "学生入班", "post.create": "发布通知/讨论", "post.delete": "删除通知/讨论",
+    "teacher.scope": "调整管辖班级", "me.update": "自助改资料"
+  };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function fmt(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso); if (isNaN(d.getTime())) return iso;
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function detailText(d) {
+    if (!d) return "—";
+    if (typeof d === "string") return d;
+    try {
+      var parts = [];
+      Object.keys(d).forEach(function (k) {
+        if (d[k] == null || d[k] === "") return;
+        var v = (typeof d[k] === "object") ? JSON.stringify(d[k]) : String(d[k]);
+        parts.push(k + "：" + v);
+      });
+      return parts.join("；") || "—";
+    } catch (e) { return "—"; }
+  }
+  function gate(m) { $("main").classList.add("hidden"); $("gate").classList.remove("hidden"); if (m) $("gateMsg").textContent = m; }
+
+  async function fresh() { try { token = (await CLAuth.getAccessToken()) || ""; } catch (e) { token = ""; } return token; }
+
+  function render() {
+    var kw = ($("kw").value || "").trim().toLowerCase();
+    var rows = logs.filter(function (l) {
+      if (!kw) return true;
+      var hay = [l.actor_account, l.target_account, l.action, ACTION_LABEL[l.action] || "", detailText(l.detail)].join(" ").toLowerCase();
+      return hay.indexOf(kw) >= 0;
+    });
+    var body = $("body");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="7" class="empty">没有匹配的审计记录。</td></tr>';
+      $("msg").textContent = "当前共 " + logs.length + " 条记录，筛选后 0 条。";
+      if (window.CLUI) CLUI.refresh();
+      return;
+    }
+    body.innerHTML = rows.map(function (l) {
+      var role = l.actor_role || "student";
+      return "<tr>" +
+        "<td class='sub'>" + esc(fmt(l.created_at)) + "</td>" +
+        "<td>" + esc(l.actor_account || "—") + "</td>" +
+        "<td><span class='badge " + esc(role) + "'>" + esc(role === "owner" ? "站主人" : role === "teacher" ? "教师" : "学生") + "</span></td>" +
+        "<td>" + esc(ACTION_LABEL[l.action] || l.action || "—") + "</td>" +
+        "<td>" + esc(l.target_account || l.target_type || "—") + "</td>" +
+        "<td class='mono'>" + esc(detailText(l.detail)) + "</td>" +
+        "<td class='mono'>" + esc(l.ip || "—") + "</td>" +
+        "</tr>";
+    }).join("");
+    $("msg").textContent = "当前共 " + logs.length + " 条记录，筛选后 " + rows.length + " 条。";
+    if (window.CLUI) CLUI.refresh();
+  }
+
+  async function load() {
+    await fresh();
+    if (!token) { gate("尚未登录。"); return; }
+    var res = await fetch("/api/users-admin?action=audit&limit=" + encodeURIComponent($("limitSel").value),
+      { headers: { Authorization: "Bearer " + token } });
+    var d = await res.json().catch(function () { return {}; });
+    if (!res.ok) { gate(d.error || "读取审计日志失败（仅站主人可查看）"); return; }
+    logs = d.logs || [];
+    $("main").classList.remove("hidden");
+    render();
+    if (window.CLUI) CLUI.navCurrent();
+  }
+
+  (async function boot() {
+    var w = 0; while (!window.CLAuth && w < 4000) { await new Promise(function (r) { setTimeout(r, 100); }); w += 100; }
+    if (!window.CLAuth) { gate("登录组件未加载，请刷新重试。"); return; }
+    await load();
+    $("reloadBtn").addEventListener("click", load);
+    $("limitSel").addEventListener("change", load);
+    $("kw").addEventListener("input", render);
+  })();
+})();
+</script>
+</body>
+</html>

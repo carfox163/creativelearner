@@ -1,0 +1,118 @@
+/* CreativeLearner 统一 UI 层 v1（2026-12-27）
+   目标：统一头部 / 导航 / 按钮 / 表格移动端卡片化 / 空态。
+   只在页面 <style> 之后引入，用于覆盖各页历史样式，不依赖各页原有 class 名。 */
+
+:root{
+  --cl-brand:#1f7a8c; --cl-brand-d:#155866; --cl-ink:#1d2b34; --cl-sub:#5b707c;
+  --cl-line:#e3ecef; --cl-bg:#f4f7f9; --cl-good:#2e9e6b; --cl-bad:#c0392b; --cl-warn:#e8a33d;
+  --cl-radius:14px; --cl-shadow:0 2px 12px rgba(20,60,70,.10);
+}
+
+/* ---------- 基础：可读性与触控 ---------- */
+html{-webkit-text-size-adjust:100%}
+body{font-size:14px}
+h1,.clu-title{font-size:21px;line-height:1.3;font-weight:900;color:var(--cl-brand-d);letter-spacing:.3px}
+@media(max-width:720px){
+  body{font-size:14.5px}
+  h1,.clu-title{font-size:19px}
+  p,li,td,th,label{font-size:14px}
+  .foot-tip,.tip,.sub,.hint{font-size:12.5px}
+}
+
+/* ---------- 头部 ---------- */
+.clu-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.clu-top .clu-who{margin-left:auto;font-size:12.5px;color:var(--cl-sub)}
+.clu-sub{font-size:13px;color:var(--cl-sub);margin:0 0 12px;line-height:1.6}
+
+/* ---------- 导航：chips + 当前页高亮；手机横滑 ---------- */
+nav.clu-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+nav.clu-nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border-radius:999px;
+  background:#fff;border:1px solid var(--cl-line);color:var(--cl-brand);font-size:13px;font-weight:700;
+  text-decoration:none;white-space:nowrap}
+nav.clu-nav a.is-home{background:#eef3f5;border-color:#eef3f5;color:var(--cl-ink)}
+nav.clu-nav a[aria-current="page"]{background:var(--cl-brand);border-color:var(--cl-brand);color:#fff}
+@media(max-width:720px){
+  nav.clu-nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.clu-nav::-webkit-scrollbar{display:none}
+  nav.clu-nav a{min-height:38px;font-size:13.5px}
+}
+
+/* ---------- 按钮 ---------- */
+button.btn,a.btn,.clu-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;padding:8px 14px;border-radius:10px;border:none;font-size:13.5px;font-weight:700;
+  cursor:pointer;text-decoration:none;line-height:1.2}
+@media(max-width:720px){
+  button.btn,a.btn,.clu-btn{min-height:44px;font-size:14.5px;padding:10px 15px}
+  td.ops .row-ops,td.clu-acts .row-ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  td.ops .row-ops .btn,td.clu-acts .row-ops .btn{width:100%}
+}
+.btn-primary{background:var(--cl-brand);color:#fff}
+.btn-ghost{background:#eef3f5;color:var(--cl-ink)}
+.btn-good{background:var(--cl-good);color:#fff}
+.btn-warn{background:var(--cl-warn);color:#fff}
+.btn-bad{background:var(--cl-bad);color:#fff}
+.clu-btn-danger{background:var(--cl-bad);color:#fff}
+
+/* ---------- 工具条分组 ---------- */
+.clu-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.clu-group-label{font-size:12px;font-weight:800;color:var(--cl-sub);letter-spacing:.4px;flex:0 0 100%}
+@media(min-width:721px){ .clu-group-label{flex:0 0 auto;min-width:56px} }
+.clu-group + .clu-group{margin-top:2px}
+
+/* ---------- 表格：手机卡片化（含"更多操作"折叠） ---------- */
+@media(max-width:720px){
+  .table-scroll,.table-wrap{overflow:visible!important}
+  table:not(.clu-plain){min-width:0!important;width:100%;border-collapse:separate;border-spacing:0}
+  table:not(.clu-plain) thead{display:none}
+  table:not(.clu-plain) tbody,table:not(.clu-plain) tr,table:not(.clu-plain) td{display:block;width:auto}
+  table:not(.clu-plain) tr{border:1px solid var(--cl-line);border-radius:12px;margin:0 0 10px;padding:8px 11px;background:#fff}
+  table:not(.clu-plain) tr.empty-row{border:none;padding:0;background:transparent}
+  table:not(.clu-plain) td{border:none;padding:5px 0;white-space:normal;display:flex;gap:10px;align-items:flex-start;text-align:left}
+  table:not(.clu-plain) td::before{content:attr(data-label);flex:0 0 76px;color:var(--cl-sub);
+    font-size:12.5px;font-weight:800;line-height:1.5;padding-top:1px}
+  table:not(.clu-plain) td[data-label=""]::before,table:not(.clu-plain) td.empty::before{display:none}
+  /* 勾选列：手机端与"操作"同排紧凑显示 */
+  table:not(.clu-plain) td.ops[data-label=""]{display:none}
+  table:not(.clu-plain) td.empty{display:block;text-align:center}
+  table:not(.clu-plain) td.ops,table:not(.clu-plain) td.clu-acts{flex-direction:column;gap:8px;padding-top:8px;margin-top:4px;border-top:1px dashed var(--cl-line)}
+  table:not(.clu-plain) td.ops::before,table:not(.clu-plain) td.clu-acts::before{flex:none;padding:0}
+  table:not(.clu-plain) td.ops .row-ops{width:100%}
+}
+
+/* ---------- 操作列折叠：全端一致，只露首个主操作 + "更多操作"，危险动作常显 ---------- */
+td.ops,td.clu-acts{white-space:nowrap;min-width:236px}
+td.ops .btn,td.clu-acts .btn{padding:6px 10px;font-size:12.5px;min-height:32px;white-space:nowrap}
+@media(max-width:720px){ td.ops,td.clu-acts{min-width:0;white-space:normal}
+  td.ops .btn,td.clu-acts .btn{padding:10px 15px;font-size:14.5px;min-height:44px} }
+td.clu-acts .clu-act.clu-act-secondary{display:none}
+tr.clu-acts-open td.clu-acts .clu-act.clu-act-secondary{display:inline-flex}
+.clu-more{display:none}
+td.clu-acts .clu-more{display:inline-flex;align-items:center;gap:4px}
+td.clu-acts .clu-more::after{content:"⌄";font-weight:900;line-height:1}
+tr.clu-acts-open td.clu-acts .clu-more::after{content:"⌃"}
+td.ops .row-ops,td.clu-acts .row-ops{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+/* ---------- 空态 ---------- */
+.clu-empty{text-align:center;padding:26px 14px;color:var(--cl-sub)}
+.clu-empty .clu-empty-t{font-size:15px;font-weight:900;color:var(--cl-brand-d);margin-bottom:6px}
+.clu-empty .clu-empty-d{font-size:13px;line-height:1.7;margin-bottom:14px}
+.clu-empty .clu-empty-a{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- 徽标 / 卡片 ---------- */
+.clu-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;background:#e6f1f3;color:var(--cl-brand-d)}
+.clu-badge.ok{background:#e7f4ee;color:var(--cl-good)}
+.clu-badge.warn{background:#fdf3e0;color:#8a5a00}
+.clu-badge.bad{background:#fbeae8;color:var(--cl-bad)}
+
+/* ---------- 提示条 ---------- */
+.clu-note{font-size:12.5px;line-height:1.7;color:var(--cl-sub);background:#f7fbfc;border:1px solid var(--cl-line);
+  border-left:4px solid var(--cl-brand);border-radius:10px;padding:9px 12px;margin:0 0 12px}
+
+/* ---------- 账号条挂载点 ---------- */
+.clu-acc-slot{margin-left:auto;display:flex;align-items:center}
+.clu-top{flex-wrap:wrap;row-gap:6px}
+@media(max-width:720px){
+  .clu-top{align-items:center}
+  .clu-acc-slot{margin-left:auto}
+}

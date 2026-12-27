@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<meta name="robots" content="noindex,nofollow">
+<title>我的学习台 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;
+    --good:#2e9e6b;--bad:#c0392b;--warn:#e8a33d;--shadow:0 2px 12px rgba(20,60,70,.10);--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  h2{font-size:15.5px;font-weight:900;color:var(--brand-d);margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-bottom:18px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 15px}
+  .stat b{display:block;font-size:23px;font-weight:900;color:var(--brand-d);line-height:1.25}
+  .stat span{font-size:12.5px;color:var(--sub)}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .item .t{font-size:14.5px;font-weight:800;color:var(--ink)}
+  .item .m{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.6}
+  .tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;background:#e6f1f3;color:var(--brand-d)}
+  .tag.done{background:#e7f4ee;color:var(--good)}
+  .tag.todo{background:#fdf3e0;color:#8a5a00}
+  .tag.bad{background:#fbeae8;color:var(--bad)}
+  .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .quick a{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;background:#fbfdfe}
+  .quick a b{font-size:14px;color:var(--brand-d);font-weight:900}
+  .quick a span{font-size:12px;color:var(--sub)}
+  .gate{max-width:460px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px;text-align:center}
+  .gate h2{justify-content:center;font-size:17px}
+  .gate p{font-size:13px;color:var(--sub);margin-bottom:14px}
+  .hidden{display:none!important}
+  .foot-tip{margin-top:10px;font-size:12.5px;color:var(--sub);line-height:1.7}
+</style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
+</head>
+<body>
+<div class="wrap">
+  <div id="gate" class="gate hidden">
+    <h2>需要登录</h2>
+    <p id="gateMsg">登录后即可看到你的待完成作业、成绩与班级通知。</p>
+    <a class="btn btn-primary" href="../00-账号登录/?next=/app/student/">去账号登录</a>
+    <p style="margin-top:12px;font-size:12.5px">还没有账号？<a href="../00-账号登录/?tab=reg">注册一个</a>（学生可自主注册）</p>
+  </div>
+
+  <div id="main" class="hidden">
+    <nav class="clu-nav">
+      <a class="is-home" href="./">学习台</a>
+      <a href="../homework/">作业与考试</a>
+      <a href="../class-board/">班级空间</a>
+      <a href="../messages/">站内私信</a>
+      <a href="../account/">我的账号</a>
+    </nav>
+
+    <div class="clu-top">
+      <h1 id="hello">我的学习台</h1>
+    </div>
+    <div class="clu-sub" id="subLine">CreativeLearner · 待完成作业、班级通知与成绩一目了然</div>
+
+    <div class="stats">
+      <div class="stat"><b id="kTodo">—</b><span>待完成作业/考试</span></div>
+      <div class="stat"><b id="kDone">—</b><span>已完成</span></div>
+      <div class="stat"><b id="kAvg">—</b><span>已判分平均分</span></div>
+      <div class="stat"><b id="kDm">—</b><span>未读私信</span></div>
+    </div>
+
+    <div class="card">
+      <h2>📌 待完成与最近发布 <a class="btn btn-ghost" href="../homework/" style="margin-left:auto">全部作业 →</a></h2>
+      <div class="list" id="todoList"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card">
+      <h2>📢 班级公告 <a class="btn btn-ghost" href="../class-board/" style="margin-left:auto">进入班级空间 →</a></h2>
+      <div class="list" id="noticeList"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 开始练习</h2>
+      <div class="quick">
+        <a href="../AALTS-QB/"><b>听力题库</b><span>AALTS-QB · 分套练习</span></a>
+        <a href="../AARTS-QB/"><b>阅读题库</b><span>AARTS-QB · 分套练习</span></a>
+        <a href="../AALTS/"><b>听力训练</b><span>AALTS 听力精练</span></a>
+        <a href="../AARTS/"><b>阅读训练</b><span>AARTS 阅读精读</span></a>
+        <a href="../messages/"><b>站内私信</b><span>联系老师或管理员</span></a>
+        <a href="../account/"><b>我的账号</b><span>资料 / 改密 / 入班</span></a>
+      </div>
+      <p class="foot-tip">练习记录会自动同步到云端；换设备登录同一账号即可取回。</p>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/cl-ui.js"></script>
+<script src="/assets/cl-auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var token = "", me = null;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+  function fmt(iso) {
+    if (!iso) return "";
+    var d = new Date(iso); if (isNaN(d.getTime())) return iso;
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function api(path, query) {
+    var h = { "Content-Type": "application/json" };
+    if (token) h.Authorization = "Bearer " + token;
+    return fetch(path + (query ? ("?" + query) : ""), { headers: h });
+  }
+  function gate(m) { $("main").classList.add("hidden"); $("gate").classList.remove("hidden"); if (m) $("gateMsg").textContent = m; }
+
+  async function boot() {
+    var w = 0; while (!window.CLAuth && w < 4000) { await new Promise(function (r) { setTimeout(r, 100); }); w += 100; }
+    if (!window.CLAuth) { gate("登录组件未加载，请刷新重试。"); return; }
+    var sess = await CLAuth.getSession();
+    if (!sess) { gate("登录后即可看到你的待完成作业、成绩与班级通知。"); return; }
+    me = await CLAuth.getProfile(true);
+    if (!me) { gate("读取账号信息失败，请重新登录。"); return; }
+    if (me.banned) { await CLAuth.signOut(); gate("该账号已被停用，请联系管理员。"); return; }
+    // 教师 / 站主人不属于学习台：直接送去管理控制台
+    if (me.role === "owner" || me.role === "teacher") { location.replace("/app/admin/"); return; }
+
+    $("main").classList.remove("hidden");
+    token = (await CLAuth.getAccessToken()) || "";
+    var name = me.nickname || me.real_name || me.student_no || "同学";
+    $("hello").textContent = "你好，" + name;
+    $("subLine").textContent = (me.class_name ? "班级：" + me.class_name + " · " : "尚未加入班级（可到「我的账号」用邀请码入班） · ")
+      + "账号：" + (me.student_no || "—");
+
+    loadHomework();
+    loadNotices();
+    api("/api/messages?action=unread").then(function (r) { return r.json(); }).then(function (x) {
+      $("kDm").textContent = (x && typeof x.unread === "number") ? x.unread : "0";
+    }).catch(function () { $("kDm").textContent = "0"; });
+  }
+
+  async function loadHomework() {
+    var res = await api("/api/homework", "action=list");
+    var d = await res.json().catch(function () { return {}; });
+    var items = (d && d.items) || [];
+    var subs = (d && d.submissions) || {};
+    var todo = 0, done = 0, sum = 0, cnt = 0;
+    var rows = items.map(function (it) {
+      var sub = subs[it.id] || null;
+      var finished = !!(sub && sub.submitted_at);
+      if (finished) { done++; if (sub.graded && sub.score != null) { sum += Number(sub.score); cnt++; } }
+      else if (it.status === "published") todo++;
+      var due = it.due_at ? fmt(it.due_at) : "";
+      var tag = finished ? '<span class="tag done">已提交' + (sub.graded ? " · " + sub.score + " 分" : " · 待判分") + "</span>"
+        : '<span class="tag todo">待完成</span>';
+      return '<div class="item"><div><div class="t">' + esc(it.title || "未命名作业") + "</div>" +
+        '<div class="m">' + esc(it.kind === "exam" ? "考试" : "作业") +
+        (it.question_count ? " · " + esc(it.question_count) + " 题" : "") +
+        (it.total_score ? " · 满分 " + esc(it.total_score) : "") +
+        (due ? " · 截止 " + esc(due) : "") + tag + "</div></div>" +
+        '<a class="btn ' + (finished ? "btn-ghost" : "btn-primary") + '" href="../homework/">' + (finished ? "查看" : "去作答") + "</a></div>";
+    });
+    $("kTodo").textContent = todo;
+    $("kDone").textContent = done;
+    $("kAvg").textContent = cnt ? (Math.round(sum / cnt * 10) / 10) : "—";
+    var box = $("todoList");
+    if (!rows.length) {
+      box.innerHTML = '<div class="clu-empty"><div class="clu-empty-t">还没有作业或考试</div>' +
+        '<div class="clu-empty-d">老师发布后会自动出现在这里；现在可以先去做题库练习。</div>' +
+        '<div class="clu-empty-a"><a class="btn btn-primary" href="../AALTS-QB/">听力题库</a>' +
+        '<a class="btn btn-ghost" href="../AARTS-QB/">阅读题库</a></div></div>';
+    } else {
+      box.innerHTML = rows.join("");
+    }
+  }
+
+  async function loadNotices() {
+    var res = await api("/api/class-public", "mine=1");
+    var d = await res.json().catch(function () { return {}; });
+    var box = $("noticeList");
+    if (!res.ok) {
+      var msg = (d && d.error) || "暂时读不到班级内容";
+      var noClass = !me.class_name;
+      box.innerHTML = '<div class="clu-empty"><div class="clu-empty-t">' + (noClass ? "你还没有加入班级" : "暂无班级公告") + "</div>" +
+        '<div class="clu-empty-d">' + (noClass ? "用老师发的 8 位邀请码入班，就能看到本班公告、作业与讨论。" : esc(msg)) + "</div>" +
+        '<div class="clu-empty-a">' + (noClass
+          ? '<a class="btn btn-primary" href="../account/">用邀请码入班</a><a class="btn btn-ghost" href="../messages/">找老师要邀请码</a>'
+          : '<a class="btn btn-ghost" href="../class-board/">进入班级空间</a>') + "</div></div>";
+      return;
+    }
+    var posts = (d && d.posts) || [];
+    var top = posts.filter(function (p) { return p.kind !== "discussion"; }).slice(0, 3);
+    if (!top.length) {
+      box.innerHTML = '<div class="clu-empty"><div class="clu-empty-t">本班还没有通知</div>' +
+        '<div class="clu-empty-d">老师发布通知或公告后会显示在这里，也可以直接去班级空间发起讨论。</div>' +
+        '<div class="clu-empty-a"><a class="btn btn-primary" href="../class-board/">进入班级空间</a></div></div>';
+      return;
+    }
+    box.innerHTML = top.map(function (p) {
+      var kind = p.kind === "announcement" ? "公告" : "通知";
+      return '<div class="item"><div><div class="t">' + (p.pinned ? "📌 " : "") + esc(p.title || kind) + "</div>" +
+        '<div class="m">' + esc(fmt(p.created_at)) + " · " + esc(p.author_name || "老师") + " · " + esc(kind) +
+        "</div><div class='m'>" + esc(String(p.content || "").slice(0, 90)) + (String(p.content || "").length > 90 ? "…" : "") + "</div></div>" +
+        '<a class="btn btn-ghost" href="../class-board/">查看</a></div>';
+    }).join("");
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

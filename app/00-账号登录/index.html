@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1f7a8c">
 <meta name="robots" content="noindex,nofollow">
-<title>账号 · CreativeLearner</title>
+<title>账号登录 / 注册 · CreativeLearner</title>
 <style>
   :root{
     --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
@@ -14,51 +14,51 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
-  .wrap{max-width:460px;margin:0 auto;padding:28px 16px 60px}
-  .top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .wrap{max-width:470px;margin:0 auto;padding:24px 16px 60px}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
   .top a{color:var(--brand);text-decoration:none;font-size:14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px}
   h1{font-size:20px;font-weight:900;color:var(--brand-d)}
   .sub{font-size:13px;color:var(--sub);margin-top:6px}
-  .tabs{display:flex;gap:8px;margin:18px 0 18px;background:#eef3f5;border-radius:12px;padding:4px}
-  .tabs button{flex:1;border:none;background:none;padding:9px 6px;border-radius:10px;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}
+  .tabs{display:flex;gap:8px;margin:16px 0 14px;background:#eef3f5;border-radius:12px;padding:4px}
+  .tabs button{flex:1;border:none;background:none;padding:11px 6px;border-radius:10px;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}
   .tabs button.active{background:var(--card);color:var(--brand-d);box-shadow:var(--shadow)}
   label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
   .hint{font-size:11.5px;color:var(--sub);font-weight:400}
-  input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
-  input:focus{outline:none;border-color:var(--brand)}
+  input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,122,140,.12)}
   .err{color:var(--bad);font-size:12.5px;margin-top:10px;min-height:18px}
   .err.ok{color:var(--good)}
-  .btn{width:100%;margin-top:16px;border:none;border-radius:12px;padding:11px;font-size:15px;font-weight:800;cursor:pointer}
+  .btn{width:100%;margin-top:14px;border:none;border-radius:12px;padding:12px;font-size:15px;font-weight:800;cursor:pointer;text-align:center;display:block;text-decoration:none}
   .btn-primary{background:var(--brand);color:#fff}
   .btn-ghost{background:#eef3f5;color:var(--ink)}
-  .me{display:flex;flex-direction:column;gap:10px}
-  .me .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
-  .me .row b{color:var(--ink)}
-  .me .row span{color:var(--sub);text-align:right}
-  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--good);background:#eaf6f0;border:1px solid #cdeadb;border-radius:999px;padding:2px 10px;width:max-content}
-  .pwbox{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;background:#fbfdfe}
-  .pwbox label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 5px}
-  .pwbox input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit}
+  .me .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .me .row b{color:var(--ink);font-weight:700}
+  .me .row span{color:var(--sub);text-align:right;word-break:break-all}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--good);background:#eaf6f0;border:1px solid #cdeadb;border-radius:999px;padding:2px 10px;width:max-content}
+  .pwbox{border:1px dashed var(--line);border-radius:12px;padding:14px 15px;background:#fbfdfe;margin-top:12px}
+  .pwbox label{font-size:12.5px;margin:10px 0 5px}
   .pwbox-actions{margin-top:12px;display:flex;gap:10px}
-  .foot-tip{margin-top:18px;font-size:12px;color:var(--sub);line-height:1.7}
+  .pwbox-actions .btn{margin-top:0}
+  .foot-tip{margin-top:16px;font-size:12px;color:var(--sub);line-height:1.75}
   .pw-wrap{position:relative}
-  .pw-wrap input{padding-right:56px}
-  .pw-tog{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:#eef3f5;color:var(--brand-d);font-size:12px;font-weight:700;border-radius:8px;padding:5px 9px;cursor:pointer}
-  .row-inline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+  .pw-wrap input{padding-right:58px}
+  .pw-tog{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:#eef3f5;color:var(--brand-d);font-size:12px;font-weight:700;border-radius:8px;padding:6px 10px;cursor:pointer}
+  .row-inline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
   .row-inline a{color:var(--brand);text-decoration:none;font-weight:700}
-  .notice{margin-top:14px;padding:10px 12px;border-radius:12px;background:#eef6f8;border:1px solid #d5e7ec;font-size:12.5px;color:var(--brand-d);line-height:1.6;display:none}
+  .notice{margin-top:12px;padding:10px 12px;border-radius:12px;background:#eef6f8;border:1px solid #d5e7ec;font-size:12.5px;color:var(--brand-d);line-height:1.6;display:none}
   .notice.show{display:block}
-  /* 密码框改用 text + 字符遮罩：type=password 会屏蔽输入法，无法输入中文，这里放开中英文输入 */
+  /* 密码框用 text + 字符遮罩：type=password 会屏蔽输入法，这里放开中英文输入 */
   .pw-mask{-webkit-text-security:disc;text-security:disc}
-  /* 暗码入口：与正文同色、无下划线、鼠标不变成手型，视觉上不突出 */
-  a.stealth{color:inherit;text-decoration:none;font-weight:inherit;cursor:text}
-  a.stealth:focus{outline:none}
+  .field-err input{border-color:var(--bad)}
+  .field-err-tip{color:var(--bad);font-size:11.5px;margin-top:3px}
+  .grp{font-size:12px;font-weight:800;color:var(--brand-d);margin:16px 0 2px;padding-left:8px;border-left:3px solid var(--brand)}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a href="../../index.html">← 返回主页</a></div>
+  <div class="top"><a href="../../index.html">← 返回主页</a><span id="cl-account-slot" style="margin-left:auto"></span></div>
 
   <div class="card" id="authCard">
     <h1>账号登录 / 注册</h1>
@@ -74,16 +74,16 @@
     <form id="loginForm" novalidate>
       <label for="loginNo">账号</label>
       <input id="loginNo" type="text" autocomplete="username" placeholder="学号 / 工号 / 手机号 / 邮箱" spellcheck="false">
-      <label for="loginPwd">密码</label>
+      <label for="loginPwd">密码 <span class="hint">（支持中英文输入法；可用右侧按钮查看明文）</span></label>
       <div class="pw-wrap">
         <input id="loginPwd" type="text" class="pw-mask" autocomplete="current-password" placeholder="请输入密码" spellcheck="false" autocapitalize="off">
         <button class="pw-tog" type="button" data-tog="loginPwd">显示</button>
       </div>
       <div class="row-inline">
-        <span>忘记密码：请联系任课老师管理<a class="stealth" href="/app/admin/users.html" tabindex="-1" aria-hidden="true">员</a>在后台重置。</span>
+        <span>忘记密码：请联系任课老师管理员，在后台重置。</span>
         <a href="../../index.html">先随便逛逛 →</a>
       </div>
-      <div class="row-inline" style="margin-top:8px">
+      <div class="row-inline">
         <span>使用说明：<a href="../help/student/">学生版</a> · <a href="../help/teacher/">教师版</a></span>
         <a href="../messages/">站内私信 →</a>
       </div>
@@ -93,24 +93,12 @@
 
     <!-- 注册表单 -->
     <form id="regForm" novalidate style="display:none">
+      <div class="grp">① 账号信息</div>
       <label for="regNo">账号 <span class="hint">（登录标识，唯一；可填学号 / 工号 / 手机号 / 邮箱）</span></label>
       <input id="regNo" type="text" autocomplete="username" placeholder="请设置账号" spellcheck="false">
       <label for="regReal">实名姓名 <span class="hint">（必填）</span></label>
       <input id="regReal" type="text" placeholder="请输入真实姓名" maxlength="30">
-      <label for="regPhone">手机号 <span class="hint">（必填）</span></label>
-      <input id="regPhone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11">
-      <label for="regEmail">邮箱 <span class="hint">（必填）</span></label>
-      <input id="regEmail" type="email" placeholder="name@example.com" maxlength="100">
-      <label for="regNick">昵称 <span class="hint">（选填，留空则显示实名姓名）</span></label>
-      <input id="regNick" type="text" placeholder="怎么称呼你" maxlength="20">
-      <label for="regQq">QQ 号 <span class="hint">（选填）</span></label>
-      <input id="regQq" type="text" inputmode="numeric" placeholder="5–12 位数字" maxlength="12">
-      <label for="regClassCode">班级邀请码 <span class="hint">（选填，由任课老师发放；班级不能自行填写）</span></label>
-      <input id="regClassCode" type="text" placeholder="如 ABC23XYZ（8 位，字母数字）" maxlength="20" autocapitalize="characters" spellcheck="false">
-      <div class="hint" style="margin:-4px 0 8px">没有邀请码也可先注册练习；入班与分组由老师在后台确认。</div>
-      <label for="regCode">学号 <span class="hint">（选填；加入班级后必填，可后补）</span></label>
-      <input id="regCode" type="text" placeholder="如 20260151242" maxlength="30">
-      <label for="regPwd">密码 <span class="hint">（至少 6 位）</span></label>
+      <label for="regPwd">密码 <span class="hint">（至少 6 位；支持中英文输入法）</span></label>
       <div class="pw-wrap">
         <input id="regPwd" type="text" class="pw-mask" autocomplete="new-password" placeholder="设置密码" spellcheck="false" autocapitalize="off">
         <button class="pw-tog" type="button" data-tog="regPwd">显示</button>
@@ -120,26 +108,43 @@
         <input id="regPwd2" type="text" class="pw-mask" autocomplete="new-password" placeholder="再次输入密码" spellcheck="false" autocapitalize="off">
         <button class="pw-tog" type="button" data-tog="regPwd2">显示</button>
       </div>
+
+      <div class="grp">② 联系方式</div>
+      <label for="regPhone">手机号 <span class="hint">（必填）</span></label>
+      <input id="regPhone" type="tel" inputmode="numeric" placeholder="11 位手机号" maxlength="11">
+      <label for="regEmail">邮箱 <span class="hint">（必填）</span></label>
+      <input id="regEmail" type="email" placeholder="name@example.com" maxlength="100">
+      <label for="regQq">QQ 号 <span class="hint">（选填）</span></label>
+      <input id="regQq" type="text" inputmode="numeric" placeholder="5–12 位数字" maxlength="12">
+
+      <div class="grp">③ 班级与学号</div>
+      <label for="regClassCode">班级邀请码 <span class="hint">（选填，由任课老师发放；班级不能自行填写）</span></label>
+      <input id="regClassCode" type="text" placeholder="如 ABC23XYZ（8 位，字母数字）" maxlength="20" autocapitalize="characters" spellcheck="false">
+      <div class="hint" style="margin-top:4px">没有邀请码也可以先注册练习；入班由老师在后台确认，或事后在「我的账号」里用邀请码加入。</div>
+      <label for="regCode">学号 <span class="hint">（选填；加入班级后必填，可后补）</span></label>
+      <input id="regCode" type="text" placeholder="如 20260151242" maxlength="30">
+      <label for="regNick">昵称 <span class="hint">（选填，留空则显示实名姓名）</span></label>
+      <input id="regNick" type="text" placeholder="怎么称呼你" maxlength="20">
       <div class="err" id="regErr"></div>
       <button class="btn btn-primary" type="submit" id="regBtn">注册并登录</button>
     </form>
   </div>
 
-  <!-- 已登录信息 -->
-  <div class="card" id="meCard" style="display:none;margin-top:18px">
-    <h1>我的账号</h1>
-    <div class="me" style="margin-top:14px">
+  <!-- 已登录：一张卡，按角色给主按钮 -->
+  <div class="card" id="meCard" style="display:none;margin-top:16px">
+    <h1 id="meTitle">已登录</h1>
+    <div class="me" style="margin-top:12px">
       <div class="row"><b>账号</b><span id="meNo">—</span></div>
-      <div class="row"><b>实名</b><span id="meReal">—</span></div>
-      <div class="row"><b>昵称</b><span id="meNick">—</span></div>
-      <div class="row"><b>手机</b><span id="mePhone">—</span></div>
-      <div class="row"><b>邮箱</b><span id="meEmail">—</span></div>
-      <div class="row"><b>QQ</b><span id="meQq">—</span></div>
-      <div class="row"><b>班级</b><span id="meClass">—</span></div>
       <div class="row"><b>身份</b><span id="meRole">—</span></div>
-      <div><span class="badge">● 已登录 · 记录云端同步中</span></div>
+      <div class="row" id="rowClass"><b>班级</b><span id="meClass">—</span></div>
+      <div class="row" id="rowScope" style="display:none"><b>管辖班级</b><span id="meScope">—</span></div>
+      <div class="row"><b>实名</b><span id="meReal">—</span></div>
+      <div style="margin-top:12px"><span class="badge">● 已登录 · 记录云端同步中</span></div>
     </div>
-    <div class="pwbox" id="mePwBox" style="display:none;margin-top:12px">
+
+    <div id="meActions" style="margin-top:14px"></div>
+
+    <div class="pwbox" id="mePwBox" style="display:none">
       <label>原密码</label><input type="text" class="pw-mask" id="mePwOld" autocomplete="current-password" placeholder="当前密码" spellcheck="false" autocapitalize="off">
       <label>新密码</label><input type="text" class="pw-mask" id="mePwNew" autocomplete="new-password" placeholder="至少 6 位" spellcheck="false" autocapitalize="off">
       <label>确认新密码</label><input type="text" class="pw-mask" id="mePwNew2" autocomplete="new-password" placeholder="再次输入新密码" spellcheck="false" autocapitalize="off">
@@ -149,54 +154,18 @@
         <button class="btn btn-ghost" type="button" id="mePwCancel">取消</button>
       </div>
     </div>
-    <a class="btn btn-ghost" href="../account/" style="text-decoration:none;display:inline-block">我的账号（资料 / 邀请码入班）</a>
-    <button class="btn btn-ghost" type="button" id="mePwOpen">修改密码</button>
-    <a class="btn btn-ghost" href="../class-board/" style="text-decoration:none;display:inline-block">班级空间（通知与讨论）</a>
-    <button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>
   </div>
 
-  <!-- 老师 / 管理员账号（统一走 Supabase Auth 登录，按 profiles.role 分流） -->
-  <div class="card" id="teacherCard" style="display:none;margin-top:18px">
-    <h1>教师 / 管理员账号</h1>
-    <div class="me" style="margin-top:14px">
-      <div class="row"><b>账号</b><span id="tchName">—</span></div>
-      <div class="row"><b>身份</b><span id="tchRole">教师账户</span></div>
-      <div class="row"><b>管辖班级</b><span id="tchScope">全部班级</span></div>
-      <div><span class="badge">● 已登录 · 教师与管理员不在此页操作，请进入管理控制台</span></div>
-    </div>
-    <button class="btn btn-primary" type="button" id="tchEnter">进入管理控制台 →</button>
-    <div class="pwbox" id="tchPwBox" style="display:none;margin-top:12px">
-      <label>原密码</label><input type="text" class="pw-mask" id="tchPwOld" autocomplete="current-password" placeholder="当前密码" spellcheck="false" autocapitalize="off">
-      <label>新密码</label><input type="text" class="pw-mask" id="tchPwNew" autocomplete="new-password" placeholder="至少 6 位" spellcheck="false" autocapitalize="off">
-      <label>确认新密码</label><input type="text" class="pw-mask" id="tchPwNew2" autocomplete="new-password" placeholder="再次输入新密码" spellcheck="false" autocapitalize="off">
-      <div class="err" id="tchPwMsg"></div>
-      <div class="pwbox-actions">
-        <button class="btn btn-primary" type="button" id="tchPwSave">保存新密码</button>
-        <button class="btn btn-ghost" type="button" id="tchPwCancel">取消</button>
-      </div>
-    </div>
-    <button class="btn btn-ghost" type="button" id="tchPwOpen">修改密码</button>
-    <a class="btn btn-ghost" href="../class-board/" style="text-decoration:none;display:inline-block">班级空间（通知与讨论）</a>
-    <button class="btn btn-ghost" type="button" id="tchLogout">退出登录</button>
-  </div>
-
-  <p class="foot-tip">仅保存账号、实名、手机、邮箱，以及昵称 / QQ / 班级（选填）与学习练习记录；密码由服务端加密托管。如有问题请通过留言板反馈。</p>
-  <p class="foot-tip" style="margin-top:10px">学生可自主注册账号；教师及管理员账号均须联系 CreativeLearner 创建，教师账号能查看、管理本人管理本班级学生，并可发布本班通知与公告。</p>
+  <p class="foot-tip">仅保存账号、实名、手机、邮箱，以及昵称 / QQ / 班级与学习练习记录；密码由服务端加密托管，管理员也无法查看明文。有问题请通过留言板或站内私信反馈。</p>
+  <p class="foot-tip">学生可自主注册账号；教师及管理员账号均须联系 CreativeLearner 创建，教师账号能查看、管理本人管理本班级学生。</p>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var authCard=$("authCard"), meCard=$("meCard"), teacherCard=$("teacherCard");
-
-  function showTeacher(profile){
-    authCard.style.display="none"; meCard.style.display="none"; teacherCard.style.display="block";
-    $("tchName").textContent=profile.student_no||profile.nickname||"—";
-    $("tchRole").textContent=CLAuth.roleLabel(profile.role);
-    var sc=profile.scope_classes||[];
-    $("tchScope").textContent=(profile.role==="owner")?"全部班级":(sc.length?(sc.indexOf("*")>=0?"全部班级":sc.join("、")):"暂无（联系站主人指派）");
-  }
+  var authCard=$("authCard"), meCard=$("meCard");
 
   // 密码显隐
   Array.prototype.forEach.call(document.querySelectorAll(".pw-tog"), function(btn){
@@ -210,12 +179,11 @@
 
   // 记住上次登录账号（只存账号，不存密码）
   var LS_LAST="cl_last_account";
-  try{ var last=localStorage.getItem(LS_LAST); if(last) $("loginNo").value=last; }catch(e){}
-  try{ var lastReg=localStorage.getItem(LS_LAST); if(lastReg) $("regNo").value=lastReg; }catch(e){}
+  try{ var last=localStorage.getItem(LS_LAST); if(last){ $("loginNo").value=last; } }catch(e){}
+  try{ var l2=localStorage.getItem(LS_LAST); if(l2){ $("regNo").value=l2; } }catch(e){}
 
   // URL 参数：tab=reg 直接进注册；next= 登录后回跳；notice= 顶部提示
   var Q=new URLSearchParams(location.search);
-  // 只允许站内绝对路径，防止 ?next=https://evil.example 开放重定向
   var rawNext=Q.get("next")||"";
   var NEXT="";
   if(rawNext && rawNext.charAt(0)==="/" && rawNext.charAt(1)!=="/" && !/^\\/.test(rawNext)){
@@ -235,12 +203,10 @@
 
   var tabLogin=$("tabLogin"), tabReg=$("tabReg");
   var loginForm=$("loginForm"), regForm=$("regForm");
-
   var CUR_TAB="login";
   function switchTab(which){
     var isLogin=which==="login";
     CUR_TAB=isLogin?"login":"reg";
-    // 页签状态同步进地址栏，退出登录 / 刷新后不丢 ?tab=
     try{
       var u=new URL(location.href);
       if(isLogin) u.searchParams.delete("tab"); else u.searchParams.set("tab","reg");
@@ -255,32 +221,76 @@
   tabLogin.addEventListener("click",function(){switchTab("login")});
   tabReg.addEventListener("click",function(){switchTab("reg")});
 
+  function actionBtn(label, href, kind){
+    return '<a class="btn '+(kind||"btn-ghost")+'" href="'+href+'">'+label+'</a>';
+  }
+
   function showMe(profile){
-    authCard.style.display="none"; teacherCard.style.display="none"; meCard.style.display="block";
+    authCard.style.display="none"; meCard.style.display="block";
+    var role=profile.role||"student";
+    var isStaff = role==="owner"||role==="teacher";
+    $("meTitle").textContent = isStaff ? "已登录（管理账号）" : "已登录";
     $("meNo").textContent=profile.student_no||"—";
+    $("meRole").textContent=CLAuth.roleLabel(role);
     $("meReal").textContent=profile.real_name||"—";
-    $("meNick").textContent=profile.nickname||profile.real_name||"未填写";
-    $("mePhone").textContent=profile.phone||"未填写";
-    $("meEmail").textContent=profile.email||"未填写";
-    $("meQq").textContent=profile.qq||"未填写";
-    $("meClass").textContent=profile.class_name||"未填写";
-    $("meRole").textContent=CLAuth.roleLabel(profile.role);
+    $("rowClass").style.display = isStaff ? "none" : "flex";
+    $("meClass").textContent=profile.class_name||"未加入班级";
+    $("rowScope").style.display = isStaff ? "flex" : "none";
+    var sc=profile.scope_classes||[];
+    $("meScope").textContent = role==="owner" ? "全部班级"
+      : (sc.length ? (sc.indexOf("*")>=0?"全部班级":sc.join("、")) : "暂无（联系站主人指派）");
+
+    var html="";
+    if(isStaff){
+      html += actionBtn("进入管理控制台 →", "../admin/", "btn-primary");
+      if(role==="owner") html += actionBtn("用户与账号管理", "../admin/users.html");
+      html += actionBtn("班级空间", "../class-board/");
+    }else{
+      html += actionBtn("进入我的学习台 →", "../student/", "btn-primary");
+      html += actionBtn("我的作业与考试", "../homework/");
+      html += actionBtn("班级空间", "../class-board/");
+      html += actionBtn("我的账号（资料 / 邀请码入班）", "../account/");
+    }
+    html += '<button class="btn btn-ghost" type="button" id="mePwOpen">修改密码</button>';
+    html += '<button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>';
+    $("meActions").innerHTML=html;
+    $("mePwOpen").addEventListener("click",function(){
+      var box=$("mePwBox");
+      box.style.display=box.style.display==="none"?"block":"none";
+      $("mePwMsg").textContent="";
+    });
+    $("logoutBtn").addEventListener("click",async function(){
+      await CLAuth.signOut();
+      meCard.style.display="none";
+      authCard.style.display="block";
+      switchTab(CUR_TAB);
+      refresh();
+    });
   }
 
   async function refresh(){
     authCard.style.display="none";   // 先隐藏，避免已登录时闪一下登录表单
     var session=await CLAuth.getSession();
-    if(!session){ authCard.style.display="block"; meCard.style.display="none"; teacherCard.style.display="none"; return; }
+    if(!session){ authCard.style.display="block"; meCard.style.display="none"; return; }
     var profile=await CLAuth.getProfile(true);
-    if(!profile){ authCard.style.display="block"; meCard.style.display="none"; teacherCard.style.display="none"; return; }
+    if(!profile){ authCard.style.display="block"; meCard.style.display="none"; return; }
     if(profile.banned){
       await CLAuth.signOut();
       switchTab("login");
       $("loginErr").textContent="该账号已被停用，请联系管理员";
       return;
     }
-    if(profile.role==="owner"||profile.role==="teacher") showTeacher(profile);
-    else showMe(profile);
+    showMe(profile);
+  }
+
+  function afterLogin(profile){
+    if(NEXT){ location.replace(NEXT); return true; }
+    if(profile && profile.role==="owner"){ location.replace("../admin/users.html"); return true; }
+    if(profile && profile.role==="teacher"){ location.replace("../admin/"); return true; }
+    if(profile && profile.role==="student"){
+      location.replace("../student/"); return true;
+    }
+    return false;
   }
 
   loginForm.addEventListener("submit",async function(e){
@@ -293,19 +303,7 @@
     if(!r.ok){ $("loginErr").textContent=r.error; return; }
     try{ localStorage.setItem(LS_LAST, acc); }catch(e){}
     var profile=await CLAuth.getProfile(true);
-    if(NEXT && profile){
-      location.replace(NEXT);
-      return;
-    }
-    // 站主人登录后直达用户管理后台；教师账户进入管理控制台（只看到本班数据）
-    if(profile && profile.role==="owner"){
-      location.replace("../admin/users.html");
-      return;
-    }
-    if(profile && profile.role==="teacher"){
-      location.replace("../admin/");
-      return;
-    }
+    if(afterLogin(profile)) return;
     await refresh();
   });
 
@@ -329,51 +327,34 @@
     btn.disabled=false; btn.textContent="注册并登录";
     if(!r.ok){ $("regErr").textContent=r.error; return; }
     try{ localStorage.setItem(LS_LAST, $("regNo").value.trim()); }catch(e){}
-    if(NEXT){ location.replace(NEXT); return; }
+    var profile=await CLAuth.getProfile(true);
+    if(afterLogin(profile)) return;
     await refresh();
   });
 
-  // ---------- 修改密码（学生卡 / 老师卡共用一套逻辑） ----------
-  function bindPwPanel(prefix){
-    var box=$(prefix+"PwBox"), msg=$(prefix+"PwMsg");
-    $(prefix+"PwOpen").addEventListener("click",function(){
-      box.style.display=box.style.display==="none"?"block":"none";
-      msg.textContent="";
-    });
-    $(prefix+"PwCancel").addEventListener("click",function(){
+  // ---------- 修改密码 ----------
+  (function bindPwPanel(){
+    var box=$("mePwBox"), msg=$("mePwMsg");
+    $("mePwCancel").addEventListener("click",function(){
       box.style.display="none";
-      $(prefix+"PwOld").value="";$(prefix+"PwNew").value="";$(prefix+"PwNew2").value="";msg.textContent="";
+      $("mePwOld").value="";$("mePwNew").value="";$("mePwNew2").value="";msg.textContent="";
     });
-    $(prefix+"PwSave").addEventListener("click",async function(){
+    $("mePwSave").addEventListener("click",async function(){
       msg.className="err";msg.textContent="";
-      var o=$(prefix+"PwOld").value, n=$(prefix+"PwNew").value, n2=$(prefix+"PwNew2").value;
+      var o=$("mePwOld").value, n=$("mePwNew").value, n2=$("mePwNew2").value;
       if(!o){msg.textContent="请输入原密码";return;}
       if(n.length<6){msg.textContent="新密码至少 6 位";return;}
       if(n!==n2){msg.textContent="两次输入的新密码不一致";return;}
-      var btn=$(prefix+"PwSave");btn.disabled=true;btn.textContent="保存中…";
+      var btn=$("mePwSave");btn.disabled=true;btn.textContent="保存中…";
       var r=await CLAuth.changePassword(o,n);
       btn.disabled=false;btn.textContent="保存新密码";
       if(!r.ok){msg.textContent=r.error||"修改失败";return;}
       msg.className="err ok";msg.textContent="密码已更新，下次登录请使用新密码。";
-      $(prefix+"PwOld").value="";$(prefix+"PwNew").value="";$(prefix+"PwNew2").value="";
+      $("mePwOld").value="";$("mePwNew").value="";$("mePwNew2").value="";
     });
-  }
-  bindPwPanel("me"); bindPwPanel("tch");
-
-  $("logoutBtn").addEventListener("click",async function(){
-    await CLAuth.signOut();
-    switchTab(CUR_TAB);   // 保留当前页签（例如 ?tab=reg），不再强制跳回「登录」
-    await refresh();
-  });
+  })();
 
   CLAuth.onChange(function(){ refresh(); });
-  $("tchEnter").addEventListener("click",function(){ location.href="../admin/"; });
-  $("tchLogout").addEventListener("click",async function(){
-    await CLAuth.signOut();
-    teacherCard.style.display="none";
-    authCard.style.display="block";
-    switchTab(CUR_TAB);
-  });
   if(Q.get("tab")==="reg") switchTab("reg");
   refresh();
 })();

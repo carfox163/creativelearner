@@ -108,7 +108,7 @@
     if (profileCache && !force) return profileCache;
     var session = await getSession();
     if (!session) return null;
-    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,phone,email,qq,role,scope_classes,banned,banned_reason").eq("id", session.user.id).single();
+    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at").eq("id", session.user.id).single();
     if (res && res.data) { profileCache = res.data; return profileCache; }
     return null;
   }

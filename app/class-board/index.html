@@ -37,14 +37,21 @@
   .hidden{display:none!important}
   @media(max-width:640px){.wrap{padding:14px 12px 46px}}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <a href="../../index.html">← 返回主页</a>
-    <a href="../homework/">我的作业与考试</a>
+  <nav class="clu-nav">
+    <a class="is-home" href="../../index.html">← 返回主页</a>
+    <a id="navHome" href="../student/">学习台</a>
+    <a href="../homework/">作业与考试</a>
     <a href="../messages/">站内私信</a>
+    <a href="./">班级空间</a>
+  </nav>
+  <div class="clu-top">
     <h1>📢 班级空间</h1>
+    <span class="clu-who" id="roleLine"></span>
+    <div id="cl-account-slot"></div>
   </div>
 
   <section class="card" id="gate">
@@ -65,8 +72,22 @@
     </div>
 
     <div class="card" id="postBox">
-      <h2>在讨论板发言</h2>
+      <h2 id="postHead">在讨论板发言</h2>
       <p class="tip" id="postHint">发言会显示给本班同学与老师。</p>
+      <div id="staffKindBox" class="hidden" style="gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:6px">
+        <div style="flex:1 1 150px">
+          <label for="pKind">类型</label>
+          <select id="pKind">
+            <option value="notice">通知</option>
+            <option value="announcement">公告</option>
+            <option value="discussion">讨论主题</option>
+          </select>
+        </div>
+        <div style="flex:0 0 110px">
+          <label for="pPin">置顶</label>
+          <select id="pPin"><option value="">否</option><option value="1">是</option></select>
+        </div>
+      </div>
       <label for="pTitle">标题（选填）</label>
       <input id="pTitle" type="text" maxlength="80" placeholder="如 关于本周听写的疑问">
       <label for="pContent">内容</label>
@@ -77,6 +98,7 @@
   </section>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
@@ -101,27 +123,72 @@
     profile = await CLAuth.getProfile(true).catch(function(){ return null; });
     if(!token || !profile){ document.getElementById("gate").classList.remove("hidden"); return; }
 
-    myClass = (profile.class_name || "").trim();
-    if(!myClass && Array.isArray(profile.scope_classes) && profile.scope_classes.length) myClass = String(profile.scope_classes[0] || "").trim();
     document.getElementById("gate").classList.add("hidden");
     document.getElementById("panel").classList.remove("hidden");
 
-    var title = document.getElementById("clsTitle");
-    if(myClass) title.textContent = myClass + " · 通知与讨论";
-    else {
-      title.textContent = "你的账号还没有班级";
-      document.getElementById("clsTip").textContent = "请联系老师或管理员，在个人资料里补上班级后再看本班内容。";
-      document.getElementById("postBox").classList.add("hidden");
-      document.getElementById("postList").innerHTML = '<div class="empty">暂无班级信息</div>';
-      return;
+    var role = profile.role || "student";
+    var isStaff = role === "owner" || role === "teacher";
+    document.getElementById("roleLine").textContent =
+      role === "owner" ? "站主人：可查看并发布任一班级的通知、公告与讨论"
+      : (role === "teacher" ? "教师账户：仅限本人管辖班级" : "");
+    document.getElementById("navHome").setAttribute("href", isStaff ? "../admin/" : "../student/");
+    document.getElementById("navHome").textContent = isStaff ? "管理控制台" : "学习台";
+    if(isStaff){
+      document.getElementById("staffKindBox").classList.remove("hidden");
+      document.getElementById("postHead").textContent = "发布通知 / 公告 / 讨论";
+      document.getElementById("postHint").textContent = "教师与站主人发布的「通知 / 公告」会置顶展示给学生，学生可参与讨论。";
+      document.getElementById("pBtn").textContent = "发布到本班";
     }
+    window.__isStaff = isStaff;
+
+    myClass = (profile.class_name || "").trim();
     var scope = Array.isArray(profile.scope_classes) ? profile.scope_classes.filter(Boolean) : [];
-    if(scope.length > 1){
-      var box = document.getElementById("clsPickBox"), sel = document.getElementById("clsPick");
+    if(!myClass && scope.length && scope.indexOf("*") < 0) myClass = String(scope[0] || "").trim();
+
+    var box = document.getElementById("clsPickBox"), sel = document.getElementById("clsPick");
+    function fillPicker(list, cur){
       box.classList.remove("hidden");
-      scope.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); });
-      sel.value = myClass;
-      sel.addEventListener("change", function(){ myClass = sel.value; document.getElementById("clsTitle").textContent = myClass + " · 通知与讨论"; loadPosts(); });
+      sel.innerHTML = "";
+      list.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); });
+      if(cur) sel.value = cur;
+      sel.addEventListener("change", function(){
+        myClass = sel.value;
+        document.getElementById("clsTitle").textContent = myClass + " · 通知与讨论";
+        loadPosts();
+      });
+    }
+
+    if(role === "owner"){
+      // 站主人：可进入任一班级
+      var cr = await fetch("/api/users-admin?action=classes", { headers:{ Authorization:"Bearer "+token } });
+      var cd = await cr.json().catch(function(){ return {}; });
+      var names = (cd.classes || []).map(function(c){ return c.name; }).filter(Boolean);
+      if(names.length){
+        myClass = myClass || names[0];
+        fillPicker(names, myClass);
+      }
+    } else if(scope.length > 1){
+      fillPicker(scope, myClass);
+    }
+
+    var title = document.getElementById("clsTitle");
+    if(myClass){
+      title.textContent = myClass + " · 通知与讨论";
+    } else {
+      title.textContent = "你的账号还没有班级";
+      document.getElementById("clsTip").textContent = isStaff
+        ? "请先到「用户与账号 → 班级与邀请码」建班或被指派班级，再回到这里发布内容。"
+        : "用老师发的 8 位邀请码入班后，就能看到本班通知、公告并参与讨论。";
+      document.getElementById("postBox").classList.add("hidden");
+      document.getElementById("postList").innerHTML =
+        '<div class="clu-empty"><div class="clu-empty-t">还看不到班级内容</div>' +
+        '<div class="clu-empty-d">' + (isStaff ? "账号尚未关联班级。" : "班级不能自行填写，只能凭邀请码入班。") + '</div>' +
+        '<div class="clu-empty-a">' +
+        (isStaff
+          ? '<a class="btn btn-primary" href="../admin/users.html#cardCls">去建班 / 分配班级</a>'
+          : '<a class="btn btn-primary" href="../account/">用邀请码入班</a><a class="btn btn-ghost" href="../messages/">找老师要邀请码</a>') +
+        '</div></div>';
+      return;
     }
     loadPosts();
   }
@@ -133,7 +200,11 @@
     var data = await res.json().catch(function(){ return {}; });
     if(!res.ok){ list.innerHTML = '<div class="empty">' + esc(data.error || "读取失败") + '</div>'; return; }
     var posts = data.posts || [];
-    if(!posts.length){ list.innerHTML = '<div class="empty">本班还没有通知或讨论，你可以先在下面发起一个话题。</div>'; return; }
+    if(!posts.length){
+      list.innerHTML = '<div class="clu-empty"><div class="clu-empty-t">本班还没有通知或讨论</div>' +
+        '<div class="clu-empty-d">' + (window.__isStaff ? "在下方发布第一条通知或公告，学生登录后即可看到。" : "你可以在下方发起一个话题，或等老师发布通知。") + '</div></div>';
+      return;
+    }
     list.innerHTML = "";
     posts.forEach(function(p){
       var el = document.createElement("div"); el.className = "post";
@@ -159,7 +230,10 @@
       var res = await fetch("/api/class-public", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
-        body: JSON.stringify({ action:"post", class_name: myClass, title: document.getElementById("pTitle").value.trim(), content: content })
+        body: JSON.stringify({ action:"post", class_name: myClass,
+          kind: window.__isStaff ? document.getElementById("pKind").value : "discussion",
+          pinned: window.__isStaff ? document.getElementById("pPin").value : "",
+          title: document.getElementById("pTitle").value.trim(), content: content })
       });
       var data = await res.json().catch(function(){ return {}; });
       if(!res.ok){ msg.className = "msg err"; msg.textContent = data.error || "发布失败"; return; }

@@ -72,22 +72,31 @@
   .drop b{color:var(--brand-d)}
   .drop .sub{font-size:12px;margin-top:6px}
   .imp-progress{margin-top:10px;font-size:12.5px}
+  /* 页内分区锚点 */
+  .sec-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .sec-nav a{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border-radius:999px;
+    background:#fff;border:1px solid var(--line);color:var(--brand);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .sec-nav a:hover{background:#eef7f9}
+  .card{scroll-margin-top:12px}
+  @media(max-width:720px){ .sec-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .sec-nav::-webkit-scrollbar{display:none} }
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <nav style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;margin-bottom:12px">
-    <a href="../admin/" style="color:#155866;text-decoration:none">← 管理控制台</a>
-    <a href="users.html" style="color:#1f7a8c;text-decoration:none">用户与账号</a>
-    <a href="homework/" style="color:#1f7a8c;text-decoration:none">作业与考试</a>
-    <a href="scores/" style="color:#1f7a8c;text-decoration:none">成绩汇总</a>
-    <a href="../class-board/" style="color:#1f7a8c;text-decoration:none">班级空间</a>
-    <a href="../messages/" style="color:#1f7a8c;text-decoration:none">站内私信</a>
-    <a href="../help/teacher/" style="color:#1f7a8c;text-decoration:none">说明书</a>
+  <nav class="clu-nav">
+    <a class="is-home" href="../admin/">← 管理控制台</a>
+    <a href="users.html">用户与账号</a>
+    <a href="scores/">成绩汇总</a>
+    <a href="homework/">作业与考试</a>
+    <a href="../class-board/">班级空间</a>
+    <a href="../messages/">站内私信</a>
+    <a href="audit/" data-owner-only>操作审计</a>
+    <a href="../help/teacher/">说明书</a>
   </nav>
-  <div class="top">
+  <div class="clu-top">
     <h1>👥 用户与账号管理</h1>
-    <span class="who" id="whoAmI"></span>
+    <span class="clu-who" id="whoAmI"></span>
   </div>
 
   <!-- 登录门：未登录不放行 -->
@@ -129,18 +138,28 @@
 
   <!-- 主面板 -->
   <section id="panel" class="hidden">
-    <div class="card">
-      <h2>学生名单</h2>
-      <div class="toolbar">
-        <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 昵称 / 手机 / 邮箱 / QQ / 班级">
-        <select id="classFilter"><option value="">全部班级</option></select>
-        <span class="spacer"></span>
-        <button class="btn btn-ghost" type="button" id="batchResetBtn">批量重置密码（默认=学号）</button>
-        <a class="btn btn-ghost" href="scores/" style="text-decoration:none;display:inline-block">本班成绩汇总 ↗</a>
-        <a class="btn btn-ghost" href="homework/" style="text-decoration:none;display:inline-block">作业与考试 ↗</a>
+    <div class="sec-nav">
+      <a href="#cardStud">① 学生名单</a>
+      <a href="#cardCls">② 班级与邀请码</a>
+      <a href="#cardNotice">③ 通知与讨论板</a>
+      <a href="#cardImport">④ 批量导入</a>
+      <a href="#cardAcc" id="secAccLink" class="hidden">⑤ 管理员与教师账户</a>
+    </div>
+    <div class="card" id="cardStud">
+      <h2>① 学生名单</h2>
+      <div class="clu-group">
+        <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 昵称 / 手机 / 邮箱 / QQ / 班级" style="max-width:260px">
+        <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
+      </div>
+      <div class="clu-group">
+        <span class="clu-group-label">批量</span>
+        <button class="btn btn-ghost" type="button" id="batchResetBtn">批量重置密码（默认＝学号）</button>
         <button class="btn btn-ghost" type="button" id="renameClsBtn">整班改名</button>
+      </div>
+      <div class="clu-group">
+        <span class="clu-group-label">导出</span>
         <button class="btn btn-ghost" type="button" id="exportListBtn">导出名单 CSV</button>
-        <button class="btn btn-primary" type="button" id="exportRecBtn">导出成绩表 CSV</button>
+        <button class="btn btn-primary" type="button" id="exportRecBtn">导出成绩表 Excel</button>
       </div>
       <details class="init" id="addStuBox">
         <summary>＋ 添加学生账号（教师账户只能在本班建号）</summary>
@@ -178,7 +197,7 @@
         <table>
           <thead>
             <tr>
-              <th style="width:34px"><input type="checkbox" id="pickAll" title="全选本页"></th>
+              <th style="width:34px" data-label="选择"><input type="checkbox" id="pickAll" title="全选本页"></th>
               <th>账号</th><th>学号</th><th>实名</th><th>昵称</th><th>手机</th><th>邮箱</th><th>QQ</th>
               <th>班级</th><th>身份</th><th>状态</th>
               <th>练习条数</th><th>平均</th><th>最近登录</th><th>操作</th>
@@ -191,8 +210,8 @@
     </div>
 
     <!-- 班级主数据与邀请码（站主人建班；教师可查看本人管辖班级邀请码） -->
-    <div class="card" id="classMasterPanel">
-      <h2>班级与邀请码</h2>
+    <div class="card" id="cardCls">
+      <h2>② 班级与邀请码</h2>
       <div class="tip">学生注册时不能自填班级，只能凭 8 位邀请码入班；教师可在本班范围内把学生拉入 / 转出。站主人可建班、改名、换码、停用。</div>
       <div id="classCreateBox" class="toolbar" style="display:none">
         <input id="clsName" type="text" placeholder="新班级名称，如 2026级五班" maxlength="30" style="max-width:220px">
@@ -201,7 +220,7 @@
         <button class="btn btn-primary" type="button" id="clsCreateBtn">创建班级</button>
       </div>
       <div class="msg" id="clsMsg"></div>
-      <div class="table-wrap">
+      <div class="table-scroll">
         <table>
           <thead><tr><th>班级</th><th>学期</th><th>学生数</th><th>邀请码</th><th>状态</th><th>操作</th></tr></thead>
           <tbody id="clsBody"><tr><td colspan="6" class="empty">加载中…</td></tr></tbody>
@@ -211,8 +230,8 @@
     </div>
 
     <!-- 班级通知 / 公告 / 讨论板（教师限本班，owner 全部） -->
-    <div class="card" id="classPanel">
-      <h2>班级通知与讨论板</h2>
+    <div class="card" id="cardNotice">
+      <h2>③ 通知与讨论板</h2>
       <div class="tip">教师账户在本班发布通知 / 公告、维护讨论主题；学生登录后可在「班级空间」查看通知并参与讨论。站主人可对任意班级发布。</div>
       <div class="toolbar">
         <select id="cpClass" style="max-width:240px"></select>
@@ -246,9 +265,38 @@
       <div id="cpList" style="margin-top:14px"><div class="empty">加载中…</div></div>
     </div>
 
+    <!-- 批量导入：站主人可导教师+学生；教师账户只能导本班学生 -->
+    <div class="card" id="cardImport">
+      <h2>④ 批量导入账号（Excel / CSV / 文本）</h2>
+      <div class="clu-note">表格列顺序：<strong>账号、姓名、班级、角色、初始密码、学号</strong>（有表头时按表头识别，顺序可乱；学号列可空，导入后在名单里「补学号」补齐）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。<br>
+        <strong>文件导入单次最多 5000 行、文本导入单次最多 500 行</strong>；教师账户导入的学生会自动归入本人管辖班级，且不能创建教师／站主人账号。</div>
+      <details class="init" open>
+
+
+        <div class="drop" id="impDrop">
+          <div>把 Excel / CSV 文件<strong>拖到这里</strong>，或点击选择文件</div>
+          <div class="sub" id="impFileName">未选择文件</div>
+          <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
+        </div>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn btn-primary" type="button" id="impFileBtn">导入文件数据</button>
+          <button class="btn btn-ghost" type="button" id="impFileClear">清除已选文件</button>
+        </div>
+
+        <textarea id="impText" spellcheck="false" style="margin-top:12px" placeholder="也可以直接粘贴，每行一条：
+2026yy01,张三,2026级1班,学生,abc12345,20260151242
+li_laoshi,李老师,,老师,Teach2026,"'></textarea>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn btn-primary" type="button" id="impBtn">导入文本数据</button>
+          <button class="btn btn-ghost" type="button" id="impTplBtn">填入表头模板</button>
+        </div>
+        <div class="imp-res hidden" id="impRes"></div>
+      </details>
+    </div>
+
     <!-- 管理员 / 教师账户管理（仅站主人） -->
-    <div class="card hidden" id="adminsPanel">
-      <h2>管理员与教师账户</h2>
+    <div class="card hidden" id="cardAcc">
+      <h2>⑤ 管理员与教师账户</h2>
       <div class="tip">站主人（一级管理员）拥有最高权限，可创建其他站主人与教师账户；教师账户只能进入本后台管理本班学生（建号、改班、重置、停用、删除、发布通知与公告、维护讨论板），同时保留学生身份的全部练习功能。密码由 Supabase Auth 哈希托管，页面不保存任何明文口令。</div>
 
       <div class="grid">
@@ -282,30 +330,7 @@
       <p class="foot-tip" style="margin-top:8px">口令只建议用<strong>英文字母、数字、英文标点</strong>（如 <code>Cl2026#ok</code>）；中文输入法的全角字符会让对方登录时报「账号或密码不正确」。</p>
       <div class="msg" id="newAccMsg"></div>
 
-      <details class="init">
-        <summary>批量导入老师 / 学生账号（Excel / CSV 文件 或 粘贴文本）</summary>
-        <p class="tip" style="margin-top:10px">表格列顺序：<strong>账号、姓名、班级、角色、初始密码、学号</strong>（有表头时按表头识别，顺序可乱；学号列可空，导入后在名单里点「补学号」补齐）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。密码必须逐条指定（至少 6 位，建议只用英文字母、数字、英文标点）。<br>
-          <strong>文件导入：单次最多 500 人</strong>（支持 .xlsx / .xls / .csv，可拖入）；<strong>文本框导入：单次最多 500 行</strong>。</p>
 
-        <div class="drop" id="impDrop">
-          <div>把 Excel / CSV 文件<strong>拖到这里</strong>，或点击选择文件</div>
-          <div class="sub" id="impFileName">未选择文件</div>
-          <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
-        </div>
-        <div class="toolbar" style="margin-top:10px">
-          <button class="btn btn-primary" type="button" id="impFileBtn">导入文件数据</button>
-          <button class="btn btn-ghost" type="button" id="impFileClear">清除已选文件</button>
-        </div>
-
-        <textarea id="impText" spellcheck="false" style="margin-top:12px" placeholder="也可以直接粘贴，每行一条：
-2026yy01,张三,2026级1班,学生,abc12345,20260151242
-li_laoshi,李老师,,老师,Teach2026,'></textarea>
-        <div class="toolbar" style="margin-top:10px">
-          <button class="btn btn-primary" type="button" id="impBtn">导入文本数据</button>
-          <button class="btn btn-ghost" type="button" id="impTplBtn">填入表头模板</button>
-        </div>
-        <div class="imp-res hidden" id="impRes"></div>
-      </details>
 
       <div class="table-scroll" style="margin-top:18px">
         <table>
@@ -328,6 +353,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
   </div>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
@@ -350,6 +376,16 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
   function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"教师账户":"学生"); }
+
+  /* ---------- 主题化弹窗（替代原生 prompt/alert，手机上不再是浏览器原生小窗） ---------- */
+  function uiAlert(msg){ if(window.CLUI && CLUI.alert) return CLUI.alert(String(msg||"")); window.alert(msg); return Promise.resolve(true); }
+  function uiConfirm(msg){ if(window.CLUI && CLUI.confirm) return CLUI.confirm({ title:"请确认", text:String(msg||"") }); return Promise.resolve(window.confirm(msg)); }
+  function uiPrompt(msg, def, opts){
+    if(!(window.CLUI && CLUI.prompt)) return Promise.resolve(window.prompt(msg, def == null ? "" : def));
+    var o = opts || {};
+    return CLUI.prompt({ title: o.title || String(msg||"").replace(/[：:]\s*$/, ""), text: o.text || "",
+      value: def == null ? "" : String(def), placeholder: o.placeholder || "", inputmode: o.inputmode || "" });
+  }
 
   async function waitAuth(maxMs){
     var waited=0;
@@ -442,9 +478,12 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
         "<td>"+esc(s.record_count)+"</td>"+
         "<td>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
         "<td class='sub'>"+fmtTime(s.last_login_at)+"</td>";
-      tr.appendChild(ops);
+      var opsTd = document.createElement("td"); opsTd.className = "ops";
+      opsTd.appendChild(ops);
+      tr.appendChild(opsTd);
       body.appendChild(tr);
     });
+    if(window.CLUI) CLUI.refresh();
   }
 
   function renderClasses(){
@@ -499,38 +538,38 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     });
     box.querySelectorAll("[data-newcode]").forEach(function(b){
       b.addEventListener("click", async function(){
-        if(!confirm("换码后旧邀请码立即失效，已入班学生不受影响。继续？")) return;
+        if(!(await uiConfirm("换码后旧邀请码立即失效，已入班学生不受影响。继续？"))) return;
         var r = await postAction({ action:"class-update", id:b.getAttribute("data-newcode"), new_code:true });
-        if(r && r.ok){ alert("已换新邀请码：" + r.code); loadClassMaster(); } else alert((r&&r.error)||"换码失败");
+        if(r && r.ok){ await uiAlert("已换新邀请码：" + r.code); loadClassMaster(); } else alert((r&&r.error)||"换码失败");
       });
     });
     box.querySelectorAll("[data-rename]").forEach(function(b){
       b.addEventListener("click", async function(){
         var id = b.getAttribute("data-rename");
         var cur = (classMaster.filter(function(c){ return c.id===id; })[0]||{}).name||"";
-        var v = prompt("新的班级名称：", cur);
+        var v = await uiPrompt("新的班级名称：", cur);
         if(v==null) return;
         v = v.trim(); if(!v || v===cur) return;
-        if(!confirm("确认把「"+cur+"」改名为「"+v+"」？\n该班学生、作业、班级通知与讨论会一起调整。")) return;
+        if(!(await uiConfirm("确认把「"+cur+"」改名为「"+v+"」？\n该班学生、作业、班级通知与讨论会一起调整。"))) return;
         var r = await postAction({ action:"class-update", id:id, name:v });
-        if(r && r.ok){ alert(r.message||"已更新"); loadClassMaster(); loadData(); } else alert((r&&r.error)||"改名失败");
+        if(r && r.ok){ await uiAlert(r.message||"已更新"); loadClassMaster(); loadData(); } else await uiAlert((r&&r.error)||"改名失败");
       });
     });
     box.querySelectorAll("[data-toggle]").forEach(function(b){
       b.addEventListener("click", async function(){
         var on = b.getAttribute("data-on")==="true";
-        if(on && !confirm("停用后该班邀请码与班级功能将不可用（学生记录保留）。继续？")) return;
+        if(on && !(await uiConfirm("停用后该班邀请码与班级功能将不可用（学生记录保留）。继续？"))) return;
         var r = await postAction({ action:"class-update", id:b.getAttribute("data-toggle"), disabled:on });
-        if(r && r.ok){ loadClassMaster(); } else alert((r&&r.error)||"操作失败");
+        if(r && r.ok){ loadClassMaster(); } else await uiAlert((r&&r.error)||"操作失败");
       });
     });
   }
 
-  function copyText(txt){
+  async function copyText(txt){
     try{
-      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); alert("邀请码已复制：" + txt); return; }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt); await uiAlert("邀请码已复制：" + txt); return; }
     }catch(e){}
-    prompt("手动复制邀请码：", txt);
+    await uiPrompt("手动复制邀请码：", txt);
   }
 
   document.getElementById("clsCreateBtn").addEventListener("click", async function(){
@@ -588,30 +627,30 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     var res = await api("", { method:"POST", body: JSON.stringify(body) });
     var data = await res.json().catch(function(){return{}});
     if(res.status===401){ showGate(data.error||"登录已失效，请重新登录"); return null; }
-    if(!res.ok){ alert(data.error||"操作失败"); return null; }
+    if(!res.ok){ await uiAlert(data.error||"操作失败"); return null; }
     return data;
   }
 
   async function actStudent(s, action){
     if(action==="ban"){
-      var reason = prompt("停用原因（选填）：","");
+      var reason = await uiPrompt("停用原因（选填）：","");
       if(reason===null) return;
       var r = await postAction({ action:"ban", id:s.id, reason:reason.trim() });
-      if(r){ alert(r.message||"已停用"); loadStudents(); }
+      if(r){ await uiAlert(r.message||"已停用"); loadStudents(); }
     }else{
-      if(!confirm("确认解禁该账号？")) return;
+      if(!(await uiConfirm("确认解禁该账号？"))) return;
       var r2 = await postAction({ action:"unban", id:s.id });
-      if(r2){ alert(r2.message||"已解禁"); loadStudents(); }
+      if(r2){ await uiAlert(r2.message||"已解禁"); loadStudents(); }
     }
   }
 
   async function resetPwd(s){
     var name = s.nickname || s.real_name || s.student_no;
-    var pwd = prompt("为 "+name+" 设置新密码（至少 6 位，建议只用英文字母、数字、英文标点）：","");
+    var pwd = await uiPrompt("为 "+name+" 设置新密码（至少 6 位，建议只用英文字母、数字、英文标点）：","");
     if(pwd===null) return;
-    if(pwd.length<6){ alert("密码至少 6 位"); return; }
+    if(pwd.length<6){ await uiAlert("密码至少 6 位"); return; }
     var r = await postAction({ action:"reset-password", id:s.id, password:pwd });
-    if(r) alert(r.message||"密码已重置");
+    if(r) await uiAlert(r.message||"密码已重置");
   }
 
   async function delAccount(s, isStudent){
@@ -619,18 +658,18 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     var warn = isStudent
       ? "确认删除学生 "+name+"（"+s.student_no+"）？\n其档案与全部练习记录将一并清除，此操作不可恢复。"
       : "确认删除账号 "+name+"（"+s.student_no+"）？\n删除后该账号立即无法登录，此操作不可恢复。";
-    if(!confirm(warn)) return;
+    if(!(await uiConfirm(warn))) return;
     var r = await postAction({ action:"delete", id:s.id });
-    if(r){ alert(r.message||"已删除"); loadStudents(); loadAccounts(); }
+    if(r){ await uiAlert(r.message||"已删除"); loadStudents(); loadAccounts(); }
   }
 
   async function editStudentCode(s){
     var name = s.nickname || s.real_name || s.student_no;
-    var v = prompt("设置 "+name+"（"+s.student_no+"）的学号：", s.student_code || "");
+    var v = await uiPrompt("设置 "+name+"（"+s.student_no+"）的学号：", s.student_code || "");
     if(v===null) return;
-    if(!v.trim()){ alert("学号不能为空"); return; }
+    if(!v.trim()){ await uiAlert("学号不能为空"); return; }
     var r = await postAction({ action:"update-student", id:s.id, student_code:v.trim() });
-    if(r){ alert(r.message||"已更新"); loadStudents(); }
+    if(r){ await uiAlert(r.message||"已更新"); loadStudents(); }
   }
 
   document.getElementById("pickAll").addEventListener("change", function(){
@@ -640,25 +679,25 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
 
   document.getElementById("batchResetBtn").addEventListener("click", async function(){
     var ids = Array.prototype.slice.call(document.querySelectorAll("#studentBody .pick:checked")).map(function(cb){ return cb.getAttribute("data-id"); });
-    if(!ids.length){ alert("请先勾选要重置的学生（可点表头全选）"); return; }
-    var custom = prompt("批量重置 "+ids.length+" 个账号的密码。\n留空 = 每个账号的默认密码就是其学号；也可填统一新密码（至少 6 位）：", "");
+    if(!ids.length){ await uiAlert("请先勾选要重置的学生（可点表头全选）"); return; }
+    var custom = await uiPrompt("批量重置 "+ids.length+" 个账号的密码。\n留空 = 每个账号的默认密码就是其学号；也可填统一新密码（至少 6 位）：", "");
     if(custom===null) return;
     custom = custom.trim();
-    if(custom && custom.length<6){ alert("统一密码至少 6 位"); return; }
-    if(!confirm("确认重置 "+ids.length+" 个账号的密码？")) return;
+    if(custom && custom.length<6){ await uiAlert("统一密码至少 6 位"); return; }
+    if(!(await uiConfirm("确认重置 "+ids.length+" 个账号的密码？"))) return;
     var r = await postAction({ action:"reset-batch", ids: ids, password: custom });
     if(!r) return;
     var fails = (r.results||[]).filter(function(x){ return !x.ok; });
-    alert((r.message||"已重置") + (fails.length ? ("\n失败 "+fails.length+" 个：\n"+fails.slice(0,10).map(function(f){return (f.account||f.id)+"："+f.error;}).join("\n")) : ""));
+    await uiAlert((r.message||"已重置") + (fails.length ? ("\n失败 "+fails.length+" 个：\n"+fails.slice(0,10).map(function(f){return (f.account||f.id)+"："+f.error;}).join("\n")) : ""));
   });
 
   async function editStudentClass(s){
     var name = s.nickname || s.real_name || s.student_no;
-    var v = prompt("设置 "+name+"（"+s.student_no+"）的班级：", s.class_name || "");
+    var v = await uiPrompt("设置 "+name+"（"+s.student_no+"）的班级：", s.class_name || "");
     if(v===null) return;
-    if(!v.trim()){ alert("班级不能为空"); return; }
+    if(!v.trim()){ await uiAlert("班级不能为空"); return; }
     var r = await postAction({ action:"update-student", id:s.id, class_name:v.trim() });
-    if(r){ alert(r.message||"已更新"); loadStudents(); }
+    if(r){ await uiAlert(r.message||"已更新"); loadStudents(); }
   }
 
   // ---------- 添加学生账号（教师限本班） ----------
@@ -687,17 +726,17 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
 
   // ---------- 整班改名 ----------
   document.getElementById("renameClsBtn").addEventListener("click", async function(){
-    var from = prompt("要把哪个班级改名？（填现有班级名）", document.getElementById("classFilter").value || "");
+    var from = await uiPrompt("要把哪个班级改名？（填现有班级名）", document.getElementById("classFilter").value || "");
     if(from===null) return;
     from = from.trim();
-    if(!from){ alert("请填写原班级名称"); return; }
-    var to = prompt("改名为：", from);
+    if(!from){ await uiAlert("请填写原班级名称"); return; }
+    var to = await uiPrompt("改名为：", from);
     if(to===null) return;
     to = to.trim();
-    if(!to || to===from){ alert("新班级名称需与原名不同"); return; }
-    if(!confirm("确认把「"+from+"」改名为「"+to+"」？\n该班全部学生、班级通知与讨论会一起调整。")) return;
+    if(!to || to===from){ await uiAlert("新班级名称需与原名不同"); return; }
+    if(!(await uiConfirm("确认把「"+from+"」改名为「"+to+"」？\n该班全部学生、班级通知与讨论会一起调整。"))) return;
     var r = await postAction({ action:"rename-class", from:from, to:to });
-    if(r){ alert(r.message||"已改名"); loadStudents(); loadClassPosts(); }
+    if(r){ await uiAlert(r.message||"已改名"); loadStudents(); loadClassPosts(); }
   });
 
   // ---------- 班级通知 / 公告 / 讨论板 ----------
@@ -745,7 +784,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
       var ops = document.createElement("div"); ops.className="row-ops"; ops.style.marginTop="8px";
       var del = document.createElement("button"); del.className="btn btn-bad"; del.type="button"; del.textContent="删除";
       del.addEventListener("click", async function(){
-        if(!confirm("确认删除这条内容？")) return;
+        if(!(await uiConfirm("确认删除这条内容？"))) return;
         var r = await postAction({ action:"delete-post", id:p.id });
         if(r){ loadClassPosts(); }
       });
@@ -793,9 +832,12 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
   });
 
   // ---------- 管理员 / 老师账号 ----------
+  // 角色可见性（审计等仅站主人可见）
+  function syncRole(){ if(window.CLUI&&CLUI.applyRole&&me) CLUI.applyRole(me.role); }
+
   async function loadAccounts(){
-    if(!me || me.role!=="owner"){ document.getElementById("adminsPanel").classList.add("hidden"); return; }
-    document.getElementById("adminsPanel").classList.remove("hidden");
+    if(!me || me.role!=="owner"){ document.getElementById("cardAcc").classList.add("hidden"); return; }
+    document.getElementById("cardAcc").classList.remove("hidden");
     await freshToken();
     var res = await api("accounts");
     var data = await res.json().catch(function(){return{}});
@@ -806,7 +848,9 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     if(!accounts.length){ body.innerHTML = '<tr><td colspan="7" class="empty">暂无管理员或老师账号</td></tr>'; return; }
     accounts.forEach(function(a){
       var tr = document.createElement("tr");
-      var scope = a.role==="owner" ? "不限（全部班级）" : ((a.scope_classes||[]).join("、") || "全部班级");
+      var sc0 = (a.scope_classes||[]).filter(function(x){return x && x.trim();});
+      var scope = a.role==="owner" ? "不限（全部班级）"
+        : (sc0.length ? (sc0.indexOf("*")>=0 ? "全部班级" : sc0.join("、")) : "未指派（无管辖）");
       var status = a.banned ? '<span class="badge ban">停用</span>' : '<span class="badge ok">正常</span>';
       var roleBadge = a.role==="owner"
         ? '<span class="badge owner">站主人</span>'
@@ -842,14 +886,17 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
         "<td>"+esc(scope)+"</td>"+
         "<td>"+status+"</td>"+
         "<td class='sub'>"+fmtTime(a.last_login_at)+"</td>";
-      tr.appendChild(ops);
+      var opsTd2 = document.createElement("td"); opsTd2.className = "ops";
+      opsTd2.appendChild(ops);
+      tr.appendChild(opsTd2);
       body.appendChild(tr);
     });
+    if(window.CLUI) CLUI.refresh();
   }
 
   async function editScope(a){
     var cur = (a.scope_classes||[]).join(",");
-    var v = prompt("设置 "+a.student_no+" 的管辖班级（逗号分隔；留空=暂无管辖；填 * = 全部班级）：", cur);
+    var v = await uiPrompt("设置 "+a.student_no+" 的管辖班级（逗号分隔；留空=暂无管辖；填 * = 全部班级）：", cur);
     if(v===null) return;
     var arr = v.split(/[,，、\s]+/).map(function(x){return x.trim();}).filter(Boolean);
     var r = await postAction({ action:"update-account", id:a.id, scope_classes: arr });
@@ -889,7 +936,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
   }
 
   // ---------- 批量导入（Excel / CSV 文件 或 粘贴文本） ----------
-  var IMP_FILE_MAX = 500;    // 文件单次上限
+  var IMP_FILE_MAX = 5000;   // 文件单次上限（Excel/CSV 最多 5000 行，前端分批上传）
   var IMP_TEXT_MAX = 500;    // 文本单次上限
   var IMP_CHUNK = 20;        // 每个请求提交的行数（控制在函数超时内，服务端单次上限 200）
   var IMP_PARALLEL = 3;      // 并发请求数
@@ -989,10 +1036,10 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
 
   async function runImport(rows){
     var owners = rows.filter(function(r){ return r.role==="owner"; }).length;
-    if(owners){ alert("批量导入不允许创建站主人账号，请改用上方「创建账号」单独创建"); return; }
+    if(owners){ await uiAlert("批量导入不允许创建站主人账号，请改用上方「创建账号」单独创建"); return; }
     var noPwd = rows.filter(function(r){ return String(r.password||"").length < 6; }).length;
-    if(noPwd){ alert("有 "+noPwd+" 行初始密码为空或不足 6 位，请先补齐"); return; }
-    if(!confirm("确认导入 "+describeRows(rows)+"？导入过程中请不要关闭本页。")) return;
+    if(noPwd){ await uiAlert("有 "+noPwd+" 行初始密码为空或不足 6 位，请先补齐"); return; }
+    if(!(await uiConfirm("确认导入 "+describeRows(rows)+"？导入过程中请不要关闭本页。"))) return;
 
     var box = document.getElementById("impRes");
     box.classList.remove("hidden");
@@ -1044,7 +1091,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     var cp = document.getElementById("impCopyFail");
     if(cp) cp.addEventListener("click", function(){
       var txt = fails.map(function(f){ return f.account + "\t" + f.error; }).join("\n");
-      navigator.clipboard.writeText(txt).then(function(){ cp.textContent="已复制"; }).catch(function(){ alert(txt); });
+      navigator.clipboard.writeText(txt).then(function(){ cp.textContent="已复制"; }).catch(function(){ uiAlert(txt); });
     });
     loadStudents(); loadAccounts();
   }
@@ -1070,7 +1117,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
   });
 
   document.getElementById("impFileBtn").addEventListener("click", async function(){
-    if(!impRows){ alert("请先选择或拖入 Excel / CSV 文件"); return; }
+    if(!impRows){ await uiAlert("请先选择或拖入 Excel / CSV 文件"); return; }
     var btn = this; btn.disabled = true; btn.textContent = "导入中…";
     try{ await runImport(impRows); }
     finally{ btn.disabled=false; btn.textContent="导入文件数据"; }
@@ -1082,10 +1129,10 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
 
   document.getElementById("impBtn").addEventListener("click", async function(){
     var raw = document.getElementById("impText").value.trim();
-    if(!raw){ alert("请先粘贴文本，或改用文件导入"); return; }
+    if(!raw){ await uiAlert("请先粘贴文本，或改用文件导入"); return; }
     var rows = matrixToRows(textToMatrix(raw));
-    if(!rows.length){ alert("没有解析到有效行"); return; }
-    if(rows.length > IMP_TEXT_MAX){ alert("文本框单次最多导入 "+IMP_TEXT_MAX+" 行，当前 "+rows.length+" 行，请改用 Excel 文件导入（最多 500 人）"); return; }
+    if(!rows.length){ await uiAlert("没有解析到有效行"); return; }
+    if(rows.length > IMP_TEXT_MAX){ await uiAlert("文本框单次最多导入 "+IMP_TEXT_MAX+" 行，当前 "+rows.length+" 行，请改用 Excel 文件导入（最多 5000 行）"); return; }
     var btn = this; btn.disabled = true; btn.textContent = "导入中…";
     try{ await runImport(rows); }
     finally{ btn.disabled=false; btn.textContent="导入文本数据"; }
@@ -1097,7 +1144,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     var account = document.getElementById("bsAccount").value.trim();
     var real = document.getElementById("bsReal").value.trim();
     var pwd = document.getElementById("bsPwd").value;
-    if(!pass || !account || !real || pwd.length<6){ alert("请完整填写：初始化口令、账号、姓名、密码（至少 6 位）"); return; }
+    if(!pass || !account || !real || pwd.length<6){ await uiAlert("请完整填写：初始化口令、账号、姓名、密码（至少 6 位）"); return; }
     var btn=this; btn.disabled=true; btn.textContent="创建中…";
     try{
       var res = await fetch("/api/users-admin?action=bootstrap", {
@@ -1130,8 +1177,11 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
       return;
     }
     me = data.actor;
-    whoAmI.innerHTML = "当前：<b>"+esc(me.account||me.name)+"</b>（"+esc(me.role_label||roleLabel(me.role))+"）" +
-      (me.role==="owner" ? "" : (" · 管辖："+(me.scope&&me.scope.length?(me.scope.indexOf("*")>=0?"全部班级":esc(me.scope.join("、"))):"暂无（联系管理员指派）")));
+    // 账号与角色由右上角账号条展示，这里只补一句管辖口径，避免重复
+    whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
+      : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));
+    document.getElementById("secAccLink").classList.toggle("hidden", me.role!=="owner");
+    if(window.CLUI&&CLUI.applyRole) CLUI.applyRole(me.role);
     showPanel();
     await loadStudents();
     renderCpClasses();
@@ -1165,7 +1215,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
     if(!token){ showGate("登录已失效，请从管理控制台重新进入，或重新登录一次"); return; }
     var res = await api("export", { query:"type="+type+"&class="+encodeURIComponent(cls) });
     if(res.status===401){ showGate("登录已失效，请从管理控制台重新进入，或重新登录一次"); return; }
-    if(!res.ok){ var d; try{ d=await res.json(); }catch(e){ d={}; } alert(d.error||"导出失败"); return; }
+    if(!res.ok){ var d; try{ d=await res.json(); }catch(e){ d={}; } await uiAlert(d.error||"导出失败"); return; }
     var blob = await res.blob();
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

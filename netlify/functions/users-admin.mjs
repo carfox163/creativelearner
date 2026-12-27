@@ -96,7 +96,7 @@ async function auditLog(req, actor, action, target, detail) {
 const ROLES = ["owner", "teacher", "student"];
 const ROLE_LABEL = { owner: "站主人", teacher: "教师账户", student: "学生" };
 const RE_ACCOUNT = /^[A-Za-z0-9._-]{3,30}$/;
-const MAX_IMPORT = 500;
+const MAX_IMPORT = 5000;
 
 function json(status, obj, extraHeaders) {
   return new Response(JSON.stringify(obj), {
@@ -386,9 +386,14 @@ export default async (req) => {
   }
 
   // ---------- 学生也可用的自助动作（在角色拦截之前处理）----------
+  // 注意：POST 的请求体只能读一次。这里读完后缓存到 bodyCache，
+  // 后面的写操作（create-account / import-accounts / ban / delete / reset-password…）
+  // 直接复用，避免二次 req.json() 报「请求体不是合法 JSON」（曾导致整页写操作全部失败）。
+  let bodyCache = null;
   if (req.method === "POST") {
     let bodyS = {};
-    try { bodyS = await req.json(); } catch (e) { bodyS = {}; }
+    try { const txtS = await req.text(); bodyS = txtS ? JSON.parse(txtS) : {}; } catch (e) { bodyS = {}; }
+    bodyCache = bodyS;
     const actS = String(bodyS.action || "");
     if (actS === "touch-login" || actS === "me-update" || actS === "class-join") {
       let self;
@@ -825,8 +830,8 @@ export default async (req) => {
 
   // ---------- 写操作 ----------
   if (req.method === "POST") {
-    let body = {};
-    try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
+    const body = bodyCache;
+    if (!body || typeof body !== "object") return json(400, { error: "请求体不是合法 JSON" });
     const action2 = String(body.action || "");
     const id = String(body.id || "");
 

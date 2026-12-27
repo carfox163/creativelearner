@@ -1,0 +1,255 @@
+/* CreativeLearner 统一 UI 层 v1（2026-12-27）
+   能力：导航当前页高亮、表格手机端卡片化 + "更多操作"折叠、统一确认弹层、轻提示、角色落地页。
+   用法：每页在页面脚本之前引入 <script src="/assets/cl-ui.js"></script>，表格渲染后可调 CLUI.refresh()。 */
+(function () {
+  "use strict";
+
+  var LABEL_SKIP = { "": 1 };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------------- 导航 ---------------- */
+  function navCurrent() {
+    var here = location.pathname.replace(/\/index\.html$/, "/").replace(/([^/])$/, "$1");
+    document.querySelectorAll("nav.clu-nav a").forEach(function (a) {
+      try {
+        var u = new URL(a.getAttribute("href"), location.href);
+        var target = u.pathname.replace(/\/index\.html$/, "/");
+        var same = target === here || (target !== "/" && here.indexOf(target) === 0 && target.length > 1);
+        if (same) a.setAttribute("aria-current", "page");
+      } catch (e) {}
+    });
+  }
+
+  /* ---------------- 表格卡片化 ---------------- */
+  function cellLabel(th) {
+    if (!th) return "";
+    var t = (th.innerText || th.textContent || "").replace(/\s+/g, "");
+    if (th.querySelector("input[type=checkbox]")) return "";
+    return t;
+  }
+
+  function prepTable(tbl) {
+    if (tbl.classList.contains("clu-plain")) return;
+    var head = tbl.querySelector("thead tr");
+    if (!head) return;
+    var labels = Array.prototype.map.call(head.children, cellLabel);
+    Array.prototype.forEach.call(tbl.querySelectorAll("tbody tr"), function (tr) {
+      var cells = Array.prototype.filter.call(tr.children, function (n) { return n.tagName === "TD"; });
+      if (!cells.length) return;
+      if (cells.length === 1 && cells[0].hasAttribute("colspan")) { tr.classList.add("empty-row"); return; }
+      cells.forEach(function (td, i) {
+        if (!td.hasAttribute("data-label")) td.setAttribute("data-label", labels[i] == null ? "" : labels[i]);
+        // 单元格里有按钮/链接 → 视为操作列
+        var acts = td.querySelectorAll("button,a.btn");
+        if (acts.length && !td.classList.contains("clu-acts")) {
+          td.classList.add("clu-acts");
+          var prim = null;
+          Array.prototype.forEach.call(acts, function (el) {
+            if (!prim) { prim = el; return; }               // 第一个保留
+            if (el.textContent.indexOf("删除") >= 0 || el.className.indexOf("btn-bad") >= 0) return; // 危险动作不进折叠
+            el.classList.add("clu-act", "clu-act-secondary");
+          });
+          if (acts.length > 1) {
+            var more = document.createElement("button");
+            more.type = "button";
+            more.className = "clu-more btn btn-ghost";
+            more.textContent = "更多操作";
+            more.addEventListener("click", function () { tr.classList.toggle("clu-acts-open"); });
+            if (prim && prim.parentNode) prim.parentNode.insertBefore(more, prim.nextSibling);
+            else td.insertBefore(more, td.firstChild);
+          }
+        }
+      });
+    });
+  }
+
+  function tableCards(root) {
+    (root || document).querySelectorAll("table").forEach(prepTable);
+  }
+
+  var pending = null;
+  function refresh() {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      tableCards(document);
+      roleVisibility();
+    }, 60);
+  }
+
+  /* 角色可见性：标签上写 data-owner-only / data-staff-only（owner+teacher）/ data-student-only，
+     页面拿到身份后调 CLUI.refresh() 即自动生效；不靠各页重复写 if。 */
+  function currentRole() {
+    var r = document.body.getAttribute("data-role");
+    if (r) return r;
+    try {
+      if (window.CLAuth && CLAuth._profile && CLAuth._profile.role) return CLAuth._profile.role;
+    } catch (e) { /* 忽略 */ }
+    return "";
+  }
+  function applyRole(role) {
+    if (!role) return;
+    document.body.setAttribute("data-role", role);
+    roleVisibility();
+  }
+  function roleVisibility() {
+    var role = currentRole();
+    if (!role) return;
+    var staff = role === "owner" || role === "teacher";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-owner-only]"), function (el) {
+      el.style.display = role === "owner" ? "" : "none";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-staff-only]"), function (el) {
+      el.style.display = staff ? "" : "none";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-student-only]"), function (el) {
+      el.style.display = role === "student" ? "" : "none";
+    });
+  }
+
+  /* ---------------- 确认弹层 ---------------- */
+  function confirmBox(opts) {
+    var o = opts || {};
+    return new Promise(function (resolve) {
+      var mask = document.createElement("div");
+      mask.setAttribute("role", "dialog");
+      mask.setAttribute("aria-modal", "true");
+      mask.style.cssText = "position:fixed;inset:0;background:rgba(16,36,42,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999";
+      var box = document.createElement("div");
+      box.style.cssText = "background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.22)";
+      box.innerHTML =
+        '<div style="font-size:16px;font-weight:900;color:#155866;margin-bottom:8px">' + esc(o.title || "请确认") + "</div>" +
+        '<div style="font-size:13.5px;line-height:1.75;color:#41555f;white-space:pre-wrap;margin-bottom:16px">' + esc(o.text || "") + "</div>" +
+        '<div style="display:flex;gap:10px;justify-content:flex-end">' +
+        '<button type="button" data-no style="min-height:40px;padding:8px 16px;border-radius:10px;border:none;background:#eef3f5;color:#1d2b34;font-size:13.5px;font-weight:700;cursor:pointer">' + esc(o.cancelText || "取消") + "</button>" +
+        '<button type="button" data-yes style="min-height:40px;padding:8px 16px;border-radius:10px;border:none;background:' + (o.danger === false ? "#1f7a8c" : "#c0392b") + ';color:#fff;font-size:13.5px;font-weight:700;cursor:pointer">' + esc(o.confirmText || "确认") + "</button>" +
+        "</div>";
+      mask.appendChild(box);
+      document.body.appendChild(mask);
+      function done(v) { mask.remove(); document.removeEventListener("keydown", onKey); resolve(v); }
+      function onKey(e) { if (e.key === "Escape") done(false); }
+      box.querySelector("[data-yes]").addEventListener("click", function () { done(true); });
+      box.querySelector("[data-no]").addEventListener("click", function () { done(false); });
+      mask.addEventListener("click", function (e) { if (e.target === mask) done(false); });
+      document.addEventListener("keydown", onKey);
+      box.querySelector("[data-yes]").focus();
+    });
+  }
+
+  /* ---------------- 轻提示 ---------------- */
+  var toastTimer = null;
+  function toast(msg, type) {
+    var el = document.getElementById("clu-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "clu-toast";
+      el.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:24px;max-width:88vw;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;background:#155866;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9998;opacity:0;transition:opacity .18s";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.background = type === "bad" ? "#c0392b" : (type === "good" ? "#2e9e6b" : "#155866");
+    el.style.opacity = "1";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.style.opacity = "0"; }, 2400);
+  }
+
+  /* ---------------- 主题化输入框 / 提示框（替代原生 prompt / alert） ---------------- */
+  function promptBox(opts) {
+    var o = opts || {};
+    return new Promise(function (resolve) {
+      var mask = document.createElement("div");
+      mask.setAttribute("role", "dialog");
+      mask.setAttribute("aria-modal", "true");
+      mask.style.cssText = "position:fixed;inset:0;background:rgba(16,36,42,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:9999";
+      var box = document.createElement("div");
+      box.style.cssText = "background:#fff;border-radius:16px;max-width:440px;width:100%;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.22)";
+      box.innerHTML =
+        '<div style="font-size:16px;font-weight:900;color:#155866;margin-bottom:8px">' + esc(o.title || "请输入") + "</div>" +
+        (o.text ? '<div style="font-size:13px;line-height:1.7;color:#5b707a;margin-bottom:10px;white-space:pre-wrap">' + esc(o.text) + "</div>" : "") +
+        '<input data-input type="text" value="' + esc(o.value == null ? "" : String(o.value)) + '" ' +
+        'style="width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1.5px solid #d3dfe4;border-radius:10px;font-size:15px;outline:none" ' +
+        'placeholder="' + esc(o.placeholder || "") + '" ' + (o.inputmode ? 'inputmode="' + esc(o.inputmode) + '"' : "") + ' autocomplete="off">' +
+        '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">' +
+        '<button type="button" data-no style="min-height:40px;padding:8px 16px;border-radius:10px;border:none;background:#eef3f5;color:#1d2b34;font-size:13.5px;font-weight:700;cursor:pointer">' + esc(o.cancelText || "取消") + "</button>" +
+        '<button type="button" data-yes style="min-height:40px;padding:8px 16px;border-radius:10px;border:none;background:#1f7a8c;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer">' + esc(o.confirmText || "确定") + "</button>" +
+        "</div>";
+      mask.appendChild(box);
+      document.body.appendChild(mask);
+      var input = box.querySelector("[data-input]");
+      input.focus();
+      if (String(o.value || "")) input.select();
+      function done(v) { mask.remove(); document.removeEventListener("keydown", onKey); resolve(v); }
+      function onKey(e) {
+        if (e.key === "Escape") done(null);
+        if (e.key === "Enter" && document.activeElement === input) { e.preventDefault(); done(input.value); }
+      }
+      box.querySelector("[data-yes]").addEventListener("click", function () { done(input.value); });
+      box.querySelector("[data-no]").addEventListener("click", function () { done(null); });
+      document.addEventListener("keydown", onKey);
+    });
+  }
+
+  function alertBox(opts) {
+    var o = typeof opts === "string" ? { text: opts } : (opts || {});
+    return confirmBox({ title: o.title || "提示", text: o.text || "", confirmText: "知道了", cancelText: "", danger: false });
+  }
+
+  /* ---------------- 角色落地页 ---------------- */
+  function homeFor(role) {
+    if (role === "owner") return "/app/admin/users.html";
+    if (role === "teacher") return "/app/admin/";
+    return "/app/student/";
+  }
+
+  function roleLabel(role) {
+    return role === "owner" ? "站主人（一级管理员）" : (role === "teacher" ? "教师账户" : "学生");
+  }
+
+  /* ---------------- 账号条挂载点 ---------------- */
+  // cl-account-bar.js 只认 #cl-account-slot / .top / header.hero；新页面统一由这里兜底创建
+  function ensureSlot() {
+    if (document.getElementById("cl-account-slot")) return;
+    var slot = document.createElement("div");
+    slot.id = "cl-account-slot";
+    slot.className = "clu-acc-slot";
+    var host = document.querySelector(".clu-top") || document.querySelector(".top");
+    if (host) { host.appendChild(slot); return; }
+    var wrap = document.querySelector(".wrap") || document.body;
+    var bar = document.createElement("div");
+    bar.className = "clu-top";
+    bar.appendChild(slot);
+    wrap.insertBefore(bar, wrap.firstChild);
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function boot() {
+    ensureSlot();
+    navCurrent();
+    tableCards(document);
+    try {
+      new MutationObserver(refresh).observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.CLUI = {
+    esc: esc,
+    navCurrent: navCurrent,
+    tableCards: tableCards,
+    refresh: refresh,
+    applyRole: applyRole,
+    roleVisibility: roleVisibility,
+    confirm: confirmBox,
+    prompt: promptBox,
+    alert: alertBox,
+    toast: toast,
+    homeFor: homeFor,
+    roleLabel: roleLabel
+  };
+})();

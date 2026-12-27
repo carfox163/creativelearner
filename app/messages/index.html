@@ -37,14 +37,20 @@
   .tab{padding:7px 14px;border-radius:999px;background:#eef3f5;font-size:13px;font-weight:700;cursor:pointer;border:none}
   .tab.on{background:var(--brand);color:#fff}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
+  <nav class="clu-nav">
+    <a class="is-home" href="../">← 返回平台</a>
+    <a id="navHome" href="../student/">学习台</a>
+    <a href="../homework/">作业与考试</a>
+    <a href="../class-board/">班级空间</a>
+    <a href="./">站内私信</a>
+  </nav>
+  <div class="clu-top">
     <h1>站内私信 <span class="badge new hidden" id="unreadBadge">0</span></h1>
-    <div style="display:flex;gap:12px">
-      <a href="../class-board/">班级空间</a><a href="../homework/">作业与考试</a><a href="../">← 返回平台</a>
-    </div>
+    <div id="cl-account-slot"></div>
   </div>
 
   <div id="gate" class="card hidden"><p class="tip">请先登录账号（学生、教师、站主人均可使用私信）。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
@@ -77,11 +83,14 @@
   </div>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
   "use strict";
   var token="",me=null,targets=[];
+  function paintNav(){ try{ var r=(me&&me.role)||"student"; var a=document.getElementById("navHome");
+    if(r==="owner"||r==="teacher"){ a.href="../admin/"; a.textContent="管理控制台"; } }catch(e){} }
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
   function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
     function p(n){return(n<10?"0":"")+n;}return (d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
@@ -100,7 +109,15 @@
     targets=d.targets||[];
     var sel=document.getElementById("toSel");sel.innerHTML="";
     if(!targets.length){sel.innerHTML='<option value="">（暂无可发信对象）</option>';return;}
-    targets.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name;sel.appendChild(o);});
+    sel.innerHTML="";
+    var groups={owner:"管理员",teacher:"老师",student:"同学"};
+    ["owner","teacher","student"].forEach(function(role){
+      var list=targets.filter(function(t){return (t.role||"student")===role;});
+      if(!list.length) return;
+      var og=document.createElement("optgroup"); og.label=groups[role];
+      list.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name;og.appendChild(o);});
+      sel.appendChild(og);
+    });
   }
 
   async function loadInbox(){
@@ -185,6 +202,8 @@
     if(!auth){show("gate");return;}
     var tries=0;while(!token&&tries<6){await freshToken();if(!token)await new Promise(function(r){setTimeout(r,600);});tries++;}
     if(!token){show("gate");return;}
+    me=await CLAuth.getProfile(true).catch(function(){return null;});
+    paintNav();
     show("panel");
     await loadTargets();
     await loadInbox();

@@ -54,20 +54,25 @@
   .modal .close{margin-top:14px}
   h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:6px}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div>
-      <h1>本班成绩汇总</h1>
-      <div class="who">按人聚合练习条数与平均分、作业/考试完成情况与最近登录 · 支持一键导出 Excel</div>
-    </div>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-      <span class="who" id="whoAmI">加载中…</span>
-      <a href="../">← 管理控制台</a>
-      <a href="../users.html">用户与账号</a>
-    </div>
+  <nav class="clu-nav">
+    <a class="is-home" href="../">← 管理控制台</a>
+    <a href="../users.html">用户与账号</a>
+    <a href="../scores/">成绩汇总</a>
+    <a href="../homework/">作业与考试</a>
+    <a href="../class-board/">班级空间</a>
+    <a href="../messages/">站内私信</a>
+    <a href="../audit/" data-owner-only>操作审计</a>
+    <a href="../help/teacher/">说明书</a>
+  </nav>
+  <div class="clu-top">
+    <h1>📊 本班成绩汇总</h1>
+    <span class="clu-who" id="whoAmI"></span>
   </div>
+  <div class="clu-sub">按人聚合练习条数与平均分、作业/考试完成情况与最近登录 · 支持一键导出 Excel</div>
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
@@ -83,14 +88,16 @@
     </div>
 
     <div class="card">
-      <div class="toolbar">
-        <select id="classFilter"><option value="">全部班级</option></select>
-        <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名">
+      <div class="clu-group">
+        <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
+        <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名" style="max-width:240px">
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
-        <span class="spacer"></span>
-        <button class="btn btn-primary" id="expAllBtn" type="button">一键导出 Excel（汇总）</button>
-        <button class="btn btn-good" id="expInfoBtn" type="button">导出学生信息名单</button>
-        <button class="btn btn-ghost" id="expHwBtn" type="button">导出作业/考试成绩明细</button>
+      </div>
+      <div class="clu-group">
+        <span class="clu-group-label">导出</span>
+        <button class="btn btn-primary" id="expAllBtn" type="button">一键导出 Excel（汇总表）</button>
+        <button class="btn btn-ghost" id="expInfoBtn" type="button">导出学生名单</button>
+        <button class="btn btn-ghost" id="expHwBtn" type="button">导出作业成绩明细</button>
       </div>
       <div class="table-scroll">
         <table>
@@ -111,6 +118,7 @@
   </div>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/vendor/xlsx.full.min.js"></script>
 <script>
@@ -347,7 +355,8 @@
     if(!res.ok){ showGate(d.error||"登录已失效，请重新登录"); return; }
     if(!d.actor){ showGate("当前是学生账号，无权限访问"); return; }
     me=d.actor;
-    whoAmI.innerHTML="当前：<b>"+esc(me.account||me.name)+"</b>（"+esc(me.role_label||roleLabel(me.role))+"）";
+    whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
+      : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));
     panel.classList.remove("hidden");
     await load();
   })();

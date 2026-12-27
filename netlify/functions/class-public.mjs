@@ -127,26 +127,34 @@ export default async (req) => {
     const content = clean(body.content, 2000);
     if (!content) return json(400, { error: "请填写发言内容" });
     const title = clean(body.title, 80);
+    // 教师与站主人可发「通知 / 公告」并置顶；学生一律为讨论
+    const isStaff = auth.profile.role === "owner" || auth.profile.role === "teacher";
+    let kind = "discussion";
+    if (isStaff) {
+      const k = String(body.kind || "").trim();
+      if (k === "notice" || k === "announcement") kind = k;
+    }
+    const pinned = isStaff && (body.pinned === true || body.pinned === "1" || body.pinned === 1);
 
     const up = await fetch(SUPABASE_URL + "/rest/v1/class_posts", {
       method: "POST",
       headers: sbHeaders({ Prefer: "return=representation" }),
       body: JSON.stringify({
         class_name: cls,
-        kind: "discussion",
+        kind: kind,
         title: title || null,
         content: content,
         author_id: auth.id,
         author_name: auth.profile.nickname || auth.profile.real_name || auth.profile.student_no || "同学",
         author_role: auth.profile.role || "student",
-        pinned: false
+        pinned: pinned
       })
     });
     if (!up.ok) {
       const d = await up.json().catch(function () { return {}; });
       return json(502, { error: "发言失败", detail: d });
     }
-    return json(200, { ok: true, message: "已发布到本班讨论板" });
+    return json(200, { ok: true, message: kind === "discussion" ? "已发布到本班讨论板" : ("已发布本班" + (kind === "notice" ? "通知" : "公告")) });
   }
 
   return json(405, { error: "仅支持 GET / POST 请求" });

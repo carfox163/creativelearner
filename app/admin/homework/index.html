@@ -52,21 +52,25 @@
   .scroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfdfe}
   .sum{display:inline-block;background:#eef7f9;color:var(--brand-d);font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px;margin-left:8px}
 </style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div>
-      <h1>作业与在线考试</h1>
-      <div class="who">从 QB 题库抽题、按 TXT 模板粘贴、或手工出题 · 发布到本班 · 客观题自动判分</div>
-    </div>
-    <div style="display:flex;gap:12px;align-items:center">
-      <span class="who" id="whoAmI">加载中…</span>
-      <a href="../">← 管理控制台</a>
-      <a href="../users.html">用户与账号</a>
-      <a href="../scores/">成绩汇总</a>
-    </div>
+  <nav class="clu-nav">
+    <a class="is-home" href="../">← 管理控制台</a>
+    <a href="../users.html">用户与账号</a>
+    <a href="../scores/">成绩汇总</a>
+    <a href="../homework/">作业与考试</a>
+    <a href="../class-board/">班级空间</a>
+    <a href="../messages/">站内私信</a>
+    <a href="../audit/" data-owner-only>操作审计</a>
+    <a href="../help/teacher/">说明书</a>
+  </nav>
+  <div class="clu-top">
+    <h1>📝 作业与在线考试</h1>
+    <span class="clu-who" id="whoAmI"></span>
   </div>
+  <div class="clu-sub">从 QB 题库抽题、按 TXT 模板粘贴、或手工出题 · 发布到本班 · 客观题自动判分</div>
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
@@ -82,10 +86,10 @@
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
           <h2 style="font-size:16px">📅 学期结束日期（默认到期日）</h2>
-          <p class="tip" id="termTip">新建作业/考试未填截止时间时，自动以本学期期末为截止时间；此处未配置则默认不过期。</p>
+          <p class="tip" id="termTip">新建作业/考试未填截止时间时，自动以本学期期末为截止时间；此处未配置则默认不过期。<br>日期格式为「年-月-日 时:分」，手机浏览器若显示 mm/dd/yyyy，按「月/日/年」顺序填写也能正确保存。</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <input id="termEnd" type="datetime-local" style="max-width:220px">
+          <input id="termEnd" type="datetime-local" lang="zh-CN" style="max-width:230px" aria-label="学期结束日期与时间">
           <button class="btn btn-primary btn-sm" id="termSaveBtn" type="button">保存设置</button>
           <button class="btn btn-ghost btn-sm" id="termClearBtn" type="button">清空（不过期）</button>
         </div>
@@ -100,13 +104,19 @@
           <h2 style="font-size:16px">📚 自建试题库（署名「xx教师自建试题」）</h2>
           <p class="tip">存于后台数据库，不进公开题库仓；公开分享后可被其他教师载入复用，作业快照保留原署名。</p>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <select id="customList" style="max-width:300px"><option value="">（暂无自建试题）</option></select>
-          <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">载入到当前试卷</button>
-          <button class="btn btn-ghost btn-sm" id="customSaveBtn" type="button">保存当前试卷</button>
-          <button class="btn btn-ghost btn-sm" id="customShareBtn" type="button">切换公开分享</button>
-          <button class="btn btn-bad btn-sm" id="customDelBtn" type="button">删除</button>
-        </div>
+      </div>
+      <div class="clu-group" style="margin-top:10px">
+        <select id="customList" style="max-width:320px"><option value="">（暂无自建试题）</option></select>
+      </div>
+      <div class="clu-group">
+        <span class="clu-group-label">试卷</span>
+        <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">载入到当前试卷</button>
+        <button class="btn btn-ghost btn-sm" id="customSaveBtn" type="button">保存当前试卷</button>
+        <button class="btn btn-ghost btn-sm" id="customShareBtn" type="button">切换公开分享</button>
+      </div>
+      <div class="clu-group">
+        <span class="clu-group-label">危险操作</span>
+        <button class="btn btn-bad btn-sm" id="customDelBtn" type="button">删除这份自建试题</button>
       </div>
       <p class="msg" id="customMsg"></p>
     </div>
@@ -233,6 +243,7 @@ D"></textarea>
   </div>
 </div>
 
+<script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
@@ -706,7 +717,8 @@ D"></textarea>
     if(!res.ok){showGate(d.error||"登录已失效，请重新登录");return;}
     if(!d.actor){showGate("当前是学生账号，请用教师或站主人账号");return;}
     me=d.actor;
-    whoAmI.innerHTML="当前：<b>"+esc(me.account||me.name)+"</b>（"+esc(me.role_label||roleLabel(me.role))+"）";
+    whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
+      : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));
     panel.classList.remove("hidden");
     await loadClasses();
     await loadList();
