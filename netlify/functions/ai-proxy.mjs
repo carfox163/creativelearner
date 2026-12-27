@@ -42,6 +42,58 @@ function json(status, obj) {
   });
 }
 
+// ───────────────────────────── 同源与限流（防盗刷额度） ─────────────────────────────
+const RATE_WINDOW_MS = 60000;
+const RATE_LIMIT_ANON = 12;      // 匿名访客每分钟 12 次（保留公开体验，阻断批量盗刷）
+const RATE_LIMIT_USER = 60;      // 携带登录令牌每分钟 60 次
+const rateBuckets = new Map();
+
+function hashShort(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+  }
+  return h.toString(16);
+}
+function rateKey(req) {
+  const auth = String(req.headers.get("authorization") || "");
+  if (/^Bearer\s+\S+/i.test(auth)) return "u:" + hashShort(auth);
+  const ip = req.headers.get("cf-connecting-ip")
+    || String(req.headers.get("x-forwarded-for") || "").split(",")[0].trim()
+    || req.headers.get("x-nf-client-connection-ip")
+    || "";
+  return "ip:" + hashShort(ip || String(req.headers.get("user-agent") || ""));
+}
+function allowRate(req) {
+  const key = rateKey(req);
+  const limit = key.startsWith("u:") ? RATE_LIMIT_USER : RATE_LIMIT_ANON;
+  const now = Date.now();
+  const b = rateBuckets.get(key);
+  if (!b || now - b.t > RATE_WINDOW_MS) {
+    rateBuckets.set(key, { t: now, n: 1 });
+    if (rateBuckets.size > 5000) {
+      for (const [k, v] of rateBuckets) if (now - v.t > RATE_WINDOW_MS) rateBuckets.delete(k);
+    }
+    return true;
+  }
+  b.n += 1;
+  return b.n <= limit;
+}
+function sameOrigin(req) {
+  const host = String(req.headers.get("host") || "");
+  let origin = String(req.headers.get("origin") || "");
+  if (!origin) {
+    const ref = String(req.headers.get("referer") || "");
+    if (ref) { try { origin = new URL(ref).origin; } catch (e) { return false; } }
+  }
+  if (!origin) return true;   // 无浏览器来源头（非浏览器客户端）交由限流控制
+  try {
+    const h = new URL(origin).host;
+    return !host || h === host;
+  } catch (e) { return false; }
+}
+
 
 // ───────────────────────────── 结果缓存（省额度） ─────────────────────────────
 // 目的：同一份材料重复"解析/对照/出题"时不再调用上游模型，直接回放上次的 SSE。
@@ -142,6 +194,12 @@ function sseResponse(body, cacheState) {
 export default async (req) => {
   if (req.method !== "POST") {
     return json(405, { error: "仅支持 POST 请求" });
+  }
+  if (!sameOrigin(req)) {
+    return json(403, { error: "仅本站页面可调用 AI 服务" });
+  }
+  if (!allowRate(req)) {
+    return json(429, { error: "请求过于频繁，请稍后再试" });
   }
 
   let payload = {};

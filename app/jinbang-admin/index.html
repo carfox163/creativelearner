@@ -56,7 +56,9 @@
   .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
   .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
   .hidden{display:none}
+  .readonly .owner-only{display:none!important}
 </style>
+<script src="/assets/cl-auth.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -66,13 +68,17 @@
   </div>
 
   <section class="card" id="loginCard">
-    <div class="tip">站长专用。口令用于读取全部分享（含待审）、执行 AI 消化、生成手册增量章节草稿，并导出全量 Markdown。</div>
+    <div class="tip">用 CreativeLearner 账号登录：<b>站主人</b>可读取全部分享（含待审）、执行 AI 消化、生成手册增量并导出；<b>教师账户</b>可查看与导出，审核操作仅限站主人。</div>
     <div class="login">
       <div>
-        <label for="pass">管理员口令</label>
-        <input id="pass" type="password" placeholder="ADMIN_PASS" autocomplete="off">
+        <label for="acc">登录账号</label>
+        <input id="acc" type="text" placeholder="账号 / 工号" autocomplete="username">
       </div>
-      <button class="btn btn-primary" type="button" id="loginBtn">进入</button>
+      <div>
+        <label for="pass">密码</label>
+        <input id="pass" type="password" placeholder="登录密码" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary" type="button" id="loginBtn">登录进入</button>
       <button class="btn btn-ghost" type="button" id="exportBtn" disabled>⬇ 导出 Markdown</button>
     </div>
     <div class="msg" id="loginMsg"></div>
@@ -95,7 +101,7 @@
           <option value="rejected">已驳回</option>
           <option value="adopted">已采纳</option>
         </select>
-        <button class="btn btn-ghost" type="button" id="rescoreBtn">📊 批量质量评分</button>
+        <button class="btn btn-ghost owner-only" type="button" id="rescoreBtn">📊 批量质量评分</button>
         <span class="count" id="count"></span>
       </div>
       <div id="list"><div class="empty">加载中…</div></div>
@@ -122,7 +128,8 @@
       rescoreBtn=document.getElementById('rescoreBtn');
 
   var ALL=[];
-  var pass='';
+  var pass='';          // Supabase access_token（Bearer）
+  var IS_OWNER=false;
   var CHAPMAP={};          // 章节 id → 标题（用于把草稿的 target 显示成可读标题）
 
   function chapTitle(id){ return CHAPMAP[id] || id || ''; }
@@ -131,7 +138,8 @@
   TOPICS.forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;filterTopic.appendChild(o);});
 
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-  function apiBase(){ if(/^https?:/.test(location.protocol))return location.origin+'/api/shares-admin'; return 'https://creativelearner.dpdns.org/api/shares-admin'; }
+  function apiBase(){ return location.origin+'/api/shares-admin'; }
+  function H(extra){ return Object.assign({'Accept':'application/json','Authorization':'Bearer '+(pass||'')}, extra||{}); }
   function fmtDate(s){ if(!s)return ''; var d=new Date(s); if(isNaN(d.getTime()))return ''; function p(n){return n<10?'0'+n:''+n} return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
   function setMsg(el,t,cls){el.textContent=t||'';el.className=cls||'';}
 
@@ -148,7 +156,7 @@
     if(s.draft_html){
       draft='<div class="draft"><h4>AI 草稿 · '+(s.draft_action==='merge'?'合并进「'+esc(s.draft_target||'已有章节')+'」':'建议单独成节')+'：'+esc(s.draft_title||'')+'</h4>'+
         '<pre>'+esc(s.draft_html)+'</pre>'+
-        '<div class="acts"><button class="btn btn-ghost" type="button" data-copy="'+s.id+'">📋 复制草稿 HTML</button></div></div>';
+        '<div class="acts"><button class="btn btn-ghost owner-only" type="button" data-copy="'+s.id+'">📋 复制草稿 HTML</button></div></div>';
     }
     var conflict='';
     if(s.conflict_flag&&s.conflict_note){
@@ -161,12 +169,12 @@
       '<div class="item-body">'+esc(s.content||'')+'</div>'+
       conflict+
       '<div class="acts">'+
-        '<button class="btn btn-primary" type="button" data-digest="'+s.id+'">🤖 AI 消化</button>'+
-        '<button class="btn btn-ok" type="button" data-adopt="'+s.id+'">✅ 采纳</button>'+
-        '<button class="btn btn-ghost" type="button" data-score="'+s.id+'">📊 质量分</button>'+
-        (s.status!=='approved'?'<button class="btn btn-ok" type="button" data-approve="'+s.id+'">公开</button>':'')+
-        (s.status!=='rejected'?'<button class="btn btn-ghost" type="button" data-reject="'+s.id+'">驳回</button>':'')+
-        '<button class="btn btn-danger" type="button" data-del="'+s.id+'">删除</button>'+
+        '<button class="btn btn-primary owner-only" type="button" data-digest="'+s.id+'">🤖 AI 消化</button>'+
+        '<button class="btn btn-ok owner-only" type="button" data-adopt="'+s.id+'">✅ 采纳</button>'+
+        '<button class="btn btn-ghost owner-only" type="button" data-score="'+s.id+'">📊 质量分</button>'+
+        (s.status!=='approved'?'<button class="btn btn-ok owner-only" type="button" data-approve="'+s.id+'">公开</button>':'')+
+        (s.status!=='rejected'?'<button class="btn btn-ghost owner-only" type="button" data-reject="'+s.id+'">驳回</button>':'')+
+        '<button class="btn btn-danger owner-only" type="button" data-del="'+s.id+'">删除</button>'+
       '</div>'+draft+'</div>';
   }
   function filtered(){
@@ -190,7 +198,7 @@
   function load(opts){
     var silent=opts&&opts.silent;      // 静默刷新：保留上一步的操作结果提示
     if(!silent) setMsg(listMsg,'加载中…');
-    fetch(apiBase()+'?action=list',{headers:{'Accept':'application/json','x-admin-pass':pass}})
+    fetch(apiBase()+'?action=list',{headers:H()})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});})
       .then(function(x){
         if(!x.ok||!x.j||!Array.isArray(x.j.shares))throw new Error((x.j&&x.j.error)||'加载失败');
@@ -203,7 +211,7 @@
   }
 
   function post(body){
-    return fetch(apiBase(),{method:'POST',headers:{'Content-Type':'application/json','x-admin-pass':pass},body:JSON.stringify(body)})
+    return fetch(apiBase(),{method:'POST',headers:H({'Content-Type':'application/json'}),body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});});
   }
 
@@ -286,7 +294,7 @@
   });
 
   exportBtn.addEventListener('click',function(){
-    fetch(location.origin+'/api/shares-public?format=md',{headers:{'x-admin-pass':pass}})
+    fetch(location.origin+'/api/shares-public?format=md',{headers:H()})
       .then(function(r){
         if(!r.ok)return r.text().then(function(t){throw new Error(t.slice(0,120));});
         return r.text();
@@ -300,24 +308,36 @@
       .catch(function(e){setMsg(listMsg,'导出失败：'+((e&&e.message)||e),'err');});
   });
 
-  document.getElementById('loginBtn').addEventListener('click',function(){
-    pass=(passEl.value||'').trim();
-    if(!pass){setMsg(loginMsg,'请输入口令','err');return;}
-    setMsg(loginMsg,'验证中…');
-    fetch(apiBase()+'?action=list',{headers:{'x-admin-pass':pass}})
-      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});})
-      .then(function(x){
-        if(!x.ok||!x.j||!Array.isArray(x.j.shares))throw new Error((x.j&&x.j.error)||'口令不正确');
-        ALL=x.j.shares;
-        if(Array.isArray(x.j.chapters)){CHAPMAP={};x.j.chapters.forEach(function(c){CHAPMAP[c.id]=c.title;});}
-        loginCard.classList.add('hidden');
-        workCard.classList.remove('hidden');
-        exportBtn.disabled=false;
-        render();
-      })
-      .catch(function(e){setMsg(loginMsg,'进入失败：'+((e&&e.message)||e),'err');});
+  document.getElementById('loginBtn').addEventListener('click',async function(){
+    var acc=(document.getElementById('acc').value||'').trim();
+    var pwd=(passEl.value||'').trim();
+    if(!acc||!pwd){setMsg(loginMsg,'请输入登录账号和密码','err');return;}
+    setMsg(loginMsg,'登录中…');
+    try{
+      if(!window.CLAuth){throw new Error('认证脚本未加载');}
+      var lr=await CLAuth.signIn(acc,pwd);
+      if(!lr.ok){setMsg(loginMsg,lr.error||'登录失败','err');return;}
+      pass=(await CLAuth.getAccessToken())||'';
+      var profile=await CLAuth.getProfile(true);
+      if(!profile||(profile.role!=='owner'&&profile.role!=='teacher')){
+        await CLAuth.signOut(); pass='';
+        setMsg(loginMsg,'该后台仅限站主人或教师账号','err');return;
+      }
+      IS_OWNER=(profile.role==='owner');
+      var x=await fetch(apiBase()+'?action=list',{headers:H()})
+        .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};}).catch(function(){return {ok:false,j:{error:'返回格式异常'}};});});
+      if(!x.ok||!x.j||!Array.isArray(x.j.shares))throw new Error((x.j&&x.j.error)||'加载失败');
+      ALL=x.j.shares;
+      if(Array.isArray(x.j.chapters)){CHAPMAP={};x.j.chapters.forEach(function(c){CHAPMAP[c.id]=c.title;});}
+      loginCard.classList.add('hidden');
+      workCard.classList.remove('hidden');
+      if(!IS_OWNER) document.body.classList.add('readonly');
+      exportBtn.disabled=false;
+      render();
+    }catch(e){setMsg(loginMsg,'进入失败：'+((e&&e.message)||e),'err');}
   });
   passEl.addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginBtn').click();});
+  document.getElementById('acc').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('loginBtn').click();});
 })();
 </script>
 </body>

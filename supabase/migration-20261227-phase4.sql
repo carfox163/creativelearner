@@ -76,15 +76,15 @@ alter table public.homework enable row level security;
 alter table public.homework_submissions enable row level security;
 alter table public.messages_dm enable row level security;
 
+-- homework 整卷含考试答案，不设 authenticated 读策略（见 migration-20261227-batch2.sql）
 drop policy if exists "homework_read" on public.homework;
-create policy "homework_read" on public.homework for select to authenticated using (true);
 drop policy if exists "hw_sub_read_own" on public.homework_submissions;
 create policy "hw_sub_read_own" on public.homework_submissions for select to authenticated using (auth.uid() = student_id);
 
 -- 6) 显式授权（Management API 建表后 postgres 之外的角色默认拿不到权限，
 --    否则 PostgREST 会报 42501 permission denied）
 -- 最小授权：写一律只经 service_role 服务端函数，profiles 仅允许本人改昵称/班级
-grant select on public.homework to authenticated;
+-- homework 整卷含答案，不对 authenticated 开放表级 SELECT，读写全走 /api/homework
 grant select, insert, update, delete on public.homework, public.homework_submissions,
       public.messages_dm to service_role;
 grant select on public.profiles to anon, authenticated, service_role;

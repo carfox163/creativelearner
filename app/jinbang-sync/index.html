@@ -68,10 +68,12 @@
   .login .card{margin-bottom:0}
   .login input{width:100%;margin:10px 0}
   .hidden{display:none !important}
+  .readonly .owner-only{display:none!important}
   .flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-bottom:14px}
   .flow b{color:var(--ink)}
   .flow .arw{color:var(--brand);font-weight:700}
 </style>
+<script src="/assets/cl-auth.js"></script>
 </head>
 <body>
 
@@ -80,8 +82,9 @@
   <div class="login" id="loginBox">
     <div class="card">
       <h2>🔑 金考帮 · 群消息消化台</h2>
-      <div class="desc">用管理员口令登录。口令同时用于调用 AI 消化与读取群消息池。</div>
-      <input type="password" id="pass" placeholder="ADMIN_PASS" autocomplete="off">
+      <div class="desc">用 CreativeLearner 账号登录：<b>站主人</b>可入库/消化/采纳；<b>教师账户</b>可查看与导出。</div>
+      <input type="text" id="acc" placeholder="登录账号 / 工号" autocomplete="username">
+      <input type="password" id="pass" placeholder="登录密码" autocomplete="current-password">
       <div class="msg" id="loginMsg"></div>
       <div class="row" style="justify-content:flex-end">
         <button class="btn" id="backBtn" type="button">返回主页</button>
@@ -118,19 +121,19 @@
     </div>
 
     <!-- 上传 -->
-    <div class="card">
+    <div class="card owner-only">
       <h2>① 摄入群消息</h2>
       <div class="desc">支持「QQ 聊天记录导出器」导出的 <b>CSV（推荐，保留老师昵称）</b> / TXT / HTML，也可直接粘贴文本。</div>
       <div class="row">
         <input type="file" id="fileInput" accept=".csv,.txt,.html,.htm">
-        <button class="btn btn-primary btn-sm" id="uploadBtn" type="button">上传并入库</button>
+        <button class="btn btn-primary btn-sm owner-only" id="uploadBtn" type="button">上传并入库</button>
         <span style="font-size:12.5px;color:var(--sub)">或</span>
-        <button class="btn btn-sm" id="pasteToggle" type="button">📋 粘贴文本</button>
+        <button class="btn btn-sm owner-only" id="pasteToggle" type="button">📋 粘贴文本</button>
       </div>
       <div id="pasteArea" class="hidden" style="margin-top:10px">
         <textarea id="pasteBox" placeholder="把 QQ 导出的聊天记录文本粘贴到这里…"></textarea>
         <div class="row" style="margin-top:8px">
-          <button class="btn btn-primary btn-sm" id="pasteBtn" type="button">入库</button>
+          <button class="btn btn-primary btn-sm owner-only" id="pasteBtn" type="button">入库</button>
         </div>
       </div>
       <div class="msg" id="ingestMsg"></div>
@@ -143,11 +146,11 @@
     </div>
 
     <!-- 消化 -->
-    <div class="card">
+    <div class="card owner-only">
       <h2>② AI 批量消化</h2>
       <div class="desc">AI 读取消息池 + 手册各章节要点，挑出<b>值得写进手册</b>的内容，判定归属章节、给出质量分，并检查是否与手册现有条款矛盾。</div>
       <div class="row">
-        <button class="btn btn-primary" id="digestBtn" type="button">🤖 开始消化</button>
+        <button class="btn btn-primary owner-only" id="digestBtn" type="button">🤖 开始消化</button>
         <span style="font-size:12.5px;color:var(--sub)" id="digestHint"></span>
       </div>
       <div class="msg" id="digestMsg"></div>
@@ -187,7 +190,7 @@
       <div class="desc">已入库的原始群消息。AI 消化只针对这里的内容。</div>
       <div class="msglist" id="msgList"><div class="empty">加载中…</div></div>
       <div class="row" style="margin-top:12px">
-        <button class="btn btn-sm" id="resetBtn" type="button">🗑 清空消息池</button>
+        <button class="btn btn-sm owner-only" id="resetBtn" type="button">🗑 清空消息池</button>
       </div>
     </div>
   </div>
@@ -198,6 +201,7 @@
   'use strict';
 
   var pass = '';
+  var IS_OWNER = false;
   var ALL = [];
   var curStatus = 'pending';
   var TABS = { pending:'待审阅', adopted:'已采纳', merged:'已并入手册', rejected:'已驳回', all:'全部' };
@@ -206,7 +210,7 @@
   var passEl=document.getElementById('pass'), loginMsg=document.getElementById('loginMsg');
 
   function apiBase(){ return location.origin+'/api/qq-sync'; }
-  function H(extra){ return Object.assign({'Accept':'application/json','x-admin-pass':pass}, extra||{}); }
+  function H(extra){ return Object.assign({'Accept':'application/json','Authorization':'Bearer '+(pass||'')}, extra||{}); }
 
   function setMsg(el, text, kind){
     if(!el) return;
@@ -228,21 +232,36 @@
     });
   }
 
-  // ── 登录 ──
-  function doLogin(){
-    pass = (passEl.value||'').trim();
-    if(!pass){ setMsg(loginMsg,'请输入管理员口令','err'); return; }
-    api('stats').then(function(r){
-      if(r.status===401){ setMsg(loginMsg,'口令不正确','err'); return; }
+  // ── 登录（统一 Supabase Auth 角色体系）──
+  async function doLogin(){
+    var acc=(document.getElementById('acc').value||'').trim();
+    var pwd=(passEl.value||'').trim();
+    if(!acc||!pwd){ setMsg(loginMsg,'请输入登录账号和密码','err'); return; }
+    setMsg(loginMsg,'登录中…');
+    try{
+      if(!window.CLAuth){ throw new Error('认证脚本未加载'); }
+      var lr=await CLAuth.signIn(acc,pwd);
+      if(!lr.ok){ setMsg(loginMsg,lr.error||'登录失败','err'); return; }
+      pass=(await CLAuth.getAccessToken())||'';
+      var profile=await CLAuth.getProfile(true);
+      if(!profile||(profile.role!=='owner'&&profile.role!=='teacher')){
+        await CLAuth.signOut(); pass='';
+        setMsg(loginMsg,'该后台仅限站主人或教师账号','err'); return;
+      }
+      IS_OWNER=(profile.role==='owner');
+      var r=await api('stats');
+      if(r.status===401){ setMsg(loginMsg,'登录已过期，请重试','err'); return; }
       if(!r.ok){ setMsg(loginMsg,'服务暂不可用（'+r.status+'）','err'); return; }
       setMsg(loginMsg,'');
       loginBox.classList.add('hidden');
       mainBox.classList.remove('hidden');
+      if(!IS_OWNER) document.body.classList.add('readonly');
       loadAll();
-    }).catch(function(e){ setMsg(loginMsg,'网络错误：'+(e&&e.message||e),'err'); });
+    }catch(e){ setMsg(loginMsg,'网络错误：'+(e&&e.message||e),'err'); }
   }
   document.getElementById('loginBtn').addEventListener('click', doLogin);
   passEl.addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+  document.getElementById('acc').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
   document.getElementById('backBtn').addEventListener('click', function(){ location.href='../../index.html'; });
 
   // ── 统计 ──
@@ -296,12 +315,12 @@
         (d.source_quote?'<div class="quote"><div class="lbl">群聊出处</div>'+esc(d.source_quote)+'</div>':'') +
         '<div class="acts" data-id="'+esc(d.id)+'">' +
           (d.status==='pending'
-            ? '<button class="btn btn-sm btn-primary" data-act="adopt">✅ 采纳</button>'+
-              '<button class="btn btn-sm" data-act="reject">✖ 驳回</button>'
+            ? '<button class="btn btn-sm btn-primary owner-only" data-act="adopt">✅ 采纳</button>'+
+              '<button class="btn btn-sm owner-only" data-act="reject">✖ 驳回</button>'
             : '')+
           (d.status==='adopted'
-            ? '<button class="btn btn-sm btn-primary" data-act="merged">📌 标记为已并入手册正文</button>'+
-              '<button class="btn btn-sm" data-act="reject">✖ 撤回</button>'
+            ? '<button class="btn btn-sm btn-primary owner-only" data-act="merged">📌 标记为已并入手册正文</button>'+
+              '<button class="btn btn-sm owner-only" data-act="reject">✖ 撤回</button>'
             : '')+
           (d.content_html?'<button class="btn btn-sm" data-act="copy">📋 复制 HTML</button>':'')+
         '</div>' +

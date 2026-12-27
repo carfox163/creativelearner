@@ -144,10 +144,31 @@ export default async (req) => {
     if (toId === actor.id) return json(400, { error: "不能给自己发私信" });
 
     const tu = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(toId) +
-      "&select=id,student_no,real_name,nickname,role,class_name,banned&limit=1", { headers: sbHeaders() });
+      "&select=id,student_no,real_name,nickname,role,class_name,scope_classes,banned&limit=1", { headers: sbHeaders() });
     const rows = tu.ok ? await tu.json().catch(function () { return []; }) : [];
     const target = Array.isArray(rows) ? rows[0] : null;
     if (!target) return json(404, { error: "收件人不存在" });
+    if (target.banned) return json(403, { error: "收件人账号已停用" });
+
+    // 与 GET ?action=targets 一致的收发关系校验，防止通过接口绕过班级隔离
+    const tScope = normScope(target.scope_classes);
+    const myClass = actor.class_name || "";
+    let allowed = false;
+    if (actor.role === "owner") allowed = true;
+    else if (actor.role === "teacher") {
+      allowed = target.role === "owner" || (
+        target.role === "student" && actor.scope.length &&
+        (actor.scope.indexOf("*") >= 0 || actor.scope.indexOf(target.class_name || "") >= 0)
+      );
+    } else {
+      allowed = target.role === "owner" || (
+        target.role === "teacher" && (
+          (myClass && tScope.indexOf(myClass) >= 0) || tScope.indexOf("*") >= 0 ||
+          (target.class_name && target.class_name === myClass)
+        )
+      );
+    }
+    if (!allowed) return json(403, { error: "只能给本班老师、本班学生或站主人发送私信" });
 
     const row = {
       from_id: actor.id,

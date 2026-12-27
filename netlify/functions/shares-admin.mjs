@@ -1,6 +1,6 @@
 // 金考帮 · 经验分享 · 管理员端（serverless function）
 // 浏览器 → 本站 /api/shares-admin → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
-// 鉴权：请求头 x-admin-pass 与环境变量 ADMIN_PASS 比对，不通过一律 401。
+// 鉴权：统一 Supabase Auth 角色体系 —— owner 全部权限；teacher 只读查看；学生 401。
 //
 // 本函数承载「增量升级金考帮」的闭环（建议①③④）：
 //   GET  ?action=list       列出全部分享（含待审 / 已采纳 / 已驳回），按时间倒序
@@ -27,7 +27,7 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
-const ADMIN_PASS = process.env.ADMIN_PASS || "";
+import { resolveActor } from "./_actor.mjs";
 
 // 手册章节（id → 标题），用于定位相关章节
 const CHAPTERS = [
@@ -58,10 +58,13 @@ function supabaseHeaders(extra) {
   };
 }
 
-function authorized(req) {
-  if (!ADMIN_PASS) return false;
-  const pass = String(req.headers.get("x-admin-pass") || "").trim();
-  return pass === ADMIN_PASS;
+async function authorized(req) {
+  const r = await resolveActor(req, { roles: ["owner", "teacher"] });
+  return r.ok;
+}
+async function ownerOnly(req) {
+  const r = await resolveActor(req, { roles: ["owner"] });
+  return r.ok;
 }
 
 function stripTags(html) {
@@ -243,8 +246,8 @@ export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
   }
-  if (!authorized(req)) {
-    return json(401, { error: "管理员口令不正确或未登录" });
+  if (!(await authorized(req))) {
+    return json(401, { error: "请以站主人或教师账号登录" });
   }
 
   const url = new URL(req.url);
@@ -288,6 +291,9 @@ export default async (req) => {
     body = await req.json();
   } catch (e) {
     return json(400, { error: "请求体不是合法 JSON" });
+  }
+  if (!(await ownerOnly(req))) {
+    return json(403, { error: "金考帮审核、采纳与消化操作仅限站主人，教师账号可查看" });
   }
   const act = String(body.action || "");
   const id = Number(body.id);

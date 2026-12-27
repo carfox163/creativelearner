@@ -20,7 +20,7 @@
 //   POST ?action=reset     清空消息池（重新导出时用）
 //
 // 鉴权：
-//   · 写操作（ingest/digest/adopt/reject/reset）与统计读取需要 x-admin-pass
+//   · 统一角色鉴权：owner 全权限；teacher 只读查看；采集通道另用 x-ingest-key
 //   · 但 ingest 允许 ingest_key 环境变量替代（给机器人推送用，避免把管理员口令写进机器人配置）
 //   · 手册运行时注入走另一条独立通道 GET ?action=published（口令保护，见手册页）
 //
@@ -28,6 +28,7 @@
 //          保证流水线不因模型不可用而中断。
 
 import crypto from "node:crypto";
+import { resolveActor } from "./_actor.mjs";
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 // 服务端密钥：Netlify 用 SUPABASE_SECRET_KEY，Cloudflare Worker 历史上用的是
@@ -36,8 +37,9 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
-const ADMIN_PASS = process.env.ADMIN_PASS || "";
 const INGEST_KEY = process.env.JB_INGEST_KEY || "";
+// 令牌签名密钥独立配置；未配置时回退服务端 service_role 密钥，绝不再复用后台口令 ADMIN_PASS
+const JB_SECRET = process.env.JB_TOKEN_SECRET || SUPABASE_KEY || "";
 
 // 允许采集的群（逗号分隔）。留空 = 不限制。
 const ALLOWED_GROUPS = (process.env.JB_ALLOWED_GROUPS || "")
@@ -125,16 +127,21 @@ function passLooksRight(s) {
   return n.indexOf("ilove") >= 0 && n.indexOf("creativelearner") >= 0;
 }
 
-function isAdmin(req) {
-  const pass = req.headers.get("x-admin-pass") || "";
-  if (!ADMIN_PASS) return false;
-  return pass === ADMIN_PASS;
+// 统一角色鉴权：owner 全权限，teacher 只读查看（与 GET ?action=targets 口径一致）
+async function isAdmin(req) {
+  const r = await resolveActor(req, { roles: ["owner", "teacher"] });
+  return r.ok;
 }
-function isIngestor(req) {
-  if (isAdmin(req)) return true;
-  const k = req.headers.get("x-ingest-key") || "";
+async function isOwner(req) {
+  const r = await resolveActor(req, { roles: ["owner"] });
+  return r.ok;
+}
+function hasIngestKey(req) {
   if (!INGEST_KEY) return false;
-  return k === INGEST_KEY;
+  return (req.headers.get("x-ingest-key") || "") === INGEST_KEY;
+}
+async function isIngestor(req) {
+  return (await isAdmin(req)) || hasIngestKey(req);
 }
 
 // 手册令牌：用「服务端密钥」签发的无状态令牌。
@@ -145,7 +152,7 @@ function isIngestor(req) {
 function verifyToken(req) {
   const tok = req.headers.get("x-jb-token") || urlParam(req, "token");
   if (!tok) return false;
-  const secret = process.env.JB_TOKEN_SECRET || ADMIN_PASS || "";
+  const secret = JB_SECRET;
   if (!secret) return false;
   const now = Math.floor(Date.now() / 1000 / 1800);
   for (const d of [-1, 0, 1]) {
@@ -157,7 +164,7 @@ function verifyToken(req) {
   return false;
 }
 function issueToken() {
-  const secret = process.env.JB_TOKEN_SECRET || ADMIN_PASS || "";
+  const secret = JB_SECRET;
   const stamp = Math.floor(Date.now() / 1000 / 1800);
   return crypto.createHmac("sha256", secret).update("jb-increment|" + stamp).digest("hex");
 }
@@ -727,7 +734,7 @@ export default async (req, context) => {
     // 手册页解密成功后用口令换一枚短期令牌，再带着令牌取增量。
     // 令牌由服务端密钥签发（无状态、30 分钟一档），签发前先校验口令合法性。
     if (isGet && action === "token") {
-      const secret = process.env.JB_TOKEN_SECRET || ADMIN_PASS || "";
+      const secret = JB_SECRET;
       const given = url.searchParams.get("pass") || "";
       if (!secret) return json(500, { error: "服务端未配置令牌密钥" });
       if (!given) return json(401, { error: "口令未提供" });
@@ -743,7 +750,7 @@ export default async (req, context) => {
     //   merged   已并入加密手册正文并重新发布 → 不再运行时注入，避免与正文重复
     //   rejected 已驳回
     if (isGet && action === "published") {
-      if (!isAdmin(req) && !verifyToken(req)) return json(401, { error: "需要管理员口令或有效令牌" });
+      if (!(await isAdmin(req)) && !verifyToken(req)) return json(401, { error: "需要站主人/教师账号或有效令牌" });
       const st = await sb("qq_sync_state?scope=eq.manual&select=last_digest_id,last_merged_at");
       const lastId = (st.data && st.data[0] && st.data[0].last_digest_id) || 0;
       const r = await sb(
@@ -754,9 +761,9 @@ export default async (req, context) => {
       return json(200, { ok: true, last_digest_id: lastId, items: r.data || [] });
     }
 
-    // ── 其余全部需要鉴权
-    if (!isIngestor(req) && !isAdmin(req)) {
-      return json(401, { error: "需要管理员口令或采集密钥" });
+    // ── 其余全部需要鉴权（owner / teacher 角色令牌，或采集密钥）
+    if (!(await isIngestor(req))) {
+      return json(401, { error: "需要站主人/教师账号或采集密钥", needLogin: true });
     }
 
     // ================= GET =================
@@ -832,6 +839,9 @@ export default async (req, context) => {
     // ================= POST =================
     if (req.method !== "POST") {
       return json(405, { error: "仅支持 GET / POST" });
+    }
+    if (!(await isOwner(req)) && !hasIngestKey(req)) {
+      return json(403, { error: "写入仅限站主人或采集密钥，教师账号可查看" });
     }
 
     let body = {};

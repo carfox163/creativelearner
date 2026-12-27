@@ -22,7 +22,7 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
-const ADMIN_PASS = process.env.ADMIN_PASS || "";
+import { resolveActor } from "./_actor.mjs";
 
 const TOPICS = ["题库导入", "命题审核", "答题卡", "阅卷", "评分标准", "扫描识别", "成绩归档", "OBE", "系统权限", "其他"];
 
@@ -105,10 +105,9 @@ async function sourceHash(req) {
   return { hash: await sha256("fp:" + ua + "|" + ref + salt), via: "fingerprint" };
 }
 
-function authorized(req) {
-  if (!ADMIN_PASS) return false;
-  const pass = String(req.headers.get("x-admin-pass") || "").trim();
-  return pass === ADMIN_PASS;
+async function authorized(req) {
+  const r = await resolveActor(req, { roles: ["owner", "teacher"] });
+  return r.ok;
 }
 
 // 章节 id → 标题；非法 id 回落为「其他」
@@ -162,8 +161,8 @@ export default async (req) => {
   if (req.method === "GET") {
     // 建议③：导出 Markdown（管理员口令保护，避免被当成公开爬取源）
     if (url.searchParams.get("format") === "md") {
-      if (!authorized(req)) {
-        return json(401, { error: "导出需要管理员口令（x-admin-pass）" });
+      if (!(await authorized(req))) {
+        return json(401, { error: "导出需要站主人或教师账号登录" });
       }
       const up = await fetch(
         SUPABASE_URL + "/rest/v1/share_experiences?status=eq.approved" +

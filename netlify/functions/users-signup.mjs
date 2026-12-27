@@ -82,7 +82,7 @@ export default async (req) => {
 
   // ---------- 查重：账号 / 手机 / 邮箱（精确过滤，避免全表拉取超过 PostgREST 1000 行上限） ----------
   const checks = [
-    { q: "student_no=ilike." + encodeURIComponent(accountKey), msg: "该账号已被注册，请更换" },
+    { q: "student_no=eq." + encodeURIComponent(accountKey), msg: "该账号已被注册，请更换" },
     { q: "phone=eq." + encodeURIComponent(phone), msg: "该手机号已被注册，请更换" },
     { q: "email=eq." + encodeURIComponent(emailKey), msg: "该邮箱已被注册，请更换" }
   ];

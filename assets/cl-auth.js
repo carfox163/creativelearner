@@ -66,9 +66,25 @@
     return client;
   }
 
-  // 账号 → 内部伪邮箱 slug（与后端 users-signup 保持同一字符映射）
+  // 账号 → 内部伪邮箱 slug（早期后台建号使用的映射，保留用于兼容存量账号）
   function slugAccount(account) {
     return String(account == null ? "" : account).trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+  }
+
+  // 账号 → 无碰撞内部伪邮箱前缀（逐字节 hex，与 users-signup / users-admin 一致）
+  function hexAccount(account) {
+    var text = String(account == null ? "" : account).trim().toLowerCase();
+    var out = "";
+    try {
+      var bytes = new TextEncoder().encode(text);
+      for (var i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+    } catch (e) {
+      for (var j = 0; j < text.length; j++) {
+        var code = text.charCodeAt(j);
+        out += ("00" + code.toString(16)).slice(code > 255 ? -4 : -2);
+      }
+    }
+    return out;
   }
 
   // 展示称呼：昵称优先，留空则用实名
@@ -138,7 +154,7 @@
     return signIn(account, pwd);
   }
 
-  // 登录：账号 + 密码（内部伪邮箱 slug 映射）
+  // 登录：账号 + 密码（先试无碰撞 hex 伪邮箱，失败回退旧 slug 伪邮箱以兼容存量账号）
   async function signIn(account, password) {
     var acc = String(account == null ? "" : account).trim();
     var pwd = String(password == null ? "" : password);
@@ -148,8 +164,13 @@
     var c = await ensureClient();
     if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
 
-    var res = await c.auth.signInWithPassword({ email: slugAccount(acc) + "@student.local", password: pwd });
-    if (res.error) return { ok: false, error: friendlyError(res.error), user: null };
+    var res = await c.auth.signInWithPassword({ email: hexAccount(acc) + "@student.local", password: pwd });
+    if (res.error) {
+      // 存量账号（自助注册口径升级前 / 早期后台建号）仍使用 slug 伪邮箱，回退一次
+      var legacy = await c.auth.signInWithPassword({ email: slugAccount(acc) + "@student.local", password: pwd });
+      if (legacy.error) return { ok: false, error: friendlyError(res.error), user: null };
+      res = legacy;
+    }
     profileCache = null;
     // 禁用账号拦截：拉取档案，若已被禁用则立即登出并提示
     var profile = await getProfile(true);
@@ -278,6 +299,7 @@
     getAccessToken: getAccessToken,
     changePassword: changePassword,
     roleLabel: roleLabel,
-    slugAccount: slugAccount
+    slugAccount: slugAccount,
+    hexAccount: hexAccount
   };
 })();

@@ -86,6 +86,26 @@ async function resolveUser(req) {
   };
 }
 
+// ---------- 后台可配置项（学期结束日期） ----------
+async function getSetting(key) {
+  try {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/app_settings?key=eq." + encodeURIComponent(key) +
+      "&select=value&limit=1", { headers: sbHeaders() });
+    if (!r.ok) return null;
+    const rows = await r.json().catch(function () { return []; });
+    const v = Array.isArray(rows) && rows[0] ? rows[0].value : null;
+    return v === undefined ? null : v;
+  } catch (e) { return null; }
+}
+async function setSetting(key, value, actor) {
+  const up = await fetch(SUPABASE_URL + "/rest/v1/app_settings?on_conflict=key", {
+    method: "POST",
+    headers: sbHeaders({ Prefer: "resolution=merge-duplicates" }),
+    body: JSON.stringify([{ key: key, value: value, updated_by: actor.name, updated_at: new Date().toISOString() }])
+  });
+  return up.ok;
+}
+
 // ---------- 判分 ----------
 function normAns(s) {
   return String(s == null ? "" : s).trim().toUpperCase().replace(/\s+/g, " ");
@@ -119,6 +139,30 @@ export default async (req) => {
   if (!au.ok) return json(au.status, { error: au.error, needLogin: !!au.needLogin });
   const actor = au.actor;
   const isStaff = actor.role === "owner" || actor.role === "teacher";
+
+  // ---------------- 后台配置读取 ----------------
+  if (req.method === "GET" && action === "settings") {
+    return json(200, { term_end_at: await getSetting("term_end_at"), can_configure: actor.role === "owner" });
+  }
+
+  // ---------------- 自建试题库列表 ----------------
+  if (req.method === "GET" && action === "custom-papers") {
+    let q = SUPABASE_URL + "/rest/v1/qb_custom_papers?select=*&order=created_at.desc&limit=200";
+    if (actor.role !== "owner") {
+      q += "&or=(owner_id=eq." + encodeURIComponent(actor.id) + ",shared=eq.true)";
+    }
+    const up = await fetch(q, { headers: sbHeaders() });
+    const rows = up.ok ? await up.json().catch(function () { return []; }) : [];
+    const items = (Array.isArray(rows) ? rows : []).map(function (r) {
+      return {
+        id: r.id, title: r.title, class_name: r.class_name, shared: !!r.shared,
+        owner_id: r.owner_id, owner_name: r.owner_name, created_at: r.created_at,
+        label: (r.owner_name || "教师") + "教师自建试题 · " + r.title,
+        question_count: (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions.length : 0
+      };
+    });
+    return json(200, { items: items });
+  }
 
   // ---------------- 列表 ----------------
   if (req.method === "GET" && action === "list") {
@@ -213,6 +257,83 @@ export default async (req) => {
   try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
   const action2 = String(body.action || "");
 
+  // ---------------- 后台配置：学期结束日期（仅 owner） ----------------
+  if (action2 === "set-term-end") {
+    if (actor.role !== "owner") return json(403, { error: "仅站主人可配置学期结束日期" });
+    let v = null;
+    if (body.term_end_at) {
+      const d = new Date(body.term_end_at);
+      if (isNaN(d.getTime())) return json(400, { error: "学期结束日期格式不正确" });
+      v = d.toISOString();
+    }
+    const ok = await setSetting("term_end_at", v, actor);
+    if (!ok) return json(502, { error: "保存配置失败" });
+    return json(200, { ok: true, term_end_at: v,
+      message: v ? ("已设置本学期期末：" + v.slice(0, 16).replace("T", " ") + "，未填截止时间的作业将自动于期末到期")
+                 : "已清空学期结束日期，未填截止时间的作业默认不过期" });
+  }
+
+  // ---------------- 教师自建试题库（后台 QB 文件夹） ----------------
+  if (action2 === "save-custom-paper") {
+    if (!isStaff) return json(403, { error: "仅教师与站主人可保存自建试题" });
+    const title = clean(body.title, 120);
+    if (!title) return json(400, { error: "请填写试题名称" });
+    const qs = Array.isArray(body.paper && body.paper.questions) ? body.paper.questions : [];
+    if (!qs.length) return json(400, { error: "试卷里还没有题目" });
+    if (qs.length > 200) return json(400, { error: "单份试卷题目不能超过 200 题" });
+    const questions = qs.map(function (q, i) {
+      return {
+        no: i + 1,
+        type: String(q.type || "single"),
+        stem: clean(q.stem, 4000),
+        passage: clean(q.passage, 20000),
+        options: Array.isArray(q.options) ? q.options.map(function (o) { return clean(o, 500); }).slice(0, 8) : [],
+        answer: clean(q.answer, 500),
+        explain: clean(q.explain, 4000),
+        score: Math.max(0, Math.min(100, Number(q.score || 0)))
+      };
+    });
+    const paper = { title: title, instructions: clean(body.instructions, 4000), questions: questions };
+    const up = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers", {
+      method: "POST", headers: sbHeaders({ Prefer: "return=representation" }),
+      body: JSON.stringify({
+        title: title, owner_id: actor.id, owner_name: actor.name,
+        class_name: clean(body.class_name, 40), paper_json: paper, shared: !!body.shared
+      })
+    });
+    if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "保存失败", detail: d }); }
+    return json(200, { ok: true, message: "已存入自建试题库：" + actor.name + "教师自建试题 · " + title });
+  }
+
+  if (action2 === "load-custom-paper" || action2 === "toggle-custom-share" || action2 === "delete-custom-paper") {
+    if (!isStaff) return json(403, { error: "仅教师与站主人可访问自建试题库" });
+    const id = clean(body.id, 40);
+    if (!id) return json(400, { error: "缺少试题 id" });
+    const g = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers?id=eq." + encodeURIComponent(id) + "&select=*&limit=1", { headers: sbHeaders() });
+    const grows = g.ok ? await g.json().catch(function () { return []; }) : [];
+    const p = Array.isArray(grows) ? grows[0] : null;
+    if (!p) return json(404, { error: "自建试题不存在" });
+    const mine = actor.role === "owner" || p.owner_id === actor.id;
+    if (action2 === "load-custom-paper") {
+      if (!mine && !p.shared) return json(403, { error: "该试题未公开分享" });
+      return json(200, { paper: p.paper_json, title: p.title,
+        label: (p.owner_name || "教师") + "教师自建试题 · " + p.title,
+        shared: !!p.shared, mine: mine });
+    }
+    if (!mine) return json(403, { error: "只能修改或删除本人自建的试题" });
+    if (action2 === "delete-custom-paper") {
+      const d = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: sbHeaders() });
+      if (!d.ok) return json(502, { error: "删除失败" });
+      return json(200, { ok: true, message: "已删除" });
+    }
+    const u = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers?id=eq." + encodeURIComponent(id), {
+      method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+      body: JSON.stringify({ shared: !!body.shared, updated_at: new Date().toISOString() })
+    });
+    if (!u.ok) return json(502, { error: "更新分享状态失败" });
+    return json(200, { ok: true, shared: !!body.shared, message: body.shared ? "已公开分享给其他教师" : "已取消分享" });
+  }
+
   // ---------------- 创建 ----------------
   if (action2 === "create") {
     if (!isStaff) return json(403, { error: "仅教师与站主人可发布作业与考试" });
@@ -244,6 +365,11 @@ export default async (req) => {
 
     const kind = body.kind === "exam" ? "exam" : "homework";
     const status = body.status === "draft" ? "draft" : "published";
+    // 截止时间默认：未填时取后台配置的「本学期期末」；未配置则不过期（null）
+    const termEnd = await getSetting("term_end_at");
+    const dueIso = body.due_at ? new Date(body.due_at).toISOString() : (termEnd || null);
+    let lateIso = body.late_due_at ? new Date(body.late_due_at).toISOString() : null;
+    if (!body.due_at && termEnd && body.allow_late && !lateIso) lateIso = termEnd;
     const row = {
       class_name: cls,
       title: title,
@@ -255,9 +381,9 @@ export default async (req) => {
       question_count: questions.length,
       total_score: totalScore,
       open_at: body.open_at ? new Date(body.open_at).toISOString() : null,
-      due_at: body.due_at ? new Date(body.due_at).toISOString() : null,
+      due_at: dueIso,
       allow_late: !!body.allow_late,
-      late_due_at: body.late_due_at ? new Date(body.late_due_at).toISOString() : null,
+      late_due_at: lateIso,
       auto_grade: body.auto_grade !== false,
       status: status,
       author_id: actor.id,

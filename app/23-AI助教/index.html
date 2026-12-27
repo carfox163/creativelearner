@@ -370,8 +370,16 @@ async function initRealtime(){
     const cfg = await api('realtime-config',{code:S.cls.code});
     if(cfg.__offline || cfg.__err || !cfg.classId) return;
     if(S.realtime){ try{ S.realtime.removeAllChannels(); }catch(e){} S.realtime=null; }
+    // 携带登录用户 JWT 订阅：RLS 收紧后仅 authenticated 且本班成员可读，
+    // 只用 anon key 会被策略拒绝；取不到令牌时降级为不订阅（不影响轮询）。
+    const rtToken = (typeof CLAuth !== 'undefined' && CLAuth.getAccessToken)
+      ? await CLAuth.getAccessToken().catch(function(){ return ''; }) : '';
+    if(!rtToken) return;
     const sb = supabase.createClient(RT_URL, RT_ANON, {
-      realtime:{ params:{eventsPerSecond:20} }
+      realtime:{ params:{eventsPerSecond:20}, accessToken: async function(){
+        return (typeof CLAuth !== 'undefined' && CLAuth.getAccessToken)
+          ? (await CLAuth.getAccessToken().catch(function(){ return ''; })) : '';
+      } }
     });
     S.realtime = sb;
     const cid = cfg.classId;

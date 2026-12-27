@@ -16,7 +16,7 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
-const ADMIN_PASS = process.env.ADMIN_PASS || "";
+import { resolveActor as baseResolveActor } from "./_actor.mjs";
 
 const CATEGORIES = ["论文", "讲座", "讲义", "概念"];
 const PAPER_STATUS = ["pending", "approved", "rejected"];
@@ -37,36 +37,12 @@ function supabaseHeaders(extra) {
   };
 }
 
-// 解析操作者：Bearer 令牌 → profiles → 仅 owner 放行
-async function resolveActor(req) {
-  const raw = String(req.headers.get("authorization") || "");
-  const m = raw.match(/^Bearer\s+(.+)$/i);
-  if (!m) return { ok: false, status: 401, error: "请先登录站主人账号", needLogin: true };
-  const token = m[1].trim();
-
-  let user = null;
-  try {
-    const up = await fetch(SUPABASE_URL + "/auth/v1/user", {
-      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token }
-    });
-    if (!up.ok) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
-    user = await up.json();
-  } catch (e) {
-    return { ok: false, status: 502, error: "鉴权服务暂不可用：" + e.message };
-  }
-  if (!user || !user.id) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
-
-  const pu = await fetch(
-    SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
-      "&select=student_no,real_name,nickname,role,banned&limit=1",
-    { headers: supabaseHeaders() }
-  );
-  const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
-  const p = Array.isArray(rows) ? rows[0] : null;
-  if (!p) return { ok: false, status: 403, error: "账号档案不存在" };
-  if (p.banned) return { ok: false, status: 403, error: "该账号已被停用" };
-  if (p.role !== "owner") return { ok: false, status: 403, error: "论文审核后台仅限站主人（一级管理员）使用" };
-  return { ok: true, actor: { account: p.student_no || "", name: p.nickname || p.real_name || p.student_no || "站主人" } };
+// 统一使用 _actor.mjs 的角色鉴权，避免分叉实现
+function resolveActor(req) {
+  return baseResolveActor(req, {
+    roles: ["owner"],
+    denyText: "论文审核后台仅限站主人（一级管理员）使用"
+  });
 }
 
 function clean(s, max) {

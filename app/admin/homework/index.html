@@ -77,6 +77,40 @@
   </div>
 
   <div id="panel" class="hidden">
+    <!-- 学期结束日期（站主人可配置；未配置则不过期） -->
+    <div class="card hidden" id="termCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:16px">📅 学期结束日期（默认到期日）</h2>
+          <p class="tip" id="termTip">新建作业/考试未填截止时间时，自动以本学期期末为截止时间；此处未配置则默认不过期。</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <input id="termEnd" type="datetime-local" style="max-width:220px">
+          <button class="btn btn-primary btn-sm" id="termSaveBtn" type="button">保存设置</button>
+          <button class="btn btn-ghost btn-sm" id="termClearBtn" type="button">清空（不过期）</button>
+        </div>
+      </div>
+      <p class="msg" id="termMsg"></p>
+    </div>
+
+    <!-- 教师自建试题库（后台 QB 文件夹，不写公开仓库） -->
+    <div class="card" id="customCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:16px">📚 自建试题库（署名「xx教师自建试题」）</h2>
+          <p class="tip">存于后台数据库，不进公开题库仓；公开分享后可被其他教师载入复用，作业快照保留原署名。</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <select id="customList" style="max-width:300px"><option value="">（暂无自建试题）</option></select>
+          <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">载入到当前试卷</button>
+          <button class="btn btn-ghost btn-sm" id="customSaveBtn" type="button">保存当前试卷</button>
+          <button class="btn btn-ghost btn-sm" id="customShareBtn" type="button">切换公开分享</button>
+          <button class="btn btn-bad btn-sm" id="customDelBtn" type="button">删除</button>
+        </div>
+      </div>
+      <p class="msg" id="customMsg"></p>
+    </div>
+
     <div class="card">
       <div class="toolbar">
         <input id="kw" type="text" placeholder="搜索标题" style="max-width:220px">
@@ -114,7 +148,7 @@
       <input id="cInstr" type="text" placeholder="如 限时 30 分钟，独立完成" maxlength="4000">
       <div class="row">
         <div><label>开始时间（可空）</label><input id="cOpen" type="datetime-local"></div>
-        <div><label>截止时间（可空＝本学期末）</label><input id="cDue" type="datetime-local"></div>
+        <div><label>截止时间（可空＝本学期期末；未配置则不过期）</label><input id="cDue" type="datetime-local"></div>
         <div><label>允许补交</label><select id="cLate"><option value="0">不允许</option><option value="1">允许</option></select></div>
         <div><label>补交截止（可空）</label><input id="cLateDue" type="datetime-local"></div>
       </div>
@@ -229,6 +263,47 @@ D"></textarea>
     return fetch("/api/users-admin?action="+encodeURIComponent(action)+(query?("&"+query):""),{headers:headers});
   }
   function showGate(t){panel.classList.add("hidden");gate.classList.remove("hidden");gateMsg.textContent=t||"";}
+
+  // ---------- 学期结束日期配置 ----------
+  var customPapers=[];
+  async function loadSettings(){
+    var res=await api("settings"); var d=await res.json().catch(function(){return{};});
+    if(!res.ok) return;
+    var el=document.getElementById("termEnd");
+    if(d.term_end_at){
+      el.value=new Date(d.term_end_at).toISOString().slice(0,16);
+      document.getElementById("termTip").textContent="已配置：本学期期末 "+fmt(d.term_end_at)+"。新建作业/考试未填截止时间时自动到期于此日期。";
+    }else{
+      el.value="";
+      document.getElementById("termTip").textContent="尚未配置学期结束日期；新建作业/考试未填截止时间时默认不过期。";
+    }
+    if(me&&me.role==="owner") document.getElementById("termCard").classList.remove("hidden");
+  }
+  async function saveTermEnd(val){
+    await freshToken();
+    var res=await api("set-term-end",null,{method:"POST",body:JSON.stringify({action:"set-term-end",term_end_at:val})});
+    var d=await res.json().catch(function(){return{};});
+    say(document.getElementById("termMsg"),d.error||d.message||"已保存",res.ok);
+    if(res.ok) await loadSettings();
+  }
+
+  // ---------- 教师自建试题库 ----------
+  async function loadCustomPapers(){
+    await freshToken();
+    var res=await api("custom-papers"); var d=await res.json().catch(function(){return{};});
+    customPapers=Array.isArray(d.items)?d.items:[];
+    var sel=document.getElementById("customList");
+    sel.innerHTML='<option value="">（暂无自建试题）</option>';
+    customPapers.forEach(function(p){
+      var o=document.createElement("option");o.value=p.id;
+      o.textContent=(p.shared?"[公开] ":"[私有] ")+p.label+" · "+p.question_count+"题";
+      sel.appendChild(o);
+    });
+  }
+  function selectedCustom(){
+    var id=document.getElementById("customList").value;
+    return customPapers.filter(function(p){return p.id===id;})[0]||null;
+  }
 
   // ---------- 列表 ----------
   async function loadClasses(){
@@ -514,6 +589,55 @@ D"></textarea>
   }
 
   // ---------- 绑定 ----------
+  document.getElementById("termSaveBtn").addEventListener("click",function(){
+    saveTermEnd(document.getElementById("termEnd").value||null);
+  });
+  document.getElementById("termClearBtn").addEventListener("click",function(){ saveTermEnd(null); });
+  document.getElementById("customSaveBtn").addEventListener("click",async function(){
+    var title=document.getElementById("cTitle").value.trim();
+    if(!title){say(document.getElementById("customMsg"),"请先在下方「新建作业/考试」填写试卷标题",false);return;}
+    if(!basket.length){say(document.getElementById("customMsg"),"试卷还没有题目，请先组卷",false);return;}
+    var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0)};});
+    await freshToken();
+    var res=await api("save-custom-paper",null,{method:"POST",body:JSON.stringify({
+      action:"save-custom-paper",title:title,class_name:document.getElementById("cClass").value||"",
+      instructions:document.getElementById("cInstr").value||"",paper:{title:title,questions:clean},shared:false
+    })});
+    var d=await res.json().catch(function(){return{};});
+    say(document.getElementById("customMsg"),d.error||d.message||"已保存",res.ok);
+    if(res.ok) await loadCustomPapers();
+  });
+  document.getElementById("customLoadBtn").addEventListener("click",async function(){
+    var p=selectedCustom(); if(!p){say(document.getElementById("customMsg"),"请先选择一份自建试题",false);return;}
+    await freshToken();
+    var res=await api("load-custom-paper",null,{method:"POST",body:JSON.stringify({action:"load-custom-paper",id:p.id})});
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){say(document.getElementById("customMsg"),d.error||"载入失败",false);return;}
+    var qs=(d.paper&&Array.isArray(d.paper.questions))?d.paper.questions:[];
+    basket=qs.map(function(q){return Object.assign({},q);});
+    document.getElementById("cTitle").value=d.title||p.title||"";
+    document.getElementById("editor").classList.remove("hidden");
+    renderBasket();
+    say(document.getElementById("customMsg"),"已载入："+(d.label||p.label)+"（"+basket.length+" 题）",true);
+  });
+  document.getElementById("customShareBtn").addEventListener("click",async function(){
+    var p=selectedCustom(); if(!p){say(document.getElementById("customMsg"),"请先选择一份自建试题",false);return;}
+    await freshToken();
+    var res=await api("toggle-custom-share",null,{method:"POST",body:JSON.stringify({action:"toggle-custom-share",id:p.id,shared:!p.shared})});
+    var d=await res.json().catch(function(){return{};});
+    say(document.getElementById("customMsg"),d.error||d.message||"已更新",res.ok);
+    if(res.ok) await loadCustomPapers();
+  });
+  document.getElementById("customDelBtn").addEventListener("click",async function(){
+    var p=selectedCustom(); if(!p){say(document.getElementById("customMsg"),"请先选择一份自建试题",false);return;}
+    if(!confirm("确定删除「"+p.label+"」？"))return;
+    await freshToken();
+    var res=await api("delete-custom-paper",null,{method:"POST",body:JSON.stringify({action:"delete-custom-paper",id:p.id})});
+    var d=await res.json().catch(function(){return{};});
+    say(document.getElementById("customMsg"),d.error||d.message||"已删除",res.ok);
+    if(res.ok) await loadCustomPapers();
+  });
+
   document.querySelectorAll("#panel .tab").forEach(function(t){
     t.addEventListener("click",function(){
       document.querySelectorAll("#panel .tab").forEach(function(x){x.classList.remove("on");});
@@ -586,6 +710,8 @@ D"></textarea>
     panel.classList.remove("hidden");
     await loadClasses();
     await loadList();
+    await loadSettings();
+    await loadCustomPapers();
     fillQbFiles();
     renderBasket();
   })();

@@ -33,7 +33,7 @@ const ADMIN_PASS = process.env.ADMIN_PASS || "";
 const ROLES = ["owner", "teacher", "student"];
 const ROLE_LABEL = { owner: "站主人", teacher: "教师账户", student: "学生" };
 const RE_ACCOUNT = /^[A-Za-z0-9._-]{3,30}$/;
-const MAX_IMPORT = 200;
+const MAX_IMPORT = 500;
 
 function json(status, obj, extraHeaders) {
   return new Response(JSON.stringify(obj), {
@@ -51,8 +51,12 @@ function sbHeaders(extra) {
   };
 }
 
-function slugAccount(account) {
-  return String(account == null ? "" : account).trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+// 账号 → 无碰撞内部伪邮箱前缀（与 users-signup / assets/cl-auth.js 完全一致）
+function hexAccount(account) {
+  const bytes = new TextEncoder().encode(String(account == null ? "" : account).trim().toLowerCase());
+  let out = "";
+  for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+  return out;
 }
 
 function clean(v, max) {
@@ -67,7 +71,7 @@ function normScope(v) {
   return Array.from(new Set(arr.map(function (s) { return String(s).trim(); }).filter(Boolean)));
 }
 
-// 老师是否可操作某班级（owner 全部放行；scope 为空 = 不限班级）
+// 老师是否可操作某班级（owner 全部放行；scope 为空 = 暂无管辖，与 SQL 注释及后台提示一致）
 function classAllowed(actor, cls) {
   if (actor.role === "owner") return true;
   if (!actor.scope.length) return false;           // 未指派班级 = 暂无管辖
@@ -144,6 +148,24 @@ function buildCsv(rows, columns) {
   return "﻿" + head + "\r\n" + body;
 }
 
+// PostgREST 默认 max-rows=1000，超过 1000 用户时单请求会静默截断；按页拉全量
+async function fetchPaged(baseUrl, pageSize, maxPages) {
+  const size = pageSize || 1000;
+  const pages = maxPages || 30;
+  const all = [];
+  for (let p = 0; p < pages; p++) {
+    const sep = baseUrl.indexOf("?") >= 0 ? "&" : "?";
+    const upstream = await fetch(baseUrl + sep + "limit=" + size + "&offset=" + (p * size),
+      { headers: sbHeaders() });
+    if (!upstream.ok) throw new Error("读取列表失败");
+    const rows = await upstream.json().catch(function () { return []; });
+    if (!Array.isArray(rows) || !rows.length) break;
+    all.push.apply(all, rows);
+    if (rows.length < size) break;
+  }
+  return all;
+}
+
 async function fetchAllProfiles(actor) {
   let url = SUPABASE_URL + "/rest/v1/profiles?select=*&order=created_at.desc";
   if (actor.role === "teacher") {
@@ -153,18 +175,13 @@ async function fetchAllProfiles(actor) {
       url += "&class_name=in.(" + inList + ")";
     }
   }
-  const upstream = await fetch(url, { headers: sbHeaders() });
-  if (!upstream.ok) throw new Error("读取账号列表失败");
-  const rows = await upstream.json();
-  return Array.isArray(rows) ? rows : [];
+  return await fetchPaged(url, 1000, 30);
 }
 
 // 一次性取近期记录，内存统计练习条数与汇总（避免 N+1）
 async function fetchRecordMap() {
-  const url = SUPABASE_URL + "/rest/v1/activity_records?select=user_id,tool,score,duration_sec,created_at&order=created_at.desc&limit=10000";
-  const upstream = await fetch(url, { headers: sbHeaders() });
-  if (!upstream.ok) return new Map();
-  const rows = await upstream.json();
+  const url = SUPABASE_URL + "/rest/v1/activity_records?select=user_id,tool,score,duration_sec,created_at&order=created_at.desc";
+  const rows = await fetchPaged(url, 1000, 20).catch(function () { return []; });
   const map = new Map();
   (Array.isArray(rows) ? rows : []).forEach(function (r) {
     if (!r.user_id) return;
@@ -206,9 +223,9 @@ async function createAccount(fields) {
   if (password.length < 6) return { ok: false, status: 400, error: "初始密码至少 6 位" };
 
   const accountKey = account.toLowerCase();
-  // 查重：ilike 等价于不区分大小写的等值（账号里不允许 % _ 之外的模糊符，_ 已由 RE_ACCOUNT 限定在合法字符内）
+  // 查重：student_no 统一存小写账号，用 eq 精确匹配（不能用 ilike：下划线在模式匹配中是单字符通配符）
   const dup = await fetch(
-    SUPABASE_URL + "/rest/v1/profiles?student_no=ilike." + encodeURIComponent(accountKey) + "&select=id&limit=1",
+    SUPABASE_URL + "/rest/v1/profiles?student_no=eq." + encodeURIComponent(accountKey) + "&select=id&limit=1",
     { headers: sbHeaders() }
   );
   if (dup.ok) {
@@ -216,7 +233,7 @@ async function createAccount(fields) {
     if (Array.isArray(rows) && rows.length) return { ok: false, status: 409, error: "该账号已存在" };
   }
 
-  const authEmail = slugAccount(account) + "@student.local";
+  const authEmail = hexAccount(account) + "@student.local";
   const meta = {
     student_no: accountKey,
     real_name: realName,
@@ -682,8 +699,11 @@ export default async (req) => {
       if (!upA.ok) { const dA = await upA.json().catch(function () { return {}; }); return json(502, { error: "班级改名失败", detail: dA }); }
       const moved = await upA.json().catch(function () { return []; });
 
-      // 班级公告 / 讨论一起跟着搬
+      // 班级公告 / 讨论与已布置作业一起跟着搬（课堂系统 cl_classrooms 是独立班级码体系，不在此改名）
       await fetch(SUPABASE_URL + "/rest/v1/class_posts?class_name=eq." + encodeURIComponent(from), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ class_name: to })
+      });
+      await fetch(SUPABASE_URL + "/rest/v1/homework?class_name=eq." + encodeURIComponent(from), {
         method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ class_name: to })
       });
 

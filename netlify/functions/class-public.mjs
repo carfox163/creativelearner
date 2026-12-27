@@ -1,6 +1,6 @@
 // =============================================================
 // 班级公告 / 讨论板 · 公开（登录）端
-//   GET  ?class=<班级>  ：读取该班通知 / 公告 / 讨论主题（公开可读，无需登录）
+//   GET  ?class=<班级>  ：登录后读取本班通知 / 公告 / 讨论主题（按角色与管辖班级隔离）
 //   GET  ?mine=1        ：带 Bearer 令牌，按本人 profiles.class_name 自动取本班内容
 //   POST {action:"post", class_name, title, content}
 //                       ：登录后在本班发起讨论（通知 / 公告只能由教师在后台发布）
@@ -61,6 +61,18 @@ async function resolveUser(req) {
   }
 }
 
+// 班级访问判定：owner 全部班级；teacher 任一管辖班级；student 严格本班
+function canAccessClass(profile, cls) {
+  const role = profile.role || "student";
+  const scope = (Array.isArray(profile.scope_classes) ? profile.scope_classes : [])
+    .map(function (s) { return clean(s, 40); }).filter(Boolean);
+  let myClass = clean(profile.class_name, 40);
+  if (!myClass && scope.length) myClass = scope[0];
+  if (role === "owner") return true;
+  if (role === "teacher") return scope.indexOf("*") >= 0 || scope.indexOf(cls) >= 0 || (myClass && cls === myClass);
+  return cls === myClass;
+}
+
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
@@ -70,10 +82,10 @@ export default async (req) => {
 
   // ---------- 读：本班通知 / 公告 / 讨论 ----------
   if (req.method === "GET") {
+    const auth = await resolveUser(req);
+    if (!auth) return json(401, { error: "请先登录账号", needLogin: true });
     let cls = clean(url.searchParams.get("class"), 40);
     if (!cls && url.searchParams.get("mine") === "1") {
-      const auth = await resolveUser(req);
-      if (!auth) return json(401, { error: "登录已过期，请重新登录", needLogin: true });
       cls = clean(auth.profile.class_name, 40);
       // 教师账户通常没有 class_name，用管辖班级的第一个兜底，免得「没有班级」进不去
       if (!cls && Array.isArray(auth.profile.scope_classes) && auth.profile.scope_classes.length) {
@@ -81,6 +93,7 @@ export default async (req) => {
       }
     }
     if (!cls) return json(400, { error: "请指定班级，或登录后使用 mine=1 读取本班内容" });
+    if (!canAccessClass(auth.profile, cls)) return json(403, { error: "只能查看本班或管辖班级的内容" });
 
     const u = SUPABASE_URL + "/rest/v1/class_posts?class_name=eq." + encodeURIComponent(cls) +
       "&select=id,class_name,kind,title,content,author_name,author_role,pinned,created_at,reply_count" +
@@ -102,24 +115,14 @@ export default async (req) => {
     const action = String(body.action || "post");
     if (action !== "post") return json(400, { error: "未知操作" });
 
-    // 教师账户通常没有 class_name，用管辖班级的第一个兜底（与 GET ?mine=1 口径一致）
-    const role = auth.profile.role || "student";
+    // 教师账户通常没有 class_name，用管辖班级的第一个兜底（与 GET 口径一致）
     const scope = (Array.isArray(auth.profile.scope_classes) ? auth.profile.scope_classes : [])
       .map(function (s) { return clean(s, 40); }).filter(Boolean);
     let myClass = clean(auth.profile.class_name, 40);
     if (!myClass && scope.length) myClass = scope[0];
     const cls = clean(body.class_name || myClass, 40);
     if (!cls) return json(400, { error: "你的账号还没有班级，无法参与班级讨论" });
-
-    // 站主人可进入任意班级；教师账户可在任一管辖班级发言；学生严格限本班
-    if (role === "owner") {
-      // 全部班级放行
-    } else if (role === "teacher") {
-      const allowed = scope.indexOf("*") >= 0 || scope.indexOf(cls) >= 0 || (myClass && cls === myClass);
-      if (!allowed) return json(403, { error: "只能在本班讨论板发言" });
-    } else if (cls !== myClass) {
-      return json(403, { error: "只能在本班讨论板发言" });
-    }
+    if (!canAccessClass(auth.profile, cls)) return json(403, { error: "只能在本班讨论板发言" });
 
     const content = clean(body.content, 2000);
     if (!content) return json(400, { error: "请填写发言内容" });
