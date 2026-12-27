@@ -56,6 +56,7 @@
       <a href="../class-board/">班级空间</a>
       <a href="../messages/">站内私信</a>
       <a href="../account/">我的账号</a>
+      <a href="../../index.html" class="clu-home-link">返回主页</a>
     </nav>
 
     <div class="clu-top">
@@ -83,14 +84,15 @@
     <div class="card">
       <h2>🚀 开始练习</h2>
       <div class="quick">
-        <a href="../AALTS-QB/"><b>听力题库</b><span>AALTS-QB · 分套练习</span></a>
-        <a href="../AARTS-QB/"><b>阅读题库</b><span>AARTS-QB · 分套练习</span></a>
+        <a href="../AALTS-QB/"><b>去听力题库自主学习/训练</b><span>AALTS-QB · 分套练习</span></a>
+        <a href="../AARTS-QB/"><b>去阅读题库自主学习/训练</b><span>AARTS-QB · 分套练习</span></a>
         <a href="../AALTS/"><b>听力训练</b><span>AALTS 听力精练</span></a>
         <a href="../AARTS/"><b>阅读训练</b><span>AARTS 阅读精读</span></a>
         <a href="../messages/"><b>站内私信</b><span>联系老师或管理员</span></a>
         <a href="../account/"><b>我的账号</b><span>资料 / 改密 / 入班</span></a>
       </div>
-      <p class="foot-tip">练习记录会自动同步到云端；换设备登录同一账号即可取回。</p>
+      <p class="foot-tip">练习记录会自动同步到云端；换设备登录同一账号即可取回。<br>
+      题库里的自主学习/训练过程与成果，与老师布置的作业、考试成绩一样，可按比例计入综合作业成绩（比例由任课教师设置）。</p>
     </div>
   </div>
 </div>
@@ -125,14 +127,14 @@
     me = await CLAuth.getProfile(true);
     if (!me) { gate("读取账号信息失败，请重新登录。"); return; }
     if (me.banned) { await CLAuth.signOut(); gate("该账号已被停用，请联系管理员。"); return; }
-    // 教师 / 站主人不属于学习台：直接送去管理控制台
+    // 教师 / 校管理员不属于学习台：直接送去管理控制台
     if (me.role === "owner" || me.role === "teacher") { location.replace("/app/admin/"); return; }
 
     $("main").classList.remove("hidden");
     token = (await CLAuth.getAccessToken()) || "";
     var name = me.nickname || me.real_name || me.student_no || "同学";
     $("hello").textContent = "你好，" + name;
-    $("subLine").textContent = (me.class_name ? "班级：" + me.class_name + " · " : "尚未加入班级（可到「我的账号」用邀请码入班） · ")
+    $("subLine").textContent = (me.class_name ? "班级：" + me.class_name + " · " : "尚未加入班级（可到「我的账号」用班级码入班） · ")
       + "账号：" + (me.student_no || "—");
 
     loadHomework();
@@ -185,9 +187,9 @@
       var msg = (d && d.error) || "暂时读不到班级内容";
       var noClass = !me.class_name;
       box.innerHTML = '<div class="clu-empty"><div class="clu-empty-t">' + (noClass ? "你还没有加入班级" : "暂无班级公告") + "</div>" +
-        '<div class="clu-empty-d">' + (noClass ? "用老师发的 8 位邀请码入班，就能看到本班公告、作业与讨论。" : esc(msg)) + "</div>" +
+        '<div class="clu-empty-d">' + (noClass ? "用老师发的 8 位班级码入班，就能看到本班公告、作业与讨论。" : esc(msg)) + "</div>" +
         '<div class="clu-empty-a">' + (noClass
-          ? '<a class="btn btn-primary" href="../account/">用邀请码入班</a><a class="btn btn-ghost" href="../messages/">找老师要邀请码</a>'
+          ? '<a class="btn btn-primary" href="../account/">用班级码入班</a><a class="btn btn-ghost" href="../messages/">找老师要班级码</a>'
           : '<a class="btn btn-ghost" href="../class-board/">进入班级空间</a>') + "</div></div>";
       return;
     }

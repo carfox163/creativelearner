@@ -131,14 +131,14 @@
     var role = profile.role || "student";
     var isStaff = role === "owner" || role === "teacher";
     document.getElementById("roleLine").textContent =
-      role === "owner" ? "站主人：可查看并发布任一班级的通知、公告与讨论"
+      role === "owner" ? "校管理员：可查看并发布任一班级的通知、公告与讨论"
       : (role === "teacher" ? "教师账户：仅限本人管辖班级" : "");
     document.getElementById("navHome").setAttribute("href", isStaff ? "../admin/" : "../student/");
     document.getElementById("navHome").textContent = isStaff ? "管理控制台" : "学习台";
     if(isStaff){
       document.getElementById("staffKindBox").classList.remove("hidden");
       document.getElementById("postHead").textContent = "发布通知 / 公告 / 讨论";
-      document.getElementById("postHint").textContent = "教师与站主人发布的「通知 / 公告」会置顶展示给学生，学生可参与讨论。";
+      document.getElementById("postHint").textContent = "教师与校管理员发布的「通知 / 公告」会置顶展示给学生，学生可参与讨论。";
       document.getElementById("pBtn").textContent = "发布到本班";
     }
     window.__isStaff = isStaff;
@@ -161,7 +161,7 @@
     }
 
     if(role === "owner"){
-      // 站主人：可进入任一班级
+      // 校管理员：可进入任一班级
       var cr = await fetch("/api/users-admin?action=classes", { headers:{ Authorization:"Bearer "+token } });
       var cd = await cr.json().catch(function(){ return {}; });
       var names = (cd.classes || []).map(function(c){ return c.name; }).filter(Boolean);
@@ -179,16 +179,16 @@
     } else {
       title.textContent = "你的账号还没有班级";
       document.getElementById("clsTip").textContent = isStaff
-        ? "请先到「用户与账号 → 班级与邀请码」建班或被指派班级，再回到这里发布内容。"
-        : "用老师发的 8 位邀请码入班后，就能看到本班通知、公告并参与讨论。";
+        ? "请先到「用户与账号 → 班级与班级码」建班或被指派班级，再回到这里发布内容。"
+        : "用老师发的 8 位班级码入班后，就能看到本班通知、公告并参与讨论。";
       document.getElementById("postBox").classList.add("hidden");
       document.getElementById("postList").innerHTML =
         '<div class="clu-empty"><div class="clu-empty-t">还看不到班级内容</div>' +
-        '<div class="clu-empty-d">' + (isStaff ? "账号尚未关联班级。" : "班级不能自行填写，只能凭邀请码入班。") + '</div>' +
+        '<div class="clu-empty-d">' + (isStaff ? "账号尚未关联班级。" : "班级不能自行填写，只能凭班级码入班。") + '</div>' +
         '<div class="clu-empty-a">' +
         (isStaff
           ? '<a class="btn btn-primary" href="../admin/users.html#cardCls">去建班 / 分配班级</a>'
-          : '<a class="btn btn-primary" href="../account/">用邀请码入班</a><a class="btn btn-ghost" href="../messages/">找老师要邀请码</a>') +
+          : '<a class="btn btn-primary" href="../account/">用班级码入班</a><a class="btn btn-ghost" href="../messages/">找老师要班级码</a>') +
         '</div></div>';
       return;
     }

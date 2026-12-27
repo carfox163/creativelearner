@@ -114,7 +114,7 @@
       if(r.reply){
         var rp=document.createElement("div");rp.className="post-reply";
         var rh=document.createElement("div");rh.className="post-reply-head";
-        rh.textContent="站主人回复"+(r.replied_at?" · "+fmtTime(r.replied_at):"");
+        rh.textContent="校管理员回复"+(r.replied_at?" · "+fmtTime(r.replied_at):"");
         var rb=document.createElement("div");rb.className="post-reply-body";rb.textContent=escText(r.reply);
         rp.appendChild(rh);rp.appendChild(rb);post.appendChild(rp);
       }

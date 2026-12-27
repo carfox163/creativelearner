@@ -162,7 +162,7 @@ export default async (req) => {
     // 建议③：导出 Markdown（管理员口令保护，避免被当成公开爬取源）
     if (url.searchParams.get("format") === "md") {
       if (!(await authorized(req))) {
-        return json(401, { error: "导出需要站主人或教师账号登录" });
+        return json(401, { error: "导出需要校管理员或教师账号登录" });
       }
       const up = await fetch(
         SUPABASE_URL + "/rest/v1/share_experiences?status=eq.approved" +

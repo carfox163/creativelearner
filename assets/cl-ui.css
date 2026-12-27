@@ -60,24 +60,43 @@ button.btn,a.btn,.clu-btn{display:inline-flex;align-items:center;justify-content
 @media(min-width:721px){ .clu-group-label{flex:0 0 auto;min-width:56px} }
 .clu-group + .clu-group{margin-top:2px}
 
-/* ---------- 表格：手机卡片化（含"更多操作"折叠） ---------- */
+/* ---------- 表格：手机端紧凑列表（默认一行 + 详情展开） ---------- */
 @media(max-width:720px){
   .table-scroll,.table-wrap{overflow:visible!important}
   table:not(.clu-plain){min-width:0!important;width:100%;border-collapse:separate;border-spacing:0}
   table:not(.clu-plain) thead{display:none}
-  table:not(.clu-plain) tbody,table:not(.clu-plain) tr,table:not(.clu-plain) td{display:block;width:auto}
-  table:not(.clu-plain) tr{border:1px solid var(--cl-line);border-radius:12px;margin:0 0 10px;padding:8px 11px;background:#fff}
-  table:not(.clu-plain) tr.empty-row{border:none;padding:0;background:transparent}
-  table:not(.clu-plain) td{border:none;padding:5px 0;white-space:normal;display:flex;gap:10px;align-items:flex-start;text-align:left}
-  table:not(.clu-plain) td::before{content:attr(data-label);flex:0 0 76px;color:var(--cl-sub);
-    font-size:12.5px;font-weight:800;line-height:1.5;padding-top:1px}
-  table:not(.clu-plain) td[data-label=""]::before,table:not(.clu-plain) td.empty::before{display:none}
-  /* 勾选列：手机端与"操作"同排紧凑显示 */
-  table:not(.clu-plain) td.ops[data-label=""]{display:none}
+  table:not(.clu-plain) tbody{display:block;width:auto}
+  /* 紧凑行：勾选 + 主信息 + 详情，一行看完；成百上千条也不会刷屏 */
+  table:not(.clu-plain) tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;
+    border:1px solid var(--cl-line);border-radius:10px;margin:0 0 7px;padding:7px 11px;background:#fff}
+  table:not(.clu-plain) tr.empty-row{border:none;padding:0;background:transparent;display:block!important}
+  table:not(.clu-plain) td{display:none;border:none;padding:0;white-space:normal;text-align:left}
+  table:not(.clu-plain) td.clu-pick{display:flex;flex:0 0 auto;align-items:center}
+  table:not(.clu-plain) td.clu-main{display:flex;flex:1 1 auto;min-width:0;align-items:center;gap:8px;
+    flex-wrap:wrap;font-weight:800;color:var(--cl-ink)}
+  table:not(.clu-plain) td.clu-main::before{display:none}
   table:not(.clu-plain) td.empty{display:block;text-align:center}
-  table:not(.clu-plain) td.ops,table:not(.clu-plain) td.clu-acts{flex-direction:column;gap:8px;padding-top:8px;margin-top:4px;border-top:1px dashed var(--cl-line)}
-  table:not(.clu-plain) td.ops::before,table:not(.clu-plain) td.clu-acts::before{flex:none;padding:0}
-  table:not(.clu-plain) td.ops .row-ops{width:100%}
+  /* 展开：显示全部字段与操作按钮 */
+  table:not(.clu-plain) tr.clu-open{display:block!important;padding:10px 12px}
+  table:not(.clu-plain) tr.clu-open td{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+  table:not(.clu-plain) tr.clu-open td::before{content:attr(data-label);flex:0 0 76px;color:var(--cl-sub);
+    font-size:12.5px;font-weight:800;line-height:1.5;padding-top:1px}
+  table:not(.clu-plain) tr.clu-open td.clu-main{font-weight:800}
+  table:not(.clu-plain) tr.clu-open td[data-label=""]::before{display:none}
+  table:not(.clu-plain) tr.clu-open td.ops,table:not(.clu-plain) tr.clu-open td.clu-acts{
+    flex-direction:column;gap:8px;padding-top:8px;margin-top:4px;border-top:1px dashed var(--cl-line)}
+  table:not(.clu-plain) tr.clu-open td.ops::before,table:not(.clu-plain) tr.clu-open td.clu-acts::before{flex:none;padding:0}
+  table:not(.clu-plain) tr.clu-open td.ops .row-ops,table:not(.clu-plain) tr.clu-open td.clu-acts .row-ops{width:100%}
+  /* 展开后所有动作按钮直接可用，不再二次折叠 */
+  table:not(.clu-plain) .clu-more{display:none!important}
+  table:not(.clu-plain) td.ops .clu-act,table:not(.clu-plain) td.clu-acts .clu-act{display:inline-flex!important}
+}
+/* “详情 / 收起”按钮只出现在手机端（提高特异性，压过页内 .btn） */
+table .clu-rowtog,.clu-rowtog{display:none}
+@media(max-width:720px){
+  table .clu-rowtog,.clu-rowtog{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:4px 10px;
+    font-size:12.5px;font-weight:700;border-radius:8px;background:#eef3f5;color:var(--cl-brand);
+    border:1px solid transparent;white-space:nowrap;flex:0 0 auto}
 }
 
 /* ---------- 操作列折叠：全端一致，只露首个主操作 + "更多操作"，危险动作常显 ---------- */
@@ -123,3 +142,24 @@ tr.clu-acts-open td.clu-acts .clu-more::after{content:"⌃"}
   .clu-top{align-items:center}
   .clu-acc-slot{margin-left:auto}
 }
+
+
+/* ---------- 组卷：预览面板 & 共享试卷库 ---------- */
+.clu-preview{margin-top:12px;border:1px solid var(--cl-line);border-radius:12px;background:#fbfdfe;padding:12px 14px;max-height:420px;overflow:auto}
+.clu-pv-head{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.clu-pv-head b{font-size:13.5px;color:var(--cl-ink)}
+.clu-pv-item{padding:8px 0;border-top:1px dashed var(--cl-line)}
+.clu-pv-stem{font-size:13px;color:var(--cl-ink);line-height:1.6}
+.clu-pv-opt{font-size:12.5px;color:var(--cl-sub);margin-top:3px;line-height:1.6}
+.clu-pv-ans{font-size:12px;color:var(--cl-brand);margin-top:3px;font-weight:700}
+.clu-shared-list{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.clu-shared-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--cl-line);
+  border-radius:10px;padding:9px 12px;background:#fff}
+.clu-shared-main{flex:1 1 260px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.clu-shared-main b{font-size:13.5px;color:var(--cl-ink);font-weight:800}
+.clu-shared-ops{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){ .clu-shared-ops{width:100%} .clu-shared-ops .btn{flex:1 1 0} }
+/* ---------- 导航“返回主页” ---------- */
+nav.clu-nav a.clu-home-link{background:#fff;border-color:var(--cl-line);color:var(--cl-sub)}
+nav.clu-nav a.clu-home-link:hover{color:var(--cl-brand)}
+

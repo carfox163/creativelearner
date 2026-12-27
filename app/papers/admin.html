@@ -66,9 +66,9 @@
     <h1>🛠 论文板块管理后台</h1>
   </div>
 
-  <!-- 账号门：走全站账号体系（短效令牌），仅站主人可进 -->
+  <!-- 账号门：走全站账号体系（短效令牌），仅校管理员可进 -->
   <section class="card" id="gate">
-    <div class="meta">本页面仅<strong>站主人（一级管理员）</strong>账号可进入，鉴权使用账号登录后的短效令牌，不再使用独立口令。</div>
+    <div class="meta">本页面仅<strong>校管理员（一级管理员）</strong>账号可进入，鉴权使用账号登录后的短效令牌，不再使用独立口令。</div>
     <div class="msg" id="gateMsg"></div>
     <div class="actions">
       <a class="btn btn-primary" id="loginLink" href="../00-账号登录/?next=%2Fapp%2Fpapers%2Fadmin.html">去账号登录页登录</a>
@@ -187,7 +187,7 @@
     loginBtn.disabled=true;
     try{
       await freshToken();
-      if(!TOKEN){gateMsg.className="msg err";gateMsg.textContent="尚未登录，请先到账号登录页用站主人账号登录。";return;}
+      if(!TOKEN){gateMsg.className="msg err";gateMsg.textContent="尚未登录，请先到账号登录页用校管理员账号登录。";return;}
       var res=await api("/api/papers-admin?action=me",{method:"GET"});
       var data=await res.json().catch(function(){return{};});
       if(!res.ok){gateMsg.className="msg err";gateMsg.textContent=data.error||"无权进入";return;}

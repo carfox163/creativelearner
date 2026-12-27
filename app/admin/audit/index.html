@@ -37,7 +37,7 @@
 <div class="wrap">
   <div id="gate" class="gate hidden">
     <h2>需要登录</h2>
-    <p id="gateMsg">操作审计仅站主人（一级管理员）可查看。</p>
+    <p id="gateMsg">操作审计仅校管理员（一级管理员）可查看。</p>
     <a class="btn btn-primary" href="../../00-账号登录/?next=/app/admin/audit/">去账号登录</a>
   </div>
 
@@ -91,7 +91,7 @@
     "account.create": "创建账号", "account.import": "批量导入", "account.update": "修改账号",
     "account.reset-password": "重置密码", "account.ban": "停用账号", "account.unban": "启用账号",
     "account.delete": "删除账号", "class.create": "创建班级", "class.update": "修改班级",
-    "class.rename": "整班改名", "class.code": "更换邀请码", "class.disable": "停用班级",
+    "class.rename": "整班改名", "class.code": "更换班级码", "class.disable": "停用班级",
     "class.join": "学生入班", "post.create": "发布通知/讨论", "post.delete": "删除通知/讨论",
     "teacher.scope": "调整管辖班级", "me.update": "自助改资料"
   };
@@ -139,7 +139,7 @@
       return "<tr>" +
         "<td class='sub'>" + esc(fmt(l.created_at)) + "</td>" +
         "<td>" + esc(l.actor_account || "—") + "</td>" +
-        "<td><span class='badge " + esc(role) + "'>" + esc(role === "owner" ? "站主人" : role === "teacher" ? "教师" : "学生") + "</span></td>" +
+        "<td><span class='badge " + esc(role) + "'>" + esc(role === "owner" ? "校管理员" : role === "teacher" ? "教师" : "学生") + "</span></td>" +
         "<td>" + esc(ACTION_LABEL[l.action] || l.action || "—") + "</td>" +
         "<td>" + esc(l.target_account || l.target_type || "—") + "</td>" +
         "<td class='mono'>" + esc(detailText(l.detail)) + "</td>" +
@@ -156,7 +156,7 @@
     var res = await fetch("/api/users-admin?action=audit&limit=" + encodeURIComponent($("limitSel").value),
       { headers: { Authorization: "Bearer " + token } });
     var d = await res.json().catch(function () { return {}; });
-    if (!res.ok) { gate(d.error || "读取审计日志失败（仅站主人可查看）"); return; }
+    if (!res.ok) { gate(d.error || "读取审计日志失败（仅校管理员可查看）"); return; }
     logs = d.logs || [];
     $("main").classList.remove("hidden");
     render();

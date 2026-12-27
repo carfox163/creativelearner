@@ -4,7 +4,7 @@
 //
 // 职责：
 //   1. 校验注册资料（账号 / 实名 / 手机 / 邮箱必填，昵称 / QQ / 学号选填）；
-//      班级不再由注册者自填，只能凭「班级邀请码」入班（教师或站主人在后台建班后发放）；
+//      班级不再由注册者自填，只能凭「班级码」入班（教师或校管理员在后台建班后发放）；
 //   2. 查重：账号、手机号、邮箱、学号唯一，已占用则 409；
 //   3. 经 Auth admin 接口创建用户，元数据写入 profiles 建档（trigger 完成）。
 // 登录仍由前端 cl-auth.js 凭账号 + 密码走 signInWithPassword。
@@ -81,7 +81,7 @@ export default async (req) => {
   const accountKey = account.toLowerCase();
   const emailKey = email.toLowerCase();
 
-  // ---------- 班级邀请码 → 班级（注册不能自选班级）----------
+  // ---------- 班级码 → 班级（注册不能自选班级）----------
   let cls = null;
   if (classCode) {
     const cr = await fetch(
@@ -91,7 +91,7 @@ export default async (req) => {
     );
     const cRows = cr.ok ? await cr.json().catch(() => []) : [];
     cls = Array.isArray(cRows) && cRows[0] ? cRows[0] : null;
-    if (!cls) return json(400, { error: "班级邀请码无效，请向任课老师确认后重试" });
+    if (!cls) return json(400, { error: "班级码无效，请向任课老师确认后重试" });
   }
 
   // ---------- 查重：账号 / 手机 / 邮箱 / 学号（精确过滤，避免全表拉取超过 PostgREST 1000 行上限） ----------
@@ -145,7 +145,7 @@ export default async (req) => {
   }
   const created = await createUp.json().catch(() => ({}));
 
-  // ---------- 凭邀请码入班：写 class_id + 冗余 class_name（服务端写，学生不可自改） ----------
+  // ---------- 凭班级码入班：写 class_id + 冗余 class_name（服务端写，学生不可自改） ----------
   if (cls && created && created.id) {
     await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(created.id), {
       method: "PATCH",
@@ -158,6 +158,6 @@ export default async (req) => {
     ok: true,
     user: { id: created.id || null, email: authEmail },
     class_name: cls ? cls.name : "",
-    message: cls ? "注册成功，已加入班级「" + cls.name + "」" : "注册成功，尚未加入班级（可用老师发的班级邀请码入班）"
+    message: cls ? "注册成功，已加入班级「" + cls.name + "」" : "注册成功，尚未加入班级（可用老师发的班级码入班）"
   });
 };

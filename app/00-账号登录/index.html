@@ -120,9 +120,9 @@
       <input id="regQq" type="text" inputmode="numeric" placeholder="5–12 位数字" maxlength="12">
 
       <div class="grp">③ 班级与学号</div>
-      <label for="regClassCode">班级邀请码 <span class="hint">（选填，由任课老师发放；班级不能自行填写）</span></label>
+      <label for="regClassCode">班级码 <span class="hint">（选填，由任课老师发放；班级不能自行填写）</span></label>
       <input id="regClassCode" type="text" placeholder="如 ABC23XYZ（8 位，字母数字）" maxlength="20" autocapitalize="characters" spellcheck="false">
-      <div class="hint" style="margin-top:4px">没有邀请码也可以先注册练习；入班由老师在后台确认，或事后在「我的账号」里用邀请码加入。</div>
+      <div class="hint" style="margin-top:4px">没有班级码也可以先注册练习；入班由老师在后台确认，或事后在「我的账号」里用班级码加入。</div>
       <label for="regCode">学号 <span class="hint">（选填；加入班级后必填，可后补）</span></label>
       <input id="regCode" type="text" placeholder="如 20260151242" maxlength="30">
       <label for="regNick">昵称 <span class="hint">（选填，留空则显示实名姓名）</span></label>
@@ -240,7 +240,7 @@
     $("rowScope").style.display = isStaff ? "flex" : "none";
     var sc=profile.scope_classes||[];
     $("meScope").textContent = role==="owner" ? "全部班级"
-      : (sc.length ? (sc.indexOf("*")>=0?"全部班级":sc.join("、")) : "暂无（联系站主人指派）");
+      : (sc.length ? (sc.indexOf("*")>=0?"全部班级":sc.join("、")) : "暂无（联系校管理员指派）");
 
     var html="";
     if(isStaff){
@@ -251,7 +251,7 @@
       html += actionBtn("进入我的学习台 →", "../student/", "btn-primary");
       html += actionBtn("我的作业与考试", "../homework/");
       html += actionBtn("班级空间", "../class-board/");
-      html += actionBtn("我的账号（资料 / 邀请码入班）", "../account/");
+      html += actionBtn("我的账号（资料 / 班级码入班）", "../account/");
     }
     html += '<button class="btn btn-ghost" type="button" id="mePwOpen">修改密码</button>';
     html += '<button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>';
@@ -287,7 +287,7 @@
 
   function afterLogin(profile){
     if(NEXT){ location.replace(NEXT); return true; }
-    if(profile && profile.role==="owner"){ location.replace("../admin/users.html"); return true; }
+    if(profile && profile.role==="owner"){ location.replace("../admin/"); return true; }
     if(profile && profile.role==="teacher"){ location.replace("../admin/"); return true; }
     if(profile && profile.role==="student"){
       location.replace("../student/"); return true;

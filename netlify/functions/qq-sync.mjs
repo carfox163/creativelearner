@@ -750,7 +750,7 @@ export default async (req, context) => {
     //   merged   已并入加密手册正文并重新发布 → 不再运行时注入，避免与正文重复
     //   rejected 已驳回
     if (isGet && action === "published") {
-      if (!(await isAdmin(req)) && !verifyToken(req)) return json(401, { error: "需要站主人/教师账号或有效令牌" });
+      if (!(await isAdmin(req)) && !verifyToken(req)) return json(401, { error: "需要校管理员/教师账号或有效令牌" });
       const st = await sb("qq_sync_state?scope=eq.manual&select=last_digest_id,last_merged_at");
       const lastId = (st.data && st.data[0] && st.data[0].last_digest_id) || 0;
       const r = await sb(
@@ -763,7 +763,7 @@ export default async (req, context) => {
 
     // ── 其余全部需要鉴权（owner / teacher 角色令牌，或采集密钥）
     if (!(await isIngestor(req))) {
-      return json(401, { error: "需要站主人/教师账号或采集密钥", needLogin: true });
+      return json(401, { error: "需要校管理员/教师账号或采集密钥", needLogin: true });
     }
 
     // ================= GET =================
@@ -841,7 +841,7 @@ export default async (req, context) => {
       return json(405, { error: "仅支持 GET / POST" });
     }
     if (!(await isOwner(req)) && !hasIngestKey(req)) {
-      return json(403, { error: "写入仅限站主人或采集密钥，教师账号可查看" });
+      return json(403, { error: "写入仅限校管理员或采集密钥，教师账号可查看" });
     }
 
     let body = {};

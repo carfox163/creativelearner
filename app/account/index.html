@@ -60,7 +60,7 @@
 
   <div class="card" id="needLogin" style="display:none">
     <h2>请先登录</h2>
-    <p class="tip">登录后可以在这里维护自己的资料、用班级邀请码入班、修改密码。</p>
+    <p class="tip">登录后可以在这里维护自己的资料、用班级码入班、修改密码。</p>
     <a class="btn btn-primary" href="../00-账号登录/">去登录</a>
   </div>
 
@@ -75,9 +75,9 @@
     </div>
 
     <div class="card" id="joinCard" style="display:none">
-      <h2>凭邀请码入班</h2>
-      <p class="tip">班级不能自行填写。请向任课老师索取 8 位班级邀请码；入班后请补填学号。</p>
-      <label for="joinCode">班级邀请码</label>
+      <h2>凭班级码入班</h2>
+      <p class="tip">班级不能自行填写。请向任课老师索取 8 位班级码；入班后请补填学号。</p>
+      <label for="joinCode">班级码</label>
       <input id="joinCode" type="text" maxlength="20" placeholder="如 ABC23XYZ" autocapitalize="characters" spellcheck="false">
       <div class="msg" id="joinMsg"></div>
       <button class="btn btn-primary" type="button" id="joinBtn">加入班级</button>
@@ -167,7 +167,7 @@
     $("fQq").value=me.qq||"";
     var isStudent=(me.role==="student");
     $("joinCard").style.display=(isStudent && !me.class_name)?"block":"none";
-    // 教师与站主人没有学号与班级归属：隐藏相关字段，避免语义错位
+    // 教师与校管理员没有学号与班级归属：隐藏相关字段，避免语义错位
     $("rowClass").style.display = isStudent ? "flex" : "none";
     $("rowCode").style.display  = isStudent ? "flex" : "none";
     $("fieldCode").style.display = isStudent ? "block" : "none";

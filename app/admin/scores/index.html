@@ -65,10 +65,10 @@
     <a href="../users.html">用户与账号</a>
     <a href="../scores/">成绩汇总</a>
     <a href="../homework/">作业与考试</a>
-    <a href="../class-board/">班级空间</a>
-    <a href="../messages/">站内私信</a>
-    <a href="../audit/" data-owner-only>操作审计</a>
-    <a href="../help/teacher/">说明书</a>
+    <a href="../../class-board/">班级空间</a>
+    <a href="../../messages/">站内私信</a>
+    <a href="../../help/teacher/">说明书</a>
+    <a href="../../../index.html" class="clu-home-link">返回主页</a>
   </nav>
   <div class="clu-top">
     <h1>📊 本班成绩汇总</h1>
@@ -78,7 +78,7 @@
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
-    <p class="tip">本页仅站主人及教师账户可用。若已登录，请点「返回管理控制台」重新进入，或重新登录一次。</p>
+    <p class="tip">本页仅校管理员及教师账户可用。若已登录，请点「返回管理控制台」重新进入，或重新登录一次。</p>
     <p class="msg err" id="gateMsg"></p>
     <p><a class="btn btn-primary" href="../" style="text-decoration:none;display:inline-block">返回管理控制台</a>
        <a class="btn btn-ghost" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去账号登录</a></p>
@@ -135,7 +135,7 @@
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
   function fmt(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return iso;
     function p(n){return (n<10?"0":"")+n;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
-  function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"教师账户":"学生"); }
+  function roleLabel(r){ return r==="owner"?"校管理员":(r==="teacher"?"教师账户":"学生"); }
   function say(t,ok){ msg.className="msg "+(ok===false?"err":"ok"); msg.textContent=t||""; }
 
   async function waitAuth(maxMs){

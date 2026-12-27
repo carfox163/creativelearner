@@ -5,7 +5,7 @@
 //   POST {action:"post", class_name, title, content}
 //                       ：登录后在本班发起讨论（通知 / 公告只能由教师在后台发布）
 //
-// 教师 / 站主人发布通知与公告、删除内容，走 /api/users-admin（add-post / delete-post）。
+// 教师 / 校管理员发布通知与公告、删除内容，走 /api/users-admin（add-post / delete-post）。
 // service_role 只在服务端环境变量，绝不下发前端。
 // =============================================================
 
@@ -73,6 +73,24 @@ function canAccessClass(profile, cls) {
   return cls === myClass;
 }
 
+// 显示名口径（与前端 assets/cl-ui.js 的 CLUI.nameOf 一致）
+//   校管理员 → "管理员"；学生看教师 → "X老师"；其余保留姓名
+function surnameOf(name) {
+  const t = String(name == null ? "" : name).trim();
+  if (!t) return "";
+  if (/[\u4e00-\u9fa5]/.test(t)) return t.charAt(0);
+  return t.charAt(0).toUpperCase();
+}
+function shownName(role, name, viewerRole) {
+  const r = role || "student";
+  if (r === "owner") return "管理员";
+  if (viewerRole === "student" && r === "teacher") {
+    const ch = surnameOf(name);
+    return ch ? ch + "老师" : "老师";
+  }
+  return name || (r === "teacher" ? "老师" : "同学");
+}
+
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
@@ -101,7 +119,11 @@ export default async (req) => {
     const up = await fetch(u, { headers: sbHeaders() });
     if (!up.ok) return json(502, { error: "读取班级内容失败" });
     const rows = await up.json().catch(function () { return []; });
-    return json(200, { class_name: cls, posts: Array.isArray(rows) ? rows : [] });
+    const viewerRole = (auth && auth.profile && auth.profile.role) || "student";
+    const posts = (Array.isArray(rows) ? rows : []).map(function (x) {
+      return Object.assign({}, x, { author_name: shownName(x.author_role, x.author_name, viewerRole) });
+    });
+    return json(200, { class_name: cls, posts: posts });
   }
 
   // ---------- 写：学生 / 教师在本班发起讨论 ----------
@@ -127,7 +149,7 @@ export default async (req) => {
     const content = clean(body.content, 2000);
     if (!content) return json(400, { error: "请填写发言内容" });
     const title = clean(body.title, 80);
-    // 教师与站主人可发「通知 / 公告」并置顶；学生一律为讨论
+    // 教师与校管理员可发「通知 / 公告」并置顶；学生一律为讨论
     const isStaff = auth.profile.role === "owner" || auth.profile.role === "teacher";
     let kind = "discussion";
     if (isStaff) {

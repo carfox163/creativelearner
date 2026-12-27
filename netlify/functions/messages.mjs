@@ -1,13 +1,34 @@
 // =============================================================
 // 站内私信 · 服务端接口（2026-12-27 四期）
 //   GET  ?action=inbox        ：我收到的私信（含已读标记）＋我发出的最近 50 条
-//   GET  ?action=targets      ：可发信对象（学生→本班教师＋站主人；教师→本班学生＋站主人）
+//   GET  ?action=targets      ：可发信对象（学生→本班教师＋校管理员；教师→本班学生＋校管理员）
 //   GET  ?action=unread       ：未读条数
 //   POST action=send          ：发私信 {to_id, content, reply_to?}
 //   POST action=read          ：标记已读 {id}
 // 用途之一：学生忘记密码时私信老师/管理员，由对方在后台重置（默认密码=学号）。
 // service_role 仅存在于服务端环境变量。
 // =============================================================
+
+// 显示名口径（与前端 assets/cl-ui.js 的 CLUI.nameOf 保持一致）
+//   · 校管理员 → 一律"管理员"
+//   · 学生看教师 → "X老师"（取真名首字）
+//   · 教师/校管理员 → 完整姓名
+function surnameOf(name) {
+  const t = String(name == null ? "" : name).trim();
+  if (!t) return "";
+  if (/[\u4e00-\u9fa5]/.test(t)) return t.charAt(0);
+  return t.charAt(0).toUpperCase();
+}
+function shownName(row, viewerRole) {
+  const role = (row && row.role) || "student";
+  const real = (row && (row.real_name || row.nickname || row.student_no)) || "";
+  if (role === "owner") return "管理员";
+  if (viewerRole === "student" && role === "teacher") {
+    const ch = surnameOf(real);
+    return ch ? ch + "老师" : "老师";
+  }
+  return real || "用户";
+}
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY =
@@ -86,8 +107,19 @@ export default async (req) => {
       "&select=id,to_id,to_name,to_role,content,read_at,created_at&order=created_at.desc&limit=50",
       { headers: sbHeaders() });
     const sent = sentUp.ok ? await sentUp.json().catch(function () { return []; }) : [];
-    const unread = (Array.isArray(inbox) ? inbox : []).filter(function (x) { return !x.read_at; }).length;
-    return json(200, { inbox: Array.isArray(inbox) ? inbox : [], sent: Array.isArray(sent) ? sent : [], unread: unread, me: actor });
+    const inboxRows = (Array.isArray(inbox) ? inbox : []).map(function (x) {
+      // 收件箱按“当前阅读者角色”重算显示名：校管理员恒为“管理员”，学生看到的教师只显示“X老师”
+      const role = x.from_role || "student";
+      const nm = shownName({ role: role, real_name: x.from_name }, actor.role);
+      return Object.assign({}, x, { from_name: nm });
+    });
+    const sentRows = (Array.isArray(sent) ? sent : []).map(function (x) {
+      const role = x.to_role || "student";
+      const nm = shownName({ role: role, real_name: x.to_name }, actor.role);
+      return Object.assign({}, x, { to_name: nm });
+    });
+    const unread = inboxRows.filter(function (x) { return !x.read_at; }).length;
+    return json(200, { inbox: inboxRows, sent: sentRows, unread: unread, me: actor });
   }
 
   if (req.method === "GET" && action === "unread") {
@@ -100,16 +132,16 @@ export default async (req) => {
   if (req.method === "GET" && action === "targets") {
     const out = [];
     if (actor.role === "student") {
-      // 本班教师 + 站主人
+      // 本班教师 + 校管理员
       const tu = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=in.(teacher,owner)" +
         "&select=id,student_no,real_name,nickname,role,scope_classes,class_name&limit=200", { headers: sbHeaders() });
       const staff = tu.ok ? await tu.json().catch(function () { return []; }) : [];
       (Array.isArray(staff) ? staff : []).forEach(function (p) {
         if (p.id === actor.id) return;   // 不给本人出现在收件人里
-        if (p.role === "owner") { out.push({ id: p.id, name: (p.nickname || p.real_name || p.student_no) + "（站主人）", role: "owner" }); return; }
+        if (p.role === "owner") { out.push({ id: p.id, name: "管理员", role: "owner" }); return; }
         const sc = normScope(p.scope_classes);
         if (sc.indexOf("*") >= 0 || (sc.length && sc.indexOf(actor.class_name) >= 0)) {
-          out.push({ id: p.id, name: (p.nickname || p.real_name || p.student_no) + "（老师）", role: "teacher" });
+          out.push({ id: p.id, name: shownName(p, "student"), role: "teacher" });
         }
       });
     } else {
@@ -128,7 +160,7 @@ export default async (req) => {
       const owners = ou.ok ? await ou.json().catch(function () { return []; }) : [];
       (Array.isArray(owners) ? owners : []).forEach(function (p) {
         if (p.id === actor.id) return;
-        out.push({ id: p.id, name: (p.nickname || p.real_name || p.student_no) + "（站主人）", role: "owner" });
+        out.push({ id: p.id, name: "管理员", role: "owner" });
       });
     }
     return json(200, { targets: out, me: actor });
@@ -171,7 +203,7 @@ export default async (req) => {
         )
       );
     }
-    if (!allowed) return json(403, { error: "只能给本班老师、本班学生或站主人发送私信" });
+    if (!allowed) return json(403, { error: "只能给本班老师、本班学生或校管理员发送私信" });
 
     const row = {
       from_id: actor.id,

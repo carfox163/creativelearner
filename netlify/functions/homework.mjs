@@ -1,9 +1,9 @@
 // =============================================================
 // 作业 / 在线考试 · 服务端接口（2026-12-27 四期）
 //   鉴权：Authorization: Bearer <Supabase access_token> → profiles（角色/班级）
-//   GET  ?action=list                 ：教师/站主人=本人管辖班级全部；学生=本班已发布
+//   GET  ?action=list                 ：教师/校管理员=本人管辖班级全部；学生=本班已发布
 //   GET  ?action=get&id=              ：取一份卷（学生额外返回本人提交）
-//   GET  ?action=results&id=          ：教师/站主人查看全班提交与成绩
+//   GET  ?action=results&id=          ：教师/校管理员查看全班提交与成绩
 //   POST action=create                ：创建并发布（或存草稿）
 //   POST action=update                ：改标题/说明/起止时间/补交规则/状态
 //   POST action=delete                ：删除（连同提交）
@@ -157,7 +157,9 @@ export default async (req) => {
       return {
         id: r.id, title: r.title, class_name: r.class_name, shared: !!r.shared,
         owner_id: r.owner_id, owner_name: r.owner_name, created_at: r.created_at,
-        label: (r.owner_name || "教师") + "教师自建试题 · " + r.title,
+        label: r.title,
+        sharer: r.owner_name || "教师",
+        mine: r.owner_id === (actor && actor.id) || actor.role === "owner",
         question_count: (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions.length : 0
       };
     });
@@ -230,7 +232,7 @@ export default async (req) => {
 
   // ---------------- 全班结果 ----------------
   if (req.method === "GET" && action === "results") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可查看全班结果" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可查看全班结果" });
     const id = String(url.searchParams.get("id") || "");
     if (!id) return json(400, { error: "缺少作业 id" });
     const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&limit=1", { headers: sbHeaders() });
@@ -259,7 +261,7 @@ export default async (req) => {
 
   // ---------------- 后台配置：学期结束日期（仅 owner） ----------------
   if (action2 === "set-term-end") {
-    if (actor.role !== "owner") return json(403, { error: "仅站主人可配置学期结束日期" });
+    if (actor.role !== "owner") return json(403, { error: "仅校管理员可配置学期结束日期" });
     let v = null;
     if (body.term_end_at) {
       const d = new Date(body.term_end_at);
@@ -275,7 +277,7 @@ export default async (req) => {
 
   // ---------------- 教师自建试题库（后台 QB 文件夹） ----------------
   if (action2 === "save-custom-paper") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可保存自建试题" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可保存自建试题" });
     const title = clean(body.title, 120);
     if (!title) return json(400, { error: "请填写试题名称" });
     const qs = Array.isArray(body.paper && body.paper.questions) ? body.paper.questions : [];
@@ -302,11 +304,11 @@ export default async (req) => {
       })
     });
     if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "保存失败", detail: d }); }
-    return json(200, { ok: true, message: "已存入自建试题库：" + actor.name + "教师自建试题 · " + title });
+    return json(200, { ok: true, message: "已存入自建试题库：" + title });
   }
 
   if (action2 === "load-custom-paper" || action2 === "toggle-custom-share" || action2 === "delete-custom-paper") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可访问自建试题库" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可访问自建试题库" });
     const id = clean(body.id, 40);
     if (!id) return json(400, { error: "缺少试题 id" });
     const g = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers?id=eq." + encodeURIComponent(id) + "&select=*&limit=1", { headers: sbHeaders() });
@@ -317,7 +319,7 @@ export default async (req) => {
     if (action2 === "load-custom-paper") {
       if (!mine && !p.shared) return json(403, { error: "该试题未公开分享" });
       return json(200, { paper: p.paper_json, title: p.title,
-        label: (p.owner_name || "教师") + "教师自建试题 · " + p.title,
+        label: p.title, sharer: p.owner_name || "教师",
         shared: !!p.shared, mine: mine });
     }
     if (!mine) return json(403, { error: "只能修改或删除本人自建的试题" });
@@ -336,7 +338,7 @@ export default async (req) => {
 
   // ---------------- 创建 ----------------
   if (action2 === "create") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可发布作业与考试" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可发布作业与考试" });
     const title = clean(body.title, 120);
     const cls = clean(body.class_name, 40);
     if (!title) return json(400, { error: "请填写作业/考试标题" });
@@ -400,7 +402,7 @@ export default async (req) => {
 
   // ---------------- 修改 ----------------
   if (action2 === "update") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可修改" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可修改" });
     const id = clean(body.id, 40);
     if (!id) return json(400, { error: "缺少作业 id" });
     const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&select=id,class_name,status&limit=1", { headers: sbHeaders() });
@@ -431,7 +433,7 @@ export default async (req) => {
 
   // ---------------- 删除 ----------------
   if (action2 === "delete") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可删除" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可删除" });
     const id = clean(body.id, 40);
     if (!id) return json(400, { error: "缺少作业 id" });
     const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&select=id,class_name,author_id&limit=1", { headers: sbHeaders() });
@@ -527,7 +529,7 @@ export default async (req) => {
 
   // ---------------- 教师批改 ----------------
   if (action2 === "grade") {
-    if (!isStaff) return json(403, { error: "仅教师与站主人可批改" });
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可批改" });
     const sid = clean(body.submission_id, 40);
     if (!sid) return json(400, { error: "缺少提交记录 id" });
     const su = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid) + "&limit=1", { headers: sbHeaders() });

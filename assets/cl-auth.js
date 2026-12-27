@@ -113,8 +113,8 @@
     return null;
   }
 
-  // 注册：账号 + 实名(必填) + 手机(必填) + 邮箱(必填) + 昵称/QQ/学号(选填) + 班级邀请码(选填) + 密码。
-  // 班级不能自填：只能凭老师发放的班级邀请码入班，查重与建档由服务端 /api/users-signup 完成。
+  // 注册：账号 + 实名(必填) + 手机(必填) + 邮箱(必填) + 昵称/QQ/学号(选填) + 班级码(选填) + 密码。
+  // 班级不能自填：只能凭老师发放的班级码入班，查重与建档由服务端 /api/users-signup 完成。
   // fields: { account, real_name, nickname, class_code, student_code, phone, email, qq, password }
   async function signUp(fields) {
     var f = fields || {};
@@ -275,7 +275,7 @@
   }
 
   function roleLabel(role) {
-    if (role === "owner") return "站主人（一级管理员）";
+    if (role === "owner") return "校管理员（一级管理员）";
     if (role === "teacher") return "教师账户";
     return "学生";
   }

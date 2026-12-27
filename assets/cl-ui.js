@@ -41,6 +41,9 @@
     if (!head) return;
     var labels = Array.prototype.map.call(head.children, cellLabel);
     Array.prototype.forEach.call(tbl.querySelectorAll("tbody tr"), function (tr) {
+      // 幂等：同一行只预处理一次（tableCards 会被多次调用，否则会把注入的“详情”按钮误判成操作列）
+      if (tr.getAttribute("data-clu-prep") === "1") return;
+      tr.setAttribute("data-clu-prep", "1");
       var cells = Array.prototype.filter.call(tr.children, function (n) { return n.tagName === "TD"; });
       if (!cells.length) return;
       if (cells.length === 1 && cells[0].hasAttribute("colspan")) { tr.classList.add("empty-row"); return; }
@@ -67,6 +70,30 @@
           }
         }
       });
+
+      // ---- 手机端紧凑列表：默认只露「勾选 + 主信息 + 详情」，点“详情”展开全部字段与操作 ----
+      var pickTd = null, mainTd = null;
+      cells.forEach(function (td) {
+        var hasBox = !!td.querySelector('input[type=checkbox]');
+        var hasAct = !!td.querySelector('button,a.btn');
+        var txt = String(td.textContent || "").trim();
+        if (!pickTd && hasBox && !hasAct && !txt) { pickTd = td; return; }
+        if (!mainTd && !td.classList.contains("ops") && !td.classList.contains("clu-acts") && txt) mainTd = td;
+      });
+      if (pickTd) pickTd.classList.add("clu-pick");
+      if (mainTd && mainTd.querySelectorAll("td").length === 0) {
+        mainTd.classList.add("clu-main");
+        var tog = document.createElement("button");
+        tog.type = "button";
+        tog.className = "clu-rowtog btn btn-ghost";
+        tog.textContent = "详情";
+        tog.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var open = tr.classList.toggle("clu-open");
+          tog.textContent = open ? "收起" : "详情";
+        });
+        mainTd.appendChild(tog);
+      }
     });
   }
 
@@ -201,15 +228,50 @@
     return confirmBox({ title: o.title || "提示", text: o.text || "", confirmText: "知道了", cancelText: "", danger: false });
   }
 
+  /* ---------------- 显示名规则（全局统一） ----------------
+     1) 任何人对「校管理员」一律显示"管理员"，不显示姓名/账号；
+     2) 学生看教师只显示"X老师"（取真名首字），不显示姓名/账号；
+     3) 教师可见学生与其他教师的完整姓名；
+     4) 校管理员可见全部真实姓名。 */
+  function surnameOf(name) {
+    var t = String(name == null ? "" : name).trim();
+    if (!t) return "";
+    // 中文姓名取首字；英文名取第一个单词首字母大写
+    if (/[\u4e00-\u9fa5]/.test(t)) return t.charAt(0);
+    return t.charAt(0).toUpperCase();
+  }
+  function viewerRole() {
+    try {
+      if (window.CLAuth && CLAuth._profile && CLAuth._profile.role) return CLAuth._profile.role;
+    } catch (e) { /* 忽略 */ }
+    return document.body.getAttribute("data-role") || "";
+  }
+  function nameOf(target, opts) {
+    var o = opts || {};
+    var t = target || {};
+    var role = t.role || o.role || "student";
+    var real = t.real_name || o.real_name || "";
+    var nick = t.nickname || o.nickname || "";
+    var acc = t.account || t.student_no || "";
+    var full = real || nick || acc || "用户";
+    if (role === "owner") return "管理员";
+    var viewer = o.viewer || viewerRole();
+    if (viewer === "student" && role === "teacher") {
+      var ch = surnameOf(real || nick);
+      return ch ? (ch + "老师") : "老师";
+    }
+    return o.preferNick && nick ? nick : full;
+  }
+
   /* ---------------- 角色落地页 ---------------- */
   function homeFor(role) {
-    if (role === "owner") return "/app/admin/users.html";
+    if (role === "owner") return "/app/admin/";
     if (role === "teacher") return "/app/admin/";
     return "/app/student/";
   }
 
   function roleLabel(role) {
-    return role === "owner" ? "站主人（一级管理员）" : (role === "teacher" ? "教师账户" : "学生");
+    return role === "owner" ? "校管理员（一级管理员）" : (role === "teacher" ? "教师账户" : "学生");
   }
 
   /* ---------------- 账号条挂载点 ---------------- */
@@ -246,6 +308,9 @@
     tableCards: tableCards,
     refresh: refresh,
     applyRole: applyRole,
+    nameOf: nameOf,
+    surnameOf: surnameOf,
+    viewerRole: viewerRole,
     roleVisibility: roleVisibility,
     confirm: confirmBox,
     prompt: promptBox,

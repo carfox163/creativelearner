@@ -55,7 +55,7 @@
     <div id="cl-account-slot"></div>
   </div>
 
-  <div id="gate" class="card hidden"><p class="tip">请先登录账号（学生、教师、站主人均可使用私信）。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
+  <div id="gate" class="card hidden"><p class="tip">请先登录账号（学生、教师、校管理员均可使用私信）。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
 
   <div id="panel" class="hidden">
     <div class="card">
@@ -103,6 +103,23 @@
   function show(id){["gate","panel"].forEach(function(k){document.getElementById(k).classList.toggle("hidden",k!==id);});}
   function say(t,ok){var m=document.getElementById("sMsg");m.className="msg "+(ok===false?"err":"ok");m.textContent=t||"";}
 
+  // 按角色给不同的预设私信内容（写新私信时自动填充，可直接改）
+  function applyPreset(){
+    var role=(me&&me.role)||"student";
+    var cls=(me&&me.class_name)||"";
+    var who=(me&&(me.realName||me.name))||"";
+    var acc=(me&&me.account)||"";
+    var box=document.getElementById("content");
+    var presets={
+      student:"老师您好，我是 "+(cls||"（班级）")+" 的 "+who+"（账号 "+acc+"），我忘记密码了，麻烦帮我重置为默认密码（学号），谢谢。",
+      teacher:"管理员您好，我是教师账号 "+acc+"，我班学生 （姓名/账号） 忘记密码，麻烦协助重置（默认密码＝学号），谢谢。",
+      owner:"您好，你的账号 （账号） 密码已重置，默认密码＝你的学号，请登录后尽快在「我的账号」里修改，谢谢。"
+    };
+    if(box && !box.value.trim() && presets[role]) box.value=presets[role];
+    var tip=document.querySelector('#panel .card .tip');
+    if(tip && role==="owner") tip.textContent="可直接在下方选择收件人发送处理结果；学生忘记密码也可由本班教师或管理员在后台一键重置（默认密码＝学号）。";
+  }
+
   async function loadTargets(){
     await freshToken();
     var res=await api("targets");
@@ -130,6 +147,7 @@
       document.getElementById("inboxBox").innerHTML='<p class="msg err">'+(d.error||"加载失败")+'</p>';return;
     }
     me=d.me||{};
+    applyPreset();
     var badge=document.getElementById("unreadBadge");
     if(d.unread>0){badge.classList.remove("hidden");badge.textContent=d.unread+" 条未读";}else{badge.classList.add("hidden");}
 
@@ -140,7 +158,7 @@
       ib.innerHTML="";
       inbox.forEach(function(x){
         var div=document.createElement("div");div.className="dm"+(x.read_at?"":" unread");
-        div.innerHTML='<div class="h"><span>来自 '+esc(x.from_name||x.from_account)+'（'+(x.from_role==="owner"?"站主人":x.from_role==="teacher"?"老师":"学生")+'）</span><span>'+fmt(x.created_at)+
+        div.innerHTML='<div class="h"><span>来自 '+esc(x.from_name||x.from_account)+'（'+(x.from_role==="owner"?"管理员":x.from_role==="teacher"?"老师":"学生")+'）</span><span>'+fmt(x.created_at)+
           (x.read_at?'<span class="badge ok">已读</span>':'<span class="badge new">未读</span>')+'</span></div>'+
           '<div class="c">'+esc(x.content)+'</div>';
         var ops=document.createElement("div");ops.style.marginTop="6px";

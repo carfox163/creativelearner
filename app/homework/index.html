@@ -111,23 +111,24 @@
     if(!res.ok){ document.getElementById("listBox").innerHTML='<p class="msg err">'+(d.error||"加载失败")+'</p>'; return; }
     if(d.role!=="student"){
       document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">这是学生作答页</div>'+
-        '<div class="clu-empty-d">当前登录的是教师或站主人账号，请到管理端组卷、发布与批改。</div>'+
+        '<div class="clu-empty-d">当前登录的是教师或校管理员账号，请到管理端组卷、发布与批改。</div>'+
         '<div class="clu-empty-a"><a class="btn btn-primary" href="../admin/homework/">作业与考试管理</a>'+
         '<a class="btn btn-ghost" href="../admin/">管理控制台</a></div></div>';
       return;
     }
     if(!d.my_class){
       document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">还没有加入班级</div>'+
-        '<div class="clu-empty-d">用老师发的 8 位邀请码入班后，就能看到本班发布的作业与考试。</div>'+
-        '<div class="clu-empty-a"><a class="btn btn-primary" href="../account/">用邀请码入班</a>'+
-        '<a class="btn btn-ghost" href="../messages/">找老师要邀请码</a></div></div>';
+        '<div class="clu-empty-d">用老师发的 8 位班级码入班后，就能看到本班发布的作业与考试。</div>'+
+        '<div class="clu-empty-a"><a class="btn btn-primary" href="../account/">用班级码入班</a>'+
+        '<a class="btn btn-ghost" href="../messages/">找老师要班级码</a></div></div>';
       return;
     }
     var items=d.items||[],subs=d.submissions||{};
     if(!items.length){ document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">暂无作业</div>'+
       '<div class="clu-empty-d">'+esc(d.my_class)+' 暂时没有发布的作业或考试，老师发布后会自动出现。</div>'+
-      '<div class="clu-empty-a"><a class="btn btn-primary" href="../AALTS-QB/">去听力题库</a>'+
-      '<a class="btn btn-ghost" href="../AARTS-QB/">去阅读题库</a></div></div>'; return; }
+      '<div class="clu-empty-a"><a class="btn btn-primary" href="../AALTS-QB/">去听力题库自主学习/训练</a>'+
+      '<a class="btn btn-ghost" href="../AARTS-QB/">去阅读题库自主学习/训练</a></div>'+
+      '<div class="clu-empty-d" style="margin-top:8px">题库里的自主学习/训练过程与成果可按比例计入综合作业成绩（比例由任课教师设置）。</div></div>'; return; }
     var box=document.getElementById("listBox");box.innerHTML="";
     items.forEach(function(x){
       var sub=subs[x.id];
