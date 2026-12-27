@@ -109,7 +109,7 @@
         <select id="customList" style="max-width:340px"><option value="">（暂无自建试题）</option></select>
       </div>
       <div class="clu-group">
-        <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">载入到当前试卷</button>
+        <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">添加此卷到预览框</button>
         <button class="btn btn-ghost btn-sm" id="customSaveBtn" type="button">保存当前试卷</button>
         <button class="btn btn-ghost btn-sm" id="customShareBtn" type="button">切换公开分享</button>
         <button class="btn btn-bad btn-sm" id="customDelBtn" type="button">删除</button>
@@ -151,10 +151,10 @@
       </div>
 
       <div class="row">
-        <div><label>标题（必填）</label><input id="cTitle" type="text" placeholder="如 第 12 周 阅读理解测验" maxlength="120"></div>
+        <div><label>标题（选填，不填自动生成）</label><input id="cTitle" type="text" placeholder="不填则自动命名为「X老师的阅读作业（序号）」" maxlength="120"></div>
         <div><label>班级（必填）</label><select id="cClass"></select></div>
         <div><label>类型</label><select id="cKind"><option value="homework">作业</option><option value="exam">在线考试</option></select></div>
-        <div><label>总分</label><input id="cTotal" type="text" value="0" readonly></div>
+        <div><label>总分</label><input id="cTotal" type="text" value="0" readonly title="系统自动计算，发布后按百分制换算学生成绩"></div>
       </div>
       <label>说明 / 考试要求</label>
       <input id="cInstr" type="text" placeholder="如 限时 30 分钟，独立完成" maxlength="4000">
@@ -174,29 +174,25 @@
 
       <div id="tab-qb">
         <div class="row">
-          <div><label>题库</label><select id="qbBank"><option value="AARTS-QB">阅读题库 AARTS-QB</option><option value="AALTS-QB">听力题库 AALTS-QB</option></select></div>
+          <div><label>题库</label><select id="qbBank"><option value="AARTS-QB">阅读题库</option><option value="AALTS-QB">听力题库</option></select></div>
           <div><label>难度</label><select id="qbLevel"><option value="">全部难度</option></select></div>
           <div><label>题型</label><select id="qbType"><option value="">全部题型</option></select></div>
-          <div><label>关键词</label><input id="qbKw" type="text" placeholder="标题关键词，可空"></div>
+          <div><label>关键词（可空）</label><input id="qbKw" type="text" placeholder="如 第 12 周"></div>
         </div>
         <div class="row">
-          <div><label>选卷（按上面条件筛出）</label><select id="qbFile"></select></div>
-          <div><label>每题分值</label><input id="qbScore" type="text" value="2"></div>
-          <div><label>一键组卷抽题数</label><input id="qbAutoN" type="text" value="10"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
-            <button class="btn btn-primary" id="qbLoad" type="button">载入该卷</button>
-            <button class="btn btn-good" id="qbAuto" type="button">一键组卷</button>
+          <div style="flex:1 1 320px"><label>选卷（按上面条件筛出）</label><select id="qbFile"></select></div>
+          <div><label>按篇数一次添加</label><input id="qbCount" type="text" value="1" style="max-width:90px"></div>
+          <div style="display:flex;gap:8px;align-items:flex-end">
+            <button class="btn btn-primary" id="qbAddCount" type="button">按篇数添加</button>
           </div>
         </div>
-        <div class="scroll hidden" id="qbBox" style="margin-top:10px">
-          <div id="qbList"></div>
-          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-good btn-sm" id="qbAddPick" type="button">加入勾选的题</button>
-            <button class="btn btn-ghost btn-sm" id="qbAddAll" type="button">本卷全部加入</button>
-            <button class="btn btn-ghost btn-sm" id="qbPickAll" type="button">全选 / 取消全选</button>
-          </div>
-          <p class="tip" style="margin-top:6px">可反复换卷、换难度、换题型后继续勾选追加，题目会累积到下方同一份试卷里，也可以组合成多套。</p>
+
+        <div class="clu-passage-bar">
+          <span id="qbPassageInfo">选一份试卷后，下面会列出这一卷的篇目</span>
+          <span class="clu-passage-rule">每篇固定 20 分（篇内小题平分，总分＝篇数×20，系统自动换算百分制）</span>
         </div>
+        <div id="qbPassages" class="clu-passage-list"></div>
+        <p class="tip" style="margin-top:6px">「添加本题」按篇整体加入，篇内小题固定、不用勾选也不用调分；可继续换卷或换难度再添加，题目按顺序累积到下方预览框。</p>
       </div>
 
       <div id="tab-txt" class="hidden">
@@ -247,13 +243,11 @@ D"></textarea>
       <div class="scroll" id="basketBox"><p class="tip">还没有题目。先用上面任一方式加题。</p></div>
 
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap" id="pubRow">
-        <button class="btn btn-primary" id="previewBtn" type="button">预览试卷</button>
-        <button class="btn btn-good hidden" id="publishBtn" type="button">确认发布到本班</button>
+        <button class="btn btn-primary" id="publishBtn" type="button">一键发布到本班</button>
         <button class="btn btn-ghost hidden" id="shareAfterBtn" type="button">公开分享给其他教师</button>
         <button class="btn btn-ghost" id="draftBtn" type="button">存为草稿</button>
         <button class="btn btn-bad" id="clearBtn" type="button">清空试卷</button>
       </div>
-      <div id="previewBox" class="hidden clu-preview"></div>
       <p class="msg" id="edMsg"></p>
     </div>
   </div>
@@ -433,13 +427,13 @@ D"></textarea>
     if(!res.ok){alert(d.error||"读取失败");return;}
     var mask=document.createElement("div");mask.className="modal-mask";
     var html='<div class="modal"><h3>'+esc(x.title)+' · 提交情况</h3><p class="tip">'+esc(x.class_name)+' · '+x.question_count+' 题 / '+x.total_score+' 分</p>';
-    html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
+    html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分(百分制)</th><th>卷面分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
     var subs=d.submissions||[];
     var done={};
     subs.forEach(function(s){
       done[s.student_id]=1;
       html+='<tr><td>'+esc((d.students.filter(function(p){return p.id===s.student_id;})[0]||{}).student_code||"")+'</td>'+
-        '<td>'+esc(s.student_name||s.student_no)+'</td><td>'+(s.score==null?"—":s.score)+'</td><td>'+(s.auto_score==null?"":s.auto_score)+'</td>'+
+        '<td>'+esc(s.student_name||s.student_no)+'</td><td>'+(s.percent==null?"—":s.percent)+'</td><td>'+(s.score==null?"—":(s.score+" / "+(x.total_score||"—")))+'</td><td>'+(s.auto_score==null?"":s.auto_score)+'</td>'+
         '<td>'+(s.manual_score==null?"":s.manual_score)+'</td><td>'+(s.late?"是":"否")+'</td>'+
         '<td>'+(s.graded?'<span class="badge ok">已判</span>':'<span class="badge warn">待批</span>')+'</td><td>'+fmt(s.submitted_at)+'</td>'+
         '<td><button class="btn btn-ghost btn-sm" data-grade="'+esc(s.id)+'" data-auto="'+(s.auto_score||0)+'">给分</button></td></tr>';
@@ -456,7 +450,7 @@ D"></textarea>
       var b=e.target.closest&&e.target.closest("[data-grade]");
       if(!b)return;
       var auto=Number(b.getAttribute("data-auto")||0);
-      var v=prompt("给这份提交打主观题/整卷人工分（自动分 "+auto+"，总分＝自动分＋人工分）：","0");
+      var v=prompt("给这份提交打人工分（自动分 "+auto+"，卷面总分 "+x.total_score+"；卷面总分＝自动分＋人工分，学生成绩按卷面得分÷总分×100 显示为百分制）：","0");
       if(v===null)return;
       var n=Number(v);
       if(!isFinite(n)||n<0){alert("请输入非负数字");return;}
@@ -519,66 +513,103 @@ D"></textarea>
     var lv={},tp={};
     all.forEach(function(it){ if(it.level) lv[it.level]=1; if(it.type) tp[it.type]=1; });
     var lsel=document.getElementById("qbLevel"), tsel=document.getElementById("qbType");
-    var LV={cet4:"CET-4",cet6:"CET-6",kaoyan:"考研",gaokao:"高考",zhongkao:"中考",hsk:"HSK",mhk:"MHK",daxue_zh:"大学中文",other:"其他"};
-    var TY={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",listening:"听力",writing:"写作",cloze:"完形",translation:"翻译",fast:"快速阅读"};
+    var LV={cet4:"四级",cet6:"六级",kaoyan:"考研",kaoyan_en:"考研英语",gaokao:"高考",gaokao_en:"高考英语",gaokao_zh:"高考语文",
+      zhongkao:"中考",zhongkao_en:"中考英语",zhongkao_zh:"中考语文",hsk3:"HSK 三级",hsk4:"HSK 四级",hsk5:"HSK 五级",hsk6:"HSK 六级",hsk7_9:"HSK 七至九级",
+      mhk3:"MHK 三级",mhk4:"MHK 四级",daxue_zh:"大学语文",xingce_zh:"行政职业能力测验",ielts:"雅思",toefl:"托福",tem4:"英语专业四级",tem8:"英语专业八级",other:"其他"};
+    var TY={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",tf:"判断正误",short:"简答",summary:"概要写作",conclude:"结论推断",
+      sdialog:"短对话",ldialog:"长对话",single:"单项选择",match:"信息匹配",dictation:"听写",translation:"翻译",retelling:"复述",listening:"听力",writing:"写作",cloze:"完形",fast:"快速阅读"};
+    var cn=function(map,k){ return map[k] || String(k).replace(/_/g,"·"); };
     lsel.innerHTML='<option value="">全部难度</option>';
-    Object.keys(lv).sort().forEach(function(k){
-      var o=document.createElement("option");o.value=k;o.textContent=LV[k]||k;lsel.appendChild(o);
+    var lvKeys=Object.keys(lv).sort(function(a,b){ return cn(LV,a).localeCompare(cn(LV,b),"zh"); });
+    lvKeys.forEach(function(k){
+      var o=document.createElement("option");o.value=k;o.textContent=cn(LV,k);lsel.appendChild(o);
     });
     tsel.innerHTML='<option value="">全部题型</option>';
-    Object.keys(tp).sort().forEach(function(k){
-      var o=document.createElement("option");o.value=k;o.textContent=TY[k]||k;tsel.appendChild(o);
+    var tpKeys=Object.keys(tp).sort(function(a,b){ return cn(TY,a).localeCompare(cn(TY,b),"zh"); });
+    tpKeys.forEach(function(k){
+      var o=document.createElement("option");o.value=k;o.textContent=cn(TY,k);tsel.appendChild(o);
     });
   }
 
-  // 一键组卷：按当前筛选条件顺序抽题，跨卷累积到指定题数
-  async function qbAutoPaper(){
+  // ---------- 按篇浏览：一份试卷列出它的篇目，一篇＝一个固定单位（20 分） ----------
+  var PASSAGE_SCORE = 20;   // 每篇固定分值；总分＝篇数×20，学生成绩按实际得分/总分换算百分制
+
+  async function loadQbPassages(){
     var bank=document.getElementById("qbBank").value;
-    var per=Math.max(0.5,Math.min(50,Number(document.getElementById("qbScore").value||2)));
-    var want=Math.max(1,Math.min(100,Number(document.getElementById("qbAutoN").value||10)));
-    var list=qbFiltered();
-    if(!list.length){say(edMsg,"当前筛选条件下没有可用试卷，请放宽难度/题型/关键词",false);return;}
-    say(edMsg,"正在按条件抽题…");
-    var added=0, scanned=0;
-    for(var i=0;i<list.length && added<want;i++){
-      scanned++;
-      var res;
-      try{ res=await fetch("/app/"+bank+"/data/"+encodeURIComponent(list[i].file),{cache:"no-cache"}); }catch(e){ continue; }
-      if(!res.ok) continue;
-      var d=await res.json().catch(function(){return{};});
-      var passages=(d&&d.passages)||[];
-      for(var pi=0;pi<passages.length && added<want;pi++){
-        var qs=passages[pi].quiz||[];
-        for(var qi=0;qi<qs.length && added<want;qi++){
-          var q=qs[qi];
-          var opts=(q.options||[]).map(function(o,oi){return "ABCDEFGH"[oi]+". "+o;});
-          basket.push({type:Array.isArray(q.ans)?"multiple":"single",stem:q.q,passage:passages[pi].text||"",
-            options:opts,answer:letterOf(q.ans),explain:q.explain||"",score:per});
-          added++;
-        }
-      }
-    }
-    renderBasket();
-    if(!added) say(edMsg,"没有抽到题目，请检查题库与筛选条件",false);
-    else say(edMsg,"已一键组卷：抽到 "+added+" 题（扫描 "+scanned+" 份试卷），可继续换条件追加",true);
+    var file=document.getElementById("qbFile").value;
+    var box=document.getElementById("qbPassages");
+    var info=document.getElementById("qbPassageInfo");
+    box.innerHTML=""; 
+    if(!file){ info.textContent="选一份试卷后，下面会列出这一卷的篇目"; return; }
+    info.textContent="正在读取篇目…";
+    try{
+      var res=await fetch("/app/"+bank+"/data/"+encodeURIComponent(file),{cache:"no-cache"});
+      if(!res.ok) throw new Error("读取失败");
+      var d=await res.json();
+      var passages=(d.passages||[]);
+      var html=[];
+      if(!passages.length){ info.textContent="这份试卷没有可用的篇目"; return; }
+      info.textContent="共 "+passages.length+" 篇 · 每篇 "+PASSAGE_SCORE+" 分";
+      passages.forEach(function(pv,pi){
+        var qs=pv.quiz||[];
+        if(!qs.length) return;
+        var row=document.createElement("div");row.className="clu-psg";
+        row.innerHTML='<div class="clu-psg-main"><b>第 '+(pi+1)+' 篇</b>'+
+          '<span class="clu-psg-title">'+esc(pv.title||"（无标题）")+'</span>'+
+          '<span class="tip">'+qs.length+' 题 · '+PASSAGE_SCORE+' 分 · 篇内每题 '+(Math.round(PASSAGE_SCORE/qs.length*100)/100)+' 分</span></div>';
+        var b=document.createElement("button");b.type="button";b.className="btn btn-primary btn-sm";b.textContent="添加本题";
+        b.addEventListener("click",function(){ addPassage(pv,bank,pi); });
+        row.appendChild(b);box.appendChild(row);
+      });
+      if(!box.children.length){ info.textContent="这份试卷没有可用的篇目"; }
+    }catch(e){ info.textContent="篇目读取失败，请换一卷试试"; }
   }
 
-  // ---------- 预览后确认发布 ----------
-  function renderPreview(){
-    var box=document.getElementById("previewBox");
-    if(!basket.length){box.innerHTML='<p class="tip">试卷还没有题目</p>';box.classList.remove("hidden");return;}
-    var total=basket.reduce(function(a,b){return a+Number(b.score||0);},0);
-    var head='<div class="clu-pv-head"><b>预览：'+basket.length+' 题 / '+(Math.round(total*10)/10)+' 分</b>'+
-      '<span class="tip">确认无误后点「确认发布到本班」；需修改可直接在上方试卷内容里改。</span></div>';
-    var rows=basket.map(function(q,i){
-      var ty=({single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答"}[q.type]||q.type);
-      return '<div class="clu-pv-item"><div class="clu-pv-stem">'+(i+1)+'. ['+ty+'] '+esc(q.stem)+'</div>'+
-        (q.options&&q.options.length?('<div class="clu-pv-opt">'+q.options.map(esc).join("　")+'</div>'):"")+
-        '<div class="clu-pv-ans">答案：'+esc(q.answer||"（待批）")+'　'+q.score+' 分</div></div>';
-    }).join("");
-    box.innerHTML=head+rows;
-    box.classList.remove("hidden");
-    document.getElementById("publishBtn").classList.remove("hidden");
+  function addPassage(pv,bank,pi){
+    var qs=(pv&&pv.quiz)||[];
+    if(!qs.length){ say(edMsg,"这一篇没有小题，无法添加",false); return; }
+    var gid="g"+Date.now()+Math.floor(Math.random()*1000);
+    var per=Math.round((PASSAGE_SCORE/qs.length)*100)/100;
+    qs.forEach(function(q){
+      var opts=(q.options||[]).map(function(o,i){return "ABCDEFGH"[i]+". "+o;});
+      basket.push({
+        type:Array.isArray(q.ans)?"multiple":"single",
+        stem:q.q, passage:pv.text||"", options:opts,
+        answer:letterOf(q.ans), explain:q.explain||"", score:per,
+        gid:gid, gtitle:(pv.title||("第 "+(Number(pi)+1)+" 篇")), gbank:bank, gscore:PASSAGE_SCORE
+      });
+    });
+    renderBasket();
+    say(edMsg,"已添加本题："+(pv.title||"一篇")+"（"+qs.length+" 题 / "+PASSAGE_SCORE+" 分）",true);
+    document.getElementById("basketBox").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+
+  async function addPassagesByCount(){
+    var bank=document.getElementById("qbBank").value;
+    var file=document.getElementById("qbFile").value;
+    var want=Math.max(1,Math.min(20,Number(document.getElementById("qbCount").value||1)));
+    if(!file){ say(edMsg,"请先选一份试卷",false); return; }
+    try{
+      var res=await fetch("/app/"+bank+"/data/"+encodeURIComponent(file),{cache:"no-cache"});
+      var d=await res.json();
+      var passages=(d.passages||[]).filter(function(pv){ return (pv.quiz||[]).length; });
+      if(!passages.length){ say(edMsg,"这份试卷没有可用篇目",false); return; }
+      var n=Math.min(want,passages.length);
+      for(var i=0;i<n;i++) addPassageSilent(passages[i],bank,i);
+      renderBasket();
+      say(edMsg,"已按篇数添加 "+n+" 篇（"+(n*PASSAGE_SCORE)+" 分）；这份试卷只有 "+passages.length+" 篇",true);
+    }catch(e){ say(edMsg,"添加失败，请重试",false); }
+  }
+  function addPassageSilent(pv,bank,pi){
+    var qs=(pv&&pv.quiz)||[]; if(!qs.length) return;
+    var gid="g"+Date.now()+Math.floor(Math.random()*1000)+pi;
+    var per=Math.round((PASSAGE_SCORE/qs.length)*100)/100;
+    qs.forEach(function(q){
+      var opts=(q.options||[]).map(function(o,i){return "ABCDEFGH"[i]+". "+o;});
+      basket.push({type:Array.isArray(q.ans)?"multiple":"single",stem:q.q,passage:pv.text||"",options:opts,
+        answer:letterOf(q.ans),explain:q.explain||"",score:per,
+        gid:gid,gtitle:(pv.title||("第 "+(Number(pi)+1)+" 篇")),gbank:bank,gscore:PASSAGE_SCORE});
+    });
   }
 
   // ---------- 共享试卷库（他人公开分享的现成卷，一键布置） ----------
@@ -599,11 +630,11 @@ D"></textarea>
         var d=await r.json().catch(function(){return{};});
         if(!r.ok){say(document.getElementById("customMsg"),d.error||"载入失败",false);return;}
         var qs=(d.paper&&Array.isArray(d.paper.questions))?d.paper.questions:[];
-        basket=qs.map(function(q){return Object.assign({},q);});
+        var gid="custom-"+p.id, gtitle=(p.label||p.title||"自建试卷");
+        basket=qs.map(function(q){return Object.assign({},q,{gid:gid,gtitle:gtitle,gbank:"custom"});});
         document.getElementById("cTitle").value="";
-        renderBasket();renderPreview();
+        renderBasket();
         document.getElementById("editor").classList.remove("hidden");
-        document.getElementById("previewBox").scrollIntoView({behavior:"smooth",block:"center"});
         say(document.getElementById("customMsg"),"已载入预览："+(p.label||p.title)+"（"+basket.length+" 题）",true);
       });
       var b2=document.createElement("button");b2.type="button";b2.className="btn btn-primary btn-sm";b2.textContent="一键布置";
@@ -613,11 +644,12 @@ D"></textarea>
         var d=await r.json().catch(function(){return{};});
         if(!r.ok){say(document.getElementById("customMsg"),d.error||"载入失败",false);return;}
         var qs=(d.paper&&Array.isArray(d.paper.questions))?d.paper.questions:[];
-        basket=qs.map(function(q){return Object.assign({},q);});
+        var gid2="custom-"+p.id, gtitle2=(p.label||p.title||"自建试卷");
+        basket=qs.map(function(q){return Object.assign({},q,{gid:gid2,gtitle:gtitle2,gbank:"custom"});});
         document.getElementById("cTitle").value=(p.label||p.title||"");
         document.getElementById("cInstr").value=(d.paper&&d.paper.instructions)||"";
         document.getElementById("editor").classList.remove("hidden");
-        renderBasket();renderPreview();
+        renderBasket();
         document.getElementById("editor").scrollIntoView({behavior:"smooth",block:"start"});
         say(document.getElementById("customMsg"),"已载入，请确认班级与时间后发布",true);
       });
@@ -628,13 +660,19 @@ D"></textarea>
   // 发布后：把当前这份试卷公开分享到共享库
   async function shareCurrentPaper(){
     var title=document.getElementById("cTitle").value.trim();
-    if(!title){say(document.getElementById("customMsg"),"请先填写试卷标题",false);return;}
-    if(!basket.length){say(document.getElementById("customMsg"),"试卷还没有题目",false);return;}
-    var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0)};});
+    var clean=null, instr=document.getElementById("cInstr").value||"";
+    if(basket.length){
+      if(!title) title=autoTitle();
+      clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0)};});
+    } else if(window.__lastPaper){
+      title=window.__lastPaper.title; clean=window.__lastPaper.paper.questions; instr=window.__lastPaper.instructions||"";
+    } else {
+      say(document.getElementById("customMsg"),"没有可分享的试卷：请先组卷并发布，或先在预览框里加题",false); return;
+    }
     await freshToken();
     var res=await api("save-custom-paper",null,{method:"POST",body:JSON.stringify({
       action:"save-custom-paper",title:title,class_name:document.getElementById("cClass").value||"",
-      instructions:document.getElementById("cInstr").value||"",paper:{title:title,questions:clean},shared:true
+      instructions:instr,paper:{title:title,questions:clean},shared:true
     })});
     var d=await res.json().catch(function(){return{};});
     say(document.getElementById("customMsg"),d.error||(d.message||"已分享")+"（其他教师可直接一键布置）",res.ok);
@@ -648,37 +686,6 @@ D"></textarea>
     var n=Number(ans);
     return isFinite(n)&&n>=0&&n<8?("ABCDEFGH"[n]):s.toUpperCase();
   }
-  async function loadQbPaper(){
-    var bank=document.getElementById("qbBank").value,file=document.getElementById("qbFile").value;
-    var per=Math.max(0.5,Math.min(50,Number(document.getElementById("qbScore").value||2)));
-    if(!file){alert("请先选题库卷");return;}
-    var res=await fetch("/app/"+bank+"/data/"+encodeURIComponent(file),{cache:"no-cache"});
-    if(!res.ok){alert("载入失败");return;}
-    var d=await res.json();
-    var passages=d.passages||[];
-    loadedQuiz=[];var box=document.getElementById("qbList");box.innerHTML="";
-    passages.forEach(function(p,pi){
-      var qs=p.quiz||[];
-      if(!qs.length)return;
-      var head=document.createElement("div");
-      head.style.cssText="margin:10px 0 6px;font-size:13px;font-weight:800;color:#155866";
-      head.textContent="第 "+(pi+1)+" 篇 · "+(p.title||"")+"（"+qs.length+" 题）";
-      box.appendChild(head);
-      qs.forEach(function(q,qi){
-        var idx=loadedQuiz.length;
-        var opts=(q.options||[]).map(function(o,i){return "ABCDEFGH"[i]+". "+o;});
-        loadedQuiz.push({type:Array.isArray(q.ans)?"multiple":"single",stem:q.q,passage:p.text||"",options:opts,answer:letterOf(q.ans),explain:q.explain||"",score:per});
-        var div=document.createElement("div");div.className="qitem";
-        div.innerHTML='<label style="font-weight:400;margin:0"><input type="checkbox" data-i="'+idx+'" style="width:auto;margin-right:6px">'+
-          '<span class="stem">'+(qi+1)+'. '+esc(q.q)+'</span></label>'+
-          '<div class="opt">'+opts.map(function(o){return esc(o);}).join("　")+'</div>'+
-          '<div class="ans">答案：'+letterOf(q.ans)+'</div>';
-        box.appendChild(div);
-      });
-    });
-    document.getElementById("qbBox").classList.remove("hidden");
-  }
-
   // ---------- TXT 模板解析 ----------
   function parseTpl(text){
     var lines=String(text||"").replace(/\r/g,"").split("\n");
@@ -715,42 +722,103 @@ D"></textarea>
   }
 
   // ---------- 卷篮 ----------
+  // 预览框：按“篇”分组显示（一篇＝固定单位 20 分），只能整篇上移/下移/删除，小题不可单独改动
+  function basketGroups(){
+    var groups=[],map={};
+    basket.forEach(function(q){
+      var gid=q.gid||("solo-"+ (q.stem||"").slice(0,12));
+      if(!map[gid]){ map[gid]={gid:gid,title:q.gtitle||"",items:[],score:0}; groups.push(map[gid]); }
+      map[gid].items.push(q);
+      map[gid].score+=Number(q.score||0);
+    });
+    return groups;
+  }
   function renderBasket(){
     var box=document.getElementById("basketBox");
     var total=basket.reduce(function(a,b){return a+Number(b.score||0);},0);
     document.getElementById("cTotal").value=(Math.round(total*10)/10);
-    document.getElementById("paperSum").textContent=basket.length+" 题 / "+(Math.round(total*10)/10)+" 分";
-    if(!basket.length){box.innerHTML='<p class="tip">还没有题目。先用上面任一方式加题。</p>';return;}
+    var groups=basketGroups();
+    document.getElementById("paperSum").textContent=basket.length+" 题 / "+groups.length+" 篇 / "+(Math.round(total*10)/10)+" 分";
+    if(!basket.length){box.innerHTML='<p class="tip">还没有题目。用上面的「添加本题」把篇目加进来即可。</p>';return;}
     box.innerHTML="";
-    basket.forEach(function(q,i){
-      var div=document.createElement("div");div.className="qitem";
-      div.innerHTML='<div class="stem">'+(i+1)+'. ['+({single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答"}[q.type]||q.type)+'] '+esc(q.stem)+'</div>'+
-        (q.options&&q.options.length?('<div class="opt">'+q.options.map(esc).join("　")+'</div>'):"")+
-        '<div class="ans">答案：'+esc(q.answer||"（待批）")+'　分值：'+q.score+'</div>';
-      var ops=document.createElement("div");ops.style.marginTop="6px";
-      [["上移",function(){if(i>0){var t=basket[i-1];basket[i-1]=basket[i];basket[i]=t;renderBasket();}}],
-       ["下移",function(){if(i<basket.length-1){var t=basket[i+1];basket[i+1]=basket[i];basket[i]=t;renderBasket();}}],
-       ["改分",function(){var v=prompt("分值",q.score);if(v===null)return;var n=Number(v);if(!isFinite(n)||n<0){alert("请输入非负数字");return;}q.score=n;renderBasket();}],
-       ["删除",function(){basket.splice(i,1);renderBasket();}]].forEach(function(p){
-        var b=document.createElement("button");b.className="btn btn-ghost btn-sm";b.type="button";b.textContent=p[0];
-        b.style.marginRight="4px";b.addEventListener("click",p[1]);ops.appendChild(b);
+    groups.forEach(function(g,gi){
+      var card=document.createElement("div");card.className="qitem clu-psg-item";
+      var head=document.createElement("div");head.className="clu-psg-head";
+      head.innerHTML='<b>第 '+(gi+1)+' 篇 · '+esc(g.title||"（自建试题）")+'</b>'+
+        '<span class="tip">'+g.items.length+' 题 · '+(Math.round(g.score*10)/10)+' 分</span>';
+      card.appendChild(head);
+      g.items.forEach(function(q,qi){
+        var d=document.createElement("div");d.className="clu-psg-q";
+        d.innerHTML='<div class="stem">'+(qi+1)+'. ['+({single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答"}[q.type]||q.type)+'] '+esc(q.stem)+'</div>'+
+          (q.options&&q.options.length?('<div class="opt">'+q.options.map(esc).join("　")+'</div>'):"")+
+          '<div class="ans">答案：'+esc(q.answer||"（待批）")+'</div>';
+        card.appendChild(d);
       });
-      div.appendChild(ops);box.appendChild(div);
+      var ops=document.createElement("div");ops.className="clu-psg-ops";
+      [["整篇上移",function(){moveGroup(g.gid,-1);}],
+       ["整篇下移",function(){moveGroup(g.gid,1);}],
+       ["删除本篇",function(){removeGroup(g.gid);}]].forEach(function(p){
+        var b=document.createElement("button");b.className="btn btn-ghost btn-sm";b.type="button";b.textContent=p[0];
+        b.addEventListener("click",p[1]);ops.appendChild(b);
+      });
+      card.appendChild(ops);
+      box.appendChild(card);
     });
+  }
+  function groupIndex(gid){
+    for(var i=0;i<basket.length;i++){ if((basket[i].gid||"")===gid) return i; }
+    return -1;
+  }
+  function moveGroup(gid,dir){
+    var groups=basketGroups();
+    var idx=-1;
+    groups.forEach(function(g,i){ if(g.gid===gid) idx=i; });
+    if(idx<0) return;
+    var to=idx+dir;
+    if(to<0||to>=groups.length) return;
+    // 按组重建 basket 顺序
+    var order=groups.map(function(g){return g.gid;});
+    order.splice(idx,1); order.splice(to,0,gid);
+    var flat=[];
+    order.forEach(function(id){ groups.forEach(function(g){ if(g.gid===id) flat=flat.concat(g.items); }); });
+    basket=flat; renderBasket();
+  }
+  function removeGroup(gid){
+    basket=basket.filter(function(q){ return (q.gid||"")!==gid; });
+    renderBasket();
   }
 
   // ---------- 发布 ----------
+  // 标题选填：不填则自动生成「X老师的阅读作业（序号）」
+  function autoTitle(){
+    var kind=document.getElementById("cKind").value==="exam"?"考试":"作业";
+    var tab=document.querySelector("#panel .tab.on").getAttribute("data-tab");
+    var bankLabel="";
+    if(tab==="qb"){
+      bankLabel=document.getElementById("qbBank").value==="AALTS-QB"?"听力":"阅读";
+    }
+    var nameSurname="";
+    try{
+      var nm=(me&&(me.realName||me.name))||"";
+      nameSurname=(window.CLUI&&CLUI.surnameOf)?CLUI.surnameOf(nm):String(nm).charAt(0);
+    }catch(e){ nameSurname=""; }
+    var who=(nameSurname||"任课")+"老师";
+    var kindCount=(items||[]).filter(function(x){ return x.kind===document.getElementById("cKind").value; }).length;
+    return who+"的"+bankLabel+kind+"（"+(kindCount+1)+"）";
+  }
+
   async function publish(status){
-    var title=document.getElementById("cTitle").value.trim();
     var cls=document.getElementById("cClass").value;
-    if(!title){say(edMsg,"请填写标题",false);return;}
     if(!cls){say(edMsg,"请选择班级",false);return;}
-    if(!basket.length){say(edMsg,"试卷还没有题目",false);return;}
+    if(!basket.length){say(edMsg,"试卷还没有篇目，请先「添加本题」",false);return;}
+    var title=document.getElementById("cTitle").value.trim();
+    if(!title){ title=autoTitle(); document.getElementById("cTitle").value=title; }
     var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0)};});
     var body={
       action:"create",title:title,class_name:cls,kind:document.getElementById("cKind").value,
       instructions:document.getElementById("cInstr").value,
       source:document.querySelector(".tab.on").getAttribute("data-tab")==="qb"?"qb":"custom",
+      bank:document.querySelector(".tab.on").getAttribute("data-tab")==="qb"?document.getElementById("qbBank").value:"",
       paper:{title:title,instructions:document.getElementById("cInstr").value,questions:clean},
       open_at:document.getElementById("cOpen").value||null,
       due_at:document.getElementById("cDue").value||null,
@@ -764,10 +832,11 @@ D"></textarea>
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){say(edMsg,d.error||"发布失败",false);return;}
     say(edMsg,d.message||"已提交");
+    window.__lastPaper={title:title,instructions:document.getElementById("cInstr").value||"",
+      class_name:cls,paper:{title:title,instructions:document.getElementById("cInstr").value||"",questions:clean}};
     document.getElementById("shareAfterBtn").classList.remove("hidden");
     document.getElementById("shareAfterBtn").textContent="公开分享这份试卷（发布后已可选）";
     basket=[];renderBasket();
-    document.getElementById("previewBox").classList.add("hidden");
     document.getElementById("cTitle").value="";
     await loadList();
   }
@@ -829,21 +898,9 @@ D"></textarea>
       ["qb","txt","manual"].forEach(function(k){document.getElementById("tab-"+k).classList.toggle("hidden",k!==t.getAttribute("data-tab"));});
     });
   });
-  document.getElementById("qbBank").addEventListener("change",async function(){await fillQbFiles();fillQbFilters();});
-  document.getElementById("qbLoad").addEventListener("click",loadQbPaper);
-  document.getElementById("qbAddAll").addEventListener("click",function(){
-    if(!loadedQuiz.length){alert("请先载入卷");return;}
-    loadedQuiz.forEach(function(q){basket.push(Object.assign({},q));});
-    renderBasket();say(edMsg,"已加入 "+loadedQuiz.length+" 题");
-  });
-  document.getElementById("qbAddPick").addEventListener("click",function(){
-    var picks=Array.prototype.slice.call(document.querySelectorAll("#qbList input[type=checkbox]:checked")).map(function(cb){return Number(cb.getAttribute("data-i"));});
-    if(!picks.length){alert("请先勾选题目");return;}
-    picks.forEach(function(i){ if(loadedQuiz[i]) basket.push(Object.assign({},loadedQuiz[i])); });
-    renderBasket();say(edMsg,"已加入 "+picks.length+" 题");
-  });
+  document.getElementById("qbBank").addEventListener("change",async function(){await fillQbFiles();fillQbFilters();loadQbPassages();});
   document.getElementById("tplParse").addEventListener("click",function(){
-    var per=Math.max(0.5,Math.min(50,Number(document.getElementById("qbScore").value||2)));
+    var per=2;   // 自建试题按每题 2 分记账，学生成绩按百分制换算，教师无需设置分值
     var r=parseTpl(document.getElementById("txtTpl").value);
     if(!r.items.length){document.getElementById("tplInfo").textContent="没有解析到题目，请检查【题目】【答案】标记";return;}
     r.items.forEach(function(it){
@@ -872,27 +929,17 @@ D"></textarea>
     if(!document.getElementById("qbFile").options.length)fillQbFiles();
   });
   document.getElementById("closeEditor").addEventListener("click",function(){document.getElementById("editor").classList.add("hidden");});
-  document.getElementById("previewBtn").addEventListener("click",function(){
-    if(!basket.length){say(edMsg,"试卷还没有题目，请先组卷",false);return;}
-    renderPreview();
-    document.getElementById("previewBox").scrollIntoView({behavior:"smooth",block:"center"});
-  });
   document.getElementById("publishBtn").addEventListener("click",function(){publish("published");});
   document.getElementById("shareAfterBtn").addEventListener("click",shareCurrentPaper);
   ["qbLevel","qbType"].forEach(function(id){
-    document.getElementById(id).addEventListener("change",fillQbFiles);
+    document.getElementById(id).addEventListener("change",async function(){ await fillQbFiles(); loadQbPassages(); });
   });
   document.getElementById("qbKw").addEventListener("input",function(){
     clearTimeout(window.__qbKwT);
     window.__qbKwT=setTimeout(fillQbFiles,260);
   });
-  document.getElementById("qbAuto").addEventListener("click",qbAutoPaper);
-  document.getElementById("qbPickAll").addEventListener("click",function(){
-    var boxes=document.querySelectorAll("#qbList input[type=checkbox]");
-    var anyUnchecked=false;
-    Array.prototype.forEach.call(boxes,function(b){ if(!b.checked) anyUnchecked=true; });
-    Array.prototype.forEach.call(boxes,function(b){ b.checked=anyUnchecked; });
-  });
+  document.getElementById("qbAddCount").addEventListener("click",addPassagesByCount);
+  document.getElementById("qbFile").addEventListener("change",loadQbPassages);
   document.getElementById("draftBtn").addEventListener("click",function(){publish("draft");});
   document.getElementById("clearBtn").addEventListener("click",function(){if(confirm("清空试卷中的全部题目？")){basket=[];renderBasket();}});
   document.getElementById("reloadBtn").addEventListener("click",loadList);
@@ -916,7 +963,8 @@ D"></textarea>
     // 分步容错：任一步失败不阻断其余模块（例如班级空、题库索引缺失）
     for (const step of [
       ["班级列表", loadClasses], ["作业列表", loadList], ["学期设置", loadSettings],
-      ["自建试题库", loadCustomPapers], ["题库索引", fillQbFiles], ["筛选项", fillQbFilters]
+      ["自建试题库", loadCustomPapers], ["题库索引", fillQbFiles], ["筛选项", fillQbFilters],
+      ["篇目列表", loadQbPassages]
     ]) {
       try { await step[1](); }
       catch (e) { console.warn("[boot] " + step[0] + " 失败：", e); }

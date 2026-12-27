@@ -13,6 +13,34 @@
 // service_role 仅存在于服务端环境变量。
 // =============================================================
 
+// 百分制换算：学生成绩一律按 实际得分 / 试卷总分 × 100 显示
+function pct(score, total) {
+  const t = Number(total || 0), v = Number(score);
+  if (!isFinite(v) || !t) return null;
+  return Math.round((v / t) * 1000) / 10;
+}
+
+// 标题选填：为空时自动生成「X老师的阅读/听力 作业/考试（序号）」
+function surnameOf(name) {
+  const t = String(name == null ? "" : name).trim();
+  if (!t) return "";
+  if (/[\u4e00-\u9fa5]/.test(t)) return t.charAt(0);
+  return t.charAt(0).toUpperCase();
+}
+async function autoHomeworkTitle(actor, kind, bank) {
+  const bankLabel = bank === "AALTS-QB" ? "听力" : (bank === "AARTS-QB" ? "阅读" : "");
+  const kindLabel = kind === "exam" ? "考试" : "作业";
+  const who = (surnameOf(actor.name) || "任课") + "老师";
+  let seq = 1;
+  try {
+    const c = await fetch(SUPABASE_URL + "/rest/v1/homework?author_id=eq." + encodeURIComponent(actor.id) +
+      "&kind=eq." + kind + "&select=id", { headers: sbHeaders({ Prefer: "count=exact" }) });
+    const rows = c.ok ? await c.json().catch(function () { return []; }) : [];
+    seq = (Array.isArray(rows) ? rows.length : 0) + 1;
+  } catch (e) { seq = 1; }
+  return who + "的" + bankLabel + kindLabel + "（" + seq + "）";
+}
+
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
@@ -159,7 +187,7 @@ export default async (req) => {
         owner_id: r.owner_id, owner_name: r.owner_name, created_at: r.created_at,
         label: r.title,
         sharer: r.owner_name || "教师",
-        mine: r.owner_id === (actor && actor.id) || actor.role === "owner",
+        mine: !!(actor && r.owner_id === actor.id),
         question_count: (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions.length : 0
       };
     });
@@ -191,7 +219,11 @@ export default async (req) => {
         "&homework_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=homework_id,score,auto_score,graded,late,submitted_at",
         { headers: sbHeaders() });
       const rows = su.ok ? await su.json().catch(function () { return []; }) : [];
-      (Array.isArray(rows) ? rows : []).forEach(function (r) { mine[r.homework_id] = r; });
+      const totalMap = {};
+      items.forEach(function (x) { totalMap[x.id] = x.total_score; });
+      (Array.isArray(rows) ? rows : []).forEach(function (r) {
+        mine[r.homework_id] = Object.assign({}, r, { percent: pct(r.score, totalMap[r.homework_id]) });
+      });
     }
 
     return json(200, {
@@ -227,6 +259,7 @@ export default async (req) => {
       }
       hw.paper_json = pj;
     }
+    if (sub) sub = Object.assign({}, sub, { percent: pct(sub.score, hw.total_score) });
     return json(200, { homework: hw, submission: sub });
   }
 
@@ -249,7 +282,10 @@ export default async (req) => {
       "&role=eq.student&select=id,student_no,student_code,real_name,nickname,banned&limit=1000", { headers: sbHeaders() });
     const students = pu.ok ? await pu.json().catch(function () { return []; }) : [];
 
-    return json(200, { homework: hw, submissions: Array.isArray(subs) ? subs : [], students: Array.isArray(students) ? students : [] });
+    const subsOut = (Array.isArray(subs) ? subs : []).map(function (r) {
+      return Object.assign({}, r, { percent: pct(r.score, hw.total_score) });
+    });
+    return json(200, { homework: hw, submissions: subsOut, students: Array.isArray(students) ? students : [] });
   }
 
   // ================= POST =================
@@ -339,10 +375,10 @@ export default async (req) => {
   // ---------------- 创建 ----------------
   if (action2 === "create") {
     if (!isStaff) return json(403, { error: "仅教师与校管理员可发布作业与考试" });
-    const title = clean(body.title, 120);
+    let title = clean(body.title, 120);
     const cls = clean(body.class_name, 40);
-    if (!title) return json(400, { error: "请填写作业/考试标题" });
     if (!cls) return json(400, { error: "请选择班级" });
+    if (!title) title = await autoHomeworkTitle(actor, body.kind === "exam" ? "exam" : "homework", clean(body.bank, 30));
     if (!inScope(actor, cls)) return json(403, { error: "你只能给本人管辖的班级发布（当前班级：" + cls + "）" });
 
     const pj = body.paper || {};
@@ -397,7 +433,7 @@ export default async (req) => {
     if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "发布失败", detail: d }); }
     const created = await up.json().catch(function () { return []; });
     return json(200, { ok: true, id: (Array.isArray(created) ? created[0] : created || {}).id || null,
-      message: (status === "draft" ? "已存为草稿" : "已发布") + "：" + questions.length + " 题，共 " + totalScore + " 分" });
+      message: (status === "draft" ? "已存为草稿" : "已发布") + "：" + title + "（" + questions.length + " 题，卷面 " + totalScore + " 分，学生成绩按百分制换算）" });
   }
 
   // ---------------- 修改 ----------------
@@ -518,12 +554,14 @@ export default async (req) => {
       auto_score: auto,
       objective_total: objectiveTotal,
       total_score: Number(hw.total_score || 0),
+      percent: graded ? pct(auto, Number(hw.total_score || 0)) : null,
       graded: graded,
       has_subjective: hasSubjective,
       late: late,
       detail: detail,
-      message: graded ? ("提交成功，客观题得分 " + auto + " / " + objectiveTotal)
-        : ("提交成功，客观题得分 " + auto + " / " + objectiveTotal + "，主观题待教师批改")
+      message: graded
+        ? ("提交成功，得分 " + pct(auto, Number(hw.total_score || 0)) + " 分（百分制，卷面 " + auto + " / " + Number(hw.total_score || 0) + "）")
+        : ("提交成功，客观题得分 " + auto + " / " + objectiveTotal + "，主观题待教师批改后按百分制出总分")
     });
   }
 
@@ -551,7 +589,8 @@ export default async (req) => {
       body: JSON.stringify({ manual_score: manual, score: total, graded: true, graded_at: new Date().toISOString(), graded_by: actor.name })
     });
     if (!up.ok) return json(up.status, { error: "批改失败" });
-    return json(200, { ok: true, score: total, message: "已批改，总分 " + total });
+    return json(200, { ok: true, score: total, percent: pct(total, Number(hw.total_score || 0)),
+      message: "已批改：卷面 " + total + " / " + Number(hw.total_score || 0) + "，折合百分制 " + pct(total, Number(hw.total_score || 0)) + " 分" });
   }
 
   return json(400, { error: "未知操作：" + action2 });

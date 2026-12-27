@@ -133,10 +133,11 @@
     items.forEach(function(x){
       var sub=subs[x.id];
       var div=document.createElement("div");div.className="hw";
-      var st=sub?('<span class="badge ok">已提交'+(sub.score==null?"（待批）":"　"+sub.score+" 分")+'</span>'):'<span class="badge warn">未提交</span>';
+      var pv=(sub&&sub.percent!=null)?sub.percent:null;
+      var st=sub?('<span class="badge ok">已提交'+(pv==null?"（待批）":"　"+pv+" 分（百分制）")+'</span>'):'<span class="badge warn">未提交</span>';
       var overdue=x.due_at&&Date.now()>new Date(x.due_at).getTime();
       div.innerHTML='<div style="flex:1;min-width:220px"><div class="t">'+esc(x.title)+' '+st+'</div>'+
-        '<div class="m">'+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 / '+x.total_score+' 分 · 截止 '+fmt(x.due_at)+
+        '<div class="m">'+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 / 卷面 '+x.total_score+' 分（成绩按百分制）· 截止 '+fmt(x.due_at)+
         (overdue?(x.allow_late?"（可补交）":"（已过截止）"):"")+'</div>'+
         (x.instructions?('<div class="m">'+esc(x.instructions)+'</div>'):"")+'</div>';
       var b=document.createElement("button");
@@ -192,7 +193,7 @@
       });
       document.getElementById("submitBtn").classList.add("hidden");
       document.getElementById("pMsg").className="msg ok";
-      document.getElementById("pMsg").textContent="已于 "+fmt(sub.submitted_at)+" 提交"+(sub.score==null?"，等待老师批改":"，得分 "+sub.score);
+      document.getElementById("pMsg").textContent="已于 "+fmt(sub.submitted_at)+" 提交"+(sub.percent==null?"，等待老师批改":"，得分 "+sub.percent+" 分（百分制，卷面 "+sub.score+" / 满分 "+((typeof hw!=="undefined"&&hw&&hw.total_score)||"—")+"）");
       document.getElementById("pTimer").textContent="已提交";
     } else {
       document.getElementById("submitBtn").classList.remove("hidden");
@@ -232,7 +233,9 @@
     if(!res.ok){ document.getElementById("pMsg").className="msg err"; document.getElementById("pMsg").textContent=d.error||"提交失败"; return; }
     if(timerId)clearInterval(timerId);
     show("resultCard");
-    document.getElementById("rScore").textContent=(d.graded?(d.auto_score+" / "+d.objective_total):"(客观题 "+d.auto_score+" / "+d.objective_total+")")+(d.late?"　迟交":"");
+    document.getElementById("rScore").textContent=(d.graded&&d.percent!=null)
+      ? (d.percent+" 分（百分制）"+(d.late?"　迟交":""))
+      : ("待批改（客观题 "+d.auto_score+" / "+d.objective_total+"）"+(d.late?"　迟交":""));
     document.getElementById("rMeta").textContent=d.message+(d.has_subjective?"（含主观题，需教师批改后出总分）":"");
     var box=document.getElementById("rDetail");box.innerHTML="";
     (d.detail||[]).forEach(function(x){

@@ -67,7 +67,7 @@
     <div class="stats">
       <div class="stat"><b id="kTodo">—</b><span>待完成作业/考试</span></div>
       <div class="stat"><b id="kDone">—</b><span>已完成</span></div>
-      <div class="stat"><b id="kAvg">—</b><span>已判分平均分</span></div>
+      <div class="stat"><b id="kAvg">—</b><span>作业均分（百分制）</span></div>
       <div class="stat"><b id="kDm">—</b><span>未读私信</span></div>
     </div>
 
@@ -153,16 +153,16 @@
     var rows = items.map(function (it) {
       var sub = subs[it.id] || null;
       var finished = !!(sub && sub.submitted_at);
-      if (finished) { done++; if (sub.graded && sub.score != null) { sum += Number(sub.score); cnt++; } }
+      if (finished) { done++; if (sub.percent != null) { sum += Number(sub.percent); cnt++; } }
       else if (it.status === "published") todo++;
       var due = it.due_at ? fmt(it.due_at) : "";
-      var tag = finished ? '<span class="tag done">已提交' + (sub.graded ? " · " + sub.score + " 分" : " · 待判分") + "</span>"
+      var tag = finished ? '<span class="tag done">已提交' + (sub.percent != null ? " · " + sub.percent + " 分（百分制）" : " · 待判分") + "</span>"
         : '<span class="tag todo">待完成</span>';
       return '<div class="item"><div><div class="t">' + esc(it.title || "未命名作业") + "</div>" +
         '<div class="m">' + esc(it.kind === "exam" ? "考试" : "作业") +
         (it.question_count ? " · " + esc(it.question_count) + " 题" : "") +
-        (it.total_score ? " · 满分 " + esc(it.total_score) : "") +
-        (due ? " · 截止 " + esc(due) : "") + tag + "</div></div>" +
+        (it.total_score ? " · 卷面 " + esc(it.total_score) + " 分" : "") +
+        (due ? " · 截止 " + esc(due) : "") + " " + tag + "</div></div>" +
         '<a class="btn ' + (finished ? "btn-ghost" : "btn-primary") + '" href="../homework/">' + (finished ? "查看" : "去作答") + "</a></div>";
     });
     $("kTodo").textContent = todo;

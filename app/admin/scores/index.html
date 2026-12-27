@@ -107,7 +107,7 @@
             <tr>
               <th>学号</th><th>账号</th><th>姓名</th><th>班级</th>
               <th class="num">练习条数</th><th class="num">练习均分</th>
-              <th class="num">作业/考试</th><th class="num">作业均分</th><th class="num">迟交</th>
+              <th class="num">作业/考试</th><th class="num">作业均分(百分制)</th><th class="num">迟交</th>
               <th>最近提交</th><th>最近登录</th><th>状态</th><th>操作</th>
             </tr>
           </thead>
@@ -115,7 +115,7 @@
         </table>
       </div>
       <p class="msg" id="msg"></p>
-      <p class="tip">说明：练习均分为平台练习记录的平均得分；作业均分为已判分作业/考试的平均分。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
+      <p class="tip">说明：练习均分为平台练习记录的平均得分；作业均分为已判分作业/考试按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分（卷面总分不同也可横向比较）。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
     </div>
   </div>
 </div>
@@ -208,7 +208,7 @@
       html+='<table><thead><tr><th>作业/考试</th><th>分数</th><th>迟交</th><th>提交时间</th></tr></thead><tbody>';
       subs.forEach(function(s){
         var h=(d.homework||{})[s.homework_id]||{};
-        html+='<tr><td>'+esc(h.title||s.homework_id)+'</td><td>'+(s.score==null?"未判":esc(s.score))+'</td><td>'+(s.late?"是":"否")+'</td><td>'+fmt(s.submitted_at)+'</td></tr>';
+        html+='<tr><td>'+esc(h.title||s.homework_id)+'</td><td>'+(s.percent==null?(s.score==null?"未判":esc(s.score)+" / "+esc(s.hw_total||"—")):(esc(s.percent)+" 分（百分制）"))+'</td><td>'+(s.late?"是":"否")+'</td><td>'+fmt(s.submitted_at)+'</td></tr>';
       });
       html+='</tbody></table>';
     } else html+='<p class="tip">暂无作业提交记录。</p>';
@@ -270,14 +270,14 @@
     var sum=allRows.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"", "班级":r.class_name||"",
         "练习条数":r.record_count, "练习均分":r.avg_score==null?"":r.avg_score,
-        "作业/考试次数":r.hw_done, "作业均分":r.hw_avg==null?"":r.hw_avg, "迟交次数":r.hw_late,
+        "作业/考试次数":r.hw_done, "作业均分(百分制)":r.hw_avg==null?"":r.hw_avg, "迟交次数":r.hw_late,
         "最近提交":r.last_submit?fmt(r.last_submit):"", "最近登录":fmt(r.last_login_at) };
     });
     var hw=hwRecs.map(function(x){
       var h=x.homework||{};
       return { "学号":(function(){var f=allRows.filter(function(r){return r.id===x.student_id;})[0];return f?(f.student_code||""):"";})(),
         "账号":x.student_no||"", "姓名":x.student_name||"", "类型":h.kind==="exam"?"考试":"作业",
-        "标题":h.title||"", "得分":x.score==null?"":x.score, "自动分":x.auto_score==null?"":x.auto_score,
+        "标题":h.title||"", "得分(百分制)":x.percent==null?"":x.percent, "卷面得分":x.score==null?"":x.score, "卷面总分":x.hw_total||"", "自动分":x.auto_score==null?"":x.auto_score,
         "教师分":x.manual_score==null?"":x.manual_score, "迟交":x.late?"是":"否", "已判分":x.graded?"是":"否",
         "提交时间":fmt(x.submitted_at) };
     });

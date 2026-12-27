@@ -360,6 +360,29 @@ async function createAccount(fields) {
   return { ok: true, account: account, id: uid, role: role, role_label: ROLE_LABEL[role] };
 }
 
+// ---------- 百分制换算（作业/考试：实际得分 ÷ 试卷总分 × 100）----------
+async function attachPercent(subs) {
+  const list = Array.isArray(subs) ? subs : [];
+  const ids = Array.from(new Set(list.map(function (r) { return r.homework_id; }).filter(Boolean)));
+  const map = {};
+  if (ids.length) {
+    for (let i = 0; i < ids.length; i += 80) {
+      const c = ids.slice(i, i + 80);
+      const u = SUPABASE_URL + "/rest/v1/homework?id=in.(" + c.map(encodeURIComponent).join(",") + ")&select=id,title,kind,total_score";
+      const up = await fetch(u, { headers: sbHeaders() });
+      const rows = up.ok ? await up.json().catch(function () { return []; }) : [];
+      (Array.isArray(rows) ? rows : []).forEach(function (h) { map[h.id] = h; });
+    }
+  }
+  return list.map(function (r) {
+    const h = map[r.homework_id] || {};
+    const total = Number(h.total_score || 0);
+    const sc = Number(r.score);
+    const percent = (isFinite(sc) && total > 0) ? Math.round((sc / total) * 1000) / 10 : null;
+    return Object.assign({}, r, { percent: percent, hw_total: total || null, hw_title: h.title || "", hw_kind: h.kind || "" });
+  });
+}
+
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
 
@@ -624,13 +647,14 @@ export default async (req) => {
         }
       }
     }
+    subs = await attachPercent(subs);
     const subMap = new Map();
     subs.forEach(function (r) {
       if (!subMap.has(r.student_id)) subMap.set(r.student_id, { done: 0, late: 0, scores: [], last: "" });
       const a = subMap.get(r.student_id);
       a.done += 1;
       if (r.late) a.late += 1;
-      if (r.score != null && r.score !== "") a.scores.push(Number(r.score));
+      if (r.percent != null) a.scores.push(Number(r.percent));
       if (r.submitted_at && r.submitted_at > a.last) a.last = r.submitted_at;
     });
 
@@ -679,6 +703,7 @@ export default async (req) => {
         recs = recs.concat(Array.isArray(rows) ? rows : []);
       }
     }
+    recs = await attachPercent(recs);
     return json(200, { records: recs });
   }
 
@@ -709,8 +734,9 @@ export default async (req) => {
       (Array.isArray(hwRows) ? hwRows : []).forEach(function (h) { hwTitles[h.id] = h; });
     }
 
+    const subsOut = await attachPercent(Array.isArray(submissions) ? submissions : []);
     return json(200, { profile: me2, records: Array.isArray(records) ? records : [],
-      submissions: Array.isArray(submissions) ? submissions : [], homework: hwTitles });
+      submissions: subsOut, homework: hwTitles });
   }
 
   // ---------- 某生练习明细 ----------
