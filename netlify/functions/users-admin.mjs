@@ -1,29 +1,39 @@
 // =============================================================
-// 用户管理后台 · serverless function
-// 浏览器 → 本站 /api/users-admin → Supabase（service_role key 只存 Netlify 环境变量）
+// 用户管理后台 · serverless function（2026-12-27 账号体系升级版）
+// 浏览器 → 本站 /api/users-admin → Supabase（service_role key 只存环境变量）
 //
-// 分权：
-//   · 站主人 owner：口令 = 环境变量 ADMIN_PASS，全权限，可管理老师口令；
-//   · 二级老师 teacher：口令存 public.admins，按 scope_classes 仅管本班学生；
-//   · 未命中口令一律 401；teacher 越班操作一律 403。
+// 鉴权：统一 Supabase Auth
+//   · 前端持 access_token（短效 JWT，约 1 小时，supabase-js 自动刷新）
+//   · 服务端用 /auth/v1/user 校验令牌，再读 profiles.role / scope_classes
+//   · 角色：owner（一级管理员/站主人，最高权限）｜teacher（二级老师）｜student（普通用户）
+//   · student 无后台权限；teacher 仅能查看/管理本人 scope_classes 内的学生
+//   · 明文口令表 admins 已停用；仅保留一次性初始化入口（x-bootstrap-pass = ADMIN_PASS，
+//     且只在「库里还没有任何 owner」时可用，建好首个站主人后自动失效）
 //
-// 接口（GET 读 / POST 写，均带请求头 x-admin-pass）：
-//   GET  ?action=me                      → 当前操作者身份与管辖范围
-//   GET  ?action=list&q=&class=          → 学生列表（含练习条数）
-//   GET  ?action=records&id=<uuid>       → 某生练习明细
-//   GET  ?action=export&type=list|records&class= → 导出 CSV
-//   POST {action:"ban"|"unban"|"delete"|"reset-password", id, ...}
-//   POST {action:"admin-create"|"admin-update"|"admin-delete"|"admin-toggle", ...}  仅 owner
+// 接口：
+//   GET  ?action=me                        → 当前身份 + 是否需要初始化
+//   GET  ?action=list&q=&class=            → 学生列表（含练习条数）
+//   GET  ?action=records&id=<uuid>         → 某生练习明细
+//   GET  ?action=export&type=list|records   → 导出 CSV
+//   GET  ?action=accounts                  → 老师/管理员账号列表（仅 owner）
+//   POST ?action=bootstrap                 → 初始化首个站主人（一次性）
+//   POST {action:"create-account"}         → 建 owner / teacher（仅 owner）
+//   POST {action:"update-account"}         → 改角色/管辖班级/姓名（仅 owner）
+//   POST {action:"import-accounts",rows}   → 批量导入老师/学生（仅 owner）
+//   POST {action:"ban"|"unban"|"delete"|"reset-password"}
 // =============================================================
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
-// 服务端密钥：Netlify 用 SUPABASE_SECRET_KEY，Cloudflare Worker 历史上用的是
-// SUPABASE_SERVICE_ROLE_KEY（同一个 service_role 值），这里两种命名都认，避免换平台就报「未配置」。
 const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
 const ADMIN_PASS = process.env.ADMIN_PASS || "";
+
+const ROLES = ["owner", "teacher", "student"];
+const ROLE_LABEL = { owner: "站主人", teacher: "二级老师", student: "学生" };
+const RE_ACCOUNT = /^[A-Za-z0-9._-]{3,30}$/;
+const MAX_IMPORT = 200;
 
 function json(status, obj, extraHeaders) {
   return new Response(JSON.stringify(obj), {
@@ -41,37 +51,71 @@ function sbHeaders(extra) {
   };
 }
 
-// 解析操作者：owner 口令优先；否则按老师口令查 admins 表
+function slugAccount(account) {
+  return String(account == null ? "" : account).trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+}
+
+function clean(v, max) {
+  const s = String(v == null ? "" : v).trim();
+  return max ? s.slice(0, max) : s;
+}
+
+function normScope(v) {
+  let arr = v;
+  if (typeof arr === "string") arr = arr.split(/[,，、\s]+/);
+  if (!Array.isArray(arr)) return [];
+  return Array.from(new Set(arr.map(function (s) { return String(s).trim(); }).filter(Boolean)));
+}
+
+// ---------- 身份解析：Bearer 令牌 → profiles ----------
 async function resolveActor(req) {
-  const pass = String(req.headers.get("x-admin-pass") || "").trim();
-  if (!pass) return { ok: false, status: 401, error: "请输入后台口令" };
+  const raw = String(req.headers.get("authorization") || "");
+  const m = raw.match(/^Bearer\s+(.+)$/i);
+  if (!m) return { ok: false, status: 401, error: "请先登录账号", needLogin: true };
+  const token = m[1].trim();
 
-  if (ADMIN_PASS && pass === ADMIN_PASS) {
-    return { ok: true, actor: { role: "owner", name: "站主人", scope: null, adminId: null } };
+  let user = null;
+  try {
+    const up = await fetch(SUPABASE_URL + "/auth/v1/user", {
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token }
+    });
+    if (!up.ok) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
+    user = await up.json();
+  } catch (e) {
+    return { ok: false, status: 502, error: "鉴权服务暂不可用：" + e.message };
   }
+  if (!user || !user.id) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
 
-  const url = SUPABASE_URL + "/rest/v1/admins?pass=eq." + encodeURIComponent(pass) +
-    "&active=eq.true&limit=1";
-  const upstream = await fetch(url, { headers: sbHeaders() });
-  if (!upstream.ok) return { ok: false, status: 401, error: "口令不正确或已停用" };
-  const rows = await upstream.json();
-  const row = Array.isArray(rows) ? rows[0] : null;
-  if (!row) return { ok: false, status: 401, error: "口令不正确或已停用" };
+  const pu = await fetch(
+    SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
+      "&select=id,student_no,real_name,nickname,class_name,role,scope_classes,banned,banned_reason&limit=1",
+    { headers: sbHeaders() }
+  );
+  if (!pu.ok) return { ok: false, status: 502, error: "读取账号档案失败" };
+  const rows = await pu.json().catch(function () { return []; });
+  const p = Array.isArray(rows) ? rows[0] : null;
+  if (!p) return { ok: false, status: 403, error: "账号档案不存在，请重新注册或联系管理员" };
+  if (p.banned) return { ok: false, status: 403, error: "该账号已被停用：" + (p.banned_reason || "请联系管理员") };
+
+  const role = ROLES.indexOf(p.role) >= 0 ? p.role : "student";
+  if (role === "student") return { ok: false, status: 403, error: "该账号为学生账号，没有后台权限" };
 
   return {
     ok: true,
     actor: {
-      role: "teacher",
-      name: row.name,
-      scope: Array.isArray(row.scope_classes) ? row.scope_classes : [],
-      adminId: row.id
+      id: p.id,
+      role: role,
+      account: p.student_no || "",
+      name: p.nickname || p.real_name || p.student_no || "未命名",
+      scope: Array.isArray(p.scope_classes) ? p.scope_classes : []
     }
   };
 }
 
-// 老师是否有权管理该学生（owner 全部放行）
+// 老师是否可管理该学生（owner 全部放行）
 function inScope(actor, profile) {
   if (actor.role === "owner") return true;
+  if (!actor.scope.length) return true; // 空 = 不限班级（沿用旧口径）
   const cls = String(profile.class_name || "").trim();
   return actor.scope.some(function (s) { return String(s).trim() === cls; });
 }
@@ -91,17 +135,18 @@ function buildCsv(rows, columns) {
 }
 
 async function fetchAllProfiles(actor) {
-  let url = SUPABASE_URL + "/rest/v1/profiles?select=*";
+  let url = SUPABASE_URL + "/rest/v1/profiles?select=*&order=created_at.desc";
   if (actor.role === "teacher" && actor.scope.length) {
     const inList = actor.scope.map(encodeURIComponent).join(",");
     url += "&class_name=in.(" + inList + ")";
   }
   const upstream = await fetch(url, { headers: sbHeaders() });
-  if (!upstream.ok) throw new Error("读取学生列表失败");
-  return upstream.json();
+  if (!upstream.ok) throw new Error("读取账号列表失败");
+  const rows = await upstream.json();
+  return Array.isArray(rows) ? rows : [];
 }
 
-// 一次性取近期记录，内存统计练习条数与汇总（避免 N+1 查询）
+// 一次性取近期记录，内存统计练习条数与汇总（避免 N+1）
 async function fetchRecordMap() {
   const url = SUPABASE_URL + "/rest/v1/activity_records?select=user_id,tool,score,duration_sec,created_at&order=created_at.desc&limit=10000";
   const upstream = await fetch(url, { headers: sbHeaders() });
@@ -122,99 +167,183 @@ async function fetchRecordMap() {
   return map;
 }
 
+async function countOwners() {
+  const up = await fetch(
+    SUPABASE_URL + "/rest/v1/profiles?role=eq.owner&select=id&limit=1",
+    { headers: sbHeaders() }
+  );
+  if (!up.ok) return -1;
+  const rows = await up.json().catch(function () { return []; });
+  return Array.isArray(rows) ? rows.length : 0;
+}
+
+// 建 Auth 用户 + 回写 profiles 角色/范围
+async function createAccount(fields) {
+  const account = clean(fields.account, 30);
+  const realName = clean(fields.real_name, 30);
+  const role = ROLES.indexOf(fields.role) >= 0 ? fields.role : "student";
+  const password = String(fields.password == null ? "" : fields.password);
+  const className = clean(fields.class_name, 30);
+  const scope = normScope(fields.scope_classes);
+
+  if (!RE_ACCOUNT.test(account)) return { ok: false, status: 400, error: "账号需为 3–30 位字母、数字或 . _ -" };
+  if (!realName) return { ok: false, status: 400, error: "请填写姓名" };
+  if (password.length < 6) return { ok: false, status: 400, error: "初始密码至少 6 位" };
+  if (ADMIN_PASS && password === ADMIN_PASS) return { ok: false, status: 400, error: "初始密码不得与站主人初始化口令相同" };
+
+  const accountKey = account.toLowerCase();
+  // 查重：ilike 等价于不区分大小写的等值（账号里不允许 % _ 之外的模糊符，_ 已由 RE_ACCOUNT 限定在合法字符内）
+  const dup = await fetch(
+    SUPABASE_URL + "/rest/v1/profiles?student_no=ilike." + encodeURIComponent(accountKey) + "&select=id&limit=1",
+    { headers: sbHeaders() }
+  );
+  if (dup.ok) {
+    const rows = await dup.json().catch(function () { return []; });
+    if (Array.isArray(rows) && rows.length) return { ok: false, status: 409, error: "该账号已存在" };
+  }
+
+  const authEmail = slugAccount(account) + "@student.local";
+  const meta = {
+    student_no: accountKey,
+    real_name: realName,
+    nickname: realName,
+    class_name: className || null,
+    role: role,
+    scope_classes: scope
+  };
+  const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users", {
+    method: "POST",
+    headers: sbHeaders(),
+    body: JSON.stringify({ email: authEmail, password: password, email_confirm: true, user_metadata: meta })
+  });
+  const data = await up.json().catch(function () { return {}; });
+  if (!up.ok) {
+    const msg = data && data.error && data.error.message ? data.error.message : (data.msg || "创建账号失败");
+    if (/already|exists|duplicate/i.test(msg)) return { ok: false, status: 409, error: "该账号已存在" };
+    return { ok: false, status: up.status, error: msg };
+  }
+  const uid = data.id;
+
+  // 触发器已按 metadata 建档；这里显式回写一次，保证角色与范围准确
+  const patch = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid), {
+    method: "PATCH",
+    headers: sbHeaders({ Prefer: "return=minimal" }),
+    body: JSON.stringify({
+      role: role,
+      scope_classes: scope,
+      real_name: realName,
+      class_name: className || null,
+      student_no: accountKey
+    })
+  });
+  if (!patch.ok) {
+    const d = await patch.json().catch(function () { return {}; });
+    return { ok: false, status: 502, error: "账号已创建但档案回写失败", account: account, detail: d };
+  }
+  return { ok: true, account: account, id: uid, role: role, role_label: ROLE_LABEL[role] };
+}
+
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
 
-  // ---------- 老师账号登录（不走 x-admin-pass 口令门）----------
-  // 后台「添加老师」只是往 public.admins 写一行 name + pass，并不是 Supabase Auth 用户，
-  // 所以老师在 /app/00-账号登录/ 用账号密码走 auth 登录一定失败（报「账号或密码不正确」）。
-  // 这里给登录页一个专门的入口：按 name + pass 校验 admins 表，成功后前端记住口令并跳管理后台。
-  if (req.method === "POST" && (new URL(req.url, "http://localhost").searchParams.get("action") || "") === "teacher-login") {
-    let tb = {};
-    try { tb = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
-    const tname = String(tb.name || tb.account || "").trim();
-    const tpass = String(tb.pass || tb.password || "");
-    if (!tname || !tpass) return json(400, { error: "请填写账号与密码" });
-    const tq = SUPABASE_URL + "/rest/v1/admins?select=id,name,scope_classes&name=eq." +
-      encodeURIComponent(tname) + "&pass=eq." + encodeURIComponent(tpass) + "&active=eq.true&limit=1";
-    const tup = await fetch(tq, { headers: sbHeaders() });
-    if (!tup.ok) return json(401, { error: "账号或密码不正确" });
-    const trows = await tup.json().catch(function () { return []; });
-    const trow = Array.isArray(trows) ? trows[0] : null;
-    if (!trow) return json(401, { error: "账号或密码不正确" });
-    try {
-      await fetch(SUPABASE_URL + "/rest/v1/admins?id=eq." + encodeURIComponent(trow.id), {
-        method: "PATCH", headers: sbHeaders(), body: JSON.stringify({ last_login_at: new Date().toISOString() })
-      });
-    } catch (e) { /* 记录最近登录失败不影响登录本身 */ }
-    return json(200, {
-      ok: true,
-      teacher: { name: trow.name, scope_classes: Array.isArray(trow.scope_classes) ? trow.scope_classes : [] }
+  const url = new URL(req.url, "http://localhost");
+  const qAction = url.searchParams.get("action") || "";
+
+  // ---------- 一次性初始化站主人 ----------
+  // 库里还没有任何 owner 时可用；建好首个 owner 后此入口永久失效（返回 409）。
+  if (req.method === "POST" && qAction === "bootstrap") {
+    const given = String(req.headers.get("x-bootstrap-pass") || "").trim();
+    if (!ADMIN_PASS) return json(500, { error: "服务端未配置初始化口令" });
+    if (given !== ADMIN_PASS) return json(401, { error: "初始化口令不正确" });
+    const owners = await countOwners();
+    if (owners < 0) return json(502, { error: "读取账号库失败" });
+    if (owners > 0) return json(409, { error: "站主人账号已存在，初始化入口已关闭" });
+
+    let body = {};
+    try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
+    const r = await createAccount({
+      account: body.account, real_name: body.real_name, password: body.password, role: "owner"
     });
+    if (!r.ok) return json(r.status || 400, { error: r.error, detail: r.detail });
+    return json(200, { ok: true, account: r.account, message: "站主人账号已创建，请用该账号在账号登录页登录" });
   }
 
+  // ---------- 鉴权 ----------
   let resolved;
   try {
     resolved = await resolveActor(req);
   } catch (e) {
     return json(502, { error: "鉴权服务暂不可用：" + e.message });
   }
-  if (!resolved.ok) return json(resolved.status, { error: resolved.error });
+  if (!resolved.ok) {
+    return json(resolved.status, {
+      error: resolved.error,
+      needLogin: !!resolved.needLogin
+    });
+  }
   const actor = resolved.actor;
-
-  const url = new URL(req.url, "http://localhost");
-  const action = url.searchParams.get("action") || (req.method === "GET" ? "me" : "");
+  const action = qAction || (req.method === "GET" ? "me" : "");
 
   // ---------- 身份信息 ----------
   if (req.method === "GET" && action === "me") {
-    return json(200, { actor: { role: actor.role, name: actor.name, scope: actor.scope } });
+    return json(200, {
+      actor: { role: actor.role, role_label: ROLE_LABEL[actor.role], name: actor.name, account: actor.account, scope: actor.scope }
+    });
   }
 
-  // ---------- 学生列表 ----------
+  // ---------- 学生列表（teacher 按班级过滤）----------
   if (req.method === "GET" && action === "list") {
-    let profiles = await fetchAllProfiles(actor);
+    const profiles = await fetchAllProfiles(actor);
     const recordMap = await fetchRecordMap();
     const q = String(url.searchParams.get("q") || "").trim().toLowerCase();
     const classFilter = String(url.searchParams.get("class") || "").trim();
 
-    const rows = profiles.map(function (p) {
-      const agg = recordMap.get(p.id) || { count: 0, tools: {}, avg: null };
-      return {
-        id: p.id,
-        student_no: p.student_no,
-        real_name: p.real_name || "",
-        nickname: p.nickname,
-        phone: p.phone || "",
-        email: p.email || "",
-        qq: p.qq || "",
-        class_name: p.class_name || "",
-        role: p.role,
-        banned: !!p.banned,
-        banned_reason: p.banned_reason || "",
-        created_at: p.created_at,
-        last_login_at: p.last_login_at,
-        record_count: agg.count,
-        avg_score: agg.avg
-      };
-    }).filter(function (r) {
-      if (classFilter && r.class_name !== classFilter) return false;
-      if (!q) return true;
-      return [r.student_no, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name].some(function (f) {
-        return String(f || "").toLowerCase().includes(q);
+    const rows = profiles.filter(function (p) { return (p.role || "student") === "student"; })
+      .map(function (p) {
+        const agg = recordMap.get(p.id) || { count: 0, tools: {}, avg: null };
+        return {
+          id: p.id,
+          student_no: p.student_no,
+          real_name: p.real_name || "",
+          nickname: p.nickname,
+          phone: p.phone || "",
+          email: p.email || "",
+          qq: p.qq || "",
+          class_name: p.class_name || "",
+          role: p.role || "student",
+          banned: !!p.banned,
+          banned_reason: p.banned_reason || "",
+          created_at: p.created_at,
+          last_login_at: p.last_login_at,
+          record_count: agg.count,
+          avg_score: agg.avg
+        };
+      }).filter(function (r) {
+        if (classFilter && r.class_name !== classFilter) return false;
+        if (!q) return true;
+        return [r.student_no, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name].some(function (f) {
+          return String(f || "").toLowerCase().includes(q);
+        });
       });
-    });
 
     const classes = Array.from(new Set(profiles.map(function (p) { return p.class_name || ""; }).filter(Boolean))).sort();
-    return json(200, { students: rows, classes: classes, actor: { role: actor.role, name: actor.name, scope: actor.scope } });
+    return json(200, {
+      students: rows,
+      classes: classes,
+      actor: { role: actor.role, role_label: ROLE_LABEL[actor.role], name: actor.name, account: actor.account, scope: actor.scope }
+    });
   }
 
-  // ---------- 老师口令列表（仅 owner） ----------
-  if (req.method === "GET" && action === "admins") {
-    if (actor.role !== "owner") return json(403, { error: "仅站主人可查看老师账号" });
-    const up = await fetch(SUPABASE_URL + "/rest/v1/admins?select=id,name,pass,scope_classes,active,created_at,last_login_at&order=created_at.desc", { headers: sbHeaders() });
-    if (!up.ok) throw new Error("读取老师列表失败");
-    const admins = await up.json();
-    return json(200, { admins: Array.isArray(admins) ? admins : [] });
+  // ---------- 管理员/老师账号列表（仅 owner）----------
+  if (req.method === "GET" && action === "accounts") {
+    if (actor.role !== "owner") return json(403, { error: "仅站主人可查看并管理管理员与老师账号" });
+    const up = await fetch(
+      SUPABASE_URL + "/rest/v1/profiles?role=in.(owner,teacher)&select=id,student_no,real_name,nickname,class_name,role,scope_classes,banned,created_at,last_login_at&order=role.asc,created_at.desc",
+      { headers: sbHeaders() }
+    );
+    if (!up.ok) throw new Error("读取管理员/老师列表失败");
+    const rows = await up.json();
+    return json(200, { accounts: Array.isArray(rows) ? rows : [] });
   }
 
   // ---------- 某生练习明细 ----------
@@ -223,7 +352,7 @@ export default async (req) => {
     if (!id) return json(400, { error: "缺少学生 id" });
     const profiles = await fetchAllProfiles(actor);
     const me = profiles.find(function (p) { return p.id === id; });
-    if (!me) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
+    if (!me || !inScope(actor, me)) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
 
     const recUrl = SUPABASE_URL + "/rest/v1/activity_records?user_id=eq." + encodeURIComponent(id) +
       "&select=tool,score,duration_sec,payload,created_at&order=created_at.desc&limit=500";
@@ -245,7 +374,7 @@ export default async (req) => {
       return {
         student_no: p.student_no, real_name: p.real_name || "", nickname: p.nickname,
         phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
-        role: p.role, banned: p.banned ? "禁用" : "正常",
+        role: ROLE_LABEL[p.role || "student"] || "学生", banned: p.banned ? "停用" : "正常",
         created_at: p.created_at || "", last_login_at: p.last_login_at || "",
         record_count: agg.count, avg_score: agg.avg == null ? "" : agg.avg
       };
@@ -254,7 +383,6 @@ export default async (req) => {
 
     let csv, filename, columns;
     if (type === "records") {
-      // 成绩明细：拉取记录并关联学生信息
       const allUrl = SUPABASE_URL + "/rest/v1/activity_records?select=user_id,tool,score,duration_sec,payload,created_at&order=created_at.desc&limit=5000";
       const allUp = await fetch(allUrl, { headers: sbHeaders() });
       const allRec = allUp.ok ? await allUp.json() : [];
@@ -296,7 +424,7 @@ export default async (req) => {
         { key: "avg_score", label: "平均主指标" }, { key: "created_at", label: "注册时间" },
         { key: "last_login_at", label: "最近登录" }
       ];
-      filename = "creativelearn-学生名单.csv";
+      filename = "creativelearn-账号名单.csv";
     }
 
     csv = buildCsv(rows, columns);
@@ -313,109 +441,134 @@ export default async (req) => {
   if (req.method === "POST") {
     let body = {};
     try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
-    const action = String(body.action || "");
+    const action2 = String(body.action || "");
     const id = String(body.id || "");
 
-    // 老师口令管理：仅 owner
-    if (action.startsWith("admin-")) {
-      if (actor.role !== "owner") return json(403, { error: "仅站主人可管理老师账号" });
-
-      if (action === "admin-create") {
-        const name = String(body.name || "").trim();
-        const pass = String(body.pass || "").trim();
-        const scope = Array.isArray(body.scope_classes) ? body.scope_classes.map(function (s) { return String(s).trim(); }).filter(Boolean) : [];
-        if (!name || !pass) return json(400, { error: "请填写老师称呼与口令" });
-        if (pass.length < 6) return json(400, { error: "口令至少 6 位" });
-        const row = { name: name, pass: pass, scope_classes: scope, active: true };
-        const up = await fetch(SUPABASE_URL + "/rest/v1/admins", {
-          method: "POST", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(row)
-        });
-        if (!up.ok) { const d = await up.json().catch(() => ({})); return json(up.status, { error: "创建老师失败", detail: d }); }
-        const created = await up.json().catch(() => []);
-        return json(200, { ok: true, admin: Array.isArray(created) ? created[0] : created });
-      }
-
-      if (action === "admin-update") {
-        if (!id) return json(400, { error: "缺少老师 id" });
-        const patch = {};
-        if (body.name != null) patch.name = String(body.name).trim();
-        if (body.pass != null) {
-          const p = String(body.pass).trim();
-          if (p && p.length < 6) return json(400, { error: "口令至少 6 位" });
-          if (p) patch.pass = p;
-        }
-        if (Array.isArray(body.scope_classes)) patch.scope_classes = body.scope_classes.map(function (s) { return String(s).trim(); }).filter(Boolean);
-        const up = await fetch(SUPABASE_URL + "/rest/v1/admins?id=eq." + encodeURIComponent(id), {
-          method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(patch)
-        });
-        if (!up.ok) { const d = await up.json().catch(() => ({})); return json(up.status, { error: "更新老师失败", detail: d }); }
-        return json(200, { ok: true });
-      }
-
-      if (action === "admin-delete") {
-        if (!id) return json(400, { error: "缺少老师 id" });
-        const up = await fetch(SUPABASE_URL + "/rest/v1/admins?id=eq." + encodeURIComponent(id), { method: "DELETE", headers: sbHeaders() });
-        if (!up.ok) return json(up.status, { error: "删除老师失败" });
-        return json(200, { ok: true });
-      }
-
-      if (action === "admin-toggle") {
-        if (!id) return json(400, { error: "缺少老师 id" });
-        const active = !!body.active;
-        const up = await fetch(SUPABASE_URL + "/rest/v1/admins?id=eq." + encodeURIComponent(id), {
-          method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify({ active: active })
-        });
-        if (!up.ok) return json(up.status, { error: "操作失败" });
-        return json(200, { ok: true });
-      }
-
-      return json(400, { error: "未知的老师操作" });
+    // 建账号：owner / teacher（仅 owner）
+    if (action2 === "create-account") {
+      if (actor.role !== "owner") return json(403, { error: "仅站主人可创建管理员与老师账号" });
+      const role = String(body.role || "teacher");
+      if (role === "student") return json(400, { error: "学生账号请走学生自主注册或批量导入" });
+      if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });
+      const r = await createAccount({
+        account: body.account, real_name: body.real_name, password: body.password,
+        role: role, scope_classes: body.scope_classes, class_name: body.class_name
+      });
+      if (!r.ok) return json(r.status || 400, { error: r.error, detail: r.detail });
+      return json(200, { ok: true, account: r.account, role: r.role, role_label: r.role_label, message: "账号已创建，可直接在账号登录页登录" });
     }
 
-    // 学生侧操作
-    if (!id) return json(400, { error: "缺少学生 id" });
+    // 批量导入：老师 / 学生（仅 owner）
+    if (action2 === "import-accounts") {
+      if (actor.role !== "owner") return json(403, { error: "仅站主人可批量导入账号" });
+      const rows = Array.isArray(body.rows) ? body.rows : [];
+      if (!rows.length) return json(400, { error: "没有可导入的行" });
+      if (rows.length > MAX_IMPORT) return json(400, { error: "单次最多导入 " + MAX_IMPORT + " 行" });
+      const results = [];
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i] || {};
+        const r = await createAccount({
+          account: row.account, real_name: row.real_name, password: row.password,
+          class_name: row.class_name, role: row.role === "teacher" || row.role === "owner" ? row.role : "student",
+          scope_classes: row.scope_classes
+        });
+        results.push({
+          line: i + 1,
+          account: clean(row.account, 30),
+          role: row.role || "student",
+          ok: !!r.ok,
+          error: r.ok ? "" : (r.error || "创建失败")
+        });
+      }
+      const okCount = results.filter(function (x) { return x.ok; }).length;
+      return json(200, { ok: true, total: results.length, success: okCount, failed: results.length - okCount, results: results });
+    }
+
+    // 改角色 / 管辖班级 / 姓名（仅 owner，且只作用于 owner/teacher 账号）
+    if (action2 === "update-account") {
+      if (actor.role !== "owner") return json(403, { error: "仅站主人可修改管理员与老师账号" });
+      if (!id) return json(400, { error: "缺少账号 id" });
+      const patch = {};
+      if (body.real_name != null) patch.real_name = clean(body.real_name, 30);
+      if (Array.isArray(body.scope_classes) || typeof body.scope_classes === "string") patch.scope_classes = normScope(body.scope_classes);
+      if (body.role != null) {
+        const role = String(body.role);
+        if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });
+        if (id === actor.id && role !== "owner") return json(400, { error: "不能降级当前登录的站主人账号" });
+        patch.role = role;
+      }
+      if (!Object.keys(patch).length) return json(400, { error: "没有需要修改的字段" });
+      const up = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(patch)
+      });
+      if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "更新失败", detail: d }); }
+      return json(200, { ok: true, message: "已更新" });
+    }
+
+    if (!id) return json(400, { error: "缺少账号 id" });
+
     const profiles = await fetchAllProfiles(actor);
     const target = profiles.find(function (p) { return p.id === id; });
-    if (!target) return json(403, { error: "无权操作该学生，或该生不在你的管辖范围" });
+    const isPrivilegedTarget = !!(target && (target.role === "owner" || target.role === "teacher"));
 
-    if (action === "ban") {
-      const reason = String(body.reason || "").trim();
-      const up = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id), {
-        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }),
-        body: JSON.stringify({ banned: true, banned_reason: reason })
-      });
-      if (!up.ok) return json(up.status, { error: "禁用失败" });
-      return json(200, { ok: true, message: "已禁用该账号" });
+    if (isPrivilegedTarget && actor.role !== "owner") {
+      return json(403, { error: "只有站主人可以操作管理员或老师账号" });
+    }
+    if (!target) return json(403, { error: "无权操作该账号，或该账号不在你的管辖范围" });
+    if (!isPrivilegedTarget && !inScope(actor, target)) {
+      return json(403, { error: "无权操作该学生，或该生不在你的管辖范围" });
     }
 
-    if (action === "unban") {
+    if (action2 === "ban") {
+      const reason = String(body.reason || "").trim();
+      await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
+        method: "PUT", headers: sbHeaders(), body: JSON.stringify({ ban_duration: "876000h" })
+      });
       const up = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id), {
-        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }),
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+        body: JSON.stringify({ banned: true, banned_reason: reason })
+      });
+      if (!up.ok) return json(up.status, { error: "停用失败" });
+      return json(200, { ok: true, message: "已停用该账号" });
+    }
+
+    if (action2 === "unban") {
+      await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
+        method: "PUT", headers: sbHeaders(), body: JSON.stringify({ ban_duration: "none" })
+      });
+      const up = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
         body: JSON.stringify({ banned: false, banned_reason: null })
       });
       if (!up.ok) return json(up.status, { error: "解禁失败" });
       return json(200, { ok: true, message: "已解禁" });
     }
 
-    if (action === "delete") {
+    if (action2 === "delete") {
+      if (id === actor.id) return json(400, { error: "不能删除当前登录的账号" });
+      if (isPrivilegedTarget) {
+        const owners = await countOwners();
+        if (owners <= 1 && target.role === "owner") return json(400, { error: "至少要保留一个站主人账号" });
+      }
       const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
         method: "DELETE", headers: sbHeaders()
       });
-      if (!up.ok) { const d = await up.json().catch(() => ({})); return json(up.status, { error: "删除账号失败", detail: d }); }
+      if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "删除账号失败", detail: d }); }
       return json(200, { ok: true, message: "账号已删除（关联记录已级联清除）" });
     }
 
-    if (action === "reset-password") {
+    if (action2 === "reset-password") {
       const pwd = String(body.password || "");
       if (pwd.length < 6) return json(400, { error: "新密码至少 6 位" });
+      if (ADMIN_PASS && pwd === ADMIN_PASS) return json(400, { error: "新密码不得与站主人初始化口令相同" });
       const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
         method: "PUT", headers: sbHeaders(), body: JSON.stringify({ password: pwd })
       });
-      if (!up.ok) { const d = await up.json().catch(() => ({})); return json(up.status, { error: "重置密码失败", detail: d }); }
+      if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "重置密码失败", detail: d }); }
       return json(200, { ok: true, message: "密码已重置" });
     }
 
-    return json(400, { error: "未知的学生操作" });
+    return json(400, { error: "未知操作" });
   }
 
   return json(405, { error: "仅支持 GET / POST 请求" });

@@ -85,7 +85,7 @@
     if (profileCache && !force) return profileCache;
     var session = await getSession();
     if (!session) return null;
-    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,phone,email,qq,role,banned,banned_reason").eq("id", session.user.id).single();
+    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,phone,email,qq,role,scope_classes,banned,banned_reason").eq("id", session.user.id).single();
     if (res && res.data) { profileCache = res.data; return profileCache; }
     return null;
   }
@@ -204,6 +204,18 @@
     return res.data;
   }
 
+  // 后台接口用：取当前 access_token（短效 JWT，supabase-js 会自动刷新）
+  async function getAccessToken() {
+    var session = await getSession();
+    return (session && session.access_token) || "";
+  }
+
+  function roleLabel(role) {
+    if (role === "owner") return "站主人（一级管理员）";
+    if (role === "teacher") return "二级老师";
+    return "学生";
+  }
+
   function friendlyError(err) {
     if (!err) return "操作失败";
     var msg = err.message || String(err);
@@ -223,6 +235,9 @@
     signOut: signOut,
     onChange: onChange,
     uploadRecord: uploadRecord,
-    fetchRecords: fetchRecords
+    fetchRecords: fetchRecords,
+    getAccessToken: getAccessToken,
+    roleLabel: roleLabel,
+    slugAccount: slugAccount
   };
 })();
