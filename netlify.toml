@@ -25,6 +25,9 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
 # 题库 JSON：1 小时缓存 + 允许 stale，减少重复下发（题库按版本号更新，1 小时足够新鲜）
 [[headers]]

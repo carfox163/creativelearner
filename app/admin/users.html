@@ -320,7 +320,7 @@ li_laoshi,李老师,,老师,Teach2026,'></textarea>
   var me = null;
   var token = "";
 
-  function esc(s){ return String(s==null?"":s); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
   function fmtTime(iso){
     if(!iso) return "—";
     var d = new Date(iso);
