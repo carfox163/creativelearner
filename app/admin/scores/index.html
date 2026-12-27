@@ -96,6 +96,17 @@
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
       </div>
       <div class="clu-group">
+        <span class="clu-group-label">综合作业成绩</span>
+        <span class="tip">自主学习</span><input id="wPractice" type="text" placeholder="40" style="max-width:70px">
+        <span class="tip">作业</span><input id="wHomework" type="text" placeholder="30" style="max-width:70px">
+        <span class="tip">考试</span><input id="wExam" type="text" placeholder="30" style="max-width:70px">
+        <span class="tip">（按当前筛选班级保存；留空＝三项平均）</span>
+        <button class="btn btn-ghost" id="saveWeightsBtn" type="button">保存比例</button>
+        <button class="btn btn-primary" id="convertBtn" type="button">成绩换算</button>
+        <a class="btn btn-ghost" href="../28-百分制成绩转换器/" target="_blank" rel="noopener">去转换器调参数</a>
+        <span class="tip" id="wState"></span>
+      </div>
+      <div class="clu-group">
         <span class="clu-group-label">导出</span>
         <button class="btn btn-primary" id="expAllBtn" type="button">一键导出 Excel（汇总表）</button>
         <button class="btn btn-ghost" id="expInfoBtn" type="button">导出学生名单</button>
@@ -107,15 +118,16 @@
             <tr>
               <th>学号</th><th>账号</th><th>姓名</th><th>班级</th>
               <th class="num">练习条数</th><th class="num">练习均分</th>
-              <th class="num">作业/考试</th><th class="num">作业均分(百分制)</th><th class="num">迟交</th>
+              <th class="num">作业</th><th class="num">作业均分</th><th class="num">考试</th><th class="num">考试均分</th>
+              <th class="num">综合成绩</th><th class="num">换算后</th><th class="num">迟交</th>
               <th>最近提交</th><th>最近登录</th><th>状态</th><th>操作</th>
             </tr>
           </thead>
-          <tbody id="body"><tr><td colspan="13" class="empty">加载中…</td></tr></tbody>
+          <tbody id="body"><tr><td colspan="17" class="empty">加载中…</td></tr></tbody>
         </table>
       </div>
       <p class="msg" id="msg"></p>
-      <p class="tip">说明：练习均分为平台练习记录的平均得分；作业均分为已判分作业/考试按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分（卷面总分不同也可横向比较）。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
+      <p class="tip">说明：自主学习均分＝平台练习记录平均分；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均，缺项自动按已有项平均）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
     </div>
   </div>
 </div>
@@ -123,6 +135,7 @@
 <script src="/assets/cl-ui.js"></script>
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/vendor/xlsx.full.min.js"></script>
+<script src="/assets/cl-grade-convert.js"></script>
 <script>
 (function(){
   "use strict";
@@ -130,7 +143,7 @@
       gateMsg=document.getElementById("gateMsg"), whoAmI=document.getElementById("whoAmI"),
       body=document.getElementById("body"), msg=document.getElementById("msg"),
       classFilter=document.getElementById("classFilter"), searchBox=document.getElementById("searchBox");
-  var token="", me=null, rows=[], allRows=[], hwRecs=[];
+  var token="", me=null, rows=[], allRows=[], hwRecs=[], weights={}, convMap={};
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
   function fmt(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return iso;
@@ -154,6 +167,77 @@
 
   function showGate(t){ panel.classList.add("hidden"); gate.classList.remove("hidden"); gateMsg.textContent=t||""; }
 
+  // 综合作业成绩：自主学习 / 作业 / 考试 按班级比例加权；未设置则三项平均（缺项按已有项平均）
+  function weightOf(cls){
+    var w = weights[cls] || weights["_default"] || null;
+    if(w && (Number(w.practice)+Number(w.homework)+Number(w.exam))>0) return w;
+    return { practice:1, homework:1, exam:1 };
+  }
+  function composite(r){
+    var w = weightOf(r.class_name||"");
+    var parts=[], ws=[];
+    if(r.avg_score!=null){ parts.push(Number(r.avg_score)); ws.push(Number(w.practice)); }
+    if(r.homework_avg!=null){ parts.push(Number(r.homework_avg)); ws.push(Number(w.homework)); }
+    if(r.exam_avg!=null){ parts.push(Number(r.exam_avg)); ws.push(Number(w.exam)); }
+    if(!parts.length) return null;
+    var sw=0, sv=0;
+    for(var i=0;i<parts.length;i++){ sw+=ws[i]; sv+=parts[i]*ws[i]; }
+    if(!sw) return null;
+    return Math.round(sv/sw*10)/10;
+  }
+  // 当前比例作用键：优先当前筛选班级；未选班级时若只有一组比例则用它，避免"看起来没设置"
+  function weightKey(){
+    var cls=classFilter.value;
+    if(cls) return cls;
+    var ks=Object.keys(weights||{});
+    if(ks.length===1) return ks[0];
+    return "_default";
+  }
+  function paintWeights(){
+    var cls=weightKey();
+    var w=weights[cls]||weights["_default"]||null;
+    document.getElementById("wPractice").value=w?w.practice:"";
+    document.getElementById("wHomework").value=w?w.homework:"";
+    document.getElementById("wExam").value=w?w.exam:"";
+    document.getElementById("wState").textContent = w
+      ? ("当前："+(cls==="_default"?"默认":cls)+" 自主学习 "+w.practice+"% / 作业 "+w.homework+"% / 考试 "+w.exam+"%")
+      : "未设置：按三项平均汇总";
+  }
+  async function loadWeights(){
+    await freshToken();
+    var res=await api("grade-weights");
+    var d=await res.json().catch(function(){return{};});
+    weights=(d&&d.weights)||{};
+    paintWeights();
+  }
+  async function saveWeights(){
+    var cls=weightKey();
+    var pv=document.getElementById("wPractice").value.trim(), hv=document.getElementById("wHomework").value.trim(), ev=document.getElementById("wExam").value.trim();
+    if(!pv&&!hv&&!ev){ msg.textContent="三项都留空＝按三项平均，无需保存"; return; }
+    await freshToken();
+    var hp={"Content-Type":"application/json"}; if(token) hp["Authorization"]="Bearer "+token;
+    var res=await fetch("/api/homework?action=set-grade-weights",{method:"POST",headers:hp,
+      body:JSON.stringify({action:"set-grade-weights",class_name:(cls==="_default"?"":cls),
+        practice:Number(pv||0),homework:Number(hv||0),exam:Number(ev||0)})});
+    var d=await res.json().catch(function(){return{};});
+    msg.textContent=d.message||d.error||"已保存";
+    if(res.ok){ weights=d.weights||weights; paintWeights(); render(); }
+  }
+  function doConvert(){
+    var vals=rows.map(composite).filter(function(v){ return v!=null; });
+    if(!vals.length){ msg.textContent="当前筛选下还没有可换算的综合成绩（需要有练习或作业/考试记录）"; return; }
+    var p=window.CLGrade?CLGrade.loadParams():{tm:85,ts:15,dec:1};
+    var res=window.CLGrade?CLGrade.convertScores(vals,{tm:p.tm,ts:p.ts,dec:p.dec}):null;
+    if(!res||res.ok===false){ msg.textContent=(res&&res.error)||"换算失败"; return; }
+    convMap={};
+    var k=0;
+    rows.forEach(function(r){ var v=composite(r); if(v!=null){ convMap[r.id]=res.rounded[k]; k++; } });
+    render();
+    msg.textContent="已按转换器预设（均分 "+p.tm+" / 标准差 "+p.ts+"，保留 "+p.dec+" 位）换算：原综合成绩均分 "+
+      (res.rawStats.mean.toFixed(1))+" → 新均分 "+(res.roundStats.mean.toFixed(1))+"，标准差 "+(res.roundStats.sd.toFixed(1))+
+      "。需要别的预设请点「去转换器调参数」，回来再点一次「成绩换算」。";
+  }
+
   function renderStats(list){
     var n=list.length;
     var withPractice=list.filter(function(r){return r.record_count>0;}).length;
@@ -175,7 +259,7 @@
       return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
     });
     renderStats(rows);
-    if(!rows.length){ body.innerHTML='<tr><td colspan="13" class="empty">暂无学生数据。</td></tr>'; return; }
+    if(!rows.length){ body.innerHTML='<tr><td colspan="17" class="empty">暂无学生数据。</td></tr>'; return; }
     body.innerHTML="";
     rows.forEach(function(r){
       var tr=document.createElement("tr");
@@ -184,7 +268,10 @@
       tr.innerHTML =
         "<td>"+code+"</td><td>"+esc(r.student_no)+"</td><td>"+esc(r.real_name||r.nickname||"—")+"</td><td>"+esc(r.class_name||"—")+"</td>"+
         '<td class="num">'+r.record_count+'</td><td class="num">'+(r.avg_score==null?"—":r.avg_score)+'</td>'+
-        '<td class="num">'+r.hw_done+'</td><td class="num">'+(r.hw_avg==null?"—":r.hw_avg)+'</td><td class="num">'+r.hw_late+'</td>'+
+        '<td class="num">'+(r.homework_count||0)+'</td><td class="num">'+(r.homework_avg==null?"—":r.homework_avg)+'</td>'+
+        '<td class="num">'+(r.exam_count||0)+'</td><td class="num">'+(r.exam_avg==null?"—":r.exam_avg)+'</td>'+
+        '<td class="num"><b>'+(composite(r)==null?"—":composite(r))+'</b></td>'+
+        '<td class="num">'+(convMap[r.id]==null?"—":convMap[r.id])+'</td><td class="num">'+r.hw_late+'</td>'+
         "<td>"+(r.last_submit?fmt(r.last_submit):"—")+"</td><td>"+fmt(r.last_login_at)+"</td><td>"+st+"</td>";
       var td=document.createElement("td");
       var b=document.createElement("button"); b.className="btn btn-ghost"; b.type="button"; b.textContent="明细";
@@ -249,6 +336,7 @@
     var cs={}; allRows.forEach(function(r){ if(r.class_name) cs[r.class_name]=1; });
     Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
     if(me && me.scope && me.scope.length===1){ classFilter.value=me.scope[0]; }
+    try{ await loadWeights(); }catch(e){ console.warn("权重读取失败",e); }
     render();
     say("已加载 "+allRows.length+" 名学生"+(d.missing_code?("，其中 "+d.missing_code+" 人缺学号需补填"):""));
   }
@@ -269,8 +357,12 @@
     });
     var sum=allRows.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"", "班级":r.class_name||"",
-        "练习条数":r.record_count, "练习均分":r.avg_score==null?"":r.avg_score,
-        "作业/考试次数":r.hw_done, "作业均分(百分制)":r.hw_avg==null?"":r.hw_avg, "迟交次数":r.hw_late,
+        "练习条数":r.record_count, "自主学习均分":r.avg_score==null?"":r.avg_score,
+        "作业次数":r.homework_count||0, "作业均分(百分制)":r.homework_avg==null?"":r.homework_avg,
+        "考试次数":r.exam_count||0, "考试均分(百分制)":r.exam_avg==null?"":r.exam_avg,
+        "作业/考试次数":r.hw_done, "作业考试综合均分":r.hw_avg==null?"":r.hw_avg,
+        "综合作业成绩":(composite(r)==null?"":composite(r)), "换算后成绩":(convMap[r.id]==null?"":convMap[r.id]),
+        "迟交次数":r.hw_late,
         "最近提交":r.last_submit?fmt(r.last_submit):"", "最近登录":fmt(r.last_login_at) };
     });
     var hw=hwRecs.map(function(x){
@@ -339,9 +431,10 @@
     say("已导出作业/考试记录 "+data.length+" 条");
   }
 
-  classFilter.addEventListener("change",render);
+  classFilter.addEventListener("change",function(){ paintWeights(); convMap={}; render(); });
   searchBox.addEventListener("input",render);
-  document.getElementById("reloadBtn").addEventListener("click",load);
+  document.getElementById("saveWeightsBtn").addEventListener("click",saveWeights);
+  document.getElementById("convertBtn").addEventListener("click",doConvert);
   document.getElementById("expAllBtn").addEventListener("click",exportAll);
   document.getElementById("expInfoBtn").addEventListener("click",exportInfo);
   document.getElementById("expHwBtn").addEventListener("click",exportHw);

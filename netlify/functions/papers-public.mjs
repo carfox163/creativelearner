@@ -42,7 +42,7 @@ export default async (req) => {
     try {
       papersUp = await fetch(
         SUPABASE_URL +
-          "/rest/v1/papers?status=eq.approved&select=id,title,url,summary,category,sort,created_at" +
+          "/rest/v1/papers?status=eq.approved&select=id,title,url,summary,content,category,sort,created_at" +
           "&order=sort.asc,id.asc",
         { headers: supabaseHeaders() }
       );

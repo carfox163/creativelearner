@@ -96,10 +96,16 @@
   <div class="form-card hidden" id="submitForm">
     <h3>投稿科研成果</h3>
     <form id="paperForm">
-      <label for="fTitle">标题 *</label>
+      <label for="fUrl">方式一：贴文章链接，自动读取正文</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" id="fUrl" maxlength="500" placeholder="https://…（飞书文档 / 公众号 / 网页）" style="flex:1">
+        <button type="button" class="btn btn-ghost" id="fetchBtn" style="white-space:nowrap">读取正文</button>
+      </div>
+      <div class="msg" id="fetchMsg" style="min-height:0"></div>
+      <label for="fContent">方式二：整篇粘贴正文 <span style="font-weight:400;color:var(--muted)">（也可以先用上面的链接自动读取，再在这里修改）</span></label>
+      <textarea id="fContent" spellcheck="false" style="min-height:200px" placeholder="把文章全文粘到这里，一键投稿。正文（或链接）二者填一个即可。"></textarea>
+      <label for="fTitle">标题（选填，留空自动取正文第一行）</label>
       <input type="text" id="fTitle" maxlength="120" placeholder="文章标题">
-      <label for="fUrl">文章链接 *（https:// 开头，飞书文档 / 网盘链接）</label>
-      <input type="text" id="fUrl" maxlength="500" placeholder="https://…">
       <label for="fSummary">摘要（可选）</label>
       <textarea id="fSummary" maxlength="300" placeholder="一句话简介"></textarea>
       <div class="row">
@@ -237,8 +243,23 @@
       }
 
       var acts=document.createElement("div");acts.className="paper-actions";
-      var link=document.createElement("a");link.className="btn btn-primary";link.href=esc(p.url);
-      link.target="_blank";link.rel="noopener noreferrer";link.textContent="阅读原文 ↗";
+      var link;
+      if(p.url){
+        link=document.createElement("a");link.className="btn btn-primary";link.href=esc(p.url);
+        link.target="_blank";link.rel="noopener noreferrer";link.textContent="阅读原文 ↗";
+      }else{
+        link=document.createElement("button");link.className="btn btn-primary";link.type="button";link.textContent="站内阅读";
+        link.addEventListener("click",function(){
+          var t=document.createElement("div");
+          t.style.cssText="position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:20px";
+          var c=document.createElement("div");
+          c.style.cssText="background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:82vh;overflow:auto;padding:22px;line-height:1.85;white-space:pre-wrap";
+          c.textContent=(p.content||"（这篇稿件只有摘要，没有抓取到正文）");
+          var x=document.createElement("button");x.className="btn btn-ghost";x.type="button";x.textContent="关闭";
+          x.style.cssText="margin-top:14px";x.addEventListener("click",function(){document.body.removeChild(t);});
+          c.appendChild(x);t.appendChild(c);document.body.appendChild(t);
+        });
+      }
       var toggle=document.createElement("button");toggle.className="comment-toggle";toggle.type="button";
       toggle.textContent="💬 评论（"+(p.comments?p.comments.length:0)+"）";
       acts.appendChild(link);acts.appendChild(toggle);
@@ -310,19 +331,45 @@
     submitForm.classList.add("hidden");msg("","");
   });
 
+  var fetchBtn=document.getElementById("fetchBtn");
+  if(fetchBtn) fetchBtn.addEventListener("click",async function(){
+    var u=document.getElementById("fUrl").value.trim();
+    var box=document.getElementById("fetchMsg");
+    if(!u){ box.className="msg err"; box.textContent="请先粘贴文章链接。"; return; }
+    box.className="msg"; box.textContent="正在读取正文…";
+    try{
+      var r=await fetch("/api/papers-fetch?url="+encodeURIComponent(u));
+      var d=await r.json();
+      if(!r.ok||!d.ok){ box.className="msg err"; box.textContent=(d&&d.error)||"读取失败，请手动粘贴正文。"; return; }
+      document.getElementById("fContent").value=d.text||"";
+      if(!document.getElementById("fTitle").value.trim() && d.title) document.getElementById("fTitle").value=d.title;
+      box.className="msg ok"; box.textContent="已读取 "+(d.length||0)+" 字，可在下面正文框里修改后再提交。";
+      document.getElementById("fContent").scrollIntoView({behavior:"smooth",block:"center"});
+    }catch(e){ box.className="msg err"; box.textContent="读取失败："+e.message; }
+  });
+
   paperForm.addEventListener("submit",async function(ev){
     ev.preventDefault();
     var s=await requireSession(); if(!s) return;
-    var title=fTitle.value.trim(),url=fUrl.value.trim();
-    if(!title){msg("err","请填写文章标题。");fTitle.focus();return;}
-    if(!url){msg("err","请填写文章链接。");fUrl.focus();return;}
+    var title=fTitle.value.trim(),url=fUrl.value.trim(),body=fContent.value.trim();
+    if(!title && body){
+      var first=body.split("\n").map(function(x){return x.trim();}).filter(Boolean)[0]||"";
+      if(first) title=first.length<=60?first:first.slice(0,40)+"…";
+    }
+    if(!title && url){
+      var res0=await fetch("/api/papers-fetch?url="+encodeURIComponent(url));
+      var d0=await res0.json().catch(function(){return{};});
+      if(d0 && d0.ok){ if(d0.title) title=d0.title; if(!body && d0.text){ body=d0.text; fContent.value=body; } }
+    }
+    if(!title){msg("err","请填写标题，或粘贴正文（自动取第一行为标题）。");fTitle.focus();return;}
+    if(!body && !url){msg("err","请粘贴正文，或填写文章链接。");fContent.focus();return;}
     msg("","提交中…");
     try{
       var res=await fetch("/api/papers-submit",{
         method:"POST",
         headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token},
         body:JSON.stringify({
-          title:title,url:url,summary:fSummary.value.trim(),category:fCategory.value,
+          title:title,url:url,content:body,summary:fSummary.value.trim(),category:fCategory.value,
           author_name:fAuthor.value.trim(),org:fOrg.value.trim(),contact:fContact.value.trim()
         })
       });

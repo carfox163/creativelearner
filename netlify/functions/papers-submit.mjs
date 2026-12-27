@@ -61,6 +61,51 @@ function sbHeaders(extra) {
 function clean(s, max) {
   return String(s == null ? "" : s).trim().slice(0, max);
 }
+
+// ---------- 正文抓取 / 标题推断 ----------
+function stripHtml(html) {
+  let t = String(html || "");
+  t = t.replace(/<script[\s\S]*?<\/script>/gi, " ")
+       .replace(/<style[\s\S]*?<\/style>/gi, " ")
+       .replace(/<!--[\s\S]*?-->/g, " ");
+  t = t.replace(/<(br|\/p|\/div|\/li|\/h[1-6]|\/tr)[^>]*>/gi, "\n");
+  t = t.replace(/<[^>]+>/g, " ");
+  t = t.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+       .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&ldquo;|&rdquo;/g, '"');
+  t = t.replace(/[ \t\u00a0]+/g, " ").replace(/\n{2,}/g, "\n").trim();
+  return t;
+}
+async function grabArticle(u) {
+  try {
+    const up = await fetch(u, {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; CreativeLearnerBot/1.0)", "Accept": "text/html,*/*" },
+      redirect: "follow"
+    });
+    if (!up.ok) return null;
+    const ct = up.headers.get("content-type") || "";
+    if (!/text|html|json/i.test(ct)) return null;
+    const raw = (await up.text()).slice(0, 400000);
+    let title = "";
+    const mt = raw.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if (mt) title = stripHtml(mt[1]).slice(0, 120);
+    // 优先取常见正文容器，取不到就整页去标签
+    let body = "";
+    const cand = [/<article[^>]*>([\s\S]*?)<\/article>/i, /<div[^>]+class="[^"]*(article|content|doc-content|post)[^"]*"[^>]*>([\s\S]*?)<\/div>/i];
+    for (const re of cand) {
+      const m = raw.match(re);
+      if (m) { const piece = stripHtml(m[m.length - 1] || ""); if (piece.length > body.length) body = piece; }
+    }
+    if (body.length < 120) body = stripHtml(raw);
+    return { title, text: body.slice(0, 120000) };
+  } catch (e) { return null; }
+}
+function inferTitle(text) {
+  const lines = String(text || "").split("\n").map((x) => x.trim()).filter(Boolean);
+  const first = lines[0] || "";
+  if (first && first.length <= 60) return first;
+  return first ? first.slice(0, 40) + "…" : "";
+}
+
 function normUrl(u) {
   try {
     const x = new URL(u);
@@ -183,23 +228,32 @@ export default async (req) => {
   let body = {};
   try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
 
-  const title = clean(body.title, 120);
-  const url = clean(body.url, 500);
+  let title = clean(body.title, 120);
+  let url = clean(body.url, 500);
+  const content = typeof body.content === "string" ? body.content.slice(0, 120000) : "";
+  let fullText = content.trim();
   const summary = clean(body.summary, 300);
   const category = CATEGORIES.includes(body.category) ? body.category : "论文";
   const org = clean(body.org, 60);
   const contact = clean(body.contact, 60);
   const authorName = clean(body.author_name, 30) || (profile && (profile.nickname || profile.real_name)) || "匿名作者";
 
+  // 允许两种投稿方式：整篇粘贴正文（不需要链接）或只给链接
+  if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头" });
+  if (url) {
+    try { if (!new URL(url).hostname) throw new Error("bad"); } catch (e) { return json(400, { error: "链接格式不正确" }); }
+  }
+  if (!fullText && url) {
+    const grabbed = await grabArticle(url);
+    if (grabbed && grabbed.text) { fullText = grabbed.text; if (!title && grabbed.title) title = grabbed.title; }
+  }
+  if (!fullText && !url) return json(400, { error: "请粘贴文章正文，或填写文章链接" });
+  if (!title) title = inferTitle(fullText);
   if (!title) return json(400, { error: "请填写文章标题" });
-  if (!url) return json(400, { error: "请填写文章链接" });
-  if (!/^https:\/\//i.test(url)) return json(400, { error: "链接需以 https:// 开头" });
-  let parsedUrl;
-  try { parsedUrl = new URL(url); } catch (e) { return json(400, { error: "链接格式不正确" }); }
-  if (!parsedUrl.hostname) return json(400, { error: "链接格式不正确" });
+  if (!url) url = "";
 
   // 查重：同标题或同链接，且未被驳回
-  const norm = normUrl(url);
+  const norm = url ? normUrl(url) : "";
   const dupUp = await fetch(
     SUPABASE_URL + "/rest/v1/papers?select=id,title,url,status",
     { headers: sbHeaders() }
@@ -208,7 +262,7 @@ export default async (req) => {
     const rows = await dupUp.json().catch(() => []);
     const dup = (Array.isArray(rows) ? rows : []).find((p) =>
       p.status !== "rejected" &&
-      (normUrl(p.url) === norm || clean(p.title, 120).replace(/\s+/g, "") === title.replace(/\s+/g, ""))
+      ((norm && normUrl(p.url) === norm) || clean(p.title, 120).replace(/\s+/g, "") === title.replace(/\s+/g, ""))
     );
     if (dup) return json(409, { error: "该文章或链接已收录，请勿重复投稿" });
   }
@@ -229,6 +283,7 @@ export default async (req) => {
   // 写库：待人工复核
   const record = {
     title, url, summary, category, org, contact,
+    content: fullText.slice(0, 120000),
     author_id: user.id,
     author_name: authorName,
     status: "pending",

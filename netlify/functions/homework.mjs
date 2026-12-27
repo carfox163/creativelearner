@@ -173,11 +173,19 @@ export default async (req) => {
     return json(200, { term_end_at: await getSetting("term_end_at"), can_configure: actor.role === "owner" });
   }
 
+  // 综合作业成绩权重（自主学习 / 作业 / 考试）；按班级存，未设则三项平均
+  if (req.method === "GET" && action === "grade-weights") {
+    const raw = await getSetting("grade_weights");
+    let map = {};
+    try { map = raw ? (JSON.parse(raw) || {}) : {}; } catch (e) { map = {}; }
+    return json(200, { ok: true, weights: map });
+  }
+
   // ---------------- 自建试题库列表 ----------------
   if (req.method === "GET" && action === "custom-papers") {
     let q = SUPABASE_URL + "/rest/v1/qb_custom_papers?select=*&order=created_at.desc&limit=200";
     if (actor.role !== "owner") {
-      q += "&or=(owner_id=eq." + encodeURIComponent(actor.id) + ",shared=eq.true)";
+      q += "&or=(owner_id.eq." + encodeURIComponent(actor.id) + ",shared.eq.true)";
     }
     const up = await fetch(q, { headers: sbHeaders() });
     const rows = up.ok ? await up.json().catch(function () { return []; }) : [];
@@ -296,6 +304,23 @@ export default async (req) => {
   const action2 = String(body.action || "");
 
   // ---------------- 后台配置：学期结束日期（仅 owner） ----------------
+  if (action2 === "set-grade-weights") {
+    if (!isStaff) return json(403, { error: "仅教师与校管理员可设置成绩比例" });
+    const cls = clean(body.class_name, 40) || "_default";
+    if (cls !== "_default" && !inScope(actor, cls)) return json(403, { error: "你只能设置本人管辖班级的比例" });
+    const pv = Number(body.practice), hv = Number(body.homework), ev = Number(body.exam);
+    if (![pv, hv, ev].every(function (x) { return isFinite(x) && x >= 0; })) return json(400, { error: "三项比例都要填非负数字" });
+    const sum = pv + hv + ev;
+    if (!(sum > 0)) return json(400, { error: "三项比例不能全为 0" });
+    let map = {};
+    try { const raw = await getSetting("grade_weights"); map = raw ? (JSON.parse(raw) || {}) : {}; } catch (e) { map = {}; }
+    map[cls] = { practice: pv, homework: hv, exam: ev };
+    const ok = await setSetting("grade_weights", JSON.stringify(map), actor);
+    if (!ok) return json(502, { error: "保存比例失败" });
+    return json(200, { ok: true, weights: map,
+      message: "已保存" + (cls === "_default" ? "默认" : cls) + "综合作业成绩比例：自主学习 " + pv + "% / 作业 " + hv + "% / 考试 " + ev + "%" });
+  }
+
   if (action2 === "set-term-end") {
     if (actor.role !== "owner") return json(403, { error: "仅校管理员可配置学期结束日期" });
     let v = null;

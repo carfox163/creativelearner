@@ -112,7 +112,7 @@
     var box=document.getElementById("content");
     var presets={
       student:"老师您好，我是 "+(cls||"（班级）")+" 的 "+who+"（账号 "+acc+"），我忘记密码了，麻烦帮我重置为默认密码（学号），谢谢。",
-      teacher:"管理员您好，我是教师账号 "+acc+"，我班学生 （姓名/账号） 忘记密码，麻烦协助重置（默认密码＝学号），谢谢。",
+      teacher:"管理员您好，我是教师账号 "+acc+"，我（姓名/账号） 忘记密码，麻烦协助重置（默认密码＝账号），谢谢。",
       owner:"您好，你的账号 （账号） 密码已重置，默认密码＝你的学号，请登录后尽快在「我的账号」里修改，谢谢。"
     };
     if(box && !box.value.trim() && presets[role]) box.value=presets[role];

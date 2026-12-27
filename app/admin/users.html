@@ -162,7 +162,6 @@
       <div class="clu-group">
         <span class="clu-group-label">批量</span>
         <button class="btn btn-ghost" type="button" id="batchResetBtn">批量重置密码（默认＝学号）</button>
-        <button class="btn btn-ghost" type="button" id="renameClsBtn">整班改名</button>
       </div>
       <div class="clu-group">
         <span class="clu-group-label">导出</span>
@@ -271,6 +270,45 @@
     </div>
 
     <!-- 批量导入：校管理员可导教师+学生；教师账户只能导本班学生 -->
+    <div class="card" id="cardRoster">
+      <h2>④ 班级名单（只要姓名 + 学号）</h2>
+      <div class="clu-note">
+        在这里导入你班的<strong>姓名、学号</strong>名单即可：<strong>只匹配、不覆盖</strong>——学生自己注册账号（自定账号与密码），注册时填了学号就会自动匹配入班；已在本班的学生标「已加入」，还没来的标「未加入」，可直接按未加入名单通知学生加入。<br>
+        表格列：<strong>姓名、学号</strong>（班级可留空＝用下面选择的班级；也可在第三列写班级）。单次最多 <strong>500 行</strong>（校管理员 5000 行）。Excel 可直接拖到方框。
+      </div>
+      <div class="row">
+        <div><label for="rosterClass">导入到班级</label><select id="rosterClass" style="max-width:220px"></select></div>
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <button class="btn btn-ghost" type="button" id="rosterLoadBtn">刷新名单</button>
+          <button class="btn btn-ghost" type="button" id="rosterCopyBtn">复制未加入名单</button>
+          <button class="btn btn-ghost" type="button" id="rosterNotifyBtn">私信通知未加入学生</button>
+        </div>
+      </div>
+      <div class="drop" id="rosterDrop" style="margin-top:10px">
+        <div>把 <strong>Excel / CSV</strong> 拖到这里，或点击选择文件</div>
+        <div class="sub" id="rosterFileName">未选择文件</div>
+        <input type="file" id="rosterFile" accept=".xlsx,.xls,.csv" hidden>
+      </div>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="btn btn-primary" type="button" id="rosterFileBtn">导入名单文件</button>
+        <button class="btn btn-ghost" type="button" id="rosterFileClear">清除已选文件</button>
+      </div>
+      <textarea id="rosterText" spellcheck="false" style="margin-top:12px" placeholder="也可以直接粘贴，每行一条（姓名,学号）：
+张三,20260151242
+李四,20260151243"></textarea>
+      <div class="toolbar" style="margin-top:10px">
+        <button class="btn btn-primary" type="button" id="rosterImpBtn">导入名单文本</button>
+      </div>
+      <div class="imp-res hidden" id="rosterRes"></div>
+      <div class="table-scroll" style="margin-top:12px">
+        <table>
+          <thead><tr><th>学号</th><th>姓名</th><th>账号</th><th>状态</th><th>班级</th></tr></thead>
+          <tbody id="rosterBody"><tr><td colspan="5" class="empty">选一个班级后自动读取名单</td></tr></tbody>
+        </table>
+      </div>
+      <p class="msg" id="rosterMsg"></p>
+    </div>
+
     <div class="card" id="cardImport">
       <h2>④ 批量导入账号（Excel / CSV / 文本）</h2>
       <div class="clu-note">表格列顺序：<strong>账号、姓名、班级、角色、初始密码、学号</strong>（有表头时按表头识别，顺序可乱；学号列可空，导入后在名单里「补学号」补齐）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。<br>
@@ -544,9 +582,35 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         ops += '<button class="btn btn-ghost" type="button" data-rename="'+esc(c.id)+'">改名</button>';
         ops += '<button class="btn '+(c.disabled?"btn-ghost":"btn-bad")+'" type="button" data-toggle="'+esc(c.id)+'" data-on="'+(!c.disabled)+'">'+(c.disabled?"启用":"停用")+'</button>';
       }
-      return "<tr><td><b>"+esc(c.name)+"</b></td><td>"+esc(c.term||"—")+"</td><td>"+(c.student_count==null?"—":c.student_count)+
+      var canRename = (me && me.role==="owner") || (me && me.role==="teacher" && (me.scope||[]).some(function(x){ return x===c.name || x==="*"; }));
+      var nameCell = '<b class="cls-name" data-id="'+esc(c.id)+'" data-name="'+esc(c.name)+'"'+
+        (canRename?' data-editable="1" title="点击可直接修改班级名称" style="cursor:pointer;border-bottom:1px dashed #7aa"':'')+'>'+esc(c.name)+'</b>'+
+        (canRename?' <span class="tip" style="font-size:11px">✎</span>':'');
+      return "<tr><td>"+nameCell+"</td><td>"+esc(c.term||"—")+"</td><td>"+(c.student_count==null?"—":c.student_count)+
         "</td><td><span class='code-chip'>"+esc(c.code)+(c.disabled?"（已停用）":"")+"</span></td><td>"+esc(c.disabled?"停用":"正常")+"</td><td>"+ops+"</td></tr>";
     }).join("");
+    box.querySelectorAll(".cls-name[data-editable]").forEach(function(el){
+      el.addEventListener("click", function(){
+        if(el.getAttribute("data-editing")==="1") return;
+        var id=el.getAttribute("data-id"), cur=el.getAttribute("data-name");
+        el.setAttribute("data-editing","1");
+        var inp=document.createElement("input");
+        inp.type="text"; inp.value=cur; inp.maxLength=30;
+        inp.style.cssText="max-width:180px;padding:2px 6px;font-weight:800";
+        el.replaceWith(inp); inp.focus(); inp.select();
+        var done=false;
+        async function save(){
+          if(done) return; done=true;
+          var v=(inp.value||"").trim();
+          if(!v || v===cur){ loadClassMaster(); return; }
+          var r; try{ r=await postAction({ action:"class-update", id:id, name:v }); }catch(e){ r=null; }
+          if(r && r.ok){ await uiAlert(r.message||"班级名称已更新"); loadClassMaster(); loadData(); }
+          else { await uiAlert((r&&r.error)||"改名失败"); loadClassMaster(); }
+        }
+        inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); save(); } if(e.key==="Escape"){ done=true; loadClassMaster(); } });
+        inp.addEventListener("blur", save);
+      });
+    });
     box.querySelectorAll("[data-copy]").forEach(function(b){
       b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy")); });
     });
@@ -736,21 +800,6 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     document.getElementById("asCode").value="";
     document.getElementById("asPwd").value="";
     loadStudents();
-  });
-
-  // ---------- 整班改名 ----------
-  document.getElementById("renameClsBtn").addEventListener("click", async function(){
-    var from = await uiPrompt("要把哪个班级改名？（填现有班级名）", document.getElementById("classFilter").value || "");
-    if(from===null) return;
-    from = from.trim();
-    if(!from){ await uiAlert("请填写原班级名称"); return; }
-    var to = await uiPrompt("改名为：", from);
-    if(to===null) return;
-    to = to.trim();
-    if(!to || to===from){ await uiAlert("新班级名称需与原名不同"); return; }
-    if(!(await uiConfirm("确认把「"+from+"」改名为「"+to+"」？\n该班全部学生、班级通知与讨论会一起调整。"))) return;
-    var r = await postAction({ action:"rename-class", from:from, to:to });
-    if(r){ await uiAlert(r.message||"已改名"); loadStudents(); loadClassPosts(); }
   });
 
   // ---------- 班级通知 / 公告 / 讨论板 ----------
@@ -1048,6 +1097,134 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     return out;
   }
 
+  // ---------- 班级名单（姓名 + 学号，只匹配不覆盖） ----------
+  var rosterCache = [];
+  function rosterSay(t, ok){
+    var el=document.getElementById("rosterMsg");
+    el.className="msg"+(ok===false?" err":"");
+    el.textContent=t;
+  }
+  function rosterClassList(){
+    var set=[]; (classMaster||[]).forEach(function(c){ if(!c.disabled) set.push(c.name); });
+    // 教师可管理本人管辖班级：把 scope 里的班级并入候选（不必是自己创建的班级）
+    try{
+      if(me && me.role!=="owner" && Array.isArray(me.scope)){
+        me.scope.forEach(function(n){ if(n && n!=="*" && set.indexOf(n)<0) set.push(n); });
+      }
+    }catch(e){}
+    var sel=document.getElementById("rosterClass");
+    var cur=sel.value;
+    sel.innerHTML = set.map(function(n){ return '<option value="'+esc(n)+'">'+esc(n)+'</option>'; }).join("")
+      || '<option value="">（还没有班级，请先创建）</option>';
+    if(cur && set.indexOf(cur)>=0) sel.value=cur;
+    else if(classFilter.value && set.indexOf(classFilter.value)>=0) sel.value=classFilter.value;
+  }
+  async function loadRoster(){
+    var cls=document.getElementById("rosterClass").value;
+    var body=document.getElementById("rosterBody");
+    if(!cls){ body.innerHTML='<tr><td colspan="5" class="empty">还没有班级可管理</td></tr>'; return; }
+    await freshToken();
+    var res=await api("roster",{query:"class_name="+encodeURIComponent(cls)});
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ body.innerHTML='<tr><td colspan="5" class="empty">名单读取失败：'+esc(d.error||"")+'</td></tr>'; return; }
+    rosterCache=d.items||[];
+    if(!rosterCache.length){ body.innerHTML='<tr><td colspan="5" class="empty">这个班还没有导入名单（把姓名+学号的 Excel 拖到上面即可）</td></tr>'; return; }
+    body.innerHTML=rosterCache.map(function(x){
+      var tag = x.state==="joined" ? '<span class="badge ok">已加入</span>'
+        : (x.state==="other" ? '<span class="badge warn">已在其他班：'+esc(x.profile_class||"")+'</span>' : '<span class="badge ban">未加入班级</span>');
+      return "<tr><td>"+esc(x.student_no)+"</td><td>"+esc(x.real_name||x.profile_real_name||"—")+"</td><td>"+esc(x.student_code||"—")+
+        "</td><td>"+tag+"</td><td>"+esc(x.profile_class||"—")+"</td></tr>";
+    }).join("");
+    rosterSay("共 "+d.total+" 人，已加入 "+d.joined+" 人，未加入 "+(d.total-d.joined)+" 人", true);
+  }
+  function rosterParseText(text, defCls){
+    return String(text||"").replace(/\r/g,"").split("\n").map(function(line){
+      line=line.trim(); if(!line) return null;
+      var parts=line.split(/[,，\t]/).map(function(x){ return x.trim(); });
+      if(parts.length===1) return null;
+      var a=parts[0], b=parts[1], c=parts[2]||"";
+      // 允许“姓名,学号”或“学号,姓名”
+      var isNo=function(v){ return /^[0-9A-Za-z_-]{4,30}$/.test(v) && /\d/.test(v); };
+      var realName, no;
+      if(isNo(b)&&!isNo(a)){ realName=a; no=b; }
+      else if(isNo(a)&&!isNo(b)){ no=a; realName=b; }
+      else { realName=a; no=b; }
+      return { real_name:realName, student_no:no, class_name:(c||defCls||"") };
+    }).filter(Boolean);
+  }
+  async function runRosterImport(rows){
+    var cls=document.getElementById("rosterClass").value;
+    if(!rows.length){ await uiAlert("没有解析到有效行：每行至少要有姓名和学号"); return; }
+    if(!cls){ await uiAlert("请先选择导入到哪个班级"); return; }
+    rows=rows.map(function(r){ if(!r.class_name) r.class_name=cls; return r; });
+    if(!(await uiConfirm("确认把 "+rows.length+" 条名单导入「"+cls+"」？\n只匹配、不覆盖：已有账号的学生不会被改密码或改班级。"))) return;
+    var box=document.getElementById("rosterRes"); box.classList.remove("hidden");
+    box.innerHTML='<div class="imp-progress"><b>正在导入 0 / '+rows.length+'</b></div>';
+    await freshToken();
+    var done=0, ok=0, pending=0, fail=0;
+    for(var i=0;i<rows.length;i+=200){
+      var chunk=rows.slice(i,i+200);
+      var res, data={};
+      try{
+        res=await api("", { method:"POST", body: JSON.stringify({ action:"roster-import", class_name:cls, rows:chunk }) });
+        data=await res.json().catch(function(){return{};});
+      }catch(e){ data={error:(e&&e.message)||"网络异常"}; }
+      if(res && res.ok && data.ok){ ok+=data.success||0; pending+=data.pending||0; }
+      else { fail+=chunk.length; }
+      done+=chunk.length;
+      box.innerHTML='<div class="imp-progress"><b>导入中：'+done+' / '+rows.length+'（成功 '+ok+'）</b></div>';
+    }
+    box.innerHTML='<div><b>导入完成：'+rows.length+' 行，成功 '+ok+'，失败 '+fail+'</b>'+
+      (pending?('<div class="tip">其中 '+pending+' 人还没有来注册，状态为「未加入班级」；学生注册时填学号会自动入班。</div>'):'')+'</div>';
+    await loadRoster();
+  }
+  async function rosterReadFile(file){
+    var nameEl=document.getElementById("rosterFileName");
+    nameEl.textContent="正在解析 "+file.name+" …";
+    try{
+      var XLSX=await loadXLSX();
+      var buf=await file.arrayBuffer();
+      var wb=XLSX.read(new Uint8Array(buf),{type:"array"});
+      var ws=wb.Sheets[wb.SheetNames[0]];
+      if(!ws) throw new Error("文件里没有可读的工作表");
+      var matrix=XLSX.utils.sheet_to_json(ws,{header:1,blankrows:false,defval:"",raw:false});
+      if(!matrix.length) throw new Error("文件是空的");
+      // 识别表头
+      var head=(matrix[0]||[]).map(function(x){ return String(x||"").trim(); });
+      var hasHead=head.some(function(h){ return /姓名|学号|账号|班级/.test(h); });
+      var idxName=-1, idxNo=-1, idxCls=-1;
+      if(hasHead){
+        head.forEach(function(h,i){
+          if(idxName<0 && /姓名|名字/.test(h)) idxName=i;
+          if(idxNo<0 && /学号/.test(h)) idxNo=i;
+          if(idxCls<0 && /班级/.test(h)) idxCls=i;
+        });
+      }
+      var rows=[];
+      var start=hasHead?1:0;
+      for(var i=start;i<matrix.length;i++){
+        var r=matrix[i]||[];
+        var nm = idxName>=0 ? r[idxName] : r[0];
+        var no = idxNo>=0 ? r[idxNo] : r[1];
+        var cl = idxCls>=0 ? r[idxCls] : (r[2]>=0?r[2]:"");
+        nm=String(nm||"").trim(); no=String(no||"").trim(); cl=String(cl||"").trim();
+        if(!no && !nm) continue;
+        if(!no) continue;
+        // 若两列颠倒，按内容判断
+        if(idxName<0 && idxNo<0 && /^\d/.test(nm) && !/^\d/.test(no)){ var t=nm; nm=no; no=t; }
+        rows.push({ real_name:nm, student_no:no, class_name:cl });
+      }
+      if(!rows.length) throw new Error("没有解析到“姓名+学号”，请检查列顺序");
+      if(rows.length>500 && (!me||me.role!=="owner")) throw new Error("教师单次最多 500 行，当前 "+rows.length+" 行，请拆分");
+      rosterPending=rows;
+      nameEl.textContent="已读取 "+file.name+"（"+rows.length+" 行），点「导入名单文件」开始";
+    }catch(err){
+      rosterPending=null;
+      nameEl.textContent="解析失败："+(err&&err.message?err.message:err);
+    }
+  }
+  var rosterPending=null;
+
   async function runImport(rows){
     var owners = rows.filter(function(r){ return r.role==="owner"; }).length;
     if(owners){ await uiAlert("批量导入不允许创建校管理员账号，请改用上方「创建账号」单独创建"); return; }
@@ -1200,6 +1377,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     await loadStudents();
     renderCpClasses();
     loadClassPosts();
+    try{ rosterClassList(); await loadRoster(); }catch(e){ console.warn("名单加载失败", e); }
     await loadAccounts();
   }
 

@@ -27,13 +27,19 @@
   .topbar .spacer{flex:1}
   iframe{display:none;width:100%;height:calc(100vh - 42px);border:0}
 </style>
+<script src="../../assets/cl-auth.js"></script>
 </head>
 <body>
 
 <div class="center" id="gate">
   <div class="card">
     <h3>🔒 金考帮 · 访问验证</h3>
-    <div class="tip">请输入口令以查看金考系统使用帮助手册。</div>
+    <div class="tip" id="jpWho">正在校验登录身份…</div>
+    <div class="tip" id="jpNeedLogin" style="display:none">
+      金考帮只对<strong>教师账户 / 管理员</strong>开放。请先到
+      <a href="../00-账号登录/" style="color:#1f7a8c;font-weight:700">账号登录</a> 页登录后再回来，并输入独立口令。
+    </div>
+    <div class="tip" id="jpPwdTip" style="display:none">请输入独立口令以查看金考系统使用帮助手册。</div>
     <input type="text" id="jpPwd" placeholder="口令" autocomplete="off" spellcheck="false">
     <div class="err" id="jpErr"></div>
     <div class="actions">
@@ -65,6 +71,41 @@
   var err=document.getElementById('jpErr');
   var topbar=document.getElementById('topbar');
   var frame=document.getElementById('helpFrame');
+
+
+  // ---------- 前置门：必须是教师 / 管理员 ----------
+  var jbRole = "";            // teacher / owner
+  async function checkIdentity(){
+    var who=document.getElementById('jpWho');
+    var need=document.getElementById('jpNeedLogin');
+    var pwdTip=document.getElementById('jpPwdTip');
+    var okBtn=document.getElementById('jpOk');
+    var pwdEl=document.getElementById('jpPwd');
+    try{
+      var ses = await CLAuth.getSession();
+      if(!ses || !ses.access_token){
+        who.style.display='none'; need.style.display='block';
+        pwdEl.disabled=true; okBtn.disabled=true; okBtn.style.opacity=.5;
+        return false;
+      }
+      var res = await fetch('/api/users-admin?action=me',{headers:{Authorization:'Bearer '+ses.access_token}});
+      var d = await res.json().catch(function(){return{};});
+      var role = d && d.actor && d.actor.role;
+      if(role==='teacher' || role==='owner'){
+        jbRole = role;
+        who.textContent = (role==='owner' ? '已确认：管理员' : '已确认：教师账户') + '，再输入独立口令即可进入。';
+        pwdTip.style.display='block';
+        return true;
+      }
+      who.style.display='none'; need.style.display='block';
+      pwdEl.disabled=true; okBtn.disabled=true; okBtn.style.opacity=.5;
+      return false;
+    }catch(e){
+      who.style.display='none'; need.style.display='block';
+      pwdEl.disabled=true; okBtn.disabled=true; okBtn.style.opacity=.5;
+      return false;
+    }
+  }
 
   function normalize(s){return (s||'').toLowerCase().replace(/[^a-z]/g,'');}
   function passCheck(s){
@@ -303,6 +344,7 @@
   /* ==== JB-INC-END ==== */
   /* ==== JB-INC-END ==== */
   async function enter(skipCheck){
+    if(!jbRole){err.textContent='请先用教师或管理员账号登录后再进入。';return;}
     if(!skipCheck && !passCheck(pwd.value)){err.textContent='口令不正确，请重试。';return;}
     err.textContent='';
     try{
@@ -326,11 +368,18 @@
   document.getElementById('jpOk').addEventListener('click',function(){enter();});
   document.getElementById('jpCancel').addEventListener('click',function(){location.href='../../index.html';});
   pwd.addEventListener('keydown',function(e){if(e.key==='Enter'){enter();}});
-  // 本次会话内已验证过：直接解密渲染，不再重复要口令
+  // 本次会话内已验证过：仍先校验身份，再解密渲染（不再重复要口令）
   var remembered=false;
   try{remembered=sessionStorage.getItem('jb-unlocked')==='1';}catch(e){}
-  if(remembered){try{jbPass=sessionStorage.getItem('jb-pass')||'';}catch(e){}enter(true);}
-  else{setTimeout(function(){pwd.focus();},60);}
+  (async function(){
+    var okRole = await checkIdentity();
+    if(okRole && remembered){
+      try{jbPass=sessionStorage.getItem('jb-pass')||'';}catch(e){}
+      enter(true);
+    }else if(okRole){
+      setTimeout(function(){pwd.focus();},60);
+    }
+  })();
 })();
 </script>
 </body>

@@ -154,10 +154,40 @@ export default async (req) => {
     }).catch(() => {});
   }
 
+  // ---------- 学号匹配教师导入名单：注册后自动入班（仅当本人尚无班级） ----------
+  let rosterClass = "";
+  if (!cls && studentCode && created && created.id) {
+    const rr = await fetch(SUPABASE_URL + "/rest/v1/class_roster?student_no=eq." + encodeURIComponent(studentCode) +
+      "&select=id,class_name&limit=1", { headers: sbHeaders() });
+    const rRows = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+    const row = Array.isArray(rRows) ? rRows[0] : null;
+    if (row && row.class_name) {
+      const cr = await fetch(SUPABASE_URL + "/rest/v1/classes?name=eq." + encodeURIComponent(row.class_name) +
+        "&select=id,name,disabled&limit=1", { headers: sbHeaders() });
+      const cRows = cr.ok ? await cr.json().catch(function () { return []; }) : [];
+      const cRow = Array.isArray(cRows) ? cRows[0] : null;
+      if (cRow && !cRow.disabled) {
+        const up = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(created.id), {
+          method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+          body: JSON.stringify({ class_id: cRow.id, class_name: cRow.name })
+        });
+        if (up.ok) {
+          rosterClass = cRow.name;
+          await fetch(SUPABASE_URL + "/rest/v1/class_roster?id=eq." + encodeURIComponent(row.id), {
+            method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+            body: JSON.stringify({ profile_id: created.id, joined_at: new Date().toISOString() })
+          }).catch(function () {});
+        }
+      }
+    }
+  }
+
+  const finalClass = cls ? cls.name : rosterClass;
   return json(200, {
     ok: true,
     user: { id: created.id || null, email: authEmail },
-    class_name: cls ? cls.name : "",
-    message: cls ? "注册成功，已加入班级「" + cls.name + "」" : "注册成功，尚未加入班级（可用老师发的班级码入班）"
+    class_name: finalClass,
+    message: finalClass ? ("注册成功，已加入班级「" + finalClass + "」")
+      : "注册成功，尚未加入班级（可用老师发的班级码入班，或等老师按学号把你拉进班）"
   });
 };
