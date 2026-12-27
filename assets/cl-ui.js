@@ -29,7 +29,9 @@
   function cellLabel(th) {
     if (!th) return "";
     var t = (th.innerText || th.textContent || "").replace(/\s+/g, "");
-    if (th.querySelector("input[type=checkbox]")) return "";
+    var custom = th.getAttribute("data-label");
+    if (custom != null && custom !== "") return custom;
+    if (th.querySelector("input[type=checkbox]")) return "选择";
     return t;
   }
 
