@@ -105,8 +105,9 @@
       <input id="regNick" type="text" placeholder="怎么称呼你" maxlength="20">
       <label for="regQq">QQ 号 <span class="hint">（选填）</span></label>
       <input id="regQq" type="text" inputmode="numeric" placeholder="5–12 位数字" maxlength="12">
-      <label for="regClass">班级 <span class="hint">（选填，入班后须补学号）</span></label>
-      <input id="regClass" type="text" placeholder="如 2026 级 1 班" maxlength="30">
+      <label for="regClassCode">班级邀请码 <span class="hint">（选填，由任课老师发放；班级不能自行填写）</span></label>
+      <input id="regClassCode" type="text" placeholder="如 ABC23XYZ（8 位，字母数字）" maxlength="20" autocapitalize="characters" spellcheck="false">
+      <div class="hint" style="margin:-4px 0 8px">没有邀请码也可先注册练习；入班与分组由老师在后台确认。</div>
       <label for="regCode">学号 <span class="hint">（选填；加入班级后必填，可后补）</span></label>
       <input id="regCode" type="text" placeholder="如 20260151242" maxlength="30">
       <label for="regPwd">密码 <span class="hint">（至少 6 位）</span></label>
@@ -148,6 +149,7 @@
         <button class="btn btn-ghost" type="button" id="mePwCancel">取消</button>
       </div>
     </div>
+    <a class="btn btn-ghost" href="../account/" style="text-decoration:none;display:inline-block">我的账号（资料 / 邀请码入班）</a>
     <button class="btn btn-ghost" type="button" id="mePwOpen">修改密码</button>
     <a class="btn btn-ghost" href="../class-board/" style="text-decoration:none;display:inline-block">班级空间（通知与讨论）</a>
     <button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>
@@ -320,7 +322,7 @@
       email: $("regEmail").value,
       nickname: $("regNick").value,
       qq: $("regQq").value,
-      class_name: $("regClass").value,
+      class_code: $("regClassCode").value,
       student_code: $("regCode").value,
       password: p1
     });

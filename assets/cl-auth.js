@@ -113,9 +113,9 @@
     return null;
   }
 
-  // 注册：账号 + 实名(必填) + 手机(必填) + 邮箱(必填) + 昵称/QQ/班级(选填) + 密码。
-  // 查重与建档由服务端 /api/users-signup 完成；成功后自动登录。
-  // fields: { account, real_name, nickname, class_name, phone, email, qq, password }
+  // 注册：账号 + 实名(必填) + 手机(必填) + 邮箱(必填) + 昵称/QQ/学号(选填) + 班级邀请码(选填) + 密码。
+  // 班级不能自填：只能凭老师发放的班级邀请码入班，查重与建档由服务端 /api/users-signup 完成。
+  // fields: { account, real_name, nickname, class_code, student_code, phone, email, qq, password }
   async function signUp(fields) {
     var f = fields || {};
     var account = String(f.account == null ? "" : f.account).trim();
@@ -136,7 +136,7 @@
           account: account,
           real_name: f.real_name,
           nickname: f.nickname,
-          class_name: f.class_name,
+          class_code: f.class_code,
           student_code: f.student_code,
           phone: f.phone,
           email: f.email,
@@ -151,7 +151,12 @@
     if (!up.ok) return { ok: false, error: data.error || "注册失败", user: null };
 
     // 建档完成，直接登录
-    return signIn(account, pwd);
+    var signed = await signIn(account, pwd);
+    if (signed && signed.ok) {
+      signed.class_name = data.class_name || "";
+      signed.message = data.message || "";
+    }
+    return signed;
   }
 
   // 登录：账号 + 密码（先试无碰撞 hex 伪邮箱，失败回退旧 slug 伪邮箱以兼容存量账号）
@@ -179,6 +184,17 @@
       profileCache = null;
       return { ok: false, error: "该账号已被禁用，请联系老师或管理员", user: null };
     }
+    // 记录最近登录时间（后台「最近登录」列数据来源，失败不影响登录）
+    try {
+      var tk = res.data && res.data.session ? res.data.session.access_token : "";
+      if (tk) {
+        fetch("/api/users-admin", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + tk },
+          body: JSON.stringify({ action: "touch-login" })
+        }).catch(function () {});
+      }
+    } catch (e) {}
     return { ok: true, error: "", user: res.data.user };
   }
 

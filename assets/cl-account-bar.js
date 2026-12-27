@@ -42,6 +42,7 @@
     ".clab-menu .clab-mi.clab-danger{color:#c0392b}",
     ".clab-menu .clab-sep{height:1px;background:#eef3f5;margin:5px 4px}",
     ".clab-menu .clab-meta{padding:8px 12px 4px;font-size:11.5px;color:#5b707c;font-weight:600}",
+    ".clab-dot{display:inline-block;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#c0392b;color:#fff;font-size:10px;font-weight:900;line-height:16px;text-align:center;margin-left:auto}",
     "@media(max-width:600px){.clab-name{max-width:72px}.clab-role{display:none}.clab-guest-label{display:none}}"
   ].join("");
 
@@ -100,11 +101,19 @@
     var name = profile.nickname || profile.real_name || profile.student_no || "我的账号";
     var initial = String(name).trim().slice(0, 1) || "我";
 
-    var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText + "</div>"];
-    items.push('<a class="clab-mi" href="/app/00-账号登录/">👤 我的账号</a>');
+    var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText +
+      (profile.class_name ? " · " + esc(profile.class_name) : "") + "</div>"];
+    items.push('<a class="clab-mi" href="/app/account/">👤 我的账号</a>');
     if (role === "owner" || role === "teacher") {
-      items.push('<a class="clab-mi" href="/app/admin/users.html">🛠 用户管理后台</a>');
+      items.push('<a class="clab-mi" href="/app/admin/">🛠 管理控制台</a>');
+      items.push('<a class="clab-mi" href="/app/admin/users">👥 用户与账号</a>');
+      items.push('<a class="clab-mi" href="/app/admin/scores/">📊 成绩汇总</a>');
+      items.push('<a class="clab-mi" href="/app/admin/homework/">📝 作业与考试</a>');
+    } else {
+      items.push('<a class="clab-mi" href="/app/homework/">📝 我的作业与考试</a>');
+      items.push('<a class="clab-mi" href="/app/class-board/">🏫 班级空间</a>');
     }
+    items.push('<a class="clab-mi" href="/app/messages/">✉️ 站内私信<span class="clab-dot" data-clab-unread hidden></span></a>');
     if (role === "owner") {
       items.push('<a class="clab-mi" href="/app/papers/admin.html">📄 论文审核后台</a>');
     }
@@ -135,7 +144,23 @@
       location.reload();
     });
     menus.push(box);
+    fillUnread(box);
     return box;
+  }
+
+  async function fillUnread(box) {
+    try {
+      var tk = await window.CLAuth.getAccessToken();
+      if (!tk) return;
+      var r = await fetch("/api/messages?action=unread", { headers: { Authorization: "Bearer " + tk } });
+      if (!r.ok) return;
+      var d = await r.json().catch(function () { return {}; });
+      var n = Number(d && (d.unread != null ? d.unread : d.count)) || 0;
+      var dot = box.querySelector("[data-clab-unread]");
+      if (!dot) return;
+      if (n > 0) { dot.textContent = n > 99 ? "99+" : String(n); dot.hidden = false; }
+      else dot.hidden = true;
+    } catch (e) {}
   }
 
   async function render() {

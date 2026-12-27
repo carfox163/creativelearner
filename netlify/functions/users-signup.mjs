@@ -3,8 +3,9 @@
 // 浏览器 → 本站 /api/users-signup → Supabase Auth + profiles
 //
 // 职责：
-//   1. 校验注册资料（账号 / 实名 / 手机 / 邮箱必填，昵称 / QQ / 班级选填）；
-//   2. 查重：账号、手机号、邮箱唯一，已占用则 409；
+//   1. 校验注册资料（账号 / 实名 / 手机 / 邮箱必填，昵称 / QQ / 学号选填）；
+//      班级不再由注册者自填，只能凭「班级邀请码」入班（教师或站主人在后台建班后发放）；
+//   2. 查重：账号、手机号、邮箱、学号唯一，已占用则 409；
 //   3. 经 Auth admin 接口创建用户，元数据写入 profiles 建档（trigger 完成）。
 // 登录仍由前端 cl-auth.js 凭账号 + 密码走 signInWithPassword。
 // =============================================================
@@ -60,7 +61,7 @@ export default async (req) => {
   const account  = clean(body.account, 30);
   const realName = clean(body.real_name, 30);
   const nickname = clean(body.nickname, 20);
-  const className = clean(body.class_name, 30);
+  const classCode = clean(body.class_code, 20).toUpperCase();
   const studentCode = clean(body.student_code, 30);
   const phone    = clean(body.phone, 20);
   const email    = clean(body.email, 100);
@@ -80,12 +81,26 @@ export default async (req) => {
   const accountKey = account.toLowerCase();
   const emailKey = email.toLowerCase();
 
-  // ---------- 查重：账号 / 手机 / 邮箱（精确过滤，避免全表拉取超过 PostgREST 1000 行上限） ----------
+  // ---------- 班级邀请码 → 班级（注册不能自选班级）----------
+  let cls = null;
+  if (classCode) {
+    const cr = await fetch(
+      SUPABASE_URL + "/rest/v1/classes?code=eq." + encodeURIComponent(classCode) +
+        "&disabled=eq.false&select=id,name&limit=1",
+      { headers: sbHeaders() }
+    );
+    const cRows = cr.ok ? await cr.json().catch(() => []) : [];
+    cls = Array.isArray(cRows) && cRows[0] ? cRows[0] : null;
+    if (!cls) return json(400, { error: "班级邀请码无效，请向任课老师确认后重试" });
+  }
+
+  // ---------- 查重：账号 / 手机 / 邮箱 / 学号（精确过滤，避免全表拉取超过 PostgREST 1000 行上限） ----------
   const checks = [
     { q: "student_no=eq." + encodeURIComponent(accountKey), msg: "该账号已被注册，请更换" },
     { q: "phone=eq." + encodeURIComponent(phone), msg: "该手机号已被注册，请更换" },
     { q: "email=eq." + encodeURIComponent(emailKey), msg: "该邮箱已被注册，请更换" }
   ];
+  if (studentCode) checks.push({ q: "student_code=eq." + encodeURIComponent(studentCode), msg: "该学号已被其他账号使用，请核对（学号全站唯一）" });
   for (const c of checks) {
     const q = c.q;
     const probe = await fetch(
@@ -106,7 +121,6 @@ export default async (req) => {
     student_no: accountKey,
     real_name: realName,
     nickname: nickname || null,
-    class_name: className || null,
     student_code: studentCode || null,
     phone: phone,
     email: emailKey,
@@ -131,5 +145,19 @@ export default async (req) => {
   }
   const created = await createUp.json().catch(() => ({}));
 
-  return json(200, { ok: true, user: { id: created.id || null, email: authEmail } });
+  // ---------- 凭邀请码入班：写 class_id + 冗余 class_name（服务端写，学生不可自改） ----------
+  if (cls && created && created.id) {
+    await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(created.id), {
+      method: "PATCH",
+      headers: sbHeaders({ Prefer: "return=minimal" }),
+      body: JSON.stringify({ class_id: cls.id, class_name: cls.name })
+    }).catch(() => {});
+  }
+
+  return json(200, {
+    ok: true,
+    user: { id: created.id || null, email: authEmail },
+    class_name: cls ? cls.name : "",
+    message: cls ? "注册成功，已加入班级「" + cls.name + "」" : "注册成功，尚未加入班级（可用老师发的班级邀请码入班）"
+  });
 };
