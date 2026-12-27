@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<title>学生版使用说明书 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .top a{color:var(--brand);text-decoration:none;font-size:13px;font-weight:700}
+  h1{font-size:22px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 12px rgba(20,60,70,.08);padding:20px;margin-bottom:16px}
+  h2{font-size:16px;font-weight:900;color:var(--brand-d);margin:6px 0 8px;padding-left:9px;border-left:4px solid var(--brand)}
+  h3{font-size:14px;font-weight:800;margin:12px 0 4px;color:#21525e}
+  p,li{font-size:14px}
+  ol,ul{padding-left:22px} li{margin:3px 0}
+  code{background:#eef3f5;border-radius:5px;padding:1px 6px;font-size:12.5px}
+  .tip{font-size:13px;color:var(--sub)}
+  .kv{background:#f7fbfc;border:1px dashed #cfe0e5;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:8px 0}
+  .warn{background:#fdf6ec;border:1px dashed #f0d5ae;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:8px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{color:var(--sub);font-size:12px;background:#fafcfd}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>学生版使用说明书</h1>
+    <div style="display:flex;gap:12px">
+      <a href="../help/teacher/">教师版说明书</a>
+      <a href="../00-账号登录/">去登录</a>
+      <a href="../">返回平台</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、注册账号</h2>
+    <ol>
+      <li>打开登录页 <code>/app/00-账号登录</code>，点「注册」。</li>
+      <li>填账号（3–30 位字母、数字或 . _ -，可用学号/手机号/邮箱作账号）、实名姓名、手机号、邮箱、口令（至少 6 位）。</li>
+      <li>昵称、QQ、班级、<b>学号</b>为选填。<b>加入班级后学号必填</b>，没填的会被老师在后台提醒补填。</li>
+      <li>注册成功后用「账号 + 口令」登录。口令只用英文、数字和英文标点，别用中文输入法的全角符号。</li>
+    </ol>
+    <div class="kv">注册的账号一律是<b>学生账号</b>。需要教师账号请联系 CreativeLearner 创建。</div>
+  </div>
+
+  <div class="card">
+    <h2>二、登录后能做什么</h2>
+    <table>
+      <tr><th>功能</th><th>入口</th><th>说明</th></tr>
+      <tr><td>练习平台</td><td>首页各练习入口</td><td>阅读、听力等题库练习，自动记录成绩与用时</td></tr>
+      <tr><td>班级空间</td><td><code>/app/class-board</code></td><td>看本班通知、公告，参与讨论板发言</td></tr>
+      <tr><td>我的作业与考试</td><td><code>/app/homework</code></td><td>查看本班作业、在线作答、提交、看分数与逐题对错</td></tr>
+      <tr><td>站内私信</td><td><code>/app/messages</code></td><td>给任课老师或管理员发消息（忘记密码就靠它）</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>三、做作业与考试</h2>
+    <ol>
+      <li>进入「我的作业与考试」，每项显示类型、题数/总分、截止时间与是否已提交。</li>
+      <li>点「开始作答」进入试卷；顶部有剩余时间倒计时。</li>
+      <li>单选、判断点选，多选可多选，填空/简答直接输入。</li>
+      <li>点「提交」；有未答题会提醒确认。<b>每份作业只能提交一次</b>，提交后不能修改。</li>
+      <li>提交后立刻看到客观题得分与逐题对错；含简答题时显示「待批」，等老师给分后出总分。</li>
+    </ol>
+    <div class="warn">过截止时间且老师未开放补交，就无法提交。看到「已过截止」请及时私信老师说明情况。</div>
+  </div>
+
+  <div class="card">
+    <h2>四、忘记密码怎么办</h2>
+    <ol>
+      <li>到「站内私信」给<b>任课老师</b>（在老师管辖班级内）或<b>管理员</b>发一条消息：说明姓名、账号、班级，请老师重置密码。</li>
+      <li>老师在后台重置后，<b>默认密码就是你的学号</b>（老师也可指定其他口令）。</li>
+      <li>用「学号」当口令登录成功后，建议尽快请老师改成你自己的口令（或在个人设置里修改）。</li>
+      <li>还没加入班级的自注册学生，只能私信管理员处理。</li>
+    </ol>
+    <div class="kv">安全问题：系统以哈希方式保存口令，<b>任何人都看不到你的明文密码</b>，只能重置。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、班级空间与讨论板</h2>
+    <ul>
+      <li>只能看到并参与<b>自己班级</b>的通知、公告和讨论。</li>
+      <li>发言请文明、围绕学习；老师可删除不合适内容。</li>
+      <li>讨论板发言出错提示「只能在本班讨论板发言」，说明账号班级还没同步，请联系老师确认。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>六、常见问题</h2>
+    <h3>登录提示「账号或密码不正确」</h3>
+    <p>先确认没有中文全角字符、大小写和空格；仍不行就私信老师重置。</p>
+    <h3>看不到作业</h3>
+    <p>说明账号还没加入班级，或老师尚未发布。加入班级后刷新页面即可。</p>
+    <h3>成绩显示「—」</h3>
+    <p>表示这份作业还未判分（含主观题待批），或该项练习没有分数记录。</p>
+    <h3>手机能打开吗</h3>
+    <p>可以，页面适配手机；做题时建议横屏阅读长文章。</p>
+  </div>
+</div>
+</body>
+</html>

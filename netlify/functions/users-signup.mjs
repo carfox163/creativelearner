@@ -58,6 +58,7 @@ export default async (req) => {
   const realName = clean(body.real_name, 30);
   const nickname = clean(body.nickname, 20);
   const className = clean(body.class_name, 30);
+  const studentCode = clean(body.student_code, 30);
   const phone    = clean(body.phone, 20);
   const email    = clean(body.email, 100);
   const qq       = clean(body.qq, 12);
@@ -108,6 +109,7 @@ export default async (req) => {
     real_name: realName,
     nickname: nickname || null,
     class_name: className || null,
+    student_code: studentCode || null,
     phone: phone,
     email: emailKey,
     qq: qq || ""

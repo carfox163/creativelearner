@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<title>教师版使用说明书 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;--good:#2e9e6b;--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .top a{color:var(--brand);text-decoration:none;font-size:13px;font-weight:700}
+  h1{font-size:22px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 12px rgba(20,60,70,.08);padding:20px;margin-bottom:16px}
+  h2{font-size:16px;font-weight:900;color:var(--brand-d);margin:6px 0 8px;padding-left:9px;border-left:4px solid var(--brand)}
+  h3{font-size:14px;font-weight:800;margin:12px 0 4px;color:#21525e}
+  p,li{font-size:14px}
+  ol,ul{padding-left:22px}
+  li{margin:3px 0}
+  code{background:#eef3f5;border-radius:5px;padding:1px 6px;font-size:12.5px}
+  .tip{font-size:13px;color:var(--sub)}
+  .kv{background:#f7fbfc;border:1px dashed #cfe0e5;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:8px 0}
+  .warn{background:#fdf6ec;border:1px dashed #f0d5ae;border-radius:12px;padding:12px 14px;font-size:13.5px;margin:8px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{color:var(--sub);font-size:12px;background:#fafcfd}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>教师版使用说明书</h1>
+    <div style="display:flex;gap:12px">
+      <a href="../help/student/">学生版说明书</a>
+      <a href="../00-账号登录/">去登录</a>
+      <a href="../">返回平台</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、账号从哪来</h2>
+    <ul>
+      <li><b>学生</b>：可自行在登录页注册（账号 + 口令 + 实名 + 手机 + 邮箱，学号选填）。</li>
+      <li><b>教师与管理员</b>：账号统一由 CreativeLearner（站主人）创建，学生自助注册页面不开放教师注册。</li>
+      <li>教师账号登录后自动进入「用户管理」后台，可管理本人管辖班级；站主人（一级管理员）拥有全部权限。</li>
+      <li>口令只用英文字母、数字与英文标点，避免中文输入法全角字符导致「账号或密码不正确」。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>二、后台四个入口</h2>
+    <table>
+      <tr><th>入口</th><th>地址</th><th>能做什么</th></tr>
+      <tr><td>用户管理</td><td><code>/app/admin/users</code></td><td>本班学生名单、建号/改班/改学号/停用/重置密码、班级通知与讨论板、整班改名、Excel 批量导入</td></tr>
+      <tr><td>作业与考试</td><td><code>/app/admin/homework</code></td><td>从 QB 题库抽题或自建试题组卷、发布作业/在线考试、看提交与批改</td></tr>
+      <tr><td>成绩汇总</td><td><code>/app/admin/scores</code></td><td>按人聚合练习条数/平均分/作业成绩/最近登录，一键导出 Excel</td></tr>
+      <tr><td>班级空间</td><td><code>/app/class-board</code></td><td>与学生同一页面：发通知、发公告、参与讨论（只能在本人班级发言）</td></tr>
+    </table>
+    <p class="tip">多班教师：班级空间顶部有班级下拉，切换即换班；后台列表也可按班级筛选。</p>
+  </div>
+
+  <div class="card">
+    <h2>三、学生账号管理</h2>
+    <h3>1. 单个建号</h3>
+    <p>用户管理 → 「添加学生」填账号、姓名、<b>学号（必填）</b>、班级、初始口令 → 学生即可用「账号 + 口令」在登录页登录。</p>
+    <h3>2. 批量导入（Excel / 文本）</h3>
+    <ol>
+      <li>把文件<b>拖入</b>虚线框，或复制表格内容粘贴到文本框。</li>
+      <li>列顺序：<b>账号、姓名、班级、角色、初始密码、学号</b>（有表头时按表头识别，顺序可乱）。</li>
+      <li>上限：<b>每次 500 人</b>（学生/教师通用口径）；导入过程分批提交，结果逐行回显。</li>
+    </ol>
+    <h3>3. 学号</h3>
+    <ul>
+      <li>学号是独立字段，和登录账号分开。注册时选填，<b>加入班级后必填</b>；名单里显示「待补填」的，点该行「补学号」补齐。</li>
+      <li>一键重置密码时，<b>默认密码＝该生学号</b>。</li>
+    </ul>
+    <h3>4. 忘记密码</h3>
+    <ul>
+      <li>学生发站内私信给任课老师或管理员 → 老师在用户管理里「重置密码」（单个）或勾选多人「批量重置密码（默认=学号）」。</li>
+      <li>出于安全，系统<b>不保存也不能查看明文口令</b>，只能重置。口令以哈希形式存储在认证服务中。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>四、作业与在线考试</h2>
+    <h3>1. 题源三种</h3>
+    <ul>
+      <li><b>从 QB 题库抽题</b>：选阅读库 / 听力库 → 选卷 → 勾选题或整卷加入；每题分值可改。</li>
+      <li><b>TXT 模板粘贴</b>：按 <code>【文章】【题目】【答案】【解析】</code> 分块，题目可多道，选项写成 A/B/C/D 各一行。</li>
+      <li><b>手工加题</b>：选题型（单选/多选/判断/填空/简答）、填题干选项答案分值与解析。</li>
+    </ul>
+    <h3>2. 发布</h3>
+    <ul>
+      <li>填写标题、班级、类型（作业/在线考试）、说明；可设开始时间、截止时间；<b>截止时间留空＝本学期末自动到期</b>。</li>
+      <li>可设「允许补交」与补交截止时间；过截止且不允许补交时学生无法提交。</li>
+      <li>也可以先「存为草稿」，再在列表里点「发布」。</li>
+    </ul>
+    <h3>3. 判分</h3>
+    <ul>
+      <li>单选、多选、判断、填空<b>提交即自动判分</b>；含简答题时整卷标为「待批」。</li>
+      <li>教师点「结果」查看全班提交（含未交名单），对需要人工分的提交点「给分」，总分＝自动分＋人工分。</li>
+    </ul>
+    <div class="kv">学生端在「我的作业与考试」（<code>/app/homework</code>）看到本班已发布的作业与考试，作答、提交、查看分数与逐题对错。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、成绩与导出</h2>
+    <ul>
+      <li>「成绩汇总」按人聚合：练习条数、练习均分、作业/考试次数、作业均分、迟交次数、最近提交、最近登录。</li>
+      <li><b>一键导出 Excel（汇总）</b>：四个工作表——学生信息、练习汇总、作业成绩明细、练习明细。</li>
+      <li>也可单独导出「学生信息名单」或「作业/考试成绩明细」，便于登记平时成绩。</li>
+      <li>点任意学生「明细」可看其练习记录与作业提交。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>六、班级通知与讨论板</h2>
+    <ul>
+      <li>用户管理 → 「班级通知与讨论板」：发通知、发公告，学生端在班级空间可见。</li>
+      <li>讨论板：教师与学生都可在<b>本班</b>发言；跨班发言会被拒绝。</li>
+      <li><b>整班改名</b>：学生的班级、班级内容、教师管辖范围会一起迁移，改名后账号与成绩不受影响。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>七、常见问题</h2>
+    <h3>登录提示「账号或密码不正确」？</h3>
+    <p>先确认口令没有中文全角字符；仍不行就让管理员在后台重置（默认＝学号）。</p>
+    <h3>页面提示「只能在本班讨论板发言」？</h3>
+    <p>说明当前发言班级不在你的管辖范围。多班教师请在班级空间顶部切换到正确班级。</p>
+    <h3>导入 Excel 失败？</h3>
+    <p>检查是否有空账号、重复账号、缺少班级；单次不超过 500 人，超过请分两批。</p>
+    <h3>看不到某个学生？</h3>
+    <p>学生不在你管辖的班级，或已被停用；站主人可在用户管理里按班级查看全部。</p>
+  </div>
+
+  <div class="card">
+    <h2>八、需协助</h2>
+    <p>账号、权限、班级调整等需管理员处理的，可在站内私信联系站主人，或发送邮件到 CreativeLearner 常用邮箱。</p>
+  </div>
+</div>
+</body>
+</html>

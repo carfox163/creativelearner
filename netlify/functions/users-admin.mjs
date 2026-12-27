@@ -70,7 +70,8 @@ function normScope(v) {
 // 老师是否可操作某班级（owner 全部放行；scope 为空 = 不限班级）
 function classAllowed(actor, cls) {
   if (actor.role === "owner") return true;
-  if (!actor.scope.length) return true;
+  if (!actor.scope.length) return false;           // 未指派班级 = 暂无管辖
+  if (actor.scope.indexOf("*") >= 0) return true;  // "*" = 全部班级（仅站主人显式授予）
   const c = String(cls || "").trim();
   return actor.scope.some(function (s) { return String(s).trim() === c; });
 }
@@ -123,7 +124,8 @@ async function resolveActor(req) {
 // 老师是否可管理该学生（owner 全部放行）
 function inScope(actor, profile) {
   if (actor.role === "owner") return true;
-  if (!actor.scope.length) return true; // 空 = 不限班级（沿用旧口径）
+  if (!actor.scope.length) return false;           // 未指派班级 = 暂无管辖
+  if (actor.scope.indexOf("*") >= 0) return true;  // "*" = 全部班级
   const cls = String(profile.class_name || "").trim();
   return actor.scope.some(function (s) { return String(s).trim() === cls; });
 }
@@ -144,9 +146,12 @@ function buildCsv(rows, columns) {
 
 async function fetchAllProfiles(actor) {
   let url = SUPABASE_URL + "/rest/v1/profiles?select=*&order=created_at.desc";
-  if (actor.role === "teacher" && actor.scope.length) {
-    const inList = actor.scope.map(encodeURIComponent).join(",");
-    url += "&class_name=in.(" + inList + ")";
+  if (actor.role === "teacher") {
+    if (!actor.scope.length) return [];                 // 未指派班级 = 暂无管辖
+    if (actor.scope.indexOf("*") < 0) {
+      const inList = actor.scope.map(encodeURIComponent).join(",");
+      url += "&class_name=in.(" + inList + ")";
+    }
   }
   const upstream = await fetch(url, { headers: sbHeaders() });
   if (!upstream.ok) throw new Error("读取账号列表失败");
@@ -193,6 +198,7 @@ async function createAccount(fields) {
   const role = ROLES.indexOf(fields.role) >= 0 ? fields.role : "student";
   const password = String(fields.password == null ? "" : fields.password);
   const className = clean(fields.class_name, 30);
+  const studentCode = clean(fields.student_code, 30);
   const scope = normScope(fields.scope_classes);
 
   if (!RE_ACCOUNT.test(account)) return { ok: false, status: 400, error: "账号需为 3–30 位字母、数字或 . _ -" };
@@ -216,6 +222,7 @@ async function createAccount(fields) {
     real_name: realName,
     nickname: realName,
     class_name: className || null,
+    student_code: studentCode || null,
     role: role,
     scope_classes: scope
   };
@@ -241,7 +248,8 @@ async function createAccount(fields) {
       scope_classes: scope,
       real_name: realName,
       class_name: className || null,
-      student_no: accountKey
+      student_no: accountKey,
+      student_code: studentCode || null
     })
   });
   if (!patch.ok) {
@@ -312,6 +320,7 @@ export default async (req) => {
         return {
           id: p.id,
           student_no: p.student_no,
+          student_code: p.student_code || "",
           real_name: p.real_name || "",
           nickname: p.nickname,
           phone: p.phone || "",
@@ -354,6 +363,116 @@ export default async (req) => {
     return json(200, { accounts: Array.isArray(rows) ? rows : [] });
   }
 
+  // ---------- 本班成绩汇总（按人聚合：练习 + 作业/考试）----------
+  if (req.method === "GET" && action === "scores") {
+    const profiles = await fetchAllProfiles(actor);
+    const recordMap = await fetchRecordMap();
+    const students = profiles.filter(function (p) { return (p.role || "student") === "student"; });
+    const ids = students.map(function (p) { return p.id; });
+
+    let subs = [];
+    if (ids.length) {
+      const chunks = [];
+      for (let i = 0; i < ids.length; i += 80) chunks.push(ids.slice(i, i + 80));
+      for (const c of chunks) {
+        const u = SUPABASE_URL + "/rest/v1/homework_submissions?student_id=in.(" + c.map(encodeURIComponent).join(",") +
+          ")&select=student_id,homework_id,score,late,graded,submitted_at";
+        const up = await fetch(u, { headers: sbHeaders() });
+        if (up.ok) {
+          const rows = await up.json().catch(function () { return []; });
+          subs = subs.concat(Array.isArray(rows) ? rows : []);
+        }
+      }
+    }
+    const subMap = new Map();
+    subs.forEach(function (r) {
+      if (!subMap.has(r.student_id)) subMap.set(r.student_id, { done: 0, late: 0, scores: [], last: "" });
+      const a = subMap.get(r.student_id);
+      a.done += 1;
+      if (r.late) a.late += 1;
+      if (r.score != null && r.score !== "") a.scores.push(Number(r.score));
+      if (r.submitted_at && r.submitted_at > a.last) a.last = r.submitted_at;
+    });
+
+    const rows = students.map(function (p) {
+      const agg = recordMap.get(p.id) || { count: 0, avg: null };
+      const hw = subMap.get(p.id) || { done: 0, late: 0, scores: [], last: "" };
+      return {
+        id: p.id,
+        student_code: p.student_code || "",
+        student_no: p.student_no,
+        real_name: p.real_name || "",
+        nickname: p.nickname || "",
+        class_name: p.class_name || "",
+        banned: !!p.banned,
+        record_count: agg.count,
+        avg_score: agg.avg,
+        hw_done: hw.done,
+        hw_late: hw.late,
+        hw_avg: hw.scores.length ? Math.round(hw.scores.reduce(function (a, b) { return a + b; }, 0) / hw.scores.length * 10) / 10 : null,
+        last_submit: hw.last || "",
+        last_login_at: p.last_login_at || "",
+        created_at: p.created_at || ""
+      };
+    });
+
+    return json(200, {
+      students: rows,
+      count: rows.length,
+      missing_code: rows.filter(function (r) { return !r.student_code; }).length
+    });
+  }
+
+  // ---------- 本班作业/考试提交明细（导出用）----------
+  if (req.method === "GET" && action === "hw-records") {
+    const profiles = await fetchAllProfiles(actor);
+    const ids = profiles.filter(function (p) { return (p.role || "student") === "student"; }).map(function (p) { return p.id; });
+    if (!ids.length) return json(200, { records: [], homework: [] });
+    let recs = [];
+    for (let i = 0; i < ids.length; i += 80) {
+      const c = ids.slice(i, i + 80);
+      const u = SUPABASE_URL + "/rest/v1/homework_submissions?student_id=in.(" + c.map(encodeURIComponent).join(",") +
+        ")&select=student_id,student_no,student_name,score,auto_score,manual_score,late,graded,submitted_at,homework:homework_id(title,kind,due_at)&order=submitted_at.desc&limit=5000";
+      const up = await fetch(u, { headers: sbHeaders() });
+      if (up.ok) {
+        const rows = await up.json().catch(function () { return []; });
+        recs = recs.concat(Array.isArray(rows) ? rows : []);
+      }
+    }
+    return json(200, { records: recs });
+  }
+
+  // ---------- 某生全量明细（练习 + 作业/考试）----------
+  if (req.method === "GET" && action === "student-detail") {
+    const id = String(url.searchParams.get("id") || "");
+    if (!id) return json(400, { error: "缺少学生 id" });
+    const profiles = await fetchAllProfiles(actor);
+    const me2 = profiles.find(function (p) { return p.id === id; });
+    if (!me2 || !inScope(actor, me2)) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
+
+    const recUrl = SUPABASE_URL + "/rest/v1/activity_records?user_id=eq." + encodeURIComponent(id) +
+      "&select=tool,score,duration_sec,payload,created_at&order=created_at.desc&limit=500";
+    const recUp = await fetch(recUrl, { headers: sbHeaders() });
+    const records = recUp.ok ? await recUp.json().catch(function () { return []; }) : [];
+
+    const subUrl = SUPABASE_URL + "/rest/v1/homework_submissions?student_id=eq." + encodeURIComponent(id) +
+      "&select=homework_id,score,auto_score,manual_score,late,graded,submitted_at,answers&order=submitted_at.desc&limit=200";
+    const subUp = await fetch(subUrl, { headers: sbHeaders() });
+    const submissions = subUp.ok ? await subUp.json().catch(function () { return []; }) : [];
+
+    let hwTitles = {};
+    const hwIds = Array.from(new Set((Array.isArray(submissions) ? submissions : []).map(function (x) { return x.homework_id; })));
+    if (hwIds.length) {
+      const hwUp = await fetch(SUPABASE_URL + "/rest/v1/homework?id=in.(" + hwIds.map(encodeURIComponent).join(",") +
+        ")&select=id,title,kind,due_at", { headers: sbHeaders() });
+      const hwRows = hwUp.ok ? await hwUp.json().catch(function () { return []; }) : [];
+      (Array.isArray(hwRows) ? hwRows : []).forEach(function (h) { hwTitles[h.id] = h; });
+    }
+
+    return json(200, { profile: me2, records: Array.isArray(records) ? records : [],
+      submissions: Array.isArray(submissions) ? submissions : [], homework: hwTitles });
+  }
+
   // ---------- 某生练习明细 ----------
   if (req.method === "GET" && action === "records") {
     const id = String(url.searchParams.get("id") || "");
@@ -377,7 +496,10 @@ export default async (req) => {
     let u = SUPABASE_URL + "/rest/v1/class_posts?select=id,class_name,kind,title,content,author_name,author_role,pinned,created_at,reply_count" +
       "&order=pinned.desc,created_at.desc&limit=200";
     if (cls) u += "&class_name=eq." + encodeURIComponent(cls);
-    else if (actor.role === "teacher" && actor.scope.length) u += "&class_name=in.(" + actor.scope.map(encodeURIComponent).join(",") + ")";
+    else if (actor.role === "teacher" && actor.scope.indexOf("*") < 0) {
+      if (!actor.scope.length) u += "&class_name=eq.__none__";
+      else u += "&class_name=in.(" + actor.scope.map(encodeURIComponent).join(",") + ")";
+    }
     const up = await fetch(u, { headers: sbHeaders() });
     if (!up.ok) return json(502, { error: "读取班级公告失败" });
     const posts = await up.json().catch(function () { return []; });
@@ -401,7 +523,7 @@ export default async (req) => {
     let rows = profiles.map(function (p) {
       const agg = recordMap.get(p.id) || { count: 0, avg: null };
       return {
-        student_no: p.student_no, real_name: p.real_name || "", nickname: p.nickname,
+        student_no: p.student_no, student_code: p.student_code || "", real_name: p.real_name || "", nickname: p.nickname,
         phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
         role: ROLE_LABEL[p.role || "student"] || "学生", banned: p.banned ? "停用" : "正常",
         created_at: p.created_at || "", last_login_at: p.last_login_at || "",
@@ -428,14 +550,14 @@ export default async (req) => {
           }).join("; ");
         }
         return {
-          student_no: p.student_no, real_name: p.real_name || "", nickname: p.nickname,
+          student_no: p.student_no, student_code: p.student_code || "", real_name: p.real_name || "", nickname: p.nickname,
           phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
           tool: r.tool, score: r.score == null ? "" : r.score, duration_sec: r.duration_sec == null ? "" : r.duration_sec,
           created_at: r.created_at || "", detail: payloadSummary
         };
       });
       columns = [
-        { key: "student_no", label: "账号" }, { key: "real_name", label: "实名" },
+        { key: "student_no", label: "账号" }, { key: "student_code", label: "学号" }, { key: "real_name", label: "实名" },
         { key: "nickname", label: "昵称" }, { key: "phone", label: "手机" },
         { key: "email", label: "邮箱" }, { key: "qq", label: "QQ" },
         { key: "class_name", label: "班级" }, { key: "tool", label: "工具" },
@@ -445,7 +567,7 @@ export default async (req) => {
       filename = "creativelearn-成绩表.csv";
     } else {
       columns = [
-        { key: "student_no", label: "账号" }, { key: "real_name", label: "实名" },
+        { key: "student_no", label: "账号" }, { key: "student_code", label: "学号" }, { key: "real_name", label: "实名" },
         { key: "nickname", label: "昵称" }, { key: "phone", label: "手机" },
         { key: "email", label: "邮箱" }, { key: "qq", label: "QQ" },
         { key: "class_name", label: "班级" }, { key: "role", label: "身份" },
@@ -484,7 +606,7 @@ export default async (req) => {
         role: role, scope_classes: body.scope_classes, class_name: body.class_name
       });
       if (!r.ok) return json(r.status || 400, { error: r.error, detail: r.detail });
-      return json(200, { ok: true, account: r.account, role: r.role, role_label: r.role_label, message: "账号已创建，可直接在账号登录页登录" });
+      return json(200, { ok: true, id: r.id || null, account: r.account, role: r.role, role_label: r.role_label, message: "账号已创建，可直接在账号登录页登录" });
     }
 
     // 建学生账号：教师（限本班）/ owner
@@ -495,8 +617,10 @@ export default async (req) => {
       if (!classAllowed(actor, cls)) return json(403, { error: "只能在自己管辖的班级下创建学生账号" });
       const pwd = String(body.password || "");
       if (pwd.length < 6) return json(400, { error: "初始密码至少 6 位" });
+      const code = clean(body.student_code, 30);
+      if (!code) return json(400, { error: "学生入班必须填写学号（学号与登录账号是两件事）" });
       const r = await createAccount({
-        account: body.account, real_name: body.real_name, password: pwd, role: "student", class_name: cls
+        account: body.account, real_name: body.real_name, password: pwd, role: "student", class_name: cls, student_code: code
       });
       if (!r.ok) return json(r.status || 400, { error: r.error, detail: r.detail });
       return json(200, { ok: true, account: r.account, id: r.id, message: "学生账号已创建，可用该账号与初始密码登录" });
@@ -507,7 +631,7 @@ export default async (req) => {
       if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或站主人可修改学生账号" });
       if (!id) return json(400, { error: "缺少学生 id" });
       const g = await fetch(
-        SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=id,role,class_name,real_name,nickname&limit=1",
+        SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=id,role,class_name,real_name,nickname,student_code&limit=1",
         { headers: sbHeaders() }
       );
       const gRows = g.ok ? await g.json().catch(function () { return []; }) : [];
@@ -522,6 +646,11 @@ export default async (req) => {
         if (!nc) return json(400, { error: "班级不能为空" });
         if (!classAllowed(actor, nc)) return json(403, { error: "目标班级不在你的管辖范围" });
         patch.class_name = nc;
+      }
+      if (body.student_code != null) {
+        const sc = clean(body.student_code, 30);
+        if (!sc) return json(400, { error: "学号不能为空" });
+        patch.student_code = sc;
       }
       if (body.real_name != null) patch.real_name = clean(body.real_name, 30) || t0.real_name || "";
       if (body.nickname != null) {
@@ -607,17 +736,23 @@ export default async (req) => {
 
     // 批量导入：老师 / 学生（仅 owner）
     if (action2 === "import-accounts") {
-      if (actor.role !== "owner") return json(403, { error: "仅站主人可批量导入账号" });
+      if (actor.role !== "owner" && actor.role !== "teacher") return json(403, { error: "仅站主人或教师账户可批量导入账号" });
       const rows = Array.isArray(body.rows) ? body.rows : [];
       if (!rows.length) return json(400, { error: "没有可导入的行" });
       if (rows.length > MAX_IMPORT) return json(400, { error: "单次最多导入 " + MAX_IMPORT + " 行" });
+      if (actor.role === "teacher" && rows.some(function (r) { return r && (r.role === "teacher" || r.role === "owner"); })) {
+        return json(403, { error: "教师账户只能批量导入学生账号" });
+      }
+      if (actor.role === "teacher" && rows.some(function (r) { return r && !classAllowed(actor, r.class_name); })) {
+        return json(403, { error: "教师账户只能往自己管辖的班级导入学生" });
+      }
       const results = [];
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i] || {};
         const r = await createAccount({
           account: row.account, real_name: row.real_name, password: row.password,
           class_name: row.class_name, role: row.role === "teacher" || row.role === "owner" ? row.role : "student",
-          scope_classes: row.scope_classes
+          scope_classes: row.scope_classes, student_code: row.student_code
         });
         results.push({
           line: i + 1,
@@ -650,6 +785,31 @@ export default async (req) => {
       });
       if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "更新失败", detail: d }); }
       return json(200, { ok: true, message: "已更新" });
+    }
+
+    if (action2 === "reset-batch") {
+    const ids = Array.isArray(body.ids) ? body.ids.slice(0, 500) : [];
+    if (!ids.length) return json(400, { error: "没有选中学生" });
+    const given = String(body.password || "");
+    const out = [];
+    for (let i = 0; i < ids.length; i++) {
+      const sid = String(ids[i] || "");
+      const pg = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(sid) + "&select=id,role,class_name,student_code,student_no&limit=1", { headers: sbHeaders() });
+      const pr = pg.ok ? await pg.json().catch(function () { return []; }) : [];
+      const st = Array.isArray(pr) ? pr[0] : null;
+      if (!st) { out.push({ id: sid, ok: false, error: "账号不存在" }); continue; }
+      if ((st.role || "student") !== "student") { out.push({ id: sid, ok: false, error: "只能重置学生账号" }); continue; }
+      if (!classAllowed(actor, st.class_name || "")) { out.push({ id: sid, ok: false, error: "不在你的管辖范围" }); continue; }
+      const pwd = given || st.student_code || "";
+      if (pwd.length < 6) { out.push({ id: sid, ok: false, error: "该生没有学号，无法按学号重置，请指定密码" }); continue; }
+      const rp = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(sid), {
+        method: "PUT", headers: sbHeaders(), body: JSON.stringify({ password: pwd })
+      });
+      out.push({ id: sid, ok: rp.ok, account: st.student_no, error: rp.ok ? "" : "重置失败" });
+    }
+    const okN = out.filter(function (x) { return x.ok; }).length;
+    return json(200, { ok: true, total: out.length, success: okN, failed: out.length - okN, results: out,
+      message: "已重置 " + okN + " 个账号" + (given ? "" : "（默认密码 = 学号）") });
     }
 
     if (!id) return json(400, { error: "缺少账号 id" });
@@ -705,7 +865,13 @@ export default async (req) => {
     }
 
     if (action2 === "reset-password") {
-      const pwd = String(body.password || "");
+      let pwd = String(body.password || "");
+      if (!pwd) {
+        const g2 = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=student_code,student_no&limit=1", { headers: sbHeaders() });
+        const r2 = g2.ok ? await g2.json().catch(function () { return []; }) : [];
+        pwd = (Array.isArray(r2) && r2[0] && r2[0].student_code) || "";
+        if (!pwd) return json(400, { error: "该生没有学号，无法按学号重置，请指定密码" });
+      }
       if (pwd.length < 6) return json(400, { error: "新密码至少 6 位" });
       const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
         method: "PUT", headers: sbHeaders(), body: JSON.stringify({ password: pwd })

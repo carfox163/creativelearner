@@ -83,6 +83,10 @@
         <span>忘记密码：请联系任课老师管理<a class="stealth" href="/app/admin/users.html" tabindex="-1" aria-hidden="true">员</a>在后台重置。</span>
         <a href="../../index.html">先随便逛逛 →</a>
       </div>
+      <div class="row-inline" style="margin-top:8px">
+        <span>使用说明：<a href="../help/student/">学生版</a> · <a href="../help/teacher/">教师版</a></span>
+        <a href="../messages/">站内私信 →</a>
+      </div>
       <div class="err" id="loginErr"></div>
       <button class="btn btn-primary" type="submit" id="loginBtn">登录</button>
     </form>
@@ -101,8 +105,10 @@
       <input id="regNick" type="text" placeholder="怎么称呼你" maxlength="20">
       <label for="regQq">QQ 号 <span class="hint">（选填）</span></label>
       <input id="regQq" type="text" inputmode="numeric" placeholder="5–12 位数字" maxlength="12">
-      <label for="regClass">班级 <span class="hint">（选填）</span></label>
+      <label for="regClass">班级 <span class="hint">（选填，入班后须补学号）</span></label>
       <input id="regClass" type="text" placeholder="如 2026 级 1 班" maxlength="30">
+      <label for="regCode">学号 <span class="hint">（选填；加入班级后必填，可后补）</span></label>
+      <input id="regCode" type="text" placeholder="如 20260151242" maxlength="30">
       <label for="regPwd">密码 <span class="hint">（至少 6 位）</span></label>
       <div class="pw-wrap">
         <input id="regPwd" type="text" class="pw-mask" autocomplete="new-password" placeholder="设置密码" spellcheck="false" autocapitalize="off">
@@ -304,6 +310,7 @@
       nickname: $("regNick").value,
       qq: $("regQq").value,
       class_name: $("regClass").value,
+      student_code: $("regCode").value,
       password: p1
     });
     btn.disabled=false; btn.textContent="注册并登录";

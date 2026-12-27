@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<title>站内私信 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;
+    --good:#2e9e6b;--bad:#c0392b;--warn:#e8a33d;--shadow:0 2px 12px rgba(20,60,70,.10);--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:18px 16px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .top a{color:var(--brand);text-decoration:none;font-size:13px;font-weight:700}
+  .top h1{font-size:19px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:8px}
+  label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+  input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .btn{border:none;border-radius:10px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff} .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .btn-sm{padding:5px 10px;font-size:12px;border-radius:8px}
+  .msg{margin-top:10px;font-size:13px} .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+  .tip{font-size:12.5px;color:var(--sub)}
+  .dm{border-bottom:1px solid var(--line);padding:12px 0}
+  .dm:last-child{border-bottom:none}
+  .dm .h{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+  .dm .c{font-size:14px;white-space:pre-wrap;margin-top:4px}
+  .dm.unread .c{font-weight:600}
+  .badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px}
+  .badge.new{color:var(--bad);background:#fbeae8}
+  .badge.ok{color:var(--good);background:#e7f4ee}
+  .hidden{display:none!important}
+  .tabs{display:flex;gap:8px;margin-bottom:10px}
+  .tab{padding:7px 14px;border-radius:999px;background:#eef3f5;font-size:13px;font-weight:700;cursor:pointer;border:none}
+  .tab.on{background:var(--brand);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>站内私信 <span class="badge new hidden" id="unreadBadge">0</span></h1>
+    <div style="display:flex;gap:12px">
+      <a href="../class-board/">班级空间</a><a href="../homework/">作业与考试</a><a href="../">← 返回平台</a>
+    </div>
+  </div>
+
+  <div id="gate" class="card hidden"><p class="tip">请先登录账号（学生、教师、站主人均可使用私信）。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <h2>发一条私信</h2>
+      <p class="tip">忘记密码？给学生/老师发私信说明账号，老师或管理员会在后台重置；一键重置的默认密码＝该生学号。</p>
+      <div class="tabs" style="margin-top:10px">
+        <button class="tab on" data-t="new" type="button">写新私信</button>
+        <button class="tab" data-t="reply" type="button">回复某人</button>
+      </div>
+      <label>收件人</label>
+      <select id="toSel"><option value="">加载中…</option></select>
+      <label>内容</label>
+      <textarea id="content" placeholder="例：老师您好，我是 2026 级五班 张三（账号 zhang），忘记密码了，请帮我重置，谢谢。"></textarea>
+      <div style="margin-top:10px"><button class="btn btn-primary" id="sendBtn" type="button">发送</button></div>
+      <p class="msg" id="sMsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>收到的私信</h2>
+      <div id="inboxBox"><p class="tip">加载中…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>我发出的私信</h2>
+      <div id="sentBox"><p class="tip">加载中…</p></div>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script>
+(function(){
+  "use strict";
+  var token="",me=null,targets=[];
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+  function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
+    function p(n){return(n<10?"0":"")+n;}return (d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
+  async function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){await new Promise(function(r){setTimeout(r,100);});w+=100;}return window.CLAuth||null;}
+  async function freshToken(){try{token=(await CLAuth.getAccessToken())||"";}catch(e){token="";}return token;}
+  function api(action,opt){opt=opt||{};var h={"Content-Type":"application/json"};if(token)h["Authorization"]="Bearer "+token;
+    return fetch("/api/messages?action="+encodeURIComponent(action),Object.assign({},opt,{headers:h}));}
+  function show(id){["gate","panel"].forEach(function(k){document.getElementById(k).classList.toggle("hidden",k!==id);});}
+  function say(t,ok){var m=document.getElementById("sMsg");m.className="msg "+(ok===false?"err":"ok");m.textContent=t||"";}
+
+  async function loadTargets(){
+    await freshToken();
+    var res=await api("targets");
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok)return;
+    targets=d.targets||[];
+    var sel=document.getElementById("toSel");sel.innerHTML="";
+    if(!targets.length){sel.innerHTML='<option value="">（暂无可发信对象）</option>';return;}
+    targets.forEach(function(t){var o=document.createElement("option");o.value=t.id;o.textContent=t.name;sel.appendChild(o);});
+  }
+
+  async function loadInbox(){
+    await freshToken();
+    var res=await api("inbox");
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){
+      document.getElementById("inboxBox").innerHTML='<p class="msg err">'+(d.error||"加载失败")+'</p>';return;
+    }
+    me=d.me||{};
+    var badge=document.getElementById("unreadBadge");
+    if(d.unread>0){badge.classList.remove("hidden");badge.textContent=d.unread+" 条未读";}else{badge.classList.add("hidden");}
+
+    var inbox=d.inbox||[];
+    var ib=document.getElementById("inboxBox");
+    if(!inbox.length){ib.innerHTML='<p class="tip">还没有收到私信。</p>';}
+    else{
+      ib.innerHTML="";
+      inbox.forEach(function(x){
+        var div=document.createElement("div");div.className="dm"+(x.read_at?"":" unread");
+        div.innerHTML='<div class="h"><span>来自 '+esc(x.from_name||x.from_account)+'（'+(x.from_role==="owner"?"站主人":x.from_role==="teacher"?"老师":"学生")+'）</span><span>'+fmt(x.created_at)+
+          (x.read_at?'<span class="badge ok">已读</span>':'<span class="badge new">未读</span>')+'</span></div>'+
+          '<div class="c">'+esc(x.content)+'</div>';
+        var ops=document.createElement("div");ops.style.marginTop="6px";
+        var rb=document.createElement("button");rb.className="btn btn-ghost btn-sm";rb.type="button";rb.textContent="回复";
+        rb.addEventListener("click",function(){
+          document.querySelector('.tab[data-t="reply"]').click();
+          var sel=document.getElementById("toSel");
+          if(!Array.prototype.some.call(sel.options,function(o){return o.value===x.from_id;})){
+            var o=document.createElement("option");o.value=x.from_id;o.textContent=(x.from_name||x.from_account)+"（回信）";sel.appendChild(o);
+          }
+          sel.value=x.from_id;
+          document.getElementById("content").focus();
+        });
+        ops.appendChild(rb);
+        if(!x.read_at){
+          var mb=document.createElement("button");mb.className="btn btn-ghost btn-sm";mb.type="button";mb.textContent="标为已读";
+          mb.style.marginLeft="6px";
+          mb.addEventListener("click",async function(){await freshToken();await api("read",{method:"POST",body:JSON.stringify({action:"read",id:x.id})});loadInbox();});
+          ops.appendChild(mb);
+        }
+        div.appendChild(ops);ib.appendChild(div);
+      });
+    }
+
+    var sent=d.sent||[];
+    var sb=document.getElementById("sentBox");
+    if(!sent.length){sb.innerHTML='<p class="tip">还没有发出私信。</p>';}
+    else{
+      sb.innerHTML="";
+      sent.forEach(function(x){
+        var div=document.createElement("div");div.className="dm";
+        div.innerHTML='<div class="h"><span>发给 '+esc(x.to_name||"")+'</span><span>'+fmt(x.created_at)+(x.read_at?'　<span class="badge ok">对方已读</span>':'')+'</span></div>'+
+          '<div class="c">'+esc(x.content)+'</div>';
+        sb.appendChild(div);
+      });
+    }
+  }
+
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click",function(){
+      document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
+      t.classList.add("on");
+    });
+  });
+  document.getElementById("sendBtn").addEventListener("click",async function(){
+    var to=document.getElementById("toSel").value, content=document.getElementById("content").value.trim();
+    if(!to){say("请选择收件人",false);return;}
+    if(!content){say("请填写内容",false);return;}
+    await freshToken();
+    say("发送中…");
+    var res=await api("send",{method:"POST",body:JSON.stringify({action:"send",to_id:to,content:content})});
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){say(d.error||"发送失败",false);return;}
+    document.getElementById("content").value="";
+    say(d.message||"已发送");
+    loadInbox();
+  });
+
+  (async function boot(){
+    var auth=await waitAuth(4000);
+    if(!auth){show("gate");return;}
+    var tries=0;while(!token&&tries<6){await freshToken();if(!token)await new Promise(function(r){setTimeout(r,600);});tries++;}
+    if(!token){show("gate");return;}
+    show("panel");
+    await loadTargets();
+    await loadInbox();
+  })();
+})();
+</script>
+</body>
+</html>

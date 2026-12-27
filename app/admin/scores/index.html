@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<meta name="robots" content="noindex,nofollow">
+<title>本班成绩汇总 · CreativeLearner</title>
+<style>
+  :root{
+    --bg:#f4f7f9; --card:#fff; --ink:#1d2b34; --sub:#5b707c; --line:#e3ecef;
+    --brand:#1f7a8c; --brand-d:#155866; --good:#2e9e6b; --bad:#c0392b; --warn:#e8a33d;
+    --shadow:0 2px 12px rgba(20,60,70,.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
+  .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
+  .who{font-size:13px;color:var(--sub)}
+  .who b{color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .toolbar input[type=text]{max-width:220px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+  .toolbar select{max-width:190px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
+  .spacer{flex:1}
+  .btn{border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .btn-good{background:var(--good);color:#fff}
+  .msg{margin-top:10px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px;min-width:1020px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{color:var(--sub);font-size:12px;font-weight:700;background:#fafcfd}
+  td.num,th.num{text-align:right}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
+  .badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px}
+  .badge.ok{color:var(--good);background:#e7f4ee}
+  .badge.ban{color:var(--bad);background:#fbeae8}
+  .badge.warn{color:#8a5a00;background:#fdf3e0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
+  .stat{background:#f7fbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:20px;color:var(--brand-d);font-weight:900}
+  .stat span{font-size:12px;color:var(--sub)}
+  .tip{font-size:12px;color:var(--sub);line-height:1.8}
+  .hidden{display:none!important}
+  .modal-mask{position:fixed;inset:0;background:rgba(20,40,45,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+  .modal{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:82vh;overflow:auto;padding:22px}
+  .modal h3{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:10px}
+  .modal table{min-width:auto}
+  .modal .close{margin-top:14px}
+  h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>本班成绩汇总</h1>
+      <div class="who">按人聚合练习条数与平均分、作业/考试完成情况与最近登录 · 支持一键导出 Excel</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span class="who" id="whoAmI">加载中…</span>
+      <a href="../users/">← 回到用户管理</a>
+    </div>
+  </div>
+
+  <div id="gate" class="card hidden">
+    <h2>需要登录</h2>
+    <p class="tip">本页仅站主人及教师账户可用。请先到「账号登录」页登录。</p>
+    <p class="msg err" id="gateMsg"></p>
+    <p><a class="btn btn-primary" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去登录</a></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <div class="stats" id="statBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <select id="classFilter"><option value="">全部班级</option></select>
+        <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名">
+        <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
+        <span class="spacer"></span>
+        <button class="btn btn-primary" id="expAllBtn" type="button">一键导出 Excel（汇总）</button>
+        <button class="btn btn-good" id="expInfoBtn" type="button">导出学生信息名单</button>
+        <button class="btn btn-ghost" id="expHwBtn" type="button">导出作业/考试成绩明细</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>学号</th><th>账号</th><th>姓名</th><th>班级</th>
+              <th class="num">练习条数</th><th class="num">练习均分</th>
+              <th class="num">作业/考试</th><th class="num">作业均分</th><th class="num">迟交</th>
+              <th>最近提交</th><th>最近登录</th><th>状态</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="body"><tr><td colspan="13" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="msg" id="msg"></p>
+      <p class="tip">说明：练习均分为平台练习记录的平均得分；作业均分为已判分作业/考试的平均分。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script src="/assets/vendor/xlsx.full.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var gate=document.getElementById("gate"), panel=document.getElementById("panel"),
+      gateMsg=document.getElementById("gateMsg"), whoAmI=document.getElementById("whoAmI"),
+      body=document.getElementById("body"), msg=document.getElementById("msg"),
+      classFilter=document.getElementById("classFilter"), searchBox=document.getElementById("searchBox");
+  var token="", me=null, rows=[], allRows=[], hwRecs=[];
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
+  function fmt(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return iso;
+    function p(n){return (n<10?"0":"")+n;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
+  function roleLabel(r){ return r==="owner"?"站主人":(r==="teacher"?"教师账户":"学生"); }
+  function say(t,ok){ msg.className="msg "+(ok===false?"err":"ok"); msg.textContent=t||""; }
+
+  async function waitAuth(maxMs){
+    var waited=0;
+    while(!window.CLAuth && waited<(maxMs||4000)){ await new Promise(function(r){setTimeout(r,100);}); waited+=100; }
+    return window.CLAuth||null;
+  }
+  async function freshToken(){ try{ token=(await CLAuth.getAccessToken())||""; }catch(e){ token=""; } return token; }
+
+  function api(action, query){
+    var headers={"Content-Type":"application/json"};
+    if(token) headers["Authorization"]="Bearer "+token;
+    var url="/api/users-admin?action="+encodeURIComponent(action)+(query?("&"+query):"");
+    return fetch(url,{headers:headers});
+  }
+
+  function showGate(t){ panel.classList.add("hidden"); gate.classList.remove("hidden"); gateMsg.textContent=t||""; }
+
+  function renderStats(list){
+    var n=list.length;
+    var withPractice=list.filter(function(r){return r.record_count>0;}).length;
+    var codes=list.filter(function(r){return !r.student_code;}).length;
+    var avgAll=(function(){ var a=list.filter(function(r){return r.avg_score!=null;}).map(function(r){return Number(r.avg_score);});
+      return a.length?(Math.round(a.reduce(function(x,y){return x+y;},0)/a.length*10)/10):"—"; })();
+    document.getElementById("statBox").innerHTML =
+      '<div class="stat"><b>'+n+'</b><span>纳入统计的学生</span></div>'+
+      '<div class="stat"><b>'+withPractice+'</b><span>有过练习记录</span></div>'+
+      '<div class="stat"><b>'+avgAll+'</b><span>全体现有练习均分</span></div>'+
+      '<div class="stat"><b style="color:'+(codes?"#c0392b":"#2e9e6b")+'">'+codes+'</b><span>缺学号（待补填）</span></div>';
+  }
+
+  function render(){
+    var cls=classFilter.value, q=searchBox.value.trim().toLowerCase();
+    rows=allRows.filter(function(r){
+      if(cls && r.class_name!==cls) return false;
+      if(!q) return true;
+      return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
+    });
+    renderStats(rows);
+    if(!rows.length){ body.innerHTML='<tr><td colspan="13" class="empty">暂无学生数据。</td></tr>'; return; }
+    body.innerHTML="";
+    rows.forEach(function(r){
+      var tr=document.createElement("tr");
+      var st = r.banned ? '<span class="badge ban">停用</span>' : '<span class="badge ok">正常</span>';
+      var code = r.student_code ? esc(r.student_code) : '<span class="badge warn">待补填</span>';
+      tr.innerHTML =
+        "<td>"+code+"</td><td>"+esc(r.student_no)+"</td><td>"+esc(r.real_name||r.nickname||"—")+"</td><td>"+esc(r.class_name||"—")+"</td>"+
+        '<td class="num">'+r.record_count+'</td><td class="num">'+(r.avg_score==null?"—":r.avg_score)+'</td>'+
+        '<td class="num">'+r.hw_done+'</td><td class="num">'+(r.hw_avg==null?"—":r.hw_avg)+'</td><td class="num">'+r.hw_late+'</td>'+
+        "<td>"+(r.last_submit?fmt(r.last_submit):"—")+"</td><td>"+fmt(r.last_login_at)+"</td><td>"+st+"</td>";
+      var td=document.createElement("td");
+      var b=document.createElement("button"); b.className="btn btn-ghost"; b.type="button"; b.textContent="明细";
+      b.addEventListener("click",function(){ openDetail(r); });
+      td.appendChild(b); tr.appendChild(td); body.appendChild(tr);
+    });
+  }
+
+  async function openDetail(r){
+    await freshToken();
+    var res=await api("student-detail","id="+encodeURIComponent(r.id));
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ alert(d.error||"读取失败"); return; }
+    var mask=document.createElement("div"); mask.className="modal-mask";
+    var recs=(d.records||[]).slice(0,200);
+    var subs=(d.submissions||[]);
+    var html='<div class="modal"><h3>'+esc(r.real_name||r.nickname||r.student_no)+' · 学习明细</h3>'+
+      '<p class="tip">学号 '+(r.student_code?esc(r.student_code):"未填")+' · 账号 '+esc(r.student_no)+' · 班级 '+esc(r.class_name||"—")+'</p>';
+    html+='<h2 style="font-size:14px;margin:14px 0 6px">作业/考试（'+subs.length+'）</h2>';
+    if(subs.length){
+      html+='<table><thead><tr><th>作业/考试</th><th>分数</th><th>迟交</th><th>提交时间</th></tr></thead><tbody>';
+      subs.forEach(function(s){
+        var h=(d.homework||{})[s.homework_id]||{};
+        html+='<tr><td>'+esc(h.title||s.homework_id)+'</td><td>'+(s.score==null?"未判":esc(s.score))+'</td><td>'+(s.late?"是":"否")+'</td><td>'+fmt(s.submitted_at)+'</td></tr>';
+      });
+      html+='</tbody></table>';
+    } else html+='<p class="tip">暂无作业提交记录。</p>';
+    html+='<h2 style="font-size:14px;margin:14px 0 6px">练习记录（'+recs.length+'）</h2>';
+    if(recs.length){
+      html+='<table><thead><tr><th>时间</th><th>练习</th><th>得分</th><th>用时</th></tr></thead><tbody>';
+      recs.forEach(function(x){
+        var t=(x.payload&&(x.payload.title||x.payload.name))||x.tool||"—";
+        html+='<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(t)+'</td><td>'+(x.score==null?"—":esc(x.score))+'</td><td>'+(x.duration_sec?(Math.round(x.duration_sec/60)+" 分钟"):"—")+'</td></tr>';
+      });
+      html+='</tbody></table>';
+    } else html+='<p class="tip">暂无练习记录。</p>';
+    html+='<button class="btn btn-ghost close" type="button">关闭</button></div>';
+    mask.innerHTML=html;
+    mask.addEventListener("click",function(e){ if(e.target===mask||e.target.classList.contains("close")) document.body.removeChild(mask); });
+    document.body.appendChild(mask);
+  }
+
+  async function loadHwRecs(){
+    await freshToken();
+    var res=await api("hw-records");
+    if(!res.ok){ hwRecs=[]; return; }
+    var d=await res.json().catch(function(){return{};});
+    hwRecs=d.records||[];
+  }
+
+  async function load(){
+    say("加载中…");
+    await freshToken();
+    var res=await api("scores");
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ say(d.error||"加载失败",false); return; }
+    allRows=d.students||[];
+    classFilter.innerHTML='<option value="">全部班级</option>';
+    var cs={}; allRows.forEach(function(r){ if(r.class_name) cs[r.class_name]=1; });
+    Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
+    if(me && me.scope && me.scope.length===1){ classFilter.value=me.scope[0]; }
+    render();
+    say("已加载 "+allRows.length+" 名学生"+(d.missing_code?("，其中 "+d.missing_code+" 人缺学号需补填"):""));
+  }
+
+  function download(wb,name){
+    XLSX.writeFile(wb,name);
+  }
+
+  async function exportAll(){
+    say("正在生成 Excel…");
+    await loadHwRecs();
+    var wb=XLSX.utils.book_new();
+    var info=allRows.map(function(r){
+      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||"", "昵称":r.nickname||"",
+        "班级":r.class_name||"", "状态":r.banned?"停用":"正常" };
+    });
+    var sum=allRows.map(function(r){
+      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"", "班级":r.class_name||"",
+        "练习条数":r.record_count, "练习均分":r.avg_score==null?"":r.avg_score,
+        "作业/考试次数":r.hw_done, "作业均分":r.hw_avg==null?"":r.hw_avg, "迟交次数":r.hw_late,
+        "最近提交":r.last_submit?fmt(r.last_submit):"", "最近登录":fmt(r.last_login_at) };
+    });
+    var hw=hwRecs.map(function(x){
+      var h=x.homework||{};
+      return { "学号":(function(){var f=allRows.filter(function(r){return r.id===x.student_id;})[0];return f?(f.student_code||""):"";})(),
+        "账号":x.student_no||"", "姓名":x.student_name||"", "类型":h.kind==="exam"?"考试":"作业",
+        "标题":h.title||"", "得分":x.score==null?"":x.score, "自动分":x.auto_score==null?"":x.auto_score,
+        "教师分":x.manual_score==null?"":x.manual_score, "迟交":x.late?"是":"否", "已判分":x.graded?"是":"否",
+        "提交时间":fmt(x.submitted_at) };
+    });
+    var detail=[];
+    if(allRows.length && allRows.length<=60){
+      for(var i=0;i<allRows.length;i++){
+        var r=allRows[i];
+        await freshToken();
+        var res=await api("student-detail","id="+encodeURIComponent(r.id));
+        if(!res.ok) continue;
+        var d=await res.json().catch(function(){return{};});
+        (d.records||[]).forEach(function(x){
+          detail.push({ "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
+            "班级":r.class_name||"", "时间":fmt(x.created_at),
+            "练习":((x.payload&&(x.payload.title||x.payload.name))||x.tool||""),
+            "得分":x.score==null?"":x.score, "用时(分)":x.duration_sec?Math.round(x.duration_sec/60):"" });
+        });
+      }
+    }
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(info.length?info:[{"学号":"","账号":""}]),"学生信息");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sum.length?sum:[{"学号":""}]),"练习汇总");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(hw.length?hw:[{"学号":""}]),"作业成绩明细");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(detail.length?detail:[{"学号":""}]),"练习明细");
+    var stamp=new Date().toISOString().slice(0,10);
+    download(wb,"CreativeLearner成绩汇总-"+stamp+".xlsx");
+    say("已导出 Excel（学生 "+info.length+" 人，作业记录 "+hw.length+" 条，练习明细 "+detail.length+" 条）"+
+      (allRows.length>60?"；练习明细仅导出前 60 人，可先按班级筛选再导出":""));
+  }
+
+  async function exportInfo(){
+    await loadHwRecs();
+    var wb=XLSX.utils.book_new();
+    var data=allRows.map(function(r){
+      return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||"", "昵称":r.nickname||"",
+        "班级":r.class_name||"", "状态":r.banned?"停用":"正常", "练习条数":r.record_count,
+        "练习均分":r.avg_score==null?"":r.avg_score, "作业/考试次数":r.hw_done, "最近登录":fmt(r.last_login_at) };
+    });
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.length?data:[{"学号":""}]),"学生名单");
+    download(wb,"CreativeLearner学生名单-"+new Date().toISOString().slice(0,10)+".xlsx");
+    say("已导出学生信息名单 "+data.length+" 人");
+  }
+
+  async function exportHw(){
+    await loadHwRecs();
+    var wb=XLSX.utils.book_new();
+    var data=hwRecs.map(function(x){
+      var h=x.homework||{};
+      var f=allRows.filter(function(r){return r.id===x.student_id;})[0]||{};
+      return { "学号":f.student_code||"", "账号":x.student_no||"", "姓名":x.student_name||"", "班级":f.class_name||"",
+        "类型":h.kind==="exam"?"考试":"作业", "标题":h.title||"", "得分":x.score==null?"":x.score,
+        "迟交":x.late?"是":"否", "已判分":x.graded?"是":"否", "提交时间":fmt(x.submitted_at) };
+    });
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.length?data:[{"学号":""}]),"作业成绩");
+    download(wb,"CreativeLearner作业成绩-"+new Date().toISOString().slice(0,10)+".xlsx");
+    say("已导出作业/考试记录 "+data.length+" 条");
+  }
+
+  classFilter.addEventListener("change",render);
+  searchBox.addEventListener("input",render);
+  document.getElementById("reloadBtn").addEventListener("click",load);
+  document.getElementById("expAllBtn").addEventListener("click",exportAll);
+  document.getElementById("expInfoBtn").addEventListener("click",exportInfo);
+  document.getElementById("expHwBtn").addEventListener("click",exportHw);
+
+  (async function boot(){
+    var auth=await waitAuth(4000);
+    if(!auth){ showGate("登录组件未加载，请刷新重试"); return; }
+    var tries=0;
+    while(!token && tries<6){ await freshToken(); if(!token) await new Promise(function(r){setTimeout(r,600);}); tries++; }
+    if(!token){ showGate("尚未登录"); return; }
+    var res=await api("me");
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ showGate(d.error||"登录已失效，请重新登录"); return; }
+    if(!d.actor){ showGate("当前是学生账号，无权限访问"); return; }
+    me=d.actor;
+    whoAmI.innerHTML="当前：<b>"+esc(me.account||me.name)+"</b>（"+esc(me.role_label||roleLabel(me.role))+"）";
+    panel.classList.remove("hidden");
+    await load();
+  })();
+})();
+</script>
+</body>
+</html>

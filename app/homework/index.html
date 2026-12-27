@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<title>我的作业与考试 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;
+    --good:#2e9e6b;--bad:#c0392b;--warn:#e8a33d;--shadow:0 2px 12px rgba(20,60,70,.10);--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 70px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .top a{color:var(--brand);text-decoration:none;font-size:13px;font-weight:700}
+  .top h1{font-size:19px;font-weight:900;color:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:8px}
+  .hw{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+  .hw:last-child{border-bottom:none}
+  .hw .t{font-weight:800;font-size:14.5px}
+  .hw .m{font-size:12.5px;color:var(--sub);margin-top:3px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px}
+  .badge.ok{color:var(--good);background:#e7f4ee} .badge.warn{color:#8a5a00;background:#fdf3e0}
+  .badge.ban{color:var(--bad);background:#fbeae8}
+  .btn{border:none;border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff} .btn-ghost{background:#eef3f5;color:var(--ink)} .btn-good{background:var(--good);color:#fff}
+  .tip{font-size:12.5px;color:var(--sub)}
+  .hidden{display:none!important}
+  .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;background:#fbfdfe}
+  .q .stem{font-weight:700;margin-bottom:8px}
+  .q label.opt{display:block;font-size:14px;padding:5px 0;cursor:pointer;font-weight:400}
+  .q input[type=radio],.q input[type=checkbox]{width:auto;margin-right:7px}
+  .q input[type=text]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+  .q textarea{width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit}
+  .passage{background:#f3f7f8;border-left:3px solid var(--brand);border-radius:10px;padding:10px 12px;font-size:13.5px;white-space:pre-wrap;margin-bottom:10px;max-height:320px;overflow:auto}
+  .sticky{position:sticky;bottom:0;background:rgba(244,247,249,.95);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .score{font-size:26px;font-weight:900;color:var(--brand-d)}
+  .msg{margin-top:10px;font-size:13px} .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+  .timer{font-weight:800;color:var(--brand-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>我的作业与考试</h1>
+    <div style="display:flex;gap:12px"><a href="../class-board/">班级空间</a><a href="../">← 返回平台</a></div>
+  </div>
+
+  <div id="gate" class="card hidden"><p class="tip">请先登录学生账号。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
+
+  <div id="listCard" class="card hidden">
+    <h2>待完成 / 已发布</h2>
+    <div id="listBox"><p class="tip">加载中…</p></div>
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <div id="paperCard" class="card hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 id="pTitle">作业</h2>
+      <div class="tip">剩余时间：<span class="timer" id="pTimer">—</span></div>
+    </div>
+    <p class="tip" id="pMeta"></p>
+    <p class="tip" id="pInstr" style="margin:8px 0 14px"></p>
+    <div id="pBody"></div>
+    <div class="sticky">
+      <button class="btn btn-good" id="submitBtn" type="button">提交</button>
+      <button class="btn btn-ghost" id="backBtn" type="button">返回答题列表</button>
+      <span class="msg" id="pMsg"></span>
+    </div>
+  </div>
+
+  <div id="resultCard" class="card hidden">
+    <h2>提交结果</h2>
+    <p class="score" id="rScore">—</p>
+    <p class="tip" id="rMeta"></p>
+    <div id="rDetail" style="margin-top:12px"></div>
+    <button class="btn btn-ghost" id="rBack" type="button" style="margin-top:14px">返回列表</button>
+  </div>
+</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script>
+(function(){
+  "use strict";
+  var token="",meId="",cur=null,startTs=0,timerId=null;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+  function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
+    function p(n){return(n<10?"0":"")+n;}return (d.getMonth()+1)+"月"+p(d.getDate())+"日 "+p(d.getHours())+":"+p(d.getMinutes());}
+  async function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){await new Promise(function(r){setTimeout(r,100);});w+=100;}return window.CLAuth||null;}
+  async function freshToken(){try{token=(await CLAuth.getAccessToken())||"";}catch(e){token="";}return token;}
+  function api(action,query,opt){opt=opt||{};var h={"Content-Type":"application/json"};if(token)h["Authorization"]="Bearer "+token;
+    return fetch("/api/homework?action="+encodeURIComponent(action)+(query?("&"+query):""),Object.assign({},opt,{headers:h}));}
+  function show(id){["gate","listCard","paperCard","resultCard"].forEach(function(k){document.getElementById(k).classList.toggle("hidden",k!==id);});}
+
+  async function loadList(){
+    await freshToken();
+    var res=await api("list");
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ document.getElementById("listBox").innerHTML='<p class="msg err">'+(d.error||"加载失败")+'</p>'; return; }
+    if(d.role!=="student"){ document.getElementById("listBox").innerHTML='<p class="tip">当前是教师/管理员账号。请到 <a href="../admin/homework/">作业与考试管理</a>。</p>'; return; }
+    if(!d.my_class){ document.getElementById("listBox").innerHTML='<p class="tip">你的账号还没有加入班级。请联系老师把账号加入班级后再看作业。</p>'; return; }
+    var items=d.items||[],subs=d.submissions||{};
+    if(!items.length){ document.getElementById("listBox").innerHTML='<p class="tip">'+esc(d.my_class)+' 暂时没有发布的作业或考试。</p>'; return; }
+    var box=document.getElementById("listBox");box.innerHTML="";
+    items.forEach(function(x){
+      var sub=subs[x.id];
+      var div=document.createElement("div");div.className="hw";
+      var st=sub?('<span class="badge ok">已提交'+(sub.score==null?"（待批）":"　"+sub.score+" 分")+'</span>'):'<span class="badge warn">未提交</span>';
+      var overdue=x.due_at&&Date.now()>new Date(x.due_at).getTime();
+      div.innerHTML='<div style="flex:1;min-width:220px"><div class="t">'+esc(x.title)+' '+st+'</div>'+
+        '<div class="m">'+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 / '+x.total_score+' 分 · 截止 '+fmt(x.due_at)+
+        (overdue?(x.allow_late?"（可补交）":"（已过截止）"):"")+'</div>'+
+        (x.instructions?('<div class="m">'+esc(x.instructions)+'</div>'):"")+'</div>';
+      var b=document.createElement("button");
+      b.className="btn "+(sub?"btn-ghost":"btn-primary");b.type="button";
+      b.textContent=sub?"查看已提交":"开始作答";
+      b.addEventListener("click",function(){ openPaper(x,sub); });
+      div.appendChild(b);box.appendChild(div);
+    });
+  }
+
+  async function openPaper(x,sub){
+    await freshToken();
+    var res=await api("get","id="+encodeURIComponent(x.id));
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){alert(d.error||"读取失败");return;}
+    cur=d.homework;
+    show("paperCard");
+    document.getElementById("pTitle").textContent=cur.title;
+    document.getElementById("pMeta").textContent=(cur.kind==="exam"?"在线考试":"作业")+" · "+cur.question_count+" 题 / "+cur.total_score+" 分 · 开始 "+fmt(cur.open_at)+" · 截止 "+fmt(cur.due_at)+(cur.allow_late?"（允许补交）":"");
+    document.getElementById("pInstr").textContent=cur.instructions||"";
+    var qs=(cur.paper_json&&cur.paper_json.questions)||[];
+    var body=document.getElementById("pBody");body.innerHTML="";
+    var lastPassage="";
+    qs.forEach(function(q){
+      if(q.passage&&q.passage!==lastPassage){
+        var pv=document.createElement("div");pv.className="passage";pv.textContent=q.passage;body.appendChild(pv);lastPassage=q.passage;
+      }
+      var div=document.createElement("div");div.className="q";
+      var html='<div class="stem">'+q.no+'. '+esc(q.stem)+'（'+q.score+' 分）</div>';
+      if(q.type==="single"||q.type==="multiple"){
+        (q.options||[]).forEach(function(o,i){
+          html+='<label class="opt"><input type="'+(q.type==="multiple"?"checkbox":"radio")+'" name="q'+q.no+'" value="'+("ABCDEFGH"[i])+'">'+esc(o)+'</label>';
+        });
+      } else if(q.type==="judge"){
+        html+='<label class="opt"><input type="radio" name="q'+q.no+'" value="T"> 正确 T</label>'+
+              '<label class="opt"><input type="radio" name="q'+q.no+'" value="F"> 错误 F</label>';
+      } else if(q.type==="fill"){
+        html+='<input type="text" name="q'+q.no+'" placeholder="填写答案">';
+      } else {
+        html+='<textarea name="q'+q.no+'" placeholder="请作答（由教师批改）"></textarea>';
+      }
+      div.innerHTML=html;body.appendChild(div);
+    });
+    // 已提交：回显并锁定
+    var locked=!!sub;
+    if(locked){
+      var ans=(sub.answers&&sub.answers.raw)||{};
+      body.querySelectorAll("[name]").forEach(function(el){
+        var v=String(ans[el.name.replace("q","")]||"");
+        if(el.type==="radio"||el.type==="checkbox"){ el.checked = v.indexOf(el.value)>=0; }
+        else el.value=v;
+        el.disabled=true;
+      });
+      document.getElementById("submitBtn").classList.add("hidden");
+      document.getElementById("pMsg").className="msg ok";
+      document.getElementById("pMsg").textContent="已于 "+fmt(sub.submitted_at)+" 提交"+(sub.score==null?"，等待老师批改":"，得分 "+sub.score);
+      document.getElementById("pTimer").textContent="已提交";
+    } else {
+      document.getElementById("submitBtn").classList.remove("hidden");
+      document.getElementById("pMsg").textContent="";
+      startTs=Date.now();
+      if(timerId)clearInterval(timerId);
+      timerId=setInterval(function(){
+        var left=cur.due_at?new Date(cur.due_at).getTime()-Date.now():null;
+        var el=document.getElementById("pTimer");
+        if(left==null){el.textContent="不限时";return;}
+        if(left<=0){el.textContent="已到截止时间";return;}
+        var m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+        el.textContent=(m>59?(Math.floor(m/60)+" 小时 "):"")+(m%60)+" 分 "+s+" 秒";
+      },1000);
+    }
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  async function submit(){
+    var qs=(cur.paper_json&&cur.paper_json.questions)||[];
+    var answers={},blank=0;
+    qs.forEach(function(q){
+      var els=Array.prototype.slice.call(document.querySelectorAll('[name="q'+q.no+'"]'));
+      if(q.type==="multiple"){
+        var vals=els.filter(function(e){return e.checked;}).map(function(e){return e.value;}).join("");
+        answers[q.no]=vals; if(!vals)blank++;
+      } else {
+        var el=els[0]; var v=el?String(el.value||"").trim():"";
+        answers[q.no]=v; if(!v)blank++;
+      }
+    });
+    if(blank>0 && !confirm("还有 "+blank+" 题未作答，确认提交？")) return;
+    await freshToken();
+    document.getElementById("pMsg").className="msg";document.getElementById("pMsg").textContent="正在提交…";
+    var res=await api("submit",null,{method:"POST",body:JSON.stringify({action:"submit",homework_id:cur.id,answers:answers,duration_sec:Math.round((Date.now()-startTs)/1000)})});
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ document.getElementById("pMsg").className="msg err"; document.getElementById("pMsg").textContent=d.error||"提交失败"; return; }
+    if(timerId)clearInterval(timerId);
+    show("resultCard");
+    document.getElementById("rScore").textContent=(d.graded?(d.auto_score+" / "+d.objective_total):"(客观题 "+d.auto_score+" / "+d.objective_total+")")+(d.late?"　迟交":"");
+    document.getElementById("rMeta").textContent=d.message+(d.has_subjective?"（含主观题，需教师批改后出总分）":"");
+    var box=document.getElementById("rDetail");box.innerHTML="";
+    (d.detail||[]).forEach(function(x){
+      var div=document.createElement("div");div.className="q";
+      div.innerHTML='<div class="stem">第 '+x.no+' 题 '+(x.ok===true?'<span class="badge ok">正确</span>':(x.ok===false?'<span class="badge ban">错误</span>':'<span class="badge warn">待批</span>'))+'</div>'+
+        '<div class="tip">你的答案：'+esc(x.given||"（空）")+(x.correct?('　参考答案：'+esc(x.correct)):"")+'</div>';
+      box.appendChild(div);
+    });
+  }
+
+  document.getElementById("submitBtn").addEventListener("click",submit);
+  document.getElementById("backBtn").addEventListener("click",function(){show("listCard");loadList();});
+  document.getElementById("rBack").addEventListener("click",function(){show("listCard");loadList();});
+
+  (async function boot(){
+    var auth=await waitAuth(4000);
+    if(!auth){show("gate");return;}
+    var tries=0;while(!token&&tries<6){await freshToken();if(!token)await new Promise(function(r){setTimeout(r,600);});tries++;}
+    if(!token){show("gate");return;}
+    show("listCard");
+    await loadList();
+  })();
+})();
+</script>
+</body>
+</html>

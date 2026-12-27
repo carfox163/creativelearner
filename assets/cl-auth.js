@@ -121,6 +121,7 @@
           real_name: f.real_name,
           nickname: f.nickname,
           class_name: f.class_name,
+          student_code: f.student_code,
           phone: f.phone,
           email: f.email,
           qq: f.qq,
