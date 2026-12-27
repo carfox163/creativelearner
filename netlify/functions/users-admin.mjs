@@ -169,11 +169,12 @@ async function fetchRecordMap() {
 
 async function countOwners() {
   const up = await fetch(
-    SUPABASE_URL + "/rest/v1/profiles?role=eq.owner&select=id&limit=1",
+    SUPABASE_URL + "/rest/v1/profiles?role=eq.owner&select=id",
     { headers: sbHeaders() }
   );
   if (!up.ok) return -1;
   const rows = await up.json().catch(function () { return []; });
+  // 注意：不能加 limit=1，否则永远数出 1 个站主人，导致「保留一个站主人」误判
   return Array.isArray(rows) ? rows.length : 0;
 }
 
