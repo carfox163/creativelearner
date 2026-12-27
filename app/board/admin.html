@@ -54,15 +54,13 @@
     <h1>🛠 留言管理后台</h1>
   </div>
 
-  <!-- 口令门 -->
+  <!-- 账号门（统一账号体系：短效令牌鉴权） -->
   <section class="card" id="gate">
-    <div class="meta">本页面仅管理员可访问；口令与学生登录、金考帮相互独立。</div>
-    <label for="adminPass">管理员口令</label>
-    <input type="password" id="adminPass" placeholder="请输入管理员口令" autocomplete="off" spellcheck="false">
+    <div class="meta">本页面仅<strong>站主人（一级管理员）</strong>账号可进入，鉴权使用账号登录后的短效令牌，不再使用独立口令。</div>
     <div class="msg" id="gateMsg"></div>
     <div class="actions">
-      <button class="btn btn-ghost" type="button" id="logoutBtn">退出</button>
-      <button class="btn btn-primary" type="button" id="loginBtn">进入后台</button>
+      <a class="btn btn-ghost" href="/app/00-账号登录/?next=%2Fapp%2Fboard%2Fadmin.html">去账号登录页登录</a>
+      <button class="btn btn-primary" type="button" id="loginBtn">已登录，重试</button>
     </div>
   </section>
 
@@ -73,23 +71,33 @@
   </section>
 </div>
 
+<script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
-  var GATE_KEY="cl_admin_pass_v1";
   var gate=document.getElementById("gate");
   var panel=document.getElementById("panel");
-  var adminPass=document.getElementById("adminPass");
   var gateMsg=document.getElementById("gateMsg");
   var loginBtn=document.getElementById("loginBtn");
-  var logoutBtn=document.getElementById("logoutBtn");
   var postList=document.getElementById("postList");
   var countMeta=document.getElementById("countMeta");
 
   var STATUS_LABEL={pending:"待审核",approved:"已公开",rejected:"已驳回"};
+  var TOKEN="";
 
-  function getPass(){try{return sessionStorage.getItem(GATE_KEY)||"";}catch(e){return"";}}
-  function setPass(p){try{sessionStorage.setItem(GATE_KEY,p);}catch(e){}}
-  function clearPass(){try{sessionStorage.removeItem(GATE_KEY);}catch(e){}}
+  // 旧版本的明文口令键，读到即清除
+  try{sessionStorage.removeItem("cl_admin_pass_v1");}catch(e){}
+
+  async function freshToken(){
+    try{ TOKEN=(window.CLAuth&&await window.CLAuth.getAccessToken())||""; }catch(e){ TOKEN=""; }
+    return TOKEN;
+  }
+  async function waitAuth(maxMs){
+    var waited=0;
+    while(!window.CLAuth && waited<(maxMs||4000)){
+      await new Promise(function(r){setTimeout(r,100);}); waited+=100;
+    }
+    return window.CLAuth||null;
+  }
 
   function fmtTime(iso){
     if(!iso) return "";
@@ -102,7 +110,7 @@
 
   function api(path, options){
     var headers=Object.assign({"Content-Type":"application/json"}, (options&&options.headers)||{});
-    headers["x-admin-pass"]=getPass();
+    if(TOKEN) headers["Authorization"]="Bearer "+TOKEN;
     return fetch(path, Object.assign({}, options, {headers:headers}));
   }
 
@@ -155,7 +163,7 @@
   async function load(){
     try{
       var res=await api("/api/board-admin",{method:"GET"});
-      if(res.status===401){ showGate("口令不正确或已失效，请重新输入。"); return; }
+      if(res.status===401){ showGate("登录已过期，请重新登录站主人账号后再回到本页。"); return; }
       var data=await res.json();
       if(!res.ok) throw new Error(data.error||"加载失败");
       showPanel();
@@ -169,7 +177,7 @@
   async function act(id, action){
     try{
       var res=await api("/api/board-admin",{method:"POST",body:JSON.stringify({id:id,action:action})});
-      if(res.status===401){ showGate("口令不正确或已失效，请重新输入。"); return; }
+      if(res.status===401){ showGate("登录已过期，请重新登录站主人账号后再回到本页。"); return; }
       var data=await res.json();
       if(!res.ok) throw new Error(data.error||"操作失败");
       load();
@@ -183,8 +191,6 @@
     gate.classList.remove("hidden");
     gateMsg.className="msg"+(msg?" err":"");
     gateMsg.textContent=msg||"";
-    if(!msg) adminPass.value="";
-    setTimeout(function(){adminPass.focus();},50);
   }
   function showPanel(){
     gate.classList.add("hidden");
@@ -192,29 +198,32 @@
   }
 
   loginBtn.addEventListener("click",async function(){
-    var p=adminPass.value.trim();
-    if(!p){gateMsg.className="msg err";gateMsg.textContent="请输入管理员口令。";return;}
-    setPass(p);
+    gateMsg.className="msg";gateMsg.textContent="";
     loginBtn.disabled=true;
     try{
-      var res=await api("/api/board-admin",{method:"GET"});
-      if(res.status===401){clearPass();gateMsg.className="msg err";gateMsg.textContent="口令不正确，请重试。";return;}
-      var data=await res.json();
-      if(!res.ok) throw new Error(data.error||"登录失败");
+      await freshToken();
+      if(!TOKEN){gateMsg.className="msg err";gateMsg.textContent="尚未登录，请先到账号登录页用站主人账号登录。";return;}
+      var res=await api("/api/board-admin?action=me",{method:"GET"});
+      var data=await res.json().catch(function(){return{};});
+      if(!res.ok){gateMsg.className="msg err";gateMsg.textContent=data.error||"无权进入";return;}
       showPanel();
-      render(data.messages||[]);
+      load();
     }catch(err){
-      gateMsg.className="msg err";gateMsg.textContent="登录失败："+err.message;
+      gateMsg.className="msg err";gateMsg.textContent="校验失败："+err.message;
     }finally{
       loginBtn.disabled=false;
     }
   });
 
-  logoutBtn.addEventListener("click",function(){clearPass();showGate();});
-  adminPass.addEventListener("keydown",function(e){if(e.key==="Enter"){loginBtn.click();}});
-
-  // 已在会话中则直接进入
-  if(getPass()){ load(); } else { showGate(); }
+  // 启动：已登录则直接探测，否则显示账号门
+  (async function(){
+    var auth=await waitAuth(4000);
+    if(!auth){ showGate("登录组件未加载，请刷新页面重试。"); return; }
+    var tries=0;
+    while(!TOKEN && tries<6){ await freshToken(); if(!TOKEN) await new Promise(function(r){setTimeout(r,600);}); tries++; }
+    if(!TOKEN){ showGate(""); return; }
+    loginBtn.click();
+  })();
 })();
 </script>
 </body>

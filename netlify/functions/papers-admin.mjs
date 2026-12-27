@@ -1,6 +1,8 @@
 // 科研成果论文板块 · 管理员端（serverless function）
 // 浏览器 → 本站 /api/papers-admin → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
-// 鉴权：请求头 x-admin-pass 与环境变量 ADMIN_PASS 比对，不通过一律 401。
+// 鉴权：统一账号体系（2026-12-27 起）—— 请求头 Authorization: Bearer <access_token>，
+//       由 /auth/v1/user 校验后读 profiles.role，仅 owner（站主人/一级管理员）可进入；
+//       不再使用 x-admin-pass 明文口令门。
 //   GET    : 列出全部论文（含待上架 / 已下架）+ 全部评论（含待审 / 已公开 / 已驳回）
 //   POST   : body { action, ... }
 //              条目：paper-create / paper-update / paper-delete
@@ -35,10 +37,36 @@ function supabaseHeaders(extra) {
   };
 }
 
-function authorized(req) {
-  if (!ADMIN_PASS) return false;
-  const pass = String(req.headers.get("x-admin-pass") || "").trim();
-  return pass === ADMIN_PASS;
+// 解析操作者：Bearer 令牌 → profiles → 仅 owner 放行
+async function resolveActor(req) {
+  const raw = String(req.headers.get("authorization") || "");
+  const m = raw.match(/^Bearer\s+(.+)$/i);
+  if (!m) return { ok: false, status: 401, error: "请先登录站主人账号", needLogin: true };
+  const token = m[1].trim();
+
+  let user = null;
+  try {
+    const up = await fetch(SUPABASE_URL + "/auth/v1/user", {
+      headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token }
+    });
+    if (!up.ok) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
+    user = await up.json();
+  } catch (e) {
+    return { ok: false, status: 502, error: "鉴权服务暂不可用：" + e.message };
+  }
+  if (!user || !user.id) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
+
+  const pu = await fetch(
+    SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
+      "&select=student_no,real_name,nickname,role,banned&limit=1",
+    { headers: supabaseHeaders() }
+  );
+  const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+  const p = Array.isArray(rows) ? rows[0] : null;
+  if (!p) return { ok: false, status: 403, error: "账号档案不存在" };
+  if (p.banned) return { ok: false, status: 403, error: "该账号已被停用" };
+  if (p.role !== "owner") return { ok: false, status: 403, error: "论文审核后台仅限站主人（一级管理员）使用" };
+  return { ok: true, actor: { account: p.student_no || "", name: p.nickname || p.real_name || p.student_no || "站主人" } };
 }
 
 function clean(s, max) {
@@ -49,8 +77,20 @@ export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
   }
-  if (!authorized(req)) {
-    return json(401, { error: "管理员口令不正确或未登录" });
+  let resolved;
+  try {
+    resolved = await resolveActor(req);
+  } catch (e) {
+    return json(502, { error: "鉴权服务暂不可用：" + e.message });
+  }
+  if (!resolved.ok) {
+    return json(resolved.status, { error: resolved.error, needLogin: !!resolved.needLogin });
+  }
+  const actor = resolved.actor;
+
+  // ---------- 身份 ----------
+  if (req.method === "GET" && new URL(req.url, "http://localhost").searchParams.get("action") === "me") {
+    return json(200, { actor: actor });
   }
 
   // ---------- 列出全部论文 + 全部评论 ----------

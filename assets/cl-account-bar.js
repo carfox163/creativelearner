@@ -1,0 +1,187 @@
+/* =============================================================
+ * CreativeLearner · 全站右上角账号条（cl-account-bar.js）
+ * 依赖：/assets/cl-auth.js（CLAuth）
+ *
+ * 行为（对照常见高校/论文平台账号体系）：
+ *   · 未登录 → 显示「游客」标识 + 「登录」「注册」两个入口，并带上 next 回跳地址
+ *   · 已登录 → 显示头像首字 + 姓名 + 角色徽标，点开为下拉菜单
+ *       - 我的账号
+ *       - 用户管理后台（站主人 / 二级老师）
+ *       - 论文审核（仅站主人）
+ *       - 退出登录
+ *   · 挂载点优先级：#cl-account-slot → header.hero 的 .brand-row → 页面 .top 行末
+ *   · 找不到挂载点则不渲染，绝不改动页面原有布局
+ * ============================================================= */
+(function () {
+  "use strict";
+  if (window.CLAccountBar) return;
+
+  var CSS = [
+    "#cl-account-slot{margin-left:auto;display:flex;align-items:center;justify-content:flex-end}",
+    ".clab{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;line-height:1;position:relative;margin-left:auto}",
+    ".clab-guest-label{font-size:12px;font-weight:600;opacity:.85;padding:4px 9px;border-radius:999px;border:1px dashed currentColor;white-space:nowrap}",
+    ".clab-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}",
+    ".clab-dark .clab-btn{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.10)}",
+    ".clab-dark .clab-btn:hover{background:rgba(255,255,255,.22)}",
+    ".clab-dark .clab-btn.clab-primary{background:#fff;color:#155866;border-color:#fff}",
+    ".clab-light .clab-btn{border-color:#d4e2e7;color:#155866;background:#fff}",
+    ".clab-light .clab-btn:hover{background:#eef3f5}",
+    ".clab-light .clab-btn.clab-primary{background:#1f7a8c;color:#fff;border-color:#1f7a8c}",
+    ".clab-user{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;border:1px solid transparent;background:none;font:inherit}",
+    ".clab-dark .clab-user{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.12)}",
+    ".clab-light .clab-user{border-color:#d4e2e7;color:#1d2b34;background:#fff}",
+    ".clab-avatar{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;background:#1f7a8c;flex:none}",
+    ".clab-name{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".clab-role{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:#e6f1f3;color:#155866}",
+    ".clab-dark .clab-role{background:rgba(255,255,255,.22);color:#fff}",
+    ".clab-caret{font-size:9px;opacity:.8}",
+    ".clab-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:196px;background:#fff;border:1px solid #e3ecef;border-radius:14px;box-shadow:0 10px 26px rgba(20,60,70,.18);padding:6px;z-index:9999;display:none}",
+    ".clab-menu.open{display:block}",
+    ".clab-menu .clab-mi{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:700;color:#1d2b34;text-decoration:none;cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:inherit}",
+    ".clab-menu .clab-mi:hover{background:#eef3f5}",
+    ".clab-menu .clab-mi.clab-danger{color:#c0392b}",
+    ".clab-menu .clab-sep{height:1px;background:#eef3f5;margin:5px 4px}",
+    ".clab-menu .clab-meta{padding:8px 12px 4px;font-size:11.5px;color:#5b707c;font-weight:600}",
+    "@media(max-width:600px){.clab-name{max-width:72px}.clab-role{display:none}.clab-guest-label{display:none}}"
+  ].join("");
+
+  function injectCss() {
+    if (document.getElementById("clab-css")) return;
+    var st = document.createElement("style");
+    st.id = "clab-css";
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function nextParam() {
+    var here = location.pathname + location.search;
+    if (/\/app\/00-/.test(here)) return "";
+    return "?next=" + encodeURIComponent(here);
+  }
+
+  function loginHref(tab) {
+    var n = nextParam();
+    if (!n) return "/app/00-账号登录/?tab=" + tab;
+    return "/app/00-账号登录/" + n + "&tab=" + tab;
+  }
+
+  function findHost() {
+    var slot = document.getElementById("cl-account-slot");
+    if (slot) return { el: slot, dark: !!slot.closest("header.hero,.hero,.dark") };
+    var brand = document.querySelector("header.hero .brand-row");
+    if (brand) return { el: brand, dark: true };
+    var top = document.querySelector(".top");
+    if (top) return { el: top, dark: false };
+    return null;
+  }
+
+  var current = { profile: null, session: null };
+  var menus = [];
+
+  function buildGuest(host, dark) {
+    var box = document.createElement("div");
+    box.className = "clab " + (dark ? "clab-dark" : "clab-light");
+    box.innerHTML =
+      '<span class="clab-guest-label">游客浏览</span>' +
+      '<a class="clab-btn" href="' + loginHref("login") + '">登录</a>' +
+      '<a class="clab-btn clab-primary" href="' + loginHref("reg") + '">注册</a>';
+    return box;
+  }
+
+  function buildUser(host, dark, profile) {
+    var role = profile.role === "owner" ? "owner" : (profile.role === "teacher" ? "teacher" : "student");
+    var roleText = role === "owner" ? "站主人" : (role === "teacher" ? "老师" : "学生");
+    var name = profile.nickname || profile.real_name || profile.student_no || "我的账号";
+    var initial = String(name).trim().slice(0, 1) || "我";
+
+    var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText + "</div>"];
+    items.push('<a class="clab-mi" href="/app/00-账号登录/">👤 我的账号</a>');
+    if (role === "owner" || role === "teacher") {
+      items.push('<a class="clab-mi" href="/app/admin/users.html">🛠 用户管理后台</a>');
+    }
+    if (role === "owner") {
+      items.push('<a class="clab-mi" href="/app/papers/admin.html">📄 论文审核后台</a>');
+    }
+    items.push('<a class="clab-mi" href="/app/papers/index.html">✍️ 科研成果论文</a>');
+    items.push('<div class="clab-sep"></div>');
+    items.push('<button class="clab-mi clab-danger" type="button" data-clab-logout>退出登录</button>');
+
+    var box = document.createElement("div");
+    box.className = "clab " + (dark ? "clab-dark" : "clab-light");
+    box.innerHTML =
+      '<button class="clab-user" type="button" aria-haspopup="true" aria-expanded="false">' +
+        '<span class="clab-avatar">' + esc(initial) + "</span>" +
+        '<span class="clab-name">' + esc(name) + "</span>" +
+        '<span class="clab-role">' + roleText + "</span>" +
+        '<span class="clab-caret">▼</span>' +
+      "</button>" +
+      '<div class="clab-menu">' + items.join("") + "</div>";
+
+    var btn = box.querySelector(".clab-user");
+    var menu = box.querySelector(".clab-menu");
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    box.querySelector("[data-clab-logout]").addEventListener("click", async function () {
+      if (window.CLAuth) await window.CLAuth.signOut();
+      location.reload();
+    });
+    menus.push(box);
+    return box;
+  }
+
+  async function render() {
+    var hostInfo = findHost();
+    if (!hostInfo) return;
+    var host = hostInfo.el;
+    injectCss();
+
+    var session = null, profile = null;
+    if (window.CLAuth) {
+      session = await window.CLAuth.getSession();
+      if (session) profile = await window.CLAuth.getProfile(true);
+    }
+    current = { session: session, profile: profile };
+
+    var existing = host.querySelector(":scope > .clab");
+    var next = (session && profile) ? buildUser(host, hostInfo.dark, profile) : buildGuest(host, hostInfo.dark);
+    if (existing) existing.replaceWith(next); else host.appendChild(next);
+  }
+
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".clab-menu.open").forEach(function (m) {
+      m.classList.remove("open");
+      var b = m.parentElement && m.parentElement.querySelector(".clab-user");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".clab-menu.open").forEach(function (m) { m.classList.remove("open"); });
+    }
+  });
+
+  window.CLAccountBar = {
+    render: render,
+    refresh: render
+  };
+
+  function boot() {
+    // 账号登录页自带「登录 / 注册」与返回主页入口，不再挂载账号条，避免重复
+    if (/\/app\/00-/.test(location.pathname)) return;
+    render();
+    if (window.CLAuth && window.CLAuth.onChange) {
+      window.CLAuth.onChange(function () { render(); });
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

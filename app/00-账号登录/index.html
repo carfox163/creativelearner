@@ -28,6 +28,7 @@
   input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
   input:focus{outline:none;border-color:var(--brand)}
   .err{color:var(--bad);font-size:12.5px;margin-top:10px;min-height:18px}
+  .err.ok{color:var(--good)}
   .btn{width:100%;margin-top:16px;border:none;border-radius:12px;padding:11px;font-size:15px;font-weight:800;cursor:pointer}
   .btn-primary{background:var(--brand);color:#fff}
   .btn-ghost{background:#eef3f5;color:var(--ink)}
@@ -36,7 +37,18 @@
   .me .row b{color:var(--ink)}
   .me .row span{color:var(--sub);text-align:right}
   .badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--good);background:#eaf6f0;border:1px solid #cdeadb;border-radius:999px;padding:2px 10px;width:max-content}
+  .pwbox{border:1px dashed var(--line);border-radius:12px;padding:14px 16px;background:#fbfdfe}
+  .pwbox label{display:block;font-size:12.5px;font-weight:700;margin:10px 0 5px}
+  .pwbox input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit}
+  .pwbox-actions{margin-top:12px;display:flex;gap:10px}
   .foot-tip{margin-top:18px;font-size:12px;color:var(--sub);line-height:1.7}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:56px}
+  .pw-tog{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:#eef3f5;color:var(--brand-d);font-size:12px;font-weight:700;border-radius:8px;padding:5px 9px;cursor:pointer}
+  .row-inline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--sub)}
+  .row-inline a{color:var(--brand);text-decoration:none;font-weight:700}
+  .notice{margin-top:14px;padding:10px 12px;border-radius:12px;background:#eef6f8;border:1px solid #d5e7ec;font-size:12.5px;color:var(--brand-d);line-height:1.6;display:none}
+  .notice.show{display:block}
 </style>
 </head>
 <body>
@@ -46,6 +58,7 @@
   <div class="card" id="authCard">
     <h1>账号登录 / 注册</h1>
     <p class="sub">登录后练习记录会同步到云端，换设备登录即可取回；不登录也可在本机正常使用。</p>
+    <div class="notice" id="authNotice"></div>
 
     <div class="tabs" role="tablist">
       <button type="button" id="tabLogin" class="active">登录</button>
@@ -57,7 +70,14 @@
       <label for="loginNo">账号</label>
       <input id="loginNo" type="text" autocomplete="username" placeholder="学号 / 工号 / 手机号 / 邮箱" spellcheck="false">
       <label for="loginPwd">密码</label>
-      <input id="loginPwd" type="password" autocomplete="current-password" placeholder="请输入密码">
+      <div class="pw-wrap">
+        <input id="loginPwd" type="password" autocomplete="current-password" placeholder="请输入密码">
+        <button class="pw-tog" type="button" data-tog="loginPwd">显示</button>
+      </div>
+      <div class="row-inline">
+        <span>忘记密码：请联系任课老师或站主人在后台重置。</span>
+        <a href="../../index.html">先随便逛逛 →</a>
+      </div>
       <div class="err" id="loginErr"></div>
       <button class="btn btn-primary" type="submit" id="loginBtn">登录</button>
     </form>
@@ -79,9 +99,15 @@
       <label for="regClass">班级 <span class="hint">（选填）</span></label>
       <input id="regClass" type="text" placeholder="如 2026 级 1 班" maxlength="30">
       <label for="regPwd">密码 <span class="hint">（至少 6 位）</span></label>
-      <input id="regPwd" type="password" autocomplete="new-password" placeholder="设置密码">
+      <div class="pw-wrap">
+        <input id="regPwd" type="password" autocomplete="new-password" placeholder="设置密码">
+        <button class="pw-tog" type="button" data-tog="regPwd">显示</button>
+      </div>
       <label for="regPwd2">确认密码</label>
-      <input id="regPwd2" type="password" autocomplete="new-password" placeholder="再次输入密码">
+      <div class="pw-wrap">
+        <input id="regPwd2" type="password" autocomplete="new-password" placeholder="再次输入密码">
+        <button class="pw-tog" type="button" data-tog="regPwd2">显示</button>
+      </div>
       <div class="err" id="regErr"></div>
       <button class="btn btn-primary" type="submit" id="regBtn">注册并登录</button>
     </form>
@@ -101,6 +127,17 @@
       <div class="row"><b>身份</b><span id="meRole">—</span></div>
       <div><span class="badge">● 已登录 · 记录云端同步中</span></div>
     </div>
+    <div class="pwbox" id="mePwBox" style="display:none;margin-top:12px">
+      <label>原密码</label><input type="password" id="mePwOld" autocomplete="current-password" placeholder="当前密码">
+      <label>新密码</label><input type="password" id="mePwNew" autocomplete="new-password" placeholder="至少 6 位">
+      <label>确认新密码</label><input type="password" id="mePwNew2" autocomplete="new-password" placeholder="再次输入新密码">
+      <div class="err" id="mePwMsg"></div>
+      <div class="pwbox-actions">
+        <button class="btn btn-primary" type="button" id="mePwSave">保存新密码</button>
+        <button class="btn btn-ghost" type="button" id="mePwCancel">取消</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost" type="button" id="mePwOpen">修改密码</button>
     <button class="btn btn-ghost" type="button" id="logoutBtn">退出登录</button>
   </div>
 
@@ -115,6 +152,17 @@
     </div>
     <button class="btn btn-primary" type="button" id="tchEnter">进入用户管理后台</button>
     <button class="btn btn-ghost" type="button" id="tchPractice">去练习（学生身份同样可用）</button>
+    <div class="pwbox" id="tchPwBox" style="display:none;margin-top:12px">
+      <label>原密码</label><input type="password" id="tchPwOld" autocomplete="current-password" placeholder="当前密码">
+      <label>新密码</label><input type="password" id="tchPwNew" autocomplete="new-password" placeholder="至少 6 位">
+      <label>确认新密码</label><input type="password" id="tchPwNew2" autocomplete="new-password" placeholder="再次输入新密码">
+      <div class="err" id="tchPwMsg"></div>
+      <div class="pwbox-actions">
+        <button class="btn btn-primary" type="button" id="tchPwSave">保存新密码</button>
+        <button class="btn btn-ghost" type="button" id="tchPwCancel">取消</button>
+      </div>
+    </div>
+    <button class="btn btn-ghost" type="button" id="tchPwOpen">修改密码</button>
     <button class="btn btn-ghost" type="button" id="tchLogout">退出登录</button>
   </div>
 
@@ -134,6 +182,33 @@
     $("tchRole").textContent=CLAuth.roleLabel(profile.role);
     var sc=profile.scope_classes||[];
     $("tchScope").textContent=(profile.role==="owner")?"不限（全部班级）":(sc.length?sc.join("、"):"全部班级");
+  }
+
+  // 密码显隐
+  Array.prototype.forEach.call(document.querySelectorAll(".pw-tog"), function(btn){
+    btn.addEventListener("click", function(){
+      var inp=$(btn.getAttribute("data-tog"));
+      var show=inp.type==="password";
+      inp.type=show?"text":"password";
+      btn.textContent=show?"隐藏":"显示";
+    });
+  });
+
+  // 记住上次登录账号（只存账号，不存密码）
+  var LS_LAST="cl_last_account";
+  try{ var last=localStorage.getItem(LS_LAST); if(last) $("loginNo").value=last; }catch(e){}
+  try{ var lastReg=localStorage.getItem(LS_LAST); if(lastReg) $("regNo").value=lastReg; }catch(e){}
+
+  // URL 参数：tab=reg 直接进注册；next= 登录后回跳；notice= 顶部提示
+  var Q=new URLSearchParams(location.search);
+  var NEXT=Q.get("next")||"";
+  if(NEXT){
+    var nEl=$("authNotice");
+    nEl.classList.add("show");
+    nEl.textContent="登录或注册成功后即可继续访问刚才的页面（"+NEXT+"）。";
+  }
+  if(Q.get("notice")){
+    var n2=$("authNotice"); n2.classList.add("show"); n2.textContent=Q.get("notice");
   }
 
   var tabLogin=$("tabLogin"), tabReg=$("tabReg");
@@ -181,9 +256,16 @@
     e.preventDefault();
     $("loginErr").textContent="";
     var btn=$("loginBtn"); btn.disabled=true; btn.textContent="登录中…";
-    var r=await CLAuth.signIn($("loginNo").value, $("loginPwd").value);
+    var acc=$("loginNo").value.trim();
+    var r=await CLAuth.signIn(acc, $("loginPwd").value);
     btn.disabled=false; btn.textContent="登录";
     if(!r.ok){ $("loginErr").textContent=r.error; return; }
+    try{ localStorage.setItem(LS_LAST, acc); }catch(e){}
+    var profile=await CLAuth.getProfile(true);
+    if(NEXT && profile){
+      location.replace(NEXT);
+      return;
+    }
     await refresh();
   });
 
@@ -205,8 +287,37 @@
     });
     btn.disabled=false; btn.textContent="注册并登录";
     if(!r.ok){ $("regErr").textContent=r.error; return; }
+    try{ localStorage.setItem(LS_LAST, $("regNo").value.trim()); }catch(e){}
+    if(NEXT){ location.replace(NEXT); return; }
     await refresh();
   });
+
+  // ---------- 修改密码（学生卡 / 老师卡共用一套逻辑） ----------
+  function bindPwPanel(prefix){
+    var box=$(prefix+"PwBox"), msg=$(prefix+"PwMsg");
+    $(prefix+"PwOpen").addEventListener("click",function(){
+      box.style.display=box.style.display==="none"?"block":"none";
+      msg.textContent="";
+    });
+    $(prefix+"PwCancel").addEventListener("click",function(){
+      box.style.display="none";
+      $(prefix+"PwOld").value="";$(prefix+"PwNew").value="";$(prefix+"PwNew2").value="";msg.textContent="";
+    });
+    $(prefix+"PwSave").addEventListener("click",async function(){
+      msg.className="err";msg.textContent="";
+      var o=$(prefix+"PwOld").value, n=$(prefix+"PwNew").value, n2=$(prefix+"PwNew2").value;
+      if(!o){msg.textContent="请输入原密码";return;}
+      if(n.length<6){msg.textContent="新密码至少 6 位";return;}
+      if(n!==n2){msg.textContent="两次输入的新密码不一致";return;}
+      var btn=$(prefix+"PwSave");btn.disabled=true;btn.textContent="保存中…";
+      var r=await CLAuth.changePassword(o,n);
+      btn.disabled=false;btn.textContent="保存新密码";
+      if(!r.ok){msg.textContent=r.error||"修改失败";return;}
+      msg.className="err ok";msg.textContent="密码已更新，下次登录请使用新密码。";
+      $(prefix+"PwOld").value="";$(prefix+"PwNew").value="";$(prefix+"PwNew2").value="";
+    });
+  }
+  bindPwPanel("me"); bindPwPanel("tch");
 
   $("logoutBtn").addEventListener("click",async function(){
     await CLAuth.signOut();
@@ -223,6 +334,7 @@
     authCard.style.display="block";
     switchTab("login");
   });
+  if(Q.get("tab")==="reg") switchTab("reg");
   refresh();
 })();
 </script>

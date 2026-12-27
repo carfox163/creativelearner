@@ -15,6 +15,13 @@
   var SUPABASE_ANON_KEY = "sb_publishable_-JbvgsW_mGK_npYQY2DMpQ_nqUofB69";
   var SDK_URL = "https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
 
+  // 旧版（口令门时期）曾把明文口令写进本地存储，这里统一清理
+  try {
+    localStorage.removeItem("cl_teacher");
+    localStorage.removeItem("cl_admin_pass");
+    sessionStorage.removeItem("cl_admin_pass_v1");
+  } catch (e) { /* 忽略 */ }
+
   var client = null;
   var profileCache = null;
   var sdkPromise = null;
@@ -210,6 +217,25 @@
     return (session && session.access_token) || "";
   }
 
+  // 自助修改密码：先校验原密码，再用当前会话更新
+  async function changePassword(oldPwd, newPwd) {
+    var session = await getSession();
+    if (!session) return { ok: false, error: "请先登录" };
+    var pwd = String(newPwd || "");
+    if (pwd.length < 6) return { ok: false, error: "新密码至少 6 位" };
+    if (pwd === String(oldPwd || "")) return { ok: false, error: "新密码不能与原密码相同" };
+    var profile = await getProfile();
+    var acc = (profile && profile.student_no) || "";
+    if (!acc) return { ok: false, error: "读取账号信息失败，请刷新页面重试" };
+    var check = await signIn(acc, oldPwd);
+    if (!check.ok) return { ok: false, error: "原密码不正确" };
+    var c = await ensureClient();
+    if (!c) return { ok: false, error: "网络异常，请稍后重试" };
+    var res = await c.auth.updateUser({ password: pwd });
+    if (res.error) return { ok: false, error: friendlyError(res.error) };
+    return { ok: true };
+  }
+
   function roleLabel(role) {
     if (role === "owner") return "站主人（一级管理员）";
     if (role === "teacher") return "二级老师";
@@ -225,6 +251,18 @@
     return msg;
   }
 
+  // 自动加载全站右上角账号条（页面若已手动引入则不重复）
+  (function () {
+    try {
+      if (document.querySelector('script[data-clab-loader]')) return;
+      var s = document.createElement("script");
+      s.src = "/assets/cl-account-bar.js";
+      s.async = true;
+      s.setAttribute("data-clab-loader", "1");
+      document.head.appendChild(s);
+    } catch (e) { /* 忽略 */ }
+  })();
+
   window.CLAuth = {
     ensureClient: ensureClient,
     getSession: getSession,
@@ -237,6 +275,7 @@
     uploadRecord: uploadRecord,
     fetchRecords: fetchRecords,
     getAccessToken: getAccessToken,
+    changePassword: changePassword,
     roleLabel: roleLabel,
     slugAccount: slugAccount
   };

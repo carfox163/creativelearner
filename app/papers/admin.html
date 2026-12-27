@@ -66,15 +66,13 @@
     <h1>🛠 论文板块管理后台</h1>
   </div>
 
-  <!-- 口令门 -->
+  <!-- 账号门：走全站账号体系（短效令牌），仅站主人可进 -->
   <section class="card" id="gate">
-    <div class="meta">本页面仅管理员可访问；口令与学生登录、留言板管理相互独立。</div>
-    <label for="adminPass">管理员口令</label>
-    <input type="password" id="adminPass" placeholder="请输入管理员口令" autocomplete="off" spellcheck="false">
+    <div class="meta">本页面仅<strong>站主人（一级管理员）</strong>账号可进入，鉴权使用账号登录后的短效令牌，不再使用独立口令。</div>
     <div class="msg" id="gateMsg"></div>
     <div class="actions">
-      <button class="btn btn-ghost" type="button" id="logoutBtn">退出</button>
-      <button class="btn btn-primary" type="button" id="loginBtn">进入后台</button>
+      <a class="btn btn-primary" id="loginLink" href="../00-账号登录/?next=%2Fapp%2Fpapers%2Fadmin.html">去账号登录页登录</a>
+      <button class="btn btn-ghost" type="button" id="loginBtn">已登录，重试</button>
     </div>
   </section>
 
@@ -125,15 +123,13 @@
   </section>
 </div>
 
+<script src="/assets/cl-auth.js"></script>
 <script>
 (function(){
-  var GATE_KEY="cl_papers_admin_pass_v1";
   var gate=document.getElementById("gate");
   var panel=document.getElementById("panel");
-  var adminPass=document.getElementById("adminPass");
   var gateMsg=document.getElementById("gateMsg");
   var loginBtn=document.getElementById("loginBtn");
-  var logoutBtn=document.getElementById("logoutBtn");
   var paperList=document.getElementById("paperList");
   var commentList=document.getElementById("commentList");
   var countMeta=document.getElementById("countMeta");
@@ -147,9 +143,18 @@
   var STATUS_LABEL={pending:"待审核",approved:"已公开",rejected:"已驳回"};
   var PAPER_STATUS={pending:"待上架",approved:"公开",rejected:"下架"};
 
-  function getPass(){try{return sessionStorage.getItem(GATE_KEY)||"";}catch(e){return"";}}
-  function setPass(p){try{sessionStorage.setItem(GATE_KEY,p);}catch(e){}}
-  function clearPass(){try{sessionStorage.removeItem(GATE_KEY);}catch(e){}}
+  var TOKEN="";
+  async function freshToken(){
+    try{ TOKEN=(window.CLAuth&&await window.CLAuth.getAccessToken())||""; }catch(e){ TOKEN=""; }
+    return TOKEN;
+  }
+  async function waitAuth(maxMs){
+    var waited=0;
+    while(!window.CLAuth && waited<(maxMs||4000)){
+      await new Promise(function(r){setTimeout(r,100);}); waited+=100;
+    }
+    return window.CLAuth||null;
+  }
 
   function fmtTime(iso){
     if(!iso) return "";
@@ -162,33 +167,39 @@
 
   function api(path, options){
     var headers=Object.assign({"Content-Type":"application/json"}, (options&&options.headers)||{});
-    headers["x-admin-pass"]=getPass();
+    if(TOKEN) headers["Authorization"]="Bearer "+TOKEN;
     return fetch(path, Object.assign({}, options, {headers:headers}));
   }
 
   // ---------- 口令门 ----------
-  function showGate(){panel.classList.add("hidden");gate.classList.remove("hidden");}
+  function showGate(msg){
+    panel.classList.add("hidden");
+    gate.classList.remove("hidden");
+    if(typeof msg==="string"){
+      gateMsg.className="msg"+(msg?" err":"");
+      gateMsg.textContent=msg;
+    }
+  }
   function showPanel(){gate.classList.add("hidden");panel.classList.remove("hidden");}
 
   loginBtn.addEventListener("click",async function(){
     gateMsg.className="msg";gateMsg.textContent="";
-    var pass=adminPass.value.trim();
-    if(!pass){gateMsg.className="msg err";gateMsg.textContent="请输入管理员口令。";return;}
-    // 先把口令写入会话，再探测接口：401 即口令错误；其余状态（含库表未就绪的业务错误）视为口令通过，进入面板后由 load() 单独提示
-    setPass(pass);
     loginBtn.disabled=true;
     try{
-      var res=await api("/api/papers-admin",{method:"GET"});
-      if(res.status===401){clearPass();gateMsg.className="msg err";gateMsg.textContent="口令不正确，请重试。";return;}
-      showPanel();load();
+      await freshToken();
+      if(!TOKEN){gateMsg.className="msg err";gateMsg.textContent="尚未登录，请先到账号登录页用站主人账号登录。";return;}
+      var res=await api("/api/papers-admin?action=me",{method:"GET"});
+      var data=await res.json().catch(function(){return{};});
+      if(!res.ok){gateMsg.className="msg err";gateMsg.textContent=data.error||"无权进入";return;}
+      gateMsg.className="msg";gateMsg.textContent="";
+      showPanel();
+      load();
     }catch(err){
       gateMsg.className="msg err";gateMsg.textContent="校验失败："+err.message;
     }finally{
       loginBtn.disabled=false;
     }
   });
-  adminPass.addEventListener("keydown",function(e){if(e.key==="Enter"){loginBtn.click();}});
-  logoutBtn.addEventListener("click",function(){clearPass();adminPass.value="";showGate();});
 
   // ---------- 论文条目渲染 ----------
   var AI_STATUS={reviewing:"AI 审核中",approved:"AI 初审通过",rejected:"AI 初审驳回"};
@@ -301,7 +312,7 @@
   async function load(){
     try{
       var res=await api("/api/papers-admin",{method:"GET"});
-      if(res.status===401){clearPass();showGate();return;}
+      if(res.status===401||res.status===403){showGate();return;}
       var data=await res.json();
       if(!res.ok) throw new Error(data.error||"加载失败");
       DATA.papers=data.papers||[];DATA.comments=data.comments||[];
@@ -362,8 +373,19 @@
     }).catch(function(err){formMsg.className="msg err";formMsg.textContent="保存失败："+err.message;});
   });
 
-  // 已存口令则直接进入
-  if(getPass()){showPanel();load();}
+  // 启动：已登录则直接探测，否则显示账号门
+  (async function(){
+    try{
+      var auth=await waitAuth(4000);
+      if(!auth){ showGate("登录组件未加载（/assets/cl-auth.js），请刷新页面或检查网络后重试。"); return; }
+      var tries=0;
+      while(!TOKEN && tries<6){ await freshToken(); if(!TOKEN) await new Promise(function(r){setTimeout(r,600);}); tries++; }
+      if(!TOKEN){ showGate(""); return; }
+      loginBtn.click();
+    }catch(err){
+      showGate("校验失败："+err.message);
+    }
+  })();
 })();
 </script>
 </body>
