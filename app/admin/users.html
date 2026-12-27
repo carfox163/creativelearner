@@ -66,6 +66,11 @@
   details.init summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--brand)}
   .imp-res{margin-top:10px;max-height:200px;overflow:auto;font-size:12.5px;border:1px solid var(--line);border-radius:10px;padding:10px}
   .imp-res div{padding:2px 0}
+  .drop{margin-top:10px;border:2px dashed #c9dae0;border-radius:12px;padding:18px;text-align:center;font-size:13px;color:var(--sub);cursor:pointer;transition:.15s;background:#fafcfd}
+  .drop.over{border-color:var(--brand);background:#eef7f9;color:var(--brand-d)}
+  .drop b{color:var(--brand-d)}
+  .drop .sub{font-size:12px;margin-top:6px}
+  .imp-progress{margin-top:10px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -175,13 +180,25 @@
       <div class="msg" id="newAccMsg"></div>
 
       <details class="init">
-        <summary>批量导入老师 / 学生账号（CSV）</summary>
-        <p class="tip" style="margin-top:10px">每行一条：<strong>账号,姓名,班级,角色,初始密码</strong>。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>；单次最多 200 行。密码必须逐条指定（至少 6 位）。</p>
-        <textarea id="impText" spellcheck="false" placeholder="例：
+        <summary>批量导入老师 / 学生账号（Excel / CSV 文件 或 粘贴文本）</summary>
+        <p class="tip" style="margin-top:10px">表格列顺序：<strong>账号、姓名、班级、角色、初始密码</strong>（有表头时按表头识别，顺序可乱）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。密码必须逐条指定（至少 6 位）。<br>
+          <strong>文件导入：单次最多 5000 人</strong>（支持 .xlsx / .xls / .csv，可拖入）；<strong>文本框导入：单次最多 500 行</strong>。</p>
+
+        <div class="drop" id="impDrop">
+          <div>把 Excel / CSV 文件<strong>拖到这里</strong>，或点击选择文件</div>
+          <div class="sub" id="impFileName">未选择文件</div>
+          <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
+        </div>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="btn btn-primary" type="button" id="impFileBtn">导入文件数据</button>
+          <button class="btn btn-ghost" type="button" id="impFileClear">清除已选文件</button>
+        </div>
+
+        <textarea id="impText" spellcheck="false" style="margin-top:12px" placeholder="也可以直接粘贴，每行一条：
 2026yy01,张三,2026级1班,学生,abc12345
 li_laoshi,李老师,,老师,Teach2026"></textarea>
         <div class="toolbar" style="margin-top:10px">
-          <button class="btn btn-primary" type="button" id="impBtn">开始导入</button>
+          <button class="btn btn-primary" type="button" id="impBtn">导入文本数据</button>
           <button class="btn btn-ghost" type="button" id="impTplBtn">填入表头模板</button>
         </div>
         <div class="imp-res hidden" id="impRes"></div>
@@ -512,40 +529,205 @@ li_laoshi,李老师,,老师,Teach2026"></textarea>
     return "student";
   }
 
+  // ---------- 批量导入（Excel / CSV 文件 或 粘贴文本） ----------
+  var IMP_FILE_MAX = 5000;   // 文件单次上限
+  var IMP_TEXT_MAX = 500;    // 文本单次上限
+  var IMP_CHUNK = 20;        // 每个请求提交的行数（控制在函数超时内，服务端单次上限 200）
+  var IMP_PARALLEL = 3;      // 并发请求数
+  var impRows = null;
+  var impFileName = "";
+
+  function loadXLSX(){
+    if(window.XLSX) return Promise.resolve(window.XLSX);
+    return new Promise(function(resolve, reject){
+      var sc = document.createElement("script");
+      sc.src = "/assets/vendor/xlsx.full.min.js";
+      sc.onload = function(){ window.XLSX ? resolve(window.XLSX) : reject(new Error("解析组件加载异常")); };
+      sc.onerror = function(){ reject(new Error("解析组件加载失败，请检查网络后重试")); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  function normCell(v){ return String(v==null?"":v).trim(); }
+
+  // 表格矩阵 → 账号行（有表头按表头识别，无表头按固定列序）
+  function matrixToRows(matrix){
+    if(!matrix || !matrix.length) return [];
+    var head = (matrix[0]||[]).map(function(c){ return normCell(c).toLowerCase().replace(/\s|\*|:|：/g,""); });
+    var DEF = [
+      { k:"account",   keys:["账号","帐号","登录账号","学号","工号","account","user","username"] },
+      { k:"real_name", keys:["姓名","实名","真实姓名","名字","name","realname"] },
+      { k:"class_name",keys:["班级","班","class","classname"] },
+      { k:"role",      keys:["角色","身份","role","type"] },
+      { k:"password",  keys:["初始密码","密码","口令","password","pwd"] }
+    ];
+    var idx = {}, hasHeader = false;
+    DEF.forEach(function(d){
+      for(var i=0;i<head.length;i++){ if(d.keys.indexOf(head[i])>=0){ idx[d.k]=i; hasHeader=true; return; } }
+    });
+    var start = hasHeader ? 1 : 0;
+    var out = [];
+    for(var r=start; r<matrix.length; r++){
+      var row = matrix[r] || [];
+      function pick(k, fallbackIndex){
+        var i = (idx[k]==null) ? fallbackIndex : idx[k];
+        return normCell(row[i]);
+      }
+      var account = pick("account", 0);
+      if(!account) continue;
+      out.push({
+        account: account,
+        real_name: pick("real_name", 1) || account,
+        class_name: pick("class_name", 2),
+        role: parseRole(pick("role", 3)),
+        password: pick("password", 4)
+      });
+    }
+    return out;
+  }
+
+  function textToMatrix(raw){
+    return raw.split(/\r?\n/).filter(function(l){ return l.trim(); }).map(function(line){
+      if(line.indexOf("\t")>=0 && line.indexOf(",")<0) return line.split("\t");
+      return line.split(",");
+    });
+  }
+
+  function describeRows(rows){
+    var t = rows.filter(function(r){ return r.role==="teacher"; }).length;
+    return "共 "+rows.length+" 行：老师 "+t+" 个，学生 "+(rows.length-t)+" 个";
+  }
+
+  async function readImportFile(file){
+    var nameEl = document.getElementById("impFileName");
+    nameEl.textContent = "正在解析 " + file.name + " …";
+    impRows = null; impFileName = "";
+    try{
+      var XLSX = await loadXLSX();
+      var buf = await file.arrayBuffer();
+      var wb = XLSX.read(new Uint8Array(buf), { type:"array" });
+      var ws = wb.Sheets[wb.SheetNames[0]];
+      if(!ws) throw new Error("文件里没有可读的工作表");
+      var matrix = XLSX.utils.sheet_to_json(ws, { header:1, blankrows:false, defval:"", raw:false });
+      var rows = matrixToRows(matrix);
+      if(!rows.length) throw new Error("没有解析到有效行，请检查第一列是否为账号");
+      if(rows.length > IMP_FILE_MAX) throw new Error("单次最多导入 "+IMP_FILE_MAX+" 人，当前文件 "+rows.length+" 行，请拆分后再传");
+      impRows = rows; impFileName = file.name;
+      nameEl.textContent = "已读取 " + file.name + "（" + describeRows(rows) + "），点「导入文件数据」开始";
+    }catch(err){
+      impRows = null;
+      nameEl.textContent = "解析失败：" + (err && err.message ? err.message : err);
+    }
+  }
+
+  function chunkRows(arr, n){
+    var out = [];
+    for(var i=0;i<arr.length;i+=n) out.push(arr.slice(i, i+n));
+    return out;
+  }
+
+  async function runImport(rows){
+    var owners = rows.filter(function(r){ return r.role==="owner"; }).length;
+    if(owners){ alert("批量导入不允许创建站主人账号，请改用上方「创建账号」单独创建"); return; }
+    var noPwd = rows.filter(function(r){ return String(r.password||"").length < 6; }).length;
+    if(noPwd){ alert("有 "+noPwd+" 行初始密码为空或不足 6 位，请先补齐"); return; }
+    if(!confirm("确认导入 "+describeRows(rows)+"？导入过程中请不要关闭本页。")) return;
+
+    var box = document.getElementById("impRes");
+    box.classList.remove("hidden");
+    box.innerHTML = '<div class="imp-progress"><b>准备导入：0 / '+rows.length+'</b></div>';
+    await freshToken();
+
+    var groups = chunkRows(rows, IMP_CHUNK);
+    var done = 0, okCount = 0, fails = [];
+
+    async function sendChunk(g){
+      var data = null, ok = false;
+      try{
+        var res = await api("", { method:"POST", body: JSON.stringify({ action:"import-accounts", rows:g }) });
+        data = await res.json().catch(function(){ return {}; });
+        ok = res.ok;
+      }catch(err){
+        data = { error: (err && err.message) || "网络异常" };
+      }
+      return { g:g, ok:ok, data:data };
+    }
+
+    for(var gi=0; gi<groups.length; gi+=IMP_PARALLEL){
+      var round = groups.slice(gi, gi+IMP_PARALLEL);
+      var parts = await Promise.all(round.map(sendChunk));
+      parts.forEach(function(part){
+        var g = part.g, data = part.data;
+        if(part.ok && data && Array.isArray(data.results)){
+          data.results.forEach(function(r){
+            if(r.ok) okCount++; else fails.push({ account:r.account, error:r.error || "创建失败" });
+          });
+        }else{
+          var msg = (data && data.error) || "请求失败";
+          g.forEach(function(r){ fails.push({ account:r.account, error: msg }); });
+        }
+        done += g.length;
+      });
+      box.innerHTML = '<div class="imp-progress"><b>导入中：'+done+' / '+rows.length+'（成功 '+okCount+'，失败 '+fails.length+'）</b></div>';
+    }
+
+    var html = '<div><b>导入完成：共 '+rows.length+' 行，成功 '+okCount+' 行，失败 '+fails.length+' 行</b></div>';
+    if(fails.length){
+      html += '<div style="margin-top:6px"><button class="btn btn-ghost" type="button" id="impCopyFail">复制失败清单</button></div>';
+      html += '<div style="margin-top:6px">';
+      fails.slice(0,200).forEach(function(f){ html += '<div>❌ '+esc(f.account)+'：'+esc(f.error)+'</div>'; });
+      if(fails.length > 200) html += '<div>… 另有 '+(fails.length-200)+' 条失败记录未显示</div>';
+      html += '</div>';
+    }
+    box.innerHTML = html;
+    var cp = document.getElementById("impCopyFail");
+    if(cp) cp.addEventListener("click", function(){
+      var txt = fails.map(function(f){ return f.account + "\t" + f.error; }).join("\n");
+      navigator.clipboard.writeText(txt).then(function(){ cp.textContent="已复制"; }).catch(function(){ alert(txt); });
+    });
+    loadStudents(); loadAccounts();
+  }
+
+  var dropEl = document.getElementById("impDrop");
+  var fileEl = document.getElementById("impFile");
+  dropEl.addEventListener("click", function(){ fileEl.click(); });
+  dropEl.addEventListener("dragover", function(e){ e.preventDefault(); dropEl.classList.add("over"); });
+  dropEl.addEventListener("dragleave", function(){ dropEl.classList.remove("over"); });
+  dropEl.addEventListener("drop", function(e){
+    e.preventDefault(); dropEl.classList.remove("over");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) readImportFile(f);
+  });
+  fileEl.addEventListener("change", function(){
+    var f = fileEl.files && fileEl.files[0];
+    if(f) readImportFile(f);
+  });
+
+  document.getElementById("impFileClear").addEventListener("click", function(){
+    impRows = null; impFileName = ""; fileEl.value = "";
+    document.getElementById("impFileName").textContent = "未选择文件";
+  });
+
+  document.getElementById("impFileBtn").addEventListener("click", async function(){
+    if(!impRows){ alert("请先选择或拖入 Excel / CSV 文件"); return; }
+    var btn = this; btn.disabled = true; btn.textContent = "导入中…";
+    try{ await runImport(impRows); }
+    finally{ btn.disabled=false; btn.textContent="导入文件数据"; }
+  });
+
   document.getElementById("impTplBtn").addEventListener("click", function(){
     document.getElementById("impText").value = "账号,姓名,班级,角色,初始密码\n2026yy01,张三,2026级1班,学生,abc12345\nli_laoshi,李老师,,老师,Teach2026";
   });
 
   document.getElementById("impBtn").addEventListener("click", async function(){
-    var box = document.getElementById("impRes");
     var raw = document.getElementById("impText").value.trim();
-    if(!raw){ alert("请先粘贴 CSV 内容"); return; }
-    var lines = raw.split(/\r?\n/).filter(function(l){ return l.trim(); });
-    var rows = [];
-    lines.forEach(function(line, idx){
-      if(idx===0 && /账号/.test(line) && /密码/.test(line)) return; // 跳过表头
-      var cells = line.split(",").map(function(c){ return c.trim(); });
-      if(!cells[0]) return;
-      rows.push({ account:cells[0], real_name:cells[1]||cells[0], class_name:cells[2]||"", role:parseRole(cells[3]), password:cells[4]||"" });
-    });
+    if(!raw){ alert("请先粘贴文本，或改用文件导入"); return; }
+    var rows = matrixToRows(textToMatrix(raw));
     if(!rows.length){ alert("没有解析到有效行"); return; }
-    var owners = rows.filter(function(r){ return r.role==="owner"; }).length;
-    if(owners){ alert("批量导入不允许创建站主人账号，请改用上方「创建账号」单独创建"); return; }
-    if(!confirm("确认导入 "+rows.length+" 个账号？角色分布：老师 "+rows.filter(function(r){return r.role==="teacher";}).length+" 个，学生 "+rows.filter(function(r){return r.role==="student";}).length+" 个")) return;
-
-    var btn = this; btn.disabled=true; btn.textContent="导入中…";
-    await freshToken();
-    var res = await api("", { method:"POST", body: JSON.stringify({ action:"import-accounts", rows: rows }) });
-    var data = await res.json().catch(function(){return{}});
-    btn.disabled=false; btn.textContent="开始导入";
-    if(!res.ok){ alert(data.error||"导入失败"); return; }
-    box.classList.remove("hidden");
-    var html = '<div><b>导入完成：共 '+data.total+' 行，成功 '+data.success+' 行，失败 '+data.failed+' 行</b></div>';
-    (data.results||[]).forEach(function(r){
-      html += '<div>'+(r.ok?"✅":"❌")+' 第'+r.line+'行 '+esc(r.account)+'（'+roleLabel(r.role)+'）'+(r.ok?"":"：" + esc(r.error))+'</div>';
-    });
-    box.innerHTML = html;
-    loadStudents(); loadAccounts();
+    if(rows.length > IMP_TEXT_MAX){ alert("文本框单次最多导入 "+IMP_TEXT_MAX+" 行，当前 "+rows.length+" 行，请改用 Excel 文件导入（最多 5000 人）"); return; }
+    var btn = this; btn.disabled = true; btn.textContent = "导入中…";
+    try{ await runImport(rows); }
+    finally{ btn.disabled=false; btn.textContent="导入文本数据"; }
   });
 
   // ---------- 初始化站主人 ----------

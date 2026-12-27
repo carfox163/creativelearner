@@ -45,6 +45,9 @@
   .reply-box{margin-top:10px}
   textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-family:inherit;resize:vertical}
   .btn-reply{background:var(--brand);color:#fff}
+  .tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .tpl button{border:1px solid var(--line);background:#f6fafb;color:var(--brand-d);font-size:12px;border-radius:999px;padding:4px 10px;cursor:pointer}
+  .tpl button:hover{background:#e8f2f4;border-color:#cfe3e7}
   .btn-approve{background:var(--good);color:#fff}
   .btn-reject{background:#eef3f5;color:var(--ink)}
   .btn-delete{background:var(--bad);color:#fff}
@@ -88,6 +91,14 @@
   var countMeta=document.getElementById("countMeta");
 
   var STATUS_LABEL={pending:"待审核",approved:"已公开",rejected:"已驳回"};
+  // 常用回复模板：点一下插入到当前留言的回复框
+  var REPLY_TPL=[
+    "已收到，感谢反馈，我们会尽快核查处理。",
+    "该问题已修复，可以重新尝试；如仍异常，请把报错文字或截图一并留言。",
+    "请补充账号、班级与出错页面（或操作步骤），便于我们定位。",
+    "练习记录已同步到云端，可在「我的账号」查看；如仍缺失，请说明练习日期与题型。",
+    "账号问题请由老师在后台重置密码，或直接用原账号登录后再修改密码。"
+  ];
   var TOKEN="";
 
   // 旧版本的明文口令键，读到即清除
@@ -149,6 +160,17 @@
       }
 
       var box=document.createElement("div");box.className="reply-box";
+      var tplRow=document.createElement("div");tplRow.className="tpl";
+      REPLY_TPL.forEach(function(t){
+        var chip=document.createElement("button");chip.type="button";chip.textContent=t.length>16?t.slice(0,16)+"…":t;
+        chip.title=t;
+        chip.addEventListener("click",function(){
+          ta.value=t;
+          ta.focus();
+        });
+        tplRow.appendChild(chip);
+      });
+      box.appendChild(tplRow);
       var ta=document.createElement("textarea");ta.placeholder="填写给访客的回复（保存后该留言自动公开）";ta.value=r.reply||"";
       var rb2=document.createElement("button");rb2.className="btn btn-reply";rb2.type="button";rb2.textContent=r.reply?"更新回复":"回复并公开";
       rb2.style.marginTop="8px";
