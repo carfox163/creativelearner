@@ -148,6 +148,7 @@
   <div class="card" id="taskCard" style="display:none">
     <h2 class="sec">② 题目 <span class="muted" id="taskNo"></span></h2>
     <div class="task-meta" id="taskMeta"></div>
+    <div id="focusBar" style="display:none;margin:8px 0 0;background:#fffdf5;border:1px solid #fde68a;border-radius:10px;padding:9px 12px;font-size:13px"></div>
     <div class="dir" id="taskDir"></div>
     <div class="stem" id="taskStem">—</div>
     <ul class="reqs" id="taskReqs"></ul>
@@ -211,6 +212,10 @@
 
   <div class="card" id="trendCard">
     <h2 class="sec">这一档练得怎么样 <span class="muted" id="trendScope"></span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <button type="button" class="btn ghost btn-sm" id="retryIssues">🔁 按最近的问题再练一套</button>
+      <span class="muted" style="font-size:12px">把上一次复盘里的问题带上，新题面顶部会提示重点</span>
+    </div>
     <div id="trendBox" class="muted">抽题或出题后，这里会显示本档的趋势。</div>
   </div>
 
@@ -233,6 +238,8 @@ const DIR="AWTS-QB", TOOL="awts", LS_REC="awts_records_v1", DRAFT_PREFIX="awts_d
 let levels={}, typeNames={writing:"写作",translation:"翻译"};
 const KIND_NAME={ce_to_en:"中译英",ec_to_ce:"英译汉",essay:"写作",ai_essay:"写作",zh_essay:"中文写作"};
 let items=[], mode="random", task=null, profile=null, records=[], cloudRows=[];
+let TREND_MODE=(function(){ try{ return localStorage.getItem("awts_trend_mode_v1")||"week"; }catch(e){ return "week"; } })();
+let lastTrendAll=[], retryFocus=[];
 let timerLeft=0, timerId=null, timerRunning=false;
 
 const RUBRIC_W=[{dim:"content",name:"内容切题",max:5,desc:"切题、要点完整、有细节支撑"},{dim:"structure",name:"结构连贯",max:4,desc:"分段合理、逻辑清楚、衔接自然"},{dim:"language",name:"语言表达",max:4,desc:"句式多样、用词准确"},{dim:"accuracy",name:"准确得体",max:2,desc:"语域与格式正确"}];
@@ -383,6 +390,14 @@ function useTask(t){
   $("taskDir").style.display=t.direction?"":"none";
   $("taskStem").textContent=t.stem||"";
   $("taskReqs").innerHTML=(t.requirements||[]).map(x=>'<li>'+esc(x)+'</li>').join("");
+  const fb=$("focusBar");
+  if(fb){
+    if(retryFocus&&retryFocus.length){
+      fb.style.display="";
+      fb.innerHTML='<b>本次重点</b>（来自上次复盘）：'+retryFocus.map(x=>'<span class="chip" style="border:1px solid #fde68a;background:#fff">'+esc(x)+'</span>').join(" ")+
+        '　<span class="muted" style="font-size:12px">写完先按这几处自查一遍再提交</span>';
+    }else{ fb.style.display="none"; fb.innerHTML=""; }
+  }
   const _tw=t.wordsMin?(t.ansZh&&t.type==="translation"?(Math.round(t.wordsMin*1.6)+"–"+Math.round(t.wordsMax*1.9)+" 字"):(t.wordsMin+"–"+t.wordsMax+(t.ansZh?" 字":" 词"))):"—";
   $("wordTarget").textContent=_tw;
   if($("unitLabel")) $("unitLabel").textContent=t.ansZh?"字数":"词数";
@@ -847,7 +862,7 @@ async function loadCloudRecords(){
 const tsOf=r=>{ const t=Date.parse(String((r&&r.at)||"").replace(/-/g,"/")); return isNaN(t)?0:t; };
 function renderTrend(all){
   const box=$("trendBox"); if(!box) return;
-  all=Array.isArray(all)?all:[];
+  all=Array.isArray(all)?all:[]; lastTrendAll=all;
   const scope=task?(task.level||""):((all[0]&&all[0].level)||"");
   $("trendScope").textContent=scope?("当前："+(levels[scope]||scope)+(task&&task.type?(" · "+(typeNames[task.type]||task.type)):"")):"（全部档位）";
   const rows=all.filter(r=>!scope||r.level===scope).slice().sort((a,b)=>tsOf(a)-tsOf(b));
@@ -870,21 +885,7 @@ function renderTrend(all){
     '<div><div class="muted" style="font-size:12px">比上次</div><div style="font-size:20px">'+dTxt+'</div></div>'+
     '<div><div class="muted" style="font-size:12px">最好一次</div><b style="font-size:20px">'+(best==null?"—":best)+'</b></div>'+
   '</div>';
-  if(scored.length){
-    const bars=scored.slice(-8);
-    html+='<div class="muted" style="font-size:12px;margin-bottom:4px">最近 '+bars.length+' 次（条越长分越高）</div>';
-    bars.forEach(function(r){
-      const s=Math.max(0,Math.min(100,Number(r.score)));
-      const d=new Date(tsOf(r)||Date.now());
-      const lab=(d.getMonth()+1)+"/"+d.getDate()+"　"+(levels[r.level]||r.level||"")+"·"+(typeNames[r.type]||r.type||"");
-      html+='<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'+
-        '<span style="width:38px;text-align:right;font-size:12px">'+s+'</span>'+
-        '<span style="flex:1;background:#eef2f5;border-radius:6px;overflow:hidden"><i style="display:block;height:10px;width:'+s+'%;background:#0f766e;border-radius:6px"></i></span>'+
-        '<span class="muted" style="font-size:12px">'+esc(lab)+'</span></div>';
-    });
-  }else{
-    html+='<div class="muted" style="margin-bottom:6px">已提交的作答还没有 AI 评分（先点「AI 辅助评阅」再提交，可留下分数用于趋势）。</div>';
-  }
+  html+=trendView(scored);
   const cnt={};
   rows.forEach(function(r){ (r.tags||[]).forEach(function(t){ if(t) cnt[t]=(cnt[t]||0)+1; }); });
   const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4);
@@ -904,6 +905,126 @@ function renderTrend(all){
   }
   box.innerHTML=html;
 }
+
+/* ---------- 趋势视图：按周 / 按月 / 按次 ---------- */
+function trendView(scored){
+  if(!scored.length){
+    return '<div class="muted" style="margin-bottom:6px">已提交的作答还没有 AI 评分（先点「AI 辅助评阅」再提交，可留下分数用于趋势）。</div>';
+  }
+  const segs=[["week","按周"],["month","按月"],["run","按次"]];
+  const seg=segs.map(function(p){
+    const on=TREND_MODE===p[0];
+    return '<button type="button" class="trend-mode" data-m="'+p[0]+'" style="border:1px solid '+(on?"#0f766e":"#d7e3e7")+
+      ';background:'+(on?"#0f766e":"#fff")+';color:'+(on?"#fff":"#1d2b34")+';border-radius:999px;padding:3px 12px;font-size:12px;cursor:pointer;font-weight:700">'+p[1]+'</button>';
+  }).join(" ");
+  const head='<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+
+    '<span class="muted" style="font-size:12px">看趋势</span>'+seg+'</div>';
+  if(TREND_MODE==="run"){
+    const bars=scored.slice(-8);
+    let h2=head+'<div class="muted" style="font-size:12px;margin-bottom:4px">最近 '+bars.length+' 次（条越长分越高）</div>';
+    bars.forEach(function(r){
+      const s=Math.max(0,Math.min(100,Number(r.score)));
+      const d=new Date(tsOf(r)||Date.now());
+      const lab=(d.getMonth()+1)+"/"+d.getDate()+"　"+(levels[r.level]||r.level||"")+"·"+(typeNames[r.type]||r.type||"");
+      h2+='<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'+
+        '<span style="width:38px;text-align:right;font-size:12px">'+s+'</span>'+
+        '<span style="flex:1;background:#eef2f5;border-radius:6px;overflow:hidden"><i style="display:block;height:10px;width:'+s+'%;background:#0f766e;border-radius:6px"></i></span>'+
+        '<span class="muted" style="font-size:12px">'+esc(lab)+'</span></div>';
+    });
+    return h2;
+  }
+  const se=trendBuckets(scored,TREND_MODE);
+  const first=se[0], last=se[se.length-1];
+  const dd=Math.round((last.avg-first.avg)*10)/10;
+  const trendTip=se.length<2
+    ? '<div class="muted" style="font-size:12px;margin-top:6px">目前只有 1 个'+(TREND_MODE==="month"?"月":"周")+'的数据，再练几次就能看出走势。</div>'
+    : '<div class="muted" style="font-size:12px;margin-top:6px">共 '+se.length+' 个'+(TREND_MODE==="month"?"月":"周")+'：'+esc(first.lab)+' → '+esc(last.lab)+
+      '，均分 '+(dd>0?'<b style="color:#0f766e">↑ '+dd+'</b>':(dd<0?'<b style="color:#b45309">↓ '+Math.abs(dd)+'</b>':'持平'))+
+      '　（每个点=该'+(TREND_MODE==="month"?"月":"周")+'所有已评分作答的平均折合分）</div>';
+  return head+sparkSVG(se)+trendTip;
+}
+function trendBuckets(scored,mode){
+  const map={}, order=[];
+  scored.forEach(function(r){
+    const d=new Date(tsOf(r)||Date.now());
+    let key,lab;
+    if(mode==="month"){
+      key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+      lab=(d.getMonth()+1)+"月";
+    }else{
+      const wd=(d.getDay()+6)%7;
+      const mon=new Date(d.getFullYear(),d.getMonth(),d.getDate()-wd);
+      key=mon.getFullYear()+"-"+String(mon.getMonth()+1).padStart(2,"0")+"-"+String(mon.getDate()).padStart(2,"0");
+      lab=(mon.getMonth()+1)+"/"+mon.getDate()+" 周";
+    }
+    if(!map[key]){ map[key]={lab:lab,sum:0,n:0}; order.push(key); }
+    map[key].sum+=Number(r.score); map[key].n+=1;
+  });
+  return order.sort().map(function(k){
+    const b=map[k];
+    return { lab:b.lab, avg:Math.round(b.sum/b.n*10)/10, n:b.n };
+  });
+}
+function sparkSVG(se){
+  const W=560,H=175,PL=36,PR=18,PT=20,PB=36;
+  const n=se.length;
+  if(!n) return "";
+  const vals=se.map(function(x){ return x.avg; });
+  let lo=Math.max(0,Math.floor((Math.min.apply(null,vals)-6)/10)*10);
+  let hi=Math.min(100,Math.ceil((Math.max.apply(null,vals)+6)/10)*10);
+  if(hi-lo<20){ const mid=(hi+lo)/2; lo=Math.max(0,Math.round(mid-10)); hi=Math.min(100,Math.round(mid+10)); }
+  const span=(hi-lo)||1;
+  const X=function(i){ return n===1?(PL+(W-PL-PR)/2):(PL+(W-PL-PR)*i/(n-1)); };
+  const Y=function(v){ return PT+(H-PT-PB)*(1-(v-lo)/span); };
+  let grid="";
+  [lo,(lo+hi)/2,hi].forEach(function(g){
+    const y=Y(g);
+    grid+='<line x1="'+PL+'" y1="'+y.toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y.toFixed(1)+'" stroke="#e6eef0" stroke-width="1"/>'+
+      '<text x="'+(PL-7)+'" y="'+(y+3).toFixed(1)+'" text-anchor="end" font-size="10" fill="#7c8f99">'+Math.round(g)+'</text>';
+  });
+  const pts=se.map(function(x,i){ return X(i).toFixed(1)+","+Y(x.avg).toFixed(1); }).join(" ");
+  const line=n<2?"":'<polyline fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" points="'+pts+'"/>';
+  const dots=se.map(function(x,i){ return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(x.avg).toFixed(1)+'" r="3.4" fill="#0f766e"><title>'+esc(x.lab)+" · "+x.avg+"（"+x.n+" 份）</title></circle>"; }).join("");
+  const labels=se.map(function(x,i){
+    if(n>6 && i!==0 && i!==n-1 && i%Math.ceil(n/4)!==0) return "";
+    return '<text x="'+X(i).toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle" font-size="10" fill="#5b707c">'+esc(x.lab)+'</text>';
+  }).join("");
+  const lastV='<text x="'+X(n-1).toFixed(1)+'" y="'+(Y(se[n-1].avg)-9).toFixed(1)+'" text-anchor="end" font-size="11" font-weight="700" fill="#155866">'+se[n-1].avg+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="auto" role="img" aria-label="练习均分走势">'+grid+line+dots+labels+lastV+'</svg>';
+}
+
+/* ---------- 一键再练：带上一次的问题再抽一套 ---------- */
+function retryByIssues(){
+  const all=(cloudRows||[]).concat(records||[]);
+  const pick=all.filter(function(r){ return r.fixes&&r.fixes.length; }).sort(function(a,b){ return tsOf(b)-tsOf(a); })[0];
+  if(!pick){ toast("还没有带问题清单的记录：先做一套、点「AI 辅助评阅」再提交"); return; }
+  const tags=[];
+  pick.fixes.forEach(function(f){ const t=String(f.tag||"").trim(); if(t&&tags.indexOf(t)<0) tags.push(t); });
+  retryFocus=tags.slice(0,3);
+  const lv0=pick.level||(task&&task.level)||$("levelSel").value;
+  let ty=pick.type||typeForTag(retryFocus[0]||"");
+  if(!items.some(function(x){ return x.level===lv0&&x.type===ty; })){
+    ty=items.some(function(x){ return x.level===lv0&&x.type==="writing"; })?"writing":$("typeSel").value;
+  }
+  if($("levelSel").value!==lv0) $("levelSel").value=lv0;
+  syncTypeSel($("typeSel"),lv0);
+  $("typeSel").value=ty;
+  refreshLib();
+  setMode("random");
+  drawOne().then(function(){
+    toast(retryFocus.length?("已按上次的 "+retryFocus.length+" 个问题（"+retryFocus.join("、")+"）再抽一套"):"已再抽一套");
+  });
+}
+document.addEventListener("click",function(e){
+  const t=e.target;
+  if(!t||!t.closest) return;
+  const m=t.closest(".trend-mode");
+  if(m){ e.preventDefault(); TREND_MODE=m.getAttribute("data-m")||"week";
+    try{ localStorage.setItem("awts_trend_mode_v1",TREND_MODE); }catch(_e){}
+    renderTrend(lastTrendAll); return; }
+  const r=t.closest("#retryIssues");
+  if(r){ e.preventDefault(); retryByIssues(); }
+});
 
 /* 弱项标签 → 建议题型：译文类问题练翻译，其余练写作 */
 function typeForTag(tag){
