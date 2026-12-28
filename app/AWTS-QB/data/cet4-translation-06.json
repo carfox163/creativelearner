@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-06.json",
+  "title": "四级翻译 · 垃圾分类（06）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "垃圾分类"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "近年来，中国许多城市开始实行垃圾分类。居民需要把垃圾分为可回收物、厨余垃圾、有害垃圾和其他垃圾四类。分类可以减少污染，提高资源的回收利用率。起初，不少人觉得麻烦，常常分错。经过社区宣传和志愿者指导，越来越多的人养成了分类的习惯。一些小区还通过积分奖励鼓励居民参与。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In recent years, many Chinese cities have started sorting household waste. Residents need to divide their rubbish into four groups: recyclable, kitchen waste, harmful waste and other waste. Sorting reduces pollution and raises the rate at which resources are recycled. At first many people found it troublesome and often put waste in the wrong bin. With community campaigns and the guidance of volunteers, more and more people have formed the habit. Some neighbourhoods even encourage residents with reward points.",
+  "notes": [
+   "厨余垃圾 kitchen waste",
+   "回收利用率 the rate at which resources are recycled",
+   "积分奖励 reward points"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

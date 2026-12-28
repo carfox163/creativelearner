@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-09.json",
+  "title": "四级翻译 · 大熊猫（09）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "大熊猫"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "大熊猫是中国的国宝，主要生活在四川、陕西和甘肃的山区。它们以竹子为食，每天要花十多个小时进食。由于栖息地减少，野生大熊猫一度面临生存危机。通过建立自然保护区和人工繁育，大熊猫的数量逐渐回升。如今，大熊猫也成为中外文化交流的友好使者。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The giant panda is a national treasure of China and lives mainly in the mountains of Sichuan, Shaanxi and Gansu. It feeds on bamboo and spends more than ten hours a day eating. Because of the loss of habitat, wild pandas once faced a crisis of survival. Through the establishment of nature reserves and breeding programmes, their numbers have gradually recovered. Today the giant panda also serves as a friendly messenger of cultural exchange between China and other countries.",
+  "notes": [
+   "栖息地 habitat",
+   "自然保护区 nature reserves",
+   "友好使者 a friendly messenger"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

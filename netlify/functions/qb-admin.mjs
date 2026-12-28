@@ -12,7 +12,7 @@ const SECRET =
   process.env.SUPABASE_SERVICE_KEY ||
   "";
 
-const BANK_DIR = { AALTS: "AALTS-QB", AARTS: "AARTS-QB" };
+const BANK_DIR = { AALTS: "AALTS-QB", AARTS: "AARTS-QB", AWTS: "AWTS-QB" };
 
 function norm(s) {
   return String(s || "").toLowerCase().replace(/[\s_\-·.,，。:：*]/g, "");

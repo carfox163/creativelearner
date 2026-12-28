@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-05.json",
+  "title": "四级翻译 · 春节（05）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "春节"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "春节是中国最重要的传统节日。节日期间，人们贴春联、放鞭炮、走亲访友，一家人围坐在一起吃年夜饭。年夜饭的菜肴往往有特别的寓意，比如鱼代表“年年有余”。如今，许多人通过手机发红包，传统习俗因此有了新的形式。无论形式如何变化，春节团圆的核心意义始终没有改变。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Spring Festival is the most important traditional festival in China. During the festival, people put up couplets, set off firecrackers and visit relatives and friends, while the whole family sits together for the New Year's Eve dinner. The dishes at this dinner often carry special meanings; fish, for example, stands for \"surplus year after year\". Today many people send red envelopes by phone, so old customs have taken on new forms. Whatever the form, the core meaning of reunion at the Spring Festival has never changed.",
+  "notes": [
+   "贴春联 put up couplets",
+   "年年有余 surplus year after year",
+   "团圆 reunion"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

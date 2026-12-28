@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "writing",
+  "file": "cet4-writing-11.json",
+  "title": "四级写作 · 读书分享会（11）",
+  "task_kind": "notice",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "通知",
+   "读书",
+   "社团"
+  ],
+  "words_min": 120,
+  "words_max": 180,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to write a notice. You should write at least 120 words but no more than 180 words.",
+  "stem": "Write a notice for the monthly book-sharing meeting held by the Students' Union.",
+  "requirements": [
+   "120–180 词",
+   "含标题、时间地点、参与方式与联系人"
+  ]
+ },
+ "reference": {
+  "model": "Notice\n\nA book-sharing meeting will be held on the evening of October 18 in the Reading Room on the third floor of the library.\n\nThe meeting begins at 7:00 p.m. and lasts for ninety minutes. Six students will speak for ten minutes each, recommending a book that changed the way they think, and the rest of the time is open for questions and free discussion. This month the theme is \"books that taught me how to learn\", so speakers are encouraged to bring passages they have marked.\n\nAny student may attend without registration. Those who wish to speak should send their name and book title to union@campus.edu before October 15. Light drinks will be provided.\n\nCome with a book you love and leave with three you want to read.\n\nStudents' Union\nOctober 8, 2026",
+  "notes": [
+   "A book-sharing meeting will be held（通知开篇）",
+   "the rest of the time is open for questions",
+   "Come with… and leave with…（对偶收尾）"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

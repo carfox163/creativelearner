@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-04.json",
+  "title": "四级翻译 · 移动支付（04）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "移动支付"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "在中国，移动支付已经深入到日常生活的方方面面。无论是在超市购物、在餐馆吃饭，还是乘坐公交地铁，人们只需用手机扫一下二维码就能完成付款。移动支付省去了携带现金的麻烦，也让小商贩的生意更加方便。对于老年人来说，学会使用手机支付仍然需要家人和社区的帮助。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In China, mobile payment has reached every corner of daily life. Whether shopping in a supermarket, eating in a restaurant or taking a bus or subway, people can pay simply by scanning a QR code with their phones. Mobile payment saves the trouble of carrying cash and makes business easier for small vendors. For elderly people, however, learning to use phone payment still requires help from family members and the community.",
+  "notes": [
+   "深入到 reach every corner of",
+   "二维码 QR code",
+   "小商贩 small vendors"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

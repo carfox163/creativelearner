@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-29.json",
+  "title": "四级翻译 · 校园体育（29）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "校园体育"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "大学校园里的体育活动越来越丰富。除了体育课，学生还可以参加篮球赛、长跑活动和健身社团。学校修建了新的运动场和健身房，并在晚上开放。许多学生认为，运动有助于缓解学习压力、改善睡眠。学校还鼓励学生每天至少锻炼半小时。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Sports activities on university campuses are becoming richer. Besides physical education classes, students can join basketball matches, long-distance running events and fitness clubs. Universities have built new sports grounds and gyms, which stay open in the evening. Many students believe that exercise helps relieve study pressure and improve sleep. Schools also encourage students to exercise for at least half an hour every day.",
+  "notes": [
+   "健身房 gyms",
+   "缓解学习压力 relieve study pressure",
+   "长跑活动 long-distance running events"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

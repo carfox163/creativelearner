@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-20.json",
+  "title": "四级翻译 · 中医（20）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "中医"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "中医是中国传统医学，注重整体观念和预防疾病。医生通过望、闻、问、切了解病人的状况，再采用中药、针灸、推拿等方法治疗。中医强调人与自然的平衡，认为生活方式对健康影响很大。如今，中医在许多国家得到认可，针灸尤其受到欢迎。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Traditional Chinese medicine is China's traditional medical system, which stresses the whole body and the prevention of disease. Doctors learn about a patient's condition by observing, listening, asking questions and feeling the pulse, and then treat the patient with herbal medicine, acupuncture or massage. Chinese medicine emphasises the balance between human beings and nature and holds that lifestyle greatly affects health. Today it is recognised in many countries, and acupuncture is especially popular.",
+  "notes": [
+   "望闻问切 observing, listening, asking and pulse-taking",
+   "针灸 acupuncture",
+   "中药 herbal medicine"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

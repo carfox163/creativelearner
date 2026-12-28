@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-19.json",
+  "title": "四级翻译 · 书法（19）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "书法"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "书法是用毛笔书写汉字的艺术，在中国有悠久的历史。练习书法需要正确的姿势和稳定的手腕，一笔一画都要讲究力度和节奏。许多家长让孩子从小学书法，希望他们养成耐心和专注的习惯。今天，书法不仅出现在课堂和展览中，也被用于设计商标和海报。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Calligraphy is the art of writing Chinese characters with a brush and has a long history in China. Practising calligraphy requires correct posture and a steady wrist, and every stroke calls for control of strength and rhythm. Many parents let their children learn calligraphy from an early age, hoping they will develop patience and concentration. Today calligraphy appears not only in classrooms and exhibitions but is also used in designing logos and posters.",
+  "notes": [
+   "毛笔 brush",
+   "一笔一画 every stroke",
+   "商标 logos"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

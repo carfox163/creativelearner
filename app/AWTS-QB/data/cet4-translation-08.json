@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-08.json",
+  "title": "四级翻译 · 网课（08）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "网课"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "在线课程在近几年迅速发展。学生可以在家里通过网络听课，还可以反复观看录播视频。这种方式打破了时间和地点的限制，让优质教育资源惠及更多人。不过，长时间面对屏幕容易疲劳，缺少面对面的交流也会影响学习效果。因此，许多学校采用线上线下相结合的教学模式。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Online courses have developed rapidly in recent years. Students can attend classes at home through the Internet and watch recorded videos again and again. This method breaks the limits of time and place, bringing quality educational resources to more people. However, long hours in front of a screen easily cause tiredness, and the lack of face-to-face communication affects learning results. For this reason, many schools have adopted a teaching model that combines online and offline learning.",
+  "notes": [
+   "打破时间和地点的限制 break the limits of time and place",
+   "录播视频 recorded videos",
+   "线上线下相结合 combine online and offline"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

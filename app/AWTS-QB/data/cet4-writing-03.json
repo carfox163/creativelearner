@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "writing",
+  "file": "cet4-writing-03.json",
+  "title": "四级写作 · 图书馆延长开放（03）",
+  "task_kind": "letter",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "书信",
+   "图书馆",
+   "建议"
+  ],
+  "words_min": 120,
+  "words_max": 180,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to write a letter. You should write at least 120 words but no more than 180 words.",
+  "stem": "Write a letter to the library of your university, suggesting that the reading rooms stay open longer before final exams.",
+  "requirements": [
+   "120–180 词",
+   "含称呼与落款，语气得体，说明目的 + 具体请求"
+  ]
+ },
+ "reference": {
+  "model": "Dear Mr. Wang,\n\nI am Li Ming, a sophomore from the School of Foreign Languages. I am writing to suggest that our library extend its opening hours before the final examinations.\n\nAt present the reading rooms close at 9:30 p.m., but many students finish classes at 8:00 and can hardly find a quiet place afterwards. During the two weeks before exams, the demand for seats is even higher, and some of us study in crowded canteens until midnight. If the library could stay open until 11:00 p.m. in that period, more students would benefit.\n\nWe understand that staff and electricity cost money. Perhaps the fourth floor alone could be kept open, with student assistants on duty. I would be glad to help collect signatures if needed.\n\nThank you for your time and for all you do for us.\n\nYours sincerely,\nLi Ming",
+  "notes": [
+   "I am writing to suggest that…（书信目的句）",
+   "the demand for seats is even higher",
+   "I would be glad to help… if needed（礼貌结尾）"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

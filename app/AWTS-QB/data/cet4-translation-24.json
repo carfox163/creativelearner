@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-24.json",
+  "title": "四级翻译 · 新能源汽车（24）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "新能源汽车"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "新能源汽车在中国越来越普及。政府提供补贴和免税政策，充电设施也在城市和高速公路沿线不断完善。电动车运行成本低、噪音小，受到许多家庭欢迎。不过，续航里程和充电时间仍是消费者关心的问题。随着技术进步，这些难题正在逐步解决。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "New energy vehicles are becoming increasingly popular in China. The government offers subsidies and tax exemptions, and charging facilities are being improved in cities and along highways. Electric cars are welcomed by many families because they are cheap to run and make little noise. However, driving range and charging time are still concerns for consumers. With technological progress, these problems are being solved step by step.",
+  "notes": [
+   "补贴 subsidies",
+   "续航里程 driving range",
+   "充电设施 charging facilities"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

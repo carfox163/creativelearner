@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-17.json",
+  "title": "四级翻译 · 快递（17）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "快递"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "中国的快递业发展迅速，每天有上亿件包裹被送到全国各地。快递员清晨取件、下午派送，工作十分辛苦。快递柜和驿站的出现，解决了收件人不在家的问题。为了提高效率，一些公司开始使用无人机和自动分拣设备。与此同时，包装垃圾的处理也受到越来越多的关注。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "China's express delivery industry has grown rapidly, with over a hundred million parcels delivered across the country every day. Couriers collect parcels in the morning and deliver them in the afternoon, which is hard work. The appearance of parcel lockers and pickup stations has solved the problem of receivers being away from home. To improve efficiency, some companies have begun to use drones and automatic sorting equipment. At the same time, the disposal of packaging waste is attracting increasing attention.",
+  "notes": [
+   "快递柜 parcel lockers",
+   "自动分拣 automatic sorting",
+   "包装垃圾 packaging waste"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

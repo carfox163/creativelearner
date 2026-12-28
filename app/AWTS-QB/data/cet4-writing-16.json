@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "writing",
+  "file": "cet4-writing-16.json",
+  "title": "四级写作 · 学术讲座（16）",
+  "task_kind": "notice",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "通知",
+   "讲座",
+   "AI"
+  ],
+  "words_min": 120,
+  "words_max": 180,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to write a notice. You should write at least 120 words but no more than 180 words.",
+  "stem": "Write a notice about an academic lecture on artificial intelligence and language learning.",
+  "requirements": [
+   "120–180 词",
+   "含标题、时间地点、参与方式与联系人"
+  ]
+ },
+ "reference": {
+  "model": "Notice\n\nA lecture entitled \"Artificial Intelligence and Language Learning\" will be given by Professor Chen Lin from the School of Computer Science.\n\nThe lecture will take place in Lecture Hall 2 on Friday, November 6, from 2:00 to 3:30 p.m. Professor Chen will explain how translation tools and speech recognition work, what they do well, and where they still fail. She will also discuss how language learners can use such tools without losing independent thinking. Thirty minutes will be left for questions.\n\nThe lecture is open to all students and teachers. Seats are limited to 200, so please register at the notice board of the Foreign Languages Building or scan the code on the poster before Thursday noon.\n\nFor questions, contact the Academic Office at 028-8888-6666.\n\nAcademic Office\nOctober 30, 2026",
+  "notes": [
+   "A lecture entitled … will be given by …（通知主体）",
+   "Thirty minutes will be left for questions",
+   "Seats are limited to 200, so please register"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

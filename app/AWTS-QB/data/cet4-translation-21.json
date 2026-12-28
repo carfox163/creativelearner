@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-21.json",
+  "title": "四级翻译 · 中秋节（21）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "中秋节"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "中秋节在农历八月十五，是中国重要的传统节日。这一天月亮最圆，象征家庭团聚。人们吃月饼、赏月，远在他乡的人会给家人打电话问候。月饼的种类很多，南方偏爱咸味，北方多为甜味。近年来，一些新式月饼受到年轻人的喜爱。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Mid-Autumn Festival falls on the fifteenth day of the eighth lunar month and is an important traditional festival in China. The moon is fullest on this day, which symbolises family reunion. People eat mooncakes and admire the moon, and those far from home call their families to send greetings. There are many kinds of mooncakes: people in the south prefer salty ones, while most in the north are sweet. In recent years some new-style mooncakes have become popular with young people.",
+  "notes": [
+   "农历 the lunar month",
+   "象征家庭团聚 symbolise family reunion",
+   "赏月 admire the moon"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

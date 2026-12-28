@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-02.json",
+  "title": "四级翻译 · 高铁（02）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "高铁"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "中国的高速铁路网是世界上规模最大的。乘坐高铁从北京到上海只需四个多小时，比过去节省了一半以上时间。高铁站多建在城市郊区，与地铁和公交相连，方便旅客换乘。高铁不仅改变了人们的出行方式，也带动了沿线中小城市的发展。如今，越来越多的年轻人选择在高铁沿线城市工作和生活。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "China's high-speed railway network is the largest in the world. A high-speed train takes only a little over four hours from Beijing to Shanghai, saving more than half the time compared with the past. Most high-speed railway stations are built in the suburbs and connected with subways and buses, which makes it easy for passengers to transfer. High-speed rail has not only changed the way people travel but also boosted the development of small and medium-sized cities along the lines. Today, more and more young people choose to work and live in cities along these lines.",
+  "notes": [
+   "规模最大 the largest in the world",
+   "换乘 transfer",
+   "带动 boost / drive"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

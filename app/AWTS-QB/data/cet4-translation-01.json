@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-01.json",
+  "title": "四级翻译 · 共享单车（01）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "共享单车"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "共享单车在中国许多城市已成为短途出行的重要方式。人们用手机扫码解锁，到达目的地后停放在指定区域即可。它解决了地铁站到家门口“最后一公里”的问题，也减少了短途开车带来的污染。不过，乱停乱放和车辆损坏仍是需要解决的管理难题。许多城市正在通过电子围栏和信用积分来引导文明用车。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Shared bicycles have become an important way of short-distance travel in many Chinese cities. People unlock a bike by scanning a code with their phones and leave it in a designated area when they arrive. The bikes solve the \"last kilometre\" problem between a subway station and one's home, and they also cut the pollution caused by short car trips. However, random parking and damaged bicycles remain management problems to be solved. Many cities are now guiding polite use through electronic fences and credit points.",
+  "notes": [
+   "扫码解锁 scan a code to unlock",
+   "最后一公里 the last kilometre",
+   "电子围栏 electronic fences"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -145,7 +145,7 @@
 
       <div id="tab-qb">
         <div class="row">
-          <div><label>题库</label><select id="qbBank"><option value="AARTS-QB">阅读题库</option><option value="AALTS-QB">听力题库</option></select></div>
+          <div><label>题库</label><select id="qbBank"><option value="AARTS-QB">阅读题库</option><option value="AALTS-QB">听力题库</option><option value="AWTS-QB">主观题库（写作/翻译）</option></select></div>
           <div><label>难度</label><select id="qbLevel"><option value="">全部难度</option></select></div>
           <div><label>题型</label><select id="qbType"><option value="">全部题型</option></select></div>
           <div><label>关键词（可空）</label><input id="qbKw" type="text" placeholder="如 第 12 周"></div>
@@ -924,6 +924,9 @@ D"></textarea>
       var d=await res.json();
       if(seq!==qbPsgSeq) return;
       var level=d.level||"", passages=(d.passages||[]);
+      if(!passages.length && d.task && d.meta){ passages=[awtsToPassage(d)]; }   // AWTS 主观库：一套=一篇一题
+      var dType=d.type||(d.meta&&d.meta.type)||"";
+      if(!level && d.meta) level=d.meta.level||"";
       if(!passages.length){ info.textContent="这份试卷没有可用的篇目"; return; }
       var per=perBox();
       info.textContent="共 "+passages.length+" 篇"+(per>0?(" · 按你设定每题 "+per+" 分"):" · 每题分值按题库/题型预设");
@@ -943,11 +946,24 @@ D"></textarea>
           '<span class="tip">'+qs.length+' 题 · 共 '+(Math.round(sum*100)/100)+' 分'+
           (each!==scoreOf(qs[qs.length-1], level, ptype, ptitle, per)?'':' · 每题 '+each+' 分')+'</span></div>';
         var b=document.createElement("button");b.type="button";b.className="btn btn-primary btn-sm";b.textContent="添加本题";
-        b.addEventListener("click",function(){ addPassage(pv,bank,pi,level,d.type); });
+        b.addEventListener("click",function(){ addPassage(pv,bank,pi,level,dType); });
         row.appendChild(b);box.appendChild(row);
       });
       if(!box.children.length){ info.textContent="这份试卷没有可用的篇目"; }
     }catch(e){ info.textContent="篇目读取失败，请换一卷试试"; }
+  }
+  // AWTS 主观题库（写作/翻译）：task+reference+rubric → 教师端可添加的「一篇一题」
+  function awtsToPassage(d){
+    var m=d.meta||{}, t=d.task||{}, r=d.reference||{};
+    var rub=(d.rubric||[]).map(function(x){return (x.name||x.dim)+" 满分"+x.max;}).join("、");
+    var reqs=(t.requirements||[]);
+    return {
+      title:m.title||"", type:m.type||"writing",
+      text:(t.direction?t.direction+"\n\n":"")+(reqs.length?("要求："+reqs.join(" · ")):""),
+      quiz:[{ q:(t.stem||m.title||"请完成本套任务"),
+        ans:(r.model||""),
+        explain:("评分要点（满分 "+(m.total||15)+"）："+rub+(r.notes&&r.notes.length?("；表达要点："+r.notes.join("；")):"")) }]
+    };
   }
   function passageGid(bank, file, pi){ return bank+"|"+file+"|"+pi; }
   function hasPassage(gid){ return basket.some(function(x){ return x.gid===gid; }); }

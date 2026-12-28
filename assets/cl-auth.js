@@ -279,6 +279,7 @@
     aalts: "听力自主训练",
     aarts: "阅读自主训练",
     "writing-selfcheck": "写作 / 翻译自评",
+    awts: "写作 / 翻译题库（AWTS）",
     jinbang: "金考帮",
     homework: "作业 / 考试"
   };

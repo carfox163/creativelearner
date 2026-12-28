@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-26.json",
+  "title": "四级翻译 · 社区食堂（26）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "社区食堂"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "社区食堂近年来在很多城市出现，主要服务老年人和上班族。食堂提供价格实惠的家常菜，老人还能享受额外优惠。对独居老人来说，社区食堂不仅解决了吃饭问题，也提供了与人交流的机会。一些社区还组织志愿者为行动不便的老人送餐上门。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Community canteens have appeared in many cities in recent years, mainly serving elderly people and office workers. They provide home-style dishes at fair prices, and older residents enjoy extra discounts. For those who live alone, a community canteen solves the problem of meals and also offers a chance to talk with others. Some communities arrange volunteers to deliver meals to elderly people who have difficulty moving around.",
+  "notes": [
+   "价格实惠 fair prices",
+   "独居老人 those who live alone",
+   "送餐上门 deliver meals"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-14.json",
+  "title": "四级翻译 · 图书馆（14）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "图书馆"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "大学图书馆是学生学习和研究的重要场所。除了借阅图书，学生还可以使用电子数据库、参加讲座和小组讨论。许多图书馆延长了开放时间，在考试期间甚至通宵开放。为了营造安静的环境，图书馆设置了自习区和讨论区，并提醒读者把手机调成静音。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The university library is an important place for students to study and do research. Besides borrowing books, students can use electronic databases and attend lectures and group discussions. Many libraries have extended their opening hours and even stay open all night during examination periods. To create a quiet environment, libraries provide separate areas for silent study and for discussion, and readers are reminded to keep their phones on silent.",
+  "notes": [
+   "电子数据库 electronic databases",
+   "通宵开放 stay open all night",
+   "调成静音 keep phones on silent"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

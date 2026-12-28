@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-23.json",
+  "title": "四级翻译 · 老年大学（23）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "老年大学"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "老年大学为退休人员提供学习和交流的机会。学员可以在这里学习书法、摄影、声乐和计算机等课程。许多老年人表示，上课让他们生活更有规律，也结识了新朋友。一些老年大学还与社区合作，组织学员参加公益演出和志愿服务。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Universities for the elderly offer retired people chances to learn and to meet others. Students there may take courses in calligraphy, photography, singing and computers. Many elderly people say that attending classes gives their life a regular rhythm and helps them make new friends. Some of these universities also work with communities to arrange public performances and volunteer service for their students.",
+  "notes": [
+   "退休人员 retired people",
+   "有规律 regular rhythm",
+   "公益演出 public performances"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-13.json",
+  "title": "四级翻译 · 丝绸之路（13）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "丝绸之路"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "丝绸之路是古代连接中国与中亚、欧洲的贸易通道。商队带着丝绸、茶叶和瓷器西行，又把香料、珠宝带回中国。这条道路不仅运送货物，也传播了技术和文化。今天，丝绸之路沿线的许多城市仍然是重要的交通枢纽，古老的商道焕发出新的活力。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Silk Road was an ancient trade route linking China with Central Asia and Europe. Caravans carried silk, tea and porcelain westward and brought spices and jewellery back to China. The road transported goods and also spread skills and culture. Today many cities along the Silk Road are still important transport hubs, and the ancient trade route is showing new vitality.",
+  "notes": [
+   "商队 caravans",
+   "瓷器 porcelain",
+   "交通枢纽 transport hubs"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

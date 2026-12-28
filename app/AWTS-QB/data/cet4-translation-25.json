@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-25.json",
+  "title": "四级翻译 · 短视频（25）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "短视频"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "短视频已成为中国人获取信息和娱乐的重要方式。用户可以在几分钟内看完一段新闻、一道菜的做法或一个旅游景点。短视频制作门槛低，许多普通人因此成为创作者。但也有人担心，长时间刷视频会占用学习和休息的时间。一些平台已推出青少年模式，限制使用时长。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Short videos have become an important way for Chinese people to get information and entertainment. Users can watch a piece of news, a recipe or a tourist spot within a few minutes. Since short videos are easy to produce, many ordinary people have become creators. Yet some people worry that hours of watching videos take up time for study and rest. Some platforms have introduced a youth mode that limits the time of use.",
+  "notes": [
+   "门槛低 easy to produce",
+   "青少年模式 youth mode",
+   "使用时长 the time of use"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

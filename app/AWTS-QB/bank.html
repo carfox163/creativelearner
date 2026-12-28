@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWTS 题库一览 · 写作/翻译 | CreativeLearner</title>
+<style>
+  :root{--bg:#f4f6f5;--card:#fff;--ink:#22282a;--sub:#666f72;--line:#e3e8e6;--brand:#0f766e;--brand-d:#0b5b55;--accent:#c98a2b;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(15,80,70,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1080px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.86}
+  .navrow{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .navrow a{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:13px}
+  .navrow a.solid{background:#fff;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+  h2.sec{font-size:17px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  select,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .kpi{background:#f7faf9;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .num{font-size:24px;font-weight:900;color:var(--brand)}
+  .kpi .label{font-size:12px;color:var(--sub)}
+  .bar{height:10px;background:#e8eeec;border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#33a79b)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  th{background:#f7faf9;color:var(--sub);font-weight:600;position:sticky;top:0}
+  td.n{font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;border:1px solid}
+  .pill.ok{color:#1f6b45;background:#eef6ee;border-color:#cfe6d3}
+  .pill.mid{color:#8c6113;background:#fdf9ef;border-color:#f0e6cd}
+  .pill.bad{color:#a63a33;background:#fbe6e4;border-color:#f3d4d1}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .scroller{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+  /* 门禁 */
+  body.locked .main{display:none}
+  .qb-gate{position:fixed;inset:0;background:rgba(10,40,36,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:80}
+  .qb-gate.hidden{display:none}
+  .qb-gate .box{background:#fff;border-radius:16px;padding:22px;max-width:430px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+  .qb-gate .box h3{font-size:17px;margin-bottom:8px}
+  .qb-gate .tip{font-size:13px;color:var(--sub);margin-bottom:12px}
+  .qb-gate input{width:100%;margin-bottom:8px}
+  .qb-gate .err{color:var(--warn);font-size:12px;min-height:16px;margin-bottom:6px}
+  .qb-gate .actions{display:flex;justify-content:flex-end;gap:8px}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  @media(max-width:600px){.wrap{padding:0 12px 70px}.card{padding:14px}th,td{padding:6px 4px;font-size:12px}}
+</style>
+</head>
+<body class="locked">
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">AWTS 题库一览 · 写作 / 翻译</div><div class="brand-sub">Writing &amp; Translation Bank Overview · 每档每型目标 30 套</div></div></div>
+  <div class="navrow"><a class="solid" href="index.html">进入练习</a><a href="../../index.html">返回主页</a><a href="../admin/">管理控制台</a></div>
+</div></header>
+
+<div class="qb-gate" id="qbGate">
+  <div class="box">
+    <h3>题库一览需验证</h3>
+    <div class="tip" id="qbGateTip">本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看：先确认登录身份，再输入独立口令。</div>
+    <input type="password" id="qbPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <div class="err" id="qbPwdErr"></div>
+    <div class="actions"><button class="btn primary" type="button" id="qbPwdOk">确认</button></div>
+  </div>
+</div>
+
+<div class="wrap main">
+  <div class="card">
+    <h2 class="sec">覆盖概况 <span class="muted" id="status">正在读取题库清单…</span></h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="bar"><i id="barFill" style="width:0%"></i></div>
+    <div class="muted" style="margin-top:8px" id="progText"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btnRefresh">↻ 立即刷新</button>
+      <button class="btn" id="btnCsv">⬇ 导出 CSV</button>
+      <span class="muted">数据源：<code>/api/qb-admin?bank=AWTS</code>（管理员 / 教师账户 + 独立口令令牌）</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">档 × 型 覆盖矩阵 <span class="muted">（目标 30 套 / 格）</span></h2>
+    <div class="scroller" style="max-height:none">
+      <table id="matrix"><thead><tr><th>难度档</th><th>写作</th><th>翻译</th><th>小计</th><th>缺口</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">套清单 <span class="muted" id="listCount"></span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <select id="fLv"><option value="">全部难度档</option></select>
+      <select id="fTy"><option value="">全部题型</option><option value="writing">写作</option><option value="translation">翻译</option></select>
+      <input id="fKw" placeholder="标题关键词" style="flex:1 1 180px">
+    </div>
+    <div class="scroller">
+      <table id="list"><thead><tr><th>#</th><th>难度档</th><th>题型</th><th>标题</th><th>题量</th><th>文件</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · AWTS-QB 题库一览 · 门禁与金考帮一致（登录 + 角色 + 独立口令令牌 30 分钟）</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script>
+const BANK="AWTS", DIR="AWTS-QB", TARGET=30, TOK_KEY="cl_qb_tok";
+let all=[], LEVELS={}, TYPE_NAMES={writing:"写作",translation:"翻译"};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+async function loadBank(){
+  const h={"Accept":"application/json"};
+  try{ const t=await CLAuth.getAccessToken(); if(t) h.Authorization="Bearer "+t; }catch(e){}
+  try{ const k=sessionStorage.getItem(TOK_KEY); if(k) h["x-qb-token"]=k; }catch(e){}
+  try{
+    const r=await fetch("/api/qb-admin?action=overview&bank="+BANK+"&ts="+Date.now(),{headers:h,cache:"no-store"});
+    if(!r.ok){
+      if(r.status===401){ sessionStorage.removeItem(TOK_KEY); document.body.classList.add("locked"); $("qbGate").classList.remove("hidden"); $("qbGateTip").textContent="口令令牌已过期，请重新输入独立口令。"; return; }
+      throw new Error("HTTP "+r.status);
+    }
+    const d=await r.json();
+    all=Array.isArray(d.items)?d.items:[];
+    try{ const ix=await (await fetch("/app/"+DIR+"/data/index.json",{cache:"no-cache"})).json(); LEVELS=ix.levels||{}; TYPE_NAMES=Object.assign(TYPE_NAMES,ix.types||{}); }catch(e){}
+    render();
+    $("status").textContent="已同步 "+all.length+" 套 · "+new Date().toLocaleTimeString();
+  }catch(e){ $("status").textContent="读取失败："+e.message; }
+}
+function counts(){
+  const c={};
+  all.forEach(it=>{ const k=it.level+"|"+it.type; c[k]=(c[k]||0)+1; });
+  return c;
+}
+function render(){
+  const c=counts();
+  const lvIds=Object.keys(LEVELS).length?Object.keys(LEVELS):[...new Set(all.map(x=>x.level))];
+  const total=all.length, target=lvIds.length*2*TARGET;
+  const fullCells=lvIds.filter(lv=>((c[lv+"|writing"]||0)>=TARGET)&&((c[lv+"|translation"]||0)>=TARGET)).length;
+  $("kpis").innerHTML=[
+    ["在库套数",total],["目标套数",target],["完成度",(target?Math.round(total/target*100):0)+"%"],["达标档数",fullCells+"/"+lvIds.length]
+  ].map(x=>'<div class="kpi"><div class="num">'+x[1]+'</div><div class="label">'+x[0]+'</div></div>').join("");
+  const pct=target?Math.min(100,Math.round(total/target*100)):0;
+  $("barFill").style.width=pct+"%";
+  $("progText").textContent="共 "+lvIds.length+" 个难度档 × 写作/翻译 2 型 × 目标 30 套 = "+target+" 套；当前缺口 "+Math.max(0,target-total)+" 套。";
+  // 矩阵
+  const rows=lvIds.map(lv=>{
+    const w=c[lv+"|writing"]||0, t=c[lv+"|translation"]||0, s=w+t, gap=Math.max(0,TARGET-w)+Math.max(0,TARGET-t);
+    const cls=x=>x>=TARGET?"ok":(x>=15?"mid":"bad");
+    return '<tr><td><b>'+esc(LEVELS[lv]||lv)+'</b></td>'+
+      '<td class="n"><span class="pill '+cls(w)+'">'+w+' / '+TARGET+'</span></td>'+
+      '<td class="n"><span class="pill '+cls(t)+'">'+t+' / '+TARGET+'</span></td>'+
+      '<td class="n">'+s+'</td><td class="n">'+gap+'</td></tr>';
+  }).join("");
+  $("matrix").querySelector("tbody").innerHTML=rows||'<tr><td colspan="5" class="muted">暂无数据</td></tr>';
+  // 筛选下拉
+  const fLv=$("fLv");
+  if(fLv.options.length<=1) fLv.innerHTML='<option value="">全部难度档</option>'+lvIds.map(k=>'<option value="'+k+'">'+esc(LEVELS[k]||k)+'</option>').join("");
+  renderList();
+}
+function renderList(){
+  const lv=$("fLv").value, ty=$("fTy").value, kw=$("fKw").value.trim().toLowerCase();
+  const list=all.filter(x=>(!lv||x.level===lv)&&(!ty||x.type===ty)&&(!kw||(x.title||"").toLowerCase().includes(kw)));
+  $("listCount").textContent="（"+list.length+" / "+all.length+" 套）";
+  $("list").querySelector("tbody").innerHTML=list.map((x,i)=>
+    '<tr><td class="n">'+(i+1)+'</td><td>'+esc(LEVELS[x.level]||x.level)+'</td><td>'+(TYPE_NAMES[x.type]||x.type)+
+    '</td><td>'+esc(x.title||"")+'</td><td class="n">'+(x.count||0)+'</td><td class="muted">'+esc(x.file||"")+'</td></tr>'
+  ).join("")||'<tr><td colspan="6" class="muted">没有匹配的套</td></tr>';
+}
+function exportCsv(){
+  const head=["难度档","题型","文件名","标题","题量"];
+  const lines=[head.join(",")];
+  all.forEach(x=>lines.push([LEVELS[x.level]||x.level,TYPE_NAMES[x.type]||x.type,x.file,x.title,x.count||0].join(",")));
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="AWTS-题库清单-"+new Date().toISOString().slice(0,10)+".csv"; a.click();
+}
+$("btnRefresh").addEventListener("click",loadBank);
+$("btnCsv").addEventListener("click",exportCsv);
+$("fLv").addEventListener("change",renderList);
+$("fTy").addEventListener("change",renderList);
+$("fKw").addEventListener("input",renderList);
+</script>
+<script>
+(function(){
+  // 门禁与「金考帮」对齐：①账号登录且为管理员/教师账户 ②独立模糊口令换 30 分钟令牌
+  var gate=document.getElementById("qbGate"), pwd=document.getElementById("qbPwd"), err=document.getElementById("qbPwdErr");
+  var tip=document.getElementById("qbGateTip"), okBtn=document.getElementById("qbPwdOk");
+  function tok(){ try{ return sessionStorage.getItem(TOK_KEY)||""; }catch(e){ return ""; } }
+  function unlock(){ document.body.classList.remove("locked"); gate.classList.add("hidden"); }
+  function busy(on){ if(okBtn){ okBtn.disabled=!!on; okBtn.textContent=on?"校验中…":"确认"; } }
+  (async function(){
+    if(!window.CLAuth){ if(tip) tip.textContent="登录组件未加载，请刷新页面重试。"; return; }
+    var prof=null;
+    try{ prof=await CLAuth.getProfile(true); }catch(e){}
+    if(!prof){
+      if(tip) tip.innerHTML='本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看。请先到 <a href="/app/00-账号登录/" style="font-weight:700">账号登录</a> 页登录后再回来。';
+      if(okBtn) okBtn.disabled=true; if(pwd) pwd.disabled=true; return;
+    }
+    if(prof.role!=="owner" && prof.role!=="teacher"){
+      if(tip) tip.innerHTML='当前账号（学生）无权查看题库一览；如需教研使用，请用 <b>教师账户</b> 或 <b>管理员</b> 登录。';
+      if(okBtn) okBtn.disabled=true; if(pwd) pwd.disabled=true; return;
+    }
+    if(tip) tip.textContent="已确认身份："+(prof.role==="owner"?"管理员":"教师账户")+"，再输入独立口令即可进入。";
+    if(tok()){ unlock(); loadBank(); return; }
+    setTimeout(function(){ try{ pwd.focus(); }catch(e){} },50);
+  })();
+  async function submit(){
+    if(!pwd||!pwd.value){ if(err) err.textContent="请输入独立口令"; return; }
+    busy(true); if(err) err.textContent="";
+    try{
+      var at=""; try{ at=(await CLAuth.getAccessToken())||""; }catch(e){}
+      var r=await fetch("/api/qb-admin?action=token&pass="+encodeURIComponent(pwd.value),{headers:{Authorization:"Bearer "+at}});
+      var d=await r.json().catch(function(){return{};});
+      if(!r.ok){ if(err) err.textContent=d.error||("校验失败 HTTP "+r.status); busy(false); return; }
+      try{ sessionStorage.setItem(TOK_KEY,d.token||""); }catch(e){}
+      unlock(); loadBank();
+    }catch(e){ if(err) err.textContent="校验失败："+e.message; }
+    busy(false);
+  }
+  if(okBtn) okBtn.addEventListener("click",submit);
+  if(pwd) pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+})();
+</script>
+</body>
+</html>

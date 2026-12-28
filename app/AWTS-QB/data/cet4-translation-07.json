@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-07.json",
+  "title": "四级翻译 · 长城（07）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "长城"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "长城是中国古代最伟大的工程之一，全长两万多公里。它始建于两千多年前，历代不断修建，主要用来抵御外敌。长城沿山脊修建，地势险要，工程艰巨。如今，长城已成为世界著名的旅游景点，每年吸引数百万游客。保护长城的历史风貌，是每个人应尽的责任。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Great Wall is one of the greatest projects of ancient China, stretching more than twenty thousand kilometres. Its construction began over two thousand years ago and continued in later dynasties, mainly to defend against invaders. Built along mountain ridges, the wall stands on difficult terrain and represents an enormous engineering effort. Today it has become a world-famous tourist attraction, drawing millions of visitors every year. Protecting the historical appearance of the Great Wall is a duty shared by everyone.",
+  "notes": [
+   "抵御外敌 defend against invaders",
+   "沿山脊修建 built along mountain ridges",
+   "历史风貌 historical appearance"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-22.json",
+  "title": "四级翻译 · 武术（22）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "武术"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "武术是中国传统的体育运动，讲究内外兼修。练习武术不仅能增强体质，还能培养意志和纪律。太极拳是最流行的流派之一，动作缓慢柔和，适合各个年龄段的人练习。如今，武术进入了学校体育课，也吸引了不少外国爱好者前来学习。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Martial arts are a traditional sport in China and stress the training of both body and mind. Practising martial arts not only strengthens the body but also builds willpower and discipline. Tai chi is one of the most popular styles; its movements are slow and gentle, which suits people of all ages. Today martial arts have entered school physical education classes and also attract many foreign lovers who come to learn.",
+  "notes": [
+   "内外兼修 train both body and mind",
+   "流派 styles",
+   "适合各个年龄段 suit people of all ages"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

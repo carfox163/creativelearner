@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-03.json",
+  "title": "四级翻译 · 茶文化（03）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "茶文化"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "茶起源于中国，已有数千年的历史。中国人不仅把茶当作饮料，也把它看作待客的礼节。客人来访时，主人往往先泡一壶茶。不同地区有不同的饮茶习惯：南方人偏爱绿茶，北方人喜欢花茶，西部地区则常喝砖茶。近年来，奶茶在年轻人中十分流行，但传统茶馆依然吸引着许多爱好者。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Tea originated in China and has a history of thousands of years. The Chinese regard tea not only as a drink but also as a way of receiving guests. When a guest arrives, the host usually makes a pot of tea first. Drinking habits differ from region to region: people in the south prefer green tea, those in the north like scented tea, and brick tea is common in the west. In recent years, milk tea has become very popular among young people, yet traditional tea houses still attract many lovers of tea.",
+  "notes": [
+   "起源于 originate in",
+   "待客的礼节 a way of receiving guests",
+   "砖茶 brick tea"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

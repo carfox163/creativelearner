@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-10.json",
+  "title": "四级翻译 · 外卖（10）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "外卖"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "外卖服务在中国城市中非常普遍。顾客在手机上下单，骑手通常在半小时内把饭菜送到门口。外卖方便了忙碌的上班族和学生，也创造了大量就业机会。但外卖包装带来的垃圾问题日益严重。一些平台开始推广可降解餐盒，并鼓励顾客选择“不需要餐具”。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Food delivery is very common in Chinese cities. Customers place orders on their phones, and riders usually bring the meal to the door within half an hour. Delivery makes life easier for busy office workers and students, and it has created a large number of jobs. Yet the rubbish from delivery packaging is becoming a serious problem. Some platforms have begun to promote degradable boxes and to encourage customers to choose \"no tableware needed\".",
+  "notes": [
+   "骑手 riders",
+   "可降解餐盒 degradable boxes",
+   "就业机会 jobs"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

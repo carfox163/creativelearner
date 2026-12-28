@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-11.json",
+  "title": "四级翻译 · 四合院（11）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "四合院"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "四合院是北京传统的住宅形式。院子四面建房，中间是露天的庭院，一家人住在其中，既方便又安静。四合院体现了中国传统的家庭观念和居住智慧。随着城市发展，许多四合院被拆除，保留下来的多已成为文物保护单位或改造成旅馆、博物馆。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The courtyard house is a traditional form of residence in Beijing. Houses are built on four sides of an open courtyard in the middle, where a whole family lives together in comfort and quiet. Such houses reflect traditional Chinese ideas about family and wisdom in housing design. With the growth of the city, many courtyard houses have been pulled down, and most of those kept have become protected sites or been turned into hotels and museums.",
+  "notes": [
+   "四合院 courtyard house",
+   "文物保护单位 protected sites",
+   "改造成 be turned into"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet4",
+  "type": "translation",
+  "file": "cet4-translation-27.json",
+  "title": "四级翻译 · 城市地铁（27）",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中译英",
+   "城市地铁"
+  ],
+  "words_min": 55,
+  "words_max": 130,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English.",
+  "stem": "地铁是许多中国大城市最主要的公共交通方式。它以准时、快速、不受路面拥堵影响而受到欢迎。乘客可以用手机扫码进站，换乘时跟随指示牌即可。为了安全，地铁站设有安检，并在高峰时段增加工作人员。一些城市的地铁还设有女性专用车厢。",
+  "requirements": [
+   "原文约 80–130 字，译文约 60–120 词",
+   "忠实原意，数字、专名准确",
+   "句式符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The subway is the main form of public transport in many large Chinese cities. It is popular for being punctual, fast and free from road congestion. Passengers can enter the station by scanning a code with their phones, and follow the signs when changing lines. For safety, stations have security checks and add staff during rush hours. Some cities also provide women-only carriages on the subway.",
+  "notes": [
+   "准时 punctual",
+   "安检 security checks",
+   "女性专用车厢 women-only carriages"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
