@@ -95,6 +95,12 @@
     <p class="tip" style="margin-top:8px">每天只排一件事，约 6–20 分钟：把最常犯的问题与手上的错题按优先级铺到这一周。做完点「打勾」记录，下周一自动重排。想多练就点「再来一遍」，同一任务可重复。</p>
   </div>
 
+  <div class="card" id="netCard" style="display:none">
+    <h2>📈 本周净进步 <span class="tip" id="netHint">补回来的 vs 新错的</span></h2>
+    <div id="netBox"></div>
+    <p class="tip" style="margin-top:8px">补回＝这周在作业页把错题重做全对的题数；新错＝这周提交的作业里答错的客观题数。只统计近 7 天。</p>
+  </div>
+
   <div class="card" id="fixedCard" style="display:none">
     <h2 id="fixedHd">✅ 已经补回来的错题 <span class="tip" id="fixedHint"></span></h2>
     <div id="fixedBox"></div>
@@ -326,6 +332,38 @@
     out+='</div>';
     return out;
   }
+  // 本周净进步：近 7 天「补回来的」与「新错的」对比
+  function renderNet(){
+    var card=$("netCard"), box=$("netBox"); if(!card||!box) return;
+    var now=Date.now(), WK=7*86400000;
+    var fixed=0, fixedN=0;
+    try{
+      var a=JSON.parse(localStorage.getItem("cl_redo_fixed_v1")||"[]");
+      (Array.isArray(a)?a:[]).forEach(function(x){
+        var t=x&&x.at?new Date(x.at).getTime():0;
+        if(t&&(now-t)<WK){ fixed+=Number(x.n||0); fixedN++; }
+      });
+    }catch(e){}
+    var bad=0, badN=0;
+    (hwRows||[]).forEach(function(x){
+      var t=x&&x.sub?new Date(x.sub).getTime():0;
+      if(t&&(now-t)<WK){ bad+=x.wrong.length; badN++; }
+    });
+    if(!fixed&&!bad){ card.style.display="none"; return; }
+    card.style.display="";
+    var net=fixed-bad;
+    var netColor=net>0?"#2e9e6b":(net<0?"#c9721a":"#7a8890");
+    var verdict = net>0 ? "这周补回来的比新错的多 "+net+" 道，方向是对的，保持。"
+      : (net<0 ? "这周新错比补回多 "+(-net)+" 道，先把错题本清一清，别急着开新题。"
+               : "这周补回与新错持平，把还没补的那几道挑出来做掉就能转正。");
+    box.innerHTML='<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:baseline">'+
+      '<span style="font-size:13px">补回 <b style="color:#2e9e6b;font-size:20px">'+fixed+'</b> 道'+(fixedN?('（'+fixedN+' 份）'):'')+'</span>'+
+      '<span style="font-size:13px">新错 <b style="color:#c9721a;font-size:20px">'+bad+'</b> 道'+(badN?('（'+badN+' 份）'):'')+'</span>'+
+      '<span style="font-size:13px">净 <b style="color:'+netColor+';font-size:20px">'+(net>0?"+":"")+net+'</b> 道</span>'+
+      '</div><div class="tip" style="margin-top:8px;color:'+netColor+'">'+verdict+'</div>';
+    $("netHint").textContent="近 7 天";
+  }
+
   // 已经补回来的错题（作业页重做全对时落盘 cl_redo_fixed_v1）
   var FIXED_LS = "cl_redo_fixed_v1";
   function renderFixed(){
@@ -444,6 +482,7 @@
       hwRows = rows.sort(function(a,b){ return String(b.sub||"").localeCompare(String(a.sub||"")); });
       renderDrill();
       renderWeek();
+      renderNet();
       var total=rows.reduce(function(a,x){ return a+x.wrong.length; },0);
       $("hwCount").textContent = rows.length ? ("共 "+total+" 道 · 来自 "+rows.length+" 份") : "";
       if(!rows.length){
@@ -464,6 +503,7 @@
       box.innerHTML='<div class="empty">读取作业记录失败（可能未登录或网络问题）：'+esc(String(e.message||e))+'</div>';
       renderDrill();
       renderWeek();
+      renderNet();
     }
   }
 
@@ -493,6 +533,7 @@
     renderDrill();
     renderWeek();
     renderFixed();
+    renderNet();
     loadCloud();
     loadCloudWeek();
     loadHomework();
