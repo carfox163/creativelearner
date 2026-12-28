@@ -962,7 +962,8 @@ D"></textarea>
       text:(t.direction?t.direction+"\n\n":"")+(reqs.length?("要求："+reqs.join(" · ")):""),
       quiz:[{ q:(t.stem||m.title||"请完成本套任务"),
         ans:(r.model||""),
-        explain:("评分要点（满分 "+(m.total||15)+"）："+rub+(r.notes&&r.notes.length?("；表达要点："+r.notes.join("；")):"")) }]
+        score:Number(m.total||15),
+        explain:("满分 "+(m.total||15)+"："+rub+(r.notes&&r.notes.length?("；表达要点："+r.notes.join("；")):"")) }]
     };
   }
   function passageGid(bank, file, pi){ return bank+"|"+file+"|"+pi; }
