@@ -525,6 +525,24 @@
       if(res && res.ok){ wkData=(await res.json().catch(function(){return{};}))||{}; }
     }catch(e){ console.warn("本周计划读取失败",e); }
   }
+  // 一键站内提醒：只发给本周 0 天的学生，24 小时内不重复，需先选中一个班
+  async function notifyWeek(){
+    var cls=document.getElementById("classFilter").value;
+    if(!cls){ await CLUI.alert("请先在下方的「全部班级」筛选里选一个班级，再点提醒——避免一次性发给全站学生。"); return; }
+    var text=await CLUI.prompt({ title:"提醒「"+cls+"」还没开始的学生",
+      text:"会给本周 0 天的学生各发一条站内私信（24 小时内已提醒过的不重复发）。留空则用默认文案：\n本周 15 分钟计划还没开始～到学习台「复盘中心」里的「本周 15 分钟计划」，每天只排一件事（约 10–15 分钟），按顺序练完点个打勾就行。",
+      placeholder:"想自定义一句提醒（可留空）", confirmText:"发送", cancelText:"取消" });
+    if(text==null) return;
+    await freshToken();
+    var res=await fetch("/api/users-admin",{method:"POST",
+      headers:{"Content-Type":"application/json", ...(token?{"Authorization":"Bearer "+token}:{})},
+      body:JSON.stringify({action:"notify-week", class_name:cls, text:String(text||"").trim()})});
+    var d={}; try{ d=await res.json(); }catch(e){}
+    if(!res.ok){ await CLUI.alert(d.error||"提醒失败"); return; }
+    await CLUI.alert(d.message||"已发送");
+    renderWeekPlan(rows);
+  }
+
   function renderWeekPlan(list){
     var box=document.getElementById("wkBox"); if(!box) return;
     var cs=wkData.classes||[];
@@ -555,6 +573,7 @@
     box.innerHTML='<div class="clu-group" style="gap:10px;margin-bottom:8px">'+
       '<span class="badge '+tone+'">参与率 '+rate+'%（'+sta+'/'+tot+'）· '+toneTxt+'</span>'+
       '<span class="badge">平均 '+(tot?Math.round(wsum/tot*10)/10:0)+' 天 / 人</span>'+
+      '<button class="btn btn-ghost btn-sm" type="button" id="wkNotify">提醒还没开始的学生</button>'+
       '</div>'+
       '<div class="table-scroll"><table><thead><tr><th>班级</th><th>人数</th><th>已参与</th><th>参与率</th><th>平均天数</th><th>还没开始</th></tr></thead><tbody>'+
       groups.map(function(g){
@@ -564,6 +583,8 @@
           '<td>'+(g.zero.length?esc(g.zero.slice(0,6).join("、"))+(g.zero.length>6?(" 等 "+g.zero.length+" 人"):""):"—")+'</td></tr>';
       }).join("")+'</tbody></table></div>'+
       '<p class="tip" style="margin:8px 0 0">「还没开始」列出本周至今 0 天的学生，可直接在班级群里提醒；这里只做查看，不改任何成绩。</p>';
+    var nb=document.getElementById("wkNotify");
+    if(nb) nb.addEventListener("click", function(){ notifyWeek(); });
   }
 
   function needLogin(){ showGate("登录已失效或尚未登录：请从管理控制台重新进入，或重新登录一次。"); }

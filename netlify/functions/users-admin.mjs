@@ -1331,6 +1331,91 @@ export default async (req) => {
       return json(200, { ok: true, code: patch.code || cur.code, message: "班级已更新" + (patch.name ? "，并同步了学生、作业与班级内容" : "") });
     }
 
+    // ---------- 提醒本周计划未开始的学生（教师/管理员，站内私信，24 小时内不重复）----------
+    if (action2 === "notify-week") {
+      if (actor.role === "student") return json(403, { error: "只有教师或管理员可以提醒" });
+      const clsName = String(body.class_name || "").trim();
+      if (!clsName) return json(400, { error: "请指定班级" });
+      if (actor.role === "teacher") {
+        const sc = Array.isArray(actor.scope) ? actor.scope : [];
+        if (sc.indexOf("*") < 0 && sc.indexOf(clsName) < 0) return json(403, { error: "不在你的管辖班级范围" });
+      }
+      // 本周一（北京时间），与 week-plan 一致
+      const bjNow2 = new Date(Date.now() + 8 * 3600000);
+      const dow2 = (bjNow2.getUTCDay() + 6) % 7;
+      const monUTC2 = Date.UTC(bjNow2.getUTCFullYear(), bjNow2.getUTCMonth(), bjNow2.getUTCDate() - dow2);
+      const monStr2 = new Date(monUTC2).toISOString().slice(0, 10);
+      const since2 = new Date(monUTC2 - 8 * 3600000).toISOString();
+
+      const pr = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(clsName) +
+        "&role=eq.student&select=id,real_name,nickname,student_no&limit=500", { headers: sbHeaders() });
+      const prows = pr.ok ? await pr.json().catch(function () { return []; }) : [];
+      const stu = Array.isArray(prows) ? prows : [];
+      if (!stu.length) return json(200, { ok: true, sent: 0, skipped: 0, message: "该班没有学生账号" });
+
+      let recs2 = [];
+      try {
+        const rr = await fetch(SUPABASE_URL + "/rest/v1/activity_records?tool=eq.review_week&created_at=gte." +
+          encodeURIComponent(since2) + "&select=user_id,payload,created_at&order=created_at.desc&limit=3000",
+          { headers: sbHeaders() });
+        const rows2 = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+        recs2 = Array.isArray(rows2) ? rows2 : [];
+      } catch (e) { recs2 = []; }
+      const dmap = {};
+      recs2.forEach(function (r) {
+        if (!r.user_id || dmap[r.user_id]) return;
+        const p = r.payload || {};
+        if (p.mon !== monStr2) return;
+        dmap[r.user_id] = Array.isArray(p.done) ? p.done.length : 0;
+      });
+
+      const want = Array.isArray(body.ids) && body.ids.length
+        ? stu.filter(function (p) { return body.ids.indexOf(p.id) >= 0; })
+        : stu.filter(function (p) { return !dmap[p.id]; });
+      if (!want.length) return json(200, { ok: true, sent: 0, skipped: 0, message: "该班所有学生本周都已开始，无需提醒" });
+
+      // 24 小时内已提醒过的不重复发
+      const iso24 = new Date(Date.now() - 24 * 3600000).toISOString();
+      let already = {};
+      try {
+        const mr = await fetch(SUPABASE_URL + "/rest/v1/messages_dm?from_id=eq." + encodeURIComponent(actor.id) +
+          "&created_at=gte." + encodeURIComponent(iso24) + "&content=like." + encodeURIComponent("【本周计划】*") +
+          "&select=to_id&limit=1000", { headers: sbHeaders() });
+        const mrows = mr.ok ? await mr.json().catch(function () { return []; }) : [];
+        (Array.isArray(mrows) ? mrows : []).forEach(function (m) { already[m.to_id] = 1; });
+      } catch (e) { already = {}; }
+
+      const text = String(body.text || "").trim().slice(0, 200) ||
+        "本周 15 分钟计划还没开始～到学习台「🧭 复盘中心」里的「🗓 本周 15 分钟计划」，每天只排一件事（约 10–15 分钟），按顺序练完点个打勾就行。";
+      const content = "【本周计划】" + text;
+      const rows = [];
+      want.forEach(function (p) {
+        if (already[p.id]) return;
+        rows.push({
+          from_id: actor.id, from_name: actor.real_name || actor.realName || actor.name || "", from_role: actor.role,
+          from_account: actor.account || "", to_id: p.id, to_name: p.real_name || p.nickname || p.student_no || "",
+          to_role: "student", class_name: clsName, content: content
+        });
+      });
+      const skipped = want.length - rows.length;
+      if (!rows.length) return json(200, { ok: true, sent: 0, skipped: skipped, message: "这些学生 24 小时内已经提醒过一次，本次未重复发送" });
+
+      let sent = 0;
+      for (let i = 0; i < rows.length; i += 100) {
+        const chunk = rows.slice(i, i + 100);
+        const ins = await fetch(SUPABASE_URL + "/rest/v1/messages_dm", {
+          method: "POST", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(chunk)
+        });
+        if (ins.ok) sent += chunk.length;
+      }
+      await auditLog(req, actor, "notify-week", { type: "class", id: "", account: clsName },
+        { sent: sent, skipped: skipped, week_mon: monStr2 });
+      return json(200, {
+        ok: true, sent: sent, skipped: skipped,
+        message: "已提醒 " + sent + " 名学生" + (skipped ? ("（" + skipped + " 人 24 小时内已提醒过，未重复发）") : "") + "。"
+      });
+    }
+
     // ---------- 班级合并：把 A 班并进 B 班（仅管理员），A 班随后停用 ----------
     if (action2 === "class-merge") {
       if (actor.role !== "owner") return json(403, { error: "只有管理员可以合并班级" });
