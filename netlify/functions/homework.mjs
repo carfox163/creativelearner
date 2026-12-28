@@ -32,14 +32,68 @@ async function autoHomeworkTitle(actor, kind, bank) {
   const kindLabel = kind === "exam" ? "考试" : "作业";
   const who = (surnameOf(actor.name) || "任课") + "老师";
   let seq = 1;
+  let existing = [];
   try {
     const c = await fetch(SUPABASE_URL + "/rest/v1/homework?author_id=eq." + encodeURIComponent(actor.id) +
-      "&kind=eq." + kind + "&select=id", { headers: sbHeaders({ Prefer: "count=exact" }) });
-    const rows = c.ok ? await c.json().catch(function () { return []; }) : [];
-    seq = (Array.isArray(rows) ? rows.length : 0) + 1;
+      "&kind=eq." + kind + "&select=title", { headers: sbHeaders({ Prefer: "count=exact" }) });
+    existing = c.ok ? await c.json().catch(function () { return []; }) : [];
+    seq = (Array.isArray(existing) ? existing.length : 0) + 1;
   } catch (e) { seq = 1; }
-  return who + "的" + bankLabel + kindLabel + "（" + seq + "）";
+  // 序号可能撞名（删除过作业、或同一序号被历史数据占用）：一路往后推到不重复为止
+  const taken = {};
+  (Array.isArray(existing) ? existing : []).forEach(function (r) { taken[String(r.title || "")] = 1; });
+  let title = who + "的" + bankLabel + kindLabel + "（" + seq + "）";
+  let guard = 0;
+  while (taken[title] && guard < 200) { seq += 1; title = who + "的" + bankLabel + kindLabel + "（" + seq + "）"; guard += 1; }
+  return title;
 }
+
+// 小题分值非必填：题库没预设分值时，按真题卷的题型标准分兜底（相对分，成绩最终换算百分制）
+const STD_SCORE = {
+  short_news: 1, long_conversation: 1, listening_passage: 2, lecture: 2, dictation: 1, retelling: 2,
+  banked: 0.5, matching: 1, careful: 2, reading: 2,
+  single: 1, multiple: 1, judge: 1, fill: 1, blank: 1, short: 2, summary: 3, conclude: 2,
+  translation: 3, writing: 5
+};
+function stdScore(type, bank) {
+  const t = String(type || "single").toLowerCase();
+  if (STD_SCORE[t] != null) return STD_SCORE[t];
+  if (/AALTS/i.test(String(bank || ""))) return 1;
+  return 1;
+}
+
+// ---------------------------------------------------------------------------
+// 听力篇判定（兼容 A-10 之前创建的存量卷：那些卷没有 glisten 字段，
+// 学生端会把听力原文当「阅读材料」整篇展示出来 —— 等于听力可以看稿作答。
+// 判据按可靠性排序，标题不可信：线上存在「听力作业」里装阅读文章的旧卷。）
+// ---------------------------------------------------------------------------
+const LISTEN_TYPES = ["listening", "listen", "dictation", "retelling", "short_news", "long_conversation",
+  "passage", "lecture", "news", "conversation"];
+function looksLikeListenScript(text) {
+  const head = String(text || "").slice(0, 240);
+  // 听力稿特征：播音角色标记（N: / W: / M: / Q: / Man: / Woman: / Narrator:）
+  if (/^\s*(N|W|M|Q|Man|Woman|Narrator|Speaker|Announcer)\s*[:：]/im.test(head)) return true;
+  return false;
+}
+function inferListen(q) {
+  const p = String(q.passage || "");
+  if (looksLikeListenScript(p)) return true;
+  const tag = String(q.bank || "") + " " + String(q.source || "") + " " + String(q.gbank || "");
+  if (/AALTS/i.test(tag)) return true;
+  const t = String(q.type || "").toLowerCase();
+  if (LISTEN_TYPES.some(function (k) { return t === k; })) return true;
+  return false;
+}
+// 给一份卷的所有题目补齐 glisten / glang（不改动已有明确值的题目）
+function normalizeListenFlags(hw) {
+  if (!hw || !hw.paper_json || !Array.isArray(hw.paper_json.questions)) return hw;
+  hw.paper_json.questions.forEach(function (q) {
+    if (q.glisten === undefined || q.glisten === null) q.glisten = inferListen(q);
+    if (!q.glang) q.glang = /[\u4e00-\u9fff]/.test(String(q.passage || q.stem || "").slice(0, 200)) ? "zh" : "en";
+  });
+  return hw;
+}
+
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY =
@@ -305,23 +359,50 @@ export default async (req) => {
     }
     const up = await fetch(q, { headers: sbHeaders() });
     const rows = up.ok ? await up.json().catch(function () { return []; }) : [];
+    function meta(paperJson) {
+      const qs0 = (paperJson && Array.isArray(paperJson.questions)) ? paperJson.questions : [];
+      return {
+        question_count: qs0.length,
+        banks: Array.from(new Set(qs0.map(function (x) { return String(x.bank || x.source || "qb"); }))),
+        types: Array.from(new Set(qs0.map(function (x) { return String(x.type || "single"); })))
+      };
+    }
     const items = (Array.isArray(rows) ? rows : []).map(function (r) {
+      const m = meta(r.paper_json);
       return {
         id: r.id, title: r.title, class_name: r.class_name, shared: !!r.shared,
         owner_id: r.owner_id, owner_name: r.owner_name, created_at: r.created_at,
         label: r.title,
         sharer: r.owner_name || "教师",
         mine: !!(actor && r.owner_id === actor.id),
-        question_count: (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions.length : 0,
-        banks: (function () {
-          const qs0 = (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions : [];
-          return Array.from(new Set(qs0.map(function (q) { return String(q.bank || q.source || "qb"); })));
-        })(),
-        types: (function () {
-          const qs0 = (r.paper_json && Array.isArray(r.paper_json.questions)) ? r.paper_json.questions : [];
-          return Array.from(new Set(qs0.map(function (q) { return String(q.type || "single"); })));
-        })()
+        from_hw: false,
+        question_count: m.question_count, banks: m.banks, types: m.types
       };
+    });
+    // 已经发布过的作业/考试也进「我的自建试题」：教师不必再另存一次就能分享或引用重发
+    let hq = SUPABASE_URL + "/rest/v1/homework?select=id,title,class_name,paper_json,author_id,author_name,created_at,status" +
+      "&order=created_at.desc&limit=200";
+    if (actor.role !== "owner") hq += "&author_id=eq." + encodeURIComponent(actor.id);
+    const hp2 = await fetch(hq, { headers: sbHeaders() });
+    const hrows = hp2.ok ? await hp2.json().catch(function () { return []; }) : [];
+    const seen = {};
+    items.forEach(function (it) {
+      const m = it.question_count + "|" + String(it.title || "");
+      seen[m] = 1;
+    });
+    (Array.isArray(hrows) ? hrows : []).forEach(function (h) {
+      const m2 = meta(h.paper_json);
+      const key = m2.question_count + "|" + String(h.title || "");
+      if (seen[key]) return;                       // 同一套卷已存在于自建库，避免重复列出
+      seen[key] = 1;
+      items.push({
+        id: "hw:" + h.id, title: h.title, class_name: h.class_name, shared: false,
+        owner_id: h.author_id, owner_name: h.author_name, created_at: h.created_at,
+        label: h.title, sharer: h.author_name || "教师",
+        mine: !!(actor && h.author_id === actor.id),
+        from_hw: true,
+        question_count: m2.question_count, banks: m2.banks, types: m2.types
+      });
     });
     return json(200, { items: items });
   }
@@ -382,6 +463,9 @@ export default async (req) => {
       "&student_id=eq." + encodeURIComponent(actor.id) + "&limit=1", { headers: sbHeaders() });
     const srows = su.ok ? await su.json().catch(function () { return []; }) : [];
     sub = Array.isArray(srows) ? (srows[0] || null) : null;
+
+    // 兼容存量卷：补齐 glisten / glang，避免听力篇被当成阅读材料整篇展示
+    normalizeListenFlags(hw);
 
     // 学生作答时不返回答案与解析
     if (!isStaff && hw.paper_json && Array.isArray(hw.paper_json.questions)) {
@@ -477,7 +561,11 @@ export default async (req) => {
         options: Array.isArray(q.options) ? q.options.map(function (o) { return clean(o, 500); }).slice(0, 8) : [],
         answer: clean(q.answer, 900),
         explain: clean(q.explain, 4000),
-        score: Math.max(0, Math.min(100, Number(q.score || 0))),
+        score: (function () {
+          const v = Math.max(0, Math.min(100, Number(q.score || 0)));
+          return v > 0 ? v : stdScore(q.type, q.bank || body.bank);
+        })(),
+        gid: clean(q.gid, 60),
         glisten: !!q.glisten,
         glang: (q.glang === "zh" ? "zh" : "en")
       };
@@ -496,8 +584,38 @@ export default async (req) => {
 
   if (action2 === "load-custom-paper" || action2 === "toggle-custom-share" || action2 === "delete-custom-paper") {
     if (!isStaff) return json(403, { error: "仅教师与校管理员可访问自建试题库" });
-    const id = clean(body.id, 40);
-    if (!id) return json(400, { error: "缺少试题 id" });
+    const rawId = clean(body.id, 60);
+    if (!rawId) return json(400, { error: "缺少试题 id" });
+    // 来自「已发布作业/考试」的卷（id 带 hw: 前缀）：先取作业原文，再做分享/引用
+    if (rawId.indexOf("hw:") === 0) {
+      const hwId = rawId.slice(3);
+      const hg = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(hwId) +
+        "&select=id,title,class_name,paper_json,author_id,author_name&limit=1", { headers: sbHeaders() });
+      const hrows2 = hg.ok ? await hg.json().catch(function () { return []; }) : [];
+      const h = Array.isArray(hrows2) ? hrows2[0] : null;
+      if (!h) return json(404, { error: "这套作业/考试不存在或已删除" });
+      const mineHw = actor.role === "owner" || h.author_id === actor.id;
+      if (action2 === "load-custom-paper") {
+        return json(200, { paper: h.paper_json, title: h.title, label: h.title,
+          sharer: h.author_name || "教师", shared: false, mine: mineHw, from_hw: true });
+      }
+      if (!mineHw) return json(403, { error: "只能分享本人发布的作业/考试" });
+      if (action2 === "delete-custom-paper") return json(400, { error: "已发布的作业/考试请在作业列表里删除，不能从自建库删" });
+      // 分享：把该卷复制进自建试题库并标记公开，其他教师就能在共享区看到
+      const ins = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers", {
+        method: "POST", headers: sbHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify({
+          title: h.title, owner_id: actor.id, owner_name: actor.name,
+          class_name: h.class_name || "", paper_json: h.paper_json, shared: !!body.shared
+        })
+      });
+      if (!ins.ok) return json(502, { error: "分享失败，请稍后重试" });
+      const irows = await ins.json().catch(function () { return []; });
+      const np = Array.isArray(irows) ? irows[0] : null;
+      return json(200, { ok: true, shared: !!body.shared, id: np ? np.id : null,
+        message: body.shared ? "已公开分享：其他教师与管理员可在共享试卷里看到这套卷" : "已保存到我的自建试题库" });
+    }
+    const id = rawId;
     const g = await fetch(SUPABASE_URL + "/rest/v1/qb_custom_papers?id=eq." + encodeURIComponent(id) + "&select=*&limit=1", { headers: sbHeaders() });
     const grows = g.ok ? await g.json().catch(function () { return []; }) : [];
     const p = Array.isArray(grows) ? grows[0] : null;
@@ -546,7 +664,12 @@ export default async (req) => {
         options: Array.isArray(q.options) ? q.options.map(function (o) { return clean(o, 500); }).slice(0, 8) : [],
         answer: clean(q.answer, 900),
         explain: clean(q.explain, 4000),
-        score: Math.max(0, Math.min(100, Number(q.score || 0))),
+        score: (function () {
+          const v = Math.max(0, Math.min(100, Number(q.score || 0)));
+          return v > 0 ? v : stdScore(q.type, q.bank || body.bank);
+        })(),
+        // 篇标识必须保留：学生端按篇分组（一篇 = 一个固定单位），丢了 gid 只能按正文猜
+        gid: clean(q.gid, 60),
         // 听力篇：学生端不展示文字稿（朗读/播放仍用 passage 原文）
         glisten: !!q.glisten,
         glang: (q.glang === "zh" ? "zh" : "en")

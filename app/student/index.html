@@ -91,15 +91,14 @@
     <div class="card">
       <h2>🚀 开始练习</h2>
       <div class="quick">
-        <a href="../AALTS-QB/"><b>去听力题库自主学习/训练</b><span>AALTS-QB · 分套练习</span></a>
-        <a href="../AARTS-QB/"><b>去阅读题库自主学习/训练</b><span>AARTS-QB · 分套练习</span></a>
-        <a href="../AALTS/"><b>听力训练</b><span>AALTS 听力精练</span></a>
-        <a href="../AARTS/"><b>阅读训练</b><span>AARTS 阅读精读</span></a>
+        <a href="../AALTS-QB/"><b>听力题库（分套训练）</b><span>AALTS-QB · 按套练、自动判分</span></a>
+        <a href="../AARTS-QB/"><b>阅读题库（分套训练）</b><span>AARTS-QB · 按套练、自动判分</span></a>
         <a href="../messages/"><b>站内私信</b><span>联系老师或管理员</span></a>
         <a href="../account/"><b>我的账号</b><span>资料 / 改密 / 入班</span></a>
       </div>
       <p class="foot-tip">练习记录会自动同步到云端；换设备登录同一账号即可取回。<br>
-      题库里的自主学习/训练过程与成果，与老师布置的作业、考试成绩一样，可按比例计入综合作业成绩（比例由任课教师设置）。</p>
+      题库训练过程与成果，与老师布置的作业、考试一样，可按比例计入综合作业成绩（比例由任课教师设置）。<br>
+      更多练习：<a href="../AALTS/">听力精练 AALTS</a> · <a href="../AARTS/">阅读精读 AARTS</a></p>
     </div>
   </div>
 </div>
@@ -157,20 +156,33 @@
     var items = (d && d.items) || [];
     var subs = (d && d.submissions) || {};
     var todo = 0, done = 0, sum = 0, cnt = 0;
-    var rows = items.map(function (it) {
+    // 只看「待完成」+ 最近 2 条已提交，避免已提交卷和待办混在一起
+    var pend = [], fin = [];
+    items.forEach(function (it) {
       var sub = subs[it.id] || null;
       var finished = !!(sub && sub.submitted_at);
-      if (finished) { done++; if (sub.percent != null) { sum += Number(sub.percent); cnt++; } }
-      else if (it.status === "published") todo++;
-      var due = it.due_at ? fmt(it.due_at) : "";
+      if (finished) { done++; if (sub.percent != null) { sum += Number(sub.percent); cnt++; } fin.push(it); }
+      else if (it.status === "published") { todo++; pend.push(it); }
+    });
+    pend.sort(function (a, b) {
+      var ta = a.due_at ? new Date(a.due_at).getTime() : Number.MAX_SAFE_INTEGER;
+      var tb = b.due_at ? new Date(b.due_at).getTime() : Number.MAX_SAFE_INTEGER;
+      return ta - tb;
+    });
+    fin.reverse();
+    var rows = pend.concat(fin.slice(0, 2)).map(function (it) {
+      var sub = subs[it.id] || null;
+      var finished = !!(sub && sub.submitted_at);
+      var due = it.due_at ? fmt(it.due_at) : "—";
       var tag = finished ? '<span class="tag done">已提交' + (sub.percent != null ? " · " + sub.percent + " 分（百分制）" : " · 待判分") + "</span>"
         : '<span class="tag todo">待完成</span>';
       return '<div class="item"><div><div class="t">' + esc(it.title || "未命名作业") + "</div>" +
         '<div class="m">' + esc(it.kind === "exam" ? "考试" : "作业") +
         (it.question_count ? " · " + esc(it.question_count) + " 题" : "") +
-        (it.total_score ? " · 卷面 " + esc(it.total_score) + " 分" : "") +
-        (due ? " · 截止 " + esc(due) : "") + " " + tag + "</div></div>" +
-        '<a class="btn ' + (finished ? "btn-ghost" : "btn-primary") + '" href="../homework/">' + (finished ? "查看" : "去作答") + "</a></div>";
+        (it.total_score ? " · 卷面 " + esc(it.total_score) + " 分（按百分制折算）" : "") +
+        " · 截止 " + esc(due) + " " + tag + "</div></div>" +
+        '<a class="btn ' + (finished ? "btn-ghost" : "btn-primary") + '" href="../homework/?hw=' +
+        encodeURIComponent(it.id) + '">' + (finished ? "查看" : "去作答") + "</a></div>";
     });
     // 截止提醒横幅：24 小时内到期且尚未提交的作业/考试
     (function paintBanner(){
@@ -216,7 +228,7 @@
         '<div class="clu-empty-d">' + (noClass ? "用老师发的 8 位班级码入班，就能看到本班公告、作业与讨论。" : esc(msg)) + "</div>" +
         '<div class="clu-empty-a">' + (noClass
           ? '<a class="btn btn-primary" href="../account/">用班级码入班</a><a class="btn btn-ghost" href="../messages/">找老师要班级码</a>'
-          : '<a class="btn btn-ghost" href="../class-board/">进入班级空间</a>') + "</div></div>";
+          : '<a class="btn btn-ghost" href="../messages/">问一下任课老师</a>') + "</div></div>";
       return;
     }
     var posts = (d && d.posts) || [];

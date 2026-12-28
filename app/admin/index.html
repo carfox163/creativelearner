@@ -18,6 +18,8 @@
   .todo-bar a.tb-item b{font-size:16px;color:#c2410c}
   .todo-bar a.tb-item.zero b{color:#0f766e}
   .todo-bar .tb-sub{font-size:12px;color:#64748b;margin-left:auto}
+  .todo-bar .tb-mini{font-size:11.5px;font-weight:600;color:#64748b}
+  .todo-bar .tb-sub a{color:#0b6b8f;font-weight:700;text-decoration:none}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
   .stat{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 16px}
   .stat b{display:block;font-size:24px;font-weight:900;color:var(--brand-d);line-height:1.2}
@@ -68,9 +70,9 @@
 
     <div class="todo-bar" id="todoBar">
       <span class="tb-title">本班待办</span>
-      <a class="tb-item" id="tbUnsub" href="homework/"><b id="tUnsub">—</b> 份作业/考试有人未交</a>
+      <a class="tb-item" id="tbUnsub" href="scores/"><b id="tUnsub">—</b> 人次未交 <span id="tUnsubSub" class="tb-mini"></span></a>
       <a class="tb-item" id="tbGrade" href="scores/"><b id="tGrade">—</b> 份主观题待你批</a>
-      <a class="tb-item" id="tbDue" href="../homework/"><b id="tDue">—</b> 份今日到期</a>
+      <a class="tb-item" id="tbDue" href="scores/"><b id="tDue">—</b> 份今日到期</a>
       <a class="tb-item" id="tbDm" href="../messages/"><b id="tDm">—</b> 条未读私信</a>
       <span class="tb-sub" id="todoHint"></span>
     </div>
@@ -89,7 +91,6 @@
         <p>查名单、建号、改学号与班级、停用、删除、重置密码（默认＝学号）、发布本班通知与维护讨论板。教师账户仅限本人管辖班级。</p>
         <div class="go">
           <a class="btn btn-primary" href="users.html">进入学生管理 →</a>
-          <a class="btn btn-ghost" href="users.html#cardImport">批量导入</a>
         </div>
       </div>
       <div class="mod">
@@ -162,6 +163,7 @@
   "use strict";
   var token="";
   function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
   async function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){await new Promise(function(r){setTimeout(r,100);});w+=100;}return window.CLAuth||null;}
   async function freshToken(){try{token=(await CLAuth.getAccessToken())||"";}catch(e){token="";}return token;}
   function api(path,action,query){
@@ -212,14 +214,19 @@
     api("/api/users-admin","todo").then(function(r){return r.json();}).then(function(x){
       if(!x) return;
       var u=Number(x.unsubmitted)||0, g=Number(x.toGrade)||0, td=Number(x.dueToday)||0;
+      var up=(typeof x.unsubmittedPapers==="number")?x.unsubmittedPapers:null;
       $("tUnsub").textContent=u; $("tGrade").textContent=g;
+      if($("tUnsubSub")) $("tUnsubSub").textContent=up==null?"":("（涉及 "+up+" 份作业/考试）");
       if($("tDue")){ $("tDue").textContent=td; if(!td) $("tbDue").classList.add("zero"); }
       if(u===0) $("tbUnsub").classList.add("zero");
       if(g===0) $("tbGrade").classList.add("zero");
       if(typeof x.unread==="number"){ $("tDm").textContent=x.unread; if(!x.unread)$("tbDm").classList.add("zero"); }
       var top=(x.items||[]).filter(function(i){return i.missing>0;})[0];
-      $("todoHint").textContent = u||g
-        ? ("优先处理："+(top?("《"+top.title+"》还差 "+top.missing+" 人"):"主观题待批 "+g+" 份"))
+      // 「优先处理」要能直接点进去批，不能只是一行说明文字
+      $("todoHint").innerHTML = (u||g||td)
+        ? (top
+            ? ('优先处理：<a href="scores/?hw='+encodeURIComponent(top.id)+'">《'+esc(top.title)+'》还差 '+top.missing+' 人 ›</a>')
+            : ('<a href="scores/">主观题待批 '+g+' 份 ›</a>'))
         : "本班暂无待办，干得漂亮";
     }).catch(function(){});
     if(window.CLUI) CLUI.navCurrent();

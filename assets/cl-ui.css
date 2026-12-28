@@ -31,11 +31,11 @@ nav.clu-nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px
   text-decoration:none;white-space:nowrap}
 nav.clu-nav a.is-home{background:#eef3f5;border-color:#eef3f5;color:var(--cl-ink)}
 nav.clu-nav a[aria-current="page"]{background:var(--cl-brand);border-color:var(--cl-brand);color:#fff}
+/* 手机端：整行换行显示，不横向裁切（避免“返回主页”被挤出屏幕看不见） */
 @media(max-width:720px){
-  nav.clu-nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  nav.clu-nav::-webkit-scrollbar{display:none}
-  nav.clu-nav a{min-height:38px;font-size:13.5px}
+  nav.clu-nav{flex-wrap:wrap;overflow:visible;padding-bottom:0;row-gap:6px;column-gap:6px}
+  nav.clu-nav a{min-height:38px;font-size:13px;padding:6px 11px}
+  nav.clu-nav a.clu-home-link{margin-left:auto}
 }
 
 /* ---------- 按钮 ---------- */
@@ -189,3 +189,18 @@ tr.clu-extra>td.clu-extra-td,tr.clu-extra>td{padding:8px 11px;background:#f8fbfc
 .clu-extra-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .clu-extra-box .btn{padding:6px 10px;font-size:12.5px;min-height:32px}
 @media(max-width:720px){ tr.clu-extra{display:none!important} }
+
+/* ---------- 手机端紧凑行：关键值列常显（分数 / 状态 / 题数等） ---------- */
+@media(max-width:720px){
+  table:not(.clu-plain) td.clu-key{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    font-size:12.5px;font-weight:800;color:var(--cl-brand-d)}
+  table:not(.clu-plain) td.clu-key::before{content:attr(data-label);font-weight:700;color:var(--cl-sub);
+    font-size:11.5px;margin-right:1px}
+  table:not(.clu-plain) tr.clu-open td.clu-key{display:flex}
+  table:not(.clu-plain) tr.clu-open td.clu-key::before{flex:0 0 76px;font-size:12.5px}
+}
+/* 触摸目标：标签类小按钮在手机端不小于 34px */
+@media(max-width:720px){
+  .clu-chips a,.clu-chips button,.tab,.chip,button.tab{min-height:34px}
+}
+

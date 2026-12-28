@@ -17,6 +17,9 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
   h2{font-size:16px;font-weight:900;color:var(--brand-d);margin-bottom:8px}
   .hw{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+  .hw-sec{margin:16px 0 4px;font-weight:800;font-size:14px;color:var(--cl-brand-d,#1f6f8b)}
+  .hw-done{margin-top:18px;border-top:1px dashed var(--line);padding-top:6px}
+  .hw-done>summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--cl-brand-d,#1f6f8b);padding:8px 0;min-height:34px;display:flex;align-items:center}
   .hw:last-child{border-bottom:none}
   .hw .t{font-weight:800;font-size:14.5px}
   .hw .m{font-size:12.5px;color:var(--sub);margin-top:3px}
@@ -78,6 +81,7 @@
     <a href="../class-board/">班级空间</a>
     <a href="../messages/">站内私信</a>
     <a href="../account/">我的账号</a>
+    <a class="clu-home-link" href="../../index.html">返回主页</a>
   </nav>
   <div class="clu-top">
     <h1>我的作业与考试</h1>
@@ -87,7 +91,7 @@
   <div id="gate" class="card hidden"><p class="tip">请先登录学生账号。</p><p><a class="btn btn-primary" href="../00-账号登录/">去登录</a></p></div>
 
   <div id="listCard" class="card hidden">
-    <h2>待完成 / 已发布</h2>
+    <h2>我的作业与考试</h2>
     <div id="listBox"><p class="tip">加载中…</p></div>
     <p class="msg" id="msg"></p>
   </div>
@@ -135,6 +139,11 @@
   "use strict";
   var token="",meId="",cur=null,startTs=0,timerId=null;
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+  // 旧卷没有 glisten 字段：用听力稿的播音标记（N:/W:/M:/Q:/Man:/Woman:）判定，避免听力题整篇泄稿
+  function looksLikeListenScript(t){
+    var head=String(t||"").slice(0,240);
+    return /^\s*(N|W|M|Q|Man|Woman|Narrator|Speaker|Announcer)\s*[:：]/im.test(head);
+  }
   function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
     function p(n){return(n<10?"0":"")+n;}return (d.getMonth()+1)+"月"+p(d.getDate())+"日 "+p(d.getHours())+":"+p(d.getMinutes());}
   async function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){await new Promise(function(r){setTimeout(r,100);});w+=100;}return window.CLAuth||null;}
@@ -169,22 +178,51 @@
       '<a class="btn btn-ghost" href="../AARTS-QB/">去阅读题库自主学习/训练</a></div>'+
       '<div class="clu-empty-d" style="margin-top:8px">题库里的自主学习/训练过程与成果可按比例计入综合作业成绩（比例由任课教师设置）。</div></div>'; return; }
     var box=document.getElementById("listBox");box.innerHTML="";
-    items.forEach(function(x){
+    // —— 分栏：待完成（按截止时间升序，最急在上）/ 已提交（折叠）——
+    var todo=[],done=[];
+    items.forEach(function(x){ (subs[x.id]?done:todo).push(x); });
+    function dueVal(x){ return x.due_at?new Date(x.due_at).getTime():Number.MAX_SAFE_INTEGER; }
+    todo.sort(function(a,b){ return dueVal(a)-dueVal(b); });
+    var overdueN=todo.filter(function(x){ return x.due_at&&Date.now()>new Date(x.due_at).getTime(); }).length;
+
+    function row(x, host){
       var sub=subs[x.id];
       var div=document.createElement("div");div.className="hw";
       var pv=(sub&&sub.percent!=null)?sub.percent:null;
       var st=sub?('<span class="badge ok">已提交'+(pv==null?"（待批）":"　"+pv+" 分（百分制）")+'</span>'):'<span class="badge warn">未提交</span>';
       var overdue=x.due_at&&Date.now()>new Date(x.due_at).getTime();
       div.innerHTML='<div style="flex:1;min-width:220px"><div class="t">'+esc(x.title)+' '+st+'</div>'+
-        '<div class="m">'+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 / 卷面 '+x.total_score+' 分（成绩按百分制）· 截止 '+fmt(x.due_at)+
+        '<div class="m">'+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 · 卷面 '+x.total_score+' 分（最终成绩按百分制折算）· '+(x.due_at?('截止 '+fmt(x.due_at)):'未设截止')+
         (overdue?(x.allow_late?"（可补交）":"（已过截止）"):"")+'</div>'+
         (x.instructions?('<div class="m">'+esc(x.instructions)+'</div>'):"")+'</div>';
       var b=document.createElement("button");
       b.className="btn "+(sub?"btn-ghost":"btn-primary");b.type="button";
       b.textContent=sub?"查看已提交":"开始作答";
       b.addEventListener("click",function(){ openPaper(x,sub); });
-      div.appendChild(b);box.appendChild(div);
-    });
+      div.appendChild(b);host.appendChild(div);
+      return div;
+    }
+
+    if(todo.length){
+      box.insertAdjacentHTML("beforeend",'<div class="hw-sec"><span>待完成 '+todo.length+' 份'+
+        (overdueN?'<b style="color:#c0392b"> · 已过截止 '+overdueN+' 份</b>':'')+'</span></div>');
+      todo.forEach(function(x){ row(x,box); });
+    } else {
+      box.insertAdjacentHTML("beforeend",'<div class="clu-empty"><div class="clu-empty-t">作业与考试都已完成</div>'+
+        '<div class="clu-empty-d">老师发布新的作业或考试后会先出现在这里。</div></div>');
+    }
+    if(done.length){
+      var det=document.createElement("details");det.className="hw-done";det.open=false;
+      det.innerHTML='<summary>已提交 '+done.length+' 份（点开查看得分与解析）</summary>';
+      var wrap=document.createElement("div");det.appendChild(wrap);box.appendChild(det);
+      done.forEach(function(x){ row(x,wrap); });
+    }
+    // 学习台「去作答」直达：/app/homework/?hw=<id>
+    var want=new URLSearchParams(location.search).get("hw");
+    if(want){
+      var hit=items.filter(function(x){ return x.id===want; })[0];
+      if(hit) openPaper(hit,subs[hit.id]);
+    }
   }
 
   async function openPaper(x,sub){
@@ -203,7 +241,8 @@
     var groups=[],gmap={};
     qs.forEach(function(q,qi){
       var key=String(q.gid||q.passage||("_"+qi));
-      if(!gmap[key]){ gmap[key]={key:key,passage:q.passage||"",listen:!!q.glisten,lang:q.glang||q.lang||"en",items:[]}; groups.push(gmap[key]); }
+      var isL=(q.glisten===true)||((q.glisten===undefined||q.glisten===null)?looksLikeListenScript(q.passage):false);
+      if(!gmap[key]){ gmap[key]={key:key,passage:q.passage||"",listen:isL,lang:q.glang||q.lang||"en",items:[]}; groups.push(gmap[key]); }
       gmap[key].items.push(q);
     });
     var TYPE_CN={single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答",summary:"概要写作",conclude:"结论推断",
@@ -275,7 +314,9 @@
       groups.forEach(function(g){ if(g.playBtn) g.playBtn.disabled=true; });
     } else {
       warn.classList.add("hidden");
-      tipEl.textContent=hasListen?("听力可用 · "+(CLListen.isEdge()?"Edge 在线语音":"在线语音已就绪")):"本卷无听力题";
+      tipEl.textContent=hasListen?("听力可用 · "+(CLListen.isEdge()?"Edge 在线语音":"在线语音已就绪")):"本卷为阅读类，无需播放听力";
+      // 没有听力题时不摆「播放听力」按钮，避免学生以为漏听了音频
+      if(playAll) playAll.style.display=hasListen?"":"none";
     }
     function playGroup(g){
       if(!window.CLListen) return;

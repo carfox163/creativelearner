@@ -159,6 +159,13 @@
       body=document.getElementById("body"), msg=document.getElementById("msg"),
       classFilter=document.getElementById("classFilter"), searchBox=document.getElementById("searchBox");
   var token="", me=null, rows=[], allRows=[], hwRecs=[], weights={}, convMap={};
+  var CONV_KEY="cl_conv_cache_v1";
+  function restoreConv(){
+    try{
+      var o=JSON.parse(localStorage.getItem(CONV_KEY)||"null");
+      if(o && o.map && typeof o.map==="object") convMap=o.map;
+    }catch(e){}
+  }
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
   function fmt(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return iso;
@@ -260,21 +267,37 @@
         practice:Number(pv||0),homework:Number(hv||0),exam:Number(ev||0)})});
     var d=await res.json().catch(function(){return{};});
     msg.textContent=d.message||d.error||"已保存";
-    if(res.ok){ weights=d.weights||weights; paintWeights(); render(); }
+    if(res.ok){
+      weights=d.weights||weights; paintWeights(); render();
+      convMap={}; try{ localStorage.removeItem(CONV_KEY); }catch(e){}
+      say((d.message||"比例已保存")+"。比例变了，请重新点「成绩换算」生成新分数");
+    }
   }
   function doConvert(){
+    computeDimOn(rows);                                  // 先按当前筛选刷新维度开关，避免 composite 全 null 导致"没结果"
+    if(!window.CLGrade){
+      say("换算组件未加载（/assets/cl-grade-convert.js），请刷新页面后重试", false);
+      return;
+    }
     var vals=rows.map(composite).filter(function(v){ return v!=null; });
-    if(!vals.length){ msg.textContent="当前筛选下还没有可换算的综合成绩（需要有练习或作业/考试记录）"; return; }
-    var p=window.CLGrade?CLGrade.loadParams():{tm:85,ts:15,dec:1};
-    var res=window.CLGrade?CLGrade.convertScores(vals,{tm:p.tm,ts:p.ts,dec:p.dec}):null;
-    if(!res||res.ok===false){ msg.textContent=(res&&res.error)||"换算失败"; return; }
+    if(!vals.length){
+      say("当前筛选下没有可换算的成绩：需要有练习记录或已判分的作业/考试（未判分的作业不计入综合成绩）", false);
+      return;
+    }
+    var p=CLGrade.loadParams();
+    var res=CLGrade.convertScores(vals,{tm:p.tm,ts:p.ts,dec:p.dec});
+    if(!res||res.ok===false){
+      say((res&&res.error)||"换算失败，请重试", false);
+      return;
+    }
     convMap={};
     var k=0;
     rows.forEach(function(r){ var v=composite(r); if(v!=null){ convMap[r.id]=res.rounded[k]; k++; } });
+    try{ localStorage.setItem(CONV_KEY, JSON.stringify({at:Date.now(), map:convMap})); }catch(e){}
     render();
-    msg.textContent="已按转换器预设（均分 "+p.tm+" / 标准差 "+p.ts+"，保留 "+p.dec+" 位）换算：原综合成绩均分 "+
-      (res.rawStats.mean.toFixed(1))+" → 新均分 "+(res.roundStats.mean.toFixed(1))+"，标准差 "+(res.roundStats.sd.toFixed(1))+
-      "。需要别的预设请点「去转换器调参数」，回来再点一次「成绩换算」。";
+    say("已按转换器预设（均分 "+p.tm+" / 标准差 "+p.ts+"，保留 "+p.dec+" 位）换算 "+vals.length+" 人：原综合成绩均分 "+
+      (res.rawStats.mean.toFixed(1))+" → 新均分 "+(res.roundStats.mean.toFixed(1))+"，标准差 "+res.roundStats.sd.toFixed(1)+
+      "。需要别的预设请点「去转换器调参数」，回来再点一次「成绩换算」。");
   }
 
   function renderStats(list){
@@ -372,6 +395,7 @@
     if(res.status===401){ needLogin(); return; }
     if(!res.ok){ say(d.error||"加载失败",false); return; }
     allRows=d.students||[];
+    restoreConv();                        // 恢复上一次「成绩换算」结果，刷新后不留空列
     classFilter.innerHTML='<option value="">全部班级</option>';
     var cs={}; allRows.forEach(function(r){ if(r.class_name) cs[r.class_name]=1; });
     Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
@@ -471,7 +495,7 @@
     say("已导出作业/考试记录 "+data.length+" 条");
   }
 
-  classFilter.addEventListener("change",function(){ paintWeights(); convMap={}; render(); });
+  classFilter.addEventListener("change",function(){ paintWeights(); render(); });   // 换算结果按学生 id 存，切换班级不必清空
   searchBox.addEventListener("input",render);
   document.getElementById("saveWeightsBtn").addEventListener("click",saveWeights);
   document.getElementById("convertBtn").addEventListener("click",doConvert);

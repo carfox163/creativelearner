@@ -172,9 +172,12 @@
   }
 
   // ---------- 口令门 ----------
-  function showGate(msg){
+  function showGate(msg, noRetry){
     panel.classList.add("hidden");
     gate.classList.remove("hidden");
+    // 已确认权限不足时，「已登录，重试」点了也没用，直接收起来，只留明确出路
+    loginBtn.classList.toggle("hidden", !!noRetry);
+    loginLink.textContent = noRetry ? "用校管理员账号重新登录" : "去账号登录页登录";
     if(typeof msg==="string"){
       gateMsg.className="msg"+(msg?" err":"");
       gateMsg.textContent=msg;
@@ -190,7 +193,20 @@
       if(!TOKEN){gateMsg.className="msg err";gateMsg.textContent="尚未登录，请先到账号登录页用校管理员账号登录。";return;}
       var res=await api("/api/papers-admin?action=me",{method:"GET"});
       var data=await res.json().catch(function(){return{};});
+      if(res.status===403||res.status===401){
+        gateMsg.className="msg err";
+        gateMsg.textContent=(data.error||"无权进入")+"　（当前账号不是校管理员，请退出登录后用校管理员账号登录）";
+        showGate(gateMsg.textContent, true);
+        return;
+      }
       if(!res.ok){gateMsg.className="msg err";gateMsg.textContent=data.error||"无权进入";return;}
+      // action=me 现在对任何登录角色都返回 200 + is_owner：非校管理员在这里一次性说清，不再多发请求
+      if(data.is_owner===false){
+        gateMsg.className="msg err";
+        gateMsg.textContent="论文审核后台仅限校管理员使用（当前是"+((data.role==="teacher")?"教师":(data.role==="student"?"学生":"非校管理员"))+"账号）。请退出后改用校管理员账号登录。";
+        showGate(gateMsg.textContent, true);
+        return;
+      }
       gateMsg.className="msg";gateMsg.textContent="";
       showPanel();
       load();

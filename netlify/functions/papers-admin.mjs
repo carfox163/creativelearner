@@ -53,6 +53,25 @@ export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
   }
+  // 「我是谁」只判登录、不判角色：教师/学生打开本页也能拿到身份，前端据此提示
+  // “仅校管理员可进入”，避免先抛一个 403 让页面卡在“已登录，重试”。
+  const url0 = new URL(req.url, "http://localhost");
+  if (req.method === "GET" && url0.searchParams.get("action") === "me") {
+    let who;
+    try {
+      who = await baseResolveActor(req, { roles: ["owner", "teacher", "student"] });
+    } catch (e) {
+      return json(502, { error: "鉴权服务暂不可用：" + e.message });
+    }
+    if (!who.ok) return json(who.status, { error: who.error, needLogin: !!who.needLogin });
+    return json(200, {
+      ok: true,
+      actor: who.actor,                       // 兼容前端读 d.actor.role
+      role: who.actor.role,
+      is_owner: who.actor.role === "owner",
+      name: who.actor.real_name || who.actor.nickname || who.actor.student_no || ""
+    });
+  }
   let resolved;
   try {
     resolved = await resolveActor(req);
@@ -64,10 +83,6 @@ export default async (req) => {
   }
   const actor = resolved.actor;
 
-  // ---------- 身份 ----------
-  if (req.method === "GET" && new URL(req.url, "http://localhost").searchParams.get("action") === "me") {
-    return json(200, { actor: actor });
-  }
 
   // ---------- 列出全部论文 + 全部评论 ----------
   if (req.method === "GET") {

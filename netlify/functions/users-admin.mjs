@@ -665,6 +665,7 @@ export default async (req) => {
       if (s.graded === false) toGrade += 1;
     });
     let unsubmitted = 0;
+    let unsubmittedPapers = 0;      // 有人未交的作业/考试份数（与上面的"人次"区分口径）
     const items = [];
     hws.forEach(function (h) {
       const clsCount = students.filter(function (p) { return (p.class_name || "") === (h.class_name || ""); }).length;
@@ -672,6 +673,7 @@ export default async (req) => {
       const done = perHw[h.id] || 0;
       const miss = Math.max(0, clsCount - done);
       unsubmitted += miss;
+      if (miss > 0) unsubmittedPapers += 1;
       items.push({ id: h.id, title: h.title, kind: h.kind, class_name: h.class_name, due_at: h.due_at,
         total: clsCount, done: done, missing: miss });
     });
@@ -696,7 +698,8 @@ export default async (req) => {
     const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
     const dueToday = items.filter(function (x) { return x.missing > 0 && cnDay(x.due_at) === today; }).length;
     return json(200, { students: students.length, classes: classes.length, homework: hws.length,
-      unsubmitted: unsubmitted, toGrade: toGrade, unread: unread, dueToday: dueToday, items: items.slice(0, 6) });
+      unsubmitted: unsubmitted, unsubmittedPapers: unsubmittedPapers, toGrade: toGrade, unread: unread,
+      dueToday: dueToday, items: items.slice(0, 6) });
   }
 
   if (req.method === "GET" && action === "scores") {
@@ -800,7 +803,26 @@ export default async (req) => {
         state: state };
     });
     const joined = items.filter(function (x) { return x.state === "joined"; }).length;
-    return json(200, { ok: true, items: items, total: items.length, joined: joined, pending: items.length - joined });
+    // 已注册但没进「导入名单」的学生也补进名册：否则名册 0 行、学生名单 2 人，两个口径对不上
+    try {
+      const inList = {};
+      items.forEach(function (x) { inList[key(x.student_no)] = 1; });
+      const q2 = SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(cls) +
+        "&role=eq.student&select=id,student_no,real_name,class_name,student_code&order=student_no.asc&limit=2000";
+      const p2 = await fetch(q2, { headers: sbHeaders() });
+      const extra = p2.ok ? await p2.json().catch(function () { return []; }) : [];
+      (Array.isArray(extra) ? extra : []).forEach(function (p) {
+        const sn = p.student_code || p.student_no || "";
+        if (!sn || inList[key(sn)] || inList[key(p.student_no || "")]) return;
+        inList[key(sn)] = 1;
+        items.push({ id: null, class_name: p.class_name || cls, student_no: sn, real_name: p.real_name || "",
+          profile_id: p.id, profile_real_name: p.real_name || "", profile_class: p.class_name || "",
+          student_code: p.student_code || "", state: "joined", from_profile: true });
+      });
+      items.sort(function (a, b) { return String(a.student_no).localeCompare(String(b.student_no)); });
+    } catch (e) { /* 补全失败不影响原有名册 */ }
+    const joined2 = items.filter(function (x) { return x.state === "joined"; }).length;
+    return json(200, { ok: true, items: items, total: items.length, joined: joined2, pending: items.length - joined2 });
   }
 
   // ---------- 本班作业/考试提交明细（导出用）----------

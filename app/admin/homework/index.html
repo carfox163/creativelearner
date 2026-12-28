@@ -139,6 +139,7 @@
         </select>
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
         <span class="spacer"></span>
+        <span class="tip" style="margin-right:8px">组卷区默认收起，点右侧展开（题库难度 / 题型 / 篇目都在里面）</span>
         <button class="btn btn-primary" id="newBtn" type="button">＋ 新建作业/考试</button>
       </div>
       <div class="table-scroll">
@@ -321,25 +322,62 @@ D"></textarea>
 
   // ---------- 教师自建试题库 ----------
   var sharedFiltersBound=false;
-  async function loadCustomPapers(){
-    if(!sharedFiltersBound){ sharedFiltersBound=true; bindSharedFilters(); }
-    await freshToken();
-    var res=await api("custom-papers"); var d=await res.json().catch(function(){return{};});
-    customPapers=Array.isArray(d.items)?d.items:[];
+  var cpLoading=false, cpLoadedAt=0;
+  function cpFail(msg){
+    var box=document.getElementById("sharedPapers");
+    if(box) box.innerHTML='<p class="tip">共享试卷读取失败：'+esc(msg||"接口异常")+
+      '　<a href="javascript:void(0)" id="cpRetry">点此重试</a></p>';
+    var rt=document.getElementById("cpRetry");
+    if(rt) rt.addEventListener("click", function(){ cpLoadedAt=0; loadCustomPapers(); });
     var sel=document.getElementById("customList");
-    sel.innerHTML='<option value="">（暂无自建试题）</option>';
-    customPapers.forEach(function(p){
-      if(p.mine===false) return;   // 他人分享的卷走下方“共享”区
-      var o=document.createElement("option");o.value=p.id;
-      o.textContent=(p.shared?"[公开] ":"[私有] ")+(p.label||p.title)+" · "+p.question_count+"题";
-      sel.appendChild(o);
-    });
-    renderShared();
+    if(sel) sel.innerHTML='<option value="">（自建试题读取失败，请点上方重试）</option>';
+  }
+  async function loadCustomPapers(force){
+    if(cpLoading) return;                            // 并发去重：同一页多次调用只发一次请求
+    if(!force && cpLoadedAt && Date.now()-cpLoadedAt<30000) return;
+    cpLoading=true;
+    if(!sharedFiltersBound){ sharedFiltersBound=true; bindSharedFilters(); }
+    try{
+      await freshToken();
+      var res=await api("custom-papers");
+      var d=await res.json().catch(function(){return{};});
+      if(res.status===401){ showGate("登录已失效，请重新登录后再进入组卷页"); return; }
+      if(!res.ok){ cpFail(d.error||("HTTP "+res.status)); return; }
+      customPapers=Array.isArray(d.items)?d.items:[];
+      cpLoadedAt=Date.now();
+      var sel=document.getElementById("customList");
+      sel.innerHTML='<option value="">（暂无自建试题）</option>';
+      customPapers.forEach(function(p){
+        if(p.mine===false) return;   // 他人分享的卷走下方“共享”区
+        var o=document.createElement("option");o.value=p.id;
+        o.textContent=(p.shared?"[公开] ":"[私有] ")+(p.from_hw?"已发布·":"")+(p.label||p.title)+" · "+p.question_count+"题";
+        sel.appendChild(o);
+      });
+      renderShared();
+      if(window.__syncCustomBtns) window.__syncCustomBtns();
+    }catch(e){
+      cpFail(e && e.message);
+    }finally{
+      cpLoading=false;
+    }
   }
   function selectedCustom(){
     var id=document.getElementById("customList").value;
     return customPapers.filter(function(p){return p.id===id;})[0]||null;
   }
+  // 分享按钮文案随选中卷变化：已发布的卷说清「公开分享给其他教师」，避免以为是切换私有
+  (function(){
+    var sel=document.getElementById("customList"), btn=document.getElementById("customShareBtn");
+    if(!sel||!btn) return;
+    function sync(){
+      var p=selectedCustom();
+      btn.disabled=!p;
+      btn.textContent = !p ? "公开分享" : (p.from_hw ? "公开分享给其他教师" : (p.shared?"取消公开分享":"公开分享给其他教师"));
+    }
+    sel.addEventListener("change", sync);
+    window.__syncCustomBtns = sync;
+    sync();
+  })();
 
   // ---------- 列表 ----------
   async function loadClasses(){
@@ -385,7 +423,11 @@ D"></textarea>
       if(kw&&String(x.title||"").toLowerCase().indexOf(kw)<0)return false;
       return true;
     });
-    if(!rows.length){listBody.innerHTML='<tr><td colspan="10" class="tip">还没有作业/考试。点右上「新建作业/考试」开始。</td></tr>';return;}
+    if(!rows.length){
+      listBody.innerHTML='<tr><td colspan="10" class="tip">还没有作业/考试。点右上「＋ 新建作业/考试」开始，组卷区会同时展开。</td></tr>';
+      if(!window.__clAutoOpenEditor){ window.__clAutoOpenEditor=1; var nb=document.getElementById("newBtn"); if(nb) nb.click(); }
+      return;
+    }
     listBody.innerHTML="";
     rows.forEach(function(x){
       var tr=document.createElement("tr");
@@ -1346,7 +1388,7 @@ D"></textarea>
     var res=await api("toggle-custom-share",null,{method:"POST",body:JSON.stringify({action:"toggle-custom-share",id:p.id,shared:!p.shared})});
     var d=await res.json().catch(function(){return{};});
     say(document.getElementById("customMsg"),d.error||d.message||"已更新",res.ok);
-    if(res.ok) await loadCustomPapers();
+    if(res.ok) await loadCustomPapers(true);
   });
   document.getElementById("customDelBtn").addEventListener("click",async function(){
     var p=selectedCustom(); if(!p){say(document.getElementById("customMsg"),"请先选择一份自建试题",false);return;}

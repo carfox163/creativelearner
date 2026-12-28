@@ -153,10 +153,31 @@
   async function load() {
     await fresh();
     if (!token) { gate("尚未登录。"); return; }
+    // 先确认身份：教师/学生到此页不发审计请求，也不摆「去账号登录」这种点了没用的按钮
+    try {
+      var meRes = await fetch("/api/users-admin?action=me", { headers: { Authorization: "Bearer " + token } });
+      var meD = await meRes.json().catch(function () { return {}; });
+      var role = meD && meD.actor ? meD.actor.role : "";
+      if (role && role !== "owner") {
+        gate("操作审计日志仅校管理员可查看。当前登录的是" + (role === "teacher" ? "教师账号" : "学生账号") +
+          "，没有该权限 —— 需要时请联系校管理员。");
+        var lg = document.querySelector("#gate a.btn") || document.querySelector("#gate .btn");
+        if (lg) {
+          lg.textContent = "返回管理控制台";
+          lg.setAttribute("href", "../");
+        }
+        return;
+      }
+    } catch (e) { /* 身份查询失败时按原流程继续，由审计接口的 403 兜底 */ }
     var res = await fetch("/api/users-admin?action=audit&limit=" + encodeURIComponent($("limitSel").value),
       { headers: { Authorization: "Bearer " + token } });
     var d = await res.json().catch(function () { return {}; });
-    if (!res.ok) { gate(d.error || "读取审计日志失败（仅校管理员可查看）"); return; }
+    if (!res.ok) {
+      gate(d.error || "读取审计日志失败（仅校管理员可查看）");
+      var b2 = document.querySelector("#gate .btn");
+      if (b2) { b2.textContent = "返回管理控制台"; b2.setAttribute("href", "../"); }
+      return;
+    }
     logs = d.logs || [];
     $("main").classList.remove("hidden");
     render();

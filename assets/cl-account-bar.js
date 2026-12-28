@@ -100,26 +100,29 @@
     var role = profile.role === "owner" ? "owner" : (profile.role === "teacher" ? "teacher" : "student");
     var roleText = role === "owner" ? "校管理员" : (role === "teacher" ? "老师" : "学生");
     var name = profile.real_name || profile.nickname || profile.student_no || "我的账号";
-    var initial = String(name).trim().slice(0, 1) || "我";
+    // 头像只放角色图标：避免「李 李测试」这种姓氏与全名重复、读起来像两个名字
+    var initial = role === "owner" ? "🛡" : (role === "teacher" ? "👤" : "🎓");
 
     var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText +
       (profile.class_name ? " · " + esc(profile.class_name) : "") + "</div>"];
-    items.push('<a class="clab-mi" href="/app/account/">👤 我的账号</a>');
     if (role === "owner" || role === "teacher") {
       items.push('<a class="clab-mi" href="/app/admin/">🛠 管理控制台</a>');
       items.push('<a class="clab-mi" href="/app/admin/users">👥 用户与账号</a>');
       items.push('<a class="clab-mi" href="/app/admin/scores/">📊 成绩汇总</a>');
       items.push('<a class="clab-mi" href="/app/admin/homework/">📝 作业与考试</a>');
     } else {
+      items.push('<a class="clab-mi" href="/app/student/">🎒 学习台</a>');
       items.push('<a class="clab-mi" href="/app/homework/">📝 我的作业与考试</a>');
       items.push('<a class="clab-mi" href="/app/class-board/">🏫 班级空间</a>');
     }
+    items.push('<a class="clab-mi" href="/app/account/">👤 我的账号</a>');
     items.push('<a class="clab-mi" href="/app/messages/">✉️ 站内私信<span class="clab-dot" data-clab-unread hidden></span></a>');
     if (role === "owner") {
       items.push('<a class="clab-mi" href="/app/papers/admin.html">📄 论文审核后台</a>');
     }
     items.push('<a class="clab-mi" href="/app/papers/index.html">✍️ 科研成果论文</a>');
     items.push('<div class="clab-sep"></div>');
+    items.push('<a class="clab-mi" href="/index.html">🏠 返回主页</a>');
     items.push('<button class="clab-mi clab-danger" type="button" data-clab-logout>退出登录</button>');
 
     var box = document.createElement("div");
@@ -128,7 +131,7 @@
       '<button class="clab-user" type="button" aria-haspopup="true" aria-expanded="false">' +
         '<span class="clab-avatar">' + esc(initial) + "</span>" +
         '<span class="clab-name">' + esc(name) + "</span>" +
-        '<span class="clab-role">' + roleText + "</span>" +
+        (name === roleText ? "" : '<span class="clab-role">' + roleText + "</span>") +
         '<span class="clab-caret">▼</span>' +
       "</button>" +
       '<div class="clab-menu">' + items.join("") + "</div>";

@@ -159,10 +159,10 @@
       <a href="#cardStud">① 本班名册</a>
       <a href="#cardCls">② 班级与班级码</a>
       <a href="#cardNotice">③ 通知与讨论板</a>
-      <a href="#cardRoster">④ 班级名单</a>
       <details class="nav-more">
         <summary>更多 ▾</summary>
         <div class="nav-more-list">
+          <a href="#cardRoster">④ 导入名单（姓名 + 学号）</a>
           <a href="#cardImport">⑤ 预建账号（批量建号，少用）</a>
           <a href="#cardAcc" id="secAccLink" class="hidden">⑥ 管理员与教师账户</a>
         </div>
@@ -171,7 +171,7 @@
     <div class="card" id="cardStud">
       <h2>① 本班名册（含已录入但未注册的学生）</h2>
       <div class="clu-group">
-        <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 昵称 / 手机 / 邮箱 / QQ / 班级" style="max-width:260px">
+        <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 学号 / 手机 / 邮箱 / QQ / 班级" style="max-width:260px">
         <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
       </div>
       <div class="clu-group">
@@ -180,8 +180,9 @@
       </div>
       <div class="clu-group">
         <span class="clu-group-label">导出</span>
-        <button class="btn btn-ghost" type="button" id="exportListBtn">导出名单 CSV</button>
-        <button class="btn btn-primary" type="button" id="exportRecBtn">导出成绩表 Excel</button>
+        <button class="btn btn-ghost" type="button" id="exportListBtn">导出学生名单 CSV</button>
+        <a class="btn btn-ghost" href="scores/">成绩与明细导出 →</a>
+        <a class="btn btn-ghost" href="#cardRoster">导入名单 →</a>
       </div>
       <details class="init" id="addStuBox">
         <summary>＋ 添加学生账号（教师账户只能在本班建号）</summary>
@@ -218,12 +219,12 @@
       <div class="tip" id="stuRosterLine" style="margin:8px 0 4px">本班名册：加载中…</div>
       <div class="table-scroll">
         <table id="stuTable"><thead><tr><th style="width:34px" data-label="选择"><input type="checkbox" id="pickAll" title="全选本页"></th>
-              <th>账号</th><th>学号</th><th>实名</th><th>昵称</th><th>手机</th><th>邮箱</th><th>QQ</th>
+              <th>账号</th><th>学号</th><th>实名</th><th>手机</th><th>邮箱</th><th>QQ</th>
               <th>班级</th><th>身份</th><th>状态</th>
               <th>练习条数</th><th>平均</th><th>最近登录</th><th>操作</th>
             </tr>
           </thead>
-          <tbody id="studentBody"><tr><td colspan="15" class="empty">加载中…</td></tr></tbody>
+          <tbody id="studentBody"><tr><td colspan="14" class="empty">加载中…</td></tr></tbody>
         </table>
       </div>
       <p class="foot-tip">老师账号仅能查看、导出和管理本人管辖班级的学生；未指派班级的老师看不到学生与作业。停用后该账号无法登录，删除会同时清除档案与练习记录。</p>
@@ -326,7 +327,8 @@
     </div>
 
     <div class="card" id="cardImport">
-      <h2>⑤ 预建账号（Excel / CSV / 文本）</h2>
+      <details class="clu-fold">
+      <summary><h2 style="display:inline">⑤ 预建账号（批量建号，少用）</h2></summary>
       <div class="clu-note" style="background:#f0f9ff;border-left:3px solid #0ea5e9">
         <strong>日常名单请用上面「④ 班级名单」</strong>：只要姓名 + 学号，学生自己注册账号和密码，按学号自动入班。<br>
         本卡片用于<strong>批量预建账号</strong>（需要一次性把账号、密码、角色都建好时）。</div>
@@ -354,11 +356,12 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         </div>
         <div class="imp-res hidden" id="impRes"></div>
       </details>
+      </details>
     </div>
 
     <!-- 管理员 / 教师账户管理（仅校管理员） -->
     <div class="card hidden" id="cardAcc">
-      <h2>⑤ 管理员与教师账户</h2>
+      <h2>⑥ 管理员与教师账户</h2>
       <div class="tip">校管理员（一级管理员）拥有最高权限，可创建其他校管理员与教师账户；教师账户只能进入本后台管理本班学生（建号、改班、重置、停用、删除、发布通知与公告、维护讨论板），同时保留学生身份的全部练习功能。密码由 Supabase Auth 哈希托管，页面不保存任何明文口令。</div>
 
       <div class="grid">
@@ -538,7 +541,6 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         "<td><input type='checkbox' class='pick' data-id='"+esc(s.id)+"'></td>"+
         "<td>"+esc(s.student_no)+"</td>"+
         "<td>"+codeCell+"</td>"+
-        "<td>"+esc(s.real_name||"未填写")+"</td>"+
         "<td>"+esc(name)+"</td>"+
         "<td>"+esc(s.phone||"未填写")+"</td>"+
         "<td>"+esc(s.email||"未填写")+"</td>"+
@@ -576,7 +578,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         ? '<span class="badge warn">已在其他班：'+esc(x.profile_class||"")+'</span>'
         : '<span class="badge ban">未加入班级</span>';
       tr.innerHTML = "<td></td><td>—</td><td><b>"+esc(x.student_no)+"</b></td><td>"+esc(x.real_name||"")+"</td>"+
-        "<td colspan='4' class='empty'>还没注册账号</td><td>"+esc(x.class_name||"—")+"</td><td>学生</td><td>"+tag+"</td>"+
+        "<td colspan='3' class='empty'>还没注册账号</td><td>"+esc(x.class_name||"—")+"</td><td>学生</td><td>"+tag+"</td>"+
         "<td colspan='3' class='empty'>—</td>";
       var td = document.createElement("td");
       if(x.profile_id){
@@ -639,6 +641,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   // ---------- 本班名册（含未注册）：与「学生名单」合一屏 ----------
   var stuRoster = [];
   var stuRosterClass = "";
+  var stuRosterErr = "";
   async function syncRosterForList(){
     var cls = classFilter.value || "";
     if(!cls){
@@ -649,13 +652,15 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     }
     stuRosterClass = cls;
     stuRoster = [];
+    stuRosterErr = "";
     if(cls){
       try{
         await freshToken();
         var r = await api("roster",{query:"class_name="+encodeURIComponent(cls)});
         var d = await r.json().catch(function(){ return {}; });
         if(r.ok && Array.isArray(d.items)) stuRoster = d.items;
-      }catch(e){}
+        else stuRosterErr = (d && d.error) || "名单接口返回异常";
+      }catch(e){ stuRosterErr = "名单接口不可用"; }
     }
     paintStuRosterLine();
     renderStudents();
@@ -663,7 +668,11 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   function paintStuRosterLine(){
     var el = document.getElementById("stuRosterLine"); if(!el) return;
     if(!stuRoster.length){
-      el.innerHTML = "本班名册：还没有导入名单。可在下方 <b>④ 班级名单</b> 导入「姓名 + 学号」，学生注册后会按学号自动入班。";
+      el.innerHTML = stuRosterErr
+        ? ("本班名册：<b>读取失败</b>（" + esc(stuRosterErr) + "）　<a href=\"javascript:void(0)\" id=\"stuRosterRetry\">点此重试</a>")
+        : "本班名册：还没有导入名单。可在下方 <b>④ 班级名单</b> 导入「姓名 + 学号」，学生注册后会按学号自动入班。";
+      var rt = document.getElementById("stuRosterRetry");
+      if (rt) rt.addEventListener("click", function(){ rt.textContent = "重试中…"; syncRosterForList(); });
       return;
     }
     var pend = stuRoster.filter(function(x){ return x.state!=="joined"; });
@@ -970,7 +979,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     var cls = sel ? sel.value : "";
     await freshToken();
     var res = await api("class-posts", { query: cls ? ("class=" + encodeURIComponent(cls)) : "" });
-    if(res.status===401||res.status===403){ return; }
+    if(res.status===401||res.status===403){ document.getElementById("cpList").innerHTML='<div class="empty">没有权限读取本班帖子（确认你管辖的班级）</div>'; return; }
     var data = await res.json().catch(function(){return{}});
     if(!res.ok){ document.getElementById("cpList").innerHTML = '<div class="empty">'+esc(data.error||"读取失败")+'</div>'; return; }
     cpPosts = data.posts||[];
@@ -1482,11 +1491,43 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     document.getElementById("secAccLink").classList.toggle("hidden", me.role!=="owner");
     if(window.CLUI&&CLUI.applyRole) CLUI.applyRole(me.role);
     showPanel();
-    await loadStudents();
-    renderCpClasses();
-    loadClassPosts();
-    try{ rosterClassList(); await loadRoster(); }catch(e){ console.warn("名单加载失败", e); }
-    await loadAccounts();
+    // 学生列表先加载（提供班级与人数基础），其余三块并行：串行会把整页拖到十几秒
+    try { await loadStudents(); }
+    catch (e) { console.warn("区块加载失败：学生列表", e); markBlockError("学生列表"); }
+    var rest = [
+      ["班级帖子", function(){ return loadClassPosts(); }],
+      ["班级名单", function(){ rosterClassList(); return loadRoster(); }],
+      ["账号列表", function(){ return loadAccounts(); }]
+    ];
+    await Promise.all(rest.map(function(b){
+      return b[1]().catch(function(e){ console.warn("区块加载失败：" + b[0], e); markBlockError(b[0]); });
+    }));
+  }
+
+  // 某区块请求失败时把「加载中…」换成可操作的失败提示，避免误以为一直在转圈
+  function markBlockError(name){
+    var map = {
+      "学生列表": [["#studentBody", 15], ["#stuRosterLine", 0]],
+      "班级名单": [["#rosterBody", 5]],
+      "账号列表": [["#adminBody", 7]],
+      "班级帖子": [["#cpList", 0]]
+    };
+    (map[name] || []).forEach(function(p){
+      var el = document.querySelector(p[0]);
+      if (!el || !/加载中/.test(el.textContent)) return;
+      if (!p[1]) {
+        el.innerHTML = name + '读取失败 <a href="javascript:void(0)" data-block-reload>点此重试</a>';
+        el.style.cursor = "pointer";
+      } else {
+        el.innerHTML = '<tr><td colspan="' + p[1] + '" class="empty">' + name +
+          '读取失败（网络或接口异常）　<a href="javascript:void(0)" data-block-reload>点此重试</a></td></tr>';
+      }
+      var a = el.querySelector("[data-block-reload]");
+      if (a) a.addEventListener("click", function(){
+        a.textContent = "重试中…";
+        bootstrap();
+      });
+    });
   }
 
   document.getElementById("retryBtn").addEventListener("click", function(){ bootstrap(); });
@@ -1531,7 +1572,6 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   });
 
   document.getElementById("exportListBtn").addEventListener("click", function(){ exportCsv("list"); });
-  document.getElementById("exportRecBtn").addEventListener("click", function(){ exportCsv("records"); });
 
   async function exportCsv(type){
     var cls = document.getElementById("classFilter").value;
