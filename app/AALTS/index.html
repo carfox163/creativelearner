@@ -1741,10 +1741,10 @@ function renderWrong(){
   }).join("");
 }
 /* 只练错题：用错题快照重开作答，不请求 AI */
-function practiceWrong(){
+function practiceWrong(auto){
   if(genBusy) return;
-  if(!wrongList.length){ alert("错题本是空的，提交后答错或未作答的题会自动归集到这里。"); return; }
-  if(!confirm(`确定只练错题本中的 ${wrongList.length} 道题？将使用错题快照重开作答，不请求 AI。`)) return;
+  if(!wrongList.length){ if(!auto) alert("错题本是空的，提交后答错或未作答的题会自动归集到这里。"); return; }
+  if(!auto && !confirm(`确定只练错题本中的 ${wrongList.length} 道题？将使用错题快照重开作答，不请求 AI。`)) return;
   stopRecord();
   Object.values(recUrls).forEach(u=>{ try{URL.revokeObjectURL(u);}catch(e){} });
   recUrls={};
@@ -2866,6 +2866,12 @@ loadFavs();
 renderFavs();
 loadWrong();
 renderWrong();
+// 从「我的复盘中心」直接带着错题进来：/app/AALTS/?wrong=1 → 自动开始只练错题
+try{
+  if(new URLSearchParams(location.search).get("wrong")==="1" && wrongList.length){
+    setTimeout(function(){ practiceWrong(true); }, 500);
+  }
+}catch(e){}
 </script>
 </body>
 </html>

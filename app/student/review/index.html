@@ -84,6 +84,12 @@
   </div>
 
   <div class="card">
+    <h2>🎯 错题集中练 <span class="tip" id="drillHint">听力与作业错题排成一条路线</span></h2>
+    <div id="drillBox"><div class="empty">加载中…</div></div>
+    <p class="tip" style="margin-top:8px">按顺序走一遍：先把听力错题的整套「只练错题」打完（题目与解析都用当时的快照，不再请求 AI），再逐份回到作业里对照解析。练完点一下「今天练完了」，明天会重新计数。</p>
+  </div>
+
+  <div class="card">
     <h2>作业错题 <span class="tip" id="hwCount">按已提交的作业/考试汇总</span></h2>
     <div id="hwBox"><div class="empty">加载中…</div></div>
     <p class="tip" style="margin-top:8px">作业里答错的客观题会列在这里（只记题号与你选/填的答案），点「看解析」回到那份作业逐题对照；作业里还没判分的主观题不计入。</p>
@@ -175,6 +181,46 @@
     }
   }
 
+  /* ---------- 错题集中练：把听力错题与作业错题排成一条路线 ---------- */
+  var hwRows = [];
+  var DRILL_DAY = "review_drill_day_v1";
+  function todayStr(){ var d=new Date(); function p(n){ return (n<10?"0":"")+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+  function renderDrill(){
+    var box=$("drillBox"); if(!box) return;
+    var lsN=listeningWrong().length;
+    var hwN=hwRows.reduce(function(a,x){ return a+x.wrong.length; },0);
+    var total=lsN+hwN;
+    var doneDay="";
+    try{ doneDay=localStorage.getItem(DRILL_DAY)||""; }catch(e){}
+    var today=todayStr();
+    var steps=[];
+    if(lsN) steps.push({n:lsN,name:"听力错题",desc:"用错题快照整套重做，练对即从错题本移除",href:"../../AALTS/?wrong=1",btn:"开始练这 "+lsN+" 道"});
+    hwRows.forEach(function(x,i){
+      if(i>=3) return;
+      steps.push({n:x.wrong.length,name:x.title,desc:(x.kind==="exam"?"考试":"作业")+(x.percent==null?" · 待判分":(" · "+x.percent+" 分"))+" · 错 "+x.wrong.length+" 道（第 "+x.wrong.slice(0,6).map(function(w){return w.no;}).join("、")+" 题）",href:"../../homework/?hw="+encodeURIComponent(x.id),btn:"对照解析"});
+    });
+    $("drillHint").textContent = total ? ("共 "+total+" 道 · 听力 "+lsN+" / 作业 "+hwN) : "暂无错题";
+    if(!total){
+      box.innerHTML='<div class="empty">现在没有错题。做完一套听力/阅读或交一份作业后，答错的题会自动排到这里。</div>';
+      return;
+    }
+    box.innerHTML='<div class="tip" style="margin-bottom:6px">今日路线 '+steps.length+' 步'+
+        (doneDay===today?' · <b style="color:#2e9e6b">今天已练过 ✓</b>':'')+'</div>'+
+      steps.map(function(st,i){
+        return '<div class="rev"><div class="hd"><b>'+(i+1)+'. '+esc(st.name)+'</b>'+
+          '<span class="m">'+st.n+' 道</span>'+
+          '<span style="margin-left:auto"><a class="btn '+(i===0?"btn-primary":"btn-ghost")+' btn-sm" href="'+st.href+'">'+esc(st.btn)+'</a></span></div>'+
+          '<div class="tip" style="font-size:12.5px">'+esc(st.desc)+'</div></div>';
+      }).join("")+
+      (hwRows.length>3?'<div class="tip">另有 '+(hwRows.length-3)+' 份作业有错题，见下方「作业错题」。</div>':'')+
+      '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" type="button" id="drillDone">'+(doneDay===today?"今天已练完 ✓":"今天练完了")+'</button></div>';
+    var b2=$("drillDone");
+    if(b2) b2.addEventListener("click",function(){
+      try{ localStorage.setItem(DRILL_DAY,today); }catch(e){}
+      renderDrill();
+    });
+  }
+
   /* ---------- 作业错题：读 /api/homework?action=list 里每份提交的 wrong 摘要 ---------- */
   async function loadHomework(){
     var box=$("hwBox"); if(!box) return;
@@ -193,6 +239,8 @@
         if(!w.length) return;
         rows.push({id:it.id,title:it.title||"未命名作业",kind:it.kind,percent:sb.percent,sub:sb.submitted_at,wrong:w});
       });
+      hwRows = rows.sort(function(a,b){ return String(b.sub||"").localeCompare(String(a.sub||"")); });
+      renderDrill();
       var total=rows.reduce(function(a,x){ return a+x.wrong.length; },0);
       $("hwCount").textContent = rows.length ? ("共 "+total+" 道 · 来自 "+rows.length+" 份") : "";
       if(!rows.length){
@@ -211,6 +259,7 @@
       }).join("");
     }catch(e){
       box.innerHTML='<div class="empty">读取作业记录失败（可能未登录或网络问题）：'+esc(String(e.message||e))+'</div>';
+      renderDrill();
     }
   }
 
@@ -236,6 +285,7 @@
       if(window.CLAuth&&window.CLAuth.getProfile){ window.CLAuth.getProfile().then(function(p){ if(p) $("who").textContent=(p.real_name||p.nickname||"")+(p.class_name?(" · "+p.class_name):""); }).catch(function(){}); }
     }catch(e){}
     render();
+    renderDrill();
     loadCloud();
     loadHomework();
   })();
