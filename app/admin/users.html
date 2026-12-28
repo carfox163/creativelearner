@@ -706,6 +706,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       if(me && me.role==="owner"){
         ops += '<button class="btn btn-ghost" type="button" data-newcode="'+esc(c.id)+'">换码</button>';
         ops += '<button class="btn btn-ghost" type="button" data-rename="'+esc(c.id)+'">改名</button>';
+        ops += '<button class="btn btn-ghost" type="button" data-merge="'+esc(c.id)+'">并入…</button>';
         ops += '<button class="btn '+(c.disabled?"btn-ghost":"btn-bad")+'" type="button" data-toggle="'+esc(c.id)+'" data-on="'+(!c.disabled)+'">'+(c.disabled?"启用":"停用")+'</button>';
       }
       var canRename = (me && me.role==="owner") || (me && me.role==="teacher" && (me.scope||[]).some(function(x){ return x===c.name || x==="*"; }));
@@ -737,6 +738,26 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         inp.addEventListener("blur", save);
       });
     });
+    box.querySelectorAll("[data-merge]").forEach(function(b){
+      b.addEventListener("click", async function(){
+        var fid=b.getAttribute("data-merge");
+        var fc=(classMaster.filter(function(x){ return x.id===fid; })[0]||{});
+        var others=classMaster.filter(function(x){ return x.id!==fid && !x.disabled; }).map(function(x){ return x.name; });
+        if(!others.length){ await uiAlert("只有这一个班（或其余班都已停用），没有可并入的目标。"); return; }
+        var v = await uiPrompt("", "", { title:"把「"+fc.name+"」并入哪个班",
+          text:"合并后：该班学生、作业、班级内容与名册全部转到目标班，「"+fc.name+"」随即停用、班级码失效。此操作不可一键撤销。\n可选："+others.join("、"),
+          placeholder:"填目标班名称（须与现有班级一致）" });
+        if(v==null) return;
+        v=String(v||"").trim();
+        var tgt=classMaster.filter(function(x){ return x.name===v && x.id!==fid; })[0];
+        if(!tgt){ await uiAlert("没有找到名为「"+v+"」的班级，请从现有班级里选一个。"); return; }
+        if(!(await uiConfirm("确认把「"+fc.name+"」并入「"+tgt.name+"」？\n该班学生与作业会转到「"+tgt.name+"」，「"+fc.name+"」随后停用。"))) return;
+        var r = await postAction({ action:"class-merge", from_id:fid, to_id:tgt.id });
+        if(r && r.ok){ await uiAlert(r.message||"已合并"); loadClassMaster(); loadData(); }
+        else await uiAlert((r&&r.error)||"合并失败");
+      });
+    });
+
     box.querySelectorAll("[data-copy]").forEach(function(b){
       b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy")); });
     });

@@ -1185,6 +1185,76 @@ export default async (req) => {
       return json(200, { ok: true, code: patch.code || cur.code, message: "班级已更新" + (patch.name ? "，并同步了学生、作业与班级内容" : "") });
     }
 
+    // ---------- 班级合并：把 A 班并进 B 班（仅管理员），A 班随后停用 ----------
+    if (action2 === "class-merge") {
+      if (actor.role !== "owner") return json(403, { error: "只有管理员可以合并班级" });
+      const fromId = String(body.from_id || "");
+      const toId = String(body.to_id || "");
+      if (!fromId || !toId) return json(400, { error: "请指定要合并的班级与目标班级" });
+      if (fromId === toId) return json(400, { error: "不能把班级并到自己" });
+      const get1 = async function (cid) {
+        const r = await fetch(SUPABASE_URL + "/rest/v1/classes?id=eq." + encodeURIComponent(cid) + "&select=id,name,disabled&limit=1", { headers: sbHeaders() });
+        const rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+        return (Array.isArray(rows) ? rows[0] : null);
+      };
+      const from = await get1(fromId), to = await get1(toId);
+      if (!from || !to) return json(404, { error: "班级不存在" });
+      if (from.name === to.name) return json(400, { error: "两个班同名，无需合并" });
+
+      const countOf = async function (table, filter) {
+        try {
+          const r = await fetch(SUPABASE_URL + "/rest/v1/" + table + "?" + filter + "&select=id",
+            { headers: sbHeaders({ Prefer: "count=exact", Range: "0-0" }) });
+          const cr = r.headers.get("content-range") || "";
+          const m = cr.match(/\/(\d+)/);
+          if (m) return Number(m[1]);
+          const rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+          return Array.isArray(rows) ? rows.length : 0;
+        } catch (e) { return 0; }
+      };
+
+      const filter = "class_name=eq." + encodeURIComponent(from.name);
+      const moved = {};
+      const tables = ["profiles", "homework", "class_posts", "messages_dm"];
+      for (let i = 0; i < tables.length; i++) {
+        moved[tables[i]] = await countOf(tables[i], filter);
+        await fetch(SUPABASE_URL + "/rest/v1/" + tables[i] + "?" + filter, {
+          method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+          body: JSON.stringify({ class_name: to.name })
+        }).catch(function () {});
+      }
+      // 名册：按人 merge，已有重复的跳过（class_roster 可能有唯一约束）
+      let rosterMoved = 0, rosterSkipped = 0;
+      try {
+        const rr = await fetch(SUPABASE_URL + "/rest/v1/class_roster?class_name=eq." + encodeURIComponent(from.name) +
+          "&select=id,student_no&limit=2000", { headers: sbHeaders() });
+        const rrows = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+        for (const x of (Array.isArray(rrows) ? rrows : [])) {
+          const up = await fetch(SUPABASE_URL + "/rest/v1/class_roster?id=eq." + encodeURIComponent(x.id), {
+            method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+            body: JSON.stringify({ class_name: to.name })
+          });
+          if (up.ok) rosterMoved++; else rosterSkipped++;
+        }
+      } catch (e) {}
+
+      // A 班停用：班级码随之失效，避免学生继续从旧码入班
+      await fetch(SUPABASE_URL + "/rest/v1/classes?id=eq." + encodeURIComponent(from.id), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+        body: JSON.stringify({ disabled: true, updated_at: new Date().toISOString() })
+      }).catch(function () {});
+
+      await auditLog(req, actor, "class-merge", { type: "class", id: from.id, account: from.name },
+        { from: from.name, to: to.name, moved: moved, roster: { moved: rosterMoved, skipped: rosterSkipped } });
+      const totalMoved = Object.keys(moved).reduce(function (a, k) { return a + moved[k]; }, 0) + rosterMoved;
+      return json(200, {
+        ok: true, from: from.name, to: to.name, moved: moved, roster_moved: rosterMoved, roster_skipped: rosterSkipped,
+        message: "已把「" + from.name + "」并入「" + to.name + "」：学生 " + (moved.profiles || 0) + " 人、作业 " +
+          (moved.homework || 0) + " 份、班级内容 " + ((moved.class_posts || 0) + (moved.messages_dm || 0)) + " 条、名册 " +
+          rosterMoved + " 行；原班已停用（班级码失效）。"
+      });
+    }
+
     // 建账号：owner / teacher（仅 owner）
     if (action2 === "create-account") {
       if (actor.role !== "owner") return json(403, { error: "仅管理员可创建管理员与老师账号" });
