@@ -171,6 +171,7 @@
       <label id="smartWrap" style="display:none;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer"><input type="checkbox" id="smartTier" style="width:auto;margin:0"> 深度评阅（教师档，更细但更慢）</label>
       <button class="btn primary" onclick="submitWork()">📤 提交并保存</button>
       <button class="btn" onclick="showRef()">📖 看参考范文</button>
+      <button class="btn ghost" type="button" onclick="copyReview()">📋 复制复盘</button>
     </div>
     <div class="muted" style="margin-top:8px" id="aiHint"></div>
   </div>
@@ -187,6 +188,10 @@
     <div class="ai-dim" id="aiDim"></div>
     <div id="aiList"></div>
     <div class="ai-poly" id="aiPoly" style="display:none"></div>
+    <div style="margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn ghost" id="copyReview" type="button">📋 复制这份复盘</button>
+      <span class="muted" id="copyHint" style="font-size:12px">生成一段包含题目、分数、问题清单与改写要点的文字，可直接发给老师或贴进笔记</span>
+    </div>
   </div>
 
   <div class="card" id="refCard">
@@ -726,8 +731,63 @@ function renderAI(d,r){
   const tagList=[];
   (d.issues||[]).forEach(it=>{ const t=String(it.tag||"").trim(); if(t&&tagList.indexOf(t)<0) tagList.push(t); });
   const fixList=(d.issues||[]).slice(0,3).map(it=>({tag:String(it.tag||""),quote:String(it.quote||""),fix:String(it.fix||"")}));
-  window.__lastAI={score:pct,level:d.level||"",summary:d.summary||"",got,full,tags:tagList.slice(0,5),fixes:fixList};
+  window.__lastAI={score:pct,level:d.level||"",summary:d.summary||"",got,full,tags:tagList.slice(0,5),fixes:fixList,
+    dims:rub.map(x=>{ const v=Number(dims[x.dim]); return {name:x.name||x.dim,max:x.max,val:isFinite(v)?Math.min(v,x.max):null}; }),
+    issues:(d.issues||[]).map(it=>({tag:String(it.tag||""),quote:String(it.quote||""),fix:String(it.fix||""),why:String(it.why||"")})),
+    rewrite:String(d.rewrite||""),next:(d.next||[]).slice(0,4)};
 }
+
+/* ---------- 一份文字的复盘（可直接发给老师） ---------- */
+function buildReviewText(){
+  const ai=window.__lastAI||null;
+  const c=wordCount($("draft").value||"");
+  const L=[];
+  L.push("【CreativeLearner 写作/翻译复盘】");
+  L.push("题目："+(task.title||"未命名"));
+  L.push("档位题型："+(levels[task.level]||task.level||"")+" · "+(typeNames[task.type]||task.type||""));
+  if(task.wordsMin) L.push("建议篇幅："+task.wordsMin+"–"+task.wordsMax+(task.ansZh?" 字":" 词")+"（本次 "+(task.ansZh?c.zh+" 字":c.en+" 词")+"）");
+  else L.push("本次篇幅："+(task.ansZh?c.zh+" 字":c.en+" 词"));
+  if(ai){
+    L.push("AI 折合分："+(ai.score==null?"—":ai.score)+" / 100（原始 "+ai.got+"/"+ai.full+"）"+(ai.level?("　"+ai.level):""));
+    if(ai.dims&&ai.dims.length){
+      L.push("逐维得分："+ai.dims.map(x=>x.name+" "+(x.val==null?"—":x.val)+"/"+x.max).join("；"));
+    }
+    if(ai.summary) L.push("总评："+ai.summary);
+    if(ai.issues&&ai.issues.length){
+      L.push("问题清单：");
+      ai.issues.slice(0,6).forEach(function(it,i){
+        L.push("  "+(i+1)+". ["+(it.tag||"问题")+"]"+(it.quote?("「"+it.quote+"」"):"")+" → "+(it.fix||"")+(it.why?("（"+it.why+"）"):""));
+      });
+    }
+    if(ai.next&&ai.next.length){ L.push("下一步："+ai.next.join("；")); }
+    if(ai.rewrite){ L.push("改写示例（节选）："+ai.rewrite.slice(0,300)); }
+  }else{
+    L.push("AI 评阅：未运行（可在页面上点「AI 辅助评阅」后再生成本段）");
+  }
+  const _n=new Date();
+  L.push("生成时间："+_n.getFullYear()+"-"+String(_n.getMonth()+1).padStart(2,"0")+"-"+String(_n.getDate()).padStart(2,"0")+" "+String(_n.getHours()).padStart(2,"0")+":"+String(_n.getMinutes()).padStart(2,"0"));
+  return L.join("\n");
+}
+async function copyReview(){
+  const txt=buildReviewText();
+  let ok=false;
+  try{ await navigator.clipboard.writeText(txt); ok=true; }catch(e){}
+  if(!ok){
+    try{
+      const ta=document.createElement("textarea");
+      ta.value=txt; ta.style.cssText="position:fixed;left:-9999px;top:0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); ok=true;
+    }catch(e){}
+  }
+  const hint=$("copyHint");
+  if(hint) hint.textContent = ok?"已复制到剪贴板，可直接粘贴发给老师。":"复制没成功，可长按上方文字手动选择（浏览器不允许自动复制时）。";
+  if(!ok){ toast(txt.slice(0,60)+"…（请手动复制）"); }
+  else toast("复盘文字已复制");
+}
+document.addEventListener("click",function(e){
+  const b=e.target&&e.target.closest?e.target.closest("#copyReview"):null;
+  if(b){ e.preventDefault(); copyReview(); }
+});
 
 /* ---------- 提交 ---------- */
 async function submitWork(){

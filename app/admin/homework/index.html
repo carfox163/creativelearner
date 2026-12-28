@@ -631,6 +631,15 @@ D"></textarea>
     var hwInfo=d.homework||x;
     var mask=document.createElement("div");mask.className="modal-mask";
     var html='<div class="modal"><h3>'+esc(x.title)+' · 提交情况</h3><p class="tip">'+esc(x.class_name)+' · '+x.question_count+' 题 / '+x.total_score+' 分</p>';
+    var _subs0=d.submissions||[];
+    var _pend=_subs0.filter(function(z){ return !z.graded; }).sort(function(a,b){
+      return String(a.submitted_at||"").localeCompare(String(b.submitted_at||"")); });
+    var _graded=_subs0.length-_pend.length;
+    html+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0">'+
+      '<span class="badge warn">待批 '+_pend.length+' 份</span>'+
+      '<span class="badge ok">已判 '+_graded+' 份</span>'+
+      (_pend.length?'<button class="btn btn-primary btn-sm" type="button" data-grfirst="1">从最早一份待批开始批</button>':'<span class="tip">本份作业已全部批完</span>')+
+      '</div>';
     html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分(百分制)</th><th>卷面分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
     var subs=d.submissions||[];
     var subMap={};
@@ -639,7 +648,9 @@ D"></textarea>
       done[s.student_id]=1;
       subMap[s.id]=s;
       html+='<tr><td>'+esc((d.students.filter(function(p){return p.id===s.student_id;})[0]||{}).student_code||"")+'</td>'+
-        '<td>'+esc(s.student_name||s.student_no)+'</td><td>'+(s.percent==null?"—":s.percent)+'</td><td>'+(s.score==null?"—":(s.score+" / "+(x.total_score||"—")))+'</td><td>'+(s.auto_score==null?"":s.auto_score)+'</td>'+
+        '<td class="clu-main">'+esc(s.student_name||s.student_no)+
+          (s.graded?'':' <span class="badge warn">待批</span>')+
+          ((s.ai_score!=null||s.ai_comment)?' <span class="badge warn">有AI建议</span>':'')+'</td><td>'+(s.percent==null?"—":s.percent)+'</td><td>'+(s.score==null?"—":(s.score+" / "+(x.total_score||"—")))+'</td><td>'+(s.auto_score==null?"":s.auto_score)+'</td>'+
         '<td>'+(s.manual_score==null?"":s.manual_score)+'</td><td>'+(s.late?"是":"否")+'</td>'+
         '<td>'+(s.graded?'<span class="badge ok">已判</span>':'<span class="badge warn">待批</span>')+'</td><td>'+fmt(s.submitted_at)+'</td>'+
         '<td><button class="btn btn-ghost btn-sm" data-grade="'+esc(s.id)+'" data-auto="'+(s.auto_score||0)+'">批改</button>'+
@@ -647,13 +658,21 @@ D"></textarea>
     });
     (d.students||[]).forEach(function(p){
       if(done[p.id])return;
-      html+='<tr><td>'+esc(p.student_code||"")+'</td><td>'+esc(p.real_name||p.nickname||p.student_no)+'</td><td>—</td><td></td><td></td><td></td>'+
+      html+='<tr><td>'+esc(p.student_code||"")+'</td><td class="clu-main">'+esc(p.real_name||p.nickname||p.student_no)+' <span class="badge ban">未交</span></td><td>—</td><td></td><td></td><td></td>'+
         '<td><span class="badge ban">未交</span></td><td>—</td><td></td></tr>';
     });
     html+='</tbody></table></div><button class="btn btn-ghost close" style="margin-top:14px" type="button">关闭</button></div>';
     mask.innerHTML=html;
     mask.addEventListener("click",async function(e){
       if(e.target===mask||e.target.classList.contains("close")){document.body.removeChild(mask);return;}
+      var f=e.target.closest&&e.target.closest("[data-grfirst]");
+      if(f){
+        if(!_pend.length){ return; }
+        var firstId=_pend[0].id;
+        document.body.removeChild(mask);
+        openGrade(subMap[firstId]||{id:firstId}, hwInfo);
+        return;
+      }
       var b=e.target.closest&&e.target.closest("[data-grade]");
       if(!b)return;
       var sidG=b.getAttribute("data-grade");
