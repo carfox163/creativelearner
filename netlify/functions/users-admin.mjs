@@ -712,7 +712,30 @@ export default async (req) => {
       push("no_code", "info", "学生缺学号", noCode, "学号是全站唯一标识，缺学号的账号在名单与导出里只能显示账号");
       push("class_no_code", "warn", "启用中的班级没有班级码", [], "没有班级码，学生无法用邀请码自助入班");
       push("teacher_no_scope", "info", "教师未指派班级", teaNoScope, "未指派班级的教师登进去只能看到空列表");
+      // 已发布但已过截止、仍挂着的作业/考试
+      try {
+        const nowIso = new Date().toISOString();
+        const hr2 = await fetch(SUPABASE_URL + "/rest/v1/homework?status=eq.published&due_at=lt." + encodeURIComponent(nowIso) +
+          "&select=id,title,class_name,due_at&order=due_at.asc&limit=200", { headers: sbHeaders() });
+        const hrows2 = hr2.ok ? await hr2.json().catch(function () { return []; }) : [];
+        const arr2 = Array.isArray(hrows2) ? hrows2 : [];
+        if (arr2.length) {
+          alerts.push({ kind: "overdue_open", level: "info", title: "已过截止但仍是「已发布」", n: arr2.length,
+            tip: "过了截止还保持发布状态，学生端仍可能看到入口；如需收卷请到作业页把它「关闭」",
+            sample: arr2.slice(0, 6).map(function (h) { return (h.title || h.id) + "（" + String(h.due_at || "").slice(5, 10).replace("-", "/") + "）"; }) });
+        }
+      } catch (e) {}
     } catch (e) { alerts = []; }
+
+    // 整班 7 天零练习（依赖上面的班级健康度）
+    try {
+      const dead = classHealth.filter(function (x) { return x.total > 0 && x.active7 === 0 && x.cls !== "（未填班级）"; });
+      if (dead.length) {
+        alerts.push({ kind: "dead_class", level: "warn", title: "近 7 天整班无练习", n: dead.length,
+          tip: "这些班近 7 天没有任何练习记录，可能是班级已弃用、学生改用别的账号，或还没开始用",
+          sample: dead.slice(0, 6).map(function (x) { return x.cls + "（" + x.total + " 人）"; }) });
+      }
+    } catch (e) {}
 
     let auditRows = [];
     try {
@@ -732,6 +755,18 @@ export default async (req) => {
       alerts: alerts,
       audit: auditRows
     });
+  }
+
+  // ---------- 本周计划提醒记录（教师看本人发出的，管理员看全部）----------
+  if (req.method === "GET" && action === "notify-log") {
+    let qs = "/rest/v1/messages_dm?content=like." + encodeURIComponent("【本周计划】*") +
+      "&select=id,to_id,to_name,class_name,content,created_at,read_at&order=created_at.desc&limit=200";
+    if (actor.role !== "owner") qs += "&from_id=eq." + encodeURIComponent(actor.id);
+    const r = await fetch(SUPABASE_URL + qs, { headers: sbHeaders() });
+    const rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+    const list = Array.isArray(rows) ? rows : [];
+    const read = list.filter(function (x) { return x.read_at; }).length;
+    return json(200, { logs: list, total: list.length, read: read });
   }
 
   // ---------- 学生端「本周 15 分钟计划」完成度（教师看本班，管理员看全站）----------
