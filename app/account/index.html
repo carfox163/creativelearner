@@ -177,13 +177,14 @@
   }
 
   async function boot(){
-    me=await window.CLAuth.getProfile(true);
+    try{ me=await window.CLAuth.getProfile(true); }
+    catch(e){ me=null; }
     if(!me){
       $("needLogin").style.display="block";
       $("main").classList.add("hidden");
       return;
     }
-    token=await window.CLAuth.getAccessToken();
+    try{ token=await window.CLAuth.getAccessToken(); }catch(e){ token=""; }
     $("main").classList.remove("hidden");
     paint();
   }

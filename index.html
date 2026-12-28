@@ -92,6 +92,11 @@
   .foot{margin-top:40px;text-align:center;color:var(--sub);font-size:12px;line-height:1.8}
   .foot .ver{opacity:.7;font-size:11px}
   .foot .ai-setup{color:var(--brand);cursor:pointer;text-decoration:underline;background:none;border:none;font-size:12px}
+  /* 手机端：卡片里的快捷标签与页脚次要链接都做成不小于 44px / 40px 的触控区，手指不容易点空 */
+  @media(max-width:560px){
+    .tab{min-height:44px}
+    .foot .foot-links a,.foot .foot-links button,.foot a,.foot button{display:inline-block;min-height:40px;line-height:40px;padding:0 10px}
+  }
   .foot .foot-gap{display:inline-block;width:1.2em}
   .foot #curModelLabel{color:var(--sub)}
   .foot .jinbang-link{font-size:12px;color:var(--sub);text-decoration:underline}
@@ -386,7 +391,7 @@
 </div>
 
 <div class="foot">
-  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.12</span><br>
+  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.13</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>

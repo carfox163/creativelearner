@@ -34,8 +34,10 @@ nav.clu-nav a[aria-current="page"]{background:var(--cl-brand);border-color:var(-
 /* 手机端：整行换行显示，不横向裁切（避免“返回主页”被挤出屏幕看不见） */
 @media(max-width:720px){
   nav.clu-nav{flex-wrap:wrap;overflow:visible;padding-bottom:0;row-gap:6px;column-gap:6px}
-  nav.clu-nav a{min-height:38px;font-size:13px;padding:6px 11px}
+  /* 触控区不小于 44px：手机上导航圆角条与下拉框太矮时手指容易点空 */
+  nav.clu-nav a{min-height:44px;font-size:13.5px;padding:8px 12px}
   nav.clu-nav a.clu-home-link{margin-left:auto}
+  select{min-height:40px}
 }
 
 /* ---------- 按钮 ---------- */
