@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-28.json",
+    "title": "高考翻译 · 「点赞」与社交",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "“点赞”是社交媒体最常见的一个动作，点击一次只需半秒。它的作用是表达态度，但也改变了交流的方式。研究显示，收到点赞会让大脑产生轻微的愉悦感，因此人们会不自觉地调整自己发布的内容，倾向于发更容易被点赞的东西。结果是，生活被剪成了好看的片段：旅行的照片、聚会的合影、能引起共鸣的句子。而真正的日常——赶早班车、排队缴费、同家人争吵——很少出现。点赞本身没有问题，问题在于我们是否还记得，没有人点赞的那些时刻，也是自己的生活。",
+    "requirements": [
+      "现象评论",
+      "分析影响",
+      "结尾提出态度"
+    ]
+  },
+  "reference": {
+    "model": "Liking is the most common action on social media; a click takes half a second. It expresses an attitude, but it also changes the way people communicate. Research shows that receiving likes produces a mild sense of pleasure in the brain, so people adjust what they post without noticing it, preferring things that are more likely to be liked. The result is that life is cut into attractive fragments: photos from a trip, group pictures at a party, sentences that others can agree with. Real everyday life — catching an early bus, queueing to pay a bill, quarrelling with family — rarely appears. There is nothing wrong with liking; the question is whether we still remember that the moments nobody likes are also our own life.",
+    "notes": [
+      "「半秒」与「被剪成片段」形成对比，观点清楚",
+      "日常三例（早班车、缴费、争吵）具体",
+      "结尾不否定技术，只提出自觉性问题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

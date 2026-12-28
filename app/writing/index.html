@@ -682,7 +682,7 @@ async function loadCloudRecords(){
   try{
     const rows=await CLAuth.fetchRecords(TOOL);
     cloudRows=(rows||[]).slice(0,80).map(r=>{ const p=r.payload||{};
-      return {title:p.title||"未命名",type:p.type||"",level:p.level||"",words:p.words||0,score:r.score,at:new Date(r.created_at).toLocaleString()}; });
+      return {title:p.title||"未命名",type:p.type||"",level:p.level||"",words:p.words||0,score:r.score,file:p.file||"",source:p.source||"",at:new Date(r.created_at).toLocaleString()}; });
     renderRecords();
   }catch(e){}
 }
@@ -694,7 +694,8 @@ function renderRecords(){
   if(!all.length){ box.innerHTML="暂无记录。"; $("recHint").textContent=""; return; }
   $("recHint").textContent="共 "+all.length+" 条（云端 "+cloudRows.length+" 条）";
   const row=(r,cloud)=>'<tr><td>'+esc(r.title)+'</td><td>'+esc(levels[r.level]||r.level||"")+'</td><td>'+esc(typeNames[r.type]||r.type||"")+
-    '</td><td>'+r.words+'</td><td>'+(r.score==null?"—":r.score)+'</td><td>'+esc(r.at||"")+'</td><td><span class="chip">'+(cloud?"云端":"本机")+'</span></td></tr>';
+    '</td><td>'+r.words+'</td><td>'+(r.score==null?"—":r.score)+'</td><td>'+esc(r.at||"")+'</td><td><span class="chip">'+(cloud?"云端":"本机")+'</span>'+
+    ((String(r.file||"").indexOf("pool:")===0||/AI/i.test(String(r.source||"")))?' <span class="chip">来源：AI</span>':'')+'</td></tr>';
   box.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>题目</th><th>档</th><th>型</th><th>词数</th><th>折合分</th><th>时间</th><th>来源</th></tr></thead><tbody>'+
     cloudRows.map(r=>row(r,true)).join("")+local.map(r=>row(r,false)).join("")+"</tbody></table></div>";
 }

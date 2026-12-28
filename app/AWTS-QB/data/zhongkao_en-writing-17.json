@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-17.json",
+  "title": "中考写作 · 健康生活",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about how to keep healthy as a student. Give advice on food, exercise and sleep.",
+  "requirements": [
+   "三个方面各给一条建议",
+   "说明理由",
+   "语气友好"
+  ]
+ },
+ "reference": {
+  "model": "Staying healthy is not difficult if we form good habits.\nFor food, eat breakfast every day. Many students skip it to sleep ten more minutes, but they feel sleepy in the third class. For exercise, find something you enjoy. I jump rope for ten minutes after homework; it is short but I do it every day. For sleep, put your phone outside the bedroom. I tried it last month and now I fall asleep before eleven.\nNone of these needs money or a special place. They only need you to decide and start today.",
+  "notes": [
+   "三条建议各带一个学生的真实困境（多睡十分钟、作业后跳绳）",
+   "「把手机放在卧室外」是很具体的建议",
+   "结尾强调「不需要钱和地方」，务实"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

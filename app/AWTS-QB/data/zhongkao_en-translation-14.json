@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-14.json",
+    "title": "中考翻译 · 共享单车",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "共享单车出现在很多城市，扫码就能骑，前半小时通常只要一元。它解决了从地铁站到家门口这一段路的问题。我每天骑车上学，八分钟就到，比等公交快。但共享单车也带来一些问题：有人把车停在盲道上，有人把车骑进小区不再骑出来，还有人故意损坏车锁。要让共享单车真正方便大家，除了公司加强管理，使用者也要守规矩。",
+    "requirements": [
+      "说明与评论混合",
+      "举例具体",
+      "结尾提出期望"
+    ]
+  },
+  "reference": {
+    "model": "Shared bikes have appeared in many cities. You can unlock one by scanning a code, and the first half hour usually costs only one yuan. They solve the problem of the last part of a journey, from the subway station to your door. I ride a shared bike to school every day and arrive in eight minutes, faster than waiting for a bus. But shared bikes also cause problems. Some people park them on paths for the blind, some ride them into housing areas and never bring them out, and some damage the locks on purpose. To make shared bikes truly convenient, companies need better management and users need to follow the rules.",
+    "notes": [
+      "「最后一公里」译为 the last part of a journey，避免生造",
+      "三类问题并列，具体不夸张",
+      "结尾双管齐下，观点平衡"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

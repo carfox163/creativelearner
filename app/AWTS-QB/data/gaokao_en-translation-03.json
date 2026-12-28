@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-03.json",
+    "title": "高考翻译 · 乡村振兴中的一个村庄",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "三年前，李家沟还是一个只有老人和孩子的村子，年轻人都外出打工。二〇二二年，村里修通了公路，返乡的青年李强办起了合作社，种高山蔬菜，用冷链车直接送到城里。现在合作社有四十多户入股，去年每户分红一万二千元。村里还开了一家民宿，周末常有城里人来住。变化最大的是人气：傍晚，广场上有人跳舞，孩子骑车绕圈。一位老人说，现在村里晚上有灯，心里就踏实。",
+    "requirements": [
+      "记叙性说明文",
+      "保留人物与数据",
+      "最后一句是感受"
+    ]
+  },
+  "reference": {
+    "model": "Three years ago Lijiagou was a village of old people and children, because the young had all gone out to work. In 2022 a road reached the village, and Li Qiang, a young man who came back home, set up a cooperative growing vegetables in the high mountains and sending them to the city by refrigerated truck. The cooperative now has more than forty households as members, and last year each received a dividend of 12,000 yuan. The village also opened a guesthouse, where city people often stay at weekends. The greatest change is the number of people: in the evening there is dancing on the square, and children ride their bicycles round and round. One elderly man said that now there are lights at night, and his heart feels settled.",
+    "notes": [
+      "「人气」译成 the number of people 并加解释，避免直译",
+      "数字（四十多户、一万二千元）准确",
+      "结尾引语保留，情感落在「踏实」"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

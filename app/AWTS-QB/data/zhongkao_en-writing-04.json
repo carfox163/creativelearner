@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-04.json",
+  "title": "中考写作 · 给妈妈的一封信",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Mother's Day is coming. Write a letter of about 100 words to your mother, thanking her for one specific thing she did for you and telling her what you will do for her.",
+  "requirements": [
+   "书信格式",
+   "写一件具体的事，不要泛泛感谢",
+   "写出你打算为她做什么"
+  ]
+ },
+ "reference": {
+  "model": "Dear Mum,\nHappy Mother's Day!\nI still remember last winter when I had a high fever at midnight. You carried me downstairs and took me to hospital in the cold. You stayed up all night and kept asking whether I was hungry.\nI know you are always tired after work, but you never say so.\nThis Sunday I will cook noodles for you and wash the dishes afterwards. I have watched the video three times, so I hope the noodles will not be too soft.\nThank you, Mum.\nYours,\nLi Hua",
+  "notes": [
+   "「半夜发烧送医院」这件事具体，感谢才不空",
+   "承认「你从不喊累」，比直接夸「你很伟大」自然",
+   "承诺做饭并自嘲「希望不太软」，语气亲切"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

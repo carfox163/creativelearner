@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-01.json",
+  "title": "高考写作 · 申请参加国际夏令营",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: You are going to apply for an international summer camp. Write a letter of about 120 words to the organizer, introducing yourself, explaining why you want to join and what you can offer.",
+  "requirements": [
+   "书信格式（称呼、正文、结尾）",
+   "三个要点各写清楚",
+   "约 120 词，语域正式友好"
+  ]
+ },
+ "reference": {
+  "model": "Dear Sir or Madam,\nI am Li Hua, a senior high school student in Chengdu, and I am writing to apply for your international summer camp this July.\nI have studied English for eight years and can communicate on everyday topics without difficulty. I am also interested in environmental science: last year my team designed a small water-filter for a school project, and we won second prize in the city competition. I hope the camp will let me work with students from other countries on similar projects.\nIn return, I can share Chinese calligraphy, which I have practised for six years, and help with translation if any Chinese guests join.\nThank you for considering my application. I look forward to hearing from you.\nYours faithfully,\nLi Hua",
+  "notes": [
+   "自我介绍、动机、能贡献什么三点齐全，符合申请信评分要求",
+   "「自制净水器获市级二等奖」比「我英语好」有说服力",
+   "结尾一句礼貌收束，格式规范"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -159,6 +159,7 @@
             <button class="btn btn-ghost" id="qbRandBtn" type="button" title="按上面的难度/题型条件随机抽，不指定具体套">🎲 随机抽 1 篇</button>
             <button class="btn btn-ghost" id="qbRand5Btn" type="button" title="随机抽 5 篇，不重复">🎲 随机抽 5 篇</button>
           </div>
+          <p class="tip" id="aiPoolHint" style="margin:6px 0 0">AI 新题池：读取中…</p>
         </div>
 
         <div class="clu-passage-bar">
@@ -1646,6 +1647,18 @@ D"></textarea>
       say(edMsg,"已随机抽取 "+picked.length+" 套 / 添加 "+added+" 篇",added>0);
     }catch(e){ say(edMsg,"随机抽题失败："+(e&&e.message||e),false); }
   }
+  (async function aiPoolStat(){
+    var el=document.getElementById("aiPoolHint");
+    try{
+      var r=await fetch("/api/awts-ai-bank?action=stat",{cache:"no-store"});
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      var d=await r.json();
+      var by=(d&&d.by)||{}, w=0, t=0;
+      Object.keys(by).forEach(function(k){ if(/\|writing$/.test(k)) w+=by[k]; else if(/\|translation$/.test(k)) t+=by[k]; });
+      var all=((d&&d.total)||{}).all||0;
+      el.innerHTML="<b>AI 新题池</b>：写作 "+w+" 套 · 翻译 "+t+" 套（共 "+all+" 套）。池内题由 AI 生成、自动入库并带范文与评分细则，<b>无需审核即可抽用</b>；学生抽到后，练习明细与导出表会标「来源：AI」。";
+    }catch(e){ el.textContent="AI 新题池：暂时读取不到（不影响从题库抽题）"; }
+  })();
   document.getElementById("qbRandBtn").addEventListener("click",function(){ randomAddPassages(1); });
   document.getElementById("qbRand5Btn").addEventListener("click",function(){ randomAddPassages(5); });
   document.getElementById("qbPerScore").addEventListener("change",loadQbPassages);

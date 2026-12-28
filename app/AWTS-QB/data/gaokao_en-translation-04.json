@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-04.json",
+    "title": "高考翻译 · 二十四节气与农耕",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "二十四节气是中国古人根据太阳周年运动总结出的时间知识体系，每个节气约十五天。它最初用于指导农业生产：什么时候播种、什么时候收割，都写在节气里。比如“芒种”提醒农民抢收小麦、抢种稻子，“霜降”则意味着要准备防霜。节气还与养生、饮食和民俗相关，如“冬至”吃饺子、“立春”吃春饼。二〇一六年，二十四节气被联合国教科文组织列入人类非物质文化遗产名录。今天，它提醒人们重新注意季节与身体的关系。",
+    "requirements": [
+      "文化说明文，术语需解释",
+      "说明作用",
+      "最后一句谈当代价值"
+    ]
+  },
+  "reference": {
+    "model": "The 24 solar terms are a system of time knowledge that ancient Chinese people developed from the yearly movement of the sun. Each term lasts about fifteen days. The system was first used to guide farming: when to sow and when to harvest were all written into the terms. Mangzhong, for example, reminds farmers to harvest wheat and plant rice without delay, while Shuangjiang means that preparations against frost must be made. The terms are also linked to health, food and folk customs: people eat dumplings on Dongzhi and spring pancakes on Lichun. In 2016 the 24 solar terms were added to UNESCO's list of intangible cultural heritage. Today they remind people to pay attention again to the relationship between the seasons and the body.",
+    "notes": [
+      "节气名保留拼音并给功能解释，比意译更准确",
+      "「抢收抢种」用 without delay 表达紧迫感",
+      "末句点出当代价值，不空泛"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

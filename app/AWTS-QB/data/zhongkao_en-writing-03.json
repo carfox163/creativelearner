@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-03.json",
+  "title": "中考写作 · 我的暑假计划",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: The summer holiday is coming. Write a passage of about 100 words about your plans: what you will do, why, and how you will arrange your time.",
+  "requirements": [
+   "写三件具体的事",
+   "说明每件事的理由",
+   "体现时间安排"
+  ]
+ },
+ "reference": {
+  "model": "This summer I have made three plans.\nFirst, I will learn to swim. I have been afraid of water since I was little, and I want to change that. I will take a class every Tuesday and Thursday morning.\nSecond, I will read six books. I have bought them but never opened them. I plan to read for an hour after dinner every day.\nThird, I will help my grandparents in the countryside for two weeks. I can water the vegetables and learn to cook one dish.\nWork in the morning, read in the evening, and rest at noon. That is my summer.",
+  "notes": [
+   "三件事各带理由，避免罗列",
+   "「买了书却从没打开」是真实的自嘲，读起来可信",
+   "结尾用一句节奏化的总结，收得干净"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

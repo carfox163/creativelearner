@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-26.json",
+  "title": "中考写作 · 我的老师",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about a teacher you will always remember. Use one example to show why.",
+  "requirements": [
+   "写人物外貌或习惯",
+   "用一件事说明影响",
+   "写出感谢"
+  ]
+ },
+ "reference": {
+  "model": "My English teacher, Ms Chen, is a small woman with a loud voice. She never sits while teaching; she walks between the desks.\nIn Grade Seven I was afraid to speak English. Once she asked me to read a paragraph, and I stood there for a whole minute without a word. She did not tell me to sit down. She came over, pointed at the first word and read it with me. Then the second. Slowly I read the whole paragraph. The class clapped, and my face was hot.\nSince that day I have not been afraid of being wrong. That is what she gave me.",
+  "notes": [
+   "「她从不坐着讲课，走在课桌之间」是一个好的人物习惯",
+   "「站在那儿一分钟说不出话」写出了真实的恐惧",
+   "结尾「不怕犯错」，把影响说准了"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-10.json",
+    "title": "高考翻译 · 一次社区志愿服务",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "去年冬天，我参加了社区组织的“为独居老人送温暖”活动。我们四人一组，负责七户人家。敲开第三户的门时，一位八十多岁的奶奶请我们进去坐。她的屋子很整洁，桌上放着一台老式收音机。她说，儿女都在外地，一年回来一次。我们帮她把窗户上的塑料膜贴好，又教她用手机视频通话。她学会以后，第一件事就是给女儿打了过去，说着说着就哭了。出门时，她一直把我们送到楼梯口。那天的风很冷，我却觉得很暖。",
+    "requirements": [
+      "记叙，注意时序",
+      "保留人物对话",
+      "结尾一句感受"
+    ]
+  },
+  "reference": {
+    "model": "Last winter I took part in a community activity that brought warmth to elderly people living alone. Our group of four was responsible for seven households. When we knocked at the third door, a woman in her eighties invited us in. Her room was very tidy, and an old radio stood on the table. She said her children worked in other cities and came back once a year. We sealed the plastic sheet over her window and taught her to make video calls. The first thing she did after learning was to call her daughter, and she began to cry while talking. When we left, she walked with us to the stairs. The wind was cold that day, but I felt warm.",
+    "notes": [
+      "「第一件事就是给女儿打电话，说着说着就哭了」是全文的情感高点",
+      "贴窗膜、教视频通话两个具体动作",
+      "结尾冷暖对照，克制"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

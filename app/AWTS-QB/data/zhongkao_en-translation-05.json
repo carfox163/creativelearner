@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-05.json",
+    "title": "中考翻译 · 一次志愿活动",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周日，我和同学去社区参加志愿活动。我们上午九点到达，任务是给独居老人送菜。我和小林负责三号楼，一共五户。有位姓张的奶奶开门时很惊讶，说没想到下雨还有人来。我们帮她把菜放进冰箱，又陪她说了会儿话。她拿出自己做的糖给我们吃。中午十二点我们回到集合点，送完了全部二十份菜。虽然衣服湿了，但大家都很高兴。",
+    "requirements": [
+      "记叙为主，注意时序",
+      "活动名称可意译",
+      "写清结果"
+    ]
+  },
+  "reference": {
+    "model": "Last Sunday my classmates and I took part in a volunteer activity in our community. We arrived at nine in the morning, and our task was to deliver vegetables to elderly people who live alone. Xiaolin and I were in charge of Building Three, five families in all. When Grandma Zhang opened the door, she was surprised and said she did not expect anyone to come on a rainy day. We put the vegetables in her fridge and chatted with her for a while. She gave us some sweets she had made herself. At noon we went back to the meeting point, having delivered all twenty boxes. Our clothes were wet, but everyone was happy.",
+    "notes": [
+      "「没想到下雨还有人来」这句引语保留，是情感落点",
+      "「送完了全部二十份」用完成式分词结构，简洁",
+      "结尾 wet but happy 对照，符合中考水平"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

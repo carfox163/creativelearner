@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-02.json",
+  "title": "中考写作 · 推荐一个好去处",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Your English teacher asks you to recommend a place in your city for a class trip. Write a passage of about 100 words: name the place, say what you can do there and why it is a good choice.",
+  "requirements": [
+   "说清地点名称与位置",
+   "写清在这里可以做什么",
+   "说明推荐理由"
+  ]
+ },
+ "reference": {
+  "model": "I would like to recommend the City Library on Renmin Road for our class trip.\nThe library has three floors. On the first floor there is a reading room for teenagers, with magazines and picture books. On the second floor we can borrow novels and use computers to look up information. Last month a writer came and talked about how he wrote his first book.\nI recommend it because it is quiet, free and easy to reach by bus. We can learn something new and also have a good time together.",
+  "notes": [
+   "推荐类作文「名称—活动—理由」三段式，结构最稳",
+   "用「三层、有一次作家来访」这类具体信息支撑，避免空话",
+   "结尾兼顾「学到东西」和「玩得开心」，符合学生身份"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

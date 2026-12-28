@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-09.json",
+    "title": "中考翻译 · 一次迷路",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "去年暑假，我第一次独自去城里找表哥。出了地铁站，我按手机地图走，走了半小时却发现越走越远。街上人很多，我却不好意思问。后来一位卖水果的阿姨看我来回走了两趟，主动问我找哪儿。她听完笑了，说：“你走反了，转过去两个路口就是。”她还给我指了一条近路。十分钟后我找到了表哥家。那天我明白，问路并不丢人。",
+    "requirements": [
+      "记叙，注意过去时",
+      "保留对话",
+      "写出结果"
+    ]
+  },
+  "reference": {
+    "model": "Last summer I went to the city alone to visit my cousin for the first time. After I came out of the subway station, I followed the map on my phone. I walked for half an hour but found I was getting farther away. The street was crowded, but I was too shy to ask. Then a woman selling fruit noticed that I had walked past twice and asked me where I was going. After she heard my answer, she laughed and said, \"You are going the wrong way. Turn around and it is two blocks ahead.\" She also showed me a shortcut. Ten minutes later I found my cousin's home. That day I learned that asking for directions is nothing to be ashamed of.",
+    "notes": [
+      "「来回走了两趟」是阿姨主动开口的合理铺垫",
+      "方向错误用 going the wrong way，简洁",
+      "结尾一句体会，短"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

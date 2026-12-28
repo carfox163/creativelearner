@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-28.json",
+  "title": "中考写作 · 一次演讲比赛",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about taking part in a speech contest. Describe what happened and what you learned.",
+  "requirements": [
+   "写准备过程",
+   "写台上的情形",
+   "写出收获"
+  ]
+ },
+ "reference": {
+  "model": "Last month I took part in our school's speech contest.\nI chose the topic \"My grandmother's hands\". I practised for a week, and I could say every sentence without looking at the paper. On the stage, however, I saw a boy in the front row laughing, and my mind went empty. For a few seconds I could not remember the next line. Then I looked at my teacher, who was nodding, and I went on.\nI did not win. But I learned that on the stage, your eyes need a place to rest.",
+  "notes": [
+   "「看见前排有人笑，脑子一片空白」是演讲最常见的真实困境",
+   "老师点头这个细节成了支点",
+   "结尾「眼睛要有地方落」，观察准确"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

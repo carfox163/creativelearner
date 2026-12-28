@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-09.json",
+  "title": "高考写作 · 关于「人工智能写作业」的讨论",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Some students use AI tools to help with homework. Write a passage of about 150 words giving your opinion, with a clear distinction between acceptable and unacceptable use.",
+  "requirements": [
+   "区分可接受与不可接受的用法",
+   "举具体例子",
+   "结论可操作"
+  ]
+ },
+ "reference": {
+  "model": "The question is not whether students will use AI, but how.\nI think there are two clearly different uses. The first is help with understanding: asking a tool to explain why a formula works, or to give three examples of a grammar point, is not very different from asking a teacher or a dictionary. The second is replacing thinking: asking a tool to write an essay and handing it in is not help but substitution, and it teaches nothing except how to hide.\nMy own line is this: I can use AI before I write and after I write, but not while I write. Before, it helps me find material and check facts. After, it helps me see what is unclear in my draft. During writing, the sentences must come from me, even if they are clumsy.\nA tool that writes for you also thinks for you. That is the part worth refusing.",
+  "notes": [
+   "以「写前、写后可用，写作中不可用」划出可操作的界线",
+   "承认「问工具解释公式」与问老师相似，判断成熟",
+   "结尾一句锋利，收束有力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

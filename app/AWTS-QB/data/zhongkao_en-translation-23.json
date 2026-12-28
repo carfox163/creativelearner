@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-23.json",
+    "title": "中考翻译 · 我的房间",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的房间不大，只有九平方米。门在左边，进门右手是一张书桌，桌上有台灯、笔筒和一小盆绿萝。书桌旁边是书架，三层，最上面一层放的是我小学时的课本，舍不得扔。床靠着窗，床头贴着一张我去年的照片。墙上有一块软木板，上面钉着课程表和朋友送的明信片。这个房间很普通，但它是我每天开始和结束的地方。",
+    "requirements": [
+      "空间描写，注意方位",
+      "写陈设与用途",
+      "结尾一句情感"
+    ]
+  },
+  "reference": {
+    "model": "My room is not big; it is only nine square metres. The door is on the left. As you enter, there is a desk on your right, with a lamp, a pen holder and a small pot of green plants on it. Next to the desk stands a bookshelf with three shelves. The top shelf holds my primary school textbooks, which I cannot bear to throw away. My bed is by the window, and above it there is a photo of me taken last year. On the wall there is a cork board with my timetable and postcards from friends. The room is quite ordinary, but it is where my every day begins and ends.",
+    "notes": [
+      "方位词（左边、右手、旁边、靠着）密集而清楚",
+      "「舍不得扔的旧课本」有情感分量",
+      "结尾一句，让普通房间有了意义"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-17.json",
+    "title": "中考翻译 · 城市的变化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "十年前，我家附近还是一片低矮的平房，路边有一个露天菜市场，下雨天满地是泥。现在那里建起了商场和写字楼，菜市场搬进了室内，地面干净，还装了空调。原来的一片荒地被改成了公园，早晚有很多人散步、跳舞。地铁也通了，从我家到市中心只要二十分钟。城市在变，生活也在变。我希望在变快的同时，也能留下一些老东西，比如街角那棵老槐树。",
+    "requirements": [
+      "说明变化，注意对比",
+      "时间表达要清楚",
+      "结尾一句评价"
+    ]
+  },
+  "reference": {
+    "model": "Ten years ago, there were only low one-storey houses near my home. By the road stood an open-air vegetable market, and on rainy days the ground was covered with mud. Now a shopping mall and office buildings stand there. The market has moved indoors, with clean floors and air conditioning. A piece of wasteland has been turned into a park, where people walk and dance in the morning and evening. The subway has also reached our area, and it takes only twenty minutes to get to the city centre. The city is changing, and so is our life. I hope that while things move faster, some old things can stay, like the locust tree at the corner of the street.",
+    "notes": [
+      "对比结构：「十年前…现在…」逐步推进",
+      "「同一棵树希望留下」为结尾点睛",
+      "时态转换（过去时→现在时）准确"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

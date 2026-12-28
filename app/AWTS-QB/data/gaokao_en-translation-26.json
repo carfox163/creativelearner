@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-26.json",
+    "title": "高考翻译 · 传统节日中的食物",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "中国人的节日大多有对应的食物。春节吃饺子，因为形似元宝，寓意招财；端午吃粽子，相传是为了纪念投江的诗人屈原；中秋吃月饼，圆形象征团圆。这些食物不只是味道，也是记忆：包饺子时一家人围在桌边，孩子负责擀皮，老人负责包；包粽子的手法代代相传，南方用箬叶，北方用苇叶。今天，超市里可以买到现成的节日食品，但许多人仍然愿意自己动手，因为做食物的过程，就是过节的一部分。",
+    "requirements": [
+      "文化说明文",
+      "举三种食物",
+      "结尾一句"
+    ]
+  },
+  "reference": {
+    "model": "Most Chinese festivals have their own foods. At the Spring Festival people eat dumplings, whose shape resembles an old gold ingot and suggests wealth. At the Dragon Boat Festival they eat zongzi, rice wrapped in leaves, said to commemorate the poet Qu Yuan, who drowned himself in a river. At Mid-Autumn they eat mooncakes, whose round shape stands for reunion. These foods are not only about taste but about memory: when making dumplings the family sits around the table, children roll out the wrappers and grandparents fold them; the way of wrapping zongzi is passed down, with bamboo leaves in the south and reed leaves in the north. Today festival foods can be bought ready-made, yet many people still make them by hand, because the making is part of the festival.",
+    "notes": [
+      "三种食物「形—义」对应清楚，是文化说明文的好写法",
+      "南北叶材差异一句带过，信息量足",
+      "结尾说「制作过程即过节」，立意自然"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

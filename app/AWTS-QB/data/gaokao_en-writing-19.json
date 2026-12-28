@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-19.json",
+  "title": "高考写作 · 一封致歉与说明信",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: You borrowed a camera from your teacher and damaged it. Write a letter of about 120 words explaining what happened, apologising and offering to repair or replace it.",
+  "requirements": [
+   "书信格式",
+   "说明经过与责任",
+   "提出补救方案"
+  ]
+ },
+ "reference": {
+  "model": "Dear Mr Lin,\nI am writing about the camera I borrowed from you last Friday.\nI used it to record our class debate. On the way back it started to rain, and I put it in my bag without the case, thinking the bag was waterproof. It was not. Water got into the lens, and now the zoom does not turn smoothly.\nThis is entirely my fault: I should have used the case you gave me. I have taken it to the repair shop on Xuefu Road, and they say the lens unit needs cleaning, which costs about 260 yuan. I will pay for it this week, and I will bring you the receipt. If the repair does not work well, I will replace the camera with the same model.\nI am sorry for the trouble.\nYours sincerely,\nLi Hua",
+  "notes": [
+   "说明经过时交代「没用保护套」这一自身过失，责任清楚",
+   "报出具体维修点与费用，补救可信",
+   "结尾简短致歉，不辩解"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-23.json",
+  "title": "中考写作 · 介绍一本书",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words recommending a book. Give the title, what it is about and why you recommend it.",
+  "requirements": [
+   "写明书名与内容",
+   "写一处打动你的地方",
+   "说明推荐理由"
+  ]
+ },
+ "reference": {
+  "model": "I would like to recommend a book called Charlotte's Web, written by E. B. White.\nIt is about a pig named Wilbur and a spider named Charlotte. When Wilbur is in danger, Charlotte writes words in her web to save him, and in the end she gives everything for her friend.\nWhat touched me most is that Charlotte is small and weak, but her promise is strong. I read the last chapter twice and cried both times.\nI recommend it because it tells us what friendship really costs. It is a children's book, but adults can learn from it too.",
+  "notes": [
+   "书名、作者、情节、感受四要素齐全",
+   "「她很小很弱，但承诺很重」是对人物最简洁的概括",
+   "结尾一句「大人也能读」，拉高推荐理由"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

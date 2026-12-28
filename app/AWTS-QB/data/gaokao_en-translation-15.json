@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-15.json",
+    "title": "高考翻译 · 一次失败的社会实践",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "大二暑假，我们五个人去一个村子做“电商助农”实践，目标是帮村民把桃子卖出去。我们设计了包装、拍了视频，还开了一个网店。第一个星期只卖出了十七箱。后来我们才明白问题在哪儿：桃子的成熟期只有十天，我们的物流方案却按普通快递设计，运到外省已经软了；村民也不愿意按我们的标准装箱，因为分拣要多花两个小时。实践结束时，我们留下一份报告，写清了三件事：保鲜、分级、运输。那次我们没做成，但知道了“想当然”和“现实”之间隔着什么。",
+    "requirements": [
+      "记叙与反思",
+      "说明失败原因",
+      "结尾一句收获"
+    ]
+  },
+  "reference": {
+    "model": "In the summer after my second year at university, five of us went to a village to help farmers sell peaches online. We designed packaging, made videos and opened an online shop. In the first week we sold only seventeen boxes. Only later did we understand the problem. Peaches ripen for just ten days, but our delivery plan was designed for ordinary parcels, and by the time they reached another province they were soft. The villagers also refused to pack the fruit by our standard, because sorting would take two extra hours. At the end we left a report setting out three things: keeping fruit fresh, grading it, and transporting it. We failed, but we learned what lies between an assumption and reality.",
+    "notes": [
+      "「只卖出十七箱」用数字代替形容词，失败可感",
+      "两条原因（保鲜期、分拣成本）都是实际约束",
+      "结尾区分「想当然」与「现实」，切题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

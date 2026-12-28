@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-25.json",
+    "title": "中考翻译 · 家乡的美食",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的家乡在四川，最有名的小吃是担担面。面条细，浇上一勺红油，再放花生碎、葱花和一点醋。吃起来先辣后香，额头会出汗。小时候我不吃辣，奶奶就用清汤给我拌一碗，只放一点酱油。她说，等你长大了就能吃辣了。现在我每次回家，第一件事就是去巷口那家面馆吃一碗。老板认得我，会多给我一勺花生。",
+    "requirements": [
+      "说明性文字",
+      "写清做法与味道",
+      "结尾一句情感"
+    ]
+  },
+  "reference": {
+    "model": "My hometown is in Sichuan, and the most famous snack there is dandan noodles. The noodles are thin, covered with a spoonful of red chilli oil, and topped with crushed peanuts, chopped spring onions and a little vinegar. The first taste is hot and the aftertaste is fragrant, and your forehead begins to sweat. When I was small I could not eat spicy food, so my grandmother mixed a bowl for me with clear soup and only a little soy sauce. She said I would be able to eat chilli when I grew up. Now every time I go home, the first thing I do is eat a bowl of noodles at the shop at the corner of the lane. The owner knows me and always gives me an extra spoonful of peanuts.",
+    "notes": [
+      "做法按顺序写（面—红油—花生葱花醋），专业感强",
+      "「先辣后香，额头出汗」写出真实感受",
+      "「多给一勺花生」是温情细节"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-08.json",
+  "title": "中考写作 · 我的英语学习方法",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Your class is sharing learning methods. Write a passage of about 100 words about how you learn English: two methods and how they help you.",
+  "requirements": [
+   "写两种方法",
+   "说明每种方法的效果",
+   "语言简洁"
+  ]
+ },
+ "reference": {
+  "model": "I would like to share two ways I learn English.\nThe first is reading aloud for ten minutes every morning. At first I felt shy, but after a month I found my pronunciation clearer and I could read faster. The second is keeping a word notebook. I write down new words with one example sentence, and review them on the bus.\nThese two methods are simple, but they work for me. The key is not how much you do in one day, but whether you do it every day.",
+  "notes": [
+   "两种方法各配一个效果，避免只列做法",
+   "「一开始害羞」的细节让方法可信",
+   "结尾一句方法论总结，适合中考议论文段"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

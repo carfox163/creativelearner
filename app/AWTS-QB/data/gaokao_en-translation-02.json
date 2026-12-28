@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-02.json",
+    "title": "高考翻译 · 移动支付",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "在中国，移动支付已经成为日常。买菜、乘公交、缴水电费，只要扫一下二维码就能完成。据统计，移动支付用户已超过九亿。对老年人来说，这种变化带来不便：有的摊主不收现金，有的老人不会使用智能手机。为此，一些城市要求商户保留现金收付通道，社区也开设了教老人用手机课堂。移动支付提高了效率，但社会的便利不应该以排除一部分人为代价。",
+    "requirements": [
+      "说明性文字，注意数据",
+      "说明便利与风险",
+      "结尾一句提醒"
+    ]
+  },
+  "reference": {
+    "model": "In China mobile payment has become part of daily life. Buying vegetables, taking a bus or paying utility bills takes only a scan of a QR code. According to statistics, mobile payment users in China now exceed 900 million. For elderly people, this change brings inconvenience: some stallholders no longer accept cash, and some older people cannot use smartphones. For this reason, some cities require businesses to keep a cash channel, and communities have opened classes teaching elderly residents to use their phones. Mobile payment has raised efficiency, but convenience should not come at the cost of excluding part of the population.",
+    "notes": [
+      "数据「九亿」用 900 million，符合英文习惯",
+      "「不应该以排除一部分人为代价」译成 should not come at the cost of excluding，准确",
+      "两层结构（便利—不便—对策）保留"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-09.json",
+  "title": "中考写作 · 一件小事",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about a small thing that happened to you and taught you something.",
+  "requirements": [
+   "事情要小，过程写清",
+   "写出这件事教给你的东西",
+   "不要拔高"
+  ]
+ },
+ "reference": {
+  "model": "One afternoon I was waiting for the bus with an ice cream in my hand. An old man got on slowly, holding a heavy bag. Nobody moved. I stood up and gave him my seat. He smiled and said, \"Thank you, young man.\"\nWhen I got off, I found my ice cream had melted all over my hand. I laughed.\nThat day I learned something small: helping others costs you a little, and what you get back is often better than what you lost.",
+  "notes": [
+   "「冰淇淋化了」这个代价让善举不虚假",
+   "老人的一句「young man」很生活化",
+   "结尾「得到的比失去的好」表达克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

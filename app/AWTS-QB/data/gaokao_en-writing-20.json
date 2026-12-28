@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-20.json",
+  "title": "高考写作 · 关于「城市夜跑」",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about night running in cities: its benefits, its risks and your advice.",
+  "requirements": [
+   "写益处与风险各两条",
+   "提出建议",
+   "语言简洁"
+  ]
+ },
+ "reference": {
+  "model": "Night running has become common in Chinese cities, and I understand why. After a day of study, a run clears the head better than a screen. It is also practical: parks are empty after nine, and the air is cooler in summer.\nThe risks are real, though. Not every road is well lit; I once ran past a construction site with no warning sign and nearly fell. Traffic is another problem: drivers turning right often look only one way. And running alone late at night is not wise, especially for women.\nMy advice: choose lit routes inside parks rather than main roads, run with one friend, and tell someone your route. Wear something reflective, not just bright. Take your phone but keep it in a pocket, not in your hand.\nExercise should make tomorrow better, not risk it.",
+  "notes": [
+   "益处两条（清脑、可行）具体，不夸张",
+   "风险写到「右转车只看一边」「工地没警示」，来自观察",
+   "建议四条可执行，结尾一句收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

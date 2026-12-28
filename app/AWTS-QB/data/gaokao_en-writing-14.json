@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-14.json",
+  "title": "高考写作 · 我读《乡土中国》",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about a book that changed the way you see your own life. Give one specific idea from the book and how it applied to your experience.",
+  "requirements": [
+   "写明书名与一个具体概念",
+   "写出它如何对应你的经历",
+   "不作读后感综述"
+  ]
+ },
+ "reference": {
+  "model": "Fei Xiaotong's From the Soil gave me a word for something I had seen all my life but never named.\nThe book describes the 'differential mode of association': in a village, relationships spread out from each person like ripples in water, and obligation depends on how close the ripple is to the centre. A cousin is not treated like a brother, and a neighbour is not treated like a stranger.\nI thought of my grandfather, who once settled a quarrel between two families over a wall. He did not quote any rule. He asked who had helped whom during the flood ten years earlier, and then proposed a solution that matched those debts. At the time I thought he was being unfair. After reading the book, I understood that he was applying a logic I had not learned to see.\nThe book did not change my opinions. It changed what I could notice.",
+  "notes": [
+   "选「差序格局」这一具体概念，避免泛泛而谈",
+   "爷爷调解的一段把理论与经验接上，是全篇最实的地方",
+   "结尾「它改变的不是观点，是我能注意到什么」，准确"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

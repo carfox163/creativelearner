@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-10.json",
+    "title": "中考翻译 · 节约用水",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "水是生命之源，但可用淡水资源很少。我国人均水资源量只有世界平均水平的四分之一。节约用水可以从身边的小事做起。刷牙时关掉水龙头，一次可省下六升水；洗菜的水可以用来浇花；发现水管漏水要及时报修。一个三口之家如果每天注意这些细节，一年能省下几十吨水。请记住，节约用水不是限制用水，而是更聪明地用水。",
+    "requirements": [
+      "说明性文字，可使用祈使句",
+      "列举三项做法",
+      "结尾发出倡议"
+    ]
+  },
+  "reference": {
+    "model": "Water is the source of life, but fresh water available to us is very limited. China's water resources per person are only one quarter of the world average. Saving water starts with small things around us. Turn off the tap while brushing your teeth, and you can save six litres each time. Water used to wash vegetables can be used to water flowers. If you find a leaking pipe, report it at once. A family of three that pays attention to these details can save dozens of tons of water a year. Remember: saving water does not mean using less, but using it more wisely.",
+    "notes": [
+      "三项做法都用祈使句，符合倡议文体的语气",
+      "人均四分之一这个数据使论证有力",
+      "结尾「不是少用，而是更聪明地用」是立意句"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

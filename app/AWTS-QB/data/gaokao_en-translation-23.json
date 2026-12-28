@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-23.json",
+    "title": "高考翻译 · 中国的传统节日与家庭",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "中国的传统节日大多与家庭有关。春节讲团圆，无论多远，人们都要回家吃年夜饭；中秋节讲相聚，一家人分食一块月饼，看同一轮月亮；清明讲追思，人们回到故乡扫墓，与逝去的亲人“说说话”。这些节日的共同点是：它们把分散的人重新聚在一起。近年来，过节的方式在变：有人在外地通过视频“云团圆”，有人把年夜饭订在餐馆。但节日的心意没有变——人们仍然需要一个理由，停下来，回到家人身边。",
+    "requirements": [
+      "文化说明文",
+      "举两个节日说明",
+      "结尾一句"
+    ]
+  },
+  "reference": {
+    "model": "Most traditional Chinese festivals are connected with the family. The Spring Festival is about reunion: however far away people are, they try to come home for the New Year dinner. The Mid-Autumn Festival is about being together: a family shares one mooncake and looks at the same moon. Qingming is about remembrance: people return to their hometowns to tend graves and, as it were, talk with those who have gone. What these festivals share is that they bring scattered people back together. Ways of celebrating have changed in recent years: some join the family dinner by video from another city, and some book a table in a restaurant. But the feeling has not changed: people still need a reason to stop and return to their families.",
+    "notes": [
+      "三个节日各一句，结构整齐",
+      "「云团圆」意译为 join the family dinner by video",
+      "结尾「需要一个理由停下来」保留原文语气"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

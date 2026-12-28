@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-01.json",
+    "title": "中考翻译 · 我的学校",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的学校在城东，占地不大，但很安静。每天早上七点半，校门打开，学生们背着书包走进来。教学楼有四层，我们的教室在三楼，窗户朝南，冬天很暖和。楼后有一个操场，课间操的时候，全校学生都站在那里。我最喜欢的地方是图书馆，那里有一排靠窗的座位，下午的阳光会落在书上。",
+    "requirements": [
+      "段落共四层意思，逐层译出",
+      "时态以一般现在时为主",
+      "地名与人名按汉语拼音"
+    ]
+  },
+  "reference": {
+    "model": "My school is in the east of the city. It is not big, but it is quiet. At half past seven every morning, the gate opens and students walk in with their schoolbags. The teaching building has four floors. Our classroom is on the third floor, and its windows face south, so it is warm in winter. Behind the building there is a playground, where all the students stand during the morning exercises. My favourite place is the library. There is a row of seats by the window, and in the afternoon the sunlight falls on the books.",
+    "notes": [
+      "「占地不大，但很安静」用 but 连接转折，比两句更紧凑",
+      "「窗户朝南，所以冬天暖和」补出因果关系",
+      "最后一句把阳光与书连起来，保留原文的画面"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

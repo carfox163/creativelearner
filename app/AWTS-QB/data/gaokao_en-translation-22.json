@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-22.json",
+    "title": "高考翻译 · 一次实习经历",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "大一暑假，我在一家本地报社实习了一个月。我的工作很基础：整理采访录音、核对人名和数据、跑腿送稿。第一周我觉得枯燥，第二周开始明白这些工作的意义。有一次，我把一位受访者的年龄写错了，编辑在排版前发现，把我叫过去，说：“一个数字错了，整篇报道就不可信。”从那以后，我每写一个数字都要回听录音。实习结束时，我发稿三篇，都不长，但每一个事实我都核对过两遍。我学到的东西，不是怎么写漂亮句子，而是怎么对事实负责。",
+    "requirements": [
+      "记叙与反思",
+      "写具体工作",
+      "结尾一句收获"
+    ]
+  },
+  "reference": {
+    "model": "In the summer after my first year at university, I did a one-month internship at a local newspaper. My work was basic: sorting interview recordings, checking names and figures, and delivering drafts. The first week felt dull, but in the second I began to understand why these tasks mattered. Once I wrote a person's age wrongly, and the editor caught it before layout. He called me over and said, 'One wrong number and the whole report loses trust.' After that I replayed the recording every time I wrote a figure. By the end I had published three short pieces, and I had checked every fact twice. What I learned was not how to write elegant sentences but how to be responsible for facts.",
+    "notes": [
+      "「一个数字错了，整篇报道就不可信」是全段核心引语",
+      "写「回听录音」的行为改变，体现学习",
+      "结尾区分「漂亮句子」与「对事实负责」，落点准"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

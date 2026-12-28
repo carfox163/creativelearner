@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-10.json",
+  "title": "中考写作 · 我的同桌",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words describing your deskmate. Use two examples to show what kind of person he or she is.",
+  "requirements": [
+   "用两件具体事例写人",
+   "有外貌或习惯的细节",
+   "不贴标签，用事实说话"
+  ]
+ },
+ "reference": {
+  "model": "My deskmate Zhang Wei is short and thin, and he always wears a blue cap, even in class until the teacher asks him to take it off.\nHe is careful. Once I forgot my ruler before a maths test. He broke his ruler in half and gave me one piece, saying, \"A broken ruler still draws straight lines.\" He is also patient. When I could not understand a geometry problem, he drew the picture again and again until I saw it.\nHe talks little, but he is the one I trust most in our class.",
+  "notes": [
+   "「把尺子掰成两半」是极好的细节，一句就立住人物",
+   "两个事例各对应一个性格词，结构清楚",
+   "结尾「话少但最信任」，评价克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

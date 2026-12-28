@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-18.json",
+    "title": "高考翻译 · 一次校园改造",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "去年暑假，学校对操场进行了改造。原来是一片水泥地，夏天烫脚，雨天积水。改造后铺了塑胶跑道，四周装了照明灯，还划出了羽毛球和篮球场地。最受欢迎的是新增的看台，学生们放学后坐在那里聊天、看书。改造也带来新问题：塑胶跑道在高温下有气味，学校因此规定中午关闭两小时；照明灯晚上十点自动熄灭，避免影响附近居民。一位体育老师说，场地好了，来运动的人多了三成。",
+    "requirements": [
+      "说明与记叙结合",
+      "写清改造内容",
+      "结尾一句评价"
+    ]
+  },
+  "reference": {
+    "model": "Last summer our school rebuilt its playground. It used to be a concrete surface that burned your feet in summer and held water after rain. Now there is a rubber track, lights around the edge, and marked areas for badminton and basketball. The most popular addition is the new stand, where students sit after class to talk or read. The changes brought new problems too: the rubber surface smells in high temperatures, so the school closes it for two hours at noon, and the lights switch off automatically at ten at night to avoid disturbing nearby residents. A PE teacher said that with better facilities, thirty percent more students come to exercise.",
+    "notes": [
+      "改造前后对照清楚（烫脚、积水 → 跑道、灯光、看台）",
+      "主动写出新问题与应对，避免一味赞美",
+      "用体育老师的数据收尾，可信"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

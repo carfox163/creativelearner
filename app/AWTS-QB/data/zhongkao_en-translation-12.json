@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-12.json",
+    "title": "中考翻译 · 一次班级活动",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周五下午，我们班在教室里包饺子。老师提前准备好了面粉和馅。全班分成四组，我和另外三个同学负责擀皮。第一张皮擀得又厚又圆，包出来像个包子，大家都笑。后来我们慢慢找到窍门，皮越擀越薄。一个多小时，我们包了两百多个。煮好后，我们端给门卫叔叔和食堂阿姨各一盘。那天的饺子形状不好看，但味道很好。",
+    "requirements": [
+      "记叙，注意活动过程",
+      "写清分工与结果",
+      "结尾一句评价"
+    ]
+  },
+  "reference": {
+    "model": "Last Friday afternoon our class made dumplings in the classroom. The teacher had prepared the flour and the filling in advance. We were divided into four groups, and three classmates and I were in charge of rolling the wrappers. My first wrapper was thick and round, and the dumpling looked like a steamed bun, which made everyone laugh. Later we found the trick and the wrappers became thinner and thinner. In a little over an hour we made more than two hundred. After boiling them, we gave one plate each to the guard and the canteen lady. The dumplings were not beautiful that day, but they tasted good.",
+    "notes": [
+      "「第一张皮又厚又圆，包出来像包子」是贴近生活的笑点",
+      "「端给门卫和食堂阿姨」体现细节与善意",
+      "结尾不美化形状，真实"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

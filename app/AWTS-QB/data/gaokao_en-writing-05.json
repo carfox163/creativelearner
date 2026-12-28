@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-05.json",
+  "title": "高考写作 · 给外国朋友介绍一项中国非遗",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words introducing one Chinese intangible cultural heritage item to foreign friends: what it is, how it is made or performed, and why it is worth protecting.",
+  "requirements": [
+   "选一项具体非遗",
+   "写清工序或表演特点",
+   "说明保护意义"
+  ]
+ },
+ "reference": {
+  "model": "I would like to introduce Chinese shadow puppetry, which was added to the UNESCO intangible heritage list in 2011.\nThe puppets are made of donkey hide. The hide is cleaned, scraped until it is almost transparent, then cut into figures with fine knives and coloured with natural dyes. A finished figure may take a craftsman two weeks. Behind a lit cloth screen, the performer controls the puppet with three rods, singing and telling the story at the same time. One person may voice five characters.\nIt is worth protecting because it is a complete art: carving, painting, music and storytelling in one. In my hometown there are only four performers left, and the youngest is fifty-six. Some schools now invite them to give classes, and students learn to make a simple puppet in a week.\nHeritage is not old objects in a museum. It is a skill that must be passed from hand to hand.",
+  "notes": [
+   "工序写具体（刮到半透明、细刀雕刻、天然染料），可信",
+   "「一人配五个角色」「最年轻的五十六岁」两个数字有分量",
+   "结尾一句区分「博物馆的旧物」与「手上的技艺」，立意好"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

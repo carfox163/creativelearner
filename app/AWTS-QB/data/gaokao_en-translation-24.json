@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-24.json",
+    "title": "高考翻译 · 关于「电子产品与睡眠」",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "睡前使用电子产品会影响睡眠。研究表明，屏幕发出的蓝光会抑制褪黑素的分泌，使人更难入睡；同时，短视频和消息提示让大脑保持兴奋，即使躺下也难以放松。一项针对中学生的调查显示，睡前使用手机超过一小时的学生，平均入睡时间比其他人晚四十分钟。改善的办法并不复杂：睡前一小时关掉手机，把充电器放在卧室外，用纸质书代替刷屏。有学生说，刚开始很难，一周后会习惯。睡眠不是浪费时间，它是第二天清醒的前提。",
+    "requirements": [
+      "科普说明文",
+      "解释机制",
+      "给出建议"
+    ]
+  },
+  "reference": {
+    "model": "Using electronic devices before bed affects sleep. Studies show that the blue light from screens suppresses melatonin and makes it harder to fall asleep, while short videos and message alerts keep the brain excited so that it cannot relax even after lying down. A survey of middle school students found that those who used their phones for more than an hour before bed fell asleep on average forty minutes later than others. The remedy is not complicated: turn off the phone an hour before sleeping, put the charger outside the bedroom, and read a paper book instead of scrolling. Some students say the first days are hard, but after a week it becomes a habit. Sleep is not wasted time; it is the condition for being clear-headed the next day.",
+    "notes": [
+      "机制说明（蓝光抑制褪黑素、消息保持兴奋）清楚",
+      "「晚四十分钟」的数据具体",
+      "三条建议可执行，结尾一句判断"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

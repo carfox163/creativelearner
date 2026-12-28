@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-19.json",
+  "title": "中考写作 · 介绍中国传统节日",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words introducing a Chinese traditional festival to a foreign friend: when it is, what people do and why it matters.",
+  "requirements": [
+   "写清时间",
+   "写两项习俗",
+   "说明意义"
+  ]
+ },
+ "reference": {
+  "model": "The Spring Festival is the most important festival in China. It comes in late January or early February, on the first day of the lunar year.\nBefore it, families clean the house and put up red paper cuttings on the windows. On the eve, we have a big dinner together, and dumplings are a must in the north. Children get red envelopes from their parents and grandparents.\nThe festival matters because it is a time for family. No matter how far people work, they try to come home. For me, it is the smell of dumplings and the sound of my grandmother's laugh.",
+  "notes": [
+   "习俗写「扫房、贴剪纸、年夜饭、红包」，覆盖全面而简洁",
+   "意义落在「回家」这一具体动作上",
+   "结尾用气味与声音收束，有画面"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

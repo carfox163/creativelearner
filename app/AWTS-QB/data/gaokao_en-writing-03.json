@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-03.json",
+  "title": "高考写作 · 我理解的「坚持」",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about what persistence means to you. Use one personal example.",
+  "requirements": [
+   "给出自己对「坚持」的理解",
+   "用一个亲身例子支撑",
+   "不作空洞口号"
+  ]
+ },
+ "reference": {
+  "model": "Persistence, as I understand it, is not about never stopping. It is about returning after stopping.\nIn Grade Two of senior high, I decided to run three kilometres every morning. For the first week I was proud of myself. In the second week it rained for four days and I gave up. Two weeks later I started again, this time with a rule: if I missed a day, the next day I would run only one kilometre — a smaller promise I could keep.\nThat rule changed everything. In the past year I have run more than two hundred times, and I have never run three kilometres in a row for a month. My times are not impressive. But I have learned something useful: big plans fail easily, small and repeatable actions survive.\nSo persistence, for me, is a design problem rather than a moral one. The question is not how determined you are, but whether you have made the next step small enough to take.",
+  "notes": [
+   "开头一句重新定义「坚持」，立意不落俗套",
+   "「雨天放弃—改成跑一公里」真实，且给出可迁移的方法",
+   "结尾把它说成「设计问题」，思辨性强"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

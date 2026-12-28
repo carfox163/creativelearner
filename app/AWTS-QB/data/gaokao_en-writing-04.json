@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-04.json",
+  "title": "高考写作 · 一幅漫画的启示",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Look at the description of a cartoon: a student is climbing a staircase made of books, but he keeps looking back at his phone in his hand. Write a passage of about 150 words describing the cartoon and explaining what it suggests.",
+  "requirements": [
+   "先描述画面",
+   "说明寓意",
+   "联系现实，不作说教"
+  ]
+ },
+ "reference": {
+  "model": "In the cartoon, a boy is climbing a staircase built out of books. He has already reached a high step, but his head is turned back, and his eyes are fixed on the phone in his hand. Above him the stairs continue into the distance; below him there is nothing but air.\nThe picture is simple, but it says something true. Knowledge can lift a person step by step, yet the climb requires attention. The boy is not unable to climb; he is simply not looking where he is going. One more distraction and he may miss the next step, or worse, lose his balance.\nThis is not a warning against technology. Phones are useful tools, and the books on the stairs may well have been bought online. What the cartoon criticises is the divided mind: the wish to move upward and the habit of looking backward at the same time.\nClimbing takes both feet and both eyes. That is the small lesson the picture offers.",
+  "notes": [
+   "描述画面时补出「下面是空的」这一细节，寓意更清楚",
+   "明确「不是反技术」，避免误读",
+   "结尾一句收束，不喊口号"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

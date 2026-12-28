@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-24.json",
+  "title": "中考写作 · 一次旅行",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about a trip you took. Say where you went, what you did and what impressed you most.",
+  "requirements": [
+   "写清地点与同行者",
+   "写两件做过的事",
+   "写一处最深的印象"
+  ]
+ },
+ "reference": {
+  "model": "Last summer my family went to Qingdao by train.\nWe stayed there for four days. On the first day we walked along the beach and I collected shells until my pockets were full. On the second day we visited the old streets, where the houses have red roofs and narrow stairs.\nWhat impressed me most was the early morning at the sea. At five o'clock the beach was almost empty. Fishermen were pulling their nets, and the water was grey and quiet. I sat on a rock and watched until the sun came up.\nI did not take a single photo that morning. I just looked.",
+  "notes": [
+   "「口袋里装满贝壳」「红屋顶窄楼梯」让旅行有质感",
+   "最深的印象选「清晨的海」，避免写成景点清单",
+   "结尾「一张照片也没拍」，克制且有味道"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

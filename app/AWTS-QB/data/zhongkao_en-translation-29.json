@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-29.json",
+    "title": "中考翻译 · 毕业那天",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "毕业那天，教室里比平时吵，也比平时安静。大家在互相写同学录，笔在纸上沙沙响。班主任最后走进来，没有敲讲台，只站在门口看了一会儿，说：“都坐好，我再说几句。”她的声音有点哑。发毕业照的时候，照片上四十多个人挤在一起，我的脸被太阳晒得发亮。放学后我最后走，关了灯，回头看了一眼。六年就这样过去了。",
+    "requirements": [
+      "记叙，写毕业场景",
+      "写两三个具体细节",
+      "写出不舍与期待"
+    ]
+  },
+  "reference": {
+    "model": "On the day we graduated, our classroom was noisier than usual and quieter than usual at the same time. Everyone was writing in each other's autograph books, and pens rustled on the paper. Our head teacher came in last. She did not knock on the desk but stood at the door and looked at us for a while, then said, 'Sit down, everyone. Let me say a few words.' Her voice was a little hoarse. When the graduation photos were handed out, more than forty of us were squeezed together, and my face shone in the sun. After school I was the last to leave. I turned off the lights and looked back once. Six years had passed just like that.",
+    "notes": [
+      "「比平时吵，也比平时安静」的矛盾感很准",
+      "「没有敲讲台」这一细节写出老师的不舍",
+      "结尾「六年就这样过去了」，克制的收束"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

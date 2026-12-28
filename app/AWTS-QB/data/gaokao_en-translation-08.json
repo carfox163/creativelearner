@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-08.json",
+    "title": "高考翻译 · 工匠精神",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "“工匠精神”常被理解为把一件事做到极致。它不只是技术上的精益求精，也是一种态度：对自己的产品负责。故宫的文物修复师王津，修复一座钟表可能需要一年，拆下来的零件有上千个，每个都要记录位置。他说，修文物不能急，急了就会留下痕迹。在制造业中，这种精神体现为对误差的控制：一家企业把零件的精度从零点一毫米提高到零点零二毫米，用了八年。快可以赢得市场，稳才能赢得信任。",
+    "requirements": [
+      "议论文段",
+      "举例具体",
+      "结尾一句主张"
+    ]
+  },
+  "reference": {
+    "model": "The term 'craftsmanship' is often understood as doing one thing to the highest standard. It is not only about technical refinement but also about an attitude: being responsible for what you make. Wang Jin, a restorer at the Palace Museum, may spend a year on a single clock. It has more than a thousand parts, and he records the position of every one. He says you cannot hurry when repairing an old object, because haste leaves marks. In manufacturing, the same spirit appears in the control of error: one company spent eight years raising the precision of a part from 0.1 millimetres to 0.02. Speed can win a market; steadiness wins trust.",
+    "notes": [
+      "人名与机构用拼音与通行译名（Wang Jin, the Palace Museum）",
+      "「急了会留下痕迹」保留原话的力量",
+      "末句 speed/steadiness 对照，简洁"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

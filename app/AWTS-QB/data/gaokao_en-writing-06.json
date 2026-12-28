@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-06.json",
+  "title": "高考写作 · 关于「短视频学习」的看法",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Some students learn from short videos; others say real learning needs books. Write a passage of about 150 words giving your view with two reasons.",
+  "requirements": [
+   "亮明观点",
+   "两条理由，一正一反",
+   "结尾给出使用原则"
+  ]
+ },
+ "reference": {
+  "model": "I think short videos can be a good starting point for learning, but a poor substitute for it.\nThe advantage is real. A three-minute video can show an experiment that a textbook describes in two pages, and seeing iodine turn blue in a beaker is more memorable than reading about it. When I was confused about how the heart pumps blood, a one-minute animation helped me more than a chapter.\nBut depth needs time. A video gives conclusions, rarely the reasoning behind them. I once watched six videos about the same history topic and found that all of them repeated one claim without mentioning the evidence. Without books, I would never have discovered that the claim is still debated.\nSo my rule is simple: use videos to find out what I do not know, and use books to understand it. Videos open doors; they do not walk you through the room.",
+  "notes": [
+   "正反两面各举一例，例证具体（碘变蓝、心脏动画、历史争议）",
+   "「视频开门，书带你走完房间」比喻贴切",
+   "观点不绝对，有使用原则"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

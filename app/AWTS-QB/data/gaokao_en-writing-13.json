@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-13.json",
+  "title": "高考写作 · 技术与隐私",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about how technology affects personal privacy, and what you think should be done.",
+  "requirements": [
+   "指出具体场景",
+   "分析风险",
+   "提出可行动作"
+  ]
+ },
+ "reference": {
+  "model": "Privacy is no longer about hiding; it is about controlling who can see what.\nConsider a school app that records attendance, homework and exam marks. It is convenient: parents see progress, teachers save time. But the same data can be used to rank students publicly, or sold to companies that want to advertise courses. None of this requires anyone to break the law; it only requires that nobody asks what the data is for.\nI do not think the answer is to refuse technology. The answer is to ask three questions before using an app: what does it collect, who can see it, and how long is it kept? If a company cannot answer these clearly, it should not be trusted with student data.\nPrivacy is not a luxury for people with something to hide. It is a condition for people to speak and try things freely.",
+  "notes": [
+   "以「校园 App 记录成绩」这一具体场景切入，贴近学生",
+   "指出风险不需要违法，只需「没人问数据用途」，分析到位",
+   "三个追问（收集什么、谁能看、留多久）可操作",
+   "结尾反驳「没做亏心事不怕」的常见说法"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

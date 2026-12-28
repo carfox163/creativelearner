@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-30.json",
+    "title": "中考翻译 · 一次家访",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周二放学后，班主任来我家家访。她坐在沙发上，先问我最近睡得好不好，然后才跟我爸妈谈起成绩。她说我理科基础不错，但做题太快，容易漏条件。我爸一直在点头，我妈给我倒了一杯水。临走时，老师对我说：“你不用每次都考第一，但要把会做的做对。”这句话我记住了。以前我以为老师来家访是告状，那天我才知道，她是在帮我想办法。",
+    "requirements": [
+      "记叙，注意人物关系",
+      "写清谈话内容",
+      "写出感受变化"
+    ]
+  },
+  "reference": {
+    "model": "Last Tuesday after school, my head teacher came to visit my home. She sat on the sofa and first asked whether I had been sleeping well, and only then talked about my marks with my parents. She said my science foundation was good, but I worked too fast and often missed a condition. My father kept nodding, and my mother poured me a glass of water. As she was leaving, she said to me, 'You do not have to be first every time, but you must get right the questions you can do.' I have remembered that sentence. I used to think a home visit meant telling on me; that day I learned she was helping me find a way.",
+    "notes": [
+      "「先问睡眠才谈成绩」体现老师的用心",
+      "那句「把会做的做对」是可记住的忠告",
+      "结尾改变原有看法，切题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

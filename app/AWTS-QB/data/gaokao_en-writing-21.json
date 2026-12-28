@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-21.json",
+  "title": "高考写作 · 我最想改变的一件事",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about one thing you would most like to change in your school or community, and how you would do it.",
+  "requirements": [
+   "选一件具体的事",
+   "说明为什么值得改",
+   "给出实施步骤"
+  ]
+ },
+ "reference": {
+  "model": "If I could change one thing, it would be the way our school handles exam results.\nAt present, marks are posted on the class board with names beside them. Teachers mean well: they want to encourage competition. But the effect is that a student's position becomes public information, and the week after each exam is dominated by ranking rather than by learning. I have seen classmates avoid the board, and others check it ten times a day.\nMy proposal has three steps. First, each student receives his own report privately, with a subject-by-subject comment. Second, the class sees only the distribution: how many improved, how many need help. Third, students who wish to compare may do so with the teacher, not on the wall.\nThe point is not to hide results but to stop making them a public rank. Learning needs information; it does not need a public ladder.",
+  "notes": [
+   "问题选「公开张贴排名」，具体且贴近学生",
+   "三步方案清晰，且区分「信息」与「排名」",
+   "结尾一句点明要害"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

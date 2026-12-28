@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-07.json",
+    "title": "中考翻译 · 二十四节气",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "二十四节气是中国古人根据太阳的位置和气候变化总结出来的时间体系，一年分为二十四个节气。它指导农业生产，也影响人们的日常生活。比如“清明”前后，人们扫墓、踏青；“冬至”这一天，北方人吃饺子，南方人吃汤圆。二〇一六年，二十四节气被列入联合国教科文组织人类非物质文化遗产名录。今天，很多年轻人仍按节气安排饮食和出行。",
+    "requirements": [
+      "文化类文字，术语可加简短解释",
+      "时态以一般现在时为主",
+      "保留定义句"
+    ]
+  },
+  "reference": {
+    "model": "The 24 solar terms are a time system created by ancient Chinese people according to the position of the sun and changes in the weather. The year is divided into 24 periods. The system guides farming and also influences daily life. Around Qingming, for example, people visit the graves of their ancestors and go for walks in the countryside. On Dongzhi, the shortest day of the year, people in the north eat dumplings while those in the south eat sweet rice balls. In 2016 the 24 solar terms were added to the UNESCO list of intangible cultural heritage. Today many young people still plan their food and travel by the solar terms.",
+    "notes": [
+      "术语首次出现加简释（Dongzhi, the shortest day）",
+      "南北习俗用 while 对照，一句两地",
+      "「被列入」用 were added to，被动准确"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

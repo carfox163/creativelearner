@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-22.json",
+  "title": "高考写作 · 一次独自旅行",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about a trip you took alone. Say where you went, what happened and what you learned about yourself.",
+  "requirements": [
+   "写清目的地与行程",
+   "写一件意外或决定",
+   "写出对自己的认识"
+  ]
+ },
+ "reference": {
+  "model": "Last summer I travelled alone for the first time, to a small town three hours away by train.\nI had planned everything: which bus, which hostel, which museum. The plan collapsed in the first hour. The bus I wanted did not run on Sundays, and the hostel had lost my booking. I stood outside the station with a heavy bag, feeling foolish.\nI sat down on a step and did the only thing left: asked a woman selling tea where I could stay. She pointed to a family guesthouse across the street, where a room cost sixty yuan and the owner's mother cooked noodles for dinner.\nThat evening I walked along the river and realized something: I had planned so carefully in order not to need anyone. The trip was better once I did.",
+  "notes": [
+   "「计划在第一小时就崩了」写实，避免完美叙事",
+   "「订房丢了、公交不发车」两件小事故足够",
+   "结尾的认识有深度：计划是为了不依赖别人"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-20.json",
+    "title": "中考翻译 · 家务与成长",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "很多家长不让孩子做家务，理由是学习更重要。我不同意这个看法。做家务并不只是帮父母减轻负担，它也在教孩子做事。我上初中以后，每周负责洗一次碗、倒一次垃圾。起初我常把碗摔在池子里，后来学会了先冲一遍再洗。这些事很小，但让我知道，一个家的整洁不是自动出现的。会读书的人很多，会生活的人不多。",
+    "requirements": [
+      "议论文段",
+      "举自己或身边的例子",
+      "结尾一句主张"
+    ]
+  },
+  "reference": {
+    "model": "Many parents do not let their children do housework, because they believe study is more important. I do not agree. Doing housework is not only about helping parents; it also teaches children how to get things done. Since I entered junior high school, I have been in charge of washing dishes and taking out the rubbish once a week. At first I often knocked the bowls against the sink, but later I learned to rinse them first. These are small things, but they made me understand that a tidy home does not appear by itself. Many people can study well, but not so many can live well.",
+    "notes": [
+      "先立对方观点再反驳，论证结构清楚",
+      "「常把碗摔在池子里」有生活质感",
+      "结尾一句对照，收得利落"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

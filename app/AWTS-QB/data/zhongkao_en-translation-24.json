@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-24.json",
+    "title": "中考翻译 · 一次演讲",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "同学们，今天我想说一件小事：请把“谢谢”说出口。食堂阿姨给你盛饭时，说一声谢谢；同学帮你捡起掉在地上的笔时，说一声谢谢；父母送你到校门口时，也说一声谢谢。这些话只要两秒钟，却能让对方一天心情不同。我们不必做大事才算善良，把小事做好，就已经很好。从今天开始，试着每天说三次“谢谢”。",
+    "requirements": [
+      "演讲稿片段",
+      "语气要有号召力",
+      "保留称呼"
+    ]
+  },
+  "reference": {
+    "model": "Dear classmates, today I want to talk about one small thing: please say \"thank you\" out loud. When the canteen lady serves you rice, say thank you. When a classmate picks up the pen you dropped, say thank you. When your parents drop you at the school gate, say thank you too. These words take only two seconds, but they can change someone's whole day. We do not have to do great things to be kind; doing small things well is already enough. Starting today, try to say \"thank you\" three times a day.",
+    "notes": [
+      "三个并列场景递进（食堂、同学、父母），节奏好",
+      "「只要两秒钟」与「一天心情不同」形成对比",
+      "结尾给出可执行的小目标"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

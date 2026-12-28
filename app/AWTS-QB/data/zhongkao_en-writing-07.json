@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-07.json",
+  "title": "中考写作 · 给校长的一封建议信",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words to your headmaster, suggesting one change that would make school life better. Explain the reason and give your suggestion.",
+  "requirements": [
+   "书信格式",
+   "只提一条建议，理由要具体",
+   "建议要可行"
+  ]
+ },
+ "reference": {
+  "model": "Dear Mr Wang,\nI am a student in Class Three, Grade Nine. I am writing to suggest one small change.\nOur library closes at five, but many of us finish our homework after six. Could the reading room stay open until seven on weekdays? Last week I saw at least ten students waiting outside with books in their hands.\nIf one teacher takes turns to stay, and we promise to keep quiet and tidy the desks before leaving, I believe it will work.\nThank you for your time.\nYours,\nLi Hua",
+  "notes": [
+   "只提一条建议，符合「建议信」评分要求",
+   "用「十来个学生拿着书在门外等」的事实支撑，比讲道理有效",
+   "主动提出「我们保证安静、收拾桌子」，显得成熟"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

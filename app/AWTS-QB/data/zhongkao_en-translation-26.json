@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-26.json",
+    "title": "中考翻译 · 一次考试失利",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "期中考试，我的数学只考了六十二分。拿到卷子那天，我在座位上坐了很久。错的题不难，有两道是计算时抄错了数字，还有一道是没看清题目要求。回家路上我想，这不是不会，是太急。那天晚上，我把错题抄在本子上，每道题旁边写一句原因。妈妈进来问我难不难过，我说有一点。她说：“知道为什么错，比分数重要。”从那以后，我做题前先读两遍要求。",
+    "requirements": [
+      "记叙与反思",
+      "写清原因分析",
+      "结尾一句转变"
+    ]
+  },
+  "reference": {
+    "model": "In the mid-term exam I got only sixty-two in maths. On the day I got my paper back, I sat at my desk for a long time. The questions I got wrong were not difficult. In two of them I copied the numbers wrongly, and in another I did not read the requirement carefully. On the way home I thought: this is not about ability, it is about being in a hurry. That evening I copied every wrong question into a notebook and wrote one reason beside it. My mother came in and asked if I was sad. I said a little. She said, \"Knowing why you were wrong matters more than the score.\" Since then I read the requirement twice before I start.",
+    "notes": [
+      "错因分析具体（抄错数字、没看清要求），不停在「粗心」",
+      "母亲的话简短，落在「知道为什么」，切题",
+      "结尾写行为改变，闭环"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-19.json",
+    "title": "高考翻译 · 中国书法",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "书法是中国特有的艺术，以汉字为对象，用毛笔书写。主要书体有篆书、隶书、楷书、行书和草书，各有面貌：楷书端正，行书流畅，草书奔放。书写工具是笔、墨、纸、砚，合称“文房四宝”。学习书法通常从楷书入手，先练基本笔画，再练结构。书法不仅是写字，也讲究气息与节奏：一笔的轻重、快慢，能看出书写者的状态。今天，许多学校开设书法课，一些年轻人把它当作放松的方式。",
+    "requirements": [
+      "文化说明文",
+      "说明书体与工具",
+      "结尾谈意义"
+    ]
+  },
+  "reference": {
+    "model": "Calligraphy is a Chinese art that uses Chinese characters as its subject and a brush as its tool. Its main styles are seal script, clerical script, regular script, running script and cursive script, each with its own character: regular script is upright, running script flows, and cursive script is unrestrained. The tools are the brush, ink, paper and inkstone, known together as the four treasures of the study. Learners usually begin with regular script, practising basic strokes before moving on to structure. Calligraphy is not only writing; it also values breath and rhythm, and the weight and speed of a stroke reveal the writer's state. Today many schools offer calligraphy classes, and some young people use it as a way to relax.",
+    "notes": [
+      "五种书体用通行译名（seal, clerical, regular, running, cursive）",
+      "「气息与节奏」译为 breath and rhythm，保留意味",
+      "结尾落到当代用途，不空谈传统"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

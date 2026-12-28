@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-16.json",
+  "title": "中考写作 · 一次误会",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about a misunderstanding between you and a friend, how it happened and how it was cleared up.",
+  "requirements": [
+   "写清误会如何产生",
+   "写出双方情绪",
+   "写清如何解除"
+  ]
+ },
+ "reference": {
+  "model": "Last week I had a misunderstanding with my friend Lin.\nI could not find my new pen, and I saw the same pen in Lin's pencil case. I said, \"That is mine,\" in a loud voice. Her face turned red and she said nothing all afternoon.\nIn the evening I found my pen in the pocket of my sports jacket. I felt terrible. The next morning I put the pen on her desk and said sorry. She took out her pen and showed me a small scratch on it. \"Mine has a mark,\" she said.\nWe both laughed, but I learned something: anger makes us see only what we expect to see.",
+  "notes": [
+   "以「同款笔」为误会载体，冲突可信",
+   "「她的笔上有个小划痕」是解开误会的凭证",
+   "结尾一句反思，切题不生硬"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

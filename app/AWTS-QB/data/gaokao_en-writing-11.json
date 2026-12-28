@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-11.json",
+  "title": "高考写作 · 论「把话说清楚」",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words on why clear expression matters and how to improve it.",
+  "requirements": [
+   "说明清楚表达的价值",
+   "给出两条训练方法",
+   "语言本身要清楚"
+  ]
+ },
+ "reference": {
+  "model": "Clear expression is not a decoration; it is evidence that you have understood something. A confused sentence usually means a confused thought.\nI notice this in class discussions. When a classmate says 'society is becoming more competitive', nobody can respond, because the sentence can mean five different things. When another says 'our class spends two more hours a week on tests than last year', the discussion can begin.\nTwo habits have helped me. The first is to replace abstract words with actions: instead of 'improve efficiency', write 'combine three steps into one'. The second is to read my draft aloud; any sentence I cannot finish in one breath gets split.\nNeither habit makes writing elegant. They make it usable, which is more important.",
+  "notes": [
+   "「清楚的句子是理解的证据」一句立住全文",
+   "两个对比例子（抽象的竞争力 vs 具体的每周多两小时）说服力强",
+   "两条方法可当天执行，且诚实承认「不优美」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

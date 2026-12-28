@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-16.json",
+    "title": "高考翻译 · 城市里的老字号",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "老字号是城市记忆的一部分。北京的同仁堂、杭州的张小泉、成都的夫妻肺片，都有上百年历史。它们的价值不只是商品，还有手艺和信誉：一副膏药的配方可能传了十几代，一把剪刀的钢材要反复锻打。但老字号也面临困难：租金上涨、年轻人不愿学徒、产品与当代需求脱节。近年来，一些老字号开始改变：在包装上使用新设计，在网络上开店，把传统工艺做成体验课程。改变不等于放弃传统，关键是分清什么必须守、什么可以变。",
+    "requirements": [
+      "说明与评论",
+      "举一家老店为例",
+      "结尾提出看法"
+    ]
+  },
+  "reference": {
+    "model": "Time-honoured brands are part of a city's memory. Tongrentang in Beijing, Zhang Xiaoquan in Hangzhou and Couple's Lung Slices in Chengdu all have histories of a hundred years or more. Their value lies not only in goods but in craft and reputation: the recipe for a plaster may have been passed down for a dozen generations, and the steel for a pair of scissors is forged and refolded many times. But these firms also face difficulties: rising rents, few young people willing to be apprentices, and products out of step with present needs. In recent years some have begun to change, using new designs for packaging, opening online shops and turning traditional crafts into experience classes. Change does not mean abandoning tradition; the key is to know what must be kept and what may be altered.",
+    "notes": [
+      "老字号用 time-honoured brands，店名用通行译名",
+      "「膏药配方传十几代、剪刀钢材反复锻打」具体",
+      "结尾区分「守」与「变」，判断清楚"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-09.json",
+    "title": "高考翻译 · 在线教育的变化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "在线教育在二〇二〇年前后迅速普及。疫情期间，全国中小学生在家上网课，老师们第一次大规模使用直播工具。此后的几年，在线教育从应急手段变成日常补充：有的学校用它在假期答疑，有的学生用它学习本地没有开设的课程。但问题也随之出现：长时间看屏幕影响视力，网络条件差的地区难以参与，学生自律性差异被放大。技术能扩大资源的覆盖面，却不能自动带来公平。真正的关键，仍然是谁来教、怎么教。",
+    "requirements": [
+      "说明与评论",
+      "前后对比",
+      "结尾指出关键"
+    ]
+  },
+  "reference": {
+    "model": "Online education spread quickly around 2020. During the pandemic, students across China took classes at home, and many teachers used live-streaming tools for the first time. In the years that followed, online education moved from an emergency measure to an everyday supplement: some schools use it for holiday tutoring, and some students use it to study subjects their own schools do not offer. But problems appeared as well. Long hours in front of a screen harm eyesight, areas with poor connections find it hard to take part, and differences in self-discipline are widened. Technology can extend the reach of resources, but it does not by itself bring fairness. The real question remains who teaches and how.",
+    "notes": [
+      "三层问题并列，逻辑清楚",
+      "「技术扩大覆盖，但不自动带来公平」是全篇判断",
+      "结尾回到教学本身，收得稳"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

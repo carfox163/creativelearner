@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-14.json",
+    "title": "高考翻译 · 中国传统建筑中的院落",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "中国传统的四合院以院子为中心，房屋围在四周。正房朝南，供长辈居住；东西厢房由晚辈居住；倒座房在北面，多用作客房或书房。院门一般开在东南角，进门有一道影壁，用来遮挡视线。这种布局体现了中国传统家庭的结构：长幼有序，内外有别。院子也是生活空间，夏天乘凉、晾晒粮食、孩子玩耍都在这里。今天，北京保存下来的四合院多成为民宿或博物馆，人们走进去，仍能感到一种安静。",
+    "requirements": [
+      "建筑说明文",
+      "说明布局与功能",
+      "最后一句谈意义"
+    ]
+  },
+  "reference": {
+    "model": "The traditional Chinese courtyard house is built around a central yard, with rooms on all four sides. The main hall faces south and is used by the elders; the side rooms to the east and west are for younger members; the rooms at the back, facing north, usually serve as guest rooms or a study. The gate is normally at the southeast corner, and behind it stands a screen wall that blocks the view from outside. This layout reflects the structure of the traditional Chinese family: old and young have their order, inside and outside are kept apart. The yard is also living space, used for cooling off in summer, drying grain and children's play. The courtyard houses that survive in Beijing are now mostly guesthouses or museums, and visitors can still feel a certain quiet inside them.",
+    "notes": [
+      "建筑术语用通行译法（courtyard house, main hall, screen wall）",
+      "「长幼有序、内外有别」用两句解释性翻译，避免硬译",
+      "结尾回到人的感受，收得淡"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

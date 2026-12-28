@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-16.json",
+  "title": "高考写作 · 一次误会带来的成长",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about a misunderstanding you experienced that changed you. Describe it and what you learned.",
+  "requirements": [
+   "写清误会过程",
+   "写出情绪与后果",
+   "写出改变"
+  ]
+ },
+ "reference": {
+  "model": "In Grade One I was accused of copying in an exam.\nThe girl beside me had the same wrong answer as I did, and the teacher asked us to explain. I was so angry that I said nothing. I thought silence was dignity. The teacher, faced with two silent students, recorded it as 'unclear'.\nFor a month I refused to speak to the girl. Then she showed me her notebook: we had both learned the method from the same online lesson, and both made the same mistake at the same step.\nNothing was ever officially corrected. But I learned something that has stayed with me: silence is not the same as innocence. If you do not explain, other people will explain for you.\nSince then, when I am misunderstood, I try to speak early, even badly. A clumsy explanation is better than a clean silence.",
+  "notes": [
+   "「沉默当作尊严」这个心理很真实",
+   "真相来自同一条网课，合理且当代",
+   "结尾「结巴的解释好过干净的沉默」，是全篇的收获"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

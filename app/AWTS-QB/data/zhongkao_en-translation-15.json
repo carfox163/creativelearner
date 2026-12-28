@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-15.json",
+    "title": "中考翻译 · 传统手工艺",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "在我们县，有一位做竹编的老人，今年七十三岁。他从十四岁开始学手艺，一根竹子在他手里可以变成篮子、灯罩和鸟笼。他说，最难的是把竹条劈得一样薄，一刀下去不能犹豫。现在他的儿子在城里工作，孙子对手艺没兴趣。为了让这门手艺留下来，当地学校请他去上课，每周两节。孩子们学得很慢，但很喜欢。他说，只要有人愿意学，手艺就不会断。",
+    "requirements": [
+      "文化说明文",
+      "术语需要解释",
+      "结尾点出意义"
+    ]
+  },
+  "reference": {
+    "model": "In our county there is an old man who makes bamboo baskets. He is seventy-three this year. He began to learn the craft at fourteen, and in his hands a bamboo pole can become a basket, a lampshade or a bird cage. He says the hardest part is splitting the bamboo into strips of the same thickness; once you start a cut, you cannot hesitate. Now his son works in the city and his grandson shows no interest in the craft. To keep it alive, a local school has invited him to teach two classes a week. The children learn slowly but they enjoy it. He says that as long as someone is willing to learn, the craft will not disappear.",
+    "notes": [
+      "「一刀下去不能犹豫」保留原话的力量",
+      "「孙子没兴趣—学校请他去教」构成冲突与转机",
+      "结尾引语收束，不外加评论"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-06.json",
+    "title": "高考翻译 · 外卖骑手",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "外卖骑手是城市里最常见的身影之一。他们每天骑行数十公里，把热饭送到写字楼、医院和居民楼。平台算法规定送达时间，超时会被扣钱，因此不少骑手闯红灯、逆行。近两年，一些城市要求平台放宽时限，并为骑手缴纳工伤保险。有调查显示，骑手最担心的不是累，而是出事故后没有人负责。便利的背后是别人的风险，这句话值得我们每个人想一想：点餐时多等十分钟，也许就少一次危险。",
+    "requirements": [
+      "说明与评论混合",
+      "保留数据",
+      "结尾提出看法"
+    ]
+  },
+  "reference": {
+    "model": "Delivery riders are one of the most familiar sights in Chinese cities. They ride dozens of kilometres a day, carrying hot meals to office buildings, hospitals and apartment blocks. Platform algorithms set the delivery time, and late deliveries are fined, so many riders run red lights or ride against traffic. In the past two years some cities have required platforms to allow more time and to provide work-injury insurance for riders. Surveys show that what riders fear most is not tiredness but an accident with no one responsible. Convenience rests on other people's risk, and that is worth thinking about: waiting ten more minutes for a meal may mean one fewer danger.",
+    "notes": [
+      "「超时扣钱」译为 late deliveries are fined，简洁",
+      "「便利的背后是别人的风险」是全篇立意句",
+      "结尾提出具体行动（多等十分钟）"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-13.json",
+    "title": "高考翻译 · 一本书的影响",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "高二那年，我读了《活着》。起初我只是为了完成读书笔记，一天就看完了，合上书只觉得“太惨”。第二年暑假我重读，读得很慢。读到福贵给老牛起名叫“福贵”，一人一牛在地里走，我停了下来。我忽然明白，这本书不是讲一个人有多惨，而是讲一个人怎么活下去。从那以后，我不再轻易用“可怜”形容别人。我会想，他今天早上是怎么起来的，还得做饭、还得还钱。这本书没有教我道理，它让我多了一个看人的角度。",
+    "requirements": [
+      "记叙与议论结合",
+      "写具体影响",
+      "结尾一句"
+    ]
+  },
+  "reference": {
+    "model": "In my second year of senior high I read To Live. At first I read it only to finish a book report, and I finished it in a day. Closing the book, all I felt was that it was too sad. The next summer I read it again, slowly. When I reached the part where Fugui names his old ox after himself, and the two of them walk in the field, I stopped. I suddenly understood that the book is not about how miserable one man's life is, but about how a man keeps living. Since then I have stopped using the word 'poor thing' so easily. I ask instead how he got up that morning, and that he still has to cook and pay back money. The book taught me no lesson; it gave me one more way of seeing people.",
+    "notes": [
+      "书名用通行译名 To Live，人名保留拼音",
+      "「他今天早上是怎么起来的」这一追问保留，是全段最有力量的地方",
+      "末句区分「道理」与「角度」，准确"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

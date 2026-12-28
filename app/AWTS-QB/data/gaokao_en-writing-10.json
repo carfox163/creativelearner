@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-10.json",
+  "title": "高考写作 · 我的城市一角",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words describing a corner of your city that you know well, and explain why it matters to you.",
+  "requirements": [
+   "写具体空间（街、店、角落）",
+   "写人与细节",
+   "说明意义"
+  ]
+ },
+ "reference": {
+  "model": "The corner I know best is where two narrow streets meet, behind the wet market. There is a repair shop, a noodle stall and a woman who sells flowers from a wooden cart.\nThe repairman works with a lamp that hangs so low it almost touches his head. He fixes umbrellas, radios and, once, a wooden clock that a neighbour had kept for forty years. The noodle stall opens at five in the morning; the steam from its pot covers the sign so that you can read only the last two characters.\nI go there when I need to think. Nobody asks me questions, and everything is busy with its own small work. In a city that keeps rebuilding itself, this corner has stayed the same for ten years, and that steadiness is what I value.",
+  "notes": [
+   "「灯低得几乎碰到头」「蒸汽盖住招牌只看得见后两个字」是极好的空间细节",
+   "修伞、修收音机、修四十年的木钟，写出时间感",
+   "结尾说明意义落在「不变」，与城市的更新形成对照"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

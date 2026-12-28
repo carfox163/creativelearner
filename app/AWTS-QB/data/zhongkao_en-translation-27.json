@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-27.json",
+    "title": "中考翻译 · 超市购物",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "周六上午，我和妈妈去超市买菜。她推车，我拿着购物清单念：鸡蛋、豆腐、青菜、两斤排骨。走到水果区，我看见草莓在打折，一盒十二元，就放进车里。妈妈说：“只能买一盒。”结账时排队的人很多，我们等了十分钟。收银员扫到最后一件商品时说：“一共八十七元六角。”妈妈用手机付了款，我负责把东西装进袋子。",
+    "requirements": [
+      "段落含过程与对话",
+      "注意商品名称的处理",
+      "保留价格数字"
+    ]
+  },
+  "reference": {
+    "model": "On Saturday morning my mother and I went to the supermarket to buy food. She pushed the trolley while I read from the shopping list: eggs, tofu, green vegetables and two jin of pork ribs. When we reached the fruit section, I saw that strawberries were on sale, twelve yuan a box, so I put one in the trolley. My mother said, 'Only one box.' There was a long queue at the checkout, and we waited ten minutes. When the cashier scanned the last item, she said, 'Eighty-seven yuan and sixty fen altogether.' My mother paid with her phone, and I put everything into bags.",
+    "notes": [
+      "「两斤」译为 two jin，保留中国计量单位",
+      "价格用「八十七元六角」直译，数字准确",
+      "过程按「清单—水果区—结账—装袋」推进"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-13.json",
+    "title": "中考翻译 · 保护视力",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "近年来，我国青少年近视率不断上升。调查显示，初中生近视率已超过七成。近视的原因主要有三个：长时间近距离用眼、户外活动不足、读写姿势不正确。专家建议，每天户外活动不少于两小时；阅读四十分钟后应远眺十分钟；写字时眼睛与书本保持一尺距离。此外，使用电子屏幕的时间每天不宜超过一小时。保护视力，要从现在做起。",
+    "requirements": [
+      "说明与建议混合",
+      "数据要准确",
+      "结尾一句提醒"
+    ]
+  },
+  "reference": {
+    "model": "In recent years the rate of short-sightedness among Chinese teenagers has kept rising. Surveys show that more than seventy percent of junior high school students are near-sighted. There are three main causes: using the eyes too long at a short distance, too little outdoor activity, and poor posture while reading and writing. Experts suggest at least two hours of outdoor activity every day, looking into the distance for ten minutes after forty minutes of reading, and keeping a distance of about thirty centimetres between the eyes and the book. Besides, screen time should be limited to one hour a day. Protect your eyesight, starting today.",
+    "notes": [
+      "三项原因与三条建议一一对应，结构整齐",
+      "「一尺」译为 about thirty centimetres，处理得当",
+      "结尾用祈使句，符合宣传语气"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

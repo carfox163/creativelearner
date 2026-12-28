@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-21.json",
+    "title": "中考翻译 · 一次春游",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "四月的一个星期五，全班去郊外春游。早上八点出发，坐了四十分钟车。到了以后，我们在草地上铺开垫子，先吃带来的午饭。有人带了粽子，有人带了三明治，大家互相换着吃。下午老师带我们爬山，山路很窄，两边是刚发芽的树。爬到半山腰，能看见整个水库。回程的车上，很多同学睡着了。我靠着窗，看着外面的油菜花，一点也不困。",
+    "requirements": [
+      "记叙，按时间顺序",
+      "写景与活动",
+      "结尾一句感受"
+    ]
+  },
+  "reference": {
+    "model": "On a Friday in April, our class went for a spring outing in the countryside. We set off at eight in the morning and rode for forty minutes. When we arrived, we spread a mat on the grass and ate the lunch we had brought. Some had rice dumplings, some had sandwiches, and we exchanged food with each other. In the afternoon the teacher took us up a hill. The path was narrow, with newly sprouting trees on both sides. Halfway up we could see the whole reservoir. On the bus back, many classmates fell asleep. I leaned against the window, looking at the rape flowers outside, not sleepy at all.",
+    "notes": [
+      "时间线清楚（八点出发—中午—下午—回程）",
+      "「互相换着吃」写出真实的同学关系",
+      "结尾「一点也不困」与同学睡着形成对照，有趣"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

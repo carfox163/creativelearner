@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-22.json",
+    "title": "中考翻译 · 网络与学习",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "网络给学习带来了很大方便。遇到不认识的单词，查一下就知道读音和例句；不理解一道题，可以看讲解视频，反复暂停。但网络也容易让人分心。开着网页查资料，一会儿就点进了短视频，半小时过去了。我的办法是：查资料时把手机放到另一个房间，用完电脑马上关掉。工具的好坏，取决于使用它的人有没有边界。",
+    "requirements": [
+      "议论文段",
+      "举两方面的例子",
+      "结尾提出建议"
+    ]
+  },
+  "reference": {
+    "model": "The Internet has made studying much easier. When you meet a word you do not know, you can look it up and learn its pronunciation and example sentences at once. When you do not understand a question, you can watch a teaching video and pause it again and again. But the Internet also makes it easy to lose attention. You open a page to look something up, and a minute later you are watching short videos, and half an hour has gone. My solution is simple: when I search for information, I leave my phone in another room, and I turn off the computer as soon as I finish. Whether a tool is good or bad depends on whether the person using it sets limits.",
+    "notes": [
+      "正反两面各举一例，结构对称",
+      "「半小时过去了」用真实体验增强说服力",
+      "结尾一句判断句，点题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

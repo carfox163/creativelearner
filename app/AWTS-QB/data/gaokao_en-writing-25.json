@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-25.json",
+  "title": "高考写作 · 给学弟学妹的一封信",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 120 words to younger students, sharing two things you wish you had known when you started senior high school.",
+  "requirements": [
+   "书信格式",
+   "两条建议具体",
+   "语气平等"
+  ]
+ },
+ "reference": {
+  "model": "Dear younger friends,\nI am a student in Grade Three, and there are two things I wish someone had told me in Grade One.\nFirst, do not wait until you feel ready to start. I postponed a physics competition for a year because I thought I was not good enough; when I finally entered, I found that the preparation itself was the best revision I had ever done.\nSecond, keep one thing that has nothing to do with exams. For me it was drawing. I drew for twenty minutes on Sunday evenings, and those twenty minutes kept me from feeling like a machine.\nYou will be told many times that these three years decide your future. They do not decide everything. They do reward attention. Spend it on what you choose, not only on what you are told.\nYours,\nLi Hua",
+  "notes": [
+   "两条建议都具体（竞赛准备即复习、每周日画画二十分钟）",
+   "「不要等准备好再开始」是可记住的判断",
+   "结尾对「三年决定未来」提出温和修正，语气平等"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

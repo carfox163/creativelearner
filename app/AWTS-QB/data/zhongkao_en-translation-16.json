@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-16.json",
+    "title": "中考翻译 · 一次家长会",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周四晚上，学校开家长会。我爸去的，他穿了一件平时不穿的衬衫。班主任讲了班级情况，还念了几个进步大的同学名字，其中有我。散会后，我爸没有马上走，站在教室后面看墙上的成绩表，看了很久。回家的路上，他问我：“你觉得哪一科最难？”我说物理。他说：“那我们把物理补上来。”就这一句，我心里忽然踏实了。",
+    "requirements": [
+      "记叙，注意家长会的内容",
+      "保留对话",
+      "写出感受"
+    ]
+  },
+  "reference": {
+    "model": "Last Thursday evening our school held a parents' meeting. My father went, wearing a shirt he does not usually wear. The head teacher talked about our class and read out the names of students who had made great progress, and my name was among them. After the meeting, my father did not leave at once. He stood at the back of the classroom and looked at the score chart on the wall for a long time. On the way home he asked me, \"Which subject do you find hardest?\" I said physics. He said, \"Then let us work on physics.\" Just that sentence made me feel calm inside.",
+    "notes": [
+      "「穿了平时不穿的衬衫」写出父亲的重视",
+      "「站在后面看了很久」是典型的中国式父爱细节",
+      "结尾「心里忽然踏实」情绪准确不夸张"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

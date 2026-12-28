@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-01.json",
+    "title": "高考翻译 · 中国的茶文化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "中国是茶的故乡，饮茶的历史已有数千年。唐代陆羽所著《茶经》是世界上第一部茶叶专著，系统总结了种茶、制茶和饮茶的方法。中国茶按制作工艺分为绿茶、红茶、乌龙茶、白茶、黄茶和黑茶六大类，各地名茶各有风味。饮茶不仅是为了解渴，也是一种待客之道：客人进门，先奉一杯茶。近年来，新式茶饮受到年轻人喜爱，但传统茶馆依然有人光顾。",
+    "requirements": [
+      "文化说明文，注意术语",
+      "保留历史信息",
+      "最后一句是评价"
+    ]
+  },
+  "reference": {
+    "model": "China is the homeland of tea, and tea drinking there goes back thousands of years. The Classic of Tea, written by Lu Yu in the Tang Dynasty, was the first book in the world devoted to tea, and it summed up methods of growing, processing and drinking it. According to how it is processed, Chinese tea falls into six main types: green, black, oolong, white, yellow and dark. Famous teas from different regions each have their own flavour. Drinking tea is not only for thirst; it is also a way of receiving guests, for a cup is offered as soon as a visitor enters. In recent years new-style tea drinks have become popular among young people, yet traditional teahouses still have their customers.",
+    "notes": [
+      "书名译为 The Classic of Tea，六大茶类用通行的 green/black/oolong/white/yellow/dark",
+      "「待客之道」译为 a way of receiving guests，避免直译",
+      "最后一句用 yet 保持转折"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

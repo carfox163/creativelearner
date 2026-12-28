@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-29.json",
+  "title": "高考写作 · 我想要的生活",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words describing the kind of life you hope to have in ten years, and what you are doing now to prepare for it.",
+  "requirements": [
+   "写清生活图景（不要空泛）",
+   "说明当下准备",
+   "承认不确定"
+  ]
+ },
+ "reference": {
+  "model": "In ten years I hope to live in a city I can walk across.\nI would like a small flat with a desk by the window, a job that lets me finish work before dark, and time on Sunday to cook for two or three friends. I do not need a car. I would rather have a bicycle and a route to work that passes trees.\nTo prepare, I am doing two things now. I am learning to write clearly, because most work I admire depends on it. And I am learning to keep a budget, because a life with fewer expenses needs less income, and less income means more choice.\nI know this plan may not survive contact with reality. Cities are expensive and jobs are uncertain. But having a picture helps me say no to things that do not fit it — and that is already useful.",
+  "notes": [
+   "生活图景具体（窗前书桌、天黑前下班、周日做饭）",
+   "当下准备两条都指向「能力」与「自由」，逻辑连贯",
+   "承认计划可能落空，反而更可信"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

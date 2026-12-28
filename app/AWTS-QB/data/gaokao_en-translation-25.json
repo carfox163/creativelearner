@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-25.json",
+    "title": "高考翻译 · 一个县城的变化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的家乡是一个县城。这些年变化很大：老电影院拆了，盖起了商场；河边修了步道，晚上有人散步；高铁站通到了城郊，去省城只要四十分钟。但也有一些东西没变，甚至变得更难：年轻人还是往大城市走，街上多了空着的店铺；房价涨了，菜价也涨了，老人舍不得买。县城像一个人站在两段路上：一只脚已经迈进新的生活，另一只脚还留在过去。这种不整齐，也许正是中国许多小城的真实样子。",
+    "requirements": [
+      "说明与记叙结合",
+      "写清变化与遗留问题",
+      "结尾一句"
+    ]
+  },
+  "reference": {
+    "model": "My hometown is a county town. Much has changed in recent years: the old cinema was pulled down and a shopping mall stands there; a walking path runs along the river, where people stroll in the evening; the high-speed railway has reached the edge of town, and the provincial capital is only forty minutes away. But some things have not changed, or have become harder. Young people still leave for big cities, and more shops stand empty; housing and food prices have risen, and elderly people are reluctant to spend. The county town is like a person standing across two roads: one foot has stepped into the new life, the other is still in the past. That unevenness may be the true look of many small Chinese cities.",
+    "notes": [
+      "变化与遗留问题各写三条，避免单面叙事",
+      "「一个人站在两段路上」比喻贴切",
+      "结尾「不整齐是真实样子」，判断克制而有洞察"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

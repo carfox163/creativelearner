@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-04.json",
+    "title": "中考翻译 · 家乡的小河",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我家门前有一条小河，宽不过十几步，水很浅，能看见河底的石子。春天，岸边的柳树先绿，枝条垂到水面上。夏天水涨起来，青蛙躲在石缝里叫。秋天最舒服，落叶漂在水面上，像一只只小船。冬天河面结一层薄冰，我们不敢上去，只在岸上用石子砸，听那“咔”的一声。这条河不宽，也不深，却装着我整个童年。",
+    "requirements": [
+      "写景为主，用一般现在时",
+      "注意方位表达",
+      "保留情感色彩"
+    ]
+  },
+  "reference": {
+    "model": "There is a small river in front of my house. It is only a dozen steps wide, and the water is so shallow that you can see the stones at the bottom. In spring the willow trees on the bank turn green first, and their branches hang down to the water. In summer the river rises, and frogs call from the cracks between the stones. Autumn is the best season: fallen leaves float on the water like little boats. In winter a thin sheet of ice covers the river; we dare not walk on it and only throw stones from the bank to hear the click. The river is neither wide nor deep, but it holds my whole childhood.",
+    "notes": [
+      "「宽不过十几步」译成 a dozen steps wide，具体可感",
+      "「像一只只小船」保留比喻",
+      "结尾「装着我整个童年」用 holds，比 contains 更贴切"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

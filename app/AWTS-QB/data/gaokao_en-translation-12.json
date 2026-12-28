@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-12.json",
+    "title": "高考翻译 · 关于「加班」",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "在中国的许多行业，加班是常态。有人统计，一些互联网公司的员工平均每天工作十小时以上。加班的原因有两个：一是任务量按“能干活的人”设定，二是加班被视为努力的表现。代价也很清楚：睡眠不足、家庭时间被压缩、长期健康受损。近两年，一些企业开始取消“大小周”，监管部门也明确超时加班违法。但真正的改变不只在制度，也在观念：如果评价一个人的标准只有工作时长，那么没有人敢按时下班。",
+    "requirements": [
+      "社会现象评论",
+      "指出成因与代价",
+      "结尾提出判断"
+    ]
+  },
+  "reference": {
+    "model": "In many Chinese industries, working overtime is normal. Surveys suggest that employees at some internet companies work more than ten hours a day on average. There are two reasons. First, workloads are set according to what a hard-working person can do. Second, overtime is seen as proof of commitment. The costs are clear as well: too little sleep, less time with family, and damage to health over the years. In the past two years some companies have ended the practice of working every other weekend, and regulators have made clear that excessive overtime is illegal. But real change depends not only on rules but on attitudes: if the only measure of a person is hours worked, nobody dares to leave on time.",
+    "notes": [
+      "「大小周」意译为 working every other weekend",
+      "成因与代价分列，结构清楚",
+      "结尾把问题指向评价标准，分析有深度"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

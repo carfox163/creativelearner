@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-19.json",
+    "title": "中考翻译 · 一次校际篮球赛",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周六，我们学校和二中打了一场篮球赛。前三节我们一直落后，最多时差十二分。第四节还剩两分钟，我们班的王浩连进两个三分球，把比分追平。最后十秒，对方罚球不中，我们抢到篮板，一路快攻，上篮得分。终场哨响，我们赢了一分。同学们冲进场里，把队员围在中间。我站在场边，看见王浩的球衣全湿了，他笑得说不出话。",
+    "requirements": [
+      "记叙，注意比赛过程",
+      "写清关键时刻",
+      "写出结果与感受"
+    ]
+  },
+  "reference": {
+    "model": "Last Saturday our school played a basketball game against No. 2 Middle School. We were behind for the first three quarters, at one point by twelve points. With two minutes left in the fourth quarter, Wang Hao from our class made two three-point shots in a row and levelled the score. In the last ten seconds the other team missed a free throw. We got the rebound and ran a fast break, scoring a lay-up. When the final whistle blew, we had won by one point. Our classmates rushed onto the court and surrounded the players. I stood by the sideline and saw that Wang Hao's shirt was completely wet and he was laughing too hard to speak.",
+    "notes": [
+      "比分与时间节点清楚，读起来有比赛节奏",
+      "「罚球不中—抢篮板—快攻上篮」三段动作连贯",
+      "结尾用「笑得说不出话」代替欢呼描写，更有画面"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-08.json",
+  "title": "高考写作 · 传统与现代的校园",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 150 words about how your school balances tradition and modern technology. Give two examples.",
+  "requirements": [
+   "举两个例子，一传统一现代",
+   "说明如何平衡",
+   "观点克制"
+  ]
+ },
+ "reference": {
+  "model": "My school is an interesting mixture.\nIn the morning we recite classical poems for ten minutes, as students here have done for decades. The poems are printed in a small booklet, and every student carries one. But the same recitation is recorded and uploaded to a class page, where those who were absent can listen.\nIn the art room, students learn paper-cutting from a local craftswoman who comes twice a month. Their finished works are photographed and made into a digital calendar that the school sells to raise money for the craftswoman's materials.\nI think the balance works because technology is used as a tool, not as a subject of worship. The poems and the scissors come first; the phone camera and the website come after. When it is the other way round, tradition becomes a background for photographs.",
+  "notes": [
+   "两个例子都体现「传统在前、技术在后」，紧扣「平衡」",
+   "「剪纸做成数字日历筹材料费」是具体而有说服力的机制",
+   "结尾一句判断，避免两边讨好的空话"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

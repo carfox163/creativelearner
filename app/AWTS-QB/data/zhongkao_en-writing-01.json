@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-01.json",
+  "title": "中考写作 · 给笔友的一封回信",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Your pen pal Peter asks about your school life in his last email. Write a reply of about 100 words, telling him about your daily routine, your favourite subject and one after-school activity.",
+  "requirements": [
+   "回信格式（称呼、正文、结尾署名）",
+   "覆盖三个要点：日常作息、最喜欢的科目、一项课外活动",
+   "约 100 词，语言简单准确"
+  ]
+ },
+ "reference": {
+  "model": "Dear Peter,\nThanks for your email. I'm glad to tell you about my school life.\nI get up at six thirty and go to school by bike. Classes begin at eight. We have four classes in the morning and three in the afternoon. My favourite subject is history, because our teacher tells stories that make old times come alive.\nAfter school I play basketball with my classmates twice a week. It is tiring but fun, and it helps me sleep well.\nWhat about your school? Write soon.\nYours,\nLi Hua",
+  "notes": [
+   "回信开头一句点题，结尾一句提问，符合书信往来习惯",
+   "三个要点各用一到两句，不铺开，避免超词",
+   "「make old times come alive」是中考作文中可用的小亮点"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

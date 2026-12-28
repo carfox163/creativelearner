@@ -168,6 +168,7 @@
   }
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
+  function srcTag(x){ var p=(x&&x.payload)||{}; var f=String(p.file||""); var src=String(p.source||""); return (f.indexOf("pool:")===0 || /AI/i.test(src)) ? '<span class="chip" title="由 AI 生成、已自动入库，无需审核">来源：AI</span>' : ''; }
   function fmt(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return iso;
     function p(n){return (n<10?"0":"")+n;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
   function roleLabel(r){ return r==="owner"?"管理员":(r==="teacher"?"教师账户":"学生"); }
@@ -370,7 +371,7 @@
       html+='<table><thead><tr><th>时间</th><th>练习</th><th>得分</th><th>用时</th></tr></thead><tbody>';
       recs.forEach(function(x){
         var t=(x.payload&&(x.payload.title||x.payload.name))||(window.CLAuth&&CLAuth.toolLabel?CLAuth.toolLabel(x.tool):x.tool)||"—";
-        html+='<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(t)+'</td><td>'+(x.score==null?"—":esc(x.score))+'</td><td>'+(x.duration_sec?(Math.round(x.duration_sec/60)+" 分钟"):"—")+'</td></tr>';
+        html+='<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(t)+' '+srcTag(x)+'</td><td>'+(x.score==null?"—":esc(x.score))+'</td><td>'+(x.duration_sec?(Math.round(x.duration_sec/60)+" 分钟"):"—")+'</td></tr>';
       });
       html+='</tbody></table>';
     } else html+='<p class="tip">暂无练习记录。</p>';
@@ -458,6 +459,7 @@
               detail.push({ "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
                 "班级":r.class_name||"", "时间":fmt(x.created_at),
                 "练习":((x.payload&&(x.payload.title||x.payload.name))||(window.CLAuth&&CLAuth.toolLabel?CLAuth.toolLabel(x.tool):(x.tool||""))),
+                "来源":((String((x.payload&&x.payload.file)||"").indexOf("pool:")===0||/AI/i.test(String((x.payload&&x.payload.source)||"")))?"AI":"题库"),
                 "得分":x.score==null?"":x.score, "用时(分)":x.duration_sec?Math.round(x.duration_sec/60):"" });
             });
           }

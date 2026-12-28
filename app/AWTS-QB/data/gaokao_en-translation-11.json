@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-11.json",
+    "title": "高考翻译 · 中国桥",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "中国有“桥的国度”之称。古代的木拱桥、石拱桥技术高超，福建的木拱廊桥不用一根铁钉，可以历经数百年。现代中国桥梁建设更是迅速发展：二〇一八年通车的港珠澳大桥全长五十五公里，是世界最长的跨海大桥，设计使用寿命一百二十年。桥梁建设不仅是工程问题，也改变了人们的生活：一座桥可能让两岸的孩子少走两小时山路上学。桥的意义，是把被水分开的地方重新连起来。",
+    "requirements": [
+      "说明性文字，注意工程术语",
+      "保留数据",
+      "结尾一句评价"
+    ]
+  },
+  "reference": {
+    "model": "China has been called a land of bridges. Ancient wooden and stone arch bridges show great skill: the covered wooden bridges in Fujian were built without a single iron nail and have lasted hundreds of years. Modern bridge building has developed even faster. The Hong Kong-Zhuhai-Macao Bridge, opened in 2018, is 55 kilometres long, the longest sea crossing in the world, and is designed to last 120 years. Bridge building is not only an engineering matter; it changes daily life. A bridge may save children two hours of mountain road on their way to school. The meaning of a bridge is to reconnect what water has separated.",
+    "notes": [
+      "桥名用通行英文名，数字准确（55 km、120 years）",
+      "「不用一根铁钉」保留细节",
+      "末句点出桥的意义，简短有力"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

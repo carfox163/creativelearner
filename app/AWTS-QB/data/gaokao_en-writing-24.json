@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "gaokao_en",
+  "type": "writing",
+  "file": "gaokao_en-writing-24.json",
+  "title": "高考写作 · 关于「志愿服务算学分」",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高考",
+   "写作",
+   "高考",
+   "110-170词",
+   "高考真题风格"
+  ],
+  "words_min": 115,
+  "words_max": 175,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 120-150 words according to the instructions below.",
+  "stem": "Directions: Some universities give credits for volunteer work. Write a passage of about 150 words discussing whether this is a good idea.",
+  "requirements": [
+   "分析好处",
+   "分析风险",
+   "给出判断"
+  ]
+ },
+ "reference": {
+  "model": "Giving credits for volunteer work has an obvious benefit: it brings students who would never volunteer into contact with people and problems they do not know. A student who spends ten Saturdays helping elderly residents learn to use smartphones learns something no lecture can teach.\nThe risk is also obvious: what is rewarded tends to be performed for the reward. Students may choose activities that are easy to document rather than useful, and organisations may create 'volunteer' tasks that exist only to be counted. I have seen a 'two-hour clean-up' in which forty students swept a park that had already been swept.\nMy judgement is that credits are acceptable if they are small and if the assessment is qualitative: a short report describing what the student actually did, checked by the organisation, rather than a stamped certificate of hours.\nVolunteering should be encouraged, not purchased.",
+  "notes": [
+   "好处具体（教老人用手机），风险具体（已扫过的公园再扫一遍）",
+   "判断有条件（学分占比小、评价为质性），不作简单赞成",
+   "结尾一句短而有力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-gaokao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

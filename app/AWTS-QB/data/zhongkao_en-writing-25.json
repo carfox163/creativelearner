@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zhongkao_en",
+  "type": "writing",
+  "file": "zhongkao_en-writing-25.json",
+  "title": "中考写作 · 手机使用",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "中考",
+   "写作",
+   "中考",
+   "80-120词",
+   "中考真题风格"
+  ],
+  "words_min": 80,
+  "words_max": 120,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "Directions: Write a passage of about 100 words according to the instructions below.",
+  "stem": "Directions: Write a passage of about 100 words about how students should use mobile phones. Give your opinion and two reasons.",
+  "requirements": [
+   "亮明观点",
+   "给出两条理由",
+   "提出做法"
+  ]
+ },
+ "reference": {
+  "model": "In my opinion, students can use mobile phones, but they need clear rules.\nFirst, phones are useful tools. We look up new words, check bus times and keep in touch with our parents. Second, phones can take away our attention. Last term I told myself I would watch videos for ten minutes, and forty minutes passed before I looked up. I could not remember a single video.\nSo I have made two rules for myself: no phone during homework, and no phone in the bedroom after ten. Tools should stay in our hands, not the other way round.",
+  "notes": [
+   "观点不极端（可用但需规则），符合中考议论文评分",
+   "两条理由一正一反，结构清楚",
+   "用自己「四十分钟记不住一个视频」的经历作证，可信"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-zhongkao_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-30.json",
+    "title": "高考翻译 · 一次校运会开幕式",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "十月的一个上午，学校运动会开幕。各班列队入场，有的班穿统一的红色T恤，有的班举着自制的牌子。我们班走在第八个，班长举牌，我跟在他后面。走到主席台前，全班一起喊口号，声音不太整齐，但很响。升旗的时候，操场上一下安静下来，只听见旗绳摩擦的声音。校长讲话很短，最后说：“输赢都有，别受伤。”这句话让很多人笑了。运动会结束时天已经擦黑，我坐在看台上，忽然觉得这一天过得太快。",
+    "requirements": [
+      "记叙，注意场面描写",
+      "写一个细节",
+      "结尾一句感受"
+    ]
+  },
+  "reference": {
+    "model": "On a morning in October, our school sports meeting opened. Classes marched in one after another; some wore the same red T-shirts, others carried signs they had made themselves. Our class came eighth, with the monitor carrying the board and me walking behind him. As we passed the platform, the whole class shouted our slogan; it was not very neat, but it was loud. When the flag was raised, the playground fell silent, and only the sound of the rope against the pole could be heard. The headmaster's speech was short; he ended with, 'Win or lose, do not get hurt.' That made many people laugh. By the time the meeting ended it was almost dark. Sitting in the stand, I suddenly felt the day had gone too fast.",
+    "notes": [
+      "场面描写有层次（入场—口号—升旗—讲话）",
+      "「旗绳摩擦的声音」是安静的反证，写法巧妙",
+      "校长那句话真实，结尾一句情绪准确"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
