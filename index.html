@@ -61,22 +61,24 @@
 
   /* 合并卡片内的选项卡（听力 / 阅读） */
   .tabs{display:flex;gap:8px;background:#eef3f5;border-radius:10px;padding:4px;flex-wrap:wrap;position:relative}
-  .tab{position:relative;flex:1 1 90px;border:none;background:transparent;border-radius:8px;padding:8px 10px 17px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s}
-  /* 每个标签右下角的小序号：告诉用户"共几个、这是第几个" */
-  .tab[data-i]::after{content:attr(data-i);position:absolute;right:7px;bottom:2px;font-size:9.5px;font-weight:700;line-height:1;letter-spacing:.2px;opacity:.5;pointer-events:none}
-  a.tab:hover::after,a.tab:focus-visible::after{opacity:.85;color:#fff}
+  .tab{flex:1 1 90px;border:none;background:transparent;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;transition:.15s}
   .tab.active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15)}
   a.tab{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15);border:1px solid rgba(20,60,70,.08)}
   a.tab:hover,a.tab:focus-visible{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(20,60,70,.28);text-decoration:none}
-  /* 三个标签换行时，最后一枚按内容宽度显示，不拉满整行 */
-  .tabs[data-n="3"] .tab:nth-child(3){flex:0 1 auto}
+  /* 三枚标签尽量挤在一行：缩小间距与字号；实在放不下时最后一枚按内容宽度，不拉满整行 */
+  .tabs[data-n="3"]{gap:6px}
+  .tabs[data-n="3"] .tab{font-size:12px;padding:8px 8px}
+  @media(min-width:561px){ .tabs[data-n="3"] .tab:nth-child(3){flex:1 1 100%} }
   .card .enter{text-decoration:none}
+  /* 选项卡（每张功能卡片）右下角的小数字序号：单纯 1、2、3… */
+  .grid .card{position:relative}
+  .grid .card .mod-no{position:absolute;right:10px;bottom:5px;font-size:11px;font-weight:700;line-height:1;color:var(--sub);opacity:.5;pointer-events:none;letter-spacing:.5px}
   .tabs-hint{display:none;margin-top:6px;font-size:11px;color:var(--sub);opacity:.9}
   @media(max-width:560px){ .tabs-hint{display:block} }
   @media(max-width:560px){
     .tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
-    .tab{flex:0 0 auto;min-width:92px;padding:8px 10px 17px;white-space:nowrap}
+    .tab{flex:0 0 auto;min-width:92px;padding:8px 10px;white-space:nowrap}
     /* 右侧还有内容时渐隐，暗示可滑动 */
     .tabs.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 82%,rgba(0,0,0,.25))}
   }
@@ -385,7 +387,7 @@
 </div>
 
 <div class="foot">
-  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v1.73</span><br>
+  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v1.74</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
@@ -511,7 +513,6 @@
       var ts=g.querySelectorAll(".tab");
       if(ts.length<2) return;
       g.setAttribute("data-n",String(ts.length));
-      Array.prototype.forEach.call(ts,function(t,i){ t.setAttribute("data-i",(i+1)+"/"+ts.length); });
       // 还有被裁掉的标签时给渐隐提示，滑到最右自动消失
       function syncMore(){
         var more=(g.scrollWidth-g.clientWidth-g.scrollLeft)>6;
@@ -521,6 +522,17 @@
       window.addEventListener("resize",syncMore);
       setTimeout(syncMore,60); setTimeout(syncMore,600);
     });
+    // 每张功能卡片右下角标小数字（各分组从 1 开始，纯数字）
+    document.querySelectorAll("section.group .grid").forEach(function(grid){
+      var cards=grid.querySelectorAll(":scope > .card");
+      Array.prototype.forEach.call(cards,function(c,i){
+        if(c.querySelector(".mod-no")) return;
+        var n=document.createElement("span");
+        n.className="mod-no"; n.textContent=String(i+1);
+        n.setAttribute("aria-hidden","true");
+        c.appendChild(n);
+      });
+    });
     // 手机端滑动提示：按实际标签数与名称自动生成，避免手写数字与标签数不一致
     document.querySelectorAll(".tabs-hint").forEach(function(h){
       var g=h.previousElementSibling;
@@ -529,7 +541,8 @@
         return (t.textContent||"").replace(/[↗→]/g,"").replace(/\s+/g," ").trim();
       });
       if(names.length<2) return;
-      h.textContent="共 "+names.length+" 个标签，可左右滑动：" + names.map(function(n,i){return (i+1)+" "+n;}).join(" · ");
+      h.textContent="共 "+names.length+" 个选项卡（可左右滑动）："+
+        names.map(function(n,i){return (i+1)+" "+n;}).join(" · ");
     });
   })();
 
