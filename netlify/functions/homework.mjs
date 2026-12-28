@@ -545,6 +545,59 @@ export default async (req) => {
   }
 
   // ---------------- 全班结果 ----------------
+  // ---------------- AI 预览（只算不写）：教师批量给分时的锚点 ----------------
+  // 为什么单独做一个只读接口：教师「按题批量给分」需要知道整班这一题的大致水平，
+  // 但直接点「采纳 AI」会把建议分写进 ai_items。这个接口只跑本地规则、不落库，
+  // 让老师先看到「中位数 / 区间」，再决定统一给分还是逐份看。
+  if (req.method === "GET" && action === "ai-preview") {
+    if (!isStaff) return json(403, { error: "仅教师与管理员可使用" });
+    const idv = String(url.searchParams.get("id") || "");
+    if (!idv) return json(400, { error: "缺少作业 id" });
+    const hv = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(idv) + "&limit=1", { headers: sbHeaders() });
+    const hvs = hv.ok ? await hv.json().catch(function () { return []; }) : [];
+    const hwv = Array.isArray(hvs) ? hvs[0] : null;
+    if (!hwv) return json(404, { error: "作业不存在" });
+    if (!inScope(actor, hwv.class_name)) return json(403, { error: "不在你的管辖班级范围" });
+    const qsv = (hwv.paper_json && Array.isArray(hwv.paper_json.questions)) ? hwv.paper_json.questions : [];
+    const subjv = qsv.filter(function (q) { return !isObjective(q); });
+    if (!subjv.length) return json(200, { homework_id: idv, items: [], rows: [], note: "这份作业没有主观题" });
+    const au = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=eq." + encodeURIComponent(idv) +
+      "&select=id,student_id,student_no,student_name,answers,manual_items,ai_items&limit=1000", { headers: sbHeaders() });
+    const rowsRaw = au.ok ? await au.json().catch(function () { return []; }) : [];
+    const ai = await import("./_ai-suggest.mjs");
+    const rows = [];
+    const bucket = {};   // qno -> [score...]
+    subjv.forEach(function (q) { bucket[String(q.no)] = []; });
+    (Array.isArray(rowsRaw) ? rowsRaw : []).forEach(function (r) {
+      const givenMap = {};
+      ((r.answers && r.answers.detail) || []).forEach(function (d) { givenMap[String(d.no)] = d.given; });
+      const manualNos = (Array.isArray(r.manual_items) ? r.manual_items : []).map(function (it) { return Number(it.no); });
+      const items = [];
+      subjv.forEach(function (q) {
+        const g = String(givenMap[String(q.no)] == null ? "" : givenMap[String(q.no)]);
+        const it = ai.ruleSuggest({ q: q, given: g, pts: Number(q.score || 0) });
+        items.push({ no: Number(q.no), score: it.score, max: it.max, empty: !g.trim() });
+        if (g.trim()) bucket[String(q.no)].push(Number(it.score || 0));
+      });
+      rows.push({ submission_id: r.id, student_no: r.student_no || "", student_name: r.student_name || "", manual_nos: manualNos, items: items });
+    });
+    const itemsOut = subjv.map(function (q) {
+      const arr = (bucket[String(q.no)] || []).slice().sort(function (a, b) { return a - b; });
+      const mid = arr.length ? (arr.length % 2 ? arr[(arr.length - 1) / 2] : Math.round(((arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2) * 10) / 10) : null;
+      return {
+        no: Number(q.no), type: q.type || "", max: Number(q.score || 0),
+        answered: arr.length,
+        median: mid,
+        min: arr.length ? arr[0] : null,
+        max_score: arr.length ? arr[arr.length - 1] : null
+      };
+    });
+    return json(200, {
+      homework_id: idv, items: itemsOut, rows: rows,
+      note: "规则建议分只按篇幅与参考要点折算，未做语法精判；仅作给分锚点，不写入任何成绩。"
+    });
+  }
+
   if (req.method === "GET" && action === "results") {
     if (!isStaff) return json(403, { error: "仅教师与管理员可查看全班结果" });
     const id = String(url.searchParams.get("id") || "");

@@ -892,15 +892,17 @@ D"></textarea>
           (man?(' · <span class="badge ok">已给分 '+man+'</span>'):' · 未给分')+
           (aic?(' · <span class="badge warn">AI 可采纳 '+aic+'</span>'):' · 无 AI 建议')+
           (emp?(' · '+emp+' 份未作答按 0 分'):'')+'</div>'+
+        '<div class="tip" data-aipv="'+q.no+'" style="margin:2px 0 6px">规则建议：读取中…</div>'+
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+
           '<button class="btn btn-ghost btn-sm" type="button" data-adoptq="'+q.no+'"'+(aic?'':' disabled style="opacity:.45;cursor:not-allowed"')+'>采纳 AI</button>'+
+          '<button class="btn btn-ghost btn-sm" type="button" data-aifillq="'+q.no+'" disabled style="opacity:.45;cursor:not-allowed">按规则给全部</button>'+
           '<input type="number" min="0" step="0.5" data-fillq="'+q.no+'" placeholder="分" style="width:66px;margin:0">'+
           '<button class="btn btn-ghost btn-sm" type="button" data-fillgo="'+q.no+'"'+(tot?'':' disabled style="opacity:.45;cursor:not-allowed"')+'>统一给这分</button>'+
         '</div></div>';
     }).join("");
     mask.innerHTML='<div class="modal" style="max-width:980px">'+
       '<h3>按题批量给分 · '+esc(x.title||"")+'</h3>'+
-      '<p class="tip">一次处理整班同一道题：<b>已给过分的份不会被覆盖</b>；未作答的份按 0 分计、不必写。「采纳 AI」只写 AI 已给出建议的份，并带上 AI 评语。</p>'+
+      '<p class="tip">一次处理整班同一道题：<b>已给过分的份不会被覆盖</b>；未作答的份按 0 分计、不必写。「采纳 AI」只写 AI 已给出建议的份，并带上 AI 评语；「按规则给全部」不用先生成 AI 建议，直接按每份各自的规则参考分写入（每题上方的中位数/区间只是让你先看整班水平，不是统一给那个分）。</p>'+
       '<div class="clu-group" style="margin:8px 0"><button class="btn btn-primary btn-sm" type="button" id="bqAllAi">全部题采纳 AI 建议</button>'+
       '<span class="tip" id="bqMsg"></span></div>'+
       '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px;margin-top:6px">'+rowsHtml+'</div>'+
@@ -956,7 +958,67 @@ D"></textarea>
       var n=await submit(jobs);
       if(n){ document.body.removeChild(mask); openResults(x); loadList(); }
     }
-    mask.addEventListener("click",function(e){
+    // ── 规则建议预览（只读接口，不写库）：给整班这一题一个锚点 ──
+    var pvRows={}, pvLoaded=false;
+    async function loadPreview(){
+      try{
+        await freshToken();
+        var r=await api("ai-preview","id="+encodeURIComponent(x.id));
+        var d=await r.json().catch(function(){return{};});
+        if(!r.ok||!d.items){ throw new Error(d.error||"读取失败"); }
+        (d.items||[]).forEach(function(it){
+          var el=mask.querySelector('[data-aipv="'+it.no+'"]');
+          var btn=mask.querySelector('[data-aifillq="'+it.no+'"]');
+          if(it.median==null){
+            if(el) el.textContent="规则建议：本题还没有可算分的作答（未作答按 0 分）";
+            return;
+          }
+          var same = (it.min!=null && it.min===it.max_score);
+          if(el) el.textContent="规则建议：中位 "+it.median+" / "+it.max+" 分"+
+            (same?"（全班都在 "+it.median+" 分附近）":("（区间 "+it.min+"–"+it.max_score+"）"))+
+            " · 已作答 "+it.answered+" 份";
+          var canGive=(d.rows||[]).some(function(z){
+            if((z.manual_nos||[]).indexOf(Number(it.no))>=0) return false;
+            var m=(z.items||[]).filter(function(w){ return Number(w.no)===Number(it.no); })[0];
+            return m && !m.empty;
+          });
+          if(btn && canGive){ btn.disabled=false; btn.style.opacity=""; }
+        });
+        (d.rows||[]).forEach(function(z){ pvRows[z.submission_id]=z; });
+        pvLoaded=true;
+      }catch(e){
+        (subj||[]).forEach(function(q){
+          var el=mask.querySelector('[data-aipv="'+q.no+'"]');
+          if(el) el.textContent="规则建议：读取失败（"+e.message+"）";
+        });
+      }
+    }
+    loadPreview();
+
+    mask.addEventListener("click",async function(e){
+      var af=e.target.closest?e.target.closest("[data-aifillq]"):null;
+      if(af && !af.disabled){
+        var qnoF=Number(af.getAttribute("data-aifillq"));
+        if(!pvLoaded){ say("规则建议还在读取，请稍等一秒",true); return; }
+        var qF=subj.filter(function(z){ return Number(z.no)===qnoF; })[0];
+        var maxF=Number(qF&&qF.score||0);
+        af.disabled=true;
+        var jobsF=[];
+        list.forEach(function(z){
+          if(isEmpty(z,qnoF)||hasManual(z,qnoF)) return;
+          var pv=pvRows[z.id]; if(!pv) return;
+          var m=(pv.items||[]).filter(function(w){ return Number(w.no)===qnoF; })[0];
+          if(!m||m.empty||m.score==null) return;
+          var sc=Math.max(0,Math.min(maxF,Number(m.score)));
+          jobsF.push({id:z.id, name:z.student_name||z.student_no, items:merged(z,qnoF,sc,maxF,"规则参考分（本地规则，教师可改）")});
+        });
+        if(!jobsF.length){ say("这一题没有可写入的份（都已给分或未作答）",true); af.disabled=false; return; }
+        say("按规则给分：准备写入 "+jobsF.length+" 份 …");
+        var nF=await submit(jobsF);
+        af.disabled=false;
+        if(nF){ document.body.removeChild(mask); openResults(x); loadList(); }
+        return;
+      }
       if(e.target===mask){ document.body.removeChild(mask); return; }
       if(e.target.id==="bqClose"){ document.body.removeChild(mask); return; }
       var ad=e.target.closest&&e.target.closest("[data-adoptq]");
