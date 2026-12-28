@@ -304,7 +304,7 @@ export default async (req) => {
   });
   if (providerName === "siliconflow") {
     // 备胎优先选「非推理」模型：推理模型会先吐大段思考，拖慢响应且挤占 token
-    ["Qwen/Qwen2.5-7B-Instruct", "THUDM/glm-4-9b-chat"].forEach(function (m) {
+    ["Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-14B-Instruct"].forEach(function (m) {
       if (modelChain.indexOf(m) < 0) modelChain.push(m);
     });
   }
@@ -382,6 +382,8 @@ export default async (req) => {
   }
 
   if (!upstream) {
+    // 链中只要有模型被限流，就按"繁忙"返回（这类才是用户真正需要等待的情形）
+    if (/disabled|not.?found|invalid model/i.test(lastErrMsg)) lastBusy = lastBusy || false;
     return new Response(JSON.stringify({
       error: lastBusy
         ? "AI 服务繁忙（上游限流），请 30 秒后再试；可先用规则自检或手动方式"
