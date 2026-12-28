@@ -238,6 +238,29 @@
     if(st.mon!==mondayOf()){ st={mon:mondayOf(),done:{}}; try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){} }
     return st;
   }
+  // 打勾后顺手把本周进度上传（同一账号换设备/清缓存不丢）；失败不影响本地
+  function syncWeekUp(){
+    try{
+      if(!(window.CLAuth&&window.CLAuth.uploadRecord)) return;
+      var st=weekStore();
+      window.CLAuth.uploadRecord("review_week",{mon:st.mon,done:Object.keys(st.done||{}).map(Number).sort(function(a,b){return a-b;})},null,null);
+    }catch(e){}
+  }
+  async function loadCloudWeek(){
+    try{
+      if(!(window.CLAuth&&window.CLAuth.fetchRecords)) return;
+      var rows=await window.CLAuth.fetchRecords("review_week");
+      var mon=mondayOf();
+      for(var i=0;i<(rows||[]).length;i++){
+        var p=(rows[i]&&rows[i].payload)||{};
+        if(p.mon!==mon) continue;
+        var st=weekStore(), changed=false;
+        (p.done||[]).forEach(function(d){ var k=Number(d); if(k>=0&&k<7&&!st.done[k]){ st.done[k]=true; changed=true; } });
+        if(changed){ try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){} renderWeek(); }
+        break;                                   // 只认本周最新一条
+      }
+    }catch(e){}
+  }
   function weekPool(){
     var withFix=all.filter(function(r){ return r.fixes&&r.fixes.length; });
     var tags={};
@@ -292,6 +315,7 @@
         if(s2.done[d]) delete s2.done[d]; else s2.done[d]=true;
         try{ localStorage.setItem(WEEK_LS,JSON.stringify(s2)); }catch(e){}
         renderWeek();
+        syncWeekUp();
       });
     });
   }
@@ -366,6 +390,7 @@
     renderDrill();
     renderWeek();
     loadCloud();
+    loadCloudWeek();
     loadHomework();
   })();
 })();

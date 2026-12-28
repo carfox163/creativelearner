@@ -85,6 +85,12 @@
     </div>
 
     <div class="card">
+      <h2>班级健康度 <span class="tip" id="clsTip"></span></h2>
+      <div id="clsBox"><p class="tip">加载中…</p></div>
+      <p class="tip" style="margin-top:8px">只读口径：人数＝该班学生账号数；近 7 日活跃＝近 7 天有练习记录的人数；待批＝该班已发布作业里未判分的主观题份数。活跃率低于 30% 标红、30–60% 标黄、60% 以上标绿；这里只做查看，不改教学数据。</p>
+    </div>
+
+    <div class="card">
       <h2>近 30 天模块使用</h2>
       <div class="bars" id="barBox"></div>
       <p class="tip" id="barTip" style="margin-top:10px"></p>
@@ -144,6 +150,22 @@
       stat("提交份数",d.homework.submissions) + stat("待批主观题",d.homework.pending) +
       stat("班级帖子",d.posts);
     q("workTip").innerHTML = "「待批主观题」= 学生已交但教师未判分的份数，与教师端待批统计同一口径；练习记录包含自主训练、写作翻译自评等全部模块。";
+
+    var ch=d.class_health||[];
+    q("clsTip").textContent = ch.length ? ("共 "+ch.length+" 个班（按人数）") : "";
+    if(!ch.length){
+      q("clsBox").innerHTML='<p class="tip">还没有学生账号，或学生都未填班级。</p>';
+    }else{
+      q("clsBox").innerHTML='<div class="table-scroll"><table><thead><tr><th>班级</th><th>学生</th><th>近 7 日活跃</th><th>活跃率</th><th>待批主观题</th></tr></thead><tbody>'+
+        ch.map(function(x){
+          var rate=Number(x.rate||0);
+          var cls=rate>=60?"ok":(rate>=30?"warn":"ban");
+          return '<tr><td class="clu-main">'+esc(x.cls)+
+            '<span class="clu-mobi"> · '+fmt(x.total)+' 人 · 活跃 '+rate+'%'+(x.pending?(' · 待批 '+fmt(x.pending)):'')+'</span></td>'+
+            '<td>'+fmt(x.total)+'</td><td>'+fmt(x.active7)+'</td>'+
+            '<td><span class="badge '+cls+'">'+rate+'%</span></td><td>'+(x.pending?('<span class="badge warn">'+fmt(x.pending)+'</span>'):'0')+'</td></tr>';
+        }).join("")+'</tbody></table></div>';
+    }
 
     var list=(d.practice.byTool||[]);
     if(!list.length){ q("barBox").innerHTML='<p class="tip">近 30 天暂无练习记录</p>'; }

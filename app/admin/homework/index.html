@@ -781,6 +781,20 @@ D"></textarea>
       '<p class="tip" style="font-size:12px;margin:2px 0 0">同一篇里的大题合起来算；组卷录入的自编题没有篇标题时按「第 N 题」单列。</p></div>';
   }
 
+  // 主观题逐题人工判分耗时：写作/翻译 90 秒，其他主观题 30 秒（客观题自动判不计）
+  var GER_TYPES = ["short", "translation", "writing", "note"];
+  function subjSecOf(hw){
+    var qs=(hw&&hw.paper_json&&Array.isArray(hw.paper_json.questions))?hw.paper_json.questions:[];
+    var sec=0,n=0;
+    qs.forEach(function(q){
+      var t=String((q&&q.type)||"");
+      if(GER_TYPES.indexOf(t)<0) return;
+      n++; sec+=(t==="writing"||t==="translation")?90:30;
+    });
+    return { sec: sec||(n?n*30:120), n:n };
+  }
+  function estMin(n, sec){ if(!(n>0)) return 0; return Math.max(1, Math.round(n*(sec||120)/60)); }
+
   async function openResults(x){
     await freshToken();
     var res=await api("results","id="+encodeURIComponent(x.id));
@@ -794,7 +808,7 @@ D"></textarea>
       return String(a.submitted_at||"").localeCompare(String(b.submitted_at||"")); });
     var _graded=_subs0.length-_pend.length;
     html+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0">'+
-      '<span class="badge warn">待批 '+_pend.length+' 份</span>'+
+      '<span class="badge warn">待批 '+_pend.length+' 份'+(_pend.length?(' · 预计约 '+estMin(_pend.length, subjSecOf(hwInfo).sec)+' 分钟'):'')+'</span>'+
       '<span class="badge ok">已判 '+_graded+' 份</span>'+
       (_pend.length?'<button class="btn btn-primary btn-sm" type="button" data-grfirst="1">从最早一份待批开始批</button>':'<span class="tip">本份作业已全部批完</span>')+
       (buildSubjective(hwInfo).length?'<button class="btn btn-ghost btn-sm" type="button" data-bulkq="1">⚡ 按题批量给分</button>':'')+
@@ -829,7 +843,7 @@ D"></textarea>
         if(!_pend.length){ return; }
         var firstId=_pend[0].id;
         document.body.removeChild(mask);
-        openGrade(subMap[firstId]||{id:firstId}, hwInfo);
+        openGrade(subMap[firstId]||{id:firstId}, hwInfo, {left:_pend.length});
         return;
       }
       var bq=e.target.closest&&e.target.closest("[data-bulkq]");
@@ -1028,7 +1042,7 @@ D"></textarea>
 
     mask.innerHTML=css+'<div class="modal" style="max-width:1040px">'+
       '<h3>批改 · '+esc(s.student_name||s.student_no||"")+
-      (queueInfo&&queueInfo.left!=null?(' <span class="tip" style="font-weight:400;font-size:12px">（流水线：还剩 '+queueInfo.left+' 份待批）</span>'):'')+'</h3>'+
+      (queueInfo&&queueInfo.left!=null?(' <span class="tip" style="font-weight:400;font-size:12px">（流水线：还剩 '+queueInfo.left+' 份待批 · 约 '+estMin(queueInfo.left, subjSecOf(hw).sec)+' 分钟）</span>'):'')+'</h3>'+
       '<p class="tip">'+esc(hw.title||"")+' · 自动分 '+Number(s.auto_score||0)+' · 卷面总分 '+Number(hw.total_score||0)+
       ' · 主观题 '+subj.length+' 题（满分 '+subj.reduce(function(a,q){return a+Number(q.score||0);},0)+'）· 学生成绩＝卷面得分÷卷面总分×100</p>'+
       '<div class="clu-group" style="margin:8px 0;gap:6px">'+subj.map(function(q,i){

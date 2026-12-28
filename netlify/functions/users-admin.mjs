@@ -624,6 +624,7 @@ export default async (req) => {
     // 近 30 天按工具/模块统计（最多取 5000 行，够用且不会拖慢页面）
     let byTool = [];
     let active7 = null;
+    let u7set = {};
     try {
       const rr = await fetch(SUPABASE_URL + "/rest/v1/activity_records?created_at=gte." + encodeURIComponent(iso30) +
         "&select=user_id,tool&order=created_at.desc&limit=5000", { headers: sbHeaders() });
@@ -640,7 +641,41 @@ export default async (req) => {
       byTool = Object.keys(map).map(function (k) { return { tool: k, n: map[k] }; })
         .sort(function (a, b) { return b.n - a.n; }).slice(0, 10);
       active7 = Object.keys(u7).length;
+      u7set = u7;
     } catch (e) { /* 统计失败不影响其它数字 */ }
+    // 班级健康度（只读）：人数 / 近 7 日有练习的人数 / 待批主观题份数
+    let classHealth = [];
+    try {
+      const pr = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&select=id,class_name&limit=5000", { headers: sbHeaders() });
+      const prows = pr.ok ? await pr.json().catch(function () { return []; }) : [];
+      const byCls = {};
+      (Array.isArray(prows) ? prows : []).forEach(function (p) {
+        const c = String(p.class_name || "").trim() || "（未填班级）";
+        if (!byCls[c]) byCls[c] = { cls: c, total: 0, active7: 0, pending: 0 };
+        byCls[c].total++;
+        if (u7set[p.id]) byCls[c].active7++;
+      });
+      const hr = await fetch(SUPABASE_URL + "/rest/v1/homework?status=eq.published&select=id,class_name&limit=500", { headers: sbHeaders() });
+      const hrows = hr.ok ? await hr.json().catch(function () { return []; }) : [];
+      const hw2cls = {};
+      (Array.isArray(hrows) ? hrows : []).forEach(function (h) { hw2cls[h.id] = String(h.class_name || "").trim() || "（未填班级）"; });
+      const sr = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?graded=is.false&select=homework_id&limit=5000", { headers: sbHeaders() });
+      const srows = sr.ok ? await sr.json().catch(function () { return []; }) : [];
+      (Array.isArray(srows) ? srows : []).forEach(function (r) {
+        const c = hw2cls[r.homework_id];
+        if (c && byCls[c]) byCls[c].pending++;
+      });
+      classHealth = Object.keys(byCls).map(function (k) {
+        const x = byCls[k];
+        x.rate = x.total ? Math.round(x.active7 / x.total * 100) : 0;
+        return x;
+      }).sort(function (a, b) {
+        if (a.cls === "（未填班级）") return 1;
+        if (b.cls === "（未填班级）") return -1;
+        return b.total - a.total;
+      }).slice(0, 40);
+    } catch (e) { classHealth = []; }
+
     let auditRows = [];
     try {
       const ar = await fetch(SUPABASE_URL + "/rest/v1/admin_audit_logs?select=id,actor_name,action,target_label,created_at&order=created_at.desc&limit=6",
@@ -655,6 +690,7 @@ export default async (req) => {
       practice: { total: recAll, last7: rec7, active7: active7, byTool: byTool, window: "30d", capped: (rec7 != null && rec7 > 5000) },
       homework: { published: hwPub || 0, draft: hwDraft || 0, submissions: subAll || 0, pending: subPend || 0 },
       posts: postAll || 0,
+      class_health: classHealth,
       audit: auditRows
     });
   }
