@@ -81,6 +81,7 @@
     <div class="toolbar" style="margin-top:10px">
       <button class="btn primary" onclick="selfCheck()">✅ 规则自检</button>
       <button class="btn ai" id="aiBtn" onclick="aiReview()">🤖 AI 智能评阅</button>
+      <label id="smartWrap" style="display:none;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer"><input type="checkbox" id="smartTier" style="width:auto;margin:0"> 深度评阅（教师档，较慢但更细）</label>
       <button class="btn" onclick="saveRecord()">💾 保存本次记录</button>
       <button class="btn" onclick="clearAll()">🗑 清空</button>
       <span class="muted" id="aiHint"></span>
@@ -145,6 +146,7 @@ let profile=null;
   if(profile){
     var roleName=profile.role==="owner"?"管理员":(profile.role==="teacher"?"教师账户":"学生");
     var myName=(window.CLAuth&&CLAuth.displayName)?CLAuth.displayName(profile):(profile.real_name||profile.nickname||profile.account||"我");
+    if(profile.role==="teacher"||profile.role==="owner"){ const sw=$("smartWrap"); if(sw) sw.style.display="inline-flex"; }
     box.innerHTML='<span class="pill">已登录：'+esc(myName)+'（'+roleName+'）</span>'+
       '<span class="muted" style="color:#fff;opacity:.85">练习记录自动上云，教师可在本班学习明细中看到。</span>';
     loadCloudRecords();
@@ -199,8 +201,16 @@ async function _aiPost(payload){
     catch(e){ lastErr=new Error("网络异常，请稍后重试"); if(attempt<2){ await new Promise(r=>setTimeout(r,attempt===0?2000:5000)); continue; } throw lastErr; }
     if(!resp.ok){
       const tx=await resp.text().catch(()=>"");
-      let msg="AI 接口返回 HTTP "+resp.status;
-      try{ const j=JSON.parse(tx); if(j&&j.error) msg=j.error; if(j&&j.code==="AI_UNAVAILABLE") msg="AI 服务暂不可用，可先用规则自检"; }catch(e){ if(tx) msg+="："+tx.slice(0,120); }
+      let msg="AI 接口返回 HTTP "+resp.status, code="";
+      try{
+        const j=JSON.parse(tx);
+        if(j&&j.error) msg=j.error;
+        code=(j&&j.code)||"";
+        if(code==="AI_UNAVAILABLE") msg="AI 服务暂不可用，可先用规则自检";
+      }catch(e){ if(tx) msg+="："+tx.slice(0,120); }
+      if(resp.status===429 && code==="AI_QUOTA"){
+        const e=new Error("今日 AI 额度已用完，明天再试，或先用「规则自检」"); e.quota=true; throw e;
+      }
       const busy=/RPM|rate.?limit|too many|429|超时|timeout/i.test(msg);
       if(busy) msg="AI 服务繁忙（触发限流），请稍后再试；规则自检可先用。";
       if(busy){ const e=new Error(msg); e.busy=true; throw e; }
@@ -236,6 +246,7 @@ async function aiReview(){
       await runReview(round);
       ok=true;
     }catch(e){
+      if(e.quota){ $("aiHint").textContent="AI 评阅未完成："+e.message; break; }
       if(e.busy && round===0){
         round=1;
         for(let s=31;s>0;s--){
@@ -273,7 +284,8 @@ async function runReview(round){
     "issues 给3-6条，按严重程度排序；分数要有区分度，不要一律给中间分。"
   ].filter(Boolean).join("\n");
   try{
-    const r=await _aiPost({tier:"fast",maxTokens:1100,messages:[{role:"system",content:sys},{role:"user",content:task}]});
+    const smartOn=!!($("smartTier")&&$("smartTier").checked);
+    const r=await _aiPost({tier:smartOn?"smart":"fast",maxTokens:smartOn?1600:1100,messages:[{role:"system",content:sys},{role:"user",content:task}]});
     const d=extractJson(r.content);
     renderAI(d,r);
     $("aiHint").textContent="评阅完成"+(r.tier?("（"+r.tier+"）"):"");

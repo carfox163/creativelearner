@@ -68,7 +68,7 @@
   </div>
 
   <section class="card" id="loginCard">
-    <div class="tip">用 CreativeLearner 账号登录：<b>站主人</b>可读取全部分享（含待审）、执行 AI 消化、生成手册增量并导出；<b>教师账户</b>可查看与导出，审核操作仅限站主人。</div>
+    <div class="tip">用 CreativeLearner 账号登录：<b>管理员</b>可读取全部分享（含待审）、执行 AI 消化、生成手册增量并导出；<b>教师账户</b>可查看与导出，审核操作仅限管理员。</div>
     <div class="login">
       <div>
         <label for="acc">登录账号</label>
@@ -321,7 +321,7 @@
       var profile=await CLAuth.getProfile(true);
       if(!profile||(profile.role!=='owner'&&profile.role!=='teacher')){
         await CLAuth.signOut(); pass='';
-        setMsg(loginMsg,'该后台仅限站主人或教师账号','err');return;
+        setMsg(loginMsg,'该后台仅限管理员或教师账号','err');return;
       }
       IS_OWNER=(profile.role==='owner');
       var x=await fetch(apiBase()+'?action=list',{headers:H()})

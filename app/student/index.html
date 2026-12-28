@@ -150,7 +150,9 @@
         fetch("/api/homework?action=grade-weights",{headers:hp}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
       ]);
       if(!rd){ rows.innerHTML='<div class="empty">成绩暂时读取不到，稍后刷新试试</div>'; return; }
-      var recs=(rd.records||[]).filter(function(x){ return x.score!=null && isFinite(Number(x.score)); });
+      // 自主学习只看听力/阅读客观题训练；写作/翻译自评的 AI 分另作参考，不混入均分
+      var PRACT=["aalts","aarts"];
+      var recs=(rd.records||[]).filter(function(x){ return PRACT.indexOf(String(x.tool||""))>=0 && x.score!=null && isFinite(Number(x.score)); });
       var prac=recs.length? Math.round(recs.reduce(function(a,x){return a+Number(x.score);},0)/recs.length*10)/10 : null;
       var hm={},subs=(rd.submissions||[]);
       var hwMap=rd.homework||{};

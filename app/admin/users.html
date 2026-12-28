@@ -554,7 +554,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         "<td data-label='身份'>学生</td>"+
         "<td data-label='状态'>"+banBadge+"</td>"+
         "<td data-label='练习条数'>"+esc(s.record_count)+"</td>"+
-        "<td data-label='平均分'>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
+        "<td data-label='自主学习均分'>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
         "<td class='sub' data-label='最近登录' title='"+fmtTime(s.last_login_at)+"'>"+fmtShort(s.last_login_at)+"</td>";
       var opsTd = document.createElement("td"); opsTd.className = "ops";
       opsTd.appendChild(ops);
@@ -805,7 +805,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     records.forEach(function(r){
       var rec = document.createElement("div"); rec.className="rec";
       var head = document.createElement("div"); head.className="rec-head";
-      var tool = document.createElement("span"); tool.textContent = "工具："+esc(r.tool);
+      var tool = document.createElement("span"); tool.textContent = "工具："+esc((window.CLAuth&&CLAuth.toolLabel)?CLAuth.toolLabel(r.tool):r.tool);
       var time = document.createElement("span"); time.textContent = fmtTime(r.created_at);
       head.appendChild(tool); head.appendChild(time);
       var body = document.createElement("div"); body.className="rec-body";

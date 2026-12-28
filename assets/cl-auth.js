@@ -274,6 +274,19 @@
     return { ok: true };
   }
 
+  // 工具标识 → 中文名（练习明细/成绩单统一口径）
+  var TOOL_LABELS = {
+    aalts: "听力自主训练",
+    aarts: "阅读自主训练",
+    "writing-selfcheck": "写作 / 翻译自评",
+    jinbang: "金考帮",
+    homework: "作业 / 考试"
+  };
+  function toolLabel(t) {
+    var k = String(t || "");
+    return TOOL_LABELS[k] || k || "—";
+  }
+
   function roleLabel(role) {
     if (role === "owner") return "管理员";
     if (role === "teacher") return "教师账户";
@@ -315,6 +328,7 @@
     getAccessToken: getAccessToken,
     changePassword: changePassword,
     roleLabel: roleLabel,
+    toolLabel: toolLabel,
     slugAccount: slugAccount,
     hexAccount: hexAccount
   };

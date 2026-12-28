@@ -247,6 +247,8 @@ async function fetchAllProfiles(actor) {
 }
 
 // 一次性取近期记录，内存统计练习条数与汇总（避免 N+1）
+const PRACTICE_TOOLS = ["aalts", "aarts"];
+
 async function fetchRecordMap() {
   const url = SUPABASE_URL + "/rest/v1/activity_records?select=user_id,tool,score,duration_sec,created_at&order=created_at.desc";
   const rows = await fetchPaged(url, 1000, 20).catch(function () { return []; });
@@ -257,7 +259,11 @@ async function fetchRecordMap() {
     const agg = map.get(r.user_id);
     agg.count += 1;
     agg.tools[r.tool] = (agg.tools[r.tool] || 0) + 1;
-    if (r.score != null && r.score !== "") agg.scores.push(Number(r.score));
+    // 自主学习均分只取客观题训练（aalts/aarts 的正确率）；
+    // 写作/翻译自评的 score 是 AI 写作质量分，与正确率不同量纲，单独在明细里看，不混入均分
+    if (PRACTICE_TOOLS.indexOf(String(r.tool || "")) >= 0 && r.score != null && r.score !== "") {
+      agg.scores.push(Number(r.score));
+    }
   });
   map.forEach(function (agg) {
     if (agg.scores.length) agg.avg = Math.round(agg.scores.reduce(function (a, b) { return a + b; }, 0) / agg.scores.length * 10) / 10;
@@ -980,7 +986,7 @@ export default async (req) => {
         { key: "email", label: "邮箱" }, { key: "qq", label: "QQ" },
         { key: "class_name", label: "班级" }, { key: "role", label: "身份" },
         { key: "banned", label: "状态" }, { key: "record_count", label: "练习条数" },
-        { key: "avg_score", label: "平均主指标" }, { key: "created_at", label: "注册时间" },
+        { key: "avg_score", label: "自主学习均分（听力/阅读）" }, { key: "created_at", label: "注册时间" },
         { key: "last_login_at", label: "最近登录" }
       ];
       filename = "creativelearn-账号名单.csv";

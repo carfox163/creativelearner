@@ -82,7 +82,7 @@
   <div class="login" id="loginBox">
     <div class="card">
       <h2>🔑 金考帮 · 群消息消化台</h2>
-      <div class="desc">用 CreativeLearner 账号登录：<b>站主人</b>可入库/消化/采纳；<b>教师账户</b>可查看与导出。</div>
+      <div class="desc">用 CreativeLearner 账号登录：<b>管理员</b>可入库/消化/采纳；<b>教师账户</b>可查看与导出。</div>
       <input type="text" id="acc" placeholder="登录账号 / 工号" autocomplete="username">
       <input type="password" id="pass" placeholder="登录密码" autocomplete="current-password">
       <div class="msg" id="loginMsg"></div>
@@ -246,7 +246,7 @@
       var profile=await CLAuth.getProfile(true);
       if(!profile||(profile.role!=='owner'&&profile.role!=='teacher')){
         await CLAuth.signOut(); pass='';
-        setMsg(loginMsg,'该后台仅限站主人或教师账号','err'); return;
+        setMsg(loginMsg,'该后台仅限管理员或教师账号','err'); return;
       }
       IS_OWNER=(profile.role==='owner');
       var r=await api('stats');

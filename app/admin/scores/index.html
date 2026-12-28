@@ -142,7 +142,7 @@
         </table>
       </div>
       <p class="msg" id="msg"></p>
-      <p class="tip">说明：自主学习均分＝平台练习记录平均分；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均；<strong>缺交记 0 分</strong>；某项全班都还没有记录时不参与）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
+      <p class="tip">说明：自主学习均分＝<strong>听力/阅读客观题训练</strong>的平均正确率（写作/翻译自评的 AI 分不混入，另见练习明细）；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均；<strong>缺交记 0 分</strong>；某项全班都还没有记录时不参与）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
     </div>
   </div>
 </div>
@@ -369,7 +369,7 @@
     if(recs.length){
       html+='<table><thead><tr><th>时间</th><th>练习</th><th>得分</th><th>用时</th></tr></thead><tbody>';
       recs.forEach(function(x){
-        var t=(x.payload&&(x.payload.title||x.payload.name))||x.tool||"—";
+        var t=(x.payload&&(x.payload.title||x.payload.name))||(window.CLAuth&&CLAuth.toolLabel?CLAuth.toolLabel(x.tool):x.tool)||"—";
         html+='<tr><td>'+fmt(x.created_at)+'</td><td>'+esc(t)+'</td><td>'+(x.score==null?"—":esc(x.score))+'</td><td>'+(x.duration_sec?(Math.round(x.duration_sec/60)+" 分钟"):"—")+'</td></tr>';
       });
       html+='</tbody></table>';
@@ -457,7 +457,7 @@
             (d.records||[]).forEach(function(x){
               detail.push({ "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
                 "班级":r.class_name||"", "时间":fmt(x.created_at),
-                "练习":((x.payload&&(x.payload.title||x.payload.name))||x.tool||""),
+                "练习":((x.payload&&(x.payload.title||x.payload.name))||(window.CLAuth&&CLAuth.toolLabel?CLAuth.toolLabel(x.tool):(x.tool||""))),
                 "得分":x.score==null?"":x.score, "用时(分)":x.duration_sec?Math.round(x.duration_sec/60):"" });
             });
           }

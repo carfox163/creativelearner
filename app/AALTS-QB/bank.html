@@ -793,7 +793,7 @@ startTimer();
   document.body.classList.add("locked");
   function tok(){ try{ return sessionStorage.getItem(TOK_KEY)||""; }catch(e){ return ""; } }
   function unlock(){ document.body.classList.remove("locked"); gate.classList.add("hidden"); }
-  function busy(on){ if(okBtn){ okBtn.disabled=!!on; okBtn.textContent=on?"校验中…":"进入"; } }
+  function busy(on){ if(okBtn){ okBtn.disabled=!!on; okBtn.textContent=on?"校验中…":"确认"; } }
 
   (async function(){
     if(!window.CLAuth){ if(tip) tip.textContent="登录组件未加载，请刷新页面重试。"; return; }
