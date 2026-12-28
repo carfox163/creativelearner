@@ -324,6 +324,19 @@ D"></textarea>
   function roleLabel(r){return r==="owner"?"管理员":(r==="teacher"?"教师账户":"学生");}
 
   async function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){await new Promise(function(r){setTimeout(r,100);});w+=100;}return window.CLAuth||null;}
+  // 智能给分通道状态（大模型可用 / 本地规则兜底），只取一次，不消耗额度
+  var _aiCh=null, _aiChWait=[];
+  function aiChLabel(cb){
+    if(_aiCh){ cb(_aiCh); return; }
+    _aiChWait.push(cb);
+    fetch("/api/ai-status").then(function(r){return r.json();}).then(function(d){
+      _aiCh=d||{channel:"rule",label:"本地规则（免费）"};
+      _aiChWait.splice(0).forEach(function(f){ try{f(_aiCh);}catch(e){} });
+    }).catch(function(){
+      _aiCh={channel:"rule",label:"本地规则（免费）"};
+      _aiChWait.splice(0).forEach(function(f){ try{f(_aiCh);}catch(e){} });
+    });
+  }
   async function freshToken(){try{token=(await CLAuth.getAccessToken())||"";}catch(e){token="";}return token;}
   function api(action,query,opt){
     opt=opt||{};
@@ -815,6 +828,7 @@ D"></textarea>
       '<span class="badge ok">已判 '+_graded+' 份</span>'+
       (_pend.length?'<button class="btn btn-primary btn-sm" type="button" data-grfirst="1">从最早一份待批开始批</button>':'<span class="tip">本份作业已全部批完</span>')+
       (buildSubjective(hwInfo).length?'<button class="btn btn-ghost btn-sm" type="button" data-bulkq="1">⚡ 按题批量给分</button>':'')+
+      '<span class="tip" id="aiChTip" style="font-size:12px"></span>'+
       (_miss.length?'<button class="btn btn-ghost btn-sm" type="button" data-nudge="1">📨 催交未交的 '+_miss.length+' 人</button>':'')+
       '</div>'+typeStatHtml(hwInfo,_subs0)+passageStatHtml(hwInfo,_subs0);
     html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分(百分制)</th><th>卷面分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
@@ -840,6 +854,13 @@ D"></textarea>
     });
     html+='</tbody></table></div><button class="btn btn-ghost close" style="margin-top:14px" type="button">关闭</button></div>';
     mask.innerHTML=html;
+    aiChLabel(function(d){
+      var el=mask.querySelector("#aiChTip"); if(!el) return;
+      el.textContent = d.channel==="llm"
+        ? "给分通道：大模型（"+d.model+"）· 建议分可一键采纳或改分"
+        : "给分通道：本地规则（免费）· 只按篇幅与参考要点折算，最高只到「良好」";
+      el.style.color = d.channel==="llm" ? "#2e9e6b" : "#7a8890";
+    });
     mask.addEventListener("click",async function(e){
       if(e.target===mask||e.target.classList.contains("close")){document.body.removeChild(mask);return;}
       var f=e.target.closest&&e.target.closest("[data-grfirst]");
