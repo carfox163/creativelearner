@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-20.json",
+  "title": "六级翻译 · 社区志愿服务",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "社区志愿服务",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "在许多社区，志愿服务已经成为日常生活的一部分。退休居民组成巡逻队，帮助照看独居老人；年轻人利用周末为儿童辅导功课；遇到暴雨或高温，志愿者会挨家挨户提醒注意事项。社区通过积分和荣誉表彰鼓励参与，也建立了微信群以便快速响应需求。居民表示，参与志愿服务让他们对社区更有归属感，邻里关系也更加融洽。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In many communities, volunteering has become part of daily life. Retired residents form patrol teams and help look after elderly people who live alone; young people tutor children at weekends; and when heavy rain or extreme heat comes, volunteers go door to door with reminders. Communities encourage participation through points and public recognition, and have set up chat groups to respond quickly to needs. Residents say that volunteering gives them a stronger sense of belonging and makes neighbourhood relations more harmonious.",
+  "notes": [
+   "独居老人 elderly people who live alone",
+   "挨家挨户 door to door",
+   "归属感 sense of belonging"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

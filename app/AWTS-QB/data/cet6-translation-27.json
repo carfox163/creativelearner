@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-27.json",
+  "title": "六级翻译 · 无人机植保",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "无人机植保",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "在农业大省，无人机被广泛用于喷洒农药和施肥。一架无人机一天可以完成上百亩地的作业，效率是人工的数十倍。它还能避免农民长时间接触农药，减少中毒风险。操作手需要经过培训并取得资格，作业前要查看风向和天气。农业部门表示，无人机服务正在向合作社和农户开放，按亩收费，让小规模种植者也能用得起。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In major agricultural provinces, drones are widely used for spraying pesticide and applying fertiliser. One drone can cover more than a hundred mu a day, dozens of times more efficient than manual work. Drones also keep farmers from prolonged contact with chemicals, reducing the risk of poisoning. Operators must be trained and licensed and must check wind and weather before work. Agricultural departments say drone services are being opened to cooperatives and individual farmers at a charge per mu, so that small growers can afford them too.",
+  "notes": [
+   "喷洒农药 spray pesticide",
+   "按亩收费 a charge per mu",
+   "取得资格 be licensed"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-26.json",
+  "title": "六级翻译 · 智慧养老",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "智慧养老",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "智能设备正在进入养老服务领域。老人佩戴的手环可以监测心率和步数，一旦跌倒会自动向家属和社区报警。家中安装的传感器能够感知煤气泄漏和水管异常。一些社区还提供远程问诊，老人不必频繁往返医院。不过，设备操作复杂、费用偏高，仍让部分老人望而却步，简化界面和降低价格是推广的关键。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Smart devices are entering the field of elderly care. Bracelets worn by older people monitor heart rate and steps and automatically alert family members and the community if the wearer falls. Sensors installed at home can detect gas leaks and problems with water pipes. Some communities also offer remote medical consultations, so that elderly residents need not travel to hospital frequently. Complicated operation and high prices still deter some of them, however, and simpler interfaces and lower costs are the key to wider use.",
+  "notes": [
+   "手环 bracelets",
+   "远程问诊 remote medical consultations",
+   "望而却步 be deterred"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

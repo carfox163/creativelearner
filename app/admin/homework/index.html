@@ -156,6 +156,8 @@
           <div><label>按篇数一次添加</label><input id="qbCount" type="text" value="1" style="max-width:90px"></div>
           <div style="display:flex;gap:8px;align-items:flex-end">
             <button class="btn btn-primary" id="qbAddCount" type="button">按篇数添加</button>
+            <button class="btn btn-ghost" id="qbRandBtn" type="button" title="按上面的难度/题型条件随机抽，不指定具体套">🎲 随机抽 1 篇</button>
+            <button class="btn btn-ghost" id="qbRand5Btn" type="button" title="随机抽 5 篇，不重复">🎲 随机抽 5 篇</button>
           </div>
         </div>
 
@@ -217,11 +219,22 @@ D"></textarea>
       <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap" id="pubRow">
         <button class="btn btn-primary" id="publishBtn" type="button">一键发布到本班</button>
         <button class="btn btn-ghost hidden" id="shareAfterBtn" type="button">公开分享给其他教师</button>
+        <button class="btn btn-ghost hidden" id="syncBtn" type="button">📚 同步到其他班级</button>
         <button class="btn btn-ghost" id="draftBtn" type="button">存为草稿</button>
         <button class="btn btn-bad" id="clearBtn" type="button">清空试卷</button>
         <button class="btn btn-ghost" id="pvTeacherBtn" type="button">👁 教师视角预览</button>
         <button class="btn btn-ghost" id="pvStudentBtn" type="button">👁 学生视角预览</button>
         <span class="tip" id="pvModeTip">当前：教师视角（含答案与解析）</span>
+      </div>
+      <div class="hidden" id="syncPanel" style="margin-top:10px;border:1px solid var(--line,#e3e8e6);border-radius:10px;padding:12px;background:#f8fbfa">
+        <b>把这份作业同步到其他班级</b>
+        <div class="tip" style="margin:6px 0">同一份题目、同样的开放与截止时间，各班级独立收卷与统计。</div>
+        <div id="syncClasses" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="syncGoBtn" type="button">确认同步</button>
+          <button class="btn btn-ghost" id="syncCancelBtn" type="button">取消</button>
+        </div>
+        <p class="msg" id="syncMsg"></p>
       </div>
       <p class="msg" id="edMsg"></p>
     </div>
@@ -1406,6 +1419,7 @@ D"></textarea>
     };
     await freshToken();
     say(edMsg,"正在提交…");
+    window.__lastPublishBody=body;
     var res=await api("create",null,{method:"POST",body:JSON.stringify(body)});
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){say(edMsg,d.error||"发布失败",false);return;}
@@ -1413,12 +1427,50 @@ D"></textarea>
     window.__lastPaper={title:title,instructions:document.getElementById("cInstr").value||"",
       class_name:cls,paper:{title:title,instructions:document.getElementById("cInstr").value||"",questions:clean}};
     document.getElementById("shareAfterBtn").classList.remove("hidden");
+    if(classes.length>1){ document.getElementById("syncBtn").classList.remove("hidden"); }
     document.getElementById("shareAfterBtn").textContent="公开分享这份试卷（发布后已可选）";
     if(status!=="draft") await autoArchivePaper(title, clean, document.getElementById("cInstr").value||"");
     basket=[];renderBasket();
     document.getElementById("cTitle").value="";
     await loadList();
   }
+
+  // ---------- 跨班同步 ----------
+  function openSyncPanel(){
+    var base=window.__lastPublishBody;
+    var msg=document.getElementById("syncMsg"); msg.textContent="";
+    if(!base){ msg.textContent="请先发布一份作业，再同步到其他班级"; return; }
+    var others=classes.filter(function(c){ return c!==base.class_name; });
+    if(!others.length){ msg.textContent="你名下只有 1 个班级，暂无需要同步的班级"; return; }
+    document.getElementById("syncClasses").innerHTML=others.map(function(c){
+      return '<label style="display:inline-flex;align-items:center;gap:6px;font-size:14px"><input type="checkbox" class="sync-cls" value="'+c+'" checked>'+c+'</label>';
+    }).join("");
+    document.getElementById("syncPanel").classList.remove("hidden");
+  }
+  document.getElementById("syncBtn").addEventListener("click",openSyncPanel);
+  document.getElementById("syncCancelBtn").addEventListener("click",function(){ document.getElementById("syncPanel").classList.add("hidden"); });
+  document.getElementById("syncGoBtn").addEventListener("click",async function(){
+    var base=window.__lastPublishBody;
+    var msg=document.getElementById("syncMsg");
+    if(!base){ msg.textContent="请先发布一份作业"; return; }
+    var picked=Array.prototype.map.call(document.querySelectorAll(".sync-cls"),function(el){ return el.checked?el.value:null; }).filter(Boolean);
+    if(!picked.length){ msg.textContent="请至少勾选一个班级"; return; }
+    this.disabled=true; msg.textContent="正在同步到 "+picked.length+" 个班级…";
+    var ok=0, fail=[];
+    for(var i=0;i<picked.length;i++){
+      var b=JSON.parse(JSON.stringify(base)); b.class_name=picked[i];
+      try{
+        await freshToken();
+        var res=await api("create",null,{method:"POST",body:JSON.stringify(b)});
+        var d=await res.json().catch(function(){return{};});
+        if(res.ok){ ok++; } else { fail.push(picked[i]+"："+(d.error||("HTTP "+res.status))); }
+      }catch(e){ fail.push(picked[i]+"："+(e&&e.message||e)); }
+    }
+    this.disabled=false;
+    msg.textContent="同步完成：成功 "+ok+" 个班"+(fail.length?("；失败 "+fail.length+" 个："+fail.join(" / ")):"");
+    await loadList();
+    if(!fail.length) setTimeout(function(){ document.getElementById("syncPanel").classList.add("hidden"); },1200);
+  });
 
   // ---------- 绑定 ----------
   document.getElementById("termSaveBtn").addEventListener("click",function(){
@@ -1526,6 +1578,36 @@ D"></textarea>
     window.__qbKwT=setTimeout(fillQbFiles,260);
   });
   document.getElementById("qbAddCount").addEventListener("click",addPassagesByCount);
+
+  // 随机抽题（不指定套号，按当前难度/题型/关键词条件随机取，优先未用过的）
+  async function randomAddPassages(n){
+    var bank=document.getElementById("qbBank").value;
+    if(!bank){ say(edMsg,"请先选择题库",false); return; }
+    try{
+      await loadQbIndex(bank);
+      var list=qbFiltered();
+      if(!list.length){ say(edMsg,"当前条件下没有可抽的卷",false); return; }
+      var pool=list.filter(function(it){ var pre=bank+"|"+it.file+"|"; return !basket.some(function(b){ return String(b.gid||"").indexOf(pre)===0; }); });
+      if(!pool.length) pool=list.slice();
+      var picked=[];
+      for(var i=0;i<n&&pool.length;i++){ var k=Math.floor(Math.random()*pool.length); picked.push(pool.splice(k,1)[0]); }
+      var added=0;
+      for(var j=0;j<picked.length;j++){
+        var it=picked[j];
+        var res=await fetch("/app/"+bank+"/data/"+encodeURIComponent(it.file),{cache:"no-cache"});
+        if(!res.ok) continue;
+        var d=await res.json();
+        var level=d.level||(d.meta&&d.meta.level)||"", dType=d.type||(d.meta&&d.meta.type)||"";
+        if(d.task&&d.meta){ added+=addPassageSilent(awtsToPassage(d),bank,0,level,dType,it.file); continue; }
+        var passages=d.passages||[];
+        for(var pi=0;pi<passages.length;pi++){ added+=addPassageSilent(passages[pi],bank,pi,level,dType,it.file); }
+      }
+      renderBasket();
+      say(edMsg,"已随机抽取 "+picked.length+" 套 / 添加 "+added+" 篇",added>0);
+    }catch(e){ say(edMsg,"随机抽题失败："+(e&&e.message||e),false); }
+  }
+  document.getElementById("qbRandBtn").addEventListener("click",function(){ randomAddPassages(1); });
+  document.getElementById("qbRand5Btn").addEventListener("click",function(){ randomAddPassages(5); });
   document.getElementById("qbPerScore").addEventListener("change",loadQbPassages);
   document.getElementById("qbFile").addEventListener("change",loadQbPassages);
   document.getElementById("draftBtn").addEventListener("click",function(){publish("draft");});

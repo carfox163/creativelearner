@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-18.json",
+  "title": "六级翻译 · 电子发票",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "电子发票",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "电子发票已在中国广泛应用。消费者在餐厅、超市或网上购物后，只需在手机上填写信息，就能获得电子发票，无需等待打印。对企业来说，电子发票降低了纸张和邮寄成本，也便于财务系统自动核对。税务部门通过数据比对，能够更及时发现异常。一些老年人仍不熟悉操作，服务窗口会提供帮助，确保他们同样能够顺利开票。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Electronic invoices are now widely used in China. After dining in a restaurant, shopping in a supermarket or buying online, consumers can obtain an invoice simply by filling in information on their phones, without waiting for a printout. For companies, electronic invoices reduce paper and postage costs and make it easier for financial systems to check records automatically. By comparing data, tax authorities can spot irregularities sooner. Some elderly people are still unfamiliar with the process, so service counters offer help to ensure they can issue invoices without difficulty.",
+  "notes": [
+   "电子发票 electronic invoices",
+   "财务系统自动核对 check records automatically",
+   "异常 irregularities"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

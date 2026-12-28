@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-10.json",
+  "title": "六级翻译 · 乡村教师",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "乡村教师",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "在偏远山区，乡村教师承担着远超教学的工作。除了上课，他们还要照顾寄宿学生的生活，与外出务工的家长保持联系。近年来，特岗教师计划和定向培养项目为农村学校补充了大量年轻教师。网络课堂让山区学生能够听到城市名师的授课，教学点也逐步配备了多媒体设备。留住优秀教师依然困难，职称评定和子女教育是主要顾虑。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In remote mountain areas, rural teachers do far more than teach. Besides giving lessons, they look after boarding students and keep in touch with parents who work away from home. In recent years, special-post programmes and targeted training schemes have brought many young teachers to village schools. Online classes allow students in the mountains to hear famous urban teachers, and teaching points are gradually equipped with multimedia facilities. Retaining good teachers is still difficult, mainly because of concerns about promotion and their children's education.",
+  "notes": [
+   "特岗教师计划 special-post programmes",
+   "寄宿学生 boarding students",
+   "职称评定 promotion (professional title assessment)"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

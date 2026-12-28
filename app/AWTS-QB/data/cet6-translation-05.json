@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-05.json",
+  "title": "六级翻译 · 绿色能源",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "绿色能源",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "中国正在大力发展风能和太阳能发电。在西北地区，成片的风力发电机和光伏板把荒漠变成了能源基地。通过特高压输电线路，这些电力被输送到数千公里之外的东部城市。绿色能源的快速发展降低了发电成本，也减少了煤炭使用带来的污染。但风力和光伏发电受天气影响较大，储能技术和电网调节能力仍需加强。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "China is vigorously developing wind and solar power. In the northwest, vast fields of turbines and solar panels have turned desert land into energy bases. Through ultra-high-voltage transmission lines, this electricity is delivered to eastern cities thousands of kilometres away. The rapid growth of green energy has lowered generating costs and reduced the pollution caused by burning coal. Wind and solar output, however, depends heavily on weather, so storage technology and grid flexibility still need to be strengthened.",
+  "notes": [
+   "风力发电机 wind turbines",
+   "特高压输电线路 ultra-high-voltage transmission lines",
+   "储能技术 storage technology"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

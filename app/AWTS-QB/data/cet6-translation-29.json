@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-29.json",
+  "title": "六级翻译 · 共享停车",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "共享停车",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "停车难是大城市普遍存在的问题。一些城市推出共享停车，让写字楼的空余车位在夜间向附近居民开放，居民通过手机应用预约并付费。这种做法提高了车位的使用率，也减少了路边违停。平台需要解决的是如何保证车位真正空出，以及物业与业主之间的收益分配。试点结果显示，只要规则清晰，居民和车主都愿意参与。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Difficulty in finding parking is a common problem in large cities. Some cities have introduced shared parking, allowing unused office building spaces to open to nearby residents at night, who book and pay through mobile apps. This raises the utilisation of parking spaces and reduces illegal roadside parking. The platforms still have to ensure that spaces are genuinely free and to settle how revenue is shared between property managers and owners. Pilot results show that residents and drivers alike are willing to take part as long as the rules are clear.",
+  "notes": [
+   "共享停车 shared parking",
+   "使用率 utilisation",
+   "收益分配 how revenue is shared"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

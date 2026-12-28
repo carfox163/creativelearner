@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-19.json",
+  "title": "六级翻译 · 沙漠治理",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "沙漠治理",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "位于中国北方的库布其沙漠曾经风沙肆虐，如今大片沙地被植被覆盖。当地通过种植耐旱灌木、设置沙障和引水冲沙等方式固定流沙。农牧民参与治沙工程，并从林下经济和沙漠旅游中获得收入。治理后的土地不仅减少了沙尘天气，也为野生动植物提供了栖息地。治沙经验已被介绍到其他干旱地区，成为国际合作的内容之一。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Kubuqi Desert in northern China, once swept by sandstorms, is now largely covered with vegetation. Local people fix shifting sand by planting drought-resistant shrubs, setting up sand barriers and diverting water. Farmers and herders take part in the work and earn income from under-forest farming and desert tourism. The restored land has not only reduced dusty weather but also provided habitats for wildlife. This experience has been introduced to other arid regions and has become part of international cooperation.",
+  "notes": [
+   "耐旱灌木 drought-resistant shrubs",
+   "沙障 sand barriers",
+   "流动沙地 shifting sand"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

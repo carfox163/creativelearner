@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-08.json",
+  "title": "六级翻译 · 冰雪运动",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "冰雪运动",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "冬季运动在中国越来越受欢迎。北方城市利用天然雪场发展滑雪和冰雪旅游，南方城市则建设室内滑雪场和溜冰场。学校也开始组织学生体验滑冰和冰球课程。冬季运动装备的销售和培训市场随之扩大，带动了相关产业的发展。不过，安全问题和场地不足仍是普及过程中需要解决的问题。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Winter sports are becoming increasingly popular in China. Northern cities use natural snow fields to develop skiing and ice-and-snow tourism, while southern cities build indoor ski slopes and skating rinks. Schools have also begun to organise skating and ice-hockey lessons for students. Sales of winter sports equipment and the training market have expanded accordingly, driving related industries. Safety concerns and a shortage of facilities, however, remain problems to be solved as the sports spread.",
+  "notes": [
+   "室内滑雪场 indoor ski slopes",
+   "溜冰场 skating rinks",
+   "场地不足 a shortage of facilities"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

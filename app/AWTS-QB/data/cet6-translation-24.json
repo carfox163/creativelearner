@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-24.json",
+  "title": "六级翻译 · 城市防洪排涝",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "城市防洪排涝",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "暴雨天气常使一些城市出现道路积水，影响交通和居民生活。为应对这一问题，许多城市加快了排水管网改造，增设雨水调蓄池和泵站。一些地方还在公园和广场铺设透水砖，让雨水就地渗入地下。规划部门强调，治理城市内涝需要把排水系统与河流、绿地统筹考虑，单靠加粗管道并不能彻底解决问题。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Heavy rain often leaves water on roads in some cities, disrupting traffic and daily life. To deal with the problem, many cities have speeded up the renovation of drainage networks and added rainwater storage tanks and pumping stations. Some places have also laid permeable bricks in parks and squares so that rainwater seeps into the ground on the spot. Planning departments stress that tackling urban waterlogging requires coordinating drainage with rivers and green spaces, since simply enlarging pipes cannot solve the problem completely.",
+  "notes": [
+   "排水管网 drainage networks",
+   "雨水调蓄池 rainwater storage tanks",
+   "透水砖 permeable bricks"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

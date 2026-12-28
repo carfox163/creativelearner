@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-23.json",
+  "title": "六级翻译 · 国产影视出海",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "国产影视出海",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "近年来，一些国产电视剧和动画片在海外获得关注。视频平台通过字幕翻译和多语配音，把作品推向东南亚、非洲和拉美市场。悬疑剧和家庭题材最受欢迎，因为它们讲述的情感与当地观众的生活有共通之处。业内人士指出，作品要在海外长期受欢迎，不能只依赖题材的新奇，还需要稳定的制作水准和对当地文化的尊重。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In recent years, some Chinese television dramas and animated films have attracted attention overseas. Video platforms promote these works in Southeast Asia, Africa and Latin America through subtitle translation and dubbing in multiple languages. Mystery series and family stories are the most popular, because the emotions they portray resonate with local audiences. Industry observers point out that lasting success abroad depends not only on novel subject matter but also on consistent production quality and respect for local culture.",
+  "notes": [
+   "多语配音 dubbing in multiple languages",
+   "情感共通 resonate with local audiences",
+   "制作水准 production quality"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

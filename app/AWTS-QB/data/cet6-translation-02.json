@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-02.json",
+  "title": "六级翻译 · 博物馆热",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "博物馆热",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "近年来，越来越多的年轻人把博物馆作为周末出行的首选。许多博物馆实行免费预约参观，展览设计也更加注重互动体验。观众不仅能观看文物，还可以通过触摸屏了解制作工艺。一些博物馆还推出夜场和文创产品，使参观成为兼具学习与休闲的活动。这股热潮也带来了新的问题：热门展览一票难求，参观体验受到影响。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In recent years, more and more young people have made museums their first choice for weekend outings. Many museums offer free admission by reservation, and exhibitions now emphasise interactive experience. Visitors can not only look at cultural relics but also learn about craftsmanship through touch screens. Some museums have introduced evening sessions and creative products, turning a visit into both learning and leisure. The trend brings a new problem, however: tickets for popular exhibitions are hard to obtain, and the visiting experience suffers.",
+  "notes": [
+   "免费预约参观 free admission by reservation",
+   "文创产品 creative products",
+   "一票难求 tickets are hard to obtain"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

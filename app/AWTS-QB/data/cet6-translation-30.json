@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-30.json",
+  "title": "六级翻译 · 中国桥梁",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "中国桥梁",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "中国在桥梁建设方面取得了举世瞩目的成就。位于山区的悬索桥跨越深谷，把原本需要数小时的山路缩短为几分钟。跨海大桥则连接了岛屿与大陆，促进了人员和货物的流动。建设者需要应对强风、地震和复杂地质条件，因此在设计和施工中大量采用新技术。桥梁建成后，养护同样重要，定期的检测能够及时发现结构隐患。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "China has made remarkable achievements in bridge construction. Suspension bridges in mountainous areas span deep valleys, cutting a mountain journey of several hours down to a few minutes. Sea-crossing bridges link islands with the mainland and encourage the movement of people and goods. Builders must cope with strong winds, earthquakes and complex geological conditions, and they therefore apply many new technologies in design and construction. Maintenance matters just as much once a bridge is completed, since regular inspection can reveal structural problems in good time.",
+  "notes": [
+   "悬索桥 suspension bridges",
+   "跨海大桥 sea-crossing bridges",
+   "结构隐患 structural problems"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

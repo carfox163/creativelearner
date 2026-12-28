@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-01.json",
+  "title": "六级翻译 · 直播助农",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "直播助农",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "在许多农村地区，直播带货成为农产品销售的新渠道。农民在镜头前介绍自家果园里的水果，一场直播往往能卖出过去一个月的销量。这种方式省去了中间环节，让农户获得更高的收入。物流企业也在乡镇设立中转站，使生鲜产品能够更快送达城市消费者手中。不过，如何保证产品质量和稳定供货，仍是许多农户面临的现实挑战。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "In many rural areas, live-stream selling has become a new channel for agricultural products. Farmers introduce the fruit from their own orchards in front of the camera, and a single session often sells what used to take a month. This method cuts out middlemen and brings growers higher incomes. Logistics companies have also set up transfer stations in townships, so that fresh produce reaches urban consumers faster. However, ensuring product quality and a stable supply remains a practical challenge for many farmers.",
+  "notes": [
+   "直播带货 live-stream selling",
+   "省去了中间环节 cut out middlemen",
+   "中转站 transfer stations"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

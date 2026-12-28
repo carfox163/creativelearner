@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-22.json",
+  "title": "六级翻译 · 灵活就业",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "灵活就业",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+  "stem": "外卖骑手、网约车司机和自由设计师等灵活就业者数量不断增加。这种就业方式时间相对自由，进入门槛较低，为许多人提供了收入来源。平台通过手机接单和评价系统管理服务，效率较高。但灵活就业者往往缺少社会保险和稳定收入，遇到疾病或意外风险较大。多地已开始试点职业伤害保障，并探索更灵活的参保方式。",
+  "requirements": [
+   "原文约 90–130 字，译文约 70–110 词",
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The number of people in flexible employment, such as delivery riders, ride-hailing drivers and freelance designers, keeps growing. Such work offers relatively free working hours and a low entry barrier, providing an income for many people. Platforms manage services through mobile orders and rating systems, which is efficient. Flexible workers, however, often lack social insurance and steady income, and face greater risks when illness or accidents occur. Many places have begun pilot programmes for occupational injury protection and are exploring more flexible ways of joining insurance schemes.",
+  "notes": [
+   "灵活就业 flexible employment",
+   "进入门槛较低 a low entry barrier",
+   "职业伤害保障 occupational injury protection"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

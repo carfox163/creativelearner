@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写作 · 翻译工作台 | CreativeLearner</title>
+<style>
+  :root{--bg:#f4f6f5;--card:#fff;--ink:#22282a;--sub:#666f72;--line:#e3e8e6;--brand:#0f766e;--brand-d:#0b5b55;--accent:#c98a2b;--good:#2e9e6b;--warn:#d9534f;--shadow:0 2px 10px rgba(15,80,70,.08);--radius:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px 60px}
+  header.top{background:linear-gradient(120deg,var(--brand-d),var(--brand));color:#fff}
+  .top-inner{max-width:1040px;margin:0 auto;padding:18px 16px}
+  .brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--brand-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;flex:none}
+  .brand-title{font-size:20px;font-weight:800}.brand-sub{font-size:12px;opacity:.86}
+  .edge-note{margin-top:8px;font-size:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.35);border-radius:10px;padding:6px 10px}
+  .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:13px}
+  .who .pill{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
+  .who a{color:#fff;font-weight:700}
+  .navrow{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .navrow a{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:13px}
+  .navrow a.solid{background:#fff;color:var(--brand)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:16px}
+  h2.sec{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .muted{color:var(--sub);font-size:13px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn.ghost{background:#f7faf9}
+  .btn.ai{background:#1f7a8c;color:#fff;border-color:#1f7a8c}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  select,textarea,input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);width:100%}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1 1 190px;min-width:0}
+  .modetabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .modetabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+  .modetabs button.on{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+  .task-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+  .chip{font-size:12px;background:#eef4f2;border:1px solid #d8e6e1;color:#0b5b55;border-radius:999px;padding:2px 9px}
+  .chip.warn{background:#fdf1de;border-color:#f0dbb4;color:#8c6113}
+  .stem{background:#f8fbfa;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+  .dir{font-size:13px;color:#7a6a3e;background:#fdf9ef;border:1px solid #f0e6cd;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .reqs{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--sub)}
+  .countbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--sub);margin-top:8px}
+  .countbar b{color:var(--brand);font-size:15px}
+  .timer{font-variant-numeric:tabular-nums;font-weight:800;color:#0b5b55}
+  .timer.low{color:var(--warn)}
+  .statbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+  .stat{background:#f7faf9;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat .num{font-size:22px;font-weight:900;color:var(--brand)}
+  .stat .label{font-size:12px;color:var(--sub)}
+  .check-item{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .check-item:last-child{border-bottom:0}
+  .ok{color:var(--good)}.warn{color:var(--warn)}
+  #aiCard,#refCard,#rubCard{display:none}
+  .ai-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .ai-total{background:#eef6ee;border:1px solid #cfe6d3;border-radius:12px;padding:12px 16px;font-weight:700;color:#1f6b45}
+  .ai-dim{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}
+  .ai-dim .d{background:#f2f8f9;border:1px solid #d5e7ea;border-radius:12px;padding:11px}
+  .ai-dim .d b{display:block;font-size:12px;color:#3d6b74;font-weight:600}
+  .ai-dim .d span{font-size:20px;font-weight:900;color:#1f7a8c}
+  .ai-item{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .ai-item:last-child{border-bottom:0}
+  .ai-tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;margin-right:6px;background:#eef2e6;color:#5a6b33;font-weight:700}
+  .ai-tag.mid{background:#fdf1de;color:#9a6a18}
+  .ai-tag.high{background:#fbe6e4;color:#a63a33}
+  .ai-poly{background:#f8fbfa;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap;font-size:14px}
+  .ref{white-space:pre-wrap;font-size:15px;line-height:1.85;background:#fcfdfb;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .ref.locked{filter:blur(4px);user-select:none;pointer-events:none}
+  .lock-tip{background:#fdf9ef;border:1px dashed #e6cf9a;border-radius:10px;padding:10px 12px;font-size:13px;color:#8c6113;margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--sub);font-weight:600;background:#f7faf9}
+  .notes li{margin:6px 0;font-size:14px}
+  .foot{margin-top:26px;text-align:center;color:var(--sub);font-size:12px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#22282a;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;z-index:99;max-width:88vw;text-align:center}
+  .toast.on{opacity:.95}
+  .hintbox{background:#f8fbfa;border:1px dashed #cfe0da;border-radius:10px;padding:10px 12px;font-size:13px;color:#4a6b64;margin-bottom:10px}
+  @media(max-width:600px){
+    .wrap{padding:0 12px 70px}.card{padding:14px}
+    .row>div{flex:1 1 100%}
+    .ai-dim{grid-template-columns:1fr 1fr}
+    .modetabs button{flex:1 1 auto;text-align:center}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">写作 · 翻译工作台</div><div class="brand-sub">Writing &amp; Translation Studio · 随机抽题 / AI 出题 / 自拟题目 · AI 辅助评阅</div></div></div>
+  <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器。先自己写、提交后再看范文；AI 评分仅供建议，最终以教师批改为准。</div>
+  <div class="who" id="whoBox"><span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.86">登录后作答自动上云，教师在本班学习明细可见。</span></div>
+  <div class="navrow"><a class="solid" href="../../index.html">← 返回主页</a><a href="../student/">学习台</a><a href="../AWTS-QB/bank.html">题库一览</a></div>
+</div></header>
+
+<div class="wrap">
+  <!-- 出题方式 -->
+  <div class="card">
+    <h2 class="sec">① 出题方式 <span class="muted" id="bankHint"></span></h2>
+    <div class="modetabs">
+      <button class="on" id="mRand" onclick="setMode('random')">🎲 题库随机抽题</button>
+      <button id="mAi" onclick="setMode('ai')">🤖 AI 出题</button>
+      <button id="mSelf" onclick="setMode('custom')">✍️ 自拟题目</button>
+    </div>
+
+    <!-- 随机 -->
+    <div id="paneRand">
+      <div class="row">
+        <div><label class="muted">难度档</label><select id="levelSel" onchange="refreshLib()"></select></div>
+        <div><label class="muted">题型</label><select id="typeSel" onchange="refreshLib()"><option value="writing">写作</option><option value="translation">翻译</option></select></div>
+        <div style="flex:0 0 auto"><button class="btn primary" onclick="drawOne()">🎲 抽一套</button></div>
+      </div>
+      <div class="muted" style="margin-top:8px" id="libHint">—</div>
+    </div>
+
+    <!-- AI 出题 -->
+    <div id="paneAi" style="display:none">
+      <div class="hintbox">AI 会按你选的难度档与题型即席命题，并同时给出参考范文。生成一套约 15–30 秒，占用当日 AI 额度；结果只作练习素材，不会写入题库。</div>
+      <div class="row">
+        <div><label class="muted">难度档</label><select id="aiLevel"></select></div>
+        <div><label class="muted">题型</label><select id="aiType"><option value="writing">写作</option><option value="translation">翻译</option></select></div>
+        <div><label class="muted">想练的主题（可空）</label><input id="aiTopic" placeholder="如 校园生活 / 志愿者 / 数字经济"></div>
+        <div style="flex:0 0 auto"><button class="btn ai" id="aiTaskBtn" onclick="aiMakeTask()">🤖 生成一套</button></div>
+      </div>
+    </div>
+
+    <!-- 自拟 -->
+    <div id="paneSelf" style="display:none">
+      <div class="hintbox">自拟题目适合老师随堂出题、或你想练某个话题。范文可留空，AI 会按你的题干给改写示例。</div>
+      <div class="row">
+        <div><label class="muted">题型</label><select id="selfType"><option value="writing">写作</option><option value="translation">翻译</option></select></div>
+        <div><label class="muted">难度参考</label><select id="selfLevel"></select></div>
+        <div style="flex:0 0 auto"><button class="btn primary" onclick="selfMakeTask()">✍️ 用这道题</button></div>
+      </div>
+      <label class="muted" style="display:block;margin-top:10px">题目 / 主题</label>
+      <input id="selfTitle" placeholder="如：Online Learning / 我的家乡（中文原文）">
+      <label class="muted" style="display:block;margin-top:10px">题干 / 中文原文</label>
+      <textarea id="selfStem" rows="3" placeholder="写作：写清题目与要求；翻译：贴中文原文段落"></textarea>
+      <label class="muted" style="display:block;margin-top:10px">参考范文（可空）</label>
+      <textarea id="selfModel" rows="4" placeholder="有范文就贴进来，提交后可对照；没有就留空"></textarea>
+    </div>
+  </div>
+
+  <!-- 题目 -->
+  <div class="card" id="taskCard" style="display:none">
+    <h2 class="sec">② 题目 <span class="muted" id="taskNo"></span></h2>
+    <div class="task-meta" id="taskMeta"></div>
+    <div class="dir" id="taskDir"></div>
+    <div class="stem" id="taskStem">—</div>
+    <ul class="reqs" id="taskReqs"></ul>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="hideTask()">换个题</button></div>
+  </div>
+
+  <!-- 作答 -->
+  <div class="card" id="answerCard" style="display:none">
+    <h2 class="sec">③ 我的作答 <span class="muted" id="draftHint"></span></h2>
+    <textarea id="draft" rows="10" placeholder="在这里写作 / 翻译（自动存本地草稿）"></textarea>
+    <div class="countbar">
+      <span>词数 <b id="wordCount">0</b> / 目标 <span id="wordTarget">—</span></span>
+      <span>字符 <b id="charCount">0</b></span>
+      <span>计时 <span class="timer" id="timer">--:--</span></span>
+      <button class="btn ghost" onclick="toggleTimer()" id="timerBtn">▶ 开始计时</button>
+      <button class="btn ghost" onclick="resetTimer()">↺ 重置</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost" onclick="selfCheck()">✅ 规则自检</button>
+      <button class="btn ai" id="aiBtn" onclick="aiReview()">🤖 AI 辅助评阅</button>
+      <label id="smartWrap" style="display:none;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer"><input type="checkbox" id="smartTier" style="width:auto;margin:0"> 深度评阅（教师档，更细但更慢）</label>
+      <button class="btn primary" onclick="submitWork()">📤 提交并保存</button>
+      <button class="btn" onclick="showRef()">📖 看参考范文</button>
+    </div>
+    <div class="muted" style="margin-top:8px" id="aiHint"></div>
+  </div>
+
+  <div class="card" id="checkCard" style="display:none">
+    <h2 class="sec">规则自检</h2>
+    <div class="statbox" id="statsBox"></div>
+    <div id="checkList"></div>
+  </div>
+
+  <div class="card" id="aiCard">
+    <h2 class="sec">AI 辅助评阅</h2>
+    <div class="ai-head"><div class="ai-total" id="aiTotal">—</div><span class="muted" id="aiMeta"></span></div>
+    <div class="ai-dim" id="aiDim"></div>
+    <div id="aiList"></div>
+    <div class="ai-poly" id="aiPoly" style="display:none"></div>
+  </div>
+
+  <div class="card" id="refCard">
+    <h2 class="sec">参考范文 <span class="muted" id="refHint"></span></h2>
+    <div class="lock-tip" id="lockTip">🔒 建议先提交自己的作答再看范文，否则容易照着写、失去练习价值。</div>
+    <div class="ref" id="refBody">—</div>
+    <h2 class="sec" style="margin-top:16px">表达与要点</h2>
+    <ul class="notes" id="refNotes"></ul>
+  </div>
+
+  <div class="card" id="rubCard">
+    <h2 class="sec">评分细则 <span class="muted" id="rubTotal"></span></h2>
+    <table><thead><tr><th>维度</th><th>满分</th><th>说明</th></tr></thead><tbody id="rubBody"></tbody></table>
+    <div class="muted" style="margin-top:8px">提交后按「得分 ÷ 满分 × 100」折合百分制，与平台其他成绩口径一致。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">我的练习记录 <span class="muted" id="recHint"></span></h2>
+    <div id="recordBox" class="muted">暂无记录。</div>
+  </div>
+</div>
+
+<div class="foot">CreativeLearner 外语研学空间 · 写作 / 翻译工作台（题库 + AI 出题 + 自拟）</div>
+<div class="toast" id="toast"></div>
+
+<script src="/assets/cl-auth.js"></script>
+<script>
+const DIR="AWTS-QB", TOOL="awts", LS_REC="awts_records_v1", DRAFT_PREFIX="awts_draft_";
+let levels={}, typeNames={writing:"写作",translation:"翻译"};
+let items=[], mode="random", task=null, profile=null, records=[], cloudRows=[];
+let timerLeft=0, timerId=null, timerRunning=false;
+
+const RUBRIC_W=[{dim:"content",name:"内容切题",max:5,desc:"切题、要点完整、有细节支撑"},{dim:"structure",name:"结构连贯",max:4,desc:"分段合理、逻辑清楚、衔接自然"},{dim:"language",name:"语言表达",max:4,desc:"句式多样、用词准确"},{dim:"accuracy",name:"准确得体",max:2,desc:"语域与格式正确"}];
+const RUBRIC_T=[{dim:"accuracy",name:"信息完整",max:6,desc:"要点不漏译、不错译"},{dim:"language",name:"语言质量",max:6,desc:"语法正确、用词地道"},{dim:"structure",name:"衔接流畅",max:3,desc:"句间衔接自然、无逐句硬译"}];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove("on"),2400)}
+
+/* ---------- 账号态 ---------- */
+(async function(){
+  if(!window.CLAuth) return;
+  try{ profile=await CLAuth.getProfile(true); }catch(e){}
+  if(profile){
+    const roleName=profile.role==="owner"?"管理员":(profile.role==="teacher"?"教师账户":"学生");
+    const myName=(window.CLAuth.displayName)?CLAuth.displayName(profile):(profile.real_name||profile.nickname||profile.account||"我");
+    if(profile.role==="teacher"||profile.role==="owner"){ const sw=$("smartWrap"); if(sw) sw.style.display="inline-flex"; }
+    $("whoBox").innerHTML='<span class="pill">已登录：'+esc(myName)+'（'+roleName+'）</span><span class="muted" style="color:#fff;opacity:.86">作答可云端保存，教师在本班学习明细可见。</span>';
+    loadCloudRecords();
+  }else{
+    $("whoBox").innerHTML='<span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.9"><a href="/app/00-账号登录/">登录</a> 后可云端保存、教师可见。</span>';
+  }
+  loadRecords();
+})();
+
+/* ---------- 题库 ---------- */
+async function loadIndex(){
+  const r=await fetch("/app/"+DIR+"/data/index.json",{cache:"no-cache"});
+  if(!r.ok) throw new Error("题库索引读取失败 HTTP "+r.status);
+  const j=await r.json();
+  levels=j.levels||{}; typeNames=j.types||typeNames; items=j.items||[];
+  const exist=new Set(items.map(x=>x.level));
+  const opts=Object.entries(levels).filter(([k])=>exist.has(k)).map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join("")||'<option value="">暂无数据</option>';
+  $("levelSel").innerHTML=opts; $("aiLevel").innerHTML=opts; $("selfLevel").innerHTML=opts;
+  const first=items[0];
+  if(first){ $("levelSel").value=first.level; $("aiLevel").value=first.level; $("selfLevel").value=first.level; }
+  $("bankHint").textContent="共 "+items.length+" 套在库";
+  refreshLib();
+}
+function doneSet(){ try{ return new Set(JSON.parse(localStorage.getItem("awts_done_")||"[]")) }catch(e){ return new Set() } }
+function curList(){
+  const lv=$("levelSel").value, ty=$("typeSel").value;
+  return items.filter(x=>x.level===lv&&x.type===ty);
+}
+function refreshLib(){
+  const list=curList(), done=doneSet();
+  const left=list.filter(x=>!done.has(x.file)).length;
+  $("libHint").textContent=list.length?("该档该型共 "+list.length+" 套，未练 "+left+" 套（系统随机抽取，不指定套号）"):"该档该型暂无题目，可换档或改用 AI 出题 / 自拟题目";
+}
+
+/* ---------- 模式切换 ---------- */
+function setMode(m){
+  mode=m;
+  $("mRand").classList.toggle("on",m==="random");
+  $("mAi").classList.toggle("on",m==="ai");
+  $("mSelf").classList.toggle("on",m==="custom");
+  $("paneRand").style.display=m==="random"?"":"none";
+  $("paneAi").style.display=m==="ai"?"":"none";
+  $("paneSelf").style.display=m==="custom"?"":"none";
+}
+
+/* ---------- 抽题 / 出题 / 自拟 ---------- */
+async function drawOne(){
+  const list=curList();
+  if(!list.length){ toast("该档该型暂无题目"); return; }
+  const done=doneSet();
+  const pool=list.filter(x=>!done.has(x.file));
+  const arr=pool.length?pool:list;
+  const pick=arr[Math.floor(Math.random()*arr.length)];
+  try{
+    const r=await fetch("/app/"+DIR+"/data/"+pick.file,{cache:"no-cache"});
+    const d=await r.json();
+    useTask({
+      source:"bank", file:pick.file, level:d.meta.level, type:d.meta.type,
+      title:d.meta.title, taskKind:d.meta.task_kind,
+      direction:d.task.direction, stem:d.task.stem, requirements:d.task.requirements||[],
+      model:d.reference.model, notes:d.reference.notes||[], rubric:d.rubric||[],
+      wordsMin:d.meta.words_min, wordsMax:d.meta.words_max, timeMin:d.meta.time_min, total:d.meta.total
+    });
+    toast("已抽到一套（"+ (levels[d.meta.level]||d.meta.level) + (typeNames[d.meta.type]||"") + "）");
+  }catch(e){ toast("抽题失败："+e.message); }
+}
+function hideTask(){
+  $("taskCard").style.display="none"; $("answerCard").style.display="none";
+  $("refCard").style.display="none"; $("rubCard").style.display="none";
+  $("aiCard").style.display="none"; $("checkCard").style.display="none";
+  task=null;
+}
+function useTask(t){
+  task=t;
+  $("taskNo").textContent=t.title||"";
+  $("taskMeta").innerHTML=[
+    t.level?'<span class="chip">'+(levels[t.level]||t.level)+'</span>':'',
+    '<span class="chip">'+(typeNames[t.type]||t.type)+'</span>',
+    t.taskKind?'<span class="chip">'+esc(t.taskKind)+'</span>':'',
+    t.wordsMin?'<span class="chip">建议 '+t.wordsMin+'–'+t.wordsMax+' 词</span>':'',
+    t.timeMin?'<span class="chip warn">限时 '+t.timeMin+' 分钟</span>':'',
+    '<span class="chip">满分 '+(t.total||15)+'</span>',
+    t.source==="ai"?'<span class="chip warn">AI 即席命题</span>':'',
+    t.source==="custom"?'<span class="chip warn">自拟题目</span>':''
+  ].filter(Boolean).join("");
+  $("taskDir").textContent=t.direction||"";
+  $("taskDir").style.display=t.direction?"":"none";
+  $("taskStem").textContent=t.stem||"";
+  $("taskReqs").innerHTML=(t.requirements||[]).map(x=>'<li>'+esc(x)+'</li>').join("");
+  $("wordTarget").textContent=t.wordsMin?(t.wordsMin+"–"+t.wordsMax):"—";
+  $("taskCard").style.display=""; $("answerCard").style.display="";
+  const rub=(t.rubric&&t.rubric.length)?t.rubric:(t.type==="translation"?RUBRIC_T:RUBRIC_W);
+  t.rubric=rub;
+  $("rubBody").innerHTML=rub.map(d=>'<tr><td><b>'+esc(d.name||d.dim)+'</b></td><td>'+d.max+'</td><td class="muted">'+esc(d.desc||"")+'</td></tr>').join("");
+  $("rubTotal").textContent="满分 "+(rub.reduce((a,b)=>a+(b.max||0),0)||15);
+  $("rubCard").style.display="";
+  const key=t.file||("custom-"+Date.now());
+  t.draftKey=key;
+  let dv=""; try{ dv=localStorage.getItem(DRAFT_PREFIX+key)||""; }catch(e){}
+  $("draft").value=dv; updateCount();
+  $("refBody").textContent=t.model||"（本题没有预设范文，可由 AI 评阅给出改写示例）";
+  $("refNotes").innerHTML=(t.notes||[]).map(x=>'<li>'+esc(x)+'</li>').join("")||'<li class="muted">—</li>';
+  lockRef(!doneSet().has(t.file||""));
+  $("refHint").textContent=doneSet().has(t.file||"")?"（已提交，可对照）":"（提交后解锁）";
+  $("aiCard").style.display="none"; $("checkCard").style.display="none"; $("aiHint").textContent=""; window.__lastAI=null;
+  resetTimer(true);
+  $("taskCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function lockRef(lock){
+  $("refBody").classList.toggle("locked",!!lock);
+  $("lockTip").style.display=lock?"":"none";
+  $("refCard").style.display="";
+}
+function showRef(){
+  if(!task) return;
+  if(!doneSet().has(task.file||"")){
+    if(!confirm("还没有提交本次作答。先看范文吗？（建议先提交）")) return;
+  }
+  lockRef(false);
+  $("refCard").scrollIntoView({behavior:"smooth",block:"top"});
+}
+
+/* ---------- AI 出题 ---------- */
+async function _aiPost(payload){
+  let lastErr=null;
+  for(let attempt=0;attempt<3;attempt++){
+    let resp;
+    try{ resp=await fetch("/api/ai-proxy",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); }
+    catch(e){ lastErr=new Error("网络异常，请稍后重试"); if(attempt<2){ await new Promise(r=>setTimeout(r,attempt===0?2000:5000)); continue; } throw lastErr; }
+    if(!resp.ok){
+      const tx=await resp.text().catch(()=>"");
+      let msg="AI 接口返回 HTTP "+resp.status, code="";
+      try{ const j=JSON.parse(tx); if(j&&j.error) msg=j.error; code=(j&&j.code)||""; if(code==="AI_UNAVAILABLE") msg="AI 服务暂不可用"; }catch(e){}
+      if(resp.status===429 && code==="AI_QUOTA"){ const e=new Error("今日 AI 额度已用完，明天再试"); e.quota=true; throw e; }
+      const busy=/RPM|rate.?limit|too many|429|超时|timeout/i.test(msg);
+      if(busy){ const e=new Error("AI 服务繁忙（限流），请稍后再试"); e.busy=true; throw e; }
+      if(resp.status>=500&&attempt<2){ lastErr=new Error(msg); await new Promise(r=>setTimeout(r,5000)); continue; }
+      throw new Error(msg);
+    }
+    const reader=resp.body.getReader(); const dec=new TextDecoder(); let buf="",content="";
+    while(true){ const {done,value}=await reader.read(); if(done) break; buf+=dec.decode(value,{stream:true}); let idx;
+      while((idx=buf.indexOf("\n"))>=0){ const line=buf.slice(0,idx).trim(); buf=buf.slice(idx+1); if(!line) continue;
+        const s=line.startsWith("data:")?line.slice(5).trim():line; if(s==="[DONE]") continue;
+        try{ const j=JSON.parse(s); const d=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content; if(d) content+=d; }catch(e){} } }
+    if(!content){ try{ const j=JSON.parse(buf||"{}"); content=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""; }catch(e){} }
+    return {content, tier:resp.headers.get("X-AI-Tier")||""};
+  }
+  throw lastErr||new Error("AI 请求失败");
+}
+function extractJson(t){
+  if(!t) throw new Error("AI 未返回内容");
+  let s=t.trim().replace(/```json\s*/gi,"").replace(/```/g,"").trim();
+  const i=s.indexOf("{"), j=s.lastIndexOf("}");
+  if(i>=0&&j>i){ try{ return JSON.parse(s.slice(i,j+1)); }catch(e){} }
+  throw new Error("AI 返回格式异常，请重试");
+}
+async function aiMakeTask(){
+  if(!profile){ if(confirm("AI 出题需登录（题目会与练习记录关联）。去登录？")) location.href="/app/00-账号登录/"; return; }
+  const lv=$("aiLevel").value, ty=$("aiType").value, topic=$("aiTopic").value.trim();
+  const btn=$("aiTaskBtn"); btn.disabled=true; btn.textContent="🤖 出题中…";
+  try{
+    const sys="你是中国高校英语命题组专家，熟悉中高考、四六级、考研、专四专八、雅思托福与 HSK 各档的写作/翻译命题规范。只输出严格JSON，不要解释。";
+    const task=[
+      "任务：命制 1 道"+ (levels[lv]||lv) + (ty==="writing"?"英语写作题":"翻译题（中译英）") +"，并给出参考范文。",
+      topic?("主题方向："+topic):"",
+      ty==="writing"
+        ?"写作要求：题干用英文写（write an essay/letter/notice 等），字数按档位（高考 100–120、四级 120–180、六级 150–200、考研 160–200、专四 200、专八 300、雅思 250、托福 300）；难度与词汇明显匹配该档。"
+        :"翻译要求：给出 80–130 字的中文段落（主题贴近中国文化、社会、科技、教育、环保、生活），并提供地道英文译文。",
+      "输出JSON：{\"title\":\"中文标题（含档位与主题）\",\"direction\":\"英语命题指令（Directions…）\",\"stem\":\"题干或中文原文\",\"requirements\":[\"要求1\",\"要求2\"],\"model\":\"参考范文/参考译文\",\"notes\":[\"亮点表达1\",\"亮点表达2\",\"亮点表达3\"],\"words_min\":数字,\"words_max\":数字,\"time_min\":数字}",
+      "范文必须原创、字数达标、不出现提示性括号或省略号。"
+    ].filter(Boolean).join("\n");
+    const r=await _aiPost({tier:"fast",maxTokens:1800,messages:[{role:"system",content:sys},{role:"user",content:task}]});
+    const d=extractJson(r.content);
+    useTask({source:"ai",level:lv,type:ty,title:d.title||(levels[lv]+typeNames[ty]),
+      taskKind:ty==="writing"?"ai_essay":"ce_to_en",direction:d.direction||"",stem:d.stem||"",requirements:d.requirements||[],
+      model:d.model||"",notes:d.notes||[],rubric:(ty==="translation"?RUBRIC_T:RUBRIC_W),
+      wordsMin:d.words_min||null,wordsMax:d.words_max||null,timeMin:d.time_min||null,
+      total:(ty==="translation"?15:15)});
+    toast("AI 已出题，可开始作答");
+  }catch(e){ toast("AI 出题失败："+(e.quota?e.message:e.message)); }
+  btn.disabled=false; btn.textContent="🤖 生成一套";
+}
+function selfMakeTask(){
+  const ty=$("selfType").value, lv=$("selfLevel").value;
+  const title=$("selfTitle").value.trim()||"自拟题目";
+  const stem=$("selfStem").value.trim();
+  if(!stem){ toast("请先填写题干或中文原文"); return; }
+  useTask({source:"custom",level:lv,type:ty,title:title,
+    taskKind:ty==="writing"?"essay":"ce_to_en",direction:"",stem:stem,requirements:[],
+    model:$("selfModel").value.trim(),notes:[],rubric:(ty==="translation"?RUBRIC_T:RUBRIC_W),
+    wordsMin:ty==="writing"?120:null,wordsMax:ty==="writing"?180:null,timeMin:30,total:15});
+  toast("已用自拟题目");
+}
+
+/* ---------- 作答 ---------- */
+function wordCount(text){
+  const en=(text.match(/[A-Za-z][A-Za-z'’\-]*/g)||[]).length;
+  const zh=(text.match(/[\u4e00-\u9fa5]/g)||[]).length;
+  return {en,zh};
+}
+function updateCount(){
+  const v=$("draft").value, c=wordCount(v);
+  $("wordCount").textContent=(task&&task.type==="translation")?(c.en+" 词 / "+c.zh+" 汉字"):c.en;
+  $("charCount").textContent=v.length;
+}
+let saveTimer=null;
+$("draft").addEventListener("input",()=>{ updateCount(); clearTimeout(saveTimer); saveTimer=setTimeout(saveDraft,700); });
+function saveDraft(){
+  if(!task||!task.draftKey) return;
+  try{ localStorage.setItem(DRAFT_PREFIX+task.draftKey,$("draft").value); }catch(e){}
+  if($("draft").value.trim()) $("draftHint").textContent="草稿已自动保存";
+}
+function toggleTimer(){
+  if(!task) return;
+  if(timerRunning){ clearInterval(timerId); timerRunning=false; $("timerBtn").textContent="▶ 继续"; return; }
+  const m=task.timeMin||30;
+  if(timerLeft<=0) timerLeft=m*60;
+  timerRunning=true; $("timerBtn").textContent="⏸ 暂停";
+  timerId=setInterval(()=>{ timerLeft--; paintTimer();
+    if(timerLeft<=0){ clearInterval(timerId); timerRunning=false; $("timerBtn").textContent="▶ 重新计时"; toast("时间到，可继续完成或提交"); } },1000);
+  paintTimer();
+}
+function paintTimer(){
+  const t=Math.max(0,timerLeft), mm=String(Math.floor(t/60)).padStart(2,"0"), ss=String(t%60).padStart(2,"0");
+  const el=$("timer"); el.textContent=mm+":"+ss; el.classList.toggle("low",t<=120&&t>0);
+}
+function resetTimer(quiet){
+  clearInterval(timerId); timerRunning=false;
+  timerLeft=(task&&task.timeMin||30)*60; paintTimer();
+  const b=$("timerBtn"); if(b) b.textContent="▶ 开始计时";
+  if(!quiet) toast("计时已重置");
+}
+
+/* ---------- 规则自检 ---------- */
+const CONNECTORS=["however","therefore","moreover","furthermore","in addition","for example","on the other hand","in conclusion","as a result","meanwhile","besides","thus"];
+function selfCheck(){
+  const text=$("draft").value.trim();
+  if(!text){ toast("请先写下你的作答"); return; }
+  const c=wordCount(text);
+  const sents=text.split(/[.!?。！？]/).map(s=>s.trim()).filter(Boolean);
+  const lens=sents.map(s=>s.split(/\s+/).filter(Boolean).length);
+  const avg=lens.length?(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1):0;
+  const low=text.toLowerCase(), usedC=CONNECTORS.filter(x=>low.includes(x));
+  $("statsBox").innerHTML=[["词数",c.en],["句子数",sents.length],["句均词数",avg],["衔接词",usedC.length]]
+    .map(x=>'<div class="stat"><div class="num">'+x[1]+'</div><div class="label">'+x[0]+'</div></div>').join("");
+  const checks=[];
+  if(task&&task.type==="translation"){
+    checks.push([c.zh>=40?"ok":"warn","译文汉字 "+c.zh]);
+    checks.push([!/[，。；：]/.test(text)?"ok":"warn",/[，。；：]/.test(text)?"出现中文标点，请改为英文标点":"标点全为英文"]);
+  }else{
+    const mn=task&&task.wordsMin||120, mx=task&&task.wordsMax||180;
+    checks.push([c.en>=mn&&c.en<=mx?"ok":"warn","词数 "+c.en+"（目标 "+mn+"–"+mx+"）"]);
+    checks.push([/^[A-Z]/.test(text)?"ok":"warn","首字母"+(/^[A-Z]/.test(text)?"已大写":"建议大写")]);
+    checks.push([/[.!?]$/.test(text)?"ok":"warn","结尾标点"+(/[.!?]$/.test(text)?"完整":"缺失")]);
+  }
+  checks.push([usedC.length?"ok":"warn",usedC.length?("已用衔接词："+usedC.slice(0,5).join("、")):"建议加入 however / therefore / for example 等衔接词"]);
+  $("checkList").innerHTML=checks.map(x=>'<div class="check-item"><span class="'+(x[0]==="ok"?"ok":"warn")+'">'+(x[0]==="ok"?"✔":"⚠")+'</span> '+esc(x[1])+'</div>').join("");
+  $("checkCard").style.display=""; $("checkCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- AI 评阅 ---------- */
+async function aiReview(){
+  const text=$("draft").value.trim();
+  if(!text){ toast("请先写下你的作答"); return; }
+  if(!task){ toast("请先抽题或出题"); return; }
+  if(!profile){ if(confirm("AI 评阅需登录（结果与你账号关联）。去登录？")) location.href="/app/00-账号登录/"; return; }
+  const btn=$("aiBtn"); btn.disabled=true;
+  let round=0, ok=false;
+  while(round<2&&!ok){
+    try{ await runReview(); ok=true; }
+    catch(e){
+      if(e.quota){ $("aiHint").textContent="AI 评阅未完成："+e.message; break; }
+      if(e.busy&&round===0){ round=1;
+        for(let s=31;s>0;s--){ btn.textContent="⏳ "+s+" 秒后自动重试"; await new Promise(r=>setTimeout(r,1000)); if(!document.body.contains(btn)) return; }
+        continue; }
+      $("aiHint").textContent="AI 评阅失败："+e.message; break;
+    }
+  }
+  btn.disabled=false; btn.textContent="🤖 AI 辅助评阅";
+}
+async function runReview(){
+  const text=$("draft").value.trim();
+  const btn=$("aiBtn"); btn.textContent="🤖 评阅中…"; $("aiHint").textContent="正在按评分细则给分，约 10–25 秒…";
+  const body=text.length>2000?text.slice(0,2000)+"…（后文略）":text;
+  const rub=task.rubric||[];
+  const rubTxt=rub.map(d=>(d.dim+"/"+d.name+"（满分"+d.max+"）："+(d.desc||""))).join("\n");
+  const sys="你是高校英语写作与翻译评分专家，严格按给定评分细则逐维给分。只输出严格JSON。";
+  const lines=[
+    "任务：批阅以下"+(task.type==="translation"?"翻译":"写作")+"作答。",
+    "题目："+(task.title||""),
+    (task.direction?("命题指令："+task.direction):""),
+    "题干/原文："+(task.stem||""),
+    "评分细则（不得超过满分）：",""+rubTxt,
+    (task.model?("参考范文：\n\"\"\"\n"+task.model+"\n\"\"\""):""),
+    "学生作答：","\"\"\"",body,"\"\"\"",
+    '输出JSON：{"dims":{'+rub.map(d=>'"'+d.dim+'"').join(",")+'},"level":"优秀|良好|合格|待提高","summary":"80字内点评",',
+    '"issues":[{"tag":"语法|用词|结构|逻辑|标点|中式表达|漏译","severity":"high|mid|low","quote":"原文片段","fix":"怎么改","why":"原因"}],',
+    '"highlights":["做得好的一点"],"rewrite":"问题最集中的1-2句改写示例","next":["下一步练什么"]}',
+    "dims 各维为数字且不超满分；issues 3–6 条按严重度排序；分数要有区分度。"
+  ].filter(Boolean).join("\n");
+  const smartOn=!!($("smartTier")&&$("smartTier").checked);
+  const r=await _aiPost({tier:smartOn?"smart":"fast",maxTokens:smartOn?1700:1200,messages:[{role:"system",content:sys},{role:"user",content:lines}]});
+  renderAI(extractJson(r.content),r);
+  $("aiHint").textContent="评阅完成"+(r.tier?("（"+r.tier+"）"):"")+"；结果仅供参考，教师批改为准。";
+}
+function renderAI(d,r){
+  const rub=task.rubric||[], dims=d.dims||{};
+  let got=0, full=0;
+  const cells=rub.map(x=>{ const v=Number(dims[x.dim]); const val=isFinite(v)?Math.min(v,x.max):null; if(val!=null) got+=val; full+=x.max;
+    return '<div class="d"><b>'+esc(x.name||x.dim)+'（满分'+x.max+'）</b><span>'+(val==null?"—":val)+'</span></div>'; }).join("");
+  const pct=full?Math.round(got/full*1000)/10:null;
+  $("aiTotal").textContent="折合 "+(pct==null?"—":pct)+" / 100　"+(d.level||"");
+  $("aiMeta").textContent="原始得分 "+got+" / "+full+" · AI 仅供参考";
+  $("aiDim").innerHTML=cells;
+  const sevName={high:"重点",mid:"建议",low:"细节"};
+  const issues=(d.issues||[]).map(it=>{
+    const sev=it.severity==="high"?"high":(it.severity==="mid"?"mid":"");
+    return '<div class="ai-item"><span class="ai-tag '+sev+'">'+(sevName[it.severity]||"建议")+'</span><b>'+esc(it.tag||"问题")+'</b>：'+
+      (it.quote?'「<i>'+esc(it.quote)+'</i>」':'')+' → '+esc(it.fix||'')+
+      (it.why?'<div class="muted" style="margin-top:4px">原因：'+esc(it.why)+'</div>':'')+'</div>';
+  }).join("");
+  const hi=(d.highlights||[]).map(h=>'<div class="ai-item"><span class="ai-tag">亮点</span>'+esc(h)+'</div>').join("");
+  const nx=(d.next||[]).map(h=>'<div class="ai-item"><span class="ai-tag">下一步</span>'+esc(h)+'</div>').join("");
+  $("aiList").innerHTML=(d.summary?'<div class="ai-item"><b>总评：</b>'+esc(d.summary)+'</div>':'')+issues+hi+nx;
+  if(d.rewrite){ $("aiPoly").style.display=""; $("aiPoly").innerHTML="<b>改写示例</b><br>"+esc(d.rewrite); }
+  $("aiCard").style.display="block"; $("aiCard").scrollIntoView({behavior:"smooth",block:"start"});
+  window.__lastAI={score:pct,level:d.level||"",summary:d.summary||"",got,full};
+}
+
+/* ---------- 提交 ---------- */
+async function submitWork(){
+  const text=$("draft").value.trim();
+  if(!text){ toast("作答为空，无法提交"); return; }
+  if(!task){ toast("请先抽题或出题"); return; }
+  const c=wordCount(text), ai=window.__lastAI||null;
+  if(!ai) $("aiHint").textContent="提示：可先点「AI 辅助评阅」看建议分再提交；直接提交也可，提交后解锁范文。";
+  const item={title:task.title||"未命名",file:task.file||"",source:task.source,level:task.level,type:task.type,
+    words:c.en,zh:c.zh,score:ai?ai.score:null,levelName:ai?ai.level:"",summary:ai?ai.summary:"",at:new Date().toLocaleString()};
+  records.unshift(item); records=records.slice(0,300);
+  try{ localStorage.setItem(LS_REC,JSON.stringify(records)); }catch(e){}
+  if(task.file){ const s=doneSet(); s.add(task.file); try{ localStorage.setItem("awts_done_",JSON.stringify([...s])) }catch(e){} }
+  renderRecords(); refreshLib();
+  lockRef(false); $("refHint").textContent="（已提交，可对照）";
+  if(profile&&window.CLAuth){
+    try{
+      const res=await CLAuth.uploadRecord(TOOL,{
+        bank:"AWTS",source:task.source,file:task.file||"",mode:mode,
+        title:item.title,level:item.level,type:item.type,task_kind:task.taskKind||"",
+        words:c.en,zh:c.zh,time_min:task.timeMin||null,
+        draft:text.slice(0,6000),aiLevel:item.levelName,summary:item.summary
+      }, item.score, null);
+      if(res&&res.ok){ toast("已提交并同步到账号，范文已解锁"); loadCloudRecords(); }
+      else toast("已提交到本机；云端同步未成功："+((res&&(res.error||res.reason))||"未知"));
+    }catch(e){ toast("已提交到本机；云端同步异常："+e.message); }
+  }else{
+    toast("已提交到本机浏览器。登录后可跨设备同步、教师可见。");
+  }
+  $("refCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- 记录 ---------- */
+function loadRecords(){ try{ records=JSON.parse(localStorage.getItem(LS_REC))||[]; }catch(e){ records=[]; } renderRecords(); }
+async function loadCloudRecords(){
+  if(!profile||!window.CLAuth) return;
+  try{
+    const rows=await CLAuth.fetchRecords(TOOL);
+    cloudRows=(rows||[]).slice(0,80).map(r=>{ const p=r.payload||{};
+      return {title:p.title||"未命名",type:p.type||"",level:p.level||"",words:p.words||0,score:r.score,at:new Date(r.created_at).toLocaleString()}; });
+    renderRecords();
+  }catch(e){}
+}
+function renderRecords(){
+  const box=$("recordBox");
+  const seen=new Set(cloudRows.map(x=>x.title+"|"+x.at));
+  const local=records.filter(r=>!seen.has(r.title+"|"+r.at));
+  const all=cloudRows.concat(local);
+  if(!all.length){ box.innerHTML="暂无记录。"; $("recHint").textContent=""; return; }
+  $("recHint").textContent="共 "+all.length+" 条（云端 "+cloudRows.length+" 条）";
+  const row=(r,cloud)=>'<tr><td>'+esc(r.title)+'</td><td>'+esc(levels[r.level]||r.level||"")+'</td><td>'+esc(typeNames[r.type]||r.type||"")+
+    '</td><td>'+r.words+'</td><td>'+(r.score==null?"—":r.score)+'</td><td>'+esc(r.at||"")+'</td><td><span class="chip">'+(cloud?"云端":"本机")+'</span></td></tr>';
+  box.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>题目</th><th>档</th><th>型</th><th>词数</th><th>折合分</th><th>时间</th><th>来源</th></tr></thead><tbody>'+
+    cloudRows.map(r=>row(r,true)).join("")+local.map(r=>row(r,false)).join("")+"</tbody></table></div>";
+}
+
+window.addEventListener("beforeunload",saveDraft);
+loadIndex().catch(e=>{ $("bankHint").textContent="题库加载失败："+e.message+ "（仍可用 AI 出题 / 自拟题目）"; });
+loadRecords();
+</script>
+</body>
+</html>
