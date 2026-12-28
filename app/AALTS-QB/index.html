@@ -141,6 +141,15 @@
   .voice-opt.sel{border-color:var(--brand);background:#e3f1f3}
   .voice-opt .meta{margin-left:auto;color:var(--sub);font-size:12px;flex:none}
   .voice-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+
+  /* 手机端：题库说明默认折叠，先让学生看到「① 选择难度与题型」 */
+  @media(max-width:720px){
+    .edge-note.clu-foldable{max-height:5.6em;overflow:hidden;position:relative;cursor:pointer}
+    .edge-note.clu-foldable::after{content:"点此展开全部说明 ▾";position:absolute;left:0;right:0;bottom:0;text-align:right;padding:2px 10px;
+      background:linear-gradient(90deg,rgba(9,58,74,0) 0%,rgba(9,58,74,.95) 42%);font-size:11px;color:#bfe7ee}
+    .edge-note.clu-foldable.clu-open{max-height:none}
+    .edge-note.clu-foldable.clu-open::after{content:"收起 ▲"}
+  }
 </style>
 </head>
 <body>
@@ -153,7 +162,7 @@
     <a class="home-link" href="bank.html">📊 听力题库一览</a>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为 <b>CreativeLearner 自建题库</b>：听力材料、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。<br><span class="qb-stat" id="qbStat">题库统计加载中…</span></div>
+  <div class="edge-note clu-foldable" id="edgeNote">💡 本题库为 <b>CreativeLearner 自建题库</b>：听力材料、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再勾选题型、设定每类抽取套数（题型与难度全部常驻，题库暂未覆盖的也可勾选，题库扩充后即自动出题），点「生成试题（题库抽题）」从题库抽题组卷；客观题自动判分，主观题由 AI 批阅。提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。<br><span class="qb-stat" id="qbStat">题库统计加载中…</span></div>
   <div class="edge-warn hidden" id="edgeWarn">⚠ <span><b>听力无法播放</b>：本页听力朗读使用 Microsoft Edge 的在线语音（Edge 浏览器内置），当前浏览器不支持。
     请改用 <b>Microsoft Edge</b> 打开本页再练习；Chrome / 火狐 / Safari 只能做题、听不到音频。</span></div>
 </div></header>
@@ -238,7 +247,10 @@
 
 <div class="foot"><a href="../../index.html">CreativeLearner 外语研学空间</a> · 题库精练听力版（AALTS-QB）· v1.4</div>
 
-<script src="../../assets/cl-listen.js"></script>
+<script src="../../assets/cl-listen.js">
+document.addEventListener("DOMContentLoaded",function(){var n=document.getElementById("edgeNote");
+  if(n&&window.matchMedia("(max-width:720px)").matches){ n.addEventListener("click",function(){ n.classList.toggle("clu-open"); }); }});
+</script>
 <script src="/assets/tts-studio.js"></script>
 <script>
 /* ================= 基础工具 ================= */

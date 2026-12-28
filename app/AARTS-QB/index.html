@@ -141,6 +141,15 @@
   .voice-opt.sel{border-color:var(--brand);background:#e3f1f3}
   .voice-opt .meta{margin-left:auto;color:var(--sub);font-size:12px;flex:none}
   .voice-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+
+  /* 手机端：题库说明默认折叠，先让学生看到「① 选择难度与题型」 */
+  @media(max-width:720px){
+    .edge-note.clu-foldable{max-height:5.6em;overflow:hidden;position:relative;cursor:pointer}
+    .edge-note.clu-foldable::after{content:"点此展开全部说明 ▾";position:absolute;left:0;right:0;bottom:0;text-align:right;padding:2px 10px;
+      background:linear-gradient(90deg,rgba(9,58,74,0) 0%,rgba(9,58,74,.95) 42%);font-size:11px;color:#bfe7ee}
+    .edge-note.clu-foldable.clu-open{max-height:none}
+    .edge-note.clu-foldable.clu-open::after{content:"收起 ▲"}
+  }
 </style>
 </head>
 <body>
@@ -153,7 +162,7 @@
     <a class="home-link" href="./bank.html" title="题库覆盖面与缺口一览">📊 题库一览</a>
     <a class="home-link" href="../QB/index.html">← 返回题库目录</a>
   </div>
-  <div class="edge-note">💡 本题库为 <b>CreativeLearner 自建题库</b>：文章、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再按 AARTS 同样的方式勾选题型、设定<b>篇数与题/篇</b>，点「生成试题（题库抽题）」从题库随机抽题组卷；题库暂未接入题型的也可勾选，题库扩充后即自动出题。答题、判分、复盘与朗读界面与 AARTS 一致。客观题自动判分，主观题由 AI 批阅；提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。<br><span class="qb-stat" id="qbStat">题库统计加载中…</span></div>
+  <div class="edge-note clu-foldable" id="edgeNote">💡 本题库为 <b>CreativeLearner 自建题库</b>：文章、题目、答案与解析均来自自建题库，不在现场由模型现写。先选难度，再按 AARTS 同样的方式勾选题型、设定<b>篇数与题/篇</b>，点「生成试题（题库抽题）」从题库随机抽题组卷；题库暂未接入题型的也可勾选，题库扩充后即自动出题。答题、判分、复盘与朗读界面与 AARTS 一致。客观题自动判分，主观题由 AI 批阅；提交后展示的词汇讲解、长难句解析与逐段对照等复盘材料由 AI 生成；朗读使用浏览器本地语音。<br><span class="qb-stat" id="qbStat">题库统计加载中…</span></div>
 </div></header>
 
 <div class="wrap">
@@ -1188,6 +1197,9 @@ document.addEventListener("click",e=>{
 
 loadBank();
 renderHistory();
+
+document.addEventListener("DOMContentLoaded",function(){var n=document.getElementById("edgeNote");
+  if(n&&window.matchMedia("(max-width:720px)").matches){ n.addEventListener("click",function(){ n.classList.toggle("clu-open"); }); }});
 </script>
 <div id="voiceOverlay" class="voice-overlay" style="display:none" onclick="closeVoicePanel()">
   <div class="voice-panel" role="dialog" aria-label="朗读人选择" onclick="event.stopPropagation()">

@@ -84,7 +84,11 @@
     background:#fff;border:1px solid var(--line);color:var(--brand);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
   .sec-nav a:hover{background:#eef7f9}
   .card{scroll-margin-top:12px}
-  @media(max-width:720px){ .sec-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none} .sec-nav::-webkit-scrollbar{display:none} }
+  @media(max-width:720px){
+    .sec-nav{flex-wrap:wrap;overflow:visible;row-gap:6px}
+    .sec-nav a,.sec-nav summary{min-height:38px;padding:8px 13px;font-size:13px}
+    .sec-nav .nav-more{flex:0 0 auto}
+  }
 </style>
 <link rel="stylesheet" href="/assets/cl-ui.css">
 <link rel="icon" href="../../assets/favicon.png" type="image/png">
@@ -537,20 +541,21 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       var name = s.real_name || s.nickname || s.student_no || "未命名";
       var codeCell = s.student_code ? esc(s.student_code)
         : '<span style="color:#c0392b;font-weight:700">待补填</span>';
+      // 手机端：姓名 + 学号作为“主信息”一行显示，其余字段点「详情」按 data-label 展开
       tr.innerHTML =
-        "<td><input type='checkbox' class='pick' data-id='"+esc(s.id)+"'></td>"+
-        "<td>"+esc(s.student_no)+"</td>"+
-        "<td>"+codeCell+"</td>"+
-        "<td>"+esc(name)+"</td>"+
-        "<td>"+esc(s.phone||"未填写")+"</td>"+
-        "<td>"+esc(s.email||"未填写")+"</td>"+
-        "<td>"+esc(s.qq||"未填写")+"</td>"+
-        "<td>"+esc(s.class_name||"未填写")+"</td>"+
-        "<td>学生</td>"+
-        "<td>"+banBadge+"</td>"+
-        "<td>"+esc(s.record_count)+"</td>"+
-        "<td>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
-        "<td class='sub' title='"+fmtTime(s.last_login_at)+"'>"+fmtShort(s.last_login_at)+"</td>";
+        "<td class='clu-pick'><input type='checkbox' class='pick' data-id='"+esc(s.id)+"'></td>"+
+        "<td data-label='账号'>"+esc(s.student_no)+"</td>"+
+        "<td data-label='学号'>"+codeCell+"</td>"+
+        "<td class='clu-main' data-label='实名'><b>"+esc(name)+"</b> <span class='clu-mobi'>· "+codeCell+"</span></td>"+
+        "<td data-label='手机'>"+esc(s.phone||"未填写")+"</td>"+
+        "<td data-label='邮箱'>"+esc(s.email||"未填写")+"</td>"+
+        "<td data-label='QQ'>"+esc(s.qq||"未填写")+"</td>"+
+        "<td data-label='班级'>"+esc(s.class_name||"未填写")+"</td>"+
+        "<td data-label='身份'>学生</td>"+
+        "<td data-label='状态'>"+banBadge+"</td>"+
+        "<td data-label='练习条数'>"+esc(s.record_count)+"</td>"+
+        "<td data-label='平均分'>"+(s.avg_score==null?"—":esc(s.avg_score))+"</td>"+
+        "<td class='sub' data-label='最近登录' title='"+fmtTime(s.last_login_at)+"'>"+fmtShort(s.last_login_at)+"</td>";
       var opsTd = document.createElement("td"); opsTd.className = "ops";
       opsTd.appendChild(ops);
       tr.appendChild(opsTd);
@@ -577,9 +582,12 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       var tag = x.state==="other"
         ? '<span class="badge warn">已在其他班：'+esc(x.profile_class||"")+'</span>'
         : '<span class="badge ban">未加入班级</span>';
-      tr.innerHTML = "<td></td><td>—</td><td><b>"+esc(x.student_no)+"</b></td><td>"+esc(x.real_name||"")+"</td>"+
-        "<td colspan='3' class='empty'>还没注册账号</td><td>"+esc(x.class_name||"—")+"</td><td>学生</td><td>"+tag+"</td>"+
-        "<td colspan='3' class='empty'>—</td>";
+      tr.innerHTML = "<td class='clu-pick'></td>"+
+        "<td data-label='账号'>—</td>"+
+        "<td data-label='学号'><b>"+esc(x.student_no)+"</b></td>"+
+        "<td class='clu-main' data-label='实名'><b>"+esc(x.real_name||"未填姓名")+"</b> <span class='clu-mobi'>· "+esc(x.student_no)+"</span></td>"+
+        "<td colspan='3' class='empty' data-label='注册'>还没注册账号</td><td data-label='班级'>"+esc(x.class_name||"—")+"</td><td data-label='身份'>学生</td><td data-label='状态'>"+tag+"</td>"+
+        "<td colspan='3' class='empty' data-label='练习'>—</td>";
       var td = document.createElement("td");
       if(x.profile_id){
         var nb = document.createElement("button"); nb.className="btn btn-ghost"; nb.type="button"; nb.textContent="私信通知入班";

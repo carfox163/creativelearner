@@ -102,7 +102,9 @@
       });
 
       // ---- 手机端紧凑列表：默认只露「勾选 + 主信息 + 详情」，点“详情”展开全部字段与操作 ----
-      var pickTd = null, mainTd = null;
+      // 页面若已指定主列（td.clu-main，例如“姓名”“标题”），就尊重页面选择，不再自动取第一个有文字的格子
+      var pickTd = null, mainTd = null, presetMain = null;
+      cells.forEach(function (td) { if (td.classList.contains("clu-main")) presetMain = td; });
       cells.forEach(function (td) {
         var hasBox = !!td.querySelector('input[type=checkbox]');
         var hasAct = !!td.querySelector('button,a.btn');
@@ -110,6 +112,7 @@
         if (!pickTd && hasBox && !hasAct && !txt) { pickTd = td; return; }
         if (!mainTd && !td.classList.contains("ops") && !td.classList.contains("clu-acts") && txt) mainTd = td;
       });
+      if (presetMain) mainTd = presetMain;
       if (pickTd) pickTd.classList.add("clu-pick");
       if (mainTd && mainTd.querySelectorAll("td").length === 0) {
         mainTd.classList.add("clu-main");

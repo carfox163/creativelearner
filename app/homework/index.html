@@ -64,7 +64,14 @@
   .ansline{margin-top:8px;font-size:12.5px;font-weight:700}
   .ansline.ok{color:var(--good)}.ansline.bad{color:var(--bad)}.ansline.wait{color:#8a5a00}
   .exline{margin-top:6px;padding:9px 11px;background:#eef6f8;border-radius:10px;font-size:12.5px;color:var(--sub);line-height:1.75}
-  .sticky{position:sticky;bottom:0;background:rgba(244,247,249,.95);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .sticky{position:sticky;bottom:0;background:rgba(244,247,249,.97);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    box-shadow:0 -8px 12px -10px rgba(16,58,70,.25)}
+  /* 手机端给浮动条留出空间，最后一题的选项不被遮住 */
+  @media(max-width:720px){
+    #quizCard{padding-bottom:6px}
+    #pBody{padding-bottom:76px}
+    .sticky{justify-content:space-between}
+  }
   .score{font-size:26px;font-weight:900;color:var(--brand-d)}
   .msg{margin-top:10px;font-size:13px} .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
   .timer{font-weight:800;color:var(--brand-d)}
@@ -233,7 +240,8 @@
     cur=d.homework;
     show("paperCard");
     document.getElementById("pTitle").textContent=cur.title;
-    document.getElementById("pMeta").textContent=(cur.kind==="exam"?"在线考试":"作业")+" · "+cur.question_count+" 题 / "+cur.total_score+" 分 · 开始 "+fmt(cur.open_at)+" · 截止 "+fmt(cur.due_at)+(cur.allow_late?"（允许补交）":"");
+    document.getElementById("pMeta").textContent=(cur.kind==="exam"?"在线考试":"作业")+" · "+cur.question_count+" 题 · 卷面 "+cur.total_score+" 分（最终按百分制折算） · "+
+      (cur.open_at?("开始 "+fmt(cur.open_at)):"随到随做")+" · "+(cur.due_at?("截止 "+fmt(cur.due_at)+(cur.allow_late?"（允许补交）":"")):"未设截止");
     document.getElementById("pInstr").textContent=cur.instructions||"";
     var qs=(cur.paper_json&&cur.paper_json.questions)||[];
     var body=document.getElementById("pBody");body.innerHTML="";
@@ -309,9 +317,23 @@
       document.getElementById("pWarnTx").textContent=(window.CLListen?CLListen.advice():"当前浏览器无法播放听力，请改用 Microsoft Edge 浏览器。")
         +"（阅读类题目不受影响，可照常作答）";
       warn.classList.remove("hidden");
-      tipEl.textContent="听力不可用";
-      playAll.disabled=true;
-      groups.forEach(function(g){ if(g.playBtn) g.playBtn.disabled=true; });
+      tipEl.textContent="听力不可用 · 请换 Edge 打开";
+      if(playAll){ playAll.disabled=true; playAll.textContent="🔒 听力需 Edge 浏览器"; }
+      // 不可用时把「暂停 / 停止 / 语速」收起来，界面上不留无效控件
+      ["pauseBtn","stopBtn"].forEach(function(id){ var el=document.getElementById(id); if(el) el.style.display="none"; });
+      var lab=document.querySelector("#pTools label.lab"); if(lab) lab.style.display="none";
+      // 手机换浏览器要重新输网址：给一个复制本页链接的小按钮
+      if(!document.getElementById("copyLinkBtn")){
+        var cp=document.createElement("button"); cp.type="button"; cp.id="copyLinkBtn"; cp.className="btn btn-ghost";
+        cp.textContent="📋 复制本页链接"; cp.style.marginLeft="6px";
+        cp.addEventListener("click",function(){
+          var u=location.href;
+          if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ cp.textContent="✓ 已复制，去 Edge 粘贴打开"; },function(){ prompt("复制本页链接，到 Edge 里粘贴打开：",u); }); }
+          else prompt("复制本页链接，到 Edge 里粘贴打开：",u);
+        });
+        playAll.parentNode.insertBefore(cp, playAll.nextSibling);
+      }
+      groups.forEach(function(g){ if(g.playBtn){ g.playBtn.disabled=true; g.playBtn.textContent="🔒 需 Edge"; } });
     } else {
       warn.classList.add("hidden");
       tipEl.textContent=hasListen?("听力可用 · "+(CLListen.isEdge()?"Edge 在线语音":"在线语音已就绪")):"本卷为阅读类，无需播放听力";

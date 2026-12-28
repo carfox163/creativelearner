@@ -23,6 +23,11 @@
   input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
   textarea{min-height:140px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7}
   .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+  @media(max-width:720px){
+    .row{grid-template-columns:1fr 1fr;gap:10px}
+    .row>div:first-child{grid-column:1 / -1}      /* 标题/选卷等首个字段占整行 */
+    .row .lab,.row label{font-size:12.5px}
+  }
   .btn{border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer}
   .btn-primary{background:var(--brand);color:#fff} .btn-ghost{background:#eef3f5;color:var(--ink)}
   .btn-good{background:var(--good);color:#fff} .btn-bad{background:var(--bad);color:#fff} .btn-warn{background:var(--warn);color:#fff}
@@ -104,52 +109,6 @@
     </div>
 
     <!-- 自建试题库：我的试卷 + 其他教师分享的试卷（一键布置） -->
-    <div class="card" id="customCard">
-      <h2 style="font-size:16px">📚 自建试题库</h2>
-      <p class="tip">组好卷后可在下方「发布」按钮旁一键公开分享；公开分享的试卷会出现在所有教师的试卷库里，可直接一键布置作业或考试。</p>
-
-      <div class="clu-group" style="margin-top:10px">
-        <span class="clu-group-label">我的</span>
-        <select id="customList" style="max-width:340px"><option value="">（暂无自建试题）</option></select>
-      </div>
-      <div class="clu-group">
-        <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">添加此卷到预览框</button>
-        <button class="btn btn-ghost btn-sm" id="customSaveBtn" type="button">保存当前试卷</button>
-        <button class="btn btn-ghost btn-sm" id="customShareBtn" type="button">切换公开分享</button>
-        <button class="btn btn-bad btn-sm" id="customDelBtn" type="button">删除</button>
-      </div>
-
-      <div class="clu-group" style="margin-top:6px">
-        <span class="clu-group-label">共享</span>
-        <select id="shBank" style="max-width:150px"><option value="">全部题库</option></select>
-        <select id="shType" style="max-width:150px"><option value="">全部题型</option></select>
-        <select id="shSharer" style="max-width:170px"><option value="">全部分享人</option></select>
-        <span class="tip" style="flex:1 1 100%">其他教师与校管理员公开分享的现成试卷（含分享人），可预览后一键布置。你自己公开分享的卷在上方「我的」里标为 [公开]。</span>
-      </div>
-      <div id="sharedPapers" class="clu-shared-list"><p class="tip">正在读取共享试卷…</p></div>
-      <p class="msg" id="customMsg"></p>
-    </div>
-
-    <div class="card">
-      <div class="toolbar">
-        <input id="kw" type="text" placeholder="搜索标题" style="max-width:220px">
-        <select id="clsFilter" style="max-width:180px"><option value="">全部班级</option></select>
-        <select id="kindFilter" style="max-width:140px">
-          <option value="">全部类型</option><option value="homework">作业</option><option value="exam">考试</option>
-        </select>
-        <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
-        <span class="spacer"></span>
-        <span class="tip" style="margin-right:8px">组卷区默认收起，点右侧展开（题库难度 / 题型 / 篇目都在里面）</span>
-        <button class="btn btn-primary" id="newBtn" type="button">＋ 新建作业/考试</button>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead><tr><th>标题</th><th>类型</th><th>班级</th><th>题数/总分</th><th>开始</th><th>截止</th><th>补交</th><th>状态</th><th>发布人</th><th>操作</th></tr></thead>
-          <tbody id="listBody"><tr><td colspan="10" class="tip">加载中…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="msg" id="msg"></p>
-    </div>
 
     <!-- ============ 新建 ============ -->
     <div class="card hidden" id="editor">
@@ -166,12 +125,16 @@
       </div>
       <label>说明 / 考试要求</label>
       <input id="cInstr" type="text" placeholder="如 限时 30 分钟，独立完成" maxlength="4000">
-      <div class="row">
-        <div><label>开始时间（可空）</label><input id="cOpen" type="datetime-local"></div>
-        <div><label>截止时间（可空＝本学期期末；未配置则不过期）</label><input id="cDue" type="datetime-local"></div>
-        <div><label>允许补交</label><select id="cLate"><option value="0">不允许</option><option value="1">允许</option></select></div>
-        <div><label>补交截止（可空）</label><input id="cLateDue" type="datetime-local"></div>
-      </div>
+      <details class="clu-fold" id="schedBox" style="margin:6px 0 14px">
+        <summary>排期设置（可选：开始时间 / 截止时间 / 允许补交）</summary>
+        <p class="tip" style="margin:6px 0 10px">不填截止＝按本学期期末（未配置则不过期）；发布后仍可在列表里「改时间」。</p>
+        <div class="row">
+          <div><label>开始时间（可空）</label><input id="cOpen" type="datetime-local"></div>
+          <div><label>截止时间（可空＝本学期期末）</label><input id="cDue" type="datetime-local"></div>
+          <div><label>允许补交</label><select id="cLate"><option value="0">不允许</option><option value="1">允许</option></select></div>
+          <div><label>补交截止（可空）</label><input id="cLateDue" type="datetime-local"></div>
+        </div>
+      </details>
 
       <h3>题源</h3>
       <div class="tabs">
@@ -262,6 +225,56 @@ D"></textarea>
       </div>
       <p class="msg" id="edMsg"></p>
     </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input id="kw" type="text" placeholder="搜索标题" style="max-width:220px">
+        <select id="clsFilter" style="max-width:180px"><option value="">全部班级</option></select>
+        <select id="kindFilter" style="max-width:140px">
+          <option value="">全部类型</option><option value="homework">作业</option><option value="exam">考试</option>
+        </select>
+        <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
+        <span class="spacer"></span>
+        <span class="tip" style="margin-right:8px">组卷区默认收起，点右侧展开（题库难度 / 题型 / 篇目都在里面）</span>
+        <button class="btn btn-primary" id="newBtn" type="button">＋ 新建作业/考试</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>标题</th><th>类型</th><th>班级</th><th>题数/总分</th><th>开始</th><th>截止</th><th>补交</th><th>状态</th><th>发布人</th><th>操作</th></tr></thead>
+          <tbody id="listBody"><tr><td colspan="10" class="tip">加载中…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="msg" id="msg"></p>
+    </div>
+
+
+    <details class="card clu-fold" id="customCard">
+      <summary><h2 style="font-size:16px;display:inline">📚 自建试题库 / 共享试卷库（点开查看）</h2></summary>
+
+      <p class="tip">组好卷后可在下方「发布」按钮旁一键公开分享；公开分享的试卷会出现在所有教师的试卷库里，可直接一键布置作业或考试。</p>
+
+      <div class="clu-group" style="margin-top:10px">
+        <span class="clu-group-label">我的</span>
+        <select id="customList" style="max-width:340px"><option value="">（暂无自建试题）</option></select>
+      </div>
+      <div class="clu-group">
+        <button class="btn btn-primary btn-sm" id="customLoadBtn" type="button">添加此卷到预览框</button>
+        <button class="btn btn-ghost btn-sm" id="customSaveBtn" type="button">保存当前试卷</button>
+        <button class="btn btn-ghost btn-sm" id="customShareBtn" type="button">切换公开分享</button>
+        <button class="btn btn-bad btn-sm" id="customDelBtn" type="button">删除</button>
+      </div>
+
+      <div class="clu-group" style="margin-top:6px">
+        <span class="clu-group-label">共享</span>
+        <select id="shBank" style="max-width:150px"><option value="">全部题库</option></select>
+        <select id="shType" style="max-width:150px"><option value="">全部题型</option></select>
+        <select id="shSharer" style="max-width:170px"><option value="">全部分享人</option></select>
+        <span class="tip" style="flex:1 1 100%">其他教师与校管理员公开分享的现成试卷（含分享人），可预览后一键布置。你自己公开分享的卷在上方「我的」里标为 [公开]。</span>
+      </div>
+      <div id="sharedPapers" class="clu-shared-list"><p class="tip">正在读取共享试卷…</p></div>
+      <p class="msg" id="customMsg"></p>
+        </details>
+
   </div>
 </div>
 
@@ -432,9 +445,10 @@ D"></textarea>
     rows.forEach(function(x){
       var tr=document.createElement("tr");
       var st={draft:'<span class="badge warn">草稿</span>',published:'<span class="badge ok">已发布</span>',closed:'<span class="badge ban">已关闭</span>'}[x.status]||x.status;
-      tr.innerHTML="<td><b>"+esc(x.title)+"</b></td><td>"+(x.kind==="exam"?"考试":"作业")+"</td><td>"+esc(x.class_name)+"</td>"+
-        "<td>"+x.question_count+" 题 / "+x.total_score+" 分</td><td>"+fmt(x.open_at)+"</td><td>"+fmt(x.due_at)+"</td>"+
-        "<td>"+(x.allow_late?"允许":"不允许")+"</td><td>"+st+"</td><td>"+esc(x.author_name||"")+"</td>";
+      tr.innerHTML="<td class='clu-main' data-label='标题'><b>"+esc(x.title)+"</b> <span class='clu-mobi'>· "+(x.kind==="exam"?"考试":"作业")+" · "+esc(x.class_name)+"</span></td>"+
+        "<td data-label='类型'>"+(x.kind==="exam"?"考试":"作业")+"</td><td data-label='班级'>"+esc(x.class_name)+"</td>"+
+        "<td data-label='题数/总分'>"+x.question_count+" 题 / "+x.total_score+" 分</td><td data-label='开始'>"+fmt(x.open_at)+"</td><td data-label='截止'>"+fmt(x.due_at)+"</td>"+
+        "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
       var td=document.createElement("td");
       [["结果",function(){openResults(x);}],
        ["教师视角",function(){previewAsTeacher(x);}],
