@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<title>我的复盘中心 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;
+    --good:#2e9e6b;--bad:#c0392b;--warn:#e8a33d;--shadow:0 2px 12px rgba(20,60,70,.10);--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+  h2{font-size:15px;font-weight:900;color:var(--brand-d);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tip{font-size:12px;color:var(--sub);line-height:1.85}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+  .stat{background:#f7fbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:21px;color:var(--brand-d);font-weight:900;line-height:1.25}
+  .stat span{font-size:12px;color:var(--sub)}
+  .stat i{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--sub)}
+  .btn{border:none;border-radius:10px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .btn-sm{padding:5px 10px;font-size:12px}
+  .bars{display:flex;flex-direction:column;gap:7px}
+  .bar{display:flex;align-items:center;gap:10px;font-size:13px}
+  .bar .nm{width:120px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar .tr{flex:1;height:9px;background:#eef3f5;border-radius:999px;overflow:hidden}
+  .bar .tr>span{display:block;height:100%;background:linear-gradient(90deg,#1f7a8c,#3aa0b4);border-radius:999px}
+  .bar .n{width:54px;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;background:#eef7f9;color:var(--brand-d);border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 4px 2px 0}
+  .rev{border-top:1px solid var(--line);padding:10px 0}
+  .rev:first-child{border-top:none}
+  .rev .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .rev .hd b{font-size:13.5px}
+  .rev .hd .m{font-size:12px;color:var(--sub)}
+  .rev .sc{font-weight:900;color:var(--brand-d)}
+  .rev ul{margin:6px 0 0 18px;font-size:13px}
+  .rev li{margin:3px 0}
+  .empty{color:var(--sub);font-size:13px;padding:14px 0}
+  @media(max-width:560px){.bar .nm{width:96px}
+    .rev .hd .btn{margin-left:0 !important;margin-top:4px}}
+</style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
+<link rel="icon" href="../../../assets/favicon.png" type="image/png">
+</head>
+<body>
+<div class="wrap">
+  <nav class="clu-nav">
+    <a class="is-home" href="../">← 我的学习台</a>
+    <a href="../../writing/">写作 / 翻译</a>
+    <a href="../../AALTS/">听力精练</a>
+    <a href="../../AARTS/">阅读精读</a>
+    <a href="../../../index.html" class="clu-home-link">返回主页</a>
+  </nav>
+  <div class="clu-top">
+    <h1>🧭 我的复盘中心</h1>
+    <span class="clu-who" id="who"></span>
+  </div>
+  <div class="clu-sub">把写作/翻译的 AI 复盘、听力错题本集中到一处；看清自己最常犯的问题，一键带着这些问题再练。</div>
+
+  <div class="card">
+    <div class="stats" id="statBox"></div>
+  </div>
+
+  <div class="card">
+    <h2>最常出现的问题 <span class="tip">按全部复盘记录汇总</span></h2>
+    <div class="bars" id="tagBox"></div>
+    <div id="tagActions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+    <p class="tip" id="tagTip" style="margin-top:8px"></p>
+  </div>
+
+  <div class="card">
+    <h2>写作 / 翻译复盘 <span class="tip" id="revCount"></span></h2>
+    <div id="revBox"><div class="empty">还没有复盘记录。到写作/翻译工作台做完一套并点「AI 辅助评阅」就会出现在这里。</div></div>
+  </div>
+
+  <div class="card">
+    <h2>听力错题本 <span class="tip" id="lsCount"></span></h2>
+    <p class="tip" id="lsTip">答错与未作答的题会自动收进听力精练的错题本，可在那里点「只练错题」集中攻克。</p>
+    <p style="margin-top:10px"><a class="btn btn-ghost" href="../../AALTS/">打开听力精练 →</a>
+      <a class="btn btn-ghost" href="../../AARTS/">打开阅读精读 →</a></p>
+  </div>
+
+  <div class="card">
+    <h2>说明</h2>
+    <p class="tip">· 写作/翻译复盘来自你提交后 AI 给出的问题清单与改写要点，保存在本机与云端；换设备登录同一账号可继续看。<br>
+      · 听力错题本由 AALTS 在判分后自动归集；阅读目前按套复盘，可在 AARTS 的历史记录里逐题查看。<br>
+      · 「带着问题再练」会按你选中的问题标签，自动抽同档同型的新题，并在题面顶部提示本次重点。</p>
+  </div>
+</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script src="/assets/cl-ui.js"></script>
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  var levels={hsk3:"HSK3",hsk4:"HSK4",hsk5:"HSK5",hsk6:"HSK6","hsk7-9":"HSK7-9",cet4:"四级",cet6:"六级",kaoyan:"考研",gaokao:"高考",zhongkao:"中考",toefl:"托福",ielts:"雅思"};
+  var typeNames={writing:"写作",translation:"翻译"};
+  function tsOf(r){ var t=Date.parse(String((r&&r.at)||"").replace(/-/g,"/")); return isNaN(t)?0:t; }
+
+  function localRecords(){
+    try{ var a=JSON.parse(localStorage.getItem("awts_records_v1")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function listeningWrong(){
+    try{ var a=JSON.parse(localStorage.getItem("cl_listening_wrong_v1")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+
+  var all=[];
+  function render(){
+    var withFix=all.filter(function(r){ return r.fixes&&r.fixes.length; });
+    var tags={};
+    withFix.forEach(function(r){ r.fixes.forEach(function(f){ var t=String(f.tag||"").trim(); if(t) tags[t]=(tags[t]||0)+1; }); });
+    var tagKeys=Object.keys(tags).sort(function(a,b){ return tags[b]-tags[a]; });
+    var wrongN=listeningWrong().length;
+    var last=withFix.slice().sort(function(a,b){ return tsOf(b)-tsOf(a); })[0];
+
+    $("statBox").innerHTML=
+      '<div class="stat"><b>'+all.length+'</b><span>写作/翻译记录</span><i>含云端同步</i></div>'+
+      '<div class="stat"><b>'+withFix.length+'</b><span>带问题清单的复盘</span><i>可据此再练</i></div>'+
+      '<div class="stat"><b>'+tagKeys.length+'</b><span>类问题</span><i>去重后统计</i></div>'+
+      '<div class="stat"><b>'+wrongN+'</b><span>听力错题</span><i>本机错题本</i></div>'+
+      '<div class="stat"><b>'+(last?esc(String(last.at||"").slice(0,10)):"—")+'</b><span>最近一次复盘</span><i>'+(last?esc(last.title||""):"暂无")+'</i></div>';
+
+    if(!tagKeys.length){
+      $("tagBox").innerHTML='<div class="empty">还没有问题标签：做完一套并点「AI 辅助评阅」，AI 会给出具体问题。</div>';
+      $("tagActions").innerHTML='';
+      $("tagTip").textContent="";
+    }else{
+      var max=tags[tagKeys[0]]||1;
+      $("tagBox").innerHTML=tagKeys.slice(0,8).map(function(k){
+        var pct=Math.round(tags[k]/max*100);
+        return '<div class="bar"><span class="nm" title="'+esc(k)+'">'+esc(k)+'</span>'+
+          '<span class="tr"><span style="width:'+pct+'%"></span></span><span class="n">'+tags[k]+'</span></div>';
+      }).join("");
+      var top3=tagKeys.slice(0,3);
+      $("tagActions").innerHTML='<a class="btn btn-primary btn-sm" href="../../writing/?focus='+encodeURIComponent(top3.join(","))+'">按最常犯的 '+top3.length+' 个问题再练一套 →</a>'+
+        top3.map(function(t){
+          return '<a class="btn btn-ghost btn-sm" href="../../writing/?focus='+encodeURIComponent(t)+'">只练「'+esc(t)+'」</a>';
+        }).join("");
+      $("tagTip").textContent="点按钮会跳到写作/翻译工作台，按这些标签自动抽同档同型新题，并在题面顶部提示本次重点。";
+    }
+
+    $("revCount").textContent=withFix.length?("共 "+withFix.length+" 份"):"";
+    if(!withFix.length){
+      $("revBox").innerHTML='<div class="empty">还没有复盘记录。到写作/翻译工作台做完一套并点「AI 辅助评阅」就会出现在这里。</div>';
+    }else{
+      $("revBox").innerHTML=withFix.slice().sort(function(a,b){ return tsOf(b)-tsOf(a); }).slice(0,20).map(function(r){
+        var ts=(r.tags&&r.tags.length)?r.tags:r.fixes.map(function(f){ return f.tag; }).filter(Boolean);
+        var uniq=[]; ts.forEach(function(t){ if(t&&uniq.indexOf(t)<0) uniq.push(t); });
+        return '<div class="rev"><div class="hd"><b>'+esc(r.title||"未命名")+'</b>'+
+          '<span class="m">'+esc(levels[r.level]||r.level||"")+' · '+esc(typeNames[r.type]||r.type||"")+'</span>'+
+          (r.score==null?'':'<span class="sc">'+r.score+'</span>')+
+          '<span class="m">'+esc(r.at||"")+'</span>'+
+          '<span style="margin-left:auto"><a class="btn btn-ghost btn-sm" href="../../writing/?focus='+encodeURIComponent(uniq.join(","))+'">按这份再练</a></span></div>'+
+          '<div>'+uniq.map(function(t){ return '<span class="chip">'+esc(t)+'</span>'; }).join("")+'</div>'+
+          '<ul>'+r.fixes.slice(0,4).map(function(f){
+            return '<li>'+(f.quote?'「<i>'+esc(String(f.quote).slice(0,80))+'</i>」 → ':'')+esc(f.fix||"")+'</li>';
+          }).join("")+(r.fixes.length>4?'<li class="tip">…还有 '+(r.fixes.length-4)+' 条，可在写作工作台点「复盘」查看全部</li>':'')+'</ul></div>';
+      }).join("");
+    }
+
+    var wl=listeningWrong();
+    $("lsCount").textContent=wl.length?("共 "+wl.length+" 题"):"暂无错题";
+    if(wl.length){
+      $("lsTip").innerHTML="本机错题本里有 <b>"+wl.length+"</b> 道听力题（答错或未作答）。打开听力精练后可点「只练错题」集中攻克，练对了会自动从未掌握里移除。";
+    }
+  }
+
+  async function loadCloud(){
+    try{
+      if(window.CLAuth&&window.CLAuth.fetchRecords){
+        var rows=await window.CLAuth.fetchRecords("awts");
+        (rows||[]).slice(0,80).forEach(function(r){
+          var p=r.payload||{};
+          all.push({title:p.title||"未命名",level:p.level||"",type:p.type||"",score:r.score,at:new Date(r.created_at).toLocaleString(),
+            tags:p.tags||[],fixes:p.fixes||[]});
+        });
+      }
+    }catch(e){}
+    var seen={};
+    all=all.filter(function(r){ var k=(r.title||"")+"|"+(r.at||""); if(seen[k]) return false; seen[k]=1; return true; });
+    render();
+  }
+
+  (function boot(){
+    all=localRecords().map(function(r){ return {title:r.title,level:r.level,type:r.type,score:r.score,at:r.at,tags:r.tags||[],fixes:r.fixes||[]}; });
+    try{
+      if(window.CLAuth&&window.CLAuth.getProfile){ window.CLAuth.getProfile().then(function(p){ if(p) $("who").textContent=(p.real_name||p.nickname||"")+(p.class_name?(" · "+p.class_name):""); }).catch(function(){}); }
+    }catch(e){}
+    render();
+    loadCloud();
+  })();
+})();
+</script>
+</body>
+</html>

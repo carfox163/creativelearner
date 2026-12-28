@@ -289,6 +289,10 @@ async function loadIndex(){
   refreshLib();
   try{ resumeBanner(); }catch(e){}
   try{ renderRecords(); }catch(e){}
+  try{
+    const f=(new URLSearchParams(location.search).get("focus")||"").split(",").map(function(x){ return x.trim(); }).filter(Boolean);
+    if(f.length){ setTimeout(function(){ retryByTags(f); },300); }
+  }catch(e){}
 }
 function doneSet(){ try{ return new Set(JSON.parse(localStorage.getItem("awts_done_")||"[]")) }catch(e){ return new Set() } }
 function curList(){
@@ -1087,6 +1091,25 @@ function retryByIssues(){
   setMode("random");
   drawOne().then(function(){
     toast(retryFocus.length?("已按上次的 "+retryFocus.length+" 个问题（"+retryFocus.join("、")+"）再抽一套"):"已再抽一套");
+  });
+}
+/* 从「我的复盘中心」带着问题标签进来：?focus=漏译,时态 */
+function retryByTags(tags){
+  tags=(tags||[]).map(function(x){ return String(x||"").trim(); }).filter(Boolean).slice(0,3);
+  if(!tags.length){ retryByIssues(); return; }
+  retryFocus=tags;
+  const lv0=(task&&task.level)||$("levelSel").value;
+  let ty=typeForTag(tags[0]);
+  if(!items.some(function(x){ return x.level===lv0&&x.type===ty; })){
+    ty=items.some(function(x){ return x.level===lv0&&x.type==="writing"; })?"writing":$("typeSel").value;
+  }
+  if($("levelSel").value!==lv0) $("levelSel").value=lv0;
+  syncTypeSel($("typeSel"),lv0);
+  $("typeSel").value=ty;
+  refreshLib();
+  setMode("random");
+  return drawOne().then(function(){
+    toast("已按「"+tags.join("、")+"」从"+(levels[lv0]||lv0)+" · "+(typeNames[ty]||ty)+"再抽一套");
   });
 }
 document.addEventListener("click",function(e){
