@@ -85,6 +85,12 @@
     </div>
 
     <div class="card">
+      <h2>需留意 <span class="tip" id="alTip"></span></h2>
+      <div id="alBox"><p class="tip">加载中…</p></div>
+      <p class="tip" style="margin-top:8px">这一栏只做<b>只读巡检</b>，不会自动改任何数据：发现后请到「用户与账号」或「班级」里自行处理。红＝建议尽快看，黄＝可能误操作，蓝＝补齐信息更利于统计。</p>
+    </div>
+
+    <div class="card">
       <h2>班级健康度 <span class="tip" id="clsTip"></span></h2>
       <div id="clsBox"><p class="tip">加载中…</p></div>
       <p class="tip" style="margin-top:8px">只读口径：人数＝该班学生账号数；近 7 日活跃＝近 7 天有练习记录的人数；待批＝该班已发布作业里未判分的主观题份数。活跃率低于 30% 标红、30–60% 标黄、60% 以上标绿；这里只做查看，不改教学数据。</p>
@@ -150,6 +156,21 @@
       stat("提交份数",d.homework.submissions) + stat("待批主观题",d.homework.pending) +
       stat("班级帖子",d.posts);
     q("workTip").innerHTML = "「待批主观题」= 学生已交但教师未判分的份数，与教师端待批统计同一口径；练习记录包含自主训练、写作翻译自评等全部模块。";
+
+    var al=d.alerts||[];
+    q("alTip").textContent = al.length ? ("共 "+al.length+" 类待看") : "暂无异常";
+    if(!al.length){
+      q("alBox").innerHTML='<p class="tip" style="color:#2e9e6b">当前没有需要留意的问题：停用账号无新增练习、学生信息与班级码齐全、教师都已指派班级。</p>';
+    }else{
+      var lvl={"warn":"ban","info":"warn"};
+      q("alBox").innerHTML=al.map(function(x){
+        return '<div class="row" style="align-items:flex-start"><span class="badge '+(lvl[x.level]||"warn")+'">'+fmt(x.n)+'</span>'+
+          '<span class="g" style="flex:1"><b style="color:#222">'+esc(x.title)+'</b>'+
+          '<span class="tip" style="display:block;font-size:12.5px;margin-top:2px">'+esc(x.tip)+'</span>'+
+          ((x.sample&&x.sample.length)?('<span class="tip" style="display:block;font-size:12.5px;margin-top:2px">例如：'+esc(x.sample.join("、"))+(x.n>x.sample.length?(" 等 "+x.n+" 个"):"")+'</span>'):'')+
+          '</span></div>';
+      }).join("");
+    }
 
     var ch=d.class_health||[];
     q("clsTip").textContent = ch.length ? ("共 "+ch.length+" 个班（按人数）") : "";

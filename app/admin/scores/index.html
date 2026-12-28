@@ -122,6 +122,15 @@
 
     <div class="card">
       <div class="clu-group">
+        <b style="font-size:15px">本周计划完成度</b>
+        <span class="tip" id="wkHint">按当前筛选范围统计</span>
+      </div>
+      <div id="wkBox" style="margin-top:8px"><span class="tip">加载中…</span></div>
+      <p class="tip" style="margin:8px 0 0">学生在复盘中心「🗓 本周 15 分钟计划」里每打勾一天记 1 天（同一账号换设备也算）。参与率＝本周至少打勾 1 天的人数 ÷ 人数；平均天数＝全班打勾天数总和 ÷ 人数。低于 30% 标「偏低」、30–60% 标「一般」，用于判断这一周的练习热度，不作为成绩。</p>
+    </div>
+
+    <div class="card">
+      <div class="clu-group">
         <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
         <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名" style="max-width:240px">
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
@@ -436,6 +445,7 @@
     computeDimOn(rows);
     renderStats(rows);
     try{ renderModules(rows); }catch(e){}
+    try{ renderWeekPlan(rows); }catch(e){}
     if(!rows.length){ body.innerHTML='<tr><td colspan="17" class="empty">暂无学生数据。</td></tr>'; return; }
     setTimeout(function(){
       var w=document.getElementById("tblWrap"), tp=document.getElementById("wideTip");
@@ -506,6 +516,56 @@
     hwRecs=d.records||[];
   }
 
+  /* ---------- 本周计划完成度：读学生端打勾进度（同一 activity_records 通道） ---------- */
+  var wkData={classes:[],summary:{}};
+  async function loadWeekPlan(){
+    try{
+      await freshToken();
+      var res=await api("week-plan");
+      if(res && res.ok){ wkData=(await res.json().catch(function(){return{};}))||{}; }
+    }catch(e){ console.warn("本周计划读取失败",e); }
+  }
+  function renderWeekPlan(list){
+    var box=document.getElementById("wkBox"); if(!box) return;
+    var cs=wkData.classes||[];
+    if(!cs.length){
+      box.innerHTML='<span class="tip">暂无数据：学生端还没在复盘中心打勾，或本周记录还未上云。</span>';
+      document.getElementById("wkHint").textContent="按当前筛选范围统计";
+      return;
+    }
+    var ids={}; (list||[]).forEach(function(r){ ids[r.id]=1; });
+    var groups=[];
+    cs.forEach(function(g){
+      var st=(g.students||[]).filter(function(x){ return ids[x.id]; });
+      if(!st.length) return;
+      var started=st.filter(function(x){ return Number(x.days)>0; }).length;
+      var sum=st.reduce(function(a,x){ return a+Number(x.days||0); },0);
+      groups.push({cls:g.class_name,total:st.length,started:started,
+        rate:Math.round(started/st.length*100),avg:Math.round(sum/st.length*10)/10,
+        zero:st.filter(function(x){ return !Number(x.days); }).map(function(x){ return x.name||x.student_no; })});
+    });
+    if(!groups.length){ box.innerHTML='<span class="tip">当前筛选范围内没有可统计的学生。</span>'; return; }
+    var tot=groups.reduce(function(a,g){ return a+g.total; },0);
+    var sta=groups.reduce(function(a,g){ return a+g.started; },0);
+    var wsum=groups.reduce(function(a,g){ return a+g.avg*g.total; },0);
+    var rate=tot?Math.round(sta/tot*100):0;
+    var tone=rate>=60?"ok":(rate>=30?"warn":"ban");
+    var toneTxt=rate>=60?"较好":(rate>=30?"一般":"偏低");
+    document.getElementById("wkHint").textContent="本周（周一起） · "+tot+" 人";
+    box.innerHTML='<div class="clu-group" style="gap:10px;margin-bottom:8px">'+
+      '<span class="badge '+tone+'">参与率 '+rate+'%（'+sta+'/'+tot+'）· '+toneTxt+'</span>'+
+      '<span class="badge">平均 '+(tot?Math.round(wsum/tot*10)/10:0)+' 天 / 人</span>'+
+      '</div>'+
+      '<div class="table-scroll"><table><thead><tr><th>班级</th><th>人数</th><th>已参与</th><th>参与率</th><th>平均天数</th><th>还没开始</th></tr></thead><tbody>'+
+      groups.map(function(g){
+        var t=g.rate>=60?"ok":(g.rate>=30?"warn":"ban");
+        return '<tr><td class="clu-main">'+esc(g.cls)+'<span class="clu-mobi"> · 参与 '+g.started+'/'+g.total+' · 均值 '+g.avg+' 天</span></td>'+
+          '<td>'+g.total+'</td><td>'+g.started+'</td><td><span class="badge '+t+'">'+g.rate+'%</span></td><td>'+g.avg+'</td>'+
+          '<td>'+(g.zero.length?esc(g.zero.slice(0,6).join("、"))+(g.zero.length>6?(" 等 "+g.zero.length+" 人"):""):"—")+'</td></tr>';
+      }).join("")+'</tbody></table></div>'+
+      '<p class="tip" style="margin:8px 0 0">「还没开始」列出本周至今 0 天的学生，可直接在班级群里提醒；这里只做查看，不改任何成绩。</p>';
+  }
+
   function needLogin(){ showGate("登录已失效或尚未登录：请从管理控制台重新进入，或重新登录一次。"); }
 
   async function load(){
@@ -522,6 +582,7 @@
     Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
     if(me && me.scope && me.scope.length===1){ classFilter.value=me.scope[0]; }
     try{ await loadWeights(); }catch(e){ console.warn("权重读取失败",e); }
+    try{ await loadWeekPlan(); }catch(e){} 
     render();
     say("已加载 "+allRows.length+" 名学生"+(d.missing_code?("，其中 "+d.missing_code+" 人缺学号需补填"):""));
   }

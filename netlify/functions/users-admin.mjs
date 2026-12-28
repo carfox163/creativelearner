@@ -676,6 +676,44 @@ export default async (req) => {
       }).slice(0, 40);
     } catch (e) { classHealth = []; }
 
+    // 需留意（只读巡检）：停用账号仍活跃、学生未填班级/缺学号、班级无班级码、教师未指派班级
+    let alerts = [];
+    try {
+      const pr2 = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=id,role,class_name,student_no,student_code,banned,scope,real_name,nickname&limit=5000",
+        { headers: sbHeaders() });
+      const prows2 = pr2.ok ? await pr2.json().catch(function () { return []; }) : [];
+      const list2 = Array.isArray(prows2) ? prows2 : [];
+      const nm = function (p) { return p.real_name || p.nickname || p.student_no || p.id; };
+      const bannedActive = list2.filter(function (p) { return p.banned === true && u7set[p.id]; }).map(nm);
+      const noClass = list2.filter(function (p) { return (p.role || "student") === "student" && !String(p.class_name || "").trim(); }).map(nm);
+      const noCode = list2.filter(function (p) { return (p.role || "student") === "student" && !String(p.student_code || "").trim(); }).map(nm);
+      const teaNoScope = list2.filter(function (p) {
+        if (p.role !== "teacher") return false;
+        const sc = p.scope;
+        return !(Array.isArray(sc) && sc.length) && !sc;
+      }).map(nm);
+      let clsNoCode = 0;
+      try {
+        const cr = await fetch(SUPABASE_URL + "/rest/v1/classes?select=id,name,code,disabled&limit=500", { headers: sbHeaders() });
+        const crows = cr.ok ? await cr.json().catch(function () { return []; }) : [];
+        clsNoCode = (Array.isArray(crows) ? crows : []).filter(function (c) { return !c.disabled && !String(c.code || "").trim(); }).length;
+      } catch (e) { clsNoCode = 0; }
+      const push = function (kind, level, title, arr, tip) {
+        if (kind === "class_no_code") {
+          if (!clsNoCode) return;
+          alerts.push({ kind: kind, level: level, title: title, n: clsNoCode, tip: tip, sample: [] });
+          return;
+        }
+        if (!arr.length) return;
+        alerts.push({ kind: kind, level: level, title: title, n: arr.length, tip: tip, sample: arr.slice(0, 6) });
+      };
+      push("banned_active", "warn", "停用账号近 7 天仍有练习", bannedActive, "可能是误停用：账号被停用后仍在产生练习记录");
+      push("no_class", "info", "学生未填班级", noClass, "未填班级的学生看不到班级作业，也不会进班级统计");
+      push("no_code", "info", "学生缺学号", noCode, "学号是全站唯一标识，缺学号的账号在名单与导出里只能显示账号");
+      push("class_no_code", "warn", "启用中的班级没有班级码", [], "没有班级码，学生无法用邀请码自助入班");
+      push("teacher_no_scope", "info", "教师未指派班级", teaNoScope, "未指派班级的教师登进去只能看到空列表");
+    } catch (e) { alerts = []; }
+
     let auditRows = [];
     try {
       const ar = await fetch(SUPABASE_URL + "/rest/v1/admin_audit_logs?select=id,actor_name,action,target_label,created_at&order=created_at.desc&limit=6",
@@ -691,7 +729,79 @@ export default async (req) => {
       homework: { published: hwPub || 0, draft: hwDraft || 0, submissions: subAll || 0, pending: subPend || 0 },
       posts: postAll || 0,
       class_health: classHealth,
+      alerts: alerts,
       audit: auditRows
+    });
+  }
+
+  // ---------- 学生端「本周 15 分钟计划」完成度（教师看本班，管理员看全站）----------
+  if (req.method === "GET" && action === "week-plan") {
+    const profiles = await fetchAllProfiles(actor);
+    const stu = profiles.filter(function (p) { return (p.role || "student") === "student"; });
+
+    // 本周一（按北京时间算，与学生端 localStorage 的 mon 对齐）
+    const bjNow = new Date(Date.now() + 8 * 3600000);
+    const dow = (bjNow.getUTCDay() + 6) % 7;
+    const monUTC = Date.UTC(bjNow.getUTCFullYear(), bjNow.getUTCMonth(), bjNow.getUTCDate() - dow);
+    const monStr = new Date(monUTC).toISOString().slice(0, 10);
+    const since = new Date(monUTC - 8 * 3600000).toISOString();   // 北京周一 00:00 → UTC
+
+    let recs = [];
+    try {
+      const rr = await fetch(SUPABASE_URL + "/rest/v1/activity_records?tool=eq.review_week&created_at=gte." +
+        encodeURIComponent(since) + "&select=user_id,payload,created_at&order=created_at.desc&limit=5000",
+        { headers: sbHeaders() });
+      const rows = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+      recs = Array.isArray(rows) ? rows : [];
+    } catch (e) { recs = []; }
+
+    const byUser = {};                                            // 每人只认本周最新一条
+    recs.forEach(function (r) {
+      if (!r.user_id || byUser[r.user_id]) return;
+      const p = r.payload || {};
+      if (p.mon !== monStr) return;
+      const done = Array.isArray(p.done) ? p.done.map(Number).filter(function (d) { return d >= 0 && d < 7; }) : [];
+      byUser[r.user_id] = done;
+    });
+
+    const clsMap = {};
+    stu.forEach(function (p) {
+      const c = String(p.class_name || "").trim() || "（未填班级）";
+      if (!clsMap[c]) clsMap[c] = { class_name: c, total: 0, started: 0, days_sum: 0, students: [] };
+      const g = clsMap[c];
+      g.total++;
+      const done = byUser[p.id] || [];
+      if (done.length) { g.started++; g.days_sum += done.length; }
+      g.students.push({
+        id: p.id, name: p.real_name || p.nickname || p.student_no || "",
+        student_no: p.student_no || p.student_code || "", days: done.length, done: done
+      });
+    });
+
+    const classes = Object.keys(clsMap).map(function (k) {
+      const g = clsMap[k];
+      g.avg_days = g.total ? Math.round(g.days_sum / g.total * 10) / 10 : 0;
+      g.rate = g.total ? Math.round(g.started / g.total * 100) : 0;
+      g.students.sort(function (a, b) { return b.days - a.days || String(a.name).localeCompare(String(b.name)); });
+      return g;
+    }).sort(function (a, b) {
+      if (a.class_name === "（未填班级）") return 1;
+      if (b.class_name === "（未填班级）") return -1;
+      return b.total - a.total;
+    });
+
+    const total = classes.reduce(function (a, g) { return a + g.total; }, 0);
+    const started = classes.reduce(function (a, g) { return a + g.started; }, 0);
+    const daysSum = classes.reduce(function (a, g) { return a + g.days_sum; }, 0);
+    return json(200, {
+      week_mon: monStr,
+      scope: actor.role === "owner" ? "all" : (actor.scope || []),
+      summary: {
+        total: total, started: started,
+        rate: total ? Math.round(started / total * 100) : 0,
+        avg_days: total ? Math.round(daysSum / total * 10) / 10 : 0
+      },
+      classes: classes
     });
   }
 
