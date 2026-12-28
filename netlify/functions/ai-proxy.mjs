@@ -338,10 +338,20 @@ export default async (req) => {
     const hint = (upstream.status === 402 || upstream.status === 429)
       ? "上游额度不足或限流，可稍后再试或手动批阅"
       : "上游模型返回错误";
-    return json(upstream.status === 402 ? 429 : upstream.status, {
-      error: (data && (data.error?.message || data.message)) || hint,
-      code: "AI_UPSTREAM",
+    // A-18：上游限流（RPM/并发）统一转成中文可读提示，并带 Retry-After，各页面共用同一口径
+    const upstreamMsg = (data && (data.error?.message || data.message)) || "";
+    const busy = upstream.status === 429 || /RPM|rate.?limit|too many|concurren/i.test(upstreamMsg);
+    return new Response(JSON.stringify({
+      error: busy ? "AI 服务繁忙（上游限流），请 30 秒后再试；可先用规则自检或手动方式" : (upstreamMsg || hint),
+      code: busy ? "AI_BUSY" : "AI_UPSTREAM",
       upstreamStatus: upstream.status
+    }), {
+      status: upstream.status === 402 ? 429 : upstream.status,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        ...(busy ? { "Retry-After": "30" } : {})
+      }
     });
   }
 
