@@ -100,6 +100,7 @@
       <h2>按班级并列 <span class="tip" id="bcTip"></span></h2>
       <div class="clu-group" style="margin:0 0 10px">
         <button class="btn btn-ghost btn-sm" type="button" id="bcMerge">合并统计</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="bcExport">导出 CSV</button>
         <span class="tip" id="bcHint">默认各班独立数字；需要看全站合计时点「合并统计」，避免把多个班的数据当成一个班。</span>
       </div>
       <div id="bcBox"><p class="tip">加载中…</p></div>
@@ -229,6 +230,24 @@
     renderByClass(bcShow);
     var bcBtn=q("bcMerge");
     if(bcBtn) bcBtn.onclick=function(){ bcShow=!bcShow; renderByClass(bcShow); };
+    // 导出当前所见（默认各班；点了「合并统计」时含全站合计行）
+    function csvCell(v){ var t=(v==null?"":String(v)); return /[",\n]/.test(t)?('"'+t.replace(/"/g,'""')+'"'):t; }
+    var bcExp=q("bcExport");
+    if(bcExp) bcExp.onclick=function(){
+      if(!bcRows.length){ alert("当前没有可导出的班级数据。"); return; }
+      var rows=[["班级","学生数","近7日活跃","近30天练习","已交作业","作业均分","待批"]];
+      bcRows.forEach(function(x){ rows.push([x.cls,x.total,x.active7,x.records,x.hw_sub,(x.hw_avg==null?"":x.hw_avg),x.pending||0]); });
+      if(bcShow && bcTotal){ rows.push([bcTotal.cls+"（合计）",bcTotal.total,bcTotal.active7,bcTotal.records,bcTotal.hw_sub,(bcTotal.hw_avg==null?"":bcTotal.hw_avg),bcTotal.pending||0]); }
+      var csv="\ufeff"+rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n");
+      var dt=new Date(), pad=function(n){ return String(n).length<2?("0"+n):String(n); };
+      var name="按班级并列-"+dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate())+".csv";
+      try{
+        var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+        var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+        document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+        q("bcTip").textContent="已导出 "+name+"（"+(rows.length-1)+" 行）";
+      }catch(e){ alert("导出失败："+(e&&e.message?e.message:"浏览器不支持")); }
+    };
 
     var list=(d.practice.byTool||[]);
     if(!list.length){ q("barBox").innerHTML='<p class="tip">近 30 天暂无练习记录</p>'; }
