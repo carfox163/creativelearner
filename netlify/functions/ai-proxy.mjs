@@ -290,9 +290,15 @@ export default async (req) => {
 
   // 前端传来的 model 若不属于当前厂商（例如切到硅基后仍带智谱模型名），回退到当前厂商默认模型。
   const incomingModel = payload.model || "";
-  const model = tierModel
+  let model = tierModel
     || (incomingModel && incomingModel.includes(provider.modelPrefix) ? incomingModel : provider.defaultModel);
   const tierHeader = tierFallback ? "fast(fallback)" : wantTier;
+
+  // A-18：上游限流自动降级链——主模型被限流/不可用时，按序试备选模型，避免整站 AI 一起不可用。
+  const modelChain = [model];
+  [process.env.AI_MODEL_FALLBACK, provider.defaultModel].forEach(function (m) {
+    if (m && modelChain.indexOf(m) < 0) modelChain.push(m);
+  });
 
   // —— 命中缓存则直接回放，零上游调用、零算力消耗 ——
   const useCache = payload.cache !== false;
@@ -304,56 +310,87 @@ export default async (req) => {
     if (cached) return sseResponse(cached, "hit", { provider: providerName, model, tier: tierHeader });
   }
 
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 50000);
+  let ctrl = new AbortController();
+  let timer = setTimeout(() => ctrl.abort(), 50000);
+  let upstream = null;
+  let lastBusy = false;
+  let lastErrMsg = "";
+  let lastStatus = 0;
 
-  let upstream;
-  try {
-    upstream = await fetch(provider.url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + key
-      },
-      signal: ctrl.signal,
-      body: JSON.stringify({
-        model,
-        messages: payload.messages || [],
-        temperature: 0.4,
-        max_tokens: payload.maxTokens || 4000,
-        stream: true,
-        ...(payload.forceJson === false ? {} : { response_format: { type: "json_object" } })
-      })
-    });
-  } catch (e) {
-    clearTimeout(timer);
-    return json(503, { error: "AI 服务暂时不可用，请稍后重试或先手动批阅", code: "AI_UNAVAILABLE", detail: String(e.message || e) });
+  async function callOnce(modelName) {
+    ctrl = new AbortController();
+    timer = setTimeout(() => ctrl.abort(), 50000);
+    try {
+      return await fetch(provider.url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + key
+        },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          model: modelName,
+          messages: payload.messages || [],
+          temperature: 0.4,
+          max_tokens: payload.maxTokens || 4000,
+          stream: true,
+          ...(payload.forceJson === false ? {} : { response_format: { type: "json_object" } })
+        })
+      });
+    } catch (e) {
+      return null;
+    }
   }
 
-  // 上游错误：读取错误 JSON 并透传状态码（非流式）。
-  if (!upstream.ok) {
-    const data = await upstream.json().catch(() => ({}));
+  for (const cand of modelChain) {
+    const r = await callOnce(cand);
+    if (!r) {
+      clearTimeout(timer);
+      lastErrMsg = "网络或超时";
+      continue;
+    }
+    if (r.ok) { upstream = r; model = cand; break; }
+    const body = await r.json().catch(() => ({}));
     clearTimeout(timer);
-    // 402/403/429 多半是额度或密钥问题，明确告诉前端可降级手动操作
-    const hint = (upstream.status === 402 || upstream.status === 429)
-      ? "上游额度不足或限流，可稍后再试或手动批阅"
-      : "上游模型返回错误";
-    // A-18：上游限流（RPM/并发）统一转成中文可读提示，并带 Retry-After，各页面共用同一口径
-    const upstreamMsg = (data && (data.error?.message || data.message)) || "";
-    const busy = upstream.status === 429 || /RPM|rate.?limit|too many|concurren/i.test(upstreamMsg);
+    lastStatus = r.status;
+    lastErrMsg = (body && (body.error?.message || body.message)) || "";
+    lastBusy = r.status === 429 || /RPM|rate.?limit|too many|concurren/i.test(lastErrMsg);
+    // 限流/服务端错误时换下一个候选模型；参数类错误（400/401）不再换，直接返回
+    if (!(lastBusy || r.status >= 500)) {
+      const hint401 = (r.status === 402 || r.status === 403)
+        ? "上游额度不足或密钥失效，可稍后再试或手动批阅"
+        : "上游模型返回错误";
+      return json(r.status === 402 ? 429 : r.status, {
+        error: lastErrMsg || hint401,
+        code: "AI_UPSTREAM",
+        upstreamStatus: r.status
+      });
+    }
+  }
+
+  if (!upstream) {
     return new Response(JSON.stringify({
-      error: busy ? "AI 服务繁忙（上游限流），请 30 秒后再试；可先用规则自检或手动方式" : (upstreamMsg || hint),
-      code: busy ? "AI_BUSY" : "AI_UPSTREAM",
-      upstreamStatus: upstream.status
+      error: lastBusy
+        ? "AI 服务繁忙（上游限流），请 30 秒后再试；可先用规则自检或手动方式"
+        : ("AI 服务暂时不可用" + (lastErrMsg ? "：" + lastErrMsg : "") + "，可先用规则自检或手动方式"),
+      code: lastBusy ? "AI_BUSY" : "AI_UNAVAILABLE",
+      upstreamStatus: lastStatus || 0,
+      tried: modelChain
     }), {
-      status: upstream.status === 402 ? 429 : upstream.status,
+      status: lastStatus || 503,
       headers: {
         "Content-Type": "application/json; charset=utf-8",
         "Cache-Control": "no-store",
-        ...(busy ? { "Retry-After": "30" } : {})
+        ...(lastBusy ? { "Retry-After": "30" } : {})
       }
     });
   }
+
+  // 兜底：理论上到不了这里（上面的循环已覆盖错误分支）
+  // 选中的模型可能与初始候选不同（降级链），缓存键按实际模型重算，避免不同模型的结果串味
+  const finalKey = useCache
+    ? cacheKey([providerName, model, payload.messages || [], payload.maxTokens || 4000, payload.forceJson !== false])
+    : "";
 
   // 正常：逐字节流式透传上游 SSE；同时把全文攒下来写入缓存，供下次直接回放。
   let acc = "";
@@ -366,7 +403,7 @@ export default async (req) => {
     },
     flush() {
       clearTimeout(timer);
-      if (useCache && acc) cachePut(cKey, acc);
+      if (useCache && acc) cachePut(finalKey, acc);
     }
   });
 
