@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-01.json",
+  "title": "HSK6 翻译 · 一条手工绣的被子",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我母亲出嫁时带了一条手工绣的被子，红色底子，上面绣着两只喜鹊和一枝梅花。绣这条被子花了整整一年，是她自己一针一线做的。她说那时候没有别的准备，被子就是脸面。现在这条被子收在樟木箱里，不再拿出来盖，只在每年入冬前摊开晒一次太阳。我妹妹结婚时想要一条一样的，可没有人会绣了，最后买了一条机绣的。母亲看了一会儿说：好看是好看，就是快得不像过日子。",
+  "requirements": [
+   "保留工艺细节",
+   "说明性词语可以略加解释"
+  ]
+ },
+ "reference": {
+  "model": "When my mother married, she brought a hand-embroidered quilt: red ground, with two magpies and a branch of plum blossom stitched on it. It took her a whole year, one stitch at a time, and she made it herself. She says there was nothing else to prepare in those days; the quilt was your face. The quilt is now folded in a camphor chest. It is no longer used for sleeping; it is only spread out in the sun once a year, just before winter. When my younger sister married she wanted an identical one, but nobody can embroider like that any more, so in the end she bought a machine-made quilt. My mother looked at it for a while and said: it is beautiful, but it was made too fast to be a life.",
+  "notes": [
+   "红底、喜鹊、梅花三处细节",
+   "一年、一针一线的成本",
+   "结尾母亲那句话要留住语气"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

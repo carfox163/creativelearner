@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-14.json",
+  "title": "HSK6 翻译 · 回村的大学生",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "小林是我们村第一个考上重点大学的人，毕业后在城里工作了三年，前年回村当了村干部。他回来的理由很实在：父母年纪大了，村里的地荒着，他在城里一个月七千，房租就要三千。回村以后他做的事很具体：把村里的桃子做成礼盒在网上卖，找老师来教老人用手机，把废弃的小学改成了图书室。困难也不少：有人说他待不长，有人不理解他为什么不要城里的工作。他说，我就想让村子别那么快空掉。",
+  "requirements": [
+   "写选择与困难",
+   "写真实处境"
+  ]
+ },
+ "reference": {
+  "model": "Xiao Lin was the first person in our village to get into a top university. After graduating he worked in the city for three years, and the year before last he came back to be a village official. His reasons were practical: his parents are getting old, the village fields lie idle, and in the city he earned seven thousand a month with three thousand going on rent. What he has done since is concrete: packing the village peaches as gift boxes and selling them online, finding teachers to show old people how to use phones, turning the abandoned primary school into a library. There are difficulties too: some say he will not stay long, others cannot understand why he gave up a city job. He says he simply wants the village not to empty out so fast.",
+  "notes": [
+   "第一个考上重点大学、七千三千",
+   "三件具体的事",
+   "结尾一句朴素的动机"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

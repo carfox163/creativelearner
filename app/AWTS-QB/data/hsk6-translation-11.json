@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-11.json",
+  "title": "HSK6 翻译 · 一只樟木箱",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我家有一只樟木箱，是我奶奶的嫁妆，深褐色，四角包着铜皮，锁是一把老式的铜锁，钥匙早就丢了。箱子里现在装的是旧照片、几件没人穿的毛衣、一沓信，还有我爷爷的一副老花镜。打开的时候有一股樟木味，很冲，但很好闻。我母亲每年夏天把它搬到阳台上晒一次，说这样不生虫。她不许我们把它扔掉，也不许卖，说这箱子比我们都老，得留着。",
+  "requirements": [
+   "写物件与家族",
+   "气味、声音等感官细节"
+  ]
+ },
+ "reference": {
+  "model": "Our family has a camphor chest that was my grandmother's dowry: dark brown, with brass corners and an old brass lock whose key was lost long ago. Inside are old photographs, a few sweaters nobody wears, a bundle of letters and my grandfather's reading glasses. When you open it there is a strong smell of camphor, sharp but pleasant. Every summer my mother carries it onto the balcony to air in the sun, saying this keeps the insects away. She will not let us throw it out or sell it: the chest is older than any of us, she says, and it has to be kept.",
+  "notes": [
+   "深褐、铜皮、铜锁的外形",
+   "箱内四类物件",
+   "母亲那句「比我们都老」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

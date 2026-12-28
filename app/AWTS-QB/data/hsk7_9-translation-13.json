@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-13.json",
+  "title": "HSK7-9 翻译 · 搬家与人情",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "在城里搬家，多数人不通知邻居，搬完就走。在老家的镇上不一样：搬家要请客，亲戚邻居都来，帮忙抬柜子、搬米缸，中午摆几桌。这份人情是有账的：今天他帮你搬，明天他盖房你得去。年轻人常觉得这是负担，能躲就躲。可也有人说，正是这些躲不开的往来，让一个人在生病、出事的时候不至于没人管。人情贵，人情也管用，两句话都对。",
+  "requirements": [
+   "写人情往来",
+   "写出矛盾"
+  ]
+ },
+ "reference": {
+  "model": "In the city, most people do not tell the neighbours when they move; they simply go. In the town where I come from it is different: a move means inviting guests. Relatives and neighbours come, help carry the cupboard and the rice jar, and at noon several tables are laid. This kindness is kept on account: he helps you move today, and tomorrow when he builds a house you must go. Young people often find it a burden and avoid it where they can. But others say it is exactly these obligations that cannot be avoided which ensure a person is not left alone when he falls ill or something goes wrong. Kindness is expensive and kindness works; both are true.",
+  "notes": [
+   "城里不通知邻居",
+   "抬柜子、搬米缸、摆几桌",
+   "「人情贵，也管用」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

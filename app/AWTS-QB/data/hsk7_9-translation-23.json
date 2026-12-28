@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-23.json",
+  "title": "HSK7-9 翻译 · Reading in the Age of Notifications",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "I used to think I had lost the ability to read. I would open a book, read two pages, and feel a small pull towards the phone. Then I tried an experiment: the phone in another room, a paper timer set for forty minutes, and nothing else on the desk. I read thirty pages without difficulty. The ability had not gone anywhere; it had simply been out-competed. That is a different problem, and a much more hopeful one. What attention needs is not more discipline but fewer competitors, and that is something you can arrange. I still keep the phone in another room when I work; it is not virtue, only architecture.",
+  "requirements": [
+   "写注意力问题",
+   "提出对策"
+  ]
+ },
+ "reference": {
+  "model": "我以前以为自己失去了读书的能力。一打开书，读两页，就感到有一点力在把我拉向手机。后来我做了一个试验：手机放到另一个房间，桌上放一个纸质的四十分钟计时器，别的什么都不放。我毫无困难地读了三十页。能力并没有消失，它只是被比下去了。这是一个不同的问题，也是一个有希望得多的问题。注意力需要的不是更强的意志，而是更少的对手，而这件事是可以安排的。我现在工作时还是把手机放在另一个房间——这不是德性，只是布置。",
+  "notes": [
+   "读两页就被拉走",
+   "四十分钟计时器这个设置",
+   "「能力被比下去，不是消失」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

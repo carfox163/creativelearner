@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-19.json",
+  "title": "HSK7-9 翻译 · My Grandfather's Tools",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My grandfather's tools hang in his workshop exactly as he left them: a plane with a repaired handle, three chisels of different widths, a wooden rule worn pale at the numbers he used most. Nobody has touched them for eleven years. My aunt wants to clear the room for storage, and the family has argued about it twice. What I cannot explain to them is that the tools are not valuable; the arrangement is. He put them there in that order, and that order is the only record left of how he worked. A workshop is not a place; it is a way of putting things down, and once that is disturbed, the skill goes with it.",
+  "requirements": [
+   "写器物与记忆",
+   "细节具体"
+  ]
+ },
+ "reference": {
+  "model": "我祖父的工具还挂在他的工作间里，跟他离开时一模一样：一把修过手柄的刨子、三把宽窄不同的凿子、一把木尺，常用到的刻度已经磨得发白。十一年没人动过它们。我姑姑想把这间屋子腾出来放东西，家里已经为此争过两次。我没法跟他们解释清楚的是：这些工具本身不值钱，值钱的是它们的摆法。他把它们按那个顺序放在那儿，那个顺序是他干活方式留下的唯一记录。工作间不是一个地方，是一种摆放东西的方式；这种方式一旦被打乱，手艺也就跟着走了。",
+  "notes": [
+   "修过手柄的刨子、三把凿子",
+   "十一年没人动、争过两次",
+   "「工具不值钱，摆法值钱」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

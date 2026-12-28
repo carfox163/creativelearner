@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-02.json",
+  "title": "HSK6 翻译 · 街角的理发店",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我们街角有一家理发店，开了三十多年，店主姓李，手艺是跟父亲学的。店里只有一把椅子、一面镜子、一把推子。他不做烫染，只剪头发，剪一个人十块钱。来的多是老人和孩子，也有开着车从别的区过来的中年人，说从小在这儿剪，习惯了。他剪得很快，很少说话，剪完用毛刷在你脖子上扫两下，就算完了。有人劝他把店重新装修一下，涨价，他摇头说：钱够用就行，我一天剪二十个人，剪完回家吃饭。",
+  "requirements": [
+   "写人物与场景",
+   "保留对话的感觉"
+  ]
+ },
+ "reference": {
+  "model": "There is a barber shop on the corner of our street that has been open for more than thirty years. The owner is surnamed Li, and he learned the trade from his father. Inside there is one chair, one mirror and a pair of clippers. He does no perming or dyeing, only haircuts, ten yuan each. Most of his customers are old people and children, though middle-aged men drive over from other districts, saying they have had their hair cut here since childhood and are used to it. He works fast and says little, and when he finishes he brushes your neck twice with a soft brush. People urge him to renovate and raise the price; he shakes his head: enough money is enough, I cut twenty heads a day and then I go home for dinner.",
+  "notes": [
+   "一椅一镜一推子的极简",
+   "十块钱这个价格符号",
+   "口语式引语不要写成书面腔"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

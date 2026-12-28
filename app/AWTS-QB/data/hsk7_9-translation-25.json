@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-25.json",
+  "title": "HSK7-9 翻译 · A Teacher Who Never Raised Her Voice",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The best teacher I had never raised her voice. She taught chemistry to classes of fifty and kept order by standing still. When the room became noisy she would stop talking and wait, looking at no one in particular, until the noise died. It sometimes took two minutes, and those two minutes felt very long. What she taught me was not chemistry but a fact about authority: it does not need volume. Anyone who has to shout has already lost something. I have thought about this in many rooms since, and it has usually been true. The people I have seen shout most are also the ones whose instructions are least followed.",
+  "requirements": [
+   "写教育方式",
+   "写出效果"
+  ]
+ },
+ "reference": {
+  "model": "我遇到过的最好的老师从来不大声说话。她教化学，一个班五十人，靠站着不动就能维持秩序。教室吵起来的时候，她就停下来等着，不看任何一个人，一直到声音自己消失。有时候要等两分钟，那两分钟显得很长。她教给我的不是化学，而是一件关于权威的事：权威不需要音量。需要喊的人，已经失去了什么东西。后来我在很多场合想起这句话，而且多数时候它是对的。我见过最爱喊的人，也往往是话最没人听的人。",
+  "notes": [
+   "五十人、靠站着不动",
+   "停讲等两分钟",
+   "「需要喊的人已经失去了什么」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

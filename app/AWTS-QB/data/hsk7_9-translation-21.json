@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-21.json",
+  "title": "HSK7-9 翻译 · A House With Two Doors",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My grandmother's house has two doors. The front door faces the road and was used for guests; the back door opens onto the vegetable garden and was used by the family. Which door you came in by told everyone how formal the visit would be. When the old house was renovated, my uncle wanted to close the back door and make one entrance, for convenience. My grandmother refused. She said a house needs a door you can come in without knocking. I did not understand it then. I think I do now. A door you can come in without knocking is a door that says you already belong here.",
+  "requirements": [
+   "写空间与关系",
+   "写出观察"
+  ]
+ },
+ "reference": {
+  "model": "我祖母的房子有两个门。前门冲着路，是给客人走的；后门通向菜地，是家里人走的。你从哪个门进来，大家就知道这次来访有多正式。老房子翻修的时候，我叔叔想封掉后门，只留一个入口，图方便。祖母不同意。她说，一个家得有一个不用敲门就能进的门。那时候我不明白这句话。现在我想我明白了。一个不用敲门就能进的门，等于在说：你本来就属于这里。",
+  "notes": [
+   "前门客人、后门家人",
+   "翻修时封后门的提议",
+   "「不用敲门就能进的门」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

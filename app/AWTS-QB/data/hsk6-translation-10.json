@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-10.json",
+  "title": "HSK6 翻译 · 学校食堂的变化",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我教书二十年，学校食堂变了三次。最早是大锅菜，一个窗口，五个菜，学生排队十分钟，吃完就走。后来承包给公司，窗口多了，有面、有饭、有麻辣烫，价格也涨了。最近两年又改回学校自己办，理由是安全和营养。现在的做法是：每天公示菜谱和进货单，油和盐都有上限，一份饭必须有一个荤菜两个素菜。学生抱怨说不好吃了，可是剩饭少了很多，这大概是另一种进步。",
+  "requirements": [
+   "写具体变化",
+   "用对比"
+  ]
+ },
+ "reference": {
+  "model": "I have taught for twenty years and the school canteen has changed three times. At first it served big-pot dishes from a single counter, five choices, with students queueing for ten minutes and leaving as soon as they had eaten. Then it was contracted out to a company: more counters, noodles, rice, spicy hot pot, and higher prices. In the last two years the school took it back, for reasons of safety and nutrition. The practice now is to post the menu and the purchase list every day, to cap oil and salt, and to require one meat dish and two vegetable dishes in every meal. Students complain that it tastes worse, but much less food is thrown away, which is perhaps another kind of progress.",
+  "notes": [
+   "三次变化的时间线",
+   "公示菜谱进货单等做法",
+   "「另一种进步」的收尾"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

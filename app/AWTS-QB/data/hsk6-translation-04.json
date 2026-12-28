@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-04.json",
+  "title": "HSK6 翻译 · 高铁通到县城以后",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我们县的高铁站是前年通的，到省城只要四十分钟，以前坐大巴要三个半小时。变化不只是快。年轻人回来得勤了，周末回家吃顿饭，晚上再回去上班；县里的水果当天就能送到城里的超市，价格比以前高一点；也有相反的：一些人在县城赚钱，去省城花钱，商场和电影院反而冷清了。县里的干部说，高铁是一把双刃刀，它把人送进来，也把人送出去。关键是我们能不能给人一个留下来的理由。",
+  "requirements": [
+   "写交通带来的变化",
+   "两方面都要写"
+  ]
+ },
+ "reference": {
+  "model": "The high-speed rail station in our county opened the year before last. It takes forty minutes to the provincial capital; by long-distance bus it used to take three and a half hours. The change is not only about speed. Young people come back more often, home for a meal at the weekend and back to work in the evening; the county's fruit reaches city supermarkets the same day and sells for a little more. There is the other side too: some people earn in the county and spend in the capital, so the shopping centre and the cinema have become quieter. A county official says high-speed rail is a double-edged sword: it brings people in and it takes people out. What matters is whether we can give them a reason to stay.",
+  "notes": [
+   "四十分钟与三个半小时的对比",
+   "水果进城与消费外流两极",
+   "双刃剑那句要译得利落"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

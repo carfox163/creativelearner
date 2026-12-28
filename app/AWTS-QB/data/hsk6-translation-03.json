@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-03.json",
+  "title": "HSK6 翻译 · 长江十年禁渔",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "从二〇二一年开始，长江干流和重要支流实行十年禁渔。原因是几十年的过度捕捞，加上航运和水污染，江里的鱼越来越少，有的种类已经很多年没有见到了。禁渔以后，二十多万渔民上岸，改做别的工作，政府给他们补贴和培训。三年过去，一些地方已经能看到鱼群回到浅水区，江豚出现的次数也多了。一位老渔民说，他打了四十年鱼，现在改行开船带游客看江，第一次觉得这条江还在。",
+  "requirements": [
+   "说明政策与原因",
+   "数字要准确"
+  ]
+ },
+ "reference": {
+  "model": "Since 2021, a ten-year fishing ban has been in force on the main stream and major tributaries of the Yangtze. The reason was decades of overfishing, together with shipping and water pollution: fish in the river had become fewer and fewer, and some species had not been seen for many years. After the ban, more than two hundred thousand fishermen came ashore and took other work, with subsidies and training from the government. Three years on, in some places schools of fish can again be seen returning to the shallows, and finless porpoises appear more often. An old fisherman says he fished for forty years and now runs a boat taking visitors to see the river; for the first time he feels the river is still there.",
+  "notes": [
+   "年份与十年期限",
+   "二十多万人上岸",
+   "老渔民那条结尾的转折"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

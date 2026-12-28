@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-15.json",
+  "title": "HSK6 翻译 · 山里的校车",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我们县是山区，很多孩子上学要走两个多小时。二〇一九年起，县里开了十二辆校车，跑十九条线路，最远的一趟单程要五十分钟。车是黄色的，座位比普通车小，司机都经过专门培训，每辆车还有一个跟车的老师，负责点名和照看。一年下来，走路上学的孩子从三千多降到四百多。有家长说，以前冬天天不亮就要出门，孩子的手年年生冻疮，现在能在家吃完早饭再走。",
+  "requirements": [
+   "说明背景与做法",
+   "数字准确"
+  ]
+ },
+ "reference": {
+  "model": "Our county is mountainous and many children used to walk more than two hours to school. In 2019 the county put twelve school buses on the road, covering nineteen routes; the longest single trip takes fifty minutes. The buses are yellow, the seats smaller than usual, the drivers specially trained, and each bus carries a teacher who takes the roll and looks after the children. Within a year the number of children walking to school fell from over three thousand to a little over four hundred. One parent says that in the past children set off before dawn in winter and had chilblains on their hands every year; now they can eat breakfast at home before leaving.",
+  "notes": [
+   "十二辆车、十九条线、五十分钟",
+   "黄色车身、小座位、跟车老师",
+   "三千多降到四百多"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

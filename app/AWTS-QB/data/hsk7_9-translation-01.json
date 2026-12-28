@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-01.json",
+  "title": "HSK7-9 翻译 · 一座城的早晨",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "五点四十，城还没醒透。环卫工把最后一段路扫完，推车往桥下走；卖豆浆的女人把三轮车支在巷口，掀开棉被，热气一下涌上来；面馆的师傅开始揉第一团面，手掌按在案板上，声音很闷，一下一下，像心跳。六点二十，第一批上学的孩子来了，书包挂在椅背上，一碗面吃得很急。七点，街上开始堵，谁也不再说话，各自赶路。这座城的早晨从来不属于游客，它属于这些每天重复同一套动作的人。",
+  "requirements": [
+   "保留市井细节",
+   "句式可以长短交错"
+  ]
+ },
+ "reference": {
+  "model": "At twenty to six the city is not fully awake. The street sweeper finishes the last stretch, pushes his cart under the bridge; the woman who sells soy milk props her tricycle at the mouth of the lane, lifts the quilt, and steam rises at once; the noodle cook begins to knead the first lump of dough, his palm pressing the board with a dull sound, again and again, like a heartbeat. At twenty past six the first children arrive, schoolbags on the backs of chairs, eating a bowl of noodles in a hurry. By seven the street is jammed and nobody speaks; everyone is on their way. The morning of this city has never belonged to visitors. It belongs to the people who repeat the same movements every day.",
+  "notes": [
+   "三个具体人物三段动作",
+   "揉面声比作心跳",
+   "结尾「不属于游客」的判断"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

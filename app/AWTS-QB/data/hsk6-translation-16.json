@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-16.json",
+  "title": "HSK6 翻译 · The Repair Café",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Once a month, a church hall in my neighbourhood turns into a repair café. People bring broken lamps, torn bags, dead radios and bicycles with loose brakes. Four or five volunteers sit behind tables with screwdrivers and soldering irons, and they fix what they can, free of charge. The rule is that you stay and watch, so that next time you can do it yourself. Last month an old man brought a kettle that had stopped working; a girl of about fourteen took it apart, found a burnt wire and replaced it in twenty minutes. He clapped. She looked embarrassed and pleased at the same time. Nothing here is thrown away quickly, and that is the point.",
+  "requirements": [
+   "译出活动性质",
+   "注意被动与短句"
+  ]
+ },
+ "reference": {
+  "model": "每个月有一个星期六，我们社区的一间教堂大厅会变成「修理咖啡馆」。人们带着坏掉的台灯、破了口的包、不出声的收音机、刹车松了的自行车来。四五个志愿者坐在桌子后面，手里拿着螺丝刀和电烙铁，能修的就修，不收钱。规矩是：你得站在旁边看着，这样下次可以自己动手。上个月一位老人拿来一个不工作的水壶，一个十四五岁的女孩把它拆开，找到一根烧断的线，二十分钟就换好了。老人鼓起掌来。她有点不好意思，又明显很高兴。在这里，东西不会被很快扔掉，而这正是它的意思。",
+  "notes": [
+   "repair café 译为「修理咖啡馆」并略作说明",
+   "十四五岁女孩修水壶的高光",
+   "结尾「the point」要译出用意"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-26.json",
+  "title": "HSK6 翻译 · The Old Cinema",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The old cinema in my town has one screen and two hundred and forty seats. It opened in 1978, closed in 2005, and reopened five years ago after a local group raised money to repair the roof. It shows two films a week, usually old ones, plus whatever new release the big chains do not want. Tickets cost twenty yuan, and the popcorn is made in a small machine behind the counter. On Sundays there is a children's matinee. The seats are not comfortable and the sound is not perfect, but people come, and afterwards they stand outside talking, which does not happen at the shopping centre.",
+  "requirements": [
+   "写场所的衰与存",
+   "数字具体"
+  ]
+ },
+ "reference": {
+  "model": "我们镇上的老电影院只有一块银幕、二百四十个座位。它一九七八年开业，二〇〇五年关门，五年前本地一个团体筹钱修了屋顶，又重新开了。一周放两部片子，多是老片，加上院线不想要的新片。票价二十块，爆米花是柜台后面一台小机器做的。星期天有儿童场。椅子不舒服，声音也不完美，可是有人来，散场以后大家站在门口聊天——这在商场里的电影院是看不到的。",
+  "notes": [
+   "一块银幕、二百四十座、三个年份",
+   "二十块票价与自制爆米花",
+   "散场站在门口聊天这个对照"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

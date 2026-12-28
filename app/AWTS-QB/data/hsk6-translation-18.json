@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-18.json",
+  "title": "HSK6 翻译 · Learning to Cook from My Grandmother",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My grandmother never used a recipe. When I asked how much salt, she said \"as much as feels right\"; when I asked how long to cook it, she said \"until it smells done\". For two years I wrote down what she did, guessing at the quantities, and my food was never quite the same. Then one day she told me to put the notebook away and just watch her hands. That was the lesson. Cooking, she said, is not information, it is timing, and timing cannot be written down. I still cannot make her soup, but I have stopped measuring everything, and my food has improved.",
+  "requirements": [
+   "写传授过程",
+   "保留口语"
+  ]
+ },
+ "reference": {
+  "model": "我奶奶做饭从来不看菜谱。我问放多少盐，她说「看着放」；我问煮多久，她说「闻到香味就好了」。有两年时间我把她的做法记在本子上，分量靠猜，做出来总是不太一样。后来有一天，她让我把本子收起来，只看她的手。那一课我记到今天。她说，做饭不是资料，是火候，火候写不下来。我到现在也做不出她那种汤，但我不再什么都拿秤称了，菜反而好吃了。",
+  "notes": [
+   "「看着放」「闻到香味」两句要口语化",
+   "两年记笔记的失败",
+   "火候不可书写这个道理"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

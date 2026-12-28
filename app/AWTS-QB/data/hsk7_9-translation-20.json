@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-20.json",
+  "title": "HSK7-9 翻译 · Learning to Say No",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "It took me until my thirties to learn to say no, and I learned it badly at first. I refused everything for a few months, which damaged two friendships, and then I found a middle way. Now when I am asked to do something I say: let me check my week and tell you tomorrow. That single day changes everything, because it turns an automatic yes into a decision. People rarely mind waiting a day. What they mind is being told yes and then quietly let down, which is what I used to do, and which I now think is the more impolite of the two.",
+  "requirements": [
+   "写改变的过程",
+   "写出代价"
+  ]
+ },
+ "reference": {
+  "model": "我学到说「不」的时候已经三十几岁了，而且一开始学得很糟。有几个月我什么都拒绝，弄坏了两段友情，后来才找到一条中间的路：现在有人找我做事，我就说——我看一下这周的安排，明天答复你。这一天改变了一切，因为它把自动的「好」变成了一个决定。别人很少介意等一天。他们介意的是你答应了，然后又悄悄地不做——那正是我以前的做法，也是我现在认为更不礼貌的那一种。",
+  "notes": [
+   "先说「学得很糟」",
+   "「让我看一下这周」这个缓冲句",
+   "「答应了又悄悄不做更不礼貌」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

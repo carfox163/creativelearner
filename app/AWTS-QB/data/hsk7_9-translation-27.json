@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-27.json",
+  "title": "HSK7-9 翻译 · Why I Keep a Paper Diary",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "I have kept a paper diary for fourteen years, and people ask why I do not use an app. The honest answer is that writing by hand is slow, and slowness is the point. In an app I can search any date, and the searching makes the entries feel like data. On paper I have to turn pages, and turning pages is how I find things I was not looking for: a sentence from three years ago that turns out to be about now. I have never reread the whole thing. I do not want to; I want it to be there.",
+  "requirements": [
+   "写习惯与理由",
+   "写出对比"
+  ]
+ },
+ "reference": {
+  "model": "我记纸质日记记了十四年，别人问我为什么不用软件。老实的回答是：手写很慢，而慢正是重点。在软件里我能搜任何一天，而搜索让这些记录变得像数据。在纸上我得翻页，而翻页才让我找到本来没在找的东西：三年前的一句话，说的恰好是现在。我从来没有从头到尾重读过。我不想重读，我只想让它在那儿。",
+  "notes": [
+   "十四年、为什么不用软件",
+   "翻页与搜索的差别",
+   "「我只想让它在那儿」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

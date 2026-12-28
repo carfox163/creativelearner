@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-26.json",
+  "title": "HSK7-9 翻译 · The Village That Moved",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "In 2016 a village of about four hundred people was moved, because the ground beneath it was sinking. The new houses were built eleven kilometres away, with running water and gas, and everyone agreed they were better. What did not move was the cemetery, the two wells, and the shape of the streets, which had followed a stream. Older residents still walk in circles without knowing why. One woman told me she keeps going to the wrong side of her new kitchen, because that is where the salt used to be. The new streets are wider and cleaner, and nobody can find anybody's house without a number on the door.",
+  "requirements": [
+   "写迁移与安置",
+   "数字与时间"
+  ]
+ },
+ "reference": {
+  "model": "二〇一六年，一个大约四百人的村子整体搬迁了，因为地在下沉。新房子盖在十一公里外，有自来水和天然气，大家都承认比原来好。没有搬走的是墓地、两口井，还有那些顺着一条小溪长出来的街道形状。年纪大的居民到现在还会莫名地绕着圈走。一位妇女告诉我，她老是走到新厨房错的那一边去，因为盐以前就放在那儿。新街道更宽、更干净，可要是门上没有号码，谁也找不到谁家。",
+  "notes": [
+   "四百人、地在下沉",
+   "没搬走的三样东西",
+   "她在厨房走错边这个细节"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

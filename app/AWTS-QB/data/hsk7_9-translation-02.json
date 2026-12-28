@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-02.json",
+  "title": "HSK7-9 翻译 · 老手艺的定价",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "一把手工打的菜刀卖三百块，机器做的卖四十。有人说不值，都是切菜。打刀的人不争辩，只说：这把刀你能用三十年，钝了我给你磨。三百块里，一半是钢，四成是三十年的手艺，剩下一成是磨刀的那几次。机器做的刀切三个月就卷刃，扔了也不心疼，因为它本来就没打算陪你三十年。所以真正被定价的不是铁，是时间和承诺。凡是能陪你很久的东西，都贵在它愿意负责。",
+  "requirements": [
+   "说明定价逻辑",
+   "用对比"
+  ]
+ },
+ "reference": {
+  "model": "A hand-forged kitchen knife sells for three hundred yuan; a machine-made one for forty. People say it is not worth it, that both cut vegetables. The blacksmith does not argue. He only says: this knife will last you thirty years, and when it dulls I will sharpen it. Of the three hundred, half is steel, four tenths are thirty years of skill, and the last tenth is those few sharpenings. The machine-made knife curls at the edge in three months, and nobody minds throwing it away, because it never intended to stay with you for thirty years. So what is really priced is not iron but time and promise. Anything that stays with you a long time is expensive because it is willing to be responsible.",
+  "notes": [
+   "三百块与四十的对照",
+   "成本拆成三段比例",
+   "「定价的是时间与承诺」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-17.json",
+  "title": "HSK7-9 翻译 · A Week Without a Phone",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "For one week I left my phone in a drawer and used only a paper map, a watch and coins. The first two days were mostly irritation: I kept reaching for a pocket that had nothing in it. By the fourth day something odd happened. I began to notice the ends of streets. Normally when I walk I am already thinking about the next thing; without the phone there was no next thing to think about, so the walk itself became the content. I did not become calmer or wiser. I simply had more room in my head, and I have not entirely given that room back.",
+  "requirements": [
+   "写实验与发现",
+   "写出反差"
+  ]
+ },
+ "reference": {
+  "model": "有一个星期，我把手机放在抽屉里，只用纸质地图、手表和硬币。头两天主要是烦：我总去摸那个什么都没有的口袋。到第四天，奇怪的事情发生了。我开始注意到街道的尽头。平时走路的时候我已经在想下一件事；没有手机，就没有下一件事要想，于是走路本身成了内容。我没有变得更平静，也没有变得更聪明。我只是脑子里多出了一点空间，而那点空间，我到现在也没有完全还回去。",
+  "notes": [
+   "纸地图、手表、硬币三样替代",
+   "摸空口袋的反应",
+   "「走路本身成了内容」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

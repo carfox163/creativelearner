@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-17.json",
+  "title": "HSK6 翻译 · A Village Postman",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Old Chen has delivered mail in the mountain villages for twenty-six years. His route is forty kilometres long and he covers it on a motorbike, whatever the weather. There are eleven villages on the route, and in some of them the only person left is an elderly couple. He does not only deliver letters. He brings medicine from the town, pays electricity bills for people who cannot get to the bank, and reads letters aloud to those who cannot see well. Parcels from online shops have made his bag heavier in recent years, but letters have almost disappeared. He says he misses letters, because a letter tells you something about the person who wrote it.",
+  "requirements": [
+   "写职业与路线",
+   "数字具体"
+  ]
+ },
+ "reference": {
+  "model": "老陈在山区的村子里送了二十六年信。他的路线有四十公里，骑摩托车走，不管天气怎么样。路上有十一个村子，其中有些村子只剩下老两口。他送的不只是信。他替人从镇上带药，替去不了银行的人交电费，还给眼睛不好的人念信。这几年网上买的东西多了，他的邮包越来越重，可信几乎没有了。他说他有点想念信，因为一封信会告诉你写信的人是什么样的人。",
+  "notes": [
+   "二十六年、四十公里、十一个村",
+   "带药、交电费、念信三件事",
+   "结尾「信告诉你写信的人」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

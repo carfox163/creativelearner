@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-22.json",
+  "title": "HSK6 翻译 · The Night Bus",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The last bus leaves the terminus at eleven forty. The passengers are few and quiet: a nurse finishing her shift, two kitchen workers who smell of cooking oil, a student with a laptop, and a man who always sits at the back and sleeps until the end of the line. The driver knows most of them by their stops. He waits an extra half minute for the nurse if she is running, and once he drove two blocks out of his way to leave the student closer to her building. Nobody thanked him out loud. It is that kind of bus.",
+  "requirements": [
+   "写夜间的乘客",
+   "写出氛围"
+  ]
+ },
+ "reference": {
+  "model": "末班车十一点四十从总站开出。乘客很少，也很安静：一个刚下夜班的护士、两个身上有油烟味的厨房工人、一个抱着笔记本电脑的学生，还有一个总坐在最后一排、一直睡到终点站的男人。司机基本都知道他们在哪一站下。护士要是跑着过来，他会多等半分钟；有一次他绕了两条街，就为了让学生离她住的那栋楼近一点。没有人当面道谢。这趟车就是这样。",
+  "notes": [
+   "十一点四十、四类乘客",
+   "多等半分钟、绕两条街两件事",
+   "「没有人当面道谢」的分寸"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

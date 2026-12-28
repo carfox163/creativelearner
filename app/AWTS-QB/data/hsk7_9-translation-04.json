@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-04.json",
+  "title": "HSK7-9 翻译 · 城市的边界",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "三十年前，出了城门就是庄稼地，一条土路把城和村分开，界线清楚得不用标。现在这条线没有了：城一路长出去，村子被包在里面，成了「城中村」，菜地在几年里变成小区，只剩下几棵老树和一条还叫旧名字的路。界线消失以后，麻烦也来了：这里算城还是算村？谁来修下水道？孩子去哪儿上学？行政上可以划一条线，生活上却划不清。城市的边界不只是地图上的一条，它还是责任的分界。",
+  "requirements": [
+   "写空间的变化",
+   "避免堆叠形容"
+  ]
+ },
+ "reference": {
+  "model": "Thirty years ago, once you were through the city gate there was farmland; a dirt road separated town from village, and the line was so clear that nobody needed to mark it. That line is gone now. The city grew outward, the villages were swallowed and became urban villages, the vegetable plots turned into housing estates within a few years, and all that is left are a few old trees and a road that still goes by its old name. With the line gone, the trouble came: is this the city or the village? Who lays the drains? Where do the children go to school? Administratively a line can be drawn; in daily life it cannot. The edge of a city is not only a line on a map; it is also the boundary of responsibility.",
+  "notes": [
+   "土路与界线的旧景象",
+   "城中村、菜地变小区",
+   "三个追问引出责任问题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

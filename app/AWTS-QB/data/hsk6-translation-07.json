@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-07.json",
+  "title": "HSK6 翻译 · 月饼与团圆",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "中秋的月饼这几年卖得越来越花：冰皮的、流心的、小龙虾馅的，包装比饼贵。可我家里还是买最普通的那种，五仁或者豆沙，一盒八个，切开分着吃。我母亲有个习惯，一定要等全家到齐了才切。她说月饼是圆的，人也得圆的，少一个人就不算过节。去年我弟弟在外地回不来，她把那一份留着，冻在冰箱里，等他春节回来才拿出来。月饼冻了半年，硬得像石头，他还是吃了。",
+  "requirements": [
+   "写食物与情感",
+   "避免直译成语"
+  ]
+ },
+ "reference": {
+  "model": "In recent years mooncakes have become fancier and fancier: snow-skin, custard-filled, even crayfish-filled, with packaging that costs more than the cakes. But my family still buys the plainest kind, five-kernel or red bean paste, eight in a box, cut and shared. My mother has a habit: she will not cut one until the whole family is together. Mooncakes are round, she says, and people should be round too; with one person missing it is not really a festival. Last year my younger brother could not come home, so she kept his share in the freezer and took it out when he came back at Spring Festival. It had been frozen for six months and was hard as a stone, but he ate it.",
+  "notes": [
+   "列举的花样要译得简练",
+   "「圆的」双关要保留",
+   "冻半年那个细节是文眼"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-21.json",
+  "title": "HSK6 翻译 · A Second-Hand Bookshop in Shanghai",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The bookshop is on the second floor of an old building, up a narrow staircase that creaks. There are perhaps eight thousand books, arranged by nothing in particular, and a cat that sleeps on the philosophy shelf. The owner is a woman in her seventies who has run the place since she retired. She does not use a computer and keeps the accounts in a notebook. Students come to look for textbooks, and old men come to argue about history. She says the shop survives because the rent was fixed thirty years ago, and when she goes, it will go too.",
+  "requirements": [
+   "写空间与人物",
+   "写气味与声音"
+  ]
+ },
+ "reference": {
+  "model": "书店在一栋老楼的二层，要走一段会响的窄楼梯。里面大概有八千本书，摆放没什么规律，还有一只猫睡在哲学那一排上。老板是一位七十多岁的女士，退休以后就一直开着这家店。她不用电脑，账记在本子上。学生来找教材，老先生们来争历史。她说这家店能开下去，是因为房租三十年前就定死了；等她走了，店也就没了。",
+  "notes": [
+   "窄楼梯会响、猫睡哲学架",
+   "不用电脑、账记本子",
+   "房租定死与「她走了店就没了」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

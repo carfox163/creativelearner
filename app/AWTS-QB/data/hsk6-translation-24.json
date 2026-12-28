@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-24.json",
+  "title": "HSK6 翻译 · My Neighbour's Balcony Garden",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My neighbour grows vegetables on a balcony of four square metres: tomatoes in old paint buckets, spring onions in cut plastic bottles, and a grape vine that has climbed up a rope to the floor above. When the tomatoes ripen she leaves a bag of them outside my door, and I leave oranges when I buy too many. We have never had a real conversation; we exchange perhaps twenty words a week. But when her lights were off for three days last month, I knocked. She had been in hospital. Now we nod, and I water her plants when she travels.",
+  "requirements": [
+   "写邻里关系",
+   "写出细节"
+  ]
+ },
+ "reference": {
+  "model": "我邻居在四平方米的阳台上种菜：旧油漆桶里种西红柿，剪开的塑料瓶里种小葱，还有一棵葡萄藤顺着绳子爬到了楼上。西红柿熟了，她就在我门口放一袋；我橘子买多了，也放几个在她门口。我们从来没有真正聊过天，一周大概说二十个字。可上个月她家三天没亮灯，我去敲了门。她住院了。现在我们见面会点头，她出门的时候我帮她浇菜。",
+  "notes": [
+   "四平方米、油漆桶、塑料瓶",
+   "一周二十个字这个量化",
+   "三天没亮灯促成的关系变化"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

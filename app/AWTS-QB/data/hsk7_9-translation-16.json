@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-16.json",
+  "title": "HSK7-9 翻译 · The Sound of the Factory",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The factory my father worked in had one sound that I still remember: not the machines, but the silence at noon when they were switched off. Two thousand people stopped at the same moment, and for about ten minutes the hall was so quiet that you could hear water dripping somewhere. Then the rice boxes were opened and the talking began. He worked there for twenty-two years, and when the factory closed he said the thing he missed was not the wages but that noon. I understand now: a shared silence is a strange kind of company. Twenty years later, in a much quieter office where everyone wears headphones, I still miss that kind of noise.",
+  "requirements": [
+   "译出听觉细节",
+   "保持句子节奏"
+  ]
+ },
+ "reference": {
+  "model": "我父亲工作的那家工厂有一种声音，我到现在还记得：不是机器的声音，是中午停机时的那种安静。两千个人在同一刻停下来，十分钟里整个车间静得能听见某处滴水。然后是饭盒打开的声音，说话的声音开始。他在那儿干了二十二年，工厂关掉的时候他说，他最想念的不是工资，是那个中午。我现在明白：一种共同的安静，是一种很奇怪的陪伴。二十年后，在一间人人戴耳机的安静办公室里，我还是想念那种声响。",
+  "notes": [
+   "不是机器声而是停机后的安静",
+   "两千人同时停下、滴水声",
+   "「共同的安静是奇怪的陪伴」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

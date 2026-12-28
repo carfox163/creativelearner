@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-19.json",
+  "title": "HSK6 翻译 · The Watermelon Seller",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Every summer a man parks his truck at the corner of our road and sells watermelons. He comes from a county four hours away, sleeps in the cab, and stays until the last melon is gone, sometimes for three weeks. He cuts a small triangle out of one melon and offers it to you on the tip of his knife, so you can taste before you buy. His prices are not the lowest, and he knows it. What he sells is the certainty that the melon is good. In September he disappears, and the corner looks strangely empty until the chestnut seller arrives.",
+  "requirements": [
+   "写小生意",
+   "写出季节感"
+  ]
+ },
+ "reference": {
+  "model": "每年夏天，都有一个人把卡车停在我们路口卖西瓜。他从四个小时车程外的一个县来，睡在驾驶室里，一直卖到最后一个瓜没了才走，有时要待三个星期。他会从一个瓜上切下一个小三角，用刀尖递给你尝，尝了再买。他的价钱不是最低的，他自己也知道。他卖的是「这个瓜一定好」这件事。到了九月他就不见了，那个路口空得有点奇怪，一直到卖栗子的人来。",
+  "notes": [
+   "睡驾驶室、待三周",
+   "刀尖递瓜试吃这个动作",
+   "九月消失与栗子接档"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

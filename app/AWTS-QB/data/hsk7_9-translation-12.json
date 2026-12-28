@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-12.json",
+  "title": "HSK7-9 翻译 · 雨天与伞",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "下雨天最能看出一个城市的状态。有伞的人走得快，没伞的人贴着墙走，出租车一辆也拦不到，地铁口挤满了人。也总有人把伞分给别人一半：两个陌生人在一个伞下走一段，到路口各走各的，谁也不问名字。我见过一个中学生把伞给了一个抱孩子的母亲，自己淋着跑。这些事很小，小到第二天就没人记得，可它们是一场雨里唯一让人觉得温度还在的部分。",
+  "requirements": [
+   "写日常观察",
+   "写出层次"
+  ]
+ },
+ "reference": {
+  "model": "A rainy day shows the state of a city better than anything. Those with umbrellas walk fast, those without hug the walls, no taxi can be hailed, and the subway entrance is packed. And there is always someone who shares an umbrella: two strangers walk a stretch under one, part at the crossing, and neither asks the other's name. I once saw a school student give his umbrella to a woman carrying a baby and run off in the rain. These things are small, so small that by the next day nobody remembers them, yet they are the only part of a rainstorm that makes you feel there is still warmth around.",
+  "notes": [
+   "有伞没伞两种走法",
+   "伞下同行不问名字",
+   "中学生让伞这个画面"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

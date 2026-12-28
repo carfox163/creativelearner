@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-08.json",
+  "title": "HSK7-9 翻译 · 修复旧照片",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "朋友把一张旧照片拿来让我修：四个人站在一间土房前，边角已经发霉，中间有一道折痕，正好压在她母亲脸上。她说这是母亲唯一一张年轻时的照片。修复的难处不在技术，在你不知道该恢复多少：把霉点去掉容易，可去掉以后，那种旧的味道也没了；把折痕补上，人脸就变成了一张陌生人的脸。我最后只修了霉、加了对比，折痕留着。她看了半天说，这样好，这样还是她妈妈。",
+  "requirements": [
+   "写手艺与情感",
+   "细节具体"
+  ]
+ },
+ "reference": {
+  "model": "A friend brought me an old photograph to restore: four people standing in front of an earth-walled house, the corners mildewed, a crease down the middle that fell exactly across her mother's face. It is the only picture of her mother when young, she said. The difficulty was not technical but a question of how much to bring back: the mildew is easy to remove, but once removed the old smell of it is gone too; repair the crease and the face becomes a stranger's face. In the end I removed only the mildew, added some contrast and left the crease. She looked at it for a long time and said, this is good, this is still my mother.",
+  "notes": [
+   "四个人的土房前、折痕压脸",
+   "该恢复多少这个难题",
+   "她说「还是她妈妈」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

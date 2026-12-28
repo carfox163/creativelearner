@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-29.json",
+  "title": "HSK7-9 翻译 · Two Kinds of Wealth",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My uncle and my aunt retired in the same year with very different ideas of wealth. He counts money: how much came in, how much went out, what is left for the children. She counts people: who would come if she were ill, who she could call at eleven at night, who remembers her birthday without a reminder. They argue about this gently, and neither has convinced the other. But last winter, when he had an operation, it was her list that fed the family for three weeks. He has not changed his mind. He has, I notice, started keeping a list.",
+  "requirements": [
+   "区分两种财富",
+   "写清逻辑"
+  ]
+ },
+ "reference": {
+  "model": "我叔叔和姑姑同一年退休，对「财富」的理解完全不同。他算钱：进来多少、出去多少、能给孩子留多少。她算人：她要是病了谁会来、半夜十一点能打给谁、谁不用提醒就记得她的生日。他们为这事和气地争，谁也没说服谁。可去年冬天他做手术，靠的是她那张名单，一家人吃了三个星期。他没有改变看法。不过我注意到，他也开始记名单了。",
+  "notes": [
+   "算钱与算人两种账",
+   "半夜十一点能打给谁",
+   "他「也开始记名单」的转折"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

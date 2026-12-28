@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-20.json",
+  "title": "HSK6 翻译 · Why I Walk to Work",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My office is five kilometres from home, and I walk there three times a week. It takes fifty minutes, which is twenty more than the bus. People think I am being healthy, but the real reason is different: walking is the only part of my day that has no purpose. I cannot answer messages comfortably while walking, I cannot attend a meeting, and nobody expects me to be productive. I notice things I would otherwise miss: a shop that changed hands, a tree that came into leaf, the same man walking his dog at the same time every morning. We call it a dog, but I have never learned its name.",
+  "requirements": [
+   "写理由",
+   "举例"
+  ]
+ },
+ "reference": {
+  "model": "我上班的地方离家五公里，一周有三天我走过去。走要五十分钟，比坐公交多二十分钟。别人以为我是为了健康，其实真正的原因不是这个：走路是我一天里唯一没有目的的一段时间。走路时我不太方便回消息，不能开会，也没人指望我有效率。我会看到平时看不到的东西：换了老板的店、忽然长出叶子的树、每天早上同一时间遛狗的同一个男人。我们管它叫「那条狗」，可我从来不知道它叫什么名字。",
+  "notes": [
+   "五公里、五十分钟、多二十分钟",
+   "「唯一没有目的的时间」是核心",
+   "遛狗那句幽默要留住"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

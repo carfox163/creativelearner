@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-30.json",
+  "title": "HSK7-9 翻译 · What the River Remembers",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The river through our town was covered with concrete slabs in 1998, so that cars could use the space. For twenty-three years the town forgot it had a river, except when heavy rain made the water rise and seep through the joints. Then the slabs were removed and the river was opened again, narrower and shallower than in the old photographs. Children now throw sticks into it on the way to school. An old man who used to fish there stands on the new bridge every evening. He says the river is not the same river. He says it anyhow remembers the way.",
+  "requirements": [
+   "写河流与时间",
+   "结尾有力"
+  ]
+ },
+ "reference": {
+  "model": "我们镇上的那条河一九九八年被水泥板盖住了，好让车能过。二十三年里，镇上忘了自己有一条河，只有下大雨、水涨起来从缝里渗出来的时候才想起来。后来水泥板拆了，河又露出来，比老照片里窄了、也浅了。现在孩子们上学路上往水里扔树枝。一位从前在河里钓鱼的老人每天傍晚站在新桥上。他说，这已经不是那条河了。可他说，它到底还记得原来怎么走。",
+  "notes": [
+   "1998 盖板、23 年",
+   "孩子扔树枝、老人站桥",
+   "「不是那条河，却还记得怎么走」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-28.json",
+  "title": "HSK7-9 翻译 · The Long Way Home",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "There are two ways from the station to my parents' flat: the main road, twelve minutes, and the back way through the market, twenty-five. I almost always take the back way. It is not sentiment; it is information. On the main road I learn nothing. Through the market I learn what is in season, which shop has changed hands, who has had a baby, whether the old man at the fruit stall is still well. My parents tell me the news of the neighbourhood, but the market tells me first. Twelve minutes saved is twelve minutes unread. My parents think I am being kind. I am being curious, which lasts longer.",
+  "requirements": [
+   "写路线与心境",
+   "写出转折"
+  ]
+ },
+ "reference": {
+  "model": "从车站到我父母家那条街有两条路：走大路十二分钟，穿菜市场二十五分钟。我几乎总是走后面那条。这不是怀旧，是获取信息。走大路我什么都不知道。穿市场我知道什么当季、哪家店换了老板、谁家添了孩子、水果摊那位老人身体还好不好。街坊的事我父母会告诉我，可市场比他们先告诉我。省下的十二分钟，是没读到的十二分钟。我父母以为我是孝顺。我是好奇，而好奇能撑得更久。",
+  "notes": [
+   "十二分钟与二十五分钟",
+   "市场能知道的四类信息",
+   "「省下的十二分钟是没读到的」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

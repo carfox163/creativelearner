@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-27.json",
+  "title": "HSK6 翻译 · Sorting Rubbish in My Building",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Our building started sorting rubbish two years ago. Four bins stand in the yard: kitchen waste, recyclable, hazardous and other. At the beginning it was a mess. People put everything in one bag and threw it wherever; the cleaner had to open the bags and sort them by hand, which is both dirty and unfair. Then the building manager started standing by the bins for an hour each evening, not to scold but to explain. Within three months most families were sorting properly. What changed was not the rule but the fact that someone was there.",
+  "requirements": [
+   "写制度落地",
+   "写真实摩擦"
+  ]
+ },
+ "reference": {
+  "model": "我们楼两年前开始垃圾分类。院子里放了四个桶：厨余、可回收、有害、其他。一开始很乱：大家把东西装在一个袋子里随便扔，保洁员只能把袋子打开手工分，既脏又不公平。后来物业经理每天晚上在桶边站一个小时，不是骂人，是解释。三个月以后，大多数家庭都能分对了。改变的其实不是规定，是有人在旁边这件事。",
+  "notes": [
+   "四类桶的列举",
+   "保洁手工分拣的不公平",
+   "「不是规定，是有人在旁边」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

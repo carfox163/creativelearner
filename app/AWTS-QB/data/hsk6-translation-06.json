@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-06.json",
+  "title": "HSK6 翻译 · 雨水花园",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "去年我们小区改造，把中间那块荒地做成了一个「雨水花园」。做法其实不复杂：地面挖低三十厘米，铺上碎石和沙子，种上耐水湿的草和灌木，雨水先流到这儿，慢慢渗到地下，多了再排走。以前一下大雨，地下车库就进水，物业得抬沙袋；改造以后，去年最大的一场雨也没有淹。工程师说，这套办法比修管道便宜，还能让地下水补回来。刚开始有居民嫌草长得乱，现在有人在边上坐着聊天了。",
+  "requirements": [
+   "说明原理",
+   "术语要讲清楚"
+  ]
+ },
+ "reference": {
+  "model": "Last year our housing estate was renovated and the waste ground in the middle was turned into a rain garden. The method is not complicated: the ground was dug thirty centimetres lower, covered with gravel and sand, and planted with grasses and shrubs that tolerate wet soil. Rainwater flows in first, seeps slowly into the ground, and the excess drains away. It used to flood the underground garage whenever it rained hard, and the property staff had to haul sandbags; after the renovation, even the heaviest rain last year caused no flooding. The engineer says the method is cheaper than laying pipes and refills the groundwater. At first some residents complained that the grass looked untidy; now people sit and talk at its edge.",
+  "notes": [
+   "三十厘米、碎石沙子、耐湿植物",
+   "车库进水与沙袋的旧情形",
+   "比修管道便宜这个论点"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-03.json",
+  "title": "HSK7-9 翻译 · 家书与电报",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "我祖父那一辈人，报平安靠电报，一个字几分钱，所以都极短：「已到，勿念。」四个字，把该说的说完了。我父亲那一辈靠信，一写两三页，先问身体，再说工作，最后才说正事。到了我这一代，靠电话和消息，随时能联系，反而不知道说什么。我母亲常说，你们现在一天说十句，一年也没说清一句。这话有点刻薄，可我想了很久，觉得它是对的：方便让我们省掉了那些本来必要的啰嗦，而感情恰恰长在啰嗦里。",
+  "requirements": [
+   "写时代差异",
+   "语气克制"
+  ]
+ },
+ "reference": {
+  "model": "My grandfather's generation reported that they were safe by telegram, charged by the character, so the messages were extremely short: \"Arrived. Do not worry.\" Four words and everything that needed saying was said. My father's generation used letters, two or three pages at a time: first asking about health, then about work, and only at the end coming to the real matter. My generation uses phones and messages, reachable at any hour, and somehow we no longer know what to say. My mother often remarks that we say ten sentences a day and cannot make one thing clear in a year. It is a sharp thing to say, but I have thought about it for a long time and I think she is right: convenience has let us drop the rambling that was once necessary, and affection grows precisely in the rambling.",
+  "notes": [
+   "电报按字计费的历史细节",
+   "三代人的媒介对照",
+   "「感情长在啰嗦里」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-13.json",
+  "title": "HSK6 翻译 · 社区食堂",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我们街道去年开了一个社区食堂，主要服务老人。一顿饭两荤一素一汤，六十岁以上八块，八十岁以上五块，其他人十二块。做饭的是两个下岗的厨师，服务员是几个志愿者。刚开始只有二十几个人来吃，因为老人不愿意花钱，也觉得「去食堂吃」像是没人管。后来社区把食堂开在幼儿园隔壁，让接孩子的老人顺便来吃，人慢慢多了，现在每天一百多份。街道说食堂不赚钱，靠补贴，但比让老人独自在家做饭便宜。",
+  "requirements": [
+   "写服务与运营",
+   "数字具体"
+  ]
+ },
+ "reference": {
+  "model": "Last year our sub-district opened a community canteen, mainly for elderly residents. A meal is two meat dishes, one vegetable and a soup: eight yuan for those over sixty, five yuan over eighty and twelve yuan for anyone else. Two laid-off cooks do the cooking and a few volunteers serve. At first only about twenty people came, because older people are unwilling to spend the money and feel that eating in a canteen means nobody looks after them. Then the sub-district moved the canteen next to a kindergarten, so that grandparents collecting children could eat there too; numbers grew, and now more than a hundred meals go out each day. The sub-district says the canteen loses money and depends on subsidies, but it is cheaper than leaving old people to cook alone at home.",
+  "notes": [
+   "三档价格的数字",
+   "最初只有二十几人的原因",
+   "食堂与幼儿园相邻的巧思"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

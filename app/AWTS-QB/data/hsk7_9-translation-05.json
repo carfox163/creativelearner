@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-05.json",
+  "title": "HSK7-9 翻译 · 方言正在消失",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "我们那一带的方言，三十岁以下的人已经说不太顺了。原因不复杂：学校里说普通话，电视里说普通话，进城工作更要说普通话。方言退回到家里，只用来跟老人讲话，词汇一年年变少，很多说法只剩老人还记得。有语言学者来做过记录，录了几十个小时的音，整理成文字。可记录下来的方言是标本，不是活的语言。活的语言需要有人每天用它吵架、讲价、开玩笑。一种话一旦只剩下录音，它就已经走了。",
+  "requirements": [
+   "说明现状与原因",
+   "语气平实"
+  ]
+ },
+ "reference": {
+  "model": "In my part of the country, people under thirty no longer speak the local dialect fluently. The reason is simple: Mandarin at school, Mandarin on television, and Mandarin again for any job in the city. The dialect has retreated into the home, used only to talk to the elderly; its vocabulary shrinks year by year, and many expressions survive only in the memory of old people. Linguists came to make recordings, dozens of hours of them, later transcribed. But a recorded dialect is a specimen, not a living language. A living language needs people to argue, bargain and joke in it every day. Once a way of speaking exists only on tape, it has already gone.",
+  "notes": [
+   "普通话三处挤压",
+   "词汇逐年减少",
+   "标本与活语言的对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

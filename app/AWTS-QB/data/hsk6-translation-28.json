@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-28.json",
+  "title": "HSK6 翻译 · Moving Back to a Small Town",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "After twelve years in Beijing, my cousin moved back to the small town where we grew up. He earns less than half what he earned before, and he says he has never been busier: he opened a small language school with two friends and teaches six days a week. What he gained is time — ten minutes to work, lunch at home, his daughter in the same school he attended. What he lost is harder to name: the feeling of being where things happen, of meeting people who do interesting work. He says he does not regret it, but he does not pretend it was free.",
+  "requirements": [
+   "写选择与代价",
+   "写清对比"
+  ]
+ },
+ "reference": {
+  "model": "在北京待了十二年之后，我表哥搬回了我们长大的那个小城。他现在挣的不到以前的一半，可他说从来没这么忙过：他和两个朋友开了一家小外语学校，一周上六天课。他得到的是时间——上班十分钟、中午在家吃饭、女儿上的是他当年上的那所学校。他失去的东西不太好说清楚：那种「事情就发生在这里」的感觉，那种遇到做有意思的事的人的机会。他说他不后悔，但他也不假装这是没有代价的。",
+  "notes": [
+   "收入一半、一周六天",
+   "得到的三样具体",
+   "「不假装没有代价」这个分寸"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

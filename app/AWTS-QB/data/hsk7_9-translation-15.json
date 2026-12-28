@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-15.json",
+  "title": "HSK7-9 翻译 · 手艺与机器",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "机器做的东西，尺寸比我准，速度比我快，这一点没什么可争的。可我做了三十年木工，还是觉得有些活机器干不了：一张桌子要放在这个屋子里，屋子的地不平，光也不同，桌子得多高一点、桌面得偏一点才舒服，这些参数没有图纸，得站在那儿看。机器按标准做，我做的是这一件。前者能复制一万件，后者只能做一件。两种都需要，只是别用一种的标准去衡量另一种。",
+  "requirements": [
+   "比较两者",
+   "不作绝对判断"
+  ]
+ },
+ "reference": {
+  "model": "What machines make is more accurate than mine and faster than mine, and there is no point arguing about it. But after thirty years as a carpenter I still think there are jobs machines cannot do: a table has to stand in this room, the floor is not level, the light is not even, and the table needs to be a little higher, the top a little off centre, to feel right. Those measurements are not on any drawing; you have to stand there and look. A machine works to a standard; what I make is this one table. The first can be copied ten thousand times, the second only once. Both are needed; the only mistake is to measure one by the standard of the other.",
+  "notes": [
+   "尺寸与速度先承认",
+   "地不平、光不同这两个变量",
+   "「一万件与一件」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

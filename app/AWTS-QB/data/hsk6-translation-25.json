@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-25.json",
+  "title": "HSK6 翻译 · A Lesson from a Tea Farmer",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "A tea farmer in Fujian told me that the most important thing in making tea is not the leaves but the timing. You pick in the morning, you wither until the leaves are soft but not dry, and you turn them by hand every hour or so. The difference between good tea and ordinary tea, he said, is often fifteen minutes. He has been doing this for forty years and still checks the leaves with his palm rather than a machine. Machines, he said, are accurate; hands are awake. I have thought about that sentence a lot since then, and not only about tea.",
+  "requirements": [
+   "写技艺",
+   "写出对话"
+  ]
+ },
+ "reference": {
+  "model": "福建的一位茶农告诉我，做茶最重要的不是叶子，是时间。早上采，摊晾到叶子软了但不能干，然后每一小时左右手工翻一次。他说，好茶和普通茶的差别，常常就在十五分钟。他做了四十年，到现在还是用手掌判断叶子，不用机器。他说，机器准确，手是醒着的。这句话我后来想了很多次，而且不只是关于茶。",
+  "notes": [
+   "采、晾、翻三道工序",
+   "十五分钟的差别",
+   "「机器准确，手是醒着的」是文眼"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

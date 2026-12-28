@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-14.json",
+  "title": "HSK7-9 翻译 · 老槐树与新路",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "村口那棵老槐树有两百多年，夏天全村人在树下乘凉。前年修路，按图纸它正好在路中间，得砍。村民不同意，开了三次会。最后的办法是路往旁边弯了三米，多花了一点钱，树留下了。这件事在县里的文件上只写了一句「尊重村民意见」，实际上争了很久。类似的取舍每天都在发生：要快要方便，还是要留下一些说不清用处的东西。多数时候，后者需要有人替它说话。",
+  "requirements": [
+   "写取舍",
+   "提出替代方案"
+  ]
+ },
+ "reference": {
+  "model": "The old locust tree at the entrance to the village is more than two hundred years old, and in summer the whole village sits in its shade. When the road was built the year before last, according to the plans it stood exactly in the middle and had to be cut down. The villagers refused, and three meetings were held. In the end the road was bent three metres to one side. It cost a little more money and the tree was saved. In the county documents this appears as a single sentence, respect for the villagers' views; in fact it was argued over for a long time. Choices like this happen every day: do we want speed and convenience, or do we keep something whose use cannot be stated. Most of the time the latter needs someone to speak for it.",
+  "notes": [
+   "两百多年、全村乘凉",
+   "三次会、弯三米、多花钱",
+   "文件一句与实际争论"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-24.json",
+  "title": "HSK7-9 翻译 · The Cost of Being Polite",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Politeness is a way of lowering the cost of dealing with each other, but it has a price of its own. In my office nobody says a plan is bad; they say it is interesting and ask whether we have considered the timeline. The result is that bad plans survive for weeks, and everyone spends energy decoding. I have started saying, in a friendly voice, that I do not think this will work and here is why. It is less comfortable and much faster. Being polite is not the same as being kind; sometimes the kind thing is to be clear.",
+  "requirements": [
+   "写礼貌的两面",
+   "举例"
+  ]
+ },
+ "reference": {
+  "model": "礼貌是一种降低相处成本的方式，但它本身也有代价。在我们办公室，没有人说一个方案不好，大家说的是「这个挺有意思，我们是不是再看看时间安排」。结果是坏方案能活好几个星期，而每个人都在花力气解读。我开始用一种友好的语气说：我认为这个不行，原因是这样。这样不那么舒服，可快得多。礼貌并不等于善意；有时候,善意就是把话说清楚。",
+  "notes": [
+   "「挺有意思，再看看时间」",
+   "坏方案活数周的成本",
+   "「礼貌不等于善意」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

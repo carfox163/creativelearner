@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-22.json",
+  "title": "HSK7-9 翻译 · The Man Who Counts Birds",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Every spring for nineteen years, a retired teacher has counted migrating birds at the same spot on the coast. He goes at dawn, sits on a folding stool, and records numbers in a notebook: species, time, direction, weather. His counts are not official and nobody pays him. Last year a university team asked to use his data, and found that three species now arrive about nine days earlier than they did in his first notebooks. He was pleased and also uneasy. He said he had been writing the same thing for nineteen years without knowing it was evidence. He has bought a second notebook, and he now writes a little more carefully.",
+  "requirements": [
+   "写长期观察",
+   "数字具体"
+  ]
+ },
+ "reference": {
+  "model": "十九年来，每年春天，一位退休教师都在海边同一个位置数迁徙的鸟。他天亮就到，坐在一张折叠凳上，把数字记在本子上：种类、时间、方向、天气。他的记录不是官方的，也没有人给他钱。去年一个大学的团队来请求使用他的数据，结果发现有三个物种现在比最早那几本笔记里的时间早到了大约九天。他高兴，也有点不安。他说他写了十九年同样的东西，一直不知道那就是证据。他买了一本新本子，现在写得比以前细心一点。",
+  "notes": [
+   "十九年、同一点、折叠凳",
+   "三个物种早到九天",
+   "「不知道那就是证据」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

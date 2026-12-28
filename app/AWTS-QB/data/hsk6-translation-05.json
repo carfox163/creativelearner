@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-05.json",
+  "title": "HSK6 翻译 · 广场舞",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "每天晚上七点半，我们小区门口的广场上就有几十个人跳舞，多是五十岁以上的妇女，也有几个男的。音响放在一辆小推车上，音量不小。这件事有两面：跳舞的人说，她们白天带孩子、做饭，晚上这两个小时是自己的，还能认识人；住在低层的住户说，孩子要写作业，老人要早睡，声音太大。后来社区出面，把时间限制在八点半以前，音量降了两格，还给跳舞的人找了一个离住宅楼远一点的地方。矛盾没有完全消失，但两边都让了一步。",
+  "requirements": [
+   "写活动与争议",
+   "保留中性语气"
+  ]
+ },
+ "reference": {
+  "model": "Every evening at half past seven, several dozen people dance on the square outside our housing estate, mostly women over fifty and a few men. The speaker sits on a small handcart and is not quiet. There are two sides to this. The dancers say that they look after children and cook all day, and that these two hours in the evening are their own, and that they meet people here. Residents on the lower floors say their children have homework and old people need to sleep early, and that the music is too loud. In the end the community stepped in: the dancing stops before half past eight, the volume was turned down two notches, and the dancers were found a spot further from the buildings. The conflict has not disappeared, but both sides gave a little.",
+  "notes": [
+   "七点半、几十个人这类具体",
+   "两边说法都要平",
+   "各让一步的处理结果"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

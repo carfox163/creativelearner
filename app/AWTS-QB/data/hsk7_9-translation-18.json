@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-18.json",
+  "title": "HSK7-9 翻译 · The Last Film Projectionist",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "英译中",
+   "110-140词",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 110,
+  "words_max": 140,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The last projectionist in our town retired in 2019. For thirty years he threaded film through machines twice a night and knew by the sound when a reel was about to break. When cinemas switched to digital, his job became pressing a button at the start of each session. He stayed on for another six years out of kindness, checking the sound levels and cleaning the lenses. What he lost was not only the skill but the reason for it: nobody needed him to be careful any more. He says he does not miss the work. He misses being necessary.",
+  "requirements": [
+   "写职业消失",
+   "写出技术变迁"
+  ]
+ },
+ "reference": {
+  "model": "我们镇上最后一个放映员二〇一九年退休。三十年里，他一晚两次把胶片穿进机器，凭声音就知道哪一卷快要断了。电影院换成数字设备以后，他的工作变成每场开头按一下按钮。出于好意，他又留了六年，检查音量、擦镜头。他失去的不只是手艺，还有手艺存在的理由：不再需要他细心了。他说他不想念那份工作，他想念的是「被需要」这件事。",
+  "notes": [
+   "一晚两次、凭声音判断断片",
+   "按一下按钮的落差",
+   "「不想念工作，想念被需要」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

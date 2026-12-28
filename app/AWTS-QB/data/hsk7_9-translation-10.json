@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-10.json",
+  "title": "HSK7-9 翻译 · 县中的老师",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "县中的老师大概是全国最累的一批人。我们县中一个班六十多人，班主任早上六点到校，晚上十点查完宿舍才走，一周上二十多节课，还要改作业、填表、和家长沟通。他们的学生多半来自农村，父母在外打工，学习靠自己和老师。这几年好学生被市里的学校提前招走，县中的成绩越来越难做。我问过一位老师为什么不走，他说：走了这些孩子怎么办。这句话没什么修辞，可我每次想起来都觉得沉。",
+  "requirements": [
+   "写教育现实",
+   "数字与细节"
+  ]
+ },
+ "reference": {
+  "model": "Teachers in county high schools are probably the most exhausted group in the country. In our county school a class has more than sixty students; the form teacher arrives at six in the morning and leaves after checking the dormitories at ten at night, teaches over twenty periods a week, and still has homework to mark, forms to fill in and parents to talk to. Most of the students come from villages, their parents working elsewhere, and their studies depend on themselves and on their teachers. In recent years the best students are recruited early by schools in the city, and results at county schools are harder and harder to produce. I once asked a teacher why he did not leave. He said: if I leave, what happens to these children. There is no rhetoric in the sentence, but every time I think of it, it feels heavy.",
+  "notes": [
+   "六点到校、十点查宿舍",
+   "好学生被提前招走",
+   "「走了这些孩子怎么办」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-09.json",
+  "title": "HSK6 翻译 · 中医与西医",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "我父亲膝盖疼了几年，西医说是退行性病变，建议换关节；他自己不愿意，后来去看中医，扎针、艾灸、喝汤药，三个月后能爬楼梯了。我不是说中医比西医强，急性病、外伤、手术，还得靠西医。中医的长处在于慢病和调理，它关心的是这个人整体的状态，而不只是那个疼的地方。两种医学各有一套语言，硬要分高下，反而不容易把病治好。现在很多医院两边都有，病人自己选。",
+  "requirements": [
+   "比较两种思路",
+   "避免绝对化"
+  ]
+ },
+ "reference": {
+  "model": "My father's knees hurt for several years. Western medicine called it degenerative change and suggested replacing the joint; he did not want that, so he went to see a Chinese medicine doctor and had acupuncture, moxibustion and herbal decoctions. Three months later he could climb stairs again. I am not saying Chinese medicine is better than Western medicine: for acute illness, injuries and surgery you still need the latter. The strength of Chinese medicine lies in chronic conditions and in regulation; it cares about the state of the whole person, not only about the place that hurts. The two systems speak different languages, and insisting on ranking them makes illness harder to treat. Many hospitals now offer both, and patients choose.",
+  "notes": [
+   "换关节与扎针的对照",
+   "急症仍需西医这个限定",
+   "整体状态 vs 疼的地方"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

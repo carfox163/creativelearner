@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-11.json",
+  "title": "HSK7-9 翻译 · 城中村要拆了",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "巷口贴了一张告示，说这片要拆了，三个月内搬完。告示贴出来的第二天，巷子里就有了变化：修鞋的摊子不再出摊，卖早点的把炉子搬走了，房东开始挨家挨户收钥匙。也有人不动：一个住了二十年的老太太每天照旧在门口择菜，说她不知道搬去哪儿。租在这里的多是刚进城的年轻人、做小生意的、送快递的，他们搬得最快，也最安静。城市更新在文件上是一行字，在这条巷子里是几十户人家同时开始的搬家。",
+  "requirements": [
+   "写告示与生活",
+   "避免评论过多"
+  ]
+ },
+ "reference": {
+  "model": "A notice went up at the mouth of the lane saying the area was to be demolished and everyone had to move out within three months. By the next day the lane had changed: the shoe repairer no longer set out his stool, the breakfast seller carted his stove away, and the landlord began going door to door collecting keys. Some did not move: an old woman who had lived there twenty years went on sorting vegetables at her door every day, saying she did not know where to go. Most of the tenants were young people newly arrived in the city, small traders, delivery riders; they moved fastest and most quietly. Urban renewal is one line in a document; in this lane it is dozens of households starting to move at the same time.",
+  "notes": [
+   "三个月期限的告示",
+   "不动的那位老太太",
+   "结尾文件一行字与几十户对照"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-08.json",
+  "title": "HSK6 翻译 · 返乡的摩托车队",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "十几年前，每年春节前，总有成千上万的打工者骑摩托车从广东回广西、贵州过年，一路上要骑一两天，后座绑着行李和给孩子的礼物。他们被称为「摩托大军」。这几年这支队伍小了，一是高铁通了，二是不少人已经在打工的城市买了车，三是有些人干脆把家人接了过去。有人说这是进步，也有人说，那些年在国道上骑车的辛苦，是一代人的记忆，不该被轻易忘掉。",
+  "requirements": [
+   "写群体与路途",
+   "数字与地名具体"
+  ]
+ },
+ "reference": {
+  "model": "More than ten years ago, every year before Spring Festival, tens of thousands of migrant workers rode motorcycles home from Guangdong to Guangxi and Guizhou to spend the New Year, riding for a day or two with luggage and presents for their children strapped behind them. They were called the motorcycle army. In recent years the army has shrunk: high-speed rail has arrived, many have bought cars in the cities where they work, and some have simply brought their families over. Some call this progress; others say the hardship of those years on the national highway is the memory of a generation and should not be casually forgotten.",
+  "notes": [
+   "「摩托大军」这个称法",
+   "三个缩小的原因",
+   "最后一句两种声音并置"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-29.json",
+  "title": "HSK6 翻译 · The Man Who Fixes Umbrellas",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "There is a man who fixes umbrellas under the flyover. He sits on a plastic stool with a box of ribs, springs and cloth, and he charges between five and fifteen yuan depending on the damage. Most of his customers are older people; young people, he says, throw the umbrella away and buy a new one, which costs about the same. He is not sentimental about this. He says cheap things are made to be thrown away, and that is why they are cheap. What worries him is not the umbrellas but the skill: he has no apprentice, and his tools are older than most of his customers.",
+  "requirements": [
+   "写手艺与需求",
+   "细节具体"
+  ]
+ },
+ "reference": {
+  "model": "立交桥下有一个人修伞。他坐在一张塑料凳上，旁边放着一盒伞骨、弹簧和布，按坏的程度收五块到十五块。来找他的多是老人；他说年轻人伞坏了就扔掉，再买一把，价钱也差不多。他对此并不伤感。他说便宜的东西本来就是用来扔的，所以才便宜。他真正担心的不是伞，是这门手艺：他没有徒弟，而他的工具比大多数来找他的人都老。",
+  "notes": [
+   "五块到十五块的定价",
+   "年轻人扔伞再买这个现实",
+   "「担心的是手艺不是伞」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-30.json",
+  "title": "HSK6 翻译 · Cooking for One",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "英译中",
+   "95-130词",
+   "HSK6 翻译"
+  ],
+  "words_min": 95,
+  "words_max": 130,
+  "time_min": 25,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "When I started living alone I stopped cooking, because cooking for one person seemed like a waste of time: twenty minutes of work for eight minutes of eating, and then the washing up. For a year I ate outside or ordered in, and I felt tired and slightly hollow. Then I changed one thing: I began cooking four portions at a time, eating one and freezing three. Sunday afternoon became cooking afternoon. It takes two hours, but the rest of the week I eat properly. What I learned is that the problem was never the number of people, it was the number of times.",
+  "requirements": [
+   "写生活状态",
+   "写出方法"
+  ]
+ },
+ "reference": {
+  "model": "刚开始一个人住的时候我不做饭，因为一个人做饭好像是浪费时间：忙二十分钟，吃八分钟，然后还要洗。有一年我都在外面吃或者点外卖，人很累，心里也有点空。后来我只改了一件事：一次做四份，吃一份，冻三份。星期天下午就成了做饭的时间。要花两个小时，可一周里其他日子都吃得不错。我学到的是：问题从来不是几个人，是几次。",
+  "notes": [
+   "二十分钟与八分钟的对比",
+   "一次做四份、冻三份的办法",
+   "「问题不是几个人，是几次」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

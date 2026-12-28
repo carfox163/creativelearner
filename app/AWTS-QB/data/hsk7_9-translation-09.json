@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-09.json",
+  "title": "HSK7-9 翻译 · 茶与待客",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "在我们那儿，客人进门第一件事是烧水。水开了先烫杯子，再放茶叶，第一泡不倒掉的人家也有，但多数会倒，叫「洗茶」。倒茶只倒七分满，满了是赶人的意思；添茶要勤，客人杯里见底是主人的失礼。这些规矩没人写成文字，可谁做错了，老人一眼就看得出来。现在年轻人待客用瓶装水和咖啡，老人不太习惯，但也不说什么。礼俗在变，变的方式是沉默的。",
+  "requirements": [
+   "写礼俗",
+   "解释而不冗长"
+  ]
+ },
+ "reference": {
+  "model": "Where I come from, the first thing to do when a guest comes in is to put the water on. When it boils you scald the cups, then add the leaves. Some households do not throw away the first infusion, but most do, and call it washing the tea. You fill a cup only seven tenths; a full cup means you want the guest to leave. You refill often, because a guest's empty cup shames the host. None of this is written down, yet an old person can see a mistake at a glance. Young people now serve bottled water and coffee, which the old are not used to but do not comment on. Manners change, and they change in silence.",
+  "notes": [
+   "烧水、烫杯、洗茶三步",
+   "七分满的用意",
+   "「变的方式是沉默的」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

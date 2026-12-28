@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk6",
+  "type": "translation",
+  "file": "hsk6-translation-12.json",
+  "title": "HSK6 翻译 · 旧书店的老板",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK6",
+   "翻译",
+   "中译英",
+   "120-160字",
+   "HSK6 翻译"
+  ],
+  "words_min": 105,
+  "words_max": 140,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+  "stem": "城南有一家旧书店，铁皮门，玻璃上有裂，老板是个六十多岁的男人，戴一副眼镜，坐在门口的小凳上看书。店里按他自己的方式分类：不是按学科，是按「好看」「难懂」「值得留」三堆。他说现在卖书不赚钱，靠卖旧画册和明信片撑着，加上退休金，够用。有人出高价要收他店里的整套旧杂志，他不卖，说这些东西散开了就再也凑不齐了。他的女儿劝他关门，他说，再开两年吧，还有人来。",
+  "requirements": [
+   "写经营与坚持",
+   "写出经营的难"
+  ]
+ },
+ "reference": {
+  "model": "In the south of the city there is a second-hand bookshop with a tin door and a crack in the glass. The owner is a man in his sixties with glasses, sitting on a low stool at the entrance reading. He arranges the shop his own way: not by subject but in three piles, good to read, hard to understand, and worth keeping. Selling books makes no money, he says; he gets by on old picture albums and postcards plus his pension, which is enough. Someone offered a high price for his complete run of old magazines; he refused, saying that once such things are scattered they can never be put together again. His daughter urges him to close. He says: two more years, people still come.",
+  "notes": [
+   "按「好看/难懂/值得留」分类",
+   "靠画册明信片与退休金",
+   "「散开就凑不齐」这句要保住"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

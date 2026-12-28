@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk7_9",
+  "type": "translation",
+  "file": "hsk7_9-translation-07.json",
+  "title": "HSK7-9 翻译 · 山里的信号塔",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK7-9",
+   "翻译",
+   "中译英",
+   "160-200字",
+   "HSK7-9 翻译"
+  ],
+  "words_min": 120,
+  "words_max": 160,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+  "stem": "我们村后山立了一座信号塔，是前年的事。以前打电话要走到村口那块石头上，举着手机找角度，通不通看运气。塔立起来以后，老人在院子里就能跟外地的儿女视频，孩子上网课也不用再跑到镇上的亲戚家。变化不只这些。有人开始在网上卖山货，一年多的收入赶上了过去三年；也有人整天刷手机，地里的活拖着。技术进山从来不只带来一样东西，它把选择一起带进来，选哪一样，是自己的事。",
+  "requirements": [
+   "写技术与生活",
+   "两面都要有"
+  ]
+ },
+ "reference": {
+  "model": "A signal tower went up on the hill behind our village the year before last. Before that, to make a call you had to walk to a stone at the entrance of the village and hold the phone at the right angle, and whether the call went through was a matter of luck. After the tower was built, old people could video-call their children from the yard, and children no longer had to walk to a relative's house in town for online lessons. The change goes further. Some people began selling mountain produce online, and in a year earned what used to take three; others spend the day scrolling and let the field work wait. Technology never brings only one thing into the mountains; it brings the choices with it, and which one you take is up to you.",
+  "notes": [
+   "村口石头上找信号",
+   "视频、网课、卖山货",
+   "「把选择一起带进来」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk7_9",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
