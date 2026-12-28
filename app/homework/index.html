@@ -69,6 +69,9 @@
   .opt input{width:auto;margin:3px 0 0}
   .qcard textarea,.qcard input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit}
   .qcard textarea{min-height:96px}
+  .lenhint{font-size:12px;color:var(--sub);margin-top:6px}
+  .lenhint.warn{color:#c9721a;font-weight:700}
+  .lenhint.ok{color:#2e9e6b}
   .ansline{margin-top:8px;font-size:12.5px;font-weight:700}
   .ansline.ok{color:var(--good)}.ansline.bad{color:var(--bad)}.ansline.wait{color:#8a5a00}
   .exline{margin-top:6px;padding:9px 11px;background:#eef6f8;border-radius:10px;font-size:12.5px;color:var(--sub);line-height:1.75}
@@ -385,8 +388,40 @@
           html+='<input type="text" name="q'+q.no+'" placeholder="填写答案">';
         } else {
           html+='<textarea name="q'+q.no+'" placeholder="请作答（主观题，提交后由 AI 给出建议分与评语，教师可采纳或改分）"></textarea>';
+          html+='<div class="lenhint" data-lenhint="'+q.no+'"></div>';
         }
         d.innerHTML=html;
+        var _ta=d.querySelector("textarea");
+        if(_ta){
+          var _lh=d.querySelector("[data-lenhint]");
+          var _pickZh=function(v){
+            if(v && /[\u4e00-\u9fff]/.test(v)) return true;
+            var ref=String(q.answer||"");
+            if(ref) return /[\u4e00-\u9fff]/.test(ref);
+            return /[\u4e00-\u9fff]/.test(String(q.stem||""));
+          };
+          var _paintLen=function(){
+            if(!_lh) return;
+            var v=String(_ta.value||"").trim();
+            var zh=_pickZh(v);
+            var n=countUnitsQ(v,zh), unit=zh?"字":"词";
+            var exp=expectLenQ(q,zh);
+            if(!v){ _lh.className="lenhint"; _lh.textContent=exp>0?("写的时候留意篇幅：建议不少于 "+exp+" "+unit):("写的字数会自动统计"); return; }
+            if(exp>0){
+              var cls="lenhint", tail="（建议 ≥ "+exp+" "+unit+"）";
+              if(n>=exp){ cls="lenhint ok"; tail="（已达建议篇幅 ✓）"; }
+              else if(n<exp*0.5){ cls="lenhint warn"; tail="（不到建议的一半，可能丢分）"; }
+              _lh.className=cls;
+              _lh.textContent="已写 "+n+" "+unit+tail;
+            } else {
+              _lh.className="lenhint";
+              _lh.textContent="已写 "+n+" "+unit;
+            }
+          };
+          _ta.addEventListener("input",_paintLen);
+          _ta.addEventListener("paste",function(){ setTimeout(_paintLen,60); });
+          _paintLen();
+        }
         d.querySelectorAll(".opt input").forEach(function(inp){
           inp.addEventListener("change",function(){
             if(inp.type==="radio"){
