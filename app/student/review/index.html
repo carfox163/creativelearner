@@ -278,6 +278,24 @@
       href:"../../AALTS/?wrong=1",min:Math.min(20,Math.max(6,ls*3)),
       steps:[{t:"① 过一遍当时的错题",h:"#hwBox"},
              {t:"② 整套重做，对一题删一题",h:"../../AALTS/?wrong=1"}]});
+    // 最近 7 天交作业被提示「主观题写太短」的，放到「今天」这一天（自己刚踩的坑最容易忘）
+    var thins=[];
+    try{ thins=JSON.parse(localStorage.getItem("cl_hw_thin_v1")||"[]"); }catch(e){}
+    if(!Array.isArray(thins)) thins=[];
+    thins=thins.filter(function(x){
+      var tm=x&&x.at?new Date(x.at).getTime():0;
+      return tm && (Date.now()-tm) < 7*86400000;
+    });
+    if(thins.length){
+      var t0=thins[0], nos0=(t0.nos||[]);
+      var todayI=(new Date().getDay()+6)%7;
+      pool.splice(Math.min(todayI,pool.length), 0, {
+        label:"「"+(t0.title||"作业")+"」主观题写太短",
+        desc:"上次提交前提示第 "+nos0.join("、")+" 题篇幅不到建议的一半，先把这几题补足再说",
+        href:"../../homework/?hw="+encodeURIComponent(t0.hw)+"&again=1", min:8,
+        steps:[{t:"① 看是哪几题写短了",h:"../../homework/?hw="+encodeURIComponent(t0.hw)},
+               {t:"② 补足篇幅再对一遍",h:"../../homework/?hw="+encodeURIComponent(t0.hw)+"&again=1"}]});
+    }
     hwRows.slice(0,4).forEach(function(x){
       pool.push({label:"对照「"+x.title+"」",desc:(x.kind==="exam"?"考试":"作业")+" · 错 "+x.wrong.length+" 道（第 "+x.wrong.slice(0,6).map(function(w){ return w.no; }).join("、")+" 题），逐题看解析",
         href:"../../homework/?hw="+encodeURIComponent(x.id),min:6,
@@ -306,18 +324,18 @@
     var box=$("weekBox"); if(!box) return;
     var pool=weekPool(), st=weekStore();
     var totalMin=0, doneN=0;
+    var todayIdx=(new Date().getDay()+6)%7;
     var rows=[];
+    // 从「今天」开始往后排：今天的任务就落在今天，不再被本周已经过去的日子挤到周一
     for(var i=0;i<7;i++){
-      var it;
-      if(i<pool.length) it=pool[i];
-      else it={label:"机动日：自选一份复盘重做",desc:"从下面的复盘清单挑一份，只看问题点再写一遍",href:"#revBox",min:10,
+      var pIdx=i-todayIdx;
+      var it=(pIdx>=0&&pIdx<pool.length)?pool[pIdx]:null;
+      if(!it) it={label:"机动日：自选一份复盘重做",desc:"从下面的复盘清单挑一份，只看问题点再写一遍",href:"#revBox",min:10,
                steps:[{t:"① 从下面清单挑一份复盘",h:"#revBox"},{t:"② 只看问题点再写一遍",h:""}]};
-      if(!it) continue;
       totalMin+=it.min;
       if(st.done[i]) doneN++;
       rows.push({i:i,it:it,done:!!st.done[i]});
     }
-    var todayIdx=(new Date().getDay()+6)%7;
     $("weekHint").textContent="本周 "+doneN+"/7 天已完成 · 合计约 "+totalMin+" 分钟";
     box.innerHTML=rows.map(function(r){
       var isToday=r.i===todayIdx;

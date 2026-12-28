@@ -675,6 +675,17 @@
     if(blank>0) warns.push("还有 "+blank+" 题未作答");
     if(thin.length) warns.push("第 "+thin.join("、")+" 题篇幅明显偏短（不到建议的一半，可能丢分）");
     if(warns.length && !confirm(warns.join("；")+"，确认提交？")) return;
+    // 篇幅偏短这条提醒同时记到本机，复盘中心会把它变成下周的一个待办
+    if(thin.length){
+      try{
+        var TKEY="cl_hw_thin_v1";
+        var arrT=JSON.parse(localStorage.getItem(TKEY)||"[]");
+        if(!Array.isArray(arrT)) arrT=[];
+        arrT=arrT.filter(function(x){ return x && x.hw!==cur.id; });
+        arrT.unshift({hw:cur.id,title:cur.title||"",nos:thin,at:new Date().toISOString()});
+        localStorage.setItem(TKEY,JSON.stringify(arrT.slice(0,20)));
+      }catch(e){}
+    }
     await freshToken();
     document.getElementById("pMsg").className="msg";document.getElementById("pMsg").textContent="正在提交…";
     var res=await api("submit",null,{method:"POST",body:JSON.stringify({action:"submit",homework_id:cur.id,answers:answers,duration_sec:Math.round((Date.now()-startTs)/1000)})});
