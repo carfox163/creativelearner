@@ -866,12 +866,27 @@ D"></textarea>
     });
   }
 
+  // 批完一份就自动接下下一份待批（批改流水线），没有下一份再回结果页
+  async function tryNextPending(hw, sid){
+    try{
+      await freshToken();
+      var r=await api("results","id="+encodeURIComponent(hw.id));
+      var d=await r.json().catch(function(){ return {}; });
+      if(!r.ok) return false;
+      var pend=(d.submissions||[]).filter(function(z){ return !z.graded && z.id!==sid; })
+        .sort(function(a,b){ return String(a.submitted_at||"").localeCompare(String(b.submitted_at||"")); });
+      if(!pend.length) return false;
+      openGrade(pend[0], hw, { left: pend.length });
+      return true;
+    }catch(e){ return false; }
+  }
+
   // ---------- 批改面板：左＝题目与学生作答，右＝AI 逐题建议 + 对/改分 ----------
   function buildSubjective(hw){
     var qs=(hw&&hw.paper_json&&Array.isArray(hw.paper_json.questions))?hw.paper_json.questions:[];
     return qs.filter(function(q){ return ["single","multiple","judge","fill","blank"].indexOf(String(q.type||""))<0; });
   }
-  function openGrade(s, hw){
+  function openGrade(s, hw, queueInfo){
     var subj=buildSubjective(hw);
     var givenMap={};
     ((s.answers&&s.answers.detail)||[]).forEach(function(d){ givenMap[String(d.no)]=d.given; });
@@ -920,9 +935,14 @@ D"></textarea>
     }).join("");
 
     mask.innerHTML=css+'<div class="modal" style="max-width:1040px">'+
-      '<h3>批改 · '+esc(s.student_name||s.student_no||"")+'</h3>'+
+      '<h3>批改 · '+esc(s.student_name||s.student_no||"")+
+      (queueInfo&&queueInfo.left!=null?(' <span class="tip" style="font-weight:400;font-size:12px">（流水线：还剩 '+queueInfo.left+' 份待批）</span>'):'')+'</h3>'+
       '<p class="tip">'+esc(hw.title||"")+' · 自动分 '+Number(s.auto_score||0)+' · 卷面总分 '+Number(hw.total_score||0)+
       ' · 主观题 '+subj.length+' 题（满分 '+subj.reduce(function(a,q){return a+Number(q.score||0);},0)+'）· 学生成绩＝卷面得分÷卷面总分×100</p>'+
+      '<div class="clu-group" style="margin:8px 0;gap:6px">'+subj.map(function(q,i){
+          return '<button class="btn btn-ghost btn-sm" type="button" data-jump="'+i+'" title="跳到第 '+q.no+' 题">'+(i+1)+'.</button>';
+        }).join("")+
+        '<span class="tip">点题号直接跳；Alt+↑/↓ 上/下一题</span></div>'+
       '<div class="clu-group" style="margin:8px 0"><button class="btn btn-primary btn-sm" type="button" id="gAiAll">AI 逐题批改</button>'+
       '<button class="btn btn-ghost btn-sm" type="button" id="gAdoptAll">全部采纳 AI 建议</button>'+
       '<span class="tip" id="gAiMsg">逐题串行；Enter＝采纳本题并跳下一题，Ctrl/⌘+Enter＝保存退出；未作答题自动 0 分</span></div>'+
@@ -960,6 +980,15 @@ D"></textarea>
       return box?all.indexOf(box):-1;
     }
     mask.addEventListener("keydown", async function(e){
+      if(e.altKey&&(e.key==="ArrowUp"||e.key==="ArrowDown")){
+        e.preventDefault();
+        var idx0=curIndex();
+        var boxes=mask.querySelectorAll(".gr-a").length;
+        if(idx0<0) idx0=0;
+        var nx=e.key==="ArrowDown"?Math.min(boxes-1,idx0+1):Math.max(0,idx0-1);
+        focusBox(nx);
+        return;
+      }
       if(e.key!=="Enter") return;
       if(e.ctrlKey||e.metaKey){ e.preventDefault(); var sv=mask.querySelector("#gSave"); if(sv) sv.click(); return; }
       if(e.shiftKey) return;                       // Shift+Enter 换行，保留手动输入
@@ -1007,6 +1036,10 @@ D"></textarea>
         if(a2&&a2.score!=null){ got=a2.score; if(inp2) inp2.value=a2.score; if(cm2&&!cm2.value) cm2.value=a2.comment||""; }
         if(got==null){ msg.className="msg err"; msg.textContent="第 "+ad+" 题还没有 AI 建议，先点「重评本题」"; }
         else { msg.className="msg ok"; msg.textContent="已采纳第 "+ad+" 题的 AI 建议分 "+got; paintSum(); }
+        return;
+      }
+      if(t.getAttribute&&t.getAttribute("data-jump")!=null){
+        focusBox(Number(t.getAttribute("data-jump")));
         return;
       }
       if(t.id==="gAiAll"){
@@ -1058,8 +1091,9 @@ D"></textarea>
         var d3=await r3.json().catch(function(){return{};});
         if(!r3.ok){ msg.className="msg err"; msg.textContent=d3.error||"保存失败"; return; }
         document.body.removeChild(mask);
-        openResults(hw);
         loadList();
+        var went=await tryNextPending(hw, s.id);
+        if(!went) openResults(hw);
       }
     });
   }
