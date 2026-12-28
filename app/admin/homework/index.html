@@ -1070,6 +1070,17 @@ D"></textarea>
           '<span class="clu-psg-title">'+esc(ptitle||"（无标题）")+'</span>'+
           '<span class="tip">'+qs.length+' 题 · 共 '+(Math.round(sum*100)/100)+' 分'+
           (each!==scoreOf(qs[qs.length-1], level, ptype, ptitle, per)?'':' · 每题 '+each+' 分')+'</span></div>';
+        // 主观篇（写作/翻译）：先把题干露出来，别盲发
+        var _qt=String((qs[0]&&(qs[0].q||qs[0].stem))||"").trim();
+        if(subjTag && _qt){
+          var qd=document.createElement("details");
+          qd.className="tip";
+          qd.style.cssText="flex-basis:100%;margin:4px 0 2px;font-size:12.5px";
+          var _cut=_qt.length>46?(_qt.slice(0,46).replace(/\s+\S*$/,"")+" …"):_qt;
+          qd.innerHTML='<summary style="cursor:pointer">题干：'+esc(_cut)+'（点开看全文与要求）</summary>'+
+            '<div style="margin-top:4px;white-space:pre-wrap;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px">'+esc(_qt.slice(0,800))+'</div>';
+          row.appendChild(qd);
+        }
         var b=document.createElement("button");b.type="button";b.className="btn btn-primary btn-sm";b.textContent="添加本题";
         b.addEventListener("click",function(){ addPassage(pv,bank,pi,level,dType); });
         row.appendChild(b);box.appendChild(row);
