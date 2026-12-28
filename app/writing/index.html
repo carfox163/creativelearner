@@ -815,7 +815,7 @@ function renderAI(d,r){
   got=Math.round(got*10)/10;
   const pct=full?Math.round(got/full*1000)/10:null;
   $("aiTotal").textContent="折合 "+(pct==null?"—":pct)+" / 100　"+(d.level||"");
-  $("aiMeta").textContent="原始得分 "+got+" / "+full+(d.source==="rule"?" · 本地规则参考分（未接入大模型）":" · AI 仅供参考");
+  $("aiMeta").textContent="原始得分 "+got+" / "+full+(d.source==="rule"?" · 本地规则参考分（未接入大模型，最高只到「良好」）":" · AI 仅供参考");
   $("aiDim").innerHTML=cells;
   const sevName={high:"重点",mid:"建议",low:"细节"};
   const issues=(d.issues||[]).map(it=>{

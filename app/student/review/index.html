@@ -95,6 +95,12 @@
     <p class="tip" style="margin-top:8px">每天只排一件事，约 6–20 分钟：把最常犯的问题与手上的错题按优先级铺到这一周。做完点「打勾」记录，下周一自动重排。想多练就点「再来一遍」，同一任务可重复。</p>
   </div>
 
+  <div class="card" id="fixedCard" style="display:none">
+    <h2 id="fixedHd">✅ 已经补回来的错题 <span class="tip" id="fixedHint"></span></h2>
+    <div id="fixedBox"></div>
+    <p class="tip" style="margin-top:8px">在作业页点「重做这些错题」并把这份错题全部对出来的，会记在这里。同一份作业只记最新一次。</p>
+  </div>
+
   <div class="card">
     <h2>作业错题 <span class="tip" id="hwCount">按已提交的作业/考试汇总</span></h2>
     <div id="hwBox"><div class="empty">加载中…</div></div>
@@ -320,6 +326,29 @@
     out+='</div>';
     return out;
   }
+  // 已经补回来的错题（作业页重做全对时落盘 cl_redo_fixed_v1）
+  var FIXED_LS = "cl_redo_fixed_v1";
+  function renderFixed(){
+    var card=$("fixedCard"), box=$("fixedBox"); if(!card||!box) return;
+    var arr=[];
+    try{ arr=JSON.parse(localStorage.getItem(FIXED_LS)||"[]"); }catch(e){}
+    if(!Array.isArray(arr)) arr=[];
+    arr=arr.filter(function(x){ var t=x&&x.at?new Date(x.at).getTime():0; return t && (Date.now()-t)<90*86400000; });
+    if(!arr.length){ card.style.display="none"; return; }
+    card.style.display="";
+    arr.sort(function(a,b){ return new Date(b.at).getTime()-new Date(a.at).getTime(); });
+    $("fixedHint").textContent="近 90 天 · 共 "+arr.length+" 份";
+    box.innerHTML=arr.slice(0,8).map(function(x){
+      var dd=new Date(x.at);
+      var md=(dd.getMonth()+1)+"月"+dd.getDate()+"日";
+      return '<div class="rev" style="margin-bottom:8px">'+
+        '<div class="hd"><b style="color:#2e9e6b">✓ '+esc(x.title||"作业")+'</b>'+
+        '<span class="m" style="margin-left:auto">'+esc(String(x.n||0))+' 道错题全补对 · '+md+'</span></div>'+
+        (x.hw?'<div style="margin-top:6px"><a class="btn btn-ghost btn-sm" href="../../homework/?hw='+encodeURIComponent(x.hw)+'&again=1">再对一遍</a></div>':'')+
+        '</div>';
+    }).join("");
+  }
+
   function renderWeek(){
     var box=$("weekBox"); if(!box) return;
     var pool=weekPool(), st=weekStore();
@@ -445,6 +474,7 @@
     render();
     renderDrill();
     renderWeek();
+    renderFixed();
     loadCloud();
     loadCloudWeek();
     loadHomework();

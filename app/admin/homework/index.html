@@ -875,9 +875,10 @@ D"></textarea>
       if(nd){
         var content="【作业提醒】《"+(hwInfo.title||x.title||"作业")+"》还没看到你的提交，请在截止前完成；有困难直接回这条消息。";
         if(!confirm("给未交的 "+_miss.length+" 人各发一条站内私信？\n\n"+content)) return;
-        nd.disabled=true; nd.textContent="发送中…";
+        nd.disabled=true; nd.textContent="发送中 0/"+_miss.length;
         var okN=0, badN=0;
         for(var mi=0; mi<_miss.length; mi++){
+          nd.textContent="发送中 "+(mi+1)+"/"+_miss.length+"（成功 "+okN+"）";
           try{
             await freshToken();
             var rr=await fetch("/api/messages?action=send",{method:"POST",

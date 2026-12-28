@@ -580,7 +580,17 @@
         pMsg2.parentNode.insertBefore(bar, pMsg2.nextSibling);
         var onlyWrongOn=false, redoing=false;
         // 重做进度：只按题号统计（同题重复对答案覆盖，不重复计数）
-        var redoAns={};
+        var redoAns={}, redoFixedLogged=false;
+        // 「这份作业的错题这次全部补对」记到本机，复盘中心会展示成「已经补回来的题」
+        function logFixed(n){
+          try{
+            var arr=JSON.parse(localStorage.getItem("cl_redo_fixed_v1")||"[]");
+            if(!Array.isArray(arr)) arr=[];
+            arr=arr.filter(function(x){ return x&&x.hw!==cur.id; });
+            arr.unshift({hw:cur.id,title:cur.title||"作业",n:n,at:new Date().toISOString()});
+            localStorage.setItem("cl_redo_fixed_v1",JSON.stringify(arr.slice(0,20)));
+          }catch(e){}
+        }
         function paintRedoStat(){
           var el=document.getElementById("redoStat"); if(!el) return;
           var nos=Object.keys(redoAns);
@@ -588,7 +598,8 @@
           var okN=nos.filter(function(k){ return redoAns[k]; }).length;
           var tot=wN||nos.length, txt="重做进度 "+nos.length+"/"+tot+" · 对 "+okN+" · 错 "+(nos.length-okN);
           if(nos.length>=tot){
-            if(okN===tot){ txt+="　这 "+tot+" 道错题这次全对了，说明这类题你其实会做"; el.style.color="#2e9e6b"; }
+            if(okN===tot){ txt+="　这 "+tot+" 道错题这次全对了，说明这类题你其实会做"; el.style.color="#2e9e6b";
+              if(!redoFixedLogged){ redoFixedLogged=true; logFixed(tot); } }
             else { txt+="　还有 "+(tot-okN)+" 道没过，建议回看解析再对一遍"; el.style.color="#c9721a"; }
             el.style.fontWeight="700";
           } else { el.style.color=""; el.style.fontWeight=""; }
@@ -654,7 +665,7 @@
             c.appendChild(btn);
           });
           document.getElementById("againTip").textContent="已清空这 "+wN+" 道错题的旧答案，选好后点每题「对答案」（本地评分，不交卷、不影响原成绩）";
-          redoAns={}; paintRedoStat();
+          redoAns={}; redoFixedLogged=false; paintRedoStat();
         }
         document.getElementById("onlyWrongBtn").addEventListener("click",function(){ onlyWrongOn=!onlyWrongOn; applyOnlyWrong(); });
         document.getElementById("showAllBtn").addEventListener("click",function(){ onlyWrongOn=false; applyOnlyWrong(); });
