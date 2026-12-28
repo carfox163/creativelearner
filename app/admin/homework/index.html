@@ -807,11 +807,15 @@ D"></textarea>
     var _pend=_subs0.filter(function(z){ return !z.graded; }).sort(function(a,b){
       return String(a.submitted_at||"").localeCompare(String(b.submitted_at||"")); });
     var _graded=_subs0.length-_pend.length;
+    // 未交名单（用于一键催交）
+    var _doneIds={}; _subs0.forEach(function(z){ _doneIds[z.student_id]=1; });
+    var _miss=(d.students||[]).filter(function(p){ return !_doneIds[p.id]; });
     html+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0">'+
       '<span class="badge warn">待批 '+_pend.length+' 份'+(_pend.length?(' · 预计约 '+estMin(_pend.length, subjSecOf(hwInfo).sec)+' 分钟'):'')+'</span>'+
       '<span class="badge ok">已判 '+_graded+' 份</span>'+
       (_pend.length?'<button class="btn btn-primary btn-sm" type="button" data-grfirst="1">从最早一份待批开始批</button>':'<span class="tip">本份作业已全部批完</span>')+
       (buildSubjective(hwInfo).length?'<button class="btn btn-ghost btn-sm" type="button" data-bulkq="1">⚡ 按题批量给分</button>':'')+
+      (_miss.length?'<button class="btn btn-ghost btn-sm" type="button" data-nudge="1">📨 催交未交的 '+_miss.length+' 人</button>':'')+
       '</div>'+typeStatHtml(hwInfo,_subs0)+passageStatHtml(hwInfo,_subs0);
     html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分(百分制)</th><th>卷面分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
     var subs=d.submissions||[];
@@ -844,6 +848,26 @@ D"></textarea>
         var firstId=_pend[0].id;
         document.body.removeChild(mask);
         openGrade(subMap[firstId]||{id:firstId}, hwInfo, {left:_pend.length});
+        return;
+      }
+      var nd=e.target.closest&&e.target.closest("[data-nudge]");
+      if(nd){
+        var content="【作业提醒】《"+(hwInfo.title||x.title||"作业")+"》还没看到你的提交，请在截止前完成；有困难直接回这条消息。";
+        if(!confirm("给未交的 "+_miss.length+" 人各发一条站内私信？\n\n"+content)) return;
+        nd.disabled=true; nd.textContent="发送中…";
+        var okN=0, badN=0;
+        for(var mi=0; mi<_miss.length; mi++){
+          try{
+            await freshToken();
+            var rr=await fetch("/api/messages?action=send",{method:"POST",
+              headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+              body:JSON.stringify({to_id:_miss[mi].id, content:content})});
+            if(rr.ok) okN++; else badN++;
+          }catch(err){ badN++; }
+        }
+        nd.disabled=false;
+        nd.textContent="📨 重发（已提醒 "+okN+" 人）";
+        try{ if(window.CLUI&&CLUI.toast) CLUI.toast("已提醒 "+okN+" 名学生"+(badN?("，" + badN + " 人发送失败"):""), badN?"bad":"good"); }catch(e){}
         return;
       }
       var bq=e.target.closest&&e.target.closest("[data-bulkq]");

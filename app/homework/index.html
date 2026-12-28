@@ -574,10 +574,26 @@
         bar.innerHTML='<button class="btn btn-ghost btn-sm" type="button" id="onlyWrongBtn">只看错题（'+wN+' 道）</button>'+
                       '<button class="btn btn-ghost btn-sm" type="button" id="showAllBtn">显示全部</button>'+
                       '<button class="btn btn-primary btn-sm" type="button" id="redoBtn">重做这些错题</button>'+
-                      '<span class="tip" id="againTip"></span>';
+                      '<span class="tip" id="againTip"></span>'+
+                      '<span class="tip" id="redoStat" style="display:block;margin-top:4px"></span>';
         var pMsg2=document.getElementById("pMsg");
         pMsg2.parentNode.insertBefore(bar, pMsg2.nextSibling);
         var onlyWrongOn=false, redoing=false;
+        // 重做进度：只按题号统计（同题重复对答案覆盖，不重复计数）
+        var redoAns={};
+        function paintRedoStat(){
+          var el=document.getElementById("redoStat"); if(!el) return;
+          var nos=Object.keys(redoAns);
+          if(!nos.length){ el.textContent=""; el.style.color=""; el.style.fontWeight=""; return; }
+          var okN=nos.filter(function(k){ return redoAns[k]; }).length;
+          var tot=wN||nos.length, txt="重做进度 "+nos.length+"/"+tot+" · 对 "+okN+" · 错 "+(nos.length-okN);
+          if(nos.length>=tot){
+            if(okN===tot){ txt+="　这 "+tot+" 道错题这次全对了，说明这类题你其实会做"; el.style.color="#2e9e6b"; }
+            else { txt+="　还有 "+(tot-okN)+" 道没过，建议回看解析再对一遍"; el.style.color="#c9721a"; }
+            el.style.fontWeight="700";
+          } else { el.style.color=""; el.style.fontWeight=""; }
+          el.textContent=txt;
+        }
         function groupsVisible(){
           // 每组里若没有可见卡片，整组（含材料）一起隐藏，避免只剩空材料块
           body.querySelectorAll(".pgroup").forEach(function(gd){
@@ -627,6 +643,7 @@
               var old=c.querySelector(".redo-line"); if(old) old.remove();
               var line=document.createElement("div");
               line.className="ansline redo-line "+(ok?"ok":"bad");
+              redoAns[no]=!!ok; paintRedoStat();
               line.textContent=(ok?"✓ 对了":"✗ 再想想")+"　你的答案："+(got||"（空）")+"　正确答案："+(q.answer||"—");
               c.appendChild(line);
               if(q.explain){
@@ -637,6 +654,7 @@
             c.appendChild(btn);
           });
           document.getElementById("againTip").textContent="已清空这 "+wN+" 道错题的旧答案，选好后点每题「对答案」（本地评分，不交卷、不影响原成绩）";
+          redoAns={}; paintRedoStat();
         }
         document.getElementById("onlyWrongBtn").addEventListener("click",function(){ onlyWrongOn=!onlyWrongOn; applyOnlyWrong(); });
         document.getElementById("showAllBtn").addEventListener("click",function(){ onlyWrongOn=false; applyOnlyWrong(); });
