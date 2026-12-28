@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-10.json",
+  "title": "专四翻译 · 一个公交司机的二十年",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "李师傅开十七路公交已经二十年。这条线从火车站到城郊，单程二十八站，一小时十分钟。他能说出每一站的早晚高峰差几分钟，也知道哪个路口在雨天容易积水。车上常有人忘东西，他把伞、水杯、学生卡分三个盒子收好，等失主回来认领。有人劝他换条轻松的线，他说习惯了。去年他被评为市里的「最美司机」，领奖那天他穿了件新衬衫，回来照常开晚班。",
+  "requirements": [
+   "人物记叙",
+   "保留数据与细节",
+   "语言平实"
+  ]
+ },
+ "reference": {
+  "model": "Mr Li has driven bus number 17 for twenty years. The route runs from the railway station to the edge of the city: twenty-eight stops, an hour and ten minutes each way. He can tell you how many minutes the morning and evening peaks differ at each stop, and he knows which crossroads flood when it rains. Passengers often leave things behind, and he keeps umbrellas, bottles and student cards in three separate boxes until their owners come back for them. People have suggested he move to an easier route. He says he is used to this one. Last year he was named the city's best driver; on the day of the award he wore a new shirt, and afterwards he drove the night shift as usual.",
+  "notes": [
+   "路线数据（28 站、1 小时 10 分）具体",
+   "三个盒子分类收纳是可信细节",
+   "结尾「照常开晚班」，克制不煽情"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

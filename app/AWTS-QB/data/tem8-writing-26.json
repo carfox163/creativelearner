@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-26.json",
+  "title": "专八写作 · 考试与能力",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Examinations measure memory, not ability.'",
+  "requirements": [
+   "检验命题的准确性",
+   "说明考试能测什么"
+  ]
+ },
+ "reference": {
+  "model": "The statement is half right, and the half that is right is the less interesting half. Examinations do measure memory, especially where items reward recall of definitions. They also measure something else, which is what makes them durable despite decades of criticism.\nA well-constructed exam measures performance under constraint: can you produce a defensible answer in a fixed time, without notes, with a result that can be compared to a stranger's? That is a real ability, and it is the one most professional work requires. The doctor on call, the engineer at a review meeting, the teacher in a classroom — all perform under time pressure with incomplete information.\nWhat exams cannot measure is the slow work: the capacity to sustain a project for a year, to notice that a question is the wrong one, to revise a judgement when evidence changes. These are the abilities that matter most and are the least examinable, which is why a system that relies only on exams drifts towards what is easy to score.\nThe sensible conclusion is not to abolish examination but to place it correctly: as one instrument among several, with a known bias towards the fast and the explicit. A curriculum that assesses only what exams measure will teach only that. A curriculum that assesses projects, revisions and oral defence as well will teach the rest, at the cost of more work for everyone involved.",
+  "notes": [
+   "承认「考记忆」的部分，再补「约束下的表现」",
+   "举三个职业场景说明考场能力真实",
+   "结论落在「工具定位」，不极端"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-14.json",
+  "title": "雅思翻译 · 电商与小镇店铺",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "镇上原来有三家五金店，现在只剩一家。老板说，螺丝、龙头、灯泡这些标准件，网上便宜三成，而且第二天就送到，他进货也改在网上。留下的那家靠的是另外两种生意：一是急用，水管爆了，等不了快递；二是需要现场看的东西，比如电线、锁具和工具。他的店里现在有一半空间堆着为邻居代收的包裹，取件的人常常顺手买点东西。",
+  "requirements": [
+   "对比变化",
+   "保留细节",
+   "避免judgment"
+  ]
+ },
+ "reference": {
+  "model": "The town used to have three hardware shops; now only one is left. The owner says standard items such as screws, taps and bulbs cost thirty per cent less online and arrive the next day, so he buys his stock there too. What keeps him open is two other kinds of business: emergencies — a burst pipe cannot wait for a delivery — and goods people need to see before buying, such as cable, locks and tools. Half his shop space is now filled with parcels he collects on behalf of neighbours, and those who come to pick them up often buy something while they are there.",
+  "notes": [
+   "「便宜三成、次日达」保留",
+   "两类生意区分清楚",
+   "结尾代收包裹的细节生动"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-21.json",
+  "title": "专四翻译 · 一次停电的夜晚",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "小区停电那晚，我正好在写论文。屏幕一黑，房间里只剩下窗外的路灯。我点了蜡烛，坐在桌前，忽然不知道做什么。楼下有人喊，说整条街都停了。邻居们陆续出来，站在楼道口聊天，声音比平时亲切。有个孩子拿着手电筒照来照去，光柱扫过墙面。四十分钟后电来了，大家各自回家，楼道很快又安静下来。我重新打开电脑，发现那篇论文一个字也没少，只是我对它的耐心少了很多。",
+  "requirements": [
+   "记叙，注意氛围",
+   "写人们的反应",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "The night the power went out in our housing estate, I happened to be writing a paper. The screen went dark and the only light left came from the street lamps outside. I lit a candle, sat at the desk and found I did not know what to do. Someone downstairs shouted that the whole street had lost power. Neighbours came out one after another and stood at the entrance talking, in warmer voices than usual. A child swept a torch beam across the wall. Forty minutes later the electricity returned, everyone went home, and the corridor quickly fell quiet again. I reopened the computer and found that not one word of the paper was missing; only my patience with it was much reduced.",
+  "notes": [
+   "停电即失去工作对象，细节真实",
+   "邻居聊天与孩子手电的场面保留",
+   "结尾一句把「字没少、耐心少了」并置，收束巧妙"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-08.json",
+  "title": "专四翻译 · 家乡的早餐铺",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我家楼下有一家早餐铺，只开到上午十点。老板娘四点半起床和面，五点开门。她做的是手工包子，一屉二十个，蒸笼掀开时白气直往上冲，整个巷子都是面香。老顾客不用点，她看一眼就知道：穿工装的是两个肉包一碗豆浆，戴红领巾的是素包加鸡蛋。有人问她记性怎么这么好，她说不是记性，是看了二十年。去年铺子装了扫码支付，她还是习惯把零钱放在围裙口袋里。",
+  "requirements": [
+   "饮食描写",
+   "注意动作顺序",
+   "保留气味与声音"
+  ]
+ },
+ "reference": {
+  "model": "Downstairs from my flat there is a breakfast stall that closes at ten in the morning. The owner gets up at half past four to knead dough and opens at five. She makes steamed buns by hand, twenty to a steamer, and when the lid is lifted the steam rushes upward and the whole lane smells of dough. Regular customers do not need to order: one glance tells her what they want — two pork buns and a bowl of soy milk for the man in work clothes, a vegetable bun and an egg for the child with the red scarf. Someone asked how her memory could be so good. She said it was not memory but twenty years of looking. Last year the stall installed QR payment, but she still keeps her change in her apron pocket.",
+  "notes": [
+   "「不用点，看一眼就知道」的细节保留",
+   "两类顾客对照，具体可感",
+   "结尾扫码与零钱并置，写出习惯的顽固"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

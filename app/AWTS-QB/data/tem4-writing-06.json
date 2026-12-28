@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "writing",
+  "file": "tem4-writing-06.json",
+  "title": "专四写作 · 便条：祝贺获奖",
+  "task_kind": "note",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "写作",
+   "便条",
+   "50-80词",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Directions: Write a note of about 50-60 words congratulating a friend on winning a prize.",
+  "requirements": [
+   "说明得知消息的方式",
+   "一句具体评价"
+  ]
+ },
+ "reference": {
+  "model": "June 2\nDear Yao,\nI saw the notice board this morning: first prize in the provincial speech contest. Congratulations!\nI still remember you practising in the empty classroom at seven every morning in March, when your voice was so hoarse you could hardly finish a paragraph. Nobody who heard that would be surprised by the result.\nDinner on me this weekend.\nLi Ming",
+  "notes": [
+   "「三月每天七点在空教室练到嗓子哑」是可证的细节",
+   "避免空洞夸奖",
+   "结尾一句轻松邀请"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

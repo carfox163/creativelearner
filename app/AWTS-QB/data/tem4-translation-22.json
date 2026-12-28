@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-22.json",
+  "title": "专四翻译 · 大学里的「水课」",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "大学里有一类课被称为「水课」：点名少、作业轻、给分高。学生选它，是为了把时间省下来做别的事。这个现象不能只怪学生功利。如果一门课没有明确的目标，评分标准模糊，讲授内容是学生已经知道的，那么它被当作「水」是合理的结果。反过来，有些课作业很多，却同样空洞：抄一遍教材，交上去，拿个分数。真正决定一门课分量的，不是任务量，而是它是否要求学生思考一些自己想不到的东西。",
+  "requirements": [
+   "评论类",
+   "解释「水课」需加简释",
+   "观点克制"
+  ]
+ },
+ "reference": {
+  "model": "Universities have courses students call 'water courses': little attendance checking, light assignments, generous marks. Students choose them in order to save time for other things. It is too easy to blame students for being pragmatic. If a course has no clear aim, vague criteria, and content the students already know, then treating it as water is a reasonable conclusion. Conversely, some courses give plenty of work and remain empty: copy a chapter, hand it in, receive a mark. What decides the weight of a course is not the amount of work but whether it asks students to think something they would not have thought alone.",
+  "notes": [
+   "「水课」加引号并说明特征，处理得当",
+   "双向批评（无目标 vs 有任务无思考），观点平衡",
+   "末句给出判断标准，具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

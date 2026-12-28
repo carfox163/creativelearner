@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-05.json",
+  "title": "专八翻译 · 说书人",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "从前镇上有个说书人，在关帝庙前的空地上摆一张桌子，一块醒木，一把折扇。他说《三国》，一句「话说天下大势，分久必合，合久必分」开场，说到关云长败走麦城，满场人不作声，只听见扇子合上的声音。他一天说两个时辰，说到关节处必停，第二天接着讲。听众里有拉车的、卖菜的、也有放了学的孩子。后来有了收音机，人渐渐少了；再后来他老了，桌子搬回家，醒木给了一个常来的小孩。",
+  "requirements": [
+   "人物与表演",
+   "保留套语",
+   "注意时间层次"
+  ]
+ },
+ "reference": {
+  "model": "There used to be a storyteller in our town who set up a table in the open ground in front of the temple of Guan Yu, with a wooden clapper and a folding fan. He told the Romance of the Three Kingdoms, opening with the line 'Now, the general trend of the world: what has long been divided must unite, and what has long been united must divide.' When he reached the passage where Guan Yu is defeated at Maicheng, the crowd said nothing; you could hear the fan closing. He performed for four hours a day and always stopped at the crucial moment, continuing the next day. In the audience were cart pullers, vegetable sellers and children just out of school. Later the radio came and the crowd thinned; later still he grew old, took the table home and gave the clapper to a boy who had come often.",
+  "notes": [
+   "开场套语保留原文句式",
+   "「关节处必停」与「第二天接着讲」写出说书机制",
+   "结尾三件事（收音机、老了、送醒木），留白"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

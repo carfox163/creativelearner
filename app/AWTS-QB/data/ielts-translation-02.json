@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-02.json",
+  "title": "雅思翻译 · 共享单车的秩序问题",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "共享单车进入城市第六年，便利与混乱同时存在。它解决了「最后一公里」，也让地铁口的人行道变得难走。管理部门试过几种办法：划定停车区、增加运维人员、对违规停放的用户提高收费。效果最好的是电子围栏——车必须停进指定区域才能结束计费，误差控制在两米以内。目前全市有十二万辆共享单车，日均使用约四十万人次。",
+  "requirements": [
+   "说明现象与对策",
+   "用词客观",
+   "避免评价过度"
+  ]
+ },
+ "reference": {
+  "model": "Shared bicycles have been in the city for six years, and convenience and disorder arrived together. They solved the 'last kilometre' and made the pavements outside metro stations hard to walk on. The authorities have tried several measures: designated parking areas, more maintenance staff, and higher charges for users who park illegally. The most effective has been the electronic fence: a ride can only be ended inside a designated area, with the error kept within two metres. The city now has a hundred and twenty thousand shared bicycles, used about four hundred thousand times a day.",
+  "notes": [
+   "「最后一公里」保留引号",
+   "电子围栏机制解释清楚",
+   "数据放结尾，符合中文语序"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

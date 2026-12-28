@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-12.json",
+  "title": "雅思翻译 · 博物馆免费开放",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "这家博物馆从二〇〇八年起免费开放。此前的门票是四十元，年参观量约六十万人次；免费之后，第一年就达到一百八十万，近年稳定在二百四十万左右。观众结构也变了：外地游客比例下降，本地居民、学生和老人明显增加。运营方说，门票收入的缺口由财政补足，但人流增加带来的维护成本更高，展厅的地面每三年就要翻修一次。",
+  "requirements": [
+   "政策说明",
+   "保留数据",
+   "语气客观"
+  ]
+ },
+ "reference": {
+  "model": "This museum has been free since 2008. Tickets previously cost forty yuan and annual visits stood at about six hundred thousand; in the first free year they reached 1.8 million, and in recent years the figure has held around 2.4 million. The composition of visitors has changed too: the share of tourists from other regions has fallen, while local residents, students and elderly people have increased markedly. The museum says the lost ticket revenue is covered by public funds, but heavier foot traffic raises maintenance costs, and the gallery floors must be resurfaced every three years.",
+  "notes": [
+   "60 万→180 万→240 万数据链清楚",
+   "观众结构变化写出政策效应",
+   "结尾维护成本，客观"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

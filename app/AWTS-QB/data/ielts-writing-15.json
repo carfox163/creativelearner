@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-15.json",
+  "title": "雅思写作 · 电子书与图书馆",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Electronic books will replace printed books. Do you agree?",
+  "requirements": [
+   "分析功能差异",
+   "考虑到使用场景"
+  ]
+ },
+ "reference": {
+  "model": "Predictions that print will disappear have been made for twenty years, and print remains, which suggests the two formats serve different purposes rather than competing for one.\nElectronic texts win on search, portability and price. A student can carry a hundred books, search a term across all of them, and pay less than for one printed copy. For reference works and academic articles, the case is settled; nobody consults an encyclopaedia on paper.\nPrint wins on attention and memory. Studies consistently find that readers of long texts comprehend and recall more from paper, and that they are less distracted. A printed book also has fixed pagination, which matters when two people discuss a passage, and it can be given, annotated and resold.\nThe pattern that emerges is a division by use. Anything consulted, transported or searched migrates to screens; anything read continuously, studied or kept migrates to paper. Publishers have noticed this and increasingly sell both.\nSo print will not disappear, but it will become less central. It is becoming what vinyl became: not the default, but the chosen format for people who care about the experience, and that is a durable place to be.",
+  "notes": [
+   "「按用途分工」是核心判断",
+   "「固定页码便于讨论」，细节好",
+   "结尾用黑胶类比，具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

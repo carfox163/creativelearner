@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-15.json",
+  "title": "雅思翻译 · 快递包装",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "去年全国快递业务量超过一千三百亿件，包装废弃物随之增加。一个纸箱平均使用不到两次就被回收，胶带和填充物大多无法再利用。一些电商开始试点「原箱发货」和可循环包装箱，后者需要押金，用户归还后退还。试点数据显示，循环箱平均可以使用三十次以上，但目前只覆盖少数城市，主要障碍是回收网点和清洗成本。",
+  "requirements": [
+   "说明数量与对策",
+   "用词具体",
+   "结尾一点建议"
+  ]
+ },
+ "reference": {
+  "model": "Last year the country handled more than 130 billion parcels, and packaging waste rose with them. A cardboard box is recycled after fewer than two uses on average, and most tape and filler cannot be reused. Some online retailers have begun trials with 'ship-in-original-packaging' and reusable crates, the latter requiring a deposit that is returned when the crate comes back. Trial data show that a reusable crate can make more than thirty trips, but the scheme covers only a few cities; the main obstacles are collection points and the cost of cleaning.",
+  "notes": [
+   "1300 亿件、30 次等数据保留",
+   "押金机制说明",
+   "结尾指出障碍，务实"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

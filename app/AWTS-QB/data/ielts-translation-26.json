@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-26.json",
+  "title": "雅思翻译 · 智能家居",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "智能家居的便利是真实的：出门忘关灯，手机上点一下；老人夜里起夜，走廊的灯自动亮起，还会给子女发一条提示。但它带来两个新问题。第一，设备之间常常不兼容，买了三个品牌的灯和插座，要装三个应用。第二，这些设备一直在收集数据，什么时候在家、什么时候出门，都有记录。有人因此把摄像头装在客厅后又拆掉，说「想一想还是不舒服」。",
+  "requirements": [
+   "体验说明",
+   "指出隐忧",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "The convenience of smart homes is real: if you forget to switch off a light, one tap on the phone fixes it; when an elderly person gets up at night, the corridor light comes on and a message goes to their children. But two new problems appear. First, devices are often incompatible: buy lamps and sockets from three brands and you need three apps. Second, these devices collect data continuously, recording when someone is at home and when they go out. One owner installed a camera in the living room and then removed it, saying, 'the more I thought about it, the less comfortable I felt.'",
+  "notes": [
+   "两个便利场景具体",
+   "兼容与数据两个问题",
+   "结尾引语收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

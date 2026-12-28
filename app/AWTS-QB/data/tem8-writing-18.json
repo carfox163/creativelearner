@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-18.json",
+  "title": "专八写作 · 大学里的竞争",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Competition among students raises standards.'",
+  "requirements": [
+   "检验「提高标准」的机制",
+   "分析代价"
+  ]
+ },
+ "reference": {
+  "model": "Competition raises performance in some conditions and lowers it in others, and the difference is worth stating precisely, because universities keep designing for the wrong one.\nWhere the task is well defined, the criteria are public, and effort translates reliably into result, competition does lift performance: a translation prize, a moot court, an exam with a published rubric. Students practise more and improve.\nWhere the criteria are vague or the resource is fixed, competition does something else. If only a fixed proportion can be 'excellent', then one student's gain is another's loss, and the rational strategy shifts from learning to positioning: choosing easy courses, hoarding notes, hiding drafts. Learning becomes a private good, which is the opposite of what a university is for.\nThe cost falls unevenly. Students with more time, quieter rooms and better prior schooling convert competition into advantage more efficiently; those without, who need collaboration most, are pushed out of it. A system that ranks on a curve therefore manufactures the very differences it claims to measure.\nThe design conclusion is not to remove competition but to make it productive: public criteria, absolute rather than relative standards, and rewards for work that improves others' work. Competition among students should test what they can do, not who they can beat.",
+  "notes": [
+   "区分「任务明确」与「资源固定」两种竞争",
+   "指出「为定位而学」替换「为学习而学」",
+   "结尾提出绝对标准与协作奖励"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

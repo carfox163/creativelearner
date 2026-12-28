@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-19.json",
+  "title": "专八翻译 · 绣娘的针法",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "苏绣讲「平、齐、细、密」，最难的是平：一根丝线要劈成十六分之一，细得几乎看不见，针脚落在布上要没有起伏。绣猫最难的是眼睛：瞳孔的光要用七八种颜色过渡，绣错了，猫就成了瞎的。绣娘一坐一天，腰不好是常事。有人问值不值得，她说，一幅要绣半年，绣完了挂起来，看着是活的，就够了。现在学的人少，愿意坐得住的更少。",
+  "requirements": [
+   "技艺说明",
+   "术语处理",
+   "结尾平实"
+  ]
+ },
+ "reference": {
+  "model": "Suzhou embroidery is judged by four qualities: flatness, evenness, fineness and density, and flatness is the hardest. A single silk thread may be split into sixteen strands, so fine as to be almost invisible, and the stitches must lie on the cloth without any unevenness. Cats are the hardest subject, and the eyes hardest of all: the light in the pupil requires seven or eight colours blended into one another, and a mistake leaves the cat blind. An embroiderer may sit for a whole day, and back trouble is normal. Asked whether it was worth it, she said that one panel takes half a year, and when it is finished and hung up it looks alive, and that is enough. Fewer people learn it now, and fewer still are willing to sit still.",
+  "notes": [
+   "四项标准与「劈成十六分之一」量化具体",
+   "猫眼七色过渡的细节",
+   "结尾「愿意坐得住的人更少」，点到问题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

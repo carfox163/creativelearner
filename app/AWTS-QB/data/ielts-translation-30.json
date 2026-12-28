@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-30.json",
+  "title": "雅思翻译 · 大学食堂",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "这所大学的食堂有三层，一楼是基本伙食，价格受学校补贴，一荤两素八元；二楼是各地风味，价格市场化；三楼是清真和素食专窗。学生调查显示，七成人每周在食堂吃十餐以上，最在意的不是价格而是排队时间。为此食堂引入了手机点餐，提前下单，到窗口直接取。一位后勤负责人说，改造后中午高峰的排队时间从十五分钟降到六分钟。",
+  "requirements": [
+   "说明运营与选择",
+   "保留价格",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "The university canteen has three floors. The ground floor serves basic meals at subsidised prices: eight yuan for one meat dish and two vegetables. The second floor offers regional cooking at market prices, and the third has separate counters for halal and vegetarian food. A student survey shows that seventy per cent eat in the canteen more than ten times a week, and that what matters most is not price but queuing time. The canteen therefore introduced phone ordering, so that meals can be ordered in advance and collected at the counter. An administrator says that since the change the midday queue has fallen from fifteen minutes to six.",
+  "notes": [
+   "三层功能与价格保留",
+   "「最在意排队时间」调查结论",
+   "15→6 分钟数据收尾"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

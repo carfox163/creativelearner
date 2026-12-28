@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-29.json",
+  "title": "雅思写作 · 快餐与健康",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Governments should tax unhealthy food to improve public health. Discuss the advantages and disadvantages.",
+  "requirements": [
+   "评估税收效果",
+   "讨论替代手段"
+  ]
+ },
+ "reference": {
+  "model": "Taxing unhealthy food is one of the few public health measures with a clear evidence base, and it is also one of the most regressive, which is why it requires careful design rather than a simple decision.\nThe advantages are documented. Taxes on sugary drinks in several countries have reduced purchases, and manufacturers have responded by reformulating products to fall below the threshold, so the effect on consumption is larger than the price change alone. Revenue can be earmarked for school meals or subsidised fruit, which turns a penalty into a transfer.\nThe disadvantages are distributional and practical. Poor households spend a larger share of income on food, so a flat tax takes proportionally more from them. Where cheap processed food is the only affordable option in a poor neighbourhood, the tax removes the option without providing an alternative. Definition is also difficult: some yoghurts and cereals sold as healthy contain more sugar than the products the tax targets.\nThe better approach combines a tax with provision: levy the drinks, use the revenue for school meals and subsidised produce, and require clear labelling. A tax alone punishes; a tax with an alternative changes what people can afford to choose.",
+  "notes": [
+   "提到配方改良的连带效果",
+   "指出「无替代选项」的困境",
+   "结尾「征税＋供给」的组合"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

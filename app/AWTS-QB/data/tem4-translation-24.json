@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-24.json",
+  "title": "专四翻译 · 关于「等一下」",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "中国人说「等一下」，可能是五分钟，也可能是半小时。这个说法之所以流行，是因为它同时完成了两件事：承认你的要求，又不必承诺时间。外国人常在这里产生误会，以为对方答应了，其实只是没有拒绝。有意思的是，同一个词在不同场合功能不同：朋友之间是客气，工作场合是敷衍，家人之间则往往是实话——他真的在忙。语言的分寸不在词本身，而在说话的人与听话的人是什么关系。",
+  "requirements": [
+   "社会生活观察",
+   "对比两种「等」",
+   "语言平实"
+  ]
+ },
+ "reference": {
+  "model": "When a Chinese speaker says 'wait a moment', it may mean five minutes or half an hour. The phrase is popular because it does two things at once: it acknowledges your request without committing to a time. Foreigners often misunderstand it here, taking it as agreement when it is merely a refusal to refuse. Interestingly, the same phrase functions differently in different settings: between friends it is politeness, at work it is often a brush-off, and within a family it is usually the truth — the person really is busy. The tact of language lies not in the words themselves but in the relationship between the speaker and the listener.",
+  "notes": [
+   "「承认要求但不承诺时间」是精确的功能分析",
+   "三种场合（朋友/工作/家人）并列，层次清楚",
+   "末句点出关系决定分寸，收得稳"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

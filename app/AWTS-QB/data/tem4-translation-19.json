@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-19.json",
+  "title": "专四翻译 · 城市里的天桥",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我家附近有一座天桥，横跨六车道的主干道。桥面上铺着防滑砖，两边是铁栏杆，栏杆上常年挂着锁，有的已经锈成一团。傍晚桥上人最多：下班的、放学的、卖唱的老人、发传单的年轻人。桥下是车流，红绿灯一亮一暗，声音像水。城市规划里，天桥通常只是「过街设施」，但在这条街上，它还承担着别的功能：等人的地方、抽烟的地方、看日落的地方。一座城市的人情，有时候就藏在这些「多余」的用途里。",
+  "requirements": [
+   "空间与社会观察",
+   "保留对比",
+   "语气克制"
+  ]
+ },
+ "reference": {
+  "model": "Near my home there is a footbridge over a six-lane road. Its surface is paved with non-slip tiles, and iron railings run along both sides, hung with locks all year round, some rusted into lumps. In the evening the bridge is at its busiest: people coming home from work, students leaving school, an old man who sings for money, young people handing out leaflets. Below runs the traffic, with lights turning red and green, the sound like water. In city planning a footbridge is merely a pedestrian crossing, yet on this street it carries other functions: a place to wait for someone, to smoke, to watch the sunset. The warmth of a city is sometimes hidden in these 'unnecessary' uses.",
+  "notes": [
+   "「锁锈成一团」是传神细节",
+   "桥下声音「像水」保留比喻",
+   "结尾把「多余用途」升为城市人情，判断柔和"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-02.json",
+  "title": "专四翻译 · 图书馆的旧卡片目录",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我们学校图书馆的三楼还留着旧卡片目录，一排木抽屉，拉开有淡淡的纸味。每张卡片上是一台打字机打出的书名、作者和索书号，边角被翻得起了毛。管理员说，这套目录在一九九八年停用，但那几个抽屉一直没搬走。偶尔有学生来拉一拉，抽出一张看看，再推回去。现在查书只要在手机上点两下，快得多，可我总觉得那些卡片知道一些屏幕不知道的事：哪本书被借过很多次，哪一本从来没人碰过。",
+  "requirements": [
+   "注意物件描写",
+   "保留时间对比",
+   "语气平静"
+  ]
+ },
+ "reference": {
+  "model": "On the third floor of our university library there is still an old card catalogue: rows of wooden drawers that, when pulled open, give off a faint smell of paper. Each card, typed on a typewriter, carries a title, an author and a call number, and the corners have been worn soft by handling. The librarian says the catalogue was retired in 1998, but the drawers were never moved. Now and then a student pulls one open, takes out a card, looks at it and pushes it back. Today finding a book takes two taps on a phone, and it is much faster. Yet I have always felt that those cards know something the screen does not: which books were borrowed many times, and which were never touched at all.",
+  "notes": [
+   "「起了毛」译为 worn soft by handling，具体",
+   "两次对比（手机 vs 卡片）保留",
+   "末句以「知道的事」收束，不解释"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

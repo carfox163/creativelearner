@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-11.json",
+  "title": "专八写作 · 隐私与便利",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'People who have nothing to hide have nothing to fear from surveillance.'",
+  "requirements": [
+   "指出该论证的结构问题",
+   "说明聚合的危害"
+  ]
+ },
+ "reference": {
+  "model": "The sentence is a rhetorical trap: it reframes a question about power as a question about guilt. Anyone who objects is invited to explain what they are hiding, and the discussion ends there.\nIts logic is also faulty. Surveillance does not require a secret; it requires only that a record be assembled. A year of location data reveals working hours, friendships, hospital visits and religious practice, none of which is a secret on any single day. The harm lies in aggregation, and aggregation is precisely what the objection is about.\nThere is a second cost that the slogan ignores: the effect of being watched on behaviour. People who know they are observed read less, search less, and ask fewer awkward questions. This is not paranoia but a well-documented response, and it damages the institutions that depend on unconventional thinking: journalism, research, legal advice.\nThe reasonable answer is not to demand perfect secrecy, which nobody has, but to insist on limits and purposes. What is collected, who may look, how long it is kept, and what it may be used for — these are the questions that matter, and none of them is answered by asking whether you personally have anything to hide. Privacy is not a shelter for wrongdoing. It is a condition for ordinary life.",
+  "notes": [
+   "指出「把权力问题偷换成品格问题」",
+   "「聚合」是关键技术论点",
+   "补充「被观看改变行为」，超出常规"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

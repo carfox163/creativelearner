@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-04.json",
+  "title": "雅思翻译 · 出国留学的收获",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "留学一年，最大的收获不是语言，而是判断力的变化。在国内，很多事有标准答案，作业有参考格式，论文有规定的结构；到了国外，老师第一节课就说，没有唯一正确的写法，只要你能证明自己的选择。最初很不适应，写一篇论文要改五六遍。半年后我发现，自己开始习惯先问「为什么这样安排」，再问「怎么做」。这种变化没法写在简历上，但回国后做研究时，它一直在起作用。",
+  "requirements": [
+   "个人经历类，注意时态",
+   "避免夸大",
+   "结尾克制"
+  ]
+ },
+ "reference": {
+  "model": "The greatest gain from a year abroad was not the language but a change in judgement. At home many things had a standard answer: assignments came with templates, papers with prescribed structures. Abroad, the teacher said in the first class that there was no single correct way to write, provided you could justify your choices. I found this difficult at first and rewrote one paper five or six times. Six months later I noticed that I had begun asking 'why is it arranged this way' before asking 'how do I do it'. That change does not appear on a CV, but it has been at work in my research ever since.",
+  "notes": [
+   "「先问为什么」具体说明判断力变化",
+   "不夸大，用改稿次数支撑",
+   "结尾「一直起作用」，克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

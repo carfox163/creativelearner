@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-12.json",
+  "title": "专八翻译 · 剪纸的手",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "剪纸的老人坐在窗下，戴一副断了腿用线绑住的眼镜，一把小剪刀，一张红纸。她不画样子，剪刀直接走，先剪轮廓，再剪里面的花纹，一路不停。剪窗花讲究「连」，断了就废了：一幅图案要靠几处细的连接撑住，像房子的梁。她剪的题材是院里见过的：鸡、猫、石榴、抱孩子的女人。有人要买，她说不卖，送你。她说手一动就有，卖钱反倒不敢下剪了。",
+  "requirements": [
+   "人物技艺",
+   "动作描写",
+   "语气朴素"
+  ]
+ },
+ "reference": {
+  "model": "The old woman who cuts paper sits by the window, wearing glasses with one arm mended with thread, a small pair of scissors in her hand and a sheet of red paper on her knee. She draws nothing; the scissors simply travel, cutting the outline first and then the internal patterns without a pause. Paper cutting depends on connection: if the pattern breaks it is ruined, since the design must be held up by a few thin links, the way a roof is held by beams. Her subjects are the things she has seen in her own yard — hens, cats, pomegranates, a woman holding a child. People offer to buy her work. She refuses and gives it away, saying that as long as her hand moves the patterns come, but once she sells them she no longer dares to cut.",
+  "notes": [
+   "「断了就废」说明结构原理（连接如梁）",
+   "题材取自院子，可信",
+   "结尾「不敢下剪」写出手艺与市场的关系"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

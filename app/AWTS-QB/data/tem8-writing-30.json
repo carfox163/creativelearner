@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-30.json",
+  "title": "专八写作 · 大学与就业",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Universities should teach skills employers need.'",
+  "requirements": [
+   "指出命题的时滞问题",
+   "区分可教与不可教"
+  ]
+ },
+ "reference": {
+  "model": "The difficulty with teaching what employers need is that the phrase contains a hidden tense. Employers need, now, the skills of the current production process; students graduate in four years into a process that has changed. A curriculum designed around today's job descriptions is therefore a curriculum for yesterday.\nWhat employers reliably want, and what universities can actually teach, is a smaller set than either side admits: the ability to write clearly, to read a technical document, to work with someone who thinks differently, to finish something difficult without supervision. These are not soft skills in the sense of easy ones; they are the hardest things to teach and the most durable.\nThe specific tools should be taught too, but in a way that survives their own obsolescence: teach the principle behind the software, not the menu; the logic of the statistical method, not the particular package. A student who understands why a method works can learn a new implementation in a week; one who has memorised the steps must start again.\nThe genuinely difficult question is not what to teach but who decides. If employers set the curriculum, they will optimise for their current needs and externalise the cost of their next reorganisation onto the graduate. That is a reason for universities to listen to employers and to be accountable to students, who will still be working forty years after the job description was written.",
+  "notes": [
+   "「时滞」是核心论点，切中命题要害",
+   "列出可长期迁移的能力清单",
+   "结尾指出「谁决定课程」的权力问题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-06.json",
+  "title": "雅思写作 · 名人文化",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: The media pay too much attention to the lives of celebrities. Why is this, and is it a problem?",
+  "requirements": [
+   "解释成因",
+   "评估影响"
+  ]
+ },
+ "reference": {
+  "model": "Coverage of celebrities persists because it is cheap and reliable. A story about a film star's holiday requires one photographer and no research; a story about a pension reform requires a journalist, a statistician and a lawyer, and readers may not click on it. Attention, in other words, follows cost, not importance.\nThere is also a psychological explanation. Celebrities offer a continuous narrative with familiar characters, which is easier to follow than the news, and following them requires no prior knowledge. For readers who are tired after work, this is a genuine service, which is why dismissing the audience as shallow misses the point.\nThe problem is what gets displaced. News organisations have finite space and finite reporters, and every page devoted to a divorce is a page not devoted to a council budget. The long-term effect is a public that knows a great deal about people it will never meet and very little about decisions that shape its life.\nThe remedy is not censorship but structure: keep entertainment in its own section, and hold editors to a proportion. Readers can choose what to read; they cannot choose what is investigated.",
+  "notes": [
+   "「成本决定注意力」解释到位",
+   "承认读者需要，避免指责受众",
+   "结尾提出结构性方案"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

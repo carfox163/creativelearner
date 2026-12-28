@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-22.json",
+  "title": "专八翻译 · 家书",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "父亲留下的家书有十七封，都写在单位发的稿纸上，蓝黑墨水。开头总是「见字如面」，结尾总是「勿念」。内容多半是琐事：家里换了煤气灶，你妈血压有点高，天冷了加衣服。有一封只有半页，说他在会上被批评了，回家没提，写下来是为了「心里过一遍」。这些信我读了多遍，最动人的不是句子，而是那种把事情说清楚的耐心：他从不省略细节，哪怕只是买了什么菜。",
+  "requirements": [
+   "文体感",
+   "保留称呼与结尾",
+   "语气家常"
+  ]
+ },
+ "reference": {
+  "model": "My father left seventeen letters home, all written on office paper, in blue-black ink. They begin with 'seeing these words is like seeing my face' and end with 'do not worry about me'. The contents are mostly small matters: the gas stove at home has been replaced, your mother's blood pressure is a little high, it is cold, wear more. One letter runs only half a page: he had been criticised at a meeting, had said nothing at home, and wrote it down in order to 'run through it once in my mind'. I have read these letters many times, and what moves me is not the sentences but the patience of stating things clearly. He never omitted detail, even about what vegetables he had bought.",
+  "notes": [
+   "「见字如面」「勿念」用功能性译文处理",
+   "半页信的自我说明保留",
+   "结尾「连买什么菜都不省」，落点具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

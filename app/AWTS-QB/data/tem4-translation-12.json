@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-12.json",
+  "title": "专四翻译 · 老家的院子",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "老家的院子不大，中间有一棵石榴树，靠墙是一排腌菜缸。春天树上开红花，落下来铺在青砖上；夏天在树下吃饭，蚊子多，要点一盘蚊香；秋天石榴熟了，奶奶用竹竿打，我在下面用围裙接；冬天院子里只剩下一棵树和几口缸，雪落在缸盖上，像盖了一层棉被。奶奶走了以后，院子还在，树也还在，只是没人再打石榴了。去年回去，我在树下站了很久。",
+  "requirements": [
+   "空间描写",
+   "注意四季顺序",
+   "保留情感基调"
+  ]
+ },
+ "reference": {
+  "model": "The yard of my old home is not large. In the middle stands a pomegranate tree, and against the wall is a row of pickling jars. In spring the tree puts out red flowers that fall and cover the grey bricks; in summer we eat under it, and because of the mosquitoes a coil must be lit; in autumn, when the fruit ripens, my grandmother knocks it down with a bamboo pole while I catch it in an apron; in winter only the tree and the jars remain, and snow settles on the jar lids like a quilt. After my grandmother passed away the yard was still there, and so was the tree, except that nobody knocks down the pomegranates any more. When I went back last year I stood under the tree for a long time.",
+  "notes": [
+   "四季按序，动作具体（竹竿、围裙）",
+   "「像盖了一层棉被」保留比喻",
+   "结尾一句「站了很久」，不写情绪"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

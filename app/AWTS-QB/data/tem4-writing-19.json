@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "writing",
+  "file": "tem4-writing-19.json",
+  "title": "专四写作 · 怎样读一本难书",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "写作",
+   "短文",
+   "140-220词",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 140,
+  "words_max": 220,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Directions: Write a composition of about 200 words giving practical advice on reading a difficult book.",
+  "requirements": [
+   "给出具体方法",
+   "说明为何有效"
+  ]
+ },
+ "reference": {
+  "model": "Most students who abandon a difficult book do so in the first thirty pages, and the reason is usually that they are reading it the way they read everything else: from the beginning, at a steady pace, expecting to understand each sentence.\nThree adjustments make the difference. First, read the introduction and the conclusion before the middle. Knowing what the author is trying to prove turns a sequence of sentences into an argument with a direction. Second, allow yourself to pass over what you do not understand. Mark the page and continue; a difficult paragraph is often explained by the next one, and returning to it later is cheaper than stopping. Third, talk about it before you finish. Explaining a chapter to a friend exposes what you only thought you understood.\nThe deeper point is about expectation. A difficult book is not a test you are failing; it is a conversation with someone who thinks differently. Nobody expects to agree with a person in the first ten minutes. Giving a book the same patience you would give a stranger is usually enough to finish it.",
+  "notes": [
+   "三条方法都可当天用，且各配理由",
+   "「难段常被下一段解释」是真实经验",
+   "结尾用「对话」比喻，缓和读者的自责"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-11.json",
+  "title": "专八翻译 · 年画",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "年画是过年时贴在门上和墙上的画，木板套色，一张要印五六遍。题材多是吉利的：胖娃娃抱鲤鱼、五子登科、门神持鞭。颜色只有几种，红、黄、绿、紫，都调得很饱和，远远看去一片热闹。印年画有讲究：套色要对得准，错一点，娃娃的脸就歪了。腊月里家家户户扫房、贴画，浆糊是自己打的，贴上去要用手压平。现在城市里少见年画，乡下还有，但印的人越来越少。",
+  "requirements": [
+   "工艺与题材",
+   "颜色词准确",
+   "结尾点到为止"
+  ]
+ },
+ "reference": {
+  "model": "New Year pictures are prints pasted on doors and walls at the Spring Festival. They are made by woodblock, one colour at a time, and a single sheet may pass through five or six printings. The subjects are auspicious: a plump child holding a carp, five sons succeeding in the examinations, door gods with raised whips. The palette is small — red, yellow, green, purple — mixed at full saturation, so that from a distance the wall looks festive. Printing them takes skill: the colours must register exactly, and a slight error tilts the child's face. In the twelfth month every household swept its rooms and pasted pictures, using paste made at home and pressing each sheet flat with the palm. New Year prints are now rare in cities and survive in the countryside, though fewer and fewer people print them.",
+  "notes": [
+   "套色工序与「错一点脸就歪」具体",
+   "四色与饱和度的视觉说明",
+   "结尾一幅衰退图景，不加评论"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

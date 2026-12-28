@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-16.json",
+  "title": "专八写作 · 老龄化社会",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'An ageing population is mainly a problem of pension finance.'",
+  "requirements": [
+   "指出该命题的狭窄",
+   "列出被忽略的维度"
+  ]
+ },
+ "reference": {
+  "model": "The statement is not false; it is a description of the part of the problem that has a budget line. Pensions are the easiest dimension to measure, which is why they dominate the discussion, and the least interesting one to solve.\nThe harder dimensions are care, space and time. Care: the number of people needing help with daily tasks is rising while the number of adult children per elderly parent falls, and most of the work is done unpaid by women in their fifties and sixties. Space: housing stock designed for young families is unsuitable for people with limited mobility, and retrofitting is slower than demography. Time: the years between retirement and dependence are longer than ever, and institutions have almost nothing for them to do.\nEach of these is a policy problem with a cost, and each is cheaper to address early. Home modifications cost a fraction of institutional care; respite services keep family carers working; part-time and flexible employment for the recently retired both funds pensions and reduces isolation.\nTreating ageing as a pension problem produces a debate about transfers between generations, which is exactly the debate that generates the most heat and the least agreement. Treating it as a care problem produces a debate about who does the work and who pays for it, which is harder but actually solvable. The frame we choose decides whether we argue or legislate.",
+  "notes": [
+   "承认原命题部分正确，再做扩展而非否定",
+   "「照料、空间、时间」三维度，超出常规讨论",
+   "结尾「框架决定我们是争论还是立法」，有力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

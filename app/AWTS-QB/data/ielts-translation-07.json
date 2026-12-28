@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-07.json",
+  "title": "雅思翻译 · 人工智能与就业",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "关于人工智能会不会取代工作，争论常常问错了问题。更准确的问法是：哪些任务会被取代，哪些岗位会因此改变。流水线上的重复动作、表格的整理、初级的文案撰写，这些任务已经大量被自动化；但需要判断、协商和承担责任的岗位，改变的是工作方式而不是岗位本身。一位会计师说，他现在花在录入上的时间少了一半，花在与客户解释上的时间多了一倍。技术替代的是任务，很少是整个职业。",
+  "requirements": [
+   "区分岗位类型",
+   "避免预测化",
+   "结论谨慎"
+  ]
+ },
+ "reference": {
+  "model": "The argument about whether artificial intelligence will take jobs usually asks the wrong question. A better one is which tasks will be automated and which occupations will therefore change. Repetitive actions on an assembly line, the tidying of spreadsheets and routine copywriting have already been automated on a large scale, but in occupations that require judgement, negotiation and responsibility, what changes is the way the work is done rather than the job itself. One accountant says he now spends half as long on data entry and twice as long explaining figures to clients. Technology replaces tasks far more often than whole professions.",
+  "notes": [
+   "区分任务与岗位，论点准确",
+   "会计师例子具体",
+   "结尾判断句简洁"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

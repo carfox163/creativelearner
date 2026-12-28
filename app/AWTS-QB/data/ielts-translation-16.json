@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-16.json",
+  "title": "雅思翻译 · 电子竞技",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "电子竞技已经进入正式比赛项目，一些高校开设了相关专业。职业选手的日常并不像外人想象的那样轻松：每天训练八到十小时，重复练习同一套操作，还要看录像分析失误。职业生涯很短，多数选手在二十五岁前退役，之后转做教练、解说或直播。教练说，最难的不是技术，而是让十八岁的孩子明白，这是一份工作，不是玩游戏。",
+  "requirements": [
+   "现象说明",
+   "区分职业与娱乐",
+   "语气中性"
+  ]
+ },
+ "reference": {
+  "model": "Esports has become an official competition category, and some universities now offer degree programmes in it. The daily life of a professional player is not as relaxed as outsiders imagine: eight to ten hours of training, repeating the same set of actions, and reviewing recordings to analyse mistakes. Careers are short; most players retire before twenty-five and move into coaching, commentary or streaming. A coach says the hard part is not technique but making an eighteen-year-old understand that this is a job, not playing games.",
+  "notes": [
+   "训练时长与退役年龄具体",
+   "退役后去向列出",
+   "结尾引语点出认知落差"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

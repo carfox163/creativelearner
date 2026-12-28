@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-01.json",
+  "title": "专四翻译 · 大学的第一堂课",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我大学的第一堂课是古代汉语。老师姓陈，进门后没有自我介绍，先在黑板上写了一个「学」字，问我们认不认识。教室里安静了几秒钟。他说，这个字上面是两只手，中间是房屋，下面是孩子，本义是教孩子学习。那一刻我忽然觉得，我过去十二年所学的字，原来每一个都有自己的来历。那堂课他没有讲课本，只讲了六个字。下课时我记得的，不是知识点，而是一种被打开的感觉。",
+  "requirements": [
+   "注意「第一堂课」的叙事视角",
+   "中文流水句要拆分",
+   "避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "My first class at university was in classical Chinese. The teacher, whose family name was Chen, walked in without introducing himself. He wrote the character for 'learn' on the blackboard and asked whether we recognised it. For a few seconds the room was silent. Then he explained: two hands above, a roof in the middle, a child below — the character originally meant teaching a child to learn. At that moment I suddenly felt that every character I had spent twelve years learning had a history of its own. He did not use the textbook in that class; he explained six characters. What I remembered when it ended was not a point of knowledge but the sensation of something opening.",
+  "notes": [
+   "「两只手、房屋、孩子」按字源拆解，保留讲解结构",
+   "「被打开的感觉」译成 the sensation of something opening，避免生硬",
+   "结尾不再加解释，收在感受上"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

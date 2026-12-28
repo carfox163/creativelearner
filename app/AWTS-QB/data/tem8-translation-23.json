@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-23.json",
+  "title": "专八翻译 · 老钟",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "客厅里的落地钟是祖父买的，黄铜钟摆，一天要上两次弦。上弦时能听见齿轮咬合的声音，一格一格，很稳。钟走得不准，一个月慢三分钟，祖父每月初一调一次，用收音机的报时对着。他说，钟慢不要紧，怕的是停。后来钟坏了，修表的人说要换零件，没有。钟就停在四点二十，一直没动。母亲不让搬走，说放着，家里还像个家。",
+  "requirements": [
+   "物件与家庭",
+   "注意时间描写",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "The grandfather clock in the living room was bought by my grandfather. It has a brass pendulum and needs winding twice a day. When you wind it you can hear the gears engaging, one notch at a time, very steady. It does not keep accurate time: it loses three minutes a month, and on the first of each month he adjusted it against the time signal on the radio. A clock that runs slow, he said, does not matter; what one fears is its stopping. Later it broke, and the repairer said the part must be replaced and none could be found. The clock stopped at twenty past four and has not moved since. My mother will not let it be taken away: leave it there, she says, and the house still feels like a home.",
+  "notes": [
+   "上弦的齿轮声、每月初一校时，细节真实",
+   "「只怕停」一句为后文埋伏",
+   "停在四点二十，具体而克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

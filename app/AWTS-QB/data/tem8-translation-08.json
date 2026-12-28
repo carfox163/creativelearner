@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-08.json",
+  "title": "专八翻译 · 城隍庙的庙会",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "城隍庙的庙会一年三次，最热闹的是农历三月。庙前的街上摆满摊子：卖糖画的、捏面人的、套圈的、卖香烛的。戏台搭在庙门对面，唱的是本地戏，锣鼓一响，老人搬着凳子往前挤。庙里香烟不断，有人跪在蒲团上低声说话，说得很久。庙会不只是买卖，它还是一年中少数几个让陌生人也说话的日子：挤在一起，互相扶一把，问一句「你也来了」。",
+  "requirements": [
+   "民俗描写",
+   "注意时间与人群",
+   "避免猎奇"
+  ]
+ },
+ "reference": {
+  "model": "The temple fair at the City God Temple is held three times a year, and the busiest falls in the third lunar month. The street in front of the temple fills with stalls: sugar painting, dough figurines, ring tossing, incense and candles. Opposite the temple gate stands a stage for the local opera; when the gongs start, the old people push forward with their stools. Incense burns inside without pause, and people kneel on cushions and speak quietly for a long time. A temple fair is not only trade. It is one of the few occasions in the year when strangers talk to one another: pressed together, steadying each other, asking, 'You came too?'",
+  "notes": [
+   "摊子四类并列，不铺陈",
+   "「跪着说很久」的细节有力",
+   "结尾把庙会定义为「陌生人说话的日子」，立意好"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-11.json",
+  "title": "专四翻译 · 网络时代的注意力",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "注意力正在成为一种稀缺资源。过去争夺注意力的是电视和报纸，现在是无处不在的推送：一条消息、一个红点、一声提示音。有研究显示，人在被打断后平均需要二十多分钟才能回到原来的任务。更麻烦的是，我们常常不是因为有事才看手机，而是因为不知道下一秒该做什么。要夺回注意力，靠的不是意志力，而是设计：关闭不必要的通知，把手机放在另一个房间，给一段连续的时间一个明确的任务。",
+  "requirements": [
+   "议论与说明结合",
+   "术语按通行译法",
+   "逻辑清楚"
+  ]
+ },
+ "reference": {
+  "model": "Attention is becoming a scarce resource. Once television and newspapers competed for it; now it is the notifications that arrive everywhere: a message, a red dot, a chime. One study suggests that after an interruption a person needs more than twenty minutes on average to return to the original task. What is worse, we often look at our phones not because something has happened but because we do not know what to do next. Winning attention back depends not on willpower but on design: turn off unnecessary alerts, leave the phone in another room, and give each stretch of uninterrupted time a clear task.",
+  "notes": [
+   "「红点」「提示音」具体化",
+   "「不知道下一秒该做什么」译出真正原因",
+   "三条设计措施可执行"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

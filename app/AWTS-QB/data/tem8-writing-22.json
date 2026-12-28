@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-22.json",
+  "title": "专八写作 · 城乡教育差距",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'The gap between rural and urban education can be closed by technology.'",
+  "requirements": [
+   "评价技术方案的限度",
+   "指出真正的瓶颈"
+  ]
+ },
+ "reference": {
+  "model": "Technology has already narrowed one part of the gap and left the larger part untouched, which is a useful result to have.\nIt has narrowed access to content. A student in a remote county can now watch the same lecture as a student in the capital, and recorded lessons are, in some subjects, better than the live ones they replace. This is not a small achievement.\nWhat it has not changed is the conditions in which learning happens: class size, teacher stability, the presence of adults who have been to university, and the expectation that studying leads somewhere. A shared screen does not repair a school that loses a third of its teachers every three years, and it does not substitute for a parent who can help with homework.\nThere is also a subtler problem. Technology imports the assumptions of the place that produced it: a curriculum designed for students with broadband, a quiet room and a printer. Where those are missing, the tool becomes another source of failure, and students learn that the modern world is not for them.\nThe realistic conclusion is that technology is a multiplier, not a substitute. Where teachers are stable and support exists, it multiplies well; where those are missing, it multiplies the advantage of those who already have them. Closing the gap requires paying teachers to stay, which is expensive, unglamorous, and not a technology problem at all.",
+  "notes": [
+   "区分「内容获取」与「学习条件」，评价具体",
+   "指出技术携带原产地的假设",
+   "结尾「乘数而非替代」，观点清晰"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

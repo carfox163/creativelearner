@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-29.json",
+  "title": "专四翻译 · 一位乡村医生的药箱",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "村医老周的药箱是皮质带锁的，边角已经磨白。他背着它走了三十一年，从最早的三个自然村到现在的六个。药箱里常备的不是什么贵重药：退烧药、止泻药、碘伏、纱布，还有一支体温计和一本记录本。他说，村里最常见的不是大病，是摔倒、发烧、吃坏了东西。夜里有人敲门，他起来就走，最远的一次走了五十分钟山路。现在村里通了公路，也有了卫生室，他的药箱还放在诊室的架子上，锁坏了，一直没修。",
+  "requirements": [
+   "人物与器物",
+   "保留时间跨度",
+   "语言朴素"
+  ]
+ },
+ "reference": {
+  "model": "The village doctor, Zhou, keeps his medicine box locked and made of leather, its corners worn pale. He has carried it for thirty-one years, from three villages at first to six today. What the box holds is nothing precious: fever medicine, medicine for diarrhoea, iodine, gauze, a thermometer and a notebook. He says the common problems in the village are not serious illnesses but falls, fevers and bad food. When someone knocks at night, he gets up and goes, and the farthest trip took him fifty minutes along a mountain path. The village now has a road and a clinic, and his box still sits on a shelf in the consulting room, its lock broken and never repaired.",
+  "notes": [
+   "药箱内容与村情匹配，真实",
+   "「夜里敲门就走」的细节有力",
+   "结尾「锁坏了没修」，留有余味"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

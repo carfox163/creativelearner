@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-25.json",
+  "title": "雅思翻译 · 减肥与节食",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "节食减肥的短期效果明显，长期效果有限。多项追踪研究显示，严格限制热量的减重方案在一年内平均减掉原体重的百分之八，但五年后有八成的人恢复到原来的体重甚至更重。原因不只是意志力，还包括身体在体重下降后降低了基础代谢，以及饥饿感的增强。研究者更推荐的做法是改变饮食结构和增加日常活动量，虽然减得慢，但维持得更久。",
+  "requirements": [
+   "说明研究",
+   "避免绝对化",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Dieting produces clear short-term results and limited long-term ones. Several follow-up studies show that strict calorie restriction takes off about eight per cent of body weight within a year, but after five years eighty per cent of participants have regained the weight or more. The cause is not only willpower: basal metabolism falls after weight loss, and hunger increases. Researchers prefer changing the composition of the diet and raising daily activity, which produces slower losses that last longer.",
+  "notes": [
+   "8%、80%、五年等数据保留",
+   "两项生理原因说明",
+   "结尾对比两种方案"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

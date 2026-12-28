@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-18.json",
+  "title": "雅思写作 · 动物实验",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Animal testing for medical research should be banned. To what extent do you agree?",
+  "requirements": [
+   "承认伦理难题",
+   "提出替代与条件"
+  ]
+ },
+ "reference": {
+  "model": "Animal testing raises a genuine moral conflict: we accept that suffering matters, and we also accept that diseases kill people we could save. A position that ignores either half is not serious.\nThe case against current practice is strong in specific areas. Cosmetics testing is indefensible, since the benefit is trivial. Many medical experiments use more animals than necessary, or repeat work already done, because publication incentives reward novelty rather than replication. These are failures of regulation rather than of the principle.\nThe case for limited use rests on the absence of complete alternatives. Cell cultures and organoids cannot yet model a whole immune system, and a drug that has never been tested in a living organism may kill the first volunteers who take it. Where a valid alternative exists, using animals is unjustifiable; where none exists, the choice is between two harms.\nThe defensible policy is therefore not a ban but a strict regime: independent ethical review, a legal requirement to use alternatives where validated, publication of protocols, and a phase-out timetable for areas where replacement is close. Banning outright would end some necessary research and would do so without reducing the number of animals used in countries with weaker rules.",
+  "notes": [
+   "区分化妆品与医学实验，避免笼统",
+   "指出「无替代时是两害相较」",
+   "提出可执行制度而非口号"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

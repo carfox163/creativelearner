@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-06.json",
+  "title": "专四翻译 · 汉语里的敬语",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "汉语里的敬语不像日语那样有成套的动词变化，它更多靠称呼和语序来完成。「您」和「你」只差一个字，但场合一变，距离就出来了。打电话给老师，开口若是「你」，对方往往不必说什么，语气就会变冷。此外还有「贵姓」「请教」「劳驾」这类固定说法，用一次就显客气，用多了又显生分。外国人学汉语时常在这里出错：语法全对，关系却弄错了。敬语的难，不在记词，而在判断关系。",
+  "requirements": [
+   "文化说明文",
+   "注意「您/你」等无法直译成分",
+   "解释清楚"
+  ]
+ },
+ "reference": {
+  "model": "Honorifics in Chinese do not work through a system of verb endings as they do in Japanese; they are carried mainly by forms of address and by word order. The difference between the polite and the ordinary 'you' is a single character, yet change the situation and a distance appears. If you open a phone call to a teacher with the ordinary form, the other person need not say anything; the tone simply turns cool. There are also set expressions for asking a surname, for seeking advice and for asking a favour: used once, they sound courteous; used too often, they sound distant. Foreign learners often go wrong here: the grammar is perfect but the relationship is wrong. The difficulty lies not in memorising words but in judging relationships.",
+  "notes": [
+   "用 polite / ordinary 'you' 说明「您/你」，回避直译",
+   "三个固定说法意译并列",
+   "结论「难在判断关系」点明"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

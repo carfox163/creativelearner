@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-24.json",
+  "title": "专八翻译 · 石板路",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "镇上的主街是石板路，石头被独轮车碾出两道浅槽，雨天积水，晴天泛白。铺路的石头是各家各户凑的，谁家拆房，石板就送到街上。上世纪九十年代末，镇里要修水泥路，几个老人反对，说石板路会渗水，下雨不淹。后来折中：主街铺水泥，巷子保留石板。二十年过去，主街翻修了两次，巷子里的石板还在，只是槽更深了。",
+  "requirements": [
+   "空间与时间",
+   "写变化",
+   "结尾评价"
+  ]
+ },
+ "reference": {
+  "model": "The main street of the town is paved with stone slabs, worn by wheelbarrows into two shallow grooves that hold water when it rains and turn pale in dry weather. The stones were contributed by households one by one: when a family demolished a building, the slabs went to the street. In the late 1990s the town decided to lay a concrete road, and several old people objected, saying that stone lets water through and the street would not flood. A compromise followed: concrete for the main street, stone kept in the lanes. Twenty years later the main street has been resurfaced twice. The slabs in the lanes are still there, only the grooves are deeper.",
+  "notes": [
+   "独轮车碾出的两道槽，画面具体",
+   "「各户凑石」是地方性知识",
+   "结尾「槽更深了」，时间感强"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

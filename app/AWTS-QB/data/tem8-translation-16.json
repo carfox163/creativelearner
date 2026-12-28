@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-16.json",
+  "title": "专八翻译 · 私塾的最后一位先生",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "他是村里最后一位私塾先生，解放后在村小教书，退休了还常有人上门求字。他的桌子上一本《论语》，书页有铅笔写的批注，字极小。他讲书不爱讲大道理，只让学生把一段背下来，然后问：这句话如果放到今天，你会怎么说？学生答完，他不评对错，只说：再想想。村里现在有三十多个大学生，其中十几个说，小时候在他那儿背过书。",
+  "requirements": [
+   "人物回忆",
+   "保留教学细节",
+   "语气平静"
+  ]
+ },
+ "reference": {
+  "model": "He was the last teacher of the old-style private school in the village. After 1949 he taught in the village primary school, and even after retirement people came to his door asking for calligraphy. On his desk lay a copy of the Analects with pencilled notes in the margins, the characters tiny. He disliked grand explanations. He would have a student memorise a passage and then ask: if this sentence were placed in the present day, how would you put it? When the student answered, he said neither right nor wrong, only: think again. The village now has more than thirty university students, and a dozen of them say they recited texts at his house as children.",
+  "notes": [
+   "「放到今天你会怎么说」是教学法核心",
+   "「只说再想想」保留教育态度",
+   "结尾数字与回忆，淡而有分量"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

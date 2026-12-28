@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-04.json",
+  "title": "专四翻译 · 为什么要读诗",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "有人问，读诗有什么用？我的回答是：诗让人把话说得慢一点。日常语言追求效率，一句话要尽快抵达结论；诗却让你在词与词之间停留。读「星垂平野阔，月涌大江流」，你没法只取结论，因为它的意思就在那十个字的位置关系里。诗还教人忍受不确定：一首好诗往往不告诉你答案，只把一种情绪准确地放在那里。在一个什么都要立刻有用的时代，愿意读一首暂时没有用处的诗，本身就是一种能力。",
+  "requirements": [
+   "议论文段，注意逻辑连接",
+   "诗句内容可意译",
+   "避免口号"
+  ]
+ },
+ "reference": {
+  "model": "People sometimes ask what poetry is good for. My answer is that poetry slows speech down. Everyday language aims at efficiency: a sentence should reach its conclusion as quickly as possible. Poetry asks you to linger between words. Reading the line 'stars hang low over the vast plain, the moon surges with the great river', you cannot take away only the conclusion, because the meaning lies in how those characters are placed. Poetry also teaches tolerance of uncertainty: a good poem often gives no answer, but places a feeling precisely where it belongs. In an age that demands immediate usefulness from everything, being willing to read a poem that is of no use yet is itself a kind of ability.",
+  "notes": [
+   "「诗让人把话说得慢一点」作为中心句",
+   "诗句译文保留分行意象，不译成解释",
+   "结尾把「无用」转为能力，立意稳"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

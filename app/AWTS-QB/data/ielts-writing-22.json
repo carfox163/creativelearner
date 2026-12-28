@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-22.json",
+  "title": "雅思写作 · 智能设备与幼儿",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Children under five should not use electronic devices. Do you agree?",
+  "requirements": [
+   "区分使用方式",
+   "给出年龄界限"
+  ]
+ },
+ "reference": {
+  "model": "Advice to keep all screens from children under five is well intentioned and slightly too simple, because what matters is the context of use rather than the presence of a device.\nWhat the evidence supports is fairly specific. Passive consumption — a child alone with autoplay — is associated with delayed language and disrupted sleep, and the association is strongest when it displaces conversation and play. Background television has similar effects even when the child appears not to be watching. These findings justify real limits.\nWhat the evidence does not support is the idea that any screen is harmful. A video call with a grandparent is interactive and social, and toddlers learn from it; a shared programme with an adult who asks questions is different from the same programme watched alone. Screens can also be a tool for parents who have no other way to occupy a child during a necessary task.\nThe practical rule is therefore about the three variables that matter: time, content, and companionship. Under two, very little; from two to five, an hour at most, chosen content, and an adult nearby. Banning devices outright is easier to state and harder to keep, and a rule that cannot be kept teaches children nothing about self-regulation.",
+  "notes": [
+   "区分被动消费与互动使用",
+   "「背景电视」证据具体",
+   "结尾三变量规则，可操作"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

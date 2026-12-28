@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-29.json",
+  "title": "雅思翻译 · 噪音投诉",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "去年这个区接到噪音投诉一万四千件，比前年增加两成。投诉最多的是装修，其次是夜间施工和广场舞。处理方式以调解为主：工作人员上门测量分贝，超过标准的要求整改，不改的罚款五百到两千元。有工作人员说，最难办的是界限模糊的情况，比如楼上孩子跑动的声音，法律没有明确标准，只能靠双方协商。",
+  "requirements": [
+   "说明数据与处理方式",
+   "用词中性",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Last year this district received fourteen thousand noise complaints, twenty per cent more than the year before. Renovation work topped the list, followed by night-time construction and outdoor dancing. Most cases are handled by mediation: officers visit to measure decibel levels, those exceeding the standard are required to make changes, and those who refuse are fined between five hundred and two thousand yuan. One officer says the hardest cases are those where the line is unclear, such as the sound of children running upstairs, for which the law sets no standard and negotiation is the only route.",
+  "notes": [
+   "1.4 万件、+20%、500-2000 元数据保留",
+   "「界限模糊」举例具体",
+   "结尾一句收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

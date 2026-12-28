@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-01.json",
+  "title": "雅思写作 · 远程办公的利弊",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: More employees now work from home. Do the advantages of this trend outweigh the disadvantages?",
+  "requirements": [
+   "开头改写题干并表明立场",
+   "两个优点 + 一个缺点，各配例子"
+  ]
+ },
+ "reference": {
+  "model": "Working from home has moved from an occasional arrangement to a standard practice in many industries, and the question is whether this is on balance a gain.\nThe clearest benefit is time. A two-hour daily commute disappears, and that time returns to sleep, family or work itself. Over a year it amounts to hundreds of hours, and it is the kind of gain that never shows up in productivity statistics. The second benefit is access: jobs are no longer restricted to people who live near the office, which helps parents, the disabled and those in smaller towns.\nThe main drawback is the erosion of the boundary between work and rest. When the desk is in the bedroom, the working day tends to expand, and people who are efficient finish later rather than earlier. New employees also suffer: they cannot learn by overhearing, and small questions become formal meetings.\nOn balance I think the advantages prevail, but only where employers take the drawbacks seriously — by setting clear expectations about hours, and by bringing teams together occasionally rather than never. Remote work is not a cost-saving device; it is a different way of organising time, and it needs different rules.",
+  "notes": [
+   "时间收益与「不出现在统计里」的判断",
+   "指出新人受损，超出常规答案",
+   "结尾给条件而非笼统赞成"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

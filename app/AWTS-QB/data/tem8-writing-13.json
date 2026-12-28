@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-13.json",
+  "title": "专八写作 · 数字遗产",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Digital archives make libraries unnecessary.'",
+  "requirements": [
+   "比较两者的功能差异",
+   "讨论长期保存问题"
+  ]
+ },
+ "reference": {
+  "model": "Digitisation has transformed access, and the claim confuses access with preservation. These are different problems with different economics.\nAccess is a solved problem, or nearly so: a manuscript photographed once can be read anywhere, and that is a genuine democratisation. Preservation is not solved at all. Digital objects require continual maintenance: formats age, storage media fail, links rot, and software that reads a file may no longer exist in twenty years. A paper book left on a shelf for a century is still readable by anyone with eyes. A file left on a server for a century requires a chain of institutions that never once lapsed.\nLibraries are also more than storage. They are the institution that decides what is worth keeping, provides a place to sit, and employs a person who can help you find what you did not know you wanted. None of this survives the digitisation of the collection, because it is not in the collection.\nNone of this argues against digitisation. It argues for the obvious but frequently ignored point: the cheapest way to preserve information is still to have several copies in several places, and the most reliable of those copies is not a server. A digital archive is a service, not a place, and services end.",
+  "notes": [
+   "区分「获取」与「保存」两种经济学",
+   "「服务器百年需机构从不中断」论证扎实",
+   "结尾「档案是服务不是场所」，判断清晰"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

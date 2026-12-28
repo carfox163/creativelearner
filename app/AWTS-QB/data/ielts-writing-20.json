@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-20.json",
+  "title": "雅思写作 · 消费主义",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: People today buy more things than they need. Why is this, and what are the consequences?",
+  "requirements": [
+   "解释成因",
+   "分析后果"
+  ]
+ },
+ "reference": {
+  "model": "The gap between what people buy and what they need is not primarily a failure of self-control; it is the predictable result of an economy that depends on it.\nGrowth in consumer societies requires rising expenditure, and rising expenditure requires people to feel that what they have is insufficient. Advertising supplies that feeling; planned obsolescence institutionalises it, since a phone that lasts five years is a phone that is replaced every three. Convenience completes the system: one-click purchase removes the pause in which a decision could be reconsidered.\nThe consequences fall into three areas. Financially, households carry debt for goods that have already lost value, which leaves them exposed to any interruption of income. Environmentally, extraction and disposal scale with volume, and the fastest-growing waste stream is precisely the durable goods people replace. Psychologically, comparison becomes continuous: if everyone's possessions are visible, satisfaction depends on relative position, which no purchase can secure.\nThe remedies are unglamorous. Regulation on repairability and warranty length, taxes that reflect disposal costs, and a cultural shift in which keeping something is not a sign of poverty would all help. But the deepest change required is a definition of success that is not denominated in purchases.",
+  "notes": [
+   "把成因归于经济结构而非个人意志",
+   "三条后果分别落在财务/环境/心理",
+   "结尾「成功不以购买计量」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

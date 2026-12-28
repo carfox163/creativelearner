@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-11.json",
+  "title": "雅思翻译 · 城市的夜班公交",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "夜班公交只在这座城市的三条线路上运行，从晚上十一点到凌晨五点，每半小时一班。乘客主要是三类人：医院和餐厅的下班人员、赶早班火车的人、以及住在郊区的学生。夜班车不赚钱，一年的票款收入不到运营成本的三分之一，差额由财政补贴。有乘客说，夜班车存在的意义不是省钱，而是让人知道自己回得去。",
+  "requirements": [
+   "服务说明",
+   "注意乘客类型",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Night buses run on only three routes in this city, from eleven at night until five in the morning, one every half hour. The passengers fall into three groups: people finishing shifts at hospitals and restaurants, travellers catching early trains, and students who live in the suburbs. The service does not make money; annual fare revenue covers less than a third of operating costs, and the gap is met by public funds. One passenger said the point of a night bus is not to save money but to let people know they can get home.",
+  "notes": [
+   "三类乘客具体",
+   "成本与补贴说明",
+   "结尾引语点题，短"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

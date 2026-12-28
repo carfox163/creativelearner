@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-30.json",
+  "title": "专四翻译 · 老教室里的黑板",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "老教学楼三层的教室还留着一块木框黑板，绿漆已经发暗，中间有一道浅浅的裂纹。用粉笔写字时会发出不一样的声音，擦起来也费劲，黑板擦要拍好几下才能在槽里磕掉灰。新楼装的是白板，用记号笔，一擦就干净，可老师写字的速度也跟着快了起来。有位返聘的老教师坚持在老教室上课，他说板书是慢的，慢下来，学生才有时间跟着想。那块黑板至今没有拆，学校说留作「教学遗产」。",
+  "requirements": [
+   "注意空间与细节描写",
+   "保留时间对比",
+   "语气平静"
+  ]
+ },
+ "reference": {
+  "model": "In a classroom on the third floor of the old teaching building there is still a blackboard in a wooden frame. Its green paint has darkened, and a shallow crack runs across the middle. Writing on it with chalk produces a different sound, and wiping it takes effort: the eraser has to be knocked against the tray several times to shake off the dust. The new building has whiteboards and marker pens, which wipe clean at once, and teachers' writing has become correspondingly faster. One retired teacher who has been re-employed insists on teaching in the old room. He says writing on a board is slow, and that being slow gives students time to think along. The blackboard has never been removed; the school says it will be kept as a piece of teaching heritage.",
+  "notes": [
+   "声音、擦灰、裂纹等感官细节具体",
+   "「写字快了」的连带后果写得准",
+   "结尾「教学遗产」带一点温和的讽刺"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

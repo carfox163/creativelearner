@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-06.json",
+  "title": "专八翻译 · 一把算盘",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "祖父的算盘是红木的，框上包着铜角，珠子被手磨得发亮。他教我用的时候说，算盘不是用来算快的，是用来算准的：手一动，脑子里要同时记住数位，错一位就全错。他打算盘有个习惯，先在桌上敲一下，像给一件事开头。后来我学了计算器，速度快得多，却总觉得少了什么。祖父说，算盘的好处是你看得见数：每一颗珠子在哪一档，一目了然；屏幕上的数字，你不知道它从哪来。",
+  "requirements": [
+   "器物描写",
+   "说明算法",
+   "保留对比"
+  ]
+ },
+ "reference": {
+  "model": "My grandfather's abacus was made of rosewood, its frame reinforced with brass corners, the beads polished bright by handling. When he taught me to use it he said that an abacus is not for calculating quickly but for calculating accurately: as the hand moves, the mind must hold the place values, and one mistake in place ruins everything. He had a habit of tapping the table once before starting, as if beginning something. Later I learned to use a calculator, which was far faster, yet I always felt something was missing. The virtue of the abacus, he said, is that you can see the numbers: which bead sits on which rod is plain at a glance. With figures on a screen, you have no idea where they came from.",
+  "notes": [
+   "「算准不算快」是核心引语",
+   "「敲一下桌子」是生动细节",
+   "结尾「看得见数」对比屏幕，落点稳"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-01.json",
+  "title": "雅思翻译 · 垃圾分类的第一年",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "这座城市推行垃圾分类已经一年。统计显示，厨余垃圾的分出量增加了三成，可回收物的回收率从百分之十八提高到百分之二十七。但问题同样明显：投放点集中在小区门口，晚上七点到九点排队很长；不少居民分不清「其他垃圾」和「可回收物」；志愿者靠的是退休老人，人手不稳定。下一步的计划是把投放时间延长，并在每栋楼下设置小型投放点。",
+  "requirements": [
+   "数据可保留",
+   "客观说明成效与问题",
+   "避免口语"
+  ]
+ },
+ "reference": {
+  "model": "The city has been sorting its waste for a year. Statistics show that the amount of kitchen waste separated out has risen by thirty per cent, and the recycling rate for recoverable materials has climbed from eighteen to twenty-seven per cent. The problems are equally clear. Collection points are concentrated at the entrances to housing estates, and queues are long between seven and nine in the evening. Many residents cannot tell 'other waste' from 'recyclables'. The volunteers are mostly retired people, and their numbers are unstable. The plan for next year is to extend collection hours and to install small drop-off points at the foot of each block.",
+  "notes": [
+   "三成/18%→27% 数据保留",
+   "三项问题并列，句子短",
+   "结尾计划一句，收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

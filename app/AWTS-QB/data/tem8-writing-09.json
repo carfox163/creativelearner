@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-09.json",
+  "title": "专八写作 · 语言与身份",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'A global language makes local languages unnecessary.'",
+  "requirements": [
+   "区分交流工具与文化载体",
+   "举例子"
+  ]
+ },
+ "reference": {
+  "model": "The claim treats languages as interchangeable instruments, which is true only of the functions they share. A global language is excellent for exchange: it allows a Brazilian and a Chinese engineer to discuss a bridge. It is poor at everything that requires a shared history.\nLocal languages carry what has no translation: forms of address that mark respect in ways standard languages lack, jokes that depend on a particular schoolyard, words for weather and plants that exist because people had to name them. When a language is lost, this knowledge does not transfer; it evaporates, and the successor language has no slot to put it in.\nThere is also the matter of access within families. Where grandparents speak one language and grandchildren another, the loss is not cultural but personal: the old cannot explain themselves and the young cannot ask. This happens without anyone deciding it, which is what makes it hard to oppose.\nThe practical conclusion is not to resist the global language, which is genuinely necessary, but to keep the local one in use. Bilingualism is the normal human condition, not an exceptional achievement. A person who can work in the global language and quarrel in the local one has lost nothing; a person who can do only the first has lost a room in his own house.",
+  "notes": [
+   "区分「交流功能」与「文化载体」，框架清晰",
+   "「家里两代人语言不通」把抽象问题落到个人",
+   "结尾「少了一间自己的房间」比喻贴切"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

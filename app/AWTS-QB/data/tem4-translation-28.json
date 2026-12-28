@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-28.json",
+  "title": "专四翻译 · 一次不成功的社团招新",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "大二时，我负责社团招新，目标是招五十人，最后只招到十七个。复盘时发现三个问题。第一，我们把摊位放在主路旁边，看起来近，其实学生走得快，没有人停。第二，宣传语写的是「提升能力、拓展视野」，等于什么都没说。第三，我们只发传单，没有准备一个三十秒能讲完的例子。第二年我们换了做法：摊位挪到食堂出口，宣传语改成「每周三晚，一起读一篇英文报道」，并准备了手机上就能看的样刊。那一年招到六十四个。",
+  "requirements": [
+   "记叙与教训",
+   "写清原因",
+   "结尾落实"
+  ]
+ },
+ "reference": {
+  "model": "In my second year I was in charge of recruitment for our society. We aimed for fifty members and got seventeen. Reviewing it afterwards, we found three problems. First, our stall stood beside the main path, which looked convenient but was useless, because students walk fast there and nobody stopped. Second, our slogan promised 'to improve your abilities and broaden your horizons', which said nothing. Third, we only handed out leaflets and had no thirty-second example ready. The next year we changed three things: the stall moved to the canteen exit, the slogan became 'Wednesday evenings, we read one English news story together', and we prepared a sample issue that could be seen on a phone. That year we recruited sixty-four.",
+  "notes": [
+   "三个问题都是可复盘的失误",
+   "第二年三项对应改进，形成闭环",
+   "数字（17 → 64）有说服力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

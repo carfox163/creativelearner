@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-10.json",
+  "title": "专八翻译 · 一口井",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "村里那口井在祠堂旁边，井栏是整块青石凿的，绳子磨出的凹槽有一指深。从前一天亮就有人来挑水，木桶碰在石头上，声音很脆。井水冬暖夏凉，夏天打上来的水可以直接喝。井也是消息的地方：谁家娶媳妇、谁家孩子考上了，都是在等水的时候传开的。后来家家通了自来水，井口盖上了水泥板，只留一个铁环。老人说，那口井最好别封死，万一哪天水管坏了，还得靠它。",
+  "requirements": [
+   "生活史叙述",
+   "注意井的作用",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "The village well stands beside the ancestral hall. Its rim is cut from a single block of bluestone, and the rope has worn a groove into it as deep as a finger. In the old days people came for water at first light, and the wooden buckets knocked against the stone with a crisp sound. The water was warm in winter and cold in summer; in summer it could be drunk straight from the bucket. The well was also where news travelled: whose family was taking a bride, whose child had passed the examinations — all of it spread while people waited their turn. Later running water reached every house, and the mouth of the well was covered with a concrete slab, leaving only an iron ring. The old people said the well should not be sealed completely; if the pipes ever failed, they would need it again.",
+  "notes": [
+   "「凹槽一指深」是时间痕迹",
+   "井作消息场所，社会功能",
+   "结尾「别封死」，务实而有余味"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

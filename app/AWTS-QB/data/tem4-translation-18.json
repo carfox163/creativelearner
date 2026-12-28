@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-18.json",
+  "title": "专四翻译 · 一位图书管理员的建议",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我向图书馆的老管理员请教怎么读书，她给了三条建议。第一，同时读两本书，一本难的，一本轻松的，难书读不下去时换另一本，不要停。第二，读完一章就在扉页上写三行字，写你同意什么、不同意什么、还想知道什么。第三，每年重读一本旧书，看看自己变了没有。她说这些不是方法，是习惯；方法会失效，习惯不会。我照做了三年，最大的变化是不再怕读不完。",
+  "requirements": [
+   "引用建议，注意语气",
+   "保留具体做法",
+   "语言简洁"
+  ]
+ },
+ "reference": {
+  "model": "I once asked the veteran librarian how to read, and she gave me three pieces of advice. First, read two books at once, one difficult and one easy; when the difficult one becomes impossible, switch to the other rather than stopping. Second, after each chapter write three lines on the flyleaf: what you agree with, what you do not, and what you still want to know. Third, reread one old book every year to see whether you have changed. She said these were not methods but habits, and that methods fail while habits do not. I have followed them for three years, and the biggest change is that I am no longer afraid of not finishing.",
+  "notes": [
+   "三条建议保留原序与内容",
+   "「方法会失效，习惯不会」保留原话判断",
+   "结尾变化具体（不再怕读不完）"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

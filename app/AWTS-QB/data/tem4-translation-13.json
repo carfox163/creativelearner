@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-13.json",
+  "title": "专四翻译 · 英语学习中的「哑巴」问题",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "很多学生学了十年英语，仍然开不了口，这被称为「哑巴英语」。原因不能简单归为「不努力」：考试的笔头比重高，课堂人数多，开口的机会少；更关键的是，说错不会带来惩罚，却会带来羞耻，而羞耻比惩罚更能让人闭嘴。要改变这一点，需要降低开口的心理成本：小班练习、允许出错、把评价标准从「像不像母语者」改为「有没有说清楚」。语言是用来用的，不是用来展示的。",
+  "requirements": [
+   "问题分析类",
+   "区分读写与听说",
+   "提出办法"
+  ]
+ },
+ "reference": {
+  "model": "Many students who have studied English for ten years still cannot speak it, a situation known in China as 'mute English'. The cause is not simply a lack of effort. Written tests carry more weight, classes are large, and chances to speak are few. More importantly, making a mistake brings no penalty but does bring shame, and shame silences people more effectively than punishment. Changing this means lowering the psychological cost of speaking: smaller practice groups, permission to make errors, and a standard of judgement that asks whether you were understood rather than whether you sound like a native speaker. Language is for use, not for display.",
+  "notes": [
+   "「哑巴英语」用通行译名 mute English",
+   "指出「羞耻比惩罚更有效」这一机制，分析到位",
+   "三项措施与评价标准转变并列"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

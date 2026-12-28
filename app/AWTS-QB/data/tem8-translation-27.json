@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-27.json",
+  "title": "专八翻译 · 腌菜坛子",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "入冬前，家里的阳台上会摆出一排坛子，腌萝卜、腌白菜、腌辣椒。坛口有一圈水槽，盖上盖子后注水，形成密封，空气进不去，菜才不会坏。母亲腌菜不放防腐剂，只放盐、糖和一点白酒。她说盐要分两次放，第一次出水，第二次定味。腌到二十天左右最香，早了生，晚了酸。现在超市什么都有，她还是每年腌，说买的不一样，也说不出哪里不一样。",
+  "requirements": [
+   "生活细节",
+   "工序与季节",
+   "结尾平常"
+  ]
+ },
+ "reference": {
+  "model": "Before winter, a row of jars appears on the balcony at home: pickled radish, pickled cabbage, pickled chilli. Each jar has a water channel around its mouth; once the lid is on, water is poured in to seal it, so that no air gets in and the vegetables keep. My mother uses no preservatives, only salt, sugar and a little spirits. Salt goes in twice, she says: the first drawing out water, the second fixing the flavour. The jars are at their best after about twenty days — earlier and the vegetables taste raw, later and they turn sour. Supermarkets now sell everything, yet she still pickles every year. What she buys, she says, is not the same, though she cannot say how.",
+  "notes": [
+   "水槽密封的原理说明准确",
+   "两次放盐的作用，专业细节",
+   "结尾「说不出哪里不一样」，人情味"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

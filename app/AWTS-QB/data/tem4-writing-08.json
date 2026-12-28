@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "writing",
+  "file": "tem4-writing-08.json",
+  "title": "专四写作 · 便条：询问课程材料",
+  "task_kind": "note",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "写作",
+   "便条",
+   "50-80词",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Directions: Write a note of about 50-60 words asking a classmate for the materials you missed.",
+  "requirements": [
+   "说明缺课原因",
+   "说明需要什么"
+  ]
+ },
+ "reference": {
+  "model": "April 22\nDear Sun,\nI missed Tuesday's phonetics class because of a fever and heard there was a handout plus a listening task.\nCould you send me a photo of the handout and tell me which part of the workbook we are supposed to prepare? I can return the favour with my notes from the grammar lecture, which you missed last week.\nThanks,\nLi Ming",
+  "notes": [
+   "说明缺课与所需材料",
+   "提出互相帮助（我有你没听的笔记）",
+   "简洁"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

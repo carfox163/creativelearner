@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-03.json",
+  "title": "专四翻译 · 一个县城中学的早读",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "早上六点四十，县城中学的教学楼已经全亮了。学生站在走廊里背书，声音一层层叠上去，像潮水。有的背英语单词，有的背古文，还有人把书举到眼前，嘴唇动得很快却不出声。班主任拿着保温杯在楼道里来回走，偶尔停下来，听某个学生背完一段，点点头。天还没亮透，操场的跑道上有人在跑步，脚步声和背书声混在一起。这样的早晨，在这个学校已经重复了三十多年。",
+  "requirements": [
+   "注意场景与声音",
+   "汉语短句宜合并",
+   "保留感官细节"
+  ]
+ },
+ "reference": {
+  "model": "At twenty to seven in the morning, every window in the county middle school's teaching building is already lit. Students stand in the corridors reciting texts, and their voices rise in layers like a tide. Some are memorising English words, some classical prose; a few hold their books close to their faces, lips moving quickly without a sound. The head teacher walks up and down the corridor with a vacuum flask, occasionally stopping to listen to a student finish a passage and then nodding. The sky is not yet fully light. On the track outside, someone is running, and the sound of footsteps mixes with the recitation. Such mornings have repeated in this school for more than thirty years.",
+  "notes": [
+   "「声音一层层叠上去，像潮水」保留比喻",
+   "四个细节（保温杯、嘴唇动、跑步、天色）按空间推进",
+   "结尾一句时间跨度，收得克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

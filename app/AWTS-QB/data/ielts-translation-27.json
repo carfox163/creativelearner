@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-27.json",
+  "title": "雅思翻译 · 无人驾驶",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "无人驾驶已经在一些城市的核心区试运营，累计行驶里程超过一千万公里。技术上最难的场景不是高速公路，而是混乱的路口：行人随意穿行、电动车逆行、临时施工。另一个难题是责任划分：一旦发生事故，是车主、制造商还是软件供应商承担责任，各地规定并不一致。业内的共识是，技术成熟可能还需要五年，而规则的确立可能更慢。",
+  "requirements": [
+   "技术现状",
+   "讨论责任",
+   "结论谨慎"
+  ]
+ },
+ "reference": {
+  "model": "Driverless vehicles now operate on trial in the central districts of several cities, with cumulative mileage above ten million kilometres. Technically the hardest situations are not motorways but chaotic junctions: pedestrians crossing anywhere, e-bikes riding against the traffic, temporary roadworks. A second difficulty is liability: when an accident happens, whether the owner, the manufacturer or the software supplier is responsible varies from place to place. The industry consensus is that the technology may need another five years to mature, and that the rules will take longer still.",
+  "notes": [
+   "1000 万公里数据、三类混乱路口",
+   "责任划分问题，法律视角",
+   "结尾对技术与规则分判"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-03.json",
+  "title": "雅思翻译 · 一座城市图书馆的转型",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "市图书馆五年前开始转型：借书量逐年下降，来馆人数却在上升。原因很简单，读者来这里不是为了借书，而是为了找一个安静、免费、有空调的地方。馆里因此调整了布局，把三层改成自习区，座位从三百个增加到八百个，还添了充电插座和台灯。周末的讲座和少儿活动需要提前一周预约。馆长说，图书馆正在从「藏书的地方」变成「待得住的地方」。",
+  "requirements": [
+   "说明变化",
+   "保留数字",
+   "语气平实"
+  ]
+ },
+ "reference": {
+  "model": "Five years ago the city library began to change: borrowing fell year by year while visits rose. The reason is simple. Readers do not come to borrow books but to find a quiet, free place with air conditioning. The library rearranged its floors accordingly, turning the third into a study area, increasing seats from three hundred to eight hundred, and adding sockets and desk lamps. Weekend lectures and children's activities require booking a week ahead. The director says the library is turning from 'a place that keeps books' into 'a place where you can stay'.",
+  "notes": [
+   "借阅下降/到馆上升的对比保留",
+   "「待得住」译成 where you can stay",
+   "数字具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

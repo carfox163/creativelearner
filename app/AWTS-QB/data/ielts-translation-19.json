@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-19.json",
+  "title": "雅思翻译 · 学习一门新语言",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "成年人学一门新语言，最大的障碍不是记忆力，而是怕说错。孩子不怕出错，说错了继续往下说；成年人会在开口前先在脑子里检查三遍，结果什么都没说出来。有效的办法是把练习拆小：每天十分钟朗读，一周两次与真人对话，把错误记下来但不当场纠正。研究显示，间隔重复比集中背诵更有效，而真正决定进步的，是使用这门语言的机会有多少。",
+  "requirements": [
+   "经验说明",
+   "给出具体做法",
+   "避免鸡汤"
+  ]
+ },
+ "reference": {
+  "model": "For adults learning a new language, the biggest obstacle is not memory but the fear of being wrong. Children are not afraid of mistakes; they say something wrong and keep going. Adults check three times in their heads before speaking, and end up saying nothing. What works is to make practice small: ten minutes of reading aloud each day, two conversations with a real person each week, errors noted down but not corrected on the spot. Research shows that spaced repetition beats concentrated memorisation, and that what really decides progress is how many chances one has to use the language.",
+  "notes": [
+   "「开口前检查三遍」形象",
+   "三条具体做法可执行",
+   "结尾落在「使用机会」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-07.json",
+  "title": "专八翻译 · 中药铺的抽屉",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "老药铺的柜台后面是一整面墙的抽屉，几百个，每个抽屉面上贴着红纸写的药名：当归、黄芪、甘草、陈皮。抓药的人一手拿戥子，一手拉开抽屉，抓一撮，称一称，添一点，再倒进纸上。七副药要分七堆，一味也不能错。柜台上有个铜制的小秤砣，用了五十年，边缘磨圆了。药铺里常年有一股混在一起的味道，苦里带甜，说不上好闻，但让人安心。现在这家铺子还在，只是抓药的人换成了他的女儿。",
+  "requirements": [
+   "器物与工序",
+   "注意药名处理",
+   "语气平实"
+  ]
+ },
+ "reference": {
+  "model": "Behind the counter of the old medicine shop is a wall of drawers, several hundred of them, each labelled with a medicine name written in red ink on paper: danggui, huangqi, liquorice, dried tangerine peel. The assistant holds a small balance in one hand, pulls open a drawer with the other, takes a pinch, weighs it, adds a little and tips it onto paper. Seven doses must be divided into seven piles, and not one ingredient may be wrong. On the counter sits a brass weight that has been in use for fifty years, its edges worn round. The shop has always smelled of a mixture of things, bitter with sweetness beneath, not exactly pleasant but reassuring. The shop is still open; only the person measuring the herbs is now the old assistant's daughter.",
+  "notes": [
+   "药名用拼音处理，读者友好",
+   "抓药四步动作保留",
+   "结尾「换成了女儿」，不评而有余味"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

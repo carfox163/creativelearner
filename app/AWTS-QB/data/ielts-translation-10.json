@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-10.json",
+  "title": "雅思翻译 · 睡眠不足",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "睡眠不足正在成为一种普遍状态。调查显示，城市居民平均每晚睡六小时二十分，比二十年前少了将近一小时。原因不完全是工作时间延长，更多是睡前使用手机：屏幕的光会推迟入睡时间，而内容的刺激让人难以停下。研究建议，成年人每晚应睡七到九小时；睡不够与注意力下降、免疫力减弱有关。最有效的改善办法不是补觉，而是固定起床时间。",
+  "requirements": [
+   "说明研究与建议",
+   "用词准确",
+   "避免夸大"
+  ]
+ },
+ "reference": {
+  "model": "Lack of sleep is becoming normal. Surveys show that city residents sleep six hours and twenty minutes a night on average, nearly an hour less than twenty years ago. Longer working hours are only part of the reason; more important is phone use before bed, since the light from the screen delays sleep and the content is hard to stop. Research recommends seven to nine hours for adults, and insufficient sleep is linked to poorer concentration and weaker immunity. The most effective remedy is not sleeping in but keeping a fixed time for getting up.",
+  "notes": [
+   "6 小时 20 分、少一小时等数字保留",
+   "「固定起床时间」这一建议具体",
+   "因果说明清楚"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

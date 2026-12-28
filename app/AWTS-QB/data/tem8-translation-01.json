@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-01.json",
+  "title": "专八翻译 · 二十四节气与农事",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "二十四节气是古人把一年切成二十四段，用来安排农事的时间表。立春一到，北方还冻着，农人已经开始修犁；清明前后，种子下地，坟也扫了；芒种最忙，收麦与插秧挤在同一段日子里，人称「抢」。节气不是气象预报，它比预报粗，却比预报稳：它不告诉你明天有没有雨，只告诉你什么时候该做什么。这套时间表用了两千多年，如今仍印在日历上，只是看它的人，多半已经不种地了。",
+  "requirements": [
+   "文化术语可用拼音加简释",
+   "散文节奏，避免逐句直译",
+   "保留具体的农事细节"
+  ]
+ },
+ "reference": {
+  "model": "The twenty-four solar terms divided the year into twenty-four segments and served as a timetable for farm work. When spring begins, the north is still frozen, yet farmers have already started repairing their ploughs. Around Qingming the seed goes into the ground, and the graves are swept. The busiest term is mangzhong, when harvesting wheat and transplanting rice crowd into the same stretch of days — people call it 'the snatching'. The solar terms are not a weather forecast. They are coarser than a forecast and steadier: they do not tell you whether it will rain tomorrow, only when a particular task should be done. This timetable has been in use for more than two thousand years and is still printed in calendars, though most of those who read it no longer farm.",
+  "notes": [
+   "「抢」译为 the snatching，保留农忙语感",
+   "对比「粗而稳」的预报，处理准确",
+   "结尾「看的人不种地了」保留原意的淡然"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-15.json",
+  "title": "专四翻译 · 关于「慢」的体会",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我曾经是个急性子，读书要算页数，走路要算步数。改变是从一次修伞开始的。那把伞的骨断了一根，我本想扔掉，修伞的老人说，能修。他花了四十分钟，把断口磨平，换上一根竹骨，又调了线。整个过程没有一句多余的话。我坐在旁边，第一次发现四十分钟可以这么长，也可以这么安稳。后来我明白，慢不是效率的对立面，它只是把注意力放回正在做的事上。",
+  "requirements": [
+   "议论与叙事结合",
+   "避免说教",
+   "语言自然"
+  ]
+ },
+ "reference": {
+  "model": "I used to be impatient: I counted pages when reading and steps when walking. The change began with an umbrella repair. One rib of my umbrella had broken, and I intended to throw it away, but the old repairman said it could be fixed. He spent forty minutes filing the broken joint smooth, fitting a bamboo rib and adjusting the wire, without one unnecessary word. Sitting beside him, I noticed for the first time how long forty minutes could be, and how steady. Later I understood that slowness is not the opposite of efficiency; it simply puts attention back on the thing being done.",
+  "notes": [
+   "「算页数、算步数」具体写出急躁",
+   "修伞过程四个动作，节奏放慢",
+   "结尾区分「慢」与「效率」，不空谈"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

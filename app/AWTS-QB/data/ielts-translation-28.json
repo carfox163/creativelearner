@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-28.json",
+  "title": "雅思翻译 · 探索火星",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "把人类送上火星的支持者认为，这是长期生存的必要一步，也能带动材料、能源和医学的突破。反对者指出，同样的资金如果用于地球上的问题，收益更直接：清洁饮水、疫苗、基础教育，每年只需要其中很小一部分。争论的实质不是技术能不能做到，而是资源该优先用在哪里。多数航天机构的态度是：先做机器人探测，把成本降下来，再谈载人。",
+  "requirements": [
+   "争论类",
+   "兼顾双方",
+   "结尾态度明确但不激烈"
+  ]
+ },
+ "reference": {
+  "model": "Supporters of sending humans to Mars argue that it is a necessary step for long-term survival and that it will drive advances in materials, energy and medicine. Opponents point out that the same money spent on problems on Earth would produce more immediate returns: clean water, vaccines and basic education require only a small fraction of it each year. The real dispute is not whether the technology is possible but where resources should go first. Most space agencies take the view that robotic exploration should come first, bringing costs down before crewed missions are discussed.",
+  "notes": [
+   "双方论据各一句，简洁",
+   "把争论归为「优先级」，准确",
+   "结尾机构态度，务实"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

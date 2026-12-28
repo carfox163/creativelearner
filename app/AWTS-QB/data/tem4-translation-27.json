@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-27.json",
+  "title": "专四翻译 · 母亲的一本账",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "母亲有一本账，从一九九六年记到现在，横格本，蓝黑墨水。每一页写着日期、买了什么、花了多少，最后一行是当月合计。她说那时候工资低，不记不行。现在这本账已经不再为省钱服务，更像一种日记：哪年买了第一台电视，哪个月我住院，都写在边上。前年我给她买了一部手机，教她用记账软件，她学了两天，说太麻烦，还是接着用本子。她说，写下来才记得住。",
+  "requirements": [
+   "家庭记叙",
+   "保留年份与数字",
+   "结尾含蓄"
+  ]
+ },
+ "reference": {
+  "model": "My mother has kept an account book from 1996 to the present: a ruled notebook, blue-black ink. Each page records the date, what was bought and how much was spent, with a monthly total on the last line. She says that in those years the salary was low and the book was a necessity. Today the book no longer serves to save money; it is closer to a diary. The year the family bought its first television, the month I was in hospital — all noted in the margin. Two years ago I bought her a phone and taught her to use an accounting app. She tried for two days, said it was too much trouble, and went back to the notebook. Writing it down, she says, is how she remembers.",
+  "notes": [
+   "账本形式（横格本、蓝黑墨水、月合计）具体",
+   "「记账变日记」的转变是全篇关键",
+   "结尾引语短，留白"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

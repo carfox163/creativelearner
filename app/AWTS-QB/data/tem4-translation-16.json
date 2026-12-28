@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-16.json",
+  "title": "专四翻译 · 乡村的快递点",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "村口的快递点设在原来的小卖部里，货架是从县城旧超市拆下来的。每天下午三点，一辆面包车送来一百多个包裹，店主夫妻俩分拣、扫码、发短信。取件的人从田里回来，裤脚上还带着泥。有位老人不会用手机查码，店主就把他的包裹单独放在一个纸箱里，写上名字。老人说，以前买袋盐都要走四里路，现在坐在家里等就行。快递点开张两年，村里的小卖部从三家变成了五家。",
+  "requirements": [
+   "说明与记叙结合",
+   "数据准确",
+   "保留人物话语"
+  ]
+ },
+ "reference": {
+  "model": "The village delivery point is in what used to be the shop at the entrance to the village, and the shelves came from a supermarket in the county town that was being dismantled. Every afternoon at three a van brings more than a hundred parcels, and the shopkeeper and his wife sort them, scan them and send out messages. People come to collect their parcels on their way back from the fields, mud still on their trouser cuffs. One old man cannot look up the code on a phone, so the shopkeeper keeps his parcels in a separate box with his name on it. The old man says that buying a bag of salt used to mean a two-kilometre walk, and now he waits at home. In the two years since the point opened, the number of small shops in the village has grown from three to five.",
+  "notes": [
+   "「货架是从旧超市拆下来的」写出低成本起步",
+   "老人单独纸箱的细节有人情味",
+   "结尾数据（三家变五家）体现连带效应"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

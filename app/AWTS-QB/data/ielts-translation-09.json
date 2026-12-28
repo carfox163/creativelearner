@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-09.json",
+  "title": "雅思翻译 · 家庭结构的变化",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "家庭规模在变小。三十年前，一户人家平均四点三人，现在只有二点六人。变化来自三方面：生育数量减少、年轻人婚后单独居住、老人独居的比例上升。小型家庭的好处是决策快、个人空间大；代价是照料能力下降，一旦有人生病，能搭手的人很少。调查中，超过六成的中年人表示，最担心的是父母突然生病而自己在外地工作。",
+  "requirements": [
+   "社会现象说明",
+   "注意中性表述",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Households are getting smaller. Thirty years ago the average household contained 4.3 people; today it contains 2.6. Three factors explain the change: fewer children, young couples living separately after marriage, and a rising share of elderly people living alone. Small households decide quickly and give individuals more space, but they have less capacity to care: when someone falls ill, few people are available to help. In surveys, more than sixty per cent of middle-aged respondents say their greatest worry is a parent falling ill while they are working in another city.",
+  "notes": [
+   "4.3→2.6 数据准确",
+   "好处与代价并列，保持中性",
+   "结尾调查结果收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

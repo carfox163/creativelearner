@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-23.json",
+  "title": "雅思翻译 · 气候与农业",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "气候变化对这个产粮县的影响已经可以测量。近十年，春季回暖提前了约一周，小麦的生长期相应缩短；夏季高温日数增加，灌溉用水比二十年前多了三成。农民的对策很实际：换成熟期更长的品种，把播种时间往后推，投资滴灌设备。农业部门说，短期内产量还能维持，但如果高温日数继续增加，现有品种将不再适用，需要重新育种。",
+  "requirements": [
+   "影响说明",
+   "避免夸张",
+   "结论谨慎"
+  ]
+ },
+ "reference": {
+  "model": "The effects of climate change on this grain-producing county can now be measured. In the past decade spring warming has come about a week earlier, shortening the wheat growing season, while the number of hot days in summer has risen and irrigation use is thirty per cent higher than twenty years ago. Farmers have responded practically: switching to varieties with a longer growing period, sowing later, and investing in drip irrigation. The agriculture department says yields can be maintained in the short term, but if hot days keep increasing, existing varieties will no longer suit the conditions and new ones will have to be bred.",
+  "notes": [
+   "一周、三成等数据保留",
+   "三项应对措施对应具体",
+   "结尾条件句，谨慎"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

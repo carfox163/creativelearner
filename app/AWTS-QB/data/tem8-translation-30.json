@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-30.json",
+  "title": "专八翻译 · 一个手艺的消失",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "锔碗这门手艺，是拿金刚钻在裂缝两侧钻孔，再用铜锔钉把碗钉住，钉完能装水不漏。上世纪八十年代还有人在街上吆喝「锔盆锔碗」，后来碗便宜了，破了就扔，这行就没了。有人把它写成「工匠精神」，我觉得不太准确：匠人做这行不是因为它有精神，是因为有人需要。手艺消失，多半不是因为人不肯学，而是因为没人再要。要留住一门手艺，先得留住它的用场。",
+  "requirements": [
+   "议论与叙述",
+   "避免滥情",
+   "结尾克制"
+  ]
+ },
+ "reference": {
+  "model": "The craft of mending bowls with metal staples worked like this: holes were drilled on both sides of a crack with a diamond drill, and copper staples were used to hold the pieces together, so that the bowl could hold water again. In the 1980s there were still men in the streets calling out their service; later bowls became cheap, broken ones were thrown away, and the trade ended. Some writers describe it as a 'spirit of craftsmanship', which seems to me inaccurate: craftsmen did the work not because it had a spirit but because someone needed it. A craft usually disappears not because nobody will learn it but because nobody wants it. To keep a craft, one must first keep its use.",
+  "notes": [
+   "工序（钻孔、铜钉、不漏水）说清",
+   "反驳「工匠精神」的浪漫化叙述",
+   "结尾「先留住用场」，判断扎实"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

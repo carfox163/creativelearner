@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-06.json",
+  "title": "雅思翻译 · 社交媒体与新闻",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "现在很多人获取新闻的渠道是社交媒体。这带来两个变化。第一，新闻的排序由算法决定，算法偏好能引起强烈反应的内容，于是争议性的消息比平淡的事实传播得快。第二，读者看到的往往是同一立场的信息，因为平台会推荐与既有兴趣相似的内容。结果是，人们对事实的共识在减弱，对彼此的判断在加强。研究显示，同一事件在不同社群里可以呈现出几乎相反的版本。",
+  "requirements": [
+   "解释机制",
+   "用词中性",
+   "避免情绪化"
+  ]
+ },
+ "reference": {
+  "model": "Many people now get their news from social media, which produces two changes. First, the order in which news appears is decided by algorithms that favour content provoking strong reactions, so controversial items spread faster than unremarkable facts. Second, readers mostly see information that matches their existing views, because platforms recommend what resembles past interests. The result is a weakening consensus about facts and a strengthening of judgements about one another. Research shows that the same event can appear in almost opposite versions in different communities.",
+  "notes": [
+   "「排序由算法决定」机制清楚",
+   "「共识减弱、判断加强」对偶准确",
+   "末句研究结论一句收"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

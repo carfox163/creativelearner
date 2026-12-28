@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-03.json",
+  "title": "专八写作 · 人工智能与原创性",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'AI-generated writing makes human originality obsolete.'",
+  "requirements": [
+   "区分「原创」的不同含义",
+   "给出判断"
+  ]
+ },
+ "reference": {
+  "model": "The statement confuses two senses of originality. In one sense, an original text is one that did not exist before; in the other, it is one that could only have come from a particular person with a particular history. AI has conquered the first sense and cannot touch the second.\nWhat a language model does is produce plausible continuations of patterns it has absorbed. This is genuinely useful: it drafts, summarises, reformulates, and generates ten versions of a sentence so that a writer can choose one. In the first sense, the output is new. In the second, it is a statistical average of everything already written, which is why AI prose so often reads like a competent stranger.\nHuman originality is not a property of sentences but of positions: a person who has lived somewhere, argued with someone, and lost something writes from a place a model cannot occupy. That is why the most valuable writing is often slightly odd, and why models trained to be inoffensive produce text that is hard to disagree with and impossible to remember.\nThe practical consequence is a shift in what writing is for. If competent prose becomes cheap, the premium moves to judgement: choosing what deserves to be said, and being willing to be wrong in public. Originality was never the ability to produce sentences. It was the willingness to have a view.",
+  "notes": [
+   "区分「文本新」与「只有此人能写」，定义清楚",
+   "「像一位称职的陌生人」批评形象",
+   "结论落在「判断与立场」，不仅谈工具"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

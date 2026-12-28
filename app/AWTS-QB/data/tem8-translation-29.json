@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-29.json",
+  "title": "专八翻译 · 族谱",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "族谱是线装的，一共六册，蓝布函套。里面按世系排列，每一代一栏，名字下面是字号、生卒、葬地、子女。女子入谱只写「某氏」，不写名字，这是旧体例的局限。最后一册修于民国二十五年，之后再没续过。族里有人提议重修，意见不一：有人说该把女子的名字补上，有人说改了就不是原来的谱了。这本谱现在放在祠堂的柜子里，钥匙由三个人分着管。",
+  "requirements": [
+   "文献说明",
+   "解释体例",
+   "结尾评价"
+  ]
+ },
+ "reference": {
+  "model": "The genealogy is thread-bound in six volumes, in a blue cloth case. It is arranged by descent, one column for each generation, with courtesy names, dates of birth and death, burial places and children recorded beneath each name. Women appear only as 'the wife of such-and-such a family', without their own names, a limitation of the old format. The last volume was compiled in 1936, and nothing has been added since. Some in the clan propose a new edition, and opinions differ: some say the women's names should be added, others that a genealogy altered is no longer the original. The volumes now sit in a cupboard in the ancestral hall, and the key is kept by three people between them.",
+  "notes": [
+   "体例（世系、字号、生卒、葬地）逐项说明",
+   "「某氏」的处理点出旧体例局限",
+   "结尾三把钥匙分持，细节有趣"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

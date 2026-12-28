@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-25.json",
+  "title": "专四翻译 · 校园里的旧跑道",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "我们学校的操场还是煤渣跑道，红砖围起来，中间是一片不太平的草地。跑起来会扬灰，鞋底磨得很快，但每年运动会还是在这里开。体育老师说，这条跑道用了三十七年，比很多老师的教龄都长。去年学校说要改建塑胶跑道，预算批下来了，方案却改了三次，因为老校友反对：他们说，煤渣跑道摔一跤会疼，塑胶跑道不会，孩子们应该知道疼是什么。这话听起来奇怪，但当时没有人反驳。",
+  "requirements": [
+   "说明与回忆",
+   "保留数据",
+   "结尾简短"
+  ]
+ },
+ "reference": {
+  "model": "Our school playground still has a cinder track, enclosed by red brick, with an uneven lawn in the middle. Running on it raises dust and wears out shoes quickly, but the annual sports meeting is still held there. The PE teacher says the track has been in use for thirty-seven years, longer than the teaching career of many of the staff. Last year the school announced it would build a rubber track, and the budget was approved, but the plan was revised three times because former students objected. They said that falling on cinders hurts and falling on rubber does not, and that children should know what pain is. The argument sounds strange, yet at the time nobody contradicted it.",
+  "notes": [
+   "「煤渣跑道」「塑胶跑道」译法准确",
+   "37 年与教龄的对比保留",
+   "结尾「当时没有人反驳」，克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

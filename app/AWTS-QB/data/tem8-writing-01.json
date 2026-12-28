@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-01.json",
+  "title": "专八写作 · 大学排名的代价",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Rankings have made universities more accountable.'",
+  "requirements": [
+   "先概括材料观点并表明立场",
+   "两三条论证，含反例"
+  ]
+ },
+ "reference": {
+  "model": "The statement assumes that what universities lacked was accountability, and that rankings supplied it. Both halves are doubtful.\nAccountability implies a relationship: someone is answerable to someone for something. A ranking answers to no one in particular and measures whatever is convenient. It rewards citations, which encourages salami-slicing papers; it rewards selectivity, which encourages institutions to admit the already-prepared; it rewards international faculty, which favours wealthy universities in attractive cities. None of these indicators is absurd, but together they describe a research-intensive institution of a particular kind, and then call it good.\nThe genuine accountability that rankings displace is local and specific. A university is answerable to the students it admitted, to the region that funds it, and to the disciplines it claims to practise. These obligations are hard to compare across institutions, which is exactly why they are ignored by league tables.\nMore troubling is the second-order effect. Once a metric exists, attention migrates to it. Departments hire for citations, deans close programmes that score badly, and students choose by position rather than by fit. The result is not accountability but conformity dressed as competition.\nA ranking can be a useful description of a narrow thing. It becomes harmful when it is mistaken for a judgement of the whole, and it becomes corrosive when institutions reorganise themselves to fit it.",
+  "notes": [
+   "先拆「accountable」的词义，指出排名无对应对象",
+   "三项指标各配一个副作用，论证具体",
+   "结尾区分「描述」与「判断」，避免绝对否定"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-21.json",
+  "title": "雅思翻译 · 城市夜经济",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "这条街从去年开始做夜市，晚上六点到十一点，摊位一百二十个，主要是小吃和手工艺品。开业三个月，日均客流从两千人增加到六千人，周边店铺的营业额也涨了两成。麻烦的是住在楼上的居民：油烟、噪音和垃圾。街道办的做法是要求摊位装抽油烟设备、十一点后禁止扩音，并安排保洁到凌晨一点。一位居民说，热闹可以接受，但希望能睡个好觉。",
+  "requirements": [
+   "政策说明",
+   "兼顾居民",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "This street has run a night market since last year, from six to eleven in the evening, with a hundred and twenty stalls selling mostly snacks and handicrafts. In the first three months average daily footfall rose from two thousand to six thousand, and turnover in nearby shops increased by twenty per cent. The trouble is the residents living above: cooking smoke, noise and rubbish. The subdistrict office now requires stalls to install extractors, bans amplified sound after eleven, and keeps cleaners working until one in the morning. One resident says the liveliness is acceptable, but she would like to sleep well.",
+  "notes": [
+   "客流 2000→6000、营业额 +20% 数据",
+   "三项扰民与三项对策对应",
+   "结尾居民诉求，平衡"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

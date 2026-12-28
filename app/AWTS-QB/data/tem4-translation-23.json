@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-23.json",
+  "title": "专四翻译 · 一位裁缝的手艺",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "街角裁缝铺的陈师傅做西装做了四十年。他说，一件好西装的关键在肩：肩要顺着人的骨形走，不能硬撑。量体时他不只看尺寸，还看客人站着的样子——习惯驼背的、习惯挺胸的，肩线要分别处理。他做一套要二十天，中间至少三次试样。有人拿着网上的图来，要「一样的」，他会先让对方穿上试一件，通常试完就改主意了。他说，衣服是穿在身上的，不是挂在照片里的。",
+  "requirements": [
+   "手艺描写",
+   "工序顺序清楚",
+   "保留人物话语"
+  ]
+ },
+ "reference": {
+  "model": "Mr Chen, who runs a tailor's shop on the corner, has been making suits for forty years. He says the key to a good suit is the shoulder: it must follow the shape of the wearer's bones and must not be forced. When measuring, he looks not only at the numbers but at how the customer stands — those who stoop and those who hold themselves straight need the shoulder line handled differently. A suit takes him twenty days, with at least three fittings. When someone brings a picture from the internet and asks for 'the same one', he first has them try on a finished suit, and usually they change their mind. Clothes, he says, are worn on the body, not hung in a photograph.",
+  "notes": [
+   "「顺着骨形走，不能硬撑」保留原话",
+   "驼背/挺胸的处理体现专业",
+   "结尾引语点题，短"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

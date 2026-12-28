@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-23.json",
+  "title": "专八写作 · 纪录片的力量",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Documentaries change minds more effectively than arguments do.'",
+  "requirements": [
+   "比较两种说服方式",
+   "指出纪录片的风险"
+  ]
+ },
+ "reference": {
+  "model": "Documentaries do something arguments cannot: they give a face to an abstraction. A statistic about coastal erosion persuades no one; ninety seconds of a fisherman describing what he has lost does. This is not a defect of audiences but a fact about how moral attention works.\nYet the advantage comes with a characteristic risk. Film persuades through selection, and selection is invisible. The forty hours that were not used, the neighbour who disagreed and was not interviewed, the music that tells you how to feel — none of it appears on screen, and none of it can be cross-examined. An argument at least shows its premises and can be answered; a well-made film answers for you.\nThis is why the strongest documentaries are those that admit their construction: they name the camera, include the objection, let a subject contradict the narrator. Such films are slightly less persuasive per minute and considerably more trustworthy per year.\nThe practical lesson for anyone who wants to change minds is to use both, in the right order. Film creates the attention that argument needs, and argument supplies the reasons that survive the film. A campaign that has only footage produces outrage without policy; one that has only statistics produces policy without support. Persuasion is a sequence, not a contest.",
+  "notes": [
+   "承认影像在「道德注意力」上的优势",
+   "指出「选择性不可被质询」，风险分析准确",
+   "结尾主张「序列而非竞赛」，有操作性"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

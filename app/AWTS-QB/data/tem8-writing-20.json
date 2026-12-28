@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-20.json",
+  "title": "专八写作 · 公共图书馆的未来",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'In the age of the internet, public libraries have outlived their usefulness.'",
+  "requirements": [
+   "重新界定图书馆的功能",
+   "用事实反驳"
+  ]
+ },
+ "reference": {
+  "model": "The claim assumes a library is a place to obtain information, and that the internet has replaced that function. Both assumptions are questionable.\nObtaining information was never the only function. A library is one of the few indoor places where a person may stay for hours without buying anything and without being asked why he is there. For teenagers without a desk at home, job seekers without an office, and elderly readers without company, that function is the main one, and it cannot be downloaded.\nNor has the internet made the librarian redundant. Search engines answer questions that are already well formed; a librarian helps with the ones that are not, which is most of them. The rise of misinformation has, if anything, increased the value of an institution whose staff can distinguish a source from a claim.\nUse statistics support this rather than the opposite: in many cities, visits and loans have risen in the past decade, alongside digital lending. What has declined is the reference desk, and what has grown is everything else — study space, classes, advice, warmth in winter.\nThe real threat to libraries is not irrelevance but budget. A service whose benefits are diffuse and whose users are often poor is easy to cut and hard to defend. Arguing that libraries are obsolete is therefore not an observation; it is a decision about who deserves a warm room.",
+  "notes": [
+   "区分「获取信息」与其他功能，反驳有力",
+   "「搜索引擎回答已成形的问题」判断精到",
+   "结尾把「过时论」揭示为预算决定"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

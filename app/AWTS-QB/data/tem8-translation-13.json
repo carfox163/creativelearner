@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-13.json",
+  "title": "专八翻译 · 邮局里的旧信封",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "县邮局的柜子里还存着一批旧信封，是上世纪八九十年代的信，收信人早已搬走，按规定不能退回，也不能销毁。信封上的字各有各的样子：有钢笔写的，有圆珠笔写的，有一封是用毛笔写在牛皮纸上的，字很端正。邮票贴得歪，有的还贴了两张。有一封从新疆寄来，走了二十三天，信里说「这边天黑得晚」。这些信如今都成了死信，邮局的人说，等哪天规定改了，再处理。",
+  "requirements": [
+   "物件与情感",
+   "保留年份",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "In a cupboard at the county post office there is a pile of old envelopes: letters from the 1980s and 1990s whose addressees moved away long ago, which may be neither returned nor destroyed. The handwriting differs from one to the next: some in fountain pen, some in ballpoint, and one written with a brush on brown paper, very neatly. The stamps are stuck on crookedly; a few letters carry two. One came from Xinjiang and took twenty-three days; inside it said, 'It gets dark late here.' These letters are now dead letters. The staff say they will deal with them when the rules change.",
+  "notes": [
+   "三类笔迹并列，细节可感",
+   "「这边天黑得晚」一句朴拙",
+   "结尾「等规定改了」，克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

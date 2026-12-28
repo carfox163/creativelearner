@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-13.json",
+  "title": "雅思翻译 · 乡村旅游",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "这个村靠民宿和采摘园发展起了旅游，去年接待游客十二万人次，村集体收入四百多万元。村民把空房出租给经营公司，每年有租金，还能在园子里打工。问题也随之出现：周末车停不下，垃圾清运跟不上，污水管网只覆盖了一半人家。村干部说，下一步不是继续扩大接待量，而是先把污水处理和停车场修好，「不然明年游客就不来了」。",
+  "requirements": [
+   "说明模式",
+   "指出问题",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "This village has built a tourism business on guesthouses and pick-your-own orchards. Last year it received a hundred and twenty thousand visitors and the collective income reached more than four million yuan. Villagers rent their empty houses to operating companies, receiving annual rent and earning wages in the orchards. Problems have followed: there is nowhere to park at weekends, rubbish collection cannot keep up, and the sewage network covers only half the households. The village head says the next step is not to expand capacity but to fix the sewage works and the car park, 'or nobody will come next year'.",
+  "notes": [
+   "12 万人次、400 多万元数据保留",
+   "三项问题具体",
+   "结尾引语有地方口吻"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

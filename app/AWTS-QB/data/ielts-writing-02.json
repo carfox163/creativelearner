@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-02.json",
+  "title": "雅思写作 · 大学学费由谁承担",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: University education should be free for all students. To what extent do you agree?",
+  "requirements": [
+   "概述争议双方",
+   "给出有条件的立场"
+  ]
+ },
+ "reference": {
+  "model": "Free university education is attractive in principle and difficult in practice, because the money has to come from somewhere and the benefits are unevenly distributed.\nThe case for public funding is strong. Graduates earn more over a lifetime, and part of that premium comes from the state's investment in schools, so the state has a claim on the return. Fees also deter exactly the students who would benefit most: those from poor families overestimate the cost and underestimate the aid available.\nThe problem is that free education for all is regressive. The children of professionals are far more likely to attend university, so a universal subsidy transfers money from ordinary taxpayers to relatively advantaged households. It also tends to be rationed by admission rather than by price, which in practice favours those with better schooling.\nA workable compromise is need-based support: high fees for those who can pay, generous grants and income-contingent loans for those who cannot. This keeps universities funded, keeps access open, and asks graduates to contribute only when they are earning. Free for all is a slogan; affordable for all is a policy.",
+  "notes": [
+   "指出「全民免费」的累退性，论证有深度",
+   "提到「按录取而非价格配给」",
+   "结尾对偶句收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

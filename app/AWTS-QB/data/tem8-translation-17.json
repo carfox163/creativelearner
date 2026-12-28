@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-17.json",
+  "title": "专八翻译 · 一方匾额",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "老宅的正厅上方挂着一块匾，黑漆描金，四个字：「耕读传家」。字是请人写的，落款处有一方朱印。匾挂得高，要仰头才看得清。这家人世代种田，也出过两个秀才，匾上的四个字算是实话。后来子孙进城，老宅空了下来，匾也被人偷过一次，追回来时缺了一角。族里凑钱修了，补的那一块颜色略新，远远看还是能看出来。修匾的人说，补丁不必藏，藏了反倒假。",
+  "requirements": [
+   "建筑细节",
+   "解释文字内容",
+   "结尾转折"
+  ]
+ },
+ "reference": {
+  "model": "Above the main hall of the old family house hangs a plaque, black lacquer with gilded characters, four of them: 'farming and reading transmitted through the generations'. The calligraphy was commissioned, and a red seal marks the signature at the end. The plaque hangs high, and you must tilt your head back to read it. The family farmed for generations and produced two scholars, so the four characters were accurate enough. Later the descendants moved to the city, the house stood empty, and the plaque was stolen once; when it was recovered a corner was missing. The clan pooled money for a repair, and the new piece is slightly brighter, still visible from a distance. The man who repaired it said the patch need not be hidden: hide it and the thing becomes false.",
+  "notes": [
+   "「耕读传家」意译而非硬译",
+   "补丁色差细节，避免完美化",
+   "结尾引语点出「真」，收得好"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

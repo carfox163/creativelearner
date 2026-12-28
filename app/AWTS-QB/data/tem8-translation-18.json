@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-18.json",
+  "title": "专八翻译 · 蚕事",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "养蚕的人家，春天最忙。蚕种放在贴身的口袋里捂着，等它孵化，像抱着一小片雪。孵化后要喂嫩桑，一天切四五回，夜里也要起来一次。蚕吃叶的声音像下雨，密密的一片。三眠之后食量大增，一屋子人轮流添叶。结茧时把稻草扎成山，蚕爬上去，两天吐完丝，把自己包住。采茧、缫丝、织绸，一环扣一环。养蚕的人最怕两件事：蚕病，和桑叶不够。",
+  "requirements": [
+   "农事与节令",
+   "工序清楚",
+   "语言具体"
+  ]
+ },
+ "reference": {
+  "model": "Families that raise silkworms are busiest in spring. The eggs are kept warm in a pocket against the body until they hatch, like holding a small piece of snow. After hatching they must be fed tender mulberry leaves, chopped four or five times a day, with one feeding in the middle of the night. The sound of the worms eating is like rain, dense and continuous. After the third moult their appetite doubles, and the whole household takes turns adding leaves. When they are ready to spin, straw is bundled into a hill, the worms climb it, and within two days they have spun their silk and enclosed themselves. Harvesting, reeling and weaving follow, each step tied to the next. Silkworm raisers fear two things above all: disease, and a shortage of leaves.",
+  "notes": [
+   "「抱着一小片雪」的比喻保留，这是原文亮点",
+   "「吃叶像下雨」声音细节",
+   "结尾两项风险，务实收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

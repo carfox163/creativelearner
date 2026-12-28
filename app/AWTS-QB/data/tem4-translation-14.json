@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-14.json",
+  "title": "专四翻译 · 一家小面馆的菜单",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "这家面馆只有六种面：牛肉、肥肠、杂酱、酸菜、番茄鸡蛋和素面。价格从八元到十六元，加面加两元。菜单挂墙上，用红漆写在木板上，字是老板自己写的，歪歪扭扭。有人建议他做成塑封菜单，再加几张图片，他摇头说，来的人不看菜单。确实如此：中午排队的多是附近工地的工人和写字楼的年轻人，他们坐下就说「老样子」。老板一边下面一边应声，从不拿笔记。二十年了，他记得几百个人的口味。",
+  "requirements": [
+   "说明性文字",
+   "保留价格与选择",
+   "语气平实"
+  ]
+ },
+ "reference": {
+  "model": "This noodle shop serves only six kinds of noodles: beef, pork intestine, minced meat sauce, pickled vegetable, tomato and egg, and plain. Prices run from eight to sixteen yuan, and extra noodles cost two more. The menu hangs on the wall, written in red paint on a wooden board in the owner's own crooked hand. Someone suggested printing a laminated menu with photographs. He shook his head and said that people who come here do not read the menu. He is right: at noon the queue is mostly construction workers from nearby sites and young office workers, and they sit down and say, 'The usual.' He answers while dropping noodles into the pot and never writes anything down. In twenty years he has remembered the tastes of several hundred people.",
+  "notes": [
+   "六种面与价格区间准确",
+   "「他们不看菜单」与事实印证，细节有说服力",
+   "结尾「记得几百人的口味」，收得住"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

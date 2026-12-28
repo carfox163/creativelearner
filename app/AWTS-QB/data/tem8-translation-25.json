@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-25.json",
+  "title": "专八翻译 · 老戏台",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "村里的戏台是木结构的，台面离地一米二，四根柱子上有褪色的红漆。台口两侧各有一块木牌，写着「出将」「入相」。从前唱戏，台下一片人头，卖瓜子的、卖凉粉的在人群里穿行。戏台只在年节和庙会时用，平日空着，成了孩子玩耍的地方。有一年请了戏班，只来了十几个观众，多是老人。班主唱完说，唱了三十年，头一次对着这么少的台下唱，反倒唱得认真。",
+  "requirements": [
+   "建筑与演出",
+   "写空与满的对比",
+   "结尾转折"
+  ]
+ },
+ "reference": {
+  "model": "The village stage is a wooden structure standing a metre and a bit above the ground, its four pillars painted red, the paint faded. On either side of the proscenium hangs a wooden board, one reading 'exit as general', the other 'entrance as minister'. In the old days, when opera was performed, the ground below was a sea of heads, and vendors of melon seeds and cold noodles moved among the crowd. The stage is used only at festivals and temple fairs; on ordinary days it stands empty and becomes a place for children to play. One year a troupe was hired and only a dozen spectators came, most of them old. When the performance ended the leader said that in thirty years of singing he had never faced so few people, and had never sung so carefully.",
+  "notes": [
+   "「出将/入相」译出方向含义",
+   "空台变孩子玩耍处，写闲置",
+   "结尾班主的话反转，篇幅短而有余味"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

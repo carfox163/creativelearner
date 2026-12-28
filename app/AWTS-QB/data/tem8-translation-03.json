@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-03.json",
+  "title": "专八翻译 · 茶馆里的下午",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "成都的茶馆下午最热闹。竹椅矮，盖碗茶三块钱一碗，续水不要钱。有人打牌，有人看报，有人什么也不做，靠在椅背上打盹。掺茶的师傅提着长嘴铜壶在桌间穿行，手腕一抬，水线从一米外准确落进碗里，一滴不洒。茶馆里说话声不断，却不算吵，像一层底噪。有人说成都人的悠闲是假象，其实茶馆里谈成的生意不少，只是谈法不同：先把茶喝淡了，再把事说开。",
+  "requirements": [
+   "场景描写",
+   "保留动作与声音",
+   "避免过度文学化"
+  ]
+ },
+ "reference": {
+  "model": "Teahouses in Chengdu are liveliest in the afternoon. The bamboo chairs are low, a bowl of tea costs three yuan, and hot water for refills is free. Some play cards, some read newspapers, some do nothing at all, leaning back with their eyes closed. The man who refills the bowls moves between the tables with a long-spouted copper kettle; with a flick of the wrist the water lands exactly in the bowl from a metre away without spilling a drop. Voices never stop, yet the room is not loud; it is more like a layer of background sound. People say the city's leisure is an illusion, and in fact plenty of deals are struck in teahouses — only the method differs: let the tea grow weak first, then let the business open up.",
+  "notes": [
+   "长嘴壶动作细节清晰",
+   "「不是吵，是底噪」译得准",
+   "结尾「喝淡茶再说事」保留地方性"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

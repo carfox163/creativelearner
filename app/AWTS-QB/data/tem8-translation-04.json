@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-04.json",
+  "title": "专八翻译 · 一座老宅的天井",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "徽州的老宅中间都有一个天井，四面屋顶向内倾斜，雨水顺着瓦槽汇到院子中央，叫「四水归堂」。天井不大，却解决了三个问题：采光、通风、排水。夏天屋里凉，冬天有阳光斜着进来，落在青石板上。商人解释「四水归堂」是「肥水不流外人田」，风水先生说是聚气。其实最实在的解释是：在没有空调和抽水机的年代，这是让一大家人住得下去的办法。",
+  "requirements": [
+   "建筑空间说明",
+   "注意方位词",
+   "结尾一句评价"
+  ]
+ },
+ "reference": {
+  "model": "Old houses in Huizhou all have a small courtyard in the middle, with the four roofs sloping inward so that rainwater runs down the tiles and gathers at the centre. The arrangement is called 'four waters returning to the hall'. The courtyard is not large, yet it solves three problems: light, ventilation and drainage. The rooms are cool in summer, and in winter sunlight enters at an angle and falls on the stone paving. Merchants explain the name as 'good water does not flow into another's field', while geomancers say it gathers energy. The most practical explanation is simpler: before air conditioning and pumps, this was how a large family could live in one house.",
+  "notes": [
+   "「四水归堂」直译加引号，之后解释",
+   "三项功能（采光/通风/排水）清晰",
+   "结尾去神秘化，判断克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

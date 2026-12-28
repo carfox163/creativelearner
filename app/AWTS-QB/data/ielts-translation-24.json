@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-24.json",
+  "title": "雅思翻译 · 海洋塑料",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "每年进入海洋的塑料估计在八百万吨到一千二百万吨之间。这些塑料不会消失，而是在阳光和海浪的作用下碎成更小的颗粒，最终进入鱼类的体内。清理海面漂浮物的努力收效有限，因为大部分塑料在海底或已经碎裂。研究者认为，真正有效的办法在岸上：改善垃圾收集系统，尤其是在河流流域，因为大部分海洋塑料是从几条大河带进去的。",
+  "requirements": [
+   "问题描述",
+   "指出治理难点",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Between eight and twelve million tonnes of plastic are estimated to enter the ocean each year. It does not disappear; sunlight and waves break it into smaller particles, which end up inside fish. Efforts to skim floating waste from the surface have limited effect, because most of the plastic lies on the seabed or has already fragmented. Researchers argue that the effective measures are on land: improving waste collection, especially in river basins, since most ocean plastic is carried there by a small number of large rivers.",
+  "notes": [
+   "800-1200 万吨区间保留",
+   "「碎成颗粒进入鱼体」链条清楚",
+   "结尾落在岸上治理"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

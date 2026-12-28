@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-28.json",
+  "title": "专八翻译 · 河边的洗衣石",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "河边的洗衣石是几块大青石，一半浸在水里，被棒槌敲得光滑。从前天不亮就有人来占位置，去晚了要等。妇女们一边洗一边说话，说的多是家里的事，声音混在水声里。后来家家有了洗衣机，洗衣石空了下来，只有几个老人还来，说洗衣机洗不干净领口。石头上如今长了青苔，夏天有孩子在上面坐着吃冰棍。",
+  "requirements": [
+   "场景今昔",
+   "写人的变化",
+   "结尾简短"
+  ]
+ },
+ "reference": {
+  "model": "The washing stones by the river are a few large blocks of bluestone, half in the water, smoothed by years of beating. In the old days people came before dawn to claim a place; come late and you waited. The women talked while they washed, mostly about their households, their voices mingling with the sound of the water. Later every family had a washing machine, and the stones stood idle. A few old women still come, saying a machine cannot clean a collar. Moss has grown on the stones now, and in summer children sit on them eating ice lollies.",
+  "notes": [
+   "「被棒槌敲得光滑」写出磨损",
+   "「洗衣机洗不干净领口」是可信理由",
+   "结尾青苔与孩子，时间推进自然"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

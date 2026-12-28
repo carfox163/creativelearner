@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-17.json",
+  "title": "雅思翻译 · 老年大学",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "这所老年大学有四千多名学员，最热门的课程是智能手机使用、声乐和书法，报名开始十分钟内名额就满了。学费一学期两百元，教师多为退休教师和大学生志愿者。学员的平均年龄是六十七岁，最大的九十一岁。校长说，很多老人来这里不只是学东西，更是为了有地方去、有人说话；有的学员毕业了还不肯走，改上另一门课。",
+  "requirements": [
+   "社会现象",
+   "保留课程细节",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "This university for older adults has more than four thousand students. The most popular courses are smartphone skills, singing and calligraphy, and places fill within ten minutes of registration opening. Tuition is two hundred yuan a term, and most teachers are retired teachers or student volunteers. The average age of students is sixty-seven; the oldest is ninety-one. The principal says many come not only to learn but to have somewhere to go and someone to talk to, and some refuse to leave after finishing a course, enrolling instead in another one.",
+  "notes": [
+   "4000 人、200 元、67/91 岁数据保留",
+   "「十分钟报满」写出需求",
+   "结尾不肯走，细节温暖"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

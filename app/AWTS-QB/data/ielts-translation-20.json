@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-20.json",
+  "title": "雅思翻译 · 大学生创业",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "高校近十年大力支持学生创业，提供场地、导师和启动资金。一所大学的孵化器五年内孵化了八十多个项目，存活超过三年的有十九个。失败的多数不是因为技术不行，而是因为找不到愿意付钱的客户。一位创业失败的毕业生说，他花了半年做出产品，才发现没有人需要它；如果先花一个月和二十个潜在用户聊天，就能省下半年。",
+  "requirements": [
+   "说明现象",
+   "指出风险",
+   "语气冷静"
+  ]
+ },
+ "reference": {
+  "model": "Universities have supported student start-ups vigorously over the past decade, providing space, mentors and seed money. One university's incubator has hatched more than eighty projects in five years, nineteen of which survived beyond three years. Most failures were not caused by weak technology but by the absence of customers willing to pay. A graduate whose venture failed says he spent six months building a product before discovering that nobody needed it, and that a month spent talking to twenty potential users would have saved him the other five.",
+  "notes": [
+   "80 个项目/19 个存活数据",
+   "失败原因归到需求",
+   "结尾引语点出教训"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

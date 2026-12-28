@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-26.json",
+  "title": "专八翻译 · 一幅山水",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "看山水画，先要找到「路」。画里通常有一条隐约的山路，从画面下方进来，绕过石头，穿过林子，最后消失在半山。这条路不是装饰，它是给看画的人走的：眼睛顺着它往上，一层一层，到顶时正好看见远处的空白。画家不画云，留一大片空，把云交给你的想象。所谓「可游可居」，说的就是这种感觉：画里的地方，你愿意走进去，也愿意住下来。",
+  "requirements": [
+   "艺术鉴赏",
+   "说明构图",
+   "语气解释性"
+  ]
+ },
+ "reference": {
+  "model": "When you look at a landscape painting, first find the path. There is usually a faint mountain track that enters from the lower edge, skirts a rock, passes through trees and finally disappears halfway up. The path is not decoration; it is there for the viewer to walk on. The eye follows it upward, terrace by terrace, and at the top arrives at a large empty space in the distance. The painter does not paint the clouds; he leaves a wide blank and hands the clouds over to your imagination. The old phrase 'a place to wander, a place to dwell' describes exactly this feeling: the place in the painting is somewhere you would be willing to walk into, and willing to stay.",
+  "notes": [
+   "「路」的引导作用解释清楚",
+   "「留白把云交给想象」准确",
+   "结尾用「可游可居」点题并附解释"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

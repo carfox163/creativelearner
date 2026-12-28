@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-21.json",
+  "title": "专八翻译 · 门神",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "门神贴在门上，一左一右，两位武将，一个白脸一个黑脸，手里拿着兵器，眼睛瞪得很大。传说他们夜里守在门外，鬼不敢进来。贴门神有规矩：脸要朝里，不能朝外，取「守卫」的意思；旧的门神撕下来要烧掉，不能随便扔。现在很多人家改贴「福」字，红纸一张，简单省事。老人不太赞成，说福字是讨口彩，门神是干活儿的，两回事。",
+  "requirements": [
+   "民俗解释",
+   "注意神名处理",
+   "结尾转折"
+  ]
+ },
+ "reference": {
+  "model": "Door gods are pasted on the gate, one on each side: two generals, one with a white face and one with a black, weapons in hand and eyes glaring. Legend has it that they stand guard outside through the night, and that no ghost dares enter. There are rules for pasting them. Their faces must turn inward, not outward, to signify guarding; the old prints, when taken down, should be burned rather than thrown away. Many households now paste up the character for good fortune instead: a single sheet of red paper, simple and convenient. The old people do not quite approve. A good-fortune character, they say, is a wish; a door god is a worker. The two are different things.",
+  "notes": [
+   "「面朝里」的含义解释清楚",
+   "旧门神要烧掉的规矩保留",
+   "结尾老人一句话区分「讨口彩」与「干活儿」，有趣"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

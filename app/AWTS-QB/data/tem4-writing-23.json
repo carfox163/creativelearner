@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "writing",
+  "file": "tem4-writing-23.json",
+  "title": "专四写作 · 时间都去哪儿了",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "写作",
+   "短文",
+   "140-220词",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 140,
+  "words_max": 220,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Directions: Write a composition of about 200 words on why students feel busy yet accomplish little, and what to do about it.",
+  "requirements": [
+   "指出问题实质",
+   "给出两条具体做法"
+  ]
+ },
+ "reference": {
+  "model": "Students often report being busy all day and finishing nothing, and the usual explanation is poor time management. The usual explanation is wrong, or at least incomplete: the problem is not how the hours are allocated but that the work is never defined.\n'Six pages of reading' is not a task; 'find the author's three main objections to the policy' is. Without a defined output, any amount of time can be spent, and none of it feels finished, which is why the day ends in exhaustion without a result. The same is true of writing: 'work on the essay' produces anxiety; 'write the paragraph that states my objection, badly' produces a paragraph.\nTwo practices follow. First, before starting, write one sentence describing what will exist when you stop, and make it small enough to finish today. Second, keep a list of what you actually completed rather than what you planned; the list is short at first, which is the point.\nBeing busy is a feeling. Finishing is a fact. Students who convert the first into the second discover that they had time all along.",
+  "notes": [
+   "把「时间管理」问题重述为「任务未定义」，立意新",
+   "给出可模仿的改写（六页阅读 → 三个反对意见）",
+   "结尾区分「忙是感觉、完成是事实」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

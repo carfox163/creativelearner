@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-19.json",
+  "title": "雅思写作 · 语言的消亡",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: The loss of minority languages is not a serious problem. Do you agree?",
+  "requirements": [
+   "分析「严重」的标准",
+   "举证"
+  ]
+ },
+ "reference": {
+  "model": "Whether the disappearance of minority languages is serious depends on what one thinks a language is for, and the answer is not as obvious as either side assumes.\nIf a language is only a tool of communication, then its loss is regrettable but bearable: speakers gain access to a larger economy and a wider literature, and the transaction is often voluntary. On this view, mourning a language is like mourning a particular kind of bridge.\nIf a language is a repository of knowledge, the loss is not recoverable. Taxonomies of plants and weather, medical practices, oral histories and forms of politeness that have no equivalent elsewhere disappear with the last speakers. Translation captures meaning but not the distinctions the language made, and those distinctions are often the point.\nThere is also the personal cost. When grandparents and grandchildren no longer share a language, something specific is lost within families: the ability to explain oneself to the people one loves. This is not nostalgia; it is a measurable change in intimacy.\nSo I would say the loss is serious in a narrow sense: not because diversity is inherently sacred, but because what disappears is not replaceable. That is the test that matters.",
+  "notes": [
+   "区分工具观与知识载体观",
+   "「家庭内的亲密受影响」具体",
+   "结尾界定「严重」的含义"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-05.json",
+  "title": "专四翻译 · 城市里的旧书店",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "巷子尽头有一家旧书店，门脸很窄，进去却很深。老板六十多岁，戴一副老花镜，坐在门口的小桌后面。他从不主动招呼客人，只在你要付钱时说一句「慢慢看，不急」。店里的书按他的方式分类：不是按学科，而是按「读过的人多」「没人读过」「我自己喜欢」。有一次我问他为什么不按标准分类，他说，来这里的不是找书的，是碰书的。这句话我记了很多年。",
+  "requirements": [
+   "注意人物与空间描写",
+   "保留对话",
+   "语气温和"
+  ]
+ },
+ "reference": {
+  "model": "At the end of the lane there is a second-hand bookshop. Its front is very narrow, but inside it goes back a long way. The owner, in his sixties and wearing reading glasses, sits behind a small table by the door. He never greets customers first; only when you pay does he say, 'Take your time, there is no hurry.' The books are arranged his own way: not by subject, but by 'many people have read this', 'nobody has read this' and 'I like this one'. Once I asked him why he did not use the standard categories. He said that people who come here are not looking for a book; they are meeting one. I have remembered that sentence for years.",
+  "notes": [
+   "三类分类法保留引号，趣味在细节里",
+   "「找书」与「碰书」的区别译成 looking for / meeting，保留原意",
+   "结尾一句话收，不解释其意义"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

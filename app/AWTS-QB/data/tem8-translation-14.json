@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-14.json",
+  "title": "专八翻译 · 巷子里的门牌",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "老城的巷子窄，两侧墙上钉着门牌，蓝底白字，编号却不连续：三号旁边是十七号，中间隔着一堵墙和两个院子。门牌换过三次，最早是搪瓷的，后来是铁皮的，现在是塑料的，钉在原处，旧钉子还在。有人统计过，这条巷子一共有四十一个门牌，实际住着二十九户，其余的是仓库、旧宅和空屋。门牌是城市最不起眼的档案，它记着谁在这里住过，也记着谁已经搬走，只是它从不解释。",
+  "requirements": [
+   "城市细节观察",
+   "保留地名",
+   "结构清晰不散"
+  ]
+ },
+ "reference": {
+  "model": "The lanes of the old town are narrow, and on the walls on both sides are house numbers, white figures on blue plates, numbered in no obvious order: beside number three is number seventeen, with a wall and two courtyards in between. The plates have been replaced three times — enamel first, then sheet metal, now plastic — each nailed in the same place, the old nails still there. Somebody once counted forty-one house numbers in this lane and twenty-nine households actually living in it; the rest are storehouses, abandoned houses and empty rooms. House numbers are the least conspicuous archive a city keeps. They record who lived here, and they record who has moved away; they simply never explain.",
+  "notes": [
+   "编号不连续的观察有趣",
+   "三次换材质、旧钉仍在，写时间",
+   "结尾「从不解释」，收得干净"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

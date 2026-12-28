@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-20.json",
+  "title": "专八翻译 · 木匠的榫卯",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "木匠做家具不用钉子，用榫卯：一块木头凸出的部分插进另一块凹进去的孔，严丝合缝，越用越紧。做榫要先画线，线画错一分，整块料就废了。老师傅说，榫卯的好处是能拆：搬家用得着，修也用得着。他还说，木头是活的，会随着天气胀缩，留一点余地，家具才不会裂。现在市面上多是板式家具，螺丝一拧就好，便宜、快，用坏了换新的。榫卯的桌椅，用三十年还能修。",
+  "requirements": [
+   "工艺说明",
+   "术语需解释",
+   "结尾一句判断"
+  ]
+ },
+ "reference": {
+  "model": "Carpenters make furniture without nails, using mortise and tenon joints: a projecting part of one piece of wood fits into a recess cut in another, so exactly that the joint tightens with use. The mortise must be marked out first, and a line drawn a fraction off ruins the whole piece. The old master said the advantage of such joints is that they can be taken apart, which matters when moving house and when repairing. He added that wood is alive and swells or shrinks with the weather, so a little allowance must be left or the furniture will split. What sells now is mostly board furniture, assembled with screws, cheap and quick, replaced when it breaks. A table made with mortise and tenon can still be repaired after thirty years.",
+  "notes": [
+   "榫卯用 mortise and tenon 并解释配合机制",
+   "「木头是活的」保留原话",
+   "结尾对比板式家具，判断隐含"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

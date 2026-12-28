@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "writing",
+  "file": "tem4-writing-20.json",
+  "title": "专四写作 · AI 工具与学习",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "写作",
+   "短文",
+   "140-220词",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 140,
+  "words_max": 220,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Directions: Write a composition of about 200 words on how students should use AI writing tools.",
+  "requirements": [
+   "划清可用与不可用的界线",
+   "说明理由",
+   "提出具体做法"
+  ]
+ },
+ "reference": {
+  "model": "AI writing tools have made a distinction that used to be clear rather ambiguous: whose words are these? The question is now practical, not philosophical, and every student needs an answer.\nMy answer is that the tool may work before and after, but not during. Before writing, it is useful for finding what I do not know: it can list the main objections to an argument, suggest a structure, or tell me that a term I planned to use means something else. After writing, it is useful as a hostile reader: it can point out where my paragraph changes subject, or which of my claims has no evidence. During writing, the sentences must be mine, even if they are slower and worse.\nThe reason is not honesty alone, though that matters. It is that the ability being tested is the ability to construct an argument, and that ability only develops when you do the constructing. A student who outsources the middle of the process keeps the grades and loses the skill.\nTools should shorten the distance between not knowing and knowing, not between not writing and handing in.",
+  "notes": [
+   "用「写前、写后可用，写作中不可用」划界，可操作",
+   "说明「被训练的是建构能力」，理由充分",
+   "结尾一句对仗，收束有力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-09.json",
+  "title": "专八翻译 · 渡口",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "渡口在河的下游，两岸各有一个石阶码头，摆渡的是个哑人，收钱不说话，只伸手。船是木的，能坐八个人，遇到涨水就停。赶集的日子最忙，挑担的、抱鸡的、上学的都挤在船头。后来上游修了桥，绕行要多走六里，可人们还是愿意绕：桥上有风，走得快，不用等。渡口就这样闲下来，船翻在岸上，桨不知去向。哑人还在码头上坐着，看见熟人，抬手打个招呼。",
+  "requirements": [
+   "场景与变迁",
+   "保留时间线",
+   "结尾简短"
+  ]
+ },
+ "reference": {
+  "model": "The ferry crossing lies downstream, with a stone landing on each bank. The ferryman was a mute who took the fare without speaking, simply holding out his hand. The boat was wooden and held eight; when the river rose it stopped running. Market days were the busiest: people with carrying poles, people holding chickens, children going to school all crowded at the bow. Later a bridge was built upstream; crossing it meant a detour of three kilometres, yet people preferred it — there was wind on the bridge, it was quick, and there was no waiting. So the ferry grew idle, the boat turned over on the bank, the oars disappeared. The mute still sits on the landing, and when he sees someone he knows, he raises a hand.",
+  "notes": [
+   "石阶、木船、八人载量具体",
+   "「宁愿绕路」的选择有说服力",
+   "结尾一个抬手动作收束，克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

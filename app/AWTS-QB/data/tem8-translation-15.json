@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-15.json",
+  "title": "专八翻译 · 牌坊",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "村口的牌坊是石头的，四柱三门，横梁上刻着「节孝」二字，字已经有些模糊。据说是一位妇人守寡四十年，族人报请朝廷立的。牌坊立起来那年，她已不在人世。这样的建筑在过去是荣耀，也是规训：它告诉经过的人什么样的行为值得被记住，同时告诉女人什么样的行为会被记住。如今牌坊还在，村里的孩子从下面跑过，很少有人抬头看那两个字。",
+  "requirements": [
+   "建筑与文化含义",
+   "解释功能",
+   "结尾评价"
+  ]
+ },
+ "reference": {
+  "model": "The memorial arch at the entrance to the village is made of stone, with four pillars and three gateways, and the two characters for 'chastity and filial piety' are carved on the crossbeam, now somewhat blurred. It is said to have been erected for a widow who lived alone for forty years, on the petition of her clan to the imperial court. By the time it stood, she was no longer alive. Such structures were both honour and discipline: they told passers-by what kind of conduct deserved remembrance, and they told women what kind of conduct would be remembered. The arch still stands. Children run beneath it, and few of them ever look up at the two characters.",
+  "notes": [
+   "「节孝」译为 chastity and filial piety 并说明",
+   "「荣耀也是规训」的判断，双面性清楚",
+   "结尾孩子跑过不抬头，含蓄有力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

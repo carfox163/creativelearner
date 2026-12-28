@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-25.json",
+  "title": "专八写作 · 博物馆与大众",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Museums should entertain rather than instruct.'",
+  "requirements": [
+   "评价二元对立",
+   "说明「娱乐」的功能"
+  ]
+ },
+ "reference": {
+  "model": "The opposition between entertaining and instructing is false, and its falseness is expensive: it produces either exhibitions that are dull and correct or exhibitions that are delightful and empty.\nEntertainment, in the sense that matters here, is not spectacle; it is the management of attention. A visitor who arrives tired will not read a 300-word label, no matter how accurate. Lighting, sequencing, one well-chosen object, a question posed at the entrance — these are techniques for making attention possible, and they are not a betrayal of scholarship but a condition of it.\nWhat should be resisted is a different thing: the substitution of sensation for understanding. An immersive room that photographs well and explains nothing is not popular education; it is a set. The test is whether a visitor leaves able to say something about the object that he could not have said before.\nThere is also a question of who the museum is for. Institutions that treat instruction and entertainment as rivals tend to serve the already-educated, who bring their own context, and to lose everyone else. A museum that takes the tired visitor seriously is not dumbing down; it is doing the harder pedagogical work of starting where people actually are.\nThe proper aim is neither to entertain nor to instruct but to make curiosity sustainable: to send a visitor home with one question he did not arrive with.",
+  "notes": [
+   "指出二元对立是「假的」并说明代价",
+   "把娱乐界定为「注意力管理」，概念上升",
+   "给出可检验标准与「留下一个问题」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

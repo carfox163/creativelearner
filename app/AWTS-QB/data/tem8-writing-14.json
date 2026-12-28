@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-14.json",
+  "title": "专八写作 · 志愿服务与学分",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'Volunteer work should not be rewarded with academic credit.'",
+  "requirements": [
+   "分析激励的双面效果",
+   "区分短期与长期"
+  ]
+ },
+ "reference": {
+  "model": "The objection to credit for volunteering is that it corrupts the motive: what is done for a reward is not really service. There is something in this, and it is not the whole story.\nIncentives change composition as well as motive. Without credit, volunteering is dominated by students who already care, and it remains a small, self-selecting group. With credit, it reaches students who would never have tried, and a proportion of them discover something they did not expect. The statistics on this are consistent: broadening participation reduces average commitment and increases total contact, and some of the new participants stay.\nThe design matters more than the existence of the reward. Credit for hours rewards the wrong thing, since hours are easy to fake and easy to fill. Credit for a structured reflection — a short report on what the student actually did and what it revealed — rewards attention rather than attendance.\nThe deeper risk is institutional: once credit exists, organisations will create 'volunteer' tasks that exist mainly to be counted. That is a reason to regulate the supply of placements, not to abandon the scheme. A policy judged only by the purity of motives will help few people; one judged by who is reached, and what they learn, will help more.",
+  "notes": [
+   "承认对方合理之处，再补充「参与面」论据",
+   "区分「按小时给学分」与「按反思报告给学分」",
+   "指出机构造假风险并给出对策"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

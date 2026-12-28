@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-07.json",
+  "title": "专四翻译 · 一次课堂展示的失败",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "大三那年，我在一次学术英语课上做展示，主题是英国报纸的社论风格。我准备了二十张幻灯片，把能查到的术语都放进去了。讲到第五分钟，老师打断我，问：「你自己怎么看？」我愣住了。我读了六篇社论，却从没形成自己的判断。那天的展示我只得了六十二分。后来我重做了一次，只用了五张幻灯片，讲的都是我自己读出来的东西。分数高了很多，但更重要的是，我第一次明白，读得多不等于想得多。",
+  "requirements": [
+   "记叙与反思",
+   "保留具体细节",
+   "结尾不拔高"
+  ]
+ },
+ "reference": {
+  "model": "In my third year I gave a presentation in an academic English class on the style of British newspaper editorials. I prepared twenty slides and put into them every term I could find. Five minutes in, the teacher interrupted me and asked, 'What do you think yourself?' I froze. I had read six editorials but had never formed a judgement of my own. I scored sixty-two that day. I later redid the presentation with only five slides, all of them about what I had actually noticed. The mark was much higher, but more importantly, I understood for the first time that reading a lot is not the same as thinking a lot.",
+  "notes": [
+   "「你自己怎么看」这一问是全文支点，保留原话",
+   "数字（二十张、六篇、六十二分、五张）形成对照",
+   "结尾一句判断，不做宏大升华"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

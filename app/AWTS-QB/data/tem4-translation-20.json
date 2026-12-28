@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-20.json",
+  "title": "专四翻译 · 关于「被误解」",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "被人误解时，人的第一反应往往是解释，第二反应是沉默。两种都试过以后，我发现还有第三种：把事实摆出来，然后不再追着要对方承认。误解之所以难消，常常不是因为信息不足，而是因为承认误解需要成本——承认自己判断错了，比继续误会别人更难受。所以真正有效的沟通，是给对方留一条不丢面子的退路：不追问「你为什么不信我」，而是说「我把材料放这里，你什么时候方便再看」。这不叫放弃，叫留出余地。",
+  "requirements": [
+   "反思性文字",
+   "保留心理过程",
+   "避免鸡汤"
+  ]
+ },
+ "reference": {
+  "model": "When you are misunderstood, your first reaction is usually to explain, and your second is silence. Having tried both, I have found a third: state the facts and stop chasing the other person's admission. Misunderstandings are hard to clear not because information is lacking but because admitting one is costly — admitting that you judged wrongly hurts more than continuing to misjudge. Effective communication therefore leaves the other person a way out that does not cost face: instead of asking 'why don't you believe me', say 'I will leave the material here; look at it whenever it suits you'. This is not giving up; it is leaving room.",
+  "notes": [
+   "「第一反应/第二反应/第三种」结构清楚",
+   "指出承认误解的成本，分析到位",
+   "结尾区分「放弃」与「留余地」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

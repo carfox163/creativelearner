@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-18.json",
+  "title": "雅思翻译 · 国际志愿项目",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "国际志愿项目近年受到不少批评。批评的核心不是志愿者不善意，而是项目的设计常常以志愿者的体验为中心：短期支教、拍照留念、写一份感想就结束，留下的问题由当地教师承担。有研究指出，一些短期项目反复更换教师，学生的课程被打断，效果反而不如没有项目。更受认可的做法的长期驻校、本地招聘和技能培训，虽然不那么上镜，但能留下来。",
+  "requirements": [
+   "评价援助方式",
+   "指出问题",
+   "结论克制"
+  ]
+ },
+ "reference": {
+  "model": "International volunteer programmes have drawn considerable criticism in recent years. The objection is not that volunteers mean badly but that projects are often designed around the volunteer's experience: a few weeks of teaching, photographs, a written reflection, and then departure, with the problems left to local teachers. Research suggests that in some short-term schemes the constant change of teachers interrupts students' learning, and the outcome is worse than no programme at all. What is better regarded is long-term placement, local recruitment and training, which is less photogenic but stays.",
+  "notes": [
+   "指出「以志愿者体验为中心」的设计问题",
+   "「不如没有项目」的研究结论保留",
+   "结尾「不那么上镜但能留下」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

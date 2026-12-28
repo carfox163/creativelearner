@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "writing",
+  "file": "tem8-writing-12.json",
+  "title": "专八写作 · 教育的目的",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "写作",
+   "200-300词",
+   "TEM-8 材料评论型"
+  ],
+  "words_min": 200,
+  "words_max": 300,
+  "time_min": 45
+ },
+ "task": {
+  "direction": "阅读下面的观点，写一篇评论（约 300 词）。",
+  "stem": "Statement: 'The purpose of university education is to prepare students for employment.'",
+  "requirements": [
+   "评价该命题的合理与不足",
+   "区分短期与长期"
+  ]
+ },
+ "reference": {
+  "model": "The statement is not wrong; it is partial, and its partiality has consequences for how universities spend money.\nEmployment is a legitimate purpose. Students invest years and their families invest savings, and a degree that leads nowhere is a poor bargain. Employers, for their part, need graduates who can write, calculate and finish what they start, and universities should take that seriously.\nBut preparation for employment is a moving target. The specific tools taught in a first-year course may be obsolete before the student graduates; the ability to learn a new tool will still be valuable at forty. A curriculum organised entirely around current job descriptions therefore fails even on its own terms, because it optimises for a labour market that will have changed.\nThere is also a purpose the statement cannot express: the formation of judgement. A student who has read seriously, argued with people who disagreed, and changed his mind about something important is a different citizen, not merely a better employee. This is slow, unmeasurable, and easily cut when budgets tighten, which is exactly why it needs defending.\nThe honest formulation is sequential rather than exclusive. Employment is the floor, not the ceiling: it is what a university owes every graduate, and it is not what a university is for. An institution that provides only the floor has kept its promise and lost its purpose.",
+  "notes": [
+   "承认就业是正当目的，避免空谈",
+   "指出「按当前岗位设计课程」自相矛盾",
+   "结尾「地板与天花板」，收束有力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

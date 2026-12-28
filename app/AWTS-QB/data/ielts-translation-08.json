@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "translation",
+  "file": "ielts-translation-08.json",
+  "title": "雅思翻译 · 人口流动",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "翻译",
+   "中译英",
+   "140-180字",
+   "IELTS 学术语境"
+  ],
+  "words_min": 80,
+  "words_max": 135,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+  "stem": "过去二十年，这个县的人口减少了四分之一。离开的多是二十到三十五岁的人，去省城或沿海城市工作。留下的是老人和孩子，学校从十四所合并成六所，卫生院只剩两名医生。县里试过招引企业，给土地和税收优惠，但企业更愿意去有产业配套的地方。一位回乡创业的年轻人说，他做的是农产品电商，最难的不是销售，而是找不到会做包装设计和物流管理的人。",
+  "requirements": [
+   "统计描写",
+   "注意因果",
+   "避免评论"
+  ]
+ },
+ "reference": {
+  "model": "In the past twenty years the county's population has fallen by a quarter. Most of those who left were between twenty and thirty-five, going to the provincial capital or to coastal cities for work. Those who stayed are the old and the young: schools have been merged from fourteen into six, and the clinic has only two doctors left. The county has tried to attract firms with land and tax incentives, but firms prefer places where suppliers already exist. A young man who came back to start a business selling farm produce online says the hardest part is not sales but finding anyone who can design packaging or manage logistics.",
+  "notes": [
+   "四分之一、14→6 所等数据保留",
+   "「企业愿去有配套的地方」写出因果",
+   "结尾引语说明真实瓶颈"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

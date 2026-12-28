@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-07.json",
+  "title": "雅思写作 · 用持续评估取代考试",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Exams are the best way to assess students. Do you agree?",
+  "requirements": [
+   "评价考试的优点",
+   "指出其盲区"
+  ]
+ },
+ "reference": {
+  "model": "Exams deserve their reputation for fairness. The conditions are identical, the scripts are marked blind, and the result can be compared between schools and years. In systems where personal recommendation is unreliable, this anonymity is a protection for the poor.\nWhat exams cannot see is process. A student who revises for three weeks and one who has read widely for three years may produce the same essay; the exam cannot distinguish cramming from understanding, and it rewards those who perform well under pressure rather than those who think well over time.\nContinuous assessment captures process but introduces its own problems: teachers' judgements vary, work may be done by parents, and a term's accumulated marks can disadvantage a student who was ill in October. Neither method is superior in general; each measures something the other misses.\nThe sensible conclusion is that they should be combined, with weights chosen deliberately. A final examination carrying sixty per cent and coursework forty per cent reduces the effects of a single bad day while preserving an anonymous standard. Arguing that one instrument is 'best' avoids the real question, which is what we want to know about a student and what we are willing to pay to find out.",
+  "notes": [
+   "承认考试对弱者的保护作用",
+   "「区分不了突击与理解」是准确批评",
+   "结尾给出配比，可操作"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

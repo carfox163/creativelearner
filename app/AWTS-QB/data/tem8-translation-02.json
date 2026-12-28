@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem8",
+  "type": "translation",
+  "file": "tem8-translation-02.json",
+  "title": "专八翻译 · 书法里的「留白」",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专八",
+   "翻译",
+   "中译英",
+   "130-180字",
+   "TEM-8 汉译英风格"
+  ],
+  "words_min": 110,
+  "words_max": 180,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+  "stem": "看一幅字，先看它没写字的地方。书法讲「计白当黑」，空白不是剩余，是和笔画同等重要的材料。一行字若排得太满，气就堵住了；留出一点空隙，整幅字反而活起来。这种安排叫章法，讲究的是让眼睛有地方停，也有地方走。写字的人常说「疏可走马，密不透风」，说的不是随意，而是控制：密处要能受得住，疏处要能撑得起。西洋画里的留白多为背景，中国书法里的留白是内容的一部分。",
+  "requirements": [
+   "注意术语：留白/章法/气",
+   "说明视觉原理",
+   "语气解释性"
+  ]
+ },
+ "reference": {
+  "model": "When you look at a piece of calligraphy, look first at the places where nothing is written. Calligraphers speak of 'counting the white as black': empty space is not what is left over but a material as important as the strokes. If a line of characters is packed too tightly, the energy stalls; leave a little space and the whole sheet comes alive. This arrangement is called composition, and its aim is to give the eye somewhere to rest and somewhere to travel. Practitioners say that sparse parts should be wide enough for a horse to gallop through and dense parts tight enough to keep out the wind. That is not licence but control: the dense must hold, the sparse must carry. In Western painting white space is mostly background; in Chinese calligraphy it is part of the content.",
+  "notes": [
+   "「计白当黑」「疏可走马」等语保留直译并解释",
+   "东西方对比一句收尾",
+   "术语音译后加解释，读者友好"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem8",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

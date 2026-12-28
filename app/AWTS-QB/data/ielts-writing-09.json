@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-09.json",
+  "title": "雅思写作 · 免费公共交通",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Public transport should be free in large cities. Discuss the advantages and disadvantages.",
+  "requirements": [
+   "分析成本与效果",
+   "比较替代政策"
+  ]
+ },
+ "reference": {
+  "model": "Making public transport free is popular with voters and questionable as policy, because the money spent is the same money that could be spent on making the service good.\nThe advantages are real. Fare collection itself costs money — machines, staff, inspection — and removing it speeds up boarding, which raises capacity on busy routes. Poor residents gain access to jobs they could not otherwise reach, and car use may fall slightly at the margin.\nThe disadvantages are mostly financial and distributional. Revenue lost is substantial, and the subsidy goes to all passengers, including commuters who would have paid without complaint. In cities where the network is already crowded, free travel increases demand faster than capacity, and the result is a worse service for everyone.\nA better use of the same budget is usually frequency and reliability: a bus every eight minutes attracts more drivers out of their cars than a free bus every twenty. Targeted concessions — free travel for students, the elderly and low-income residents — capture the equity benefit at a fraction of the cost.\nSo the priority should be quality first, price second. Free transport is a visible policy; frequent transport is an effective one.",
+  "notes": [
+   "提到「收票成本」这一常被忽略的点",
+   "指出补贴的累退成分",
+   "结尾「可见的政策 vs 有效的政策」，收束好"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

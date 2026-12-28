@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "tem4",
+  "type": "translation",
+  "file": "tem4-translation-17.json",
+  "title": "专四翻译 · 学术写作的三条规矩",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "专四",
+   "翻译",
+   "中译英",
+   "150-190字",
+   "TEM-4 真题风格"
+  ],
+  "words_min": 100,
+  "words_max": 170,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+  "stem": "学术写作有三条基本规矩。第一，一段只讲一个意思。判断方法是：能用一句话概括这段在说什么，如果不能，就该拆开。第二，观点要有证据，证据要与观点相称。一个笼统的结论不能用一个个案来支撑。第三，引用要清楚。凡是别人的话、数据、想法，都要标明来源；凡是没有标明的，读者都会认为是你自己的。这三条听起来简单，做到却不容易，因为它们要求的不是文采，而是诚实和耐心。",
+  "requirements": [
+   "说明文，可用祈使句",
+   "术语准确",
+   "层次清楚"
+  ]
+ },
+ "reference": {
+  "model": "Academic writing rests on three basic rules. First, one paragraph, one idea. The test is whether you can sum up the paragraph in a single sentence; if you cannot, it should be divided. Second, claims need evidence, and the evidence must match the claim. A general conclusion cannot be supported by a single case. Third, sources must be clear. Any words, figures or ideas taken from others should be marked; anything unmarked will be read as your own. These rules sound simple and are hard to keep, because what they demand is not style but honesty and patience.",
+  "notes": [
+   "规则一给出可检验的判断方法（能否一句话概括）",
+   "「证据与观点相称」这点少见但重要",
+   "结尾指出要求的是诚实与耐心，收得干净"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-tem4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-12.json",
+  "title": "雅思写作 · 电视与家庭时间",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: Watching television is a waste of time for children. Do you agree?",
+  "requirements": [
+   "区分内容与时长",
+   "讨论共同观看"
+  ]
+ },
+ "reference": {
+  "model": "Television is neither inherently wasteful nor inherently valuable; the outcome depends on what is watched, with whom, and instead of what.\nWell-made programmes can extend a child's world cheaply: documentaries on animals, programmes in a second language, news explained for young viewers. For families who cannot afford trips or classes, this is a real resource. Shared viewing also creates conversation, and children often need an adult to make sense of what they have seen.\nThe problems are equally specific. Passive consumption displaces activities that cannot be replaced: play, sleep, and the boredom from which imagination grows. Advertising inserts desires that children cannot evaluate. And background television, left on all evening, damages concentration even when nobody is watching it.\nThe practical answer is therefore limits rather than prohibition: a fixed hour, chosen programmes, no screens during meals, and an adult present at least some of the time. A blanket judgement that television is a waste tells parents nothing they can use; a rule about how it is used tells them everything.\nScreens are now part of childhood, and will remain so. The task is not to keep children away from them but to teach them, gradually, to use them deliberately.",
+  "notes": [
+   "区分「背景电视」的隐性危害",
+   "提出可执行规则",
+   "结尾承认现实，不空谈"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

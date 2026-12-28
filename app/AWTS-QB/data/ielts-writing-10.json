@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "ielts",
+  "type": "writing",
+  "file": "ielts-writing-10.json",
+  "title": "雅思写作 · 网络隐私",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "雅思",
+   "写作",
+   "180-250词",
+   "IELTS Task 2"
+  ],
+  "words_min": 180,
+  "words_max": 250,
+  "time_min": 40
+ },
+ "task": {
+  "direction": "Write an essay of about 250 words.",
+  "stem": "Write about the following topic: People today give away their personal data too easily. Why does this happen, and what can be done?",
+  "requirements": [
+   "解释原因",
+   "提出对策"
+  ]
+ },
+ "reference": {
+  "model": "The complaint that people surrender their data carelessly is true in the aggregate and unfair to individuals, because most disclosures are not decisions at all.\nThe first cause is design. Consent is requested through long documents and small buttons, at moments when a person wants something else — a map, a message, a game. Refusing often means losing the service entirely, which is not a choice in any meaningful sense.\nThe second cause is invisibility. A single search leaves a trace; a year of searches leaves a profile. Because each step is trivial, no single moment feels like the one where the decision should be made, and the accumulated result is never presented for approval.\nThe remedies that work are structural rather than educational. Requiring plain-language summaries of what is collected, limiting retention by default, and mandating that refusal of non-essential data does not block the service all shift the burden away from the individual. Teaching digital literacy helps, but it will always be outpaced by interface design.\nExpecting users to protect themselves from systems built to extract is not a privacy policy. It is a way of transferring responsibility to the people with the least information.",
+  "notes": [
+   "「同意不是决定」这一判断有力",
+   "「累积后果从不提交审批」准确",
+   "结尾批评「责任转移」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-ielts",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
