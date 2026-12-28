@@ -40,7 +40,14 @@ const LOADERS = {
   "shares-admin": () => import("../netlify/functions/shares-admin.mjs"),
   "qq-sync": () => import("../netlify/functions/qq-sync.mjs"),
   // A-18：题库一览门禁接口
-  "qb-admin": () => import("../netlify/functions/qb-admin.mjs")
+  "qb-admin": () => import("../netlify/functions/qb-admin.mjs"),
+  // v2.16–v2.30 新增：规则速评 / 给分通道状态 / 学生复盘状态同步
+  // （漏登记时这两个平台都会回「未知接口」，本地 devsrv 直接按文件名映射所以看不出来）
+  "ai-suggest": () => import("../netlify/functions/ai-suggest.mjs"),
+  "ai-status": () => import("../netlify/functions/ai-status.mjs"),
+  "review-state": () => import("../netlify/functions/review-state.mjs"),
+  // 存量漏登记：写作页「生成一套」与教师端出题统计一直调 /api/awts-ai-bank，线上此前 404
+  "awts-ai-bank": () => import("../netlify/functions/awts-ai-bank.mjs")
 };
 
 const FUNCTIONS = Object.keys(LOADERS);

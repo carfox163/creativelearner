@@ -159,3 +159,27 @@
   from = "/api/users-signup"
   to = "/.netlify/functions/users-signup"
   status = 200
+
+# 写作/翻译规则速评（大模型不可用时的零成本兜底）
+[[redirects]]
+  from = "/api/ai-suggest"
+  to = "/.netlify/functions/ai-suggest"
+  status = 200
+
+# 智能给分通道状态（教师端显示走大模型还是本地规则）
+[[redirects]]
+  from = "/api/ai-status"
+  to = "/.netlify/functions/ai-status"
+  status = 200
+
+# 学生复盘状态同步（篇幅记录 / 补回档案 / 周计划打勾）
+[[redirects]]
+  from = "/api/review-state"
+  to = "/.netlify/functions/review-state"
+  status = 200
+
+# AI 出题库（写作页「生成一套」、管理端出题统计）
+[[redirects]]
+  from = "/api/awts-ai-bank"
+  to = "/.netlify/functions/awts-ai-bank"
+  status = 200
