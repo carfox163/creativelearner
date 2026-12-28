@@ -181,6 +181,7 @@
       <div class="clu-group">
         <span class="clu-group-label">批量</span>
         <button class="btn btn-ghost" type="button" id="batchResetBtn">批量重置密码（默认＝学号）</button>
+        <button class="btn btn-ghost" type="button" id="batchClassBtn" title="仅管理员：把勾选的学生统一换到另一个班">批量调班</button>
       </div>
       <div class="clu-group">
         <span class="clu-group-label">导出</span>
@@ -878,6 +879,28 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   document.getElementById("pickAll").addEventListener("change", function(){
     var on = this.checked;
     document.querySelectorAll("#studentBody .pick").forEach(function(cb){ cb.checked = on; });
+  });
+
+  // 批量调班（管理员专属）：勾选 → 填目标班 → 一次性调过去；原本就在该班的跳过
+  document.getElementById("batchClassBtn").addEventListener("click", async function(){
+    var ids = Array.prototype.slice.call(document.querySelectorAll("#studentBody .pick:checked")).map(function(cb){ return cb.getAttribute("data-id"); });
+    if(!ids.length){ await uiAlert("请先勾选要调班的学生（表格最左边一列）"); return; }
+    var known=[];
+    try{
+      var opt=document.getElementById("classFilter");
+      if(opt) Array.prototype.slice.call(opt.options).forEach(function(o){ if(o.value) known.push(o.value); });
+    }catch(e){}
+    var v = await uiPrompt("", "", { title:"批量调班 · "+(known.length?("现有："+known.join("、")):"还没有班级"), 
+      text:"把选中的 "+ids.length+" 名学生统一调到哪个班？可填新班名，调完该班自动可用于布置作业。", placeholder:"例如：计科2401" });
+    if(v===null) return;
+    v=String(v||"").trim();
+    if(!v){ await uiAlert("班级名称不能为空"); return; }
+    if(!(await uiConfirm("确认把 "+ids.length+" 名学生调到「"+v+"」？练习与作业记录跟人走，不会丢失。"))) return;
+    var r = await postAction({ action:"update-class-batch", ids:ids, class_name:v });
+    if(!r) return;
+    var fails=(r.results||[]).filter(function(x){ return !x.ok; });
+    await uiAlert((r.message||"已完成")+(fails.length?("\n失败 "+fails.length+" 个：\n"+fails.slice(0,10).map(function(f){ return (f.account||f.id)+"："+f.error; }).join("\n")):""));
+    loadStudents();
   });
 
   document.getElementById("batchResetBtn").addEventListener("click", async function(){

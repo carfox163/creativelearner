@@ -1478,6 +1478,39 @@ export default async (req) => {
       message: "已重置 " + okN + " 个账号" + (given ? "" : "（默认密码 = 学号）") });
     }
 
+    // 批量调班：仅管理员用（教师端不做跨班调动，避免两边撞车）
+    if (action2 === "update-class-batch") {
+      if (actor.role !== "owner") return json(403, { error: "只有管理员可以批量调班" });
+      const ids = Array.isArray(body.ids) ? body.ids.slice(0, 500) : [];
+      const tgtClass = String(body.class_name || "").trim();
+      if (!ids.length) return json(400, { error: "没有选中学生" });
+      if (!tgtClass) return json(400, { error: "请填写目标班级" });
+      if (tgtClass.length > 40) return json(400, { error: "班级名称过长（最多 40 字）" });
+      const out = [];
+      for (let i = 0; i < ids.length; i++) {
+        const sid = String(ids[i] || "");
+        const pg2 = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(sid) +
+          "&select=id,role,class_name,student_no&limit=1", { headers: sbHeaders() });
+        const pr2 = pg2.ok ? await pg2.json().catch(function () { return []; }) : [];
+        const st2 = Array.isArray(pr2) ? pr2[0] : null;
+        if (!st2) { out.push({ id: sid, ok: false, error: "账号不存在" }); continue; }
+        if ((st2.role || "student") !== "student") { out.push({ id: sid, ok: false, error: "只能调学生账号" }); continue; }
+        if ((st2.class_name || "") === tgtClass) { out.push({ id: sid, ok: true, account: st2.student_no, skipped: true, error: "" }); continue; }
+        const up2 = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(sid), {
+          method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+          body: JSON.stringify({ class_name: tgtClass })
+        });
+        out.push({ id: sid, ok: up2.ok, account: st2.student_no, from: st2.class_name || "", error: up2.ok ? "" : "写入失败" });
+      }
+      const okN2 = out.filter(function (x) { return x.ok && !x.skipped; }).length;
+      const skipN = out.filter(function (x) { return x.skipped; }).length;
+      const failN = out.filter(function (x) { return !x.ok; }).length;
+      await auditLog(req, actor, "update-class-batch", { type: "batch", id: null, account: "" },
+        { class_name: tgtClass, total: ids.length, success: okN2, skipped: skipN, failed: failN, ids: ids.slice(0, 200) });
+      return json(200, { ok: true, total: ids.length, success: okN2, skipped: skipN, failed: failN, results: out,
+        message: "已把 " + okN2 + " 名学生调到「" + tgtClass + "」" + (skipN ? ("，" + skipN + " 名原本就在该班") : "") + (failN ? ("，" + failN + " 名失败") : "") });
+    }
+
     if (!id) return json(400, { error: "缺少账号 id" });
 
     const profiles = await fetchAllProfiles(actor);

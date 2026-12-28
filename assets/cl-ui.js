@@ -193,6 +193,8 @@
         "</div>";
       mask.appendChild(box);
       document.body.appendChild(mask);
+      // 提示型对话框（cancelText 显式传空）只留一个确认按钮，别让用户对着「取消 / 知道了」发懵
+      if (o.cancelText === "") { var _nb = box.querySelector("[data-no]"); if (_nb) _nb.style.display = "none"; }
       function done(v) { mask.remove(); document.removeEventListener("keydown", onKey); resolve(v); }
       function onKey(e) { if (e.key === "Escape") done(false); }
       box.querySelector("[data-yes]").addEventListener("click", function () { done(true); });
