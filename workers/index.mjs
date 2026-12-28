@@ -38,7 +38,9 @@ const LOADERS = {
   // WorkBuddy 优化：与 netlify.toml 的 13 条 /api/* 重写对齐，补齐金考帮三条映射
   "shares-public": () => import("../netlify/functions/shares-public.mjs"),
   "shares-admin": () => import("../netlify/functions/shares-admin.mjs"),
-  "qq-sync": () => import("../netlify/functions/qq-sync.mjs")
+  "qq-sync": () => import("../netlify/functions/qq-sync.mjs"),
+  // A-18：题库一览门禁接口
+  "qb-admin": () => import("../netlify/functions/qb-admin.mjs")
 };
 
 const FUNCTIONS = Object.keys(LOADERS);

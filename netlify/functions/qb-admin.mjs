@@ -39,7 +39,7 @@ function verifyToken(req) {
   return false;
 }
 
-async function loadIndex(req, bank) {
+async function loadIndex(req, bank, ctx) {
   const dir = BANK_DIR[bank];
   if (!dir) throw new Error("未知题库");
   const host = req.headers.get("host") || "creativelearner.dpdns.org";
@@ -47,7 +47,10 @@ async function loadIndex(req, bank) {
   // 本地联调（127.0.0.1 / localhost）走 http，线上走 https
   const proto = fwd || (/^(127\.0\.0\.1|localhost|\[::1\])/.test(host) ? "http" : "https");
   const url = proto + "://" + host + "/app/" + dir + "/data/index.json";
-  const r = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
+  const env = ctx && ctx.env;
+  const r = (env && env.ASSETS && typeof env.ASSETS.fetch === "function")
+    ? await env.ASSETS.fetch(new Request(url, { headers: { "Cache-Control": "no-cache" } }))
+    : await fetch(url, { headers: { "Cache-Control": "no-cache" } });
   if (!r.ok) throw new Error("读取题库索引失败 HTTP " + r.status);
   const d = await r.json().catch(() => ({}));
   const items = Array.isArray(d.items) ? d.items : [];
@@ -74,7 +77,7 @@ async function loadIndex(req, bank) {
   return { bank, sets, questions, byLevel, items: slim };
 }
 
-export default async (req) => {
+export default async (req, ctx) => {
   const url = new URL(req.url);
   const action = url.searchParams.get("action") || "";
   const bank = String(url.searchParams.get("bank") || "AALTS").toUpperCase();
@@ -97,7 +100,7 @@ export default async (req) => {
     const who = await resolveActor(req, { roles: ["owner", "teacher"], denyText: "题库一览仅限 管理员 与 教师账户 查看" });
     if (!who.ok) return json(who.status, { error: who.error, needLogin: !!who.needLogin });
     try {
-      const d = await loadIndex(req, bank);
+      const d = await loadIndex(req, bank, ctx);
       if (action === "list") return json(200, { ok: true, bank: d.bank, items: d.items });
       return json(200, { ok: true, bank: d.bank, sets: d.sets, questions: d.questions, byLevel: d.byLevel, items: d.items });
     } catch (e) {
