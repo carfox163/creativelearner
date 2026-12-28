@@ -337,13 +337,31 @@
     if(!arr.length){ card.style.display="none"; return; }
     card.style.display="";
     arr.sort(function(a,b){ return new Date(b.at).getTime()-new Date(a.at).getTime(); });
-    $("fixedHint").textContent="近 90 天 · 共 "+arr.length+" 份";
+    // 按题型汇总：哪类题补回来了
+    var TCN={single:"单选",multiple:"多选",judge:"判断",fill:"填空",blank:"填空",banked:"选词",
+      short:"简答",translation:"翻译",writing:"写作",note:"便条",summary:"概要",retelling:"复述",
+      dictation:"听写",careful:"仔细阅读",matching:"匹配"};
+    var agg={}, total=0;
+    arr.forEach(function(x){
+      total+=Number(x.n||0);
+      var tp=x.types||{};
+      Object.keys(tp).forEach(function(k){ agg[k]=(agg[k]||0)+Number(tp[k]||0); });
+    });
+    var aggTxt=Object.keys(agg).sort(function(a,b){ return agg[b]-agg[a]; }).slice(0,4)
+      .map(function(k){ return (TCN[k]||k)+" "+agg[k]; }).join(" · ");
+    $("fixedHint").textContent="近 90 天 · 共 "+arr.length+" 份 · 累计补回 "+total+" 道"+(aggTxt?("（"+aggTxt+"）"):"");
     box.innerHTML=arr.slice(0,8).map(function(x){
       var dd=new Date(x.at);
       var md=(dd.getMonth()+1)+"月"+dd.getDate()+"日";
       return '<div class="rev" style="margin-bottom:8px">'+
         '<div class="hd"><b style="color:#2e9e6b">✓ '+esc(x.title||"作业")+'</b>'+
         '<span class="m" style="margin-left:auto">'+esc(String(x.n||0))+' 道错题全补对 · '+md+'</span></div>'+
+        (function(){
+          var tp=x.types||{}, ks=Object.keys(tp);
+          if(!ks.length) return '';
+          return '<div class="tip" style="font-size:12px">'+ks.sort(function(a,b){return tp[b]-tp[a];})
+            .map(function(k){ return (TCN[k]||k)+" "+tp[k]; }).join(" · ")+'</div>';
+        })()+
         (x.hw?'<div style="margin-top:6px"><a class="btn btn-ghost btn-sm" href="../../homework/?hw='+encodeURIComponent(x.hw)+'&again=1">再对一遍</a></div>':'')+
         '</div>';
     }).join("");

@@ -584,10 +584,17 @@
         // 「这份作业的错题这次全部补对」记到本机，复盘中心会展示成「已经补回来的题」
         function logFixed(n){
           try{
+            // 记下这份错题的题型分布，复盘中心按题型汇总「哪类题补回来了」
+            var tp={};
+            (qs||[]).forEach(function(q){
+              if(!wrongNos[String(q.no)]) return;
+              var t=String(q.type||"other");
+              tp[t]=(tp[t]||0)+1;
+            });
             var arr=JSON.parse(localStorage.getItem("cl_redo_fixed_v1")||"[]");
             if(!Array.isArray(arr)) arr=[];
             arr=arr.filter(function(x){ return x&&x.hw!==cur.id; });
-            arr.unshift({hw:cur.id,title:cur.title||"作业",n:n,at:new Date().toISOString()});
+            arr.unshift({hw:cur.id,title:cur.title||"作业",n:n,types:tp,at:new Date().toISOString()});
             localStorage.setItem("cl_redo_fixed_v1",JSON.stringify(arr.slice(0,20)));
           }catch(e){}
         }
