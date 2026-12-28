@@ -100,6 +100,16 @@
 
     <div class="card">
       <div class="clu-group">
+        <b style="font-size:15px">多班对比</b>
+        <span class="tip" id="cmpHint">带多个班时，先看哪个班落后</span>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="cmpToggle" type="button">展开</button>
+      </div>
+      <div id="cmpBox" class="table-scroll hidden"></div>
+    </div>
+
+    <div class="card">
+      <div class="clu-group">
         <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
         <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名" style="max-width:240px">
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
@@ -314,6 +324,43 @@
       '<div class="stat"><b style="color:'+(codes?"#c0392b":"#2e9e6b")+'">'+codes+'</b><span>缺学号（待补填）</span></div>';
   }
 
+  /* ---------- 多班对比：同一套口径下，各班人数/练习/作业/综合分/迟交并列 ---------- */
+  function renderCompare(all){
+    var box=document.getElementById("cmpBox");
+    if(!box) return;
+    var gp={}, order=[];
+    (all||[]).forEach(function(r){
+      var k=r.class_name||"（未分班）";
+      if(!gp[k]){ gp[k]={name:k,n:0,withP:0,pSum:0,pCnt:0,hSum:0,hCnt:0,eSum:0,eCnt:0,cmpSum:0,cmpCnt:0,late:0,zero:0}; order.push(k); }
+      var g=gp[k]; g.n++;
+      if(Number(r.record_count||0)>0){ g.withP++; } else { g.zero++; }
+      if(r.avg_score!=null&&isFinite(Number(r.avg_score))){ g.pSum+=Number(r.avg_score); g.pCnt++; }
+      if(r.homework_avg!=null&&isFinite(Number(r.homework_avg))){ g.hSum+=Number(r.homework_avg); g.hCnt++; }
+      if(r.exam_avg!=null&&isFinite(Number(r.exam_avg))){ g.eSum+=Number(r.exam_avg); g.eCnt++; }
+      var c=composite(r); if(c!=null&&isFinite(Number(c))){ g.cmpSum+=Number(c); g.cmpCnt++; }
+      if(Number(r.hw_late||0)>0) g.late++;
+    });
+    function avg(sum,cnt){ return cnt?Math.round(sum/cnt*10)/10:null; }
+    var list=order.map(function(k){ var g=gp[k]; return {name:k,n:g.n,withP:g.withP,zero:g.zero,
+      p:avg(g.pSum,g.pCnt),h:avg(g.hSum,g.hCnt),e:avg(g.eSum,g.eCnt),c:avg(g.cmpSum,g.cmpCnt),late:g.late}; });
+    list.sort(function(a,b){ return (b.c==null?-1:b.c)-(a.c==null?-1:a.c); });
+    var hint=document.getElementById("cmpHint");
+    if(hint) hint.textContent = list.length>1
+      ? (list.length+" 个班；按综合均分从高到低，综合分口径与下表一致（受各班比例设置影响）")
+      : "只有 1 个班；带多个班时会在这里并列对比";
+    if(list.length<2){ box.innerHTML='<p class="tip" style="margin:8px 0 0">当前账号只管辖 1 个班，暂无对比对象。</p>'; return; }
+    var rowsHtml=list.map(function(g,i){
+      var tag=i===0?' <span class="badge ok">综合最高</span>':(i===list.length-1?' <span class="badge warn">综合最低</span>':'');
+      var zeroRate=g.n?Math.round(g.zero/g.n*100):0;
+      return '<tr><td class="clu-main"><b>'+esc(g.name)+'</b>'+tag+'</td>'+
+        '<td>'+(g.n||0)+'</td><td>'+(g.withP||0)+'</td>'+
+        '<td>'+(g.p==null?"—":g.p)+'</td><td>'+(g.h==null?"—":g.h)+'</td><td>'+(g.e==null?"—":g.e)+'</td>'+
+        '<td><b>'+(g.c==null?"—":g.c)+'</b></td><td>'+(g.late||0)+'</td><td>'+g.zero+'（'+zeroRate+'%）</td></tr>';
+    }).join("");
+    box.innerHTML='<table><thead><tr><th>班级</th><th>人数</th><th>有练习</th><th>练习均分</th><th>作业均分</th><th>考试均分</th><th>综合均分</th><th>迟交人数</th><th>零练习</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+
+      '<p class="tip" style="margin:8px 0 0">练习/作业/考试均分<b>只算已有记录的学生</b>；综合均分按你设置的班级比例加权，<b>缺交记 0 分</b>，所以「练习均分高但综合低」通常是有学生没交或缺练——看最后的「零练习」列即可定位。</p>';
+  }
+
   function render(){
     var cls=classFilter.value, q=searchBox.value.trim().toLowerCase();
     rows=allRows.filter(function(r){
@@ -321,6 +368,9 @@
       if(!q) return true;
       return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
     });
+    // 对比表用「全部班级」的统一口径算综合分，避免筛选某班后各班口径不一致
+    computeDimOn(allRows);
+    try{ renderCompare(allRows); }catch(e){}
     computeDimOn(rows);
     renderStats(rows);
     if(!rows.length){ body.innerHTML='<tr><td colspan="17" class="empty">暂无学生数据。</td></tr>'; return; }
@@ -514,6 +564,13 @@
 
   classFilter.addEventListener("change",function(){ paintWeights(); render(); });   // 换算结果按学生 id 存，切换班级不必清空
   searchBox.addEventListener("input",render);
+  var _cmpBtn=document.getElementById("cmpToggle");
+  if(_cmpBtn) _cmpBtn.addEventListener("click",function(){
+    var box=document.getElementById("cmpBox");
+    var open=box.classList.contains("hidden");
+    box.classList.toggle("hidden",!open);
+    _cmpBtn.textContent=open?"收起":"展开";
+  });
   document.getElementById("saveWeightsBtn").addEventListener("click",saveWeights);
   document.getElementById("convertBtn").addEventListener("click",doConvert);
   document.getElementById("expAllBtn").addEventListener("click",function(){ closeExpMenu(); exportAll(); });
