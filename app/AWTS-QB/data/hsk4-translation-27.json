@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-27.json",
+  "title": "HSK4 翻译 · A Quiet Library",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "The library in my town is on the second floor of an old building. There are only two rooms, and the books are old, but the seats by the window are the best in the town. In summer the fans turn slowly and the pages make a sound when you turn them. The librarian is a woman of about fifty who reads behind her desk and looks up only when someone borrows a book. Nobody talks there. That is why I go.",
+  "requirements": [
+   "写空间与规矩",
+   "译出安静"
+  ]
+ },
+ "reference": {
+  "model": "我们镇上的图书馆在一栋旧楼的二楼。只有两个房间，书也很旧，书架是木头的，但是窗边的座位是全镇最好的。夏天电扇在头顶慢慢转，翻书的时候纸会响，声音很清楚。管理员是一位五十岁左右的女士，她在桌子后面看书，只有有人借书的时候才抬头。那里没有人说话，也没有人看手机。这就是我去的原因。",
+  "notes": [
+   "旧楼二楼、两个房间",
+   "电扇与翻书声",
+   "结尾「这就是我去的原因」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-27.json",
+  "title": "HSK5 翻译 · A Quiet Room",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "In our office there is a room with no desks, only two chairs and a window. Anyone can book it for thirty minutes. People use it to make private calls, to cry, or simply to sit. At first the manager thought it was a waste of space; now the booking sheet is full every day. I go there when I need to think without being seen. A workplace provides desks and meeting rooms, but what people often lack is a place where nobody is watching them. That room costs almost nothing and is the most used space in the building.",
+  "requirements": [
+   "写空间与用途",
+   "写它对人的意义"
+  ]
+ },
+ "reference": {
+  "model": "我们办公室有一个房间，没有桌子，只有两把椅子一扇窗。任何人都可以预订三十分钟。有人用它打私人电话，有人用它哭，也有人只是坐着。一开始经理觉得这是浪费空间；现在预订表每天都是满的。我需要一个不被人看见的地方想事情的时候，就去那儿。单位提供办公桌和会议室，但人常常缺的是一个没有人看着他的地方。那个房间几乎不花钱，却是这栋楼里用得最多的空间。",
+  "notes": [
+   "没有桌子、只有两椅一窗",
+   "三种用途包含「哭」，不回避",
+   "结尾成本与使用率的对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-29.json",
+  "title": "HSK5 翻译 · Older Workers",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My company hired a man of sixty-two last year to check documents. He is slower than the young staff and asks questions they never ask. In six months he found three errors that had been repeated for years, because he remembered how the rule used to be and wondered why it had changed. Age is not only a cost; it is also a record. Most companies count the first and ignore the second. I am not arguing that everyone should work until seventy. I am arguing that experience is information, and throwing it away is expensive.",
+  "requirements": [
+   "写一个现象",
+   "写你的看法"
+  ]
+ },
+ "reference": {
+  "model": "我们公司去年招了一位六十二岁的先生核对文件。他比年轻同事慢，也会问一些他们从来不问的问题。半年里他找出了三处错，那些错已经重复了好几年，因为他记得规矩以前是怎样的，也想知道为什么改了。年龄不只是成本，也是一份记录。多数公司只算前者，不算后者。我不是说所有人都该工作到七十岁，我是说经验是信息，把它扔掉很贵。",
+  "notes": [
+   "六十二岁、核对文件",
+   "三处老错误这个证据",
+   "结尾区分成本与记录"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -255,6 +255,9 @@ async function loadIndex(){
   const first=items[0];
   if(first){ $("levelSel").value=first.level; $("aiLevel").value=first.level; $("selfLevel").value=first.level; }
   $("bankHint").textContent="共 "+items.length+" 套在库";
+  $("aiLevel").addEventListener("change",()=>syncTypeSel($("aiType"),$("aiLevel").value));
+  $("selfLevel").addEventListener("change",()=>syncTypeSel($("selfType"),$("selfLevel").value));
+  syncTypeSel($("aiType"),$("aiLevel").value); syncTypeSel($("selfType"),$("selfLevel").value);
   refreshLib();
 }
 function doneSet(){ try{ return new Set(JSON.parse(localStorage.getItem("awts_done_")||"[]")) }catch(e){ return new Set() } }
@@ -262,7 +265,21 @@ function curList(){
   const lv=$("levelSel").value, ty=$("typeSel").value;
   return items.filter(x=>x.level===lv&&x.type===ty);
 }
+function syncTypeSel(sel, lv){
+  // 题型按档位可用性收放：中文档（大中小学语文）只有写作，不再露出「翻译」
+  const avail=["writing","translation"].filter(t=>items.some(x=>x.level===lv&&x.type===t));
+  const order=avail.length?avail:["writing","translation"];
+  const html=order.map(t=>'<option value="'+t+'">'+esc(typeNames[t]||t)+'</option>').join("");
+  const cur=sel.value;
+  if(sel.dataset.sig!==html){
+    sel.innerHTML=html; sel.dataset.sig=html;
+    if(order.indexOf(cur)<0) sel.value=order[0];
+  }
+  sel.disabled=order.length<2;
+}
 function refreshLib(){
+  const lv=$("levelSel").value;
+  syncTypeSel($("typeSel"),lv);
   const list=curList(), done=doneSet();
   const left=list.filter(x=>!done.has(x.file)).length;
   $("libHint").textContent=list.length?("该档该型共 "+list.length+" 套，未练 "+left+" 套（系统随机抽取，不指定套号）"):"该档该型暂无题目，可换档或改用 AI 出题 / 自拟题目";
@@ -281,6 +298,7 @@ function setMode(m){
 
 /* ---------- 抽题 / 出题 / 自拟 ---------- */
 async function drawOne(){
+  if(!items.length){ toast("题库还在加载，请稍等一秒再点一次"); return; }
   const lv0=$("levelSel").value, ty0=$("typeSel").value;
   const usePool=$("useAiPool")&&$("useAiPool").checked;
   if(usePool){

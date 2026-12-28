@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-29.json",
+  "title": "HSK4 翻译 · Winter Morning",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "Winter mornings here are dark until seven. The first thing I do is look at the window; if there is ice on the inside, it is very cold. I put on two layers, then a coat, then a scarf, and I still feel the wind on my face when I open the door. The street is quiet and the shops are still closed. By the time I reach the metro, my glasses have fogged up twice. I buy a hot drink at the station and hold it with both hands.",
+  "requirements": [
+   "写冷的细节",
+   "写出门的准备"
+  ]
+ },
+ "reference": {
+  "model": "这里的冬天早上要到七点才亮。我第一件事是看窗户；如果玻璃里面结了冰，那就是很冷了。我穿两层衣服，再穿外套，再围上围巾，开门的时候脸上还是能感觉到风。街上很安静，店都还没开，只有一家早点铺亮着灯。走到地铁的时候，我的眼镜已经起过两次雾。我在站里买一杯热饮，用两只手捧着，一直捧到进办公室。",
+  "notes": [
+   "七点才亮、玻璃结冰",
+   "三层穿衣仍觉得风",
+   "结尾双手捧热饮"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-22.json",
+  "title": "HSK5 翻译 · Letters Between Two Cities",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "For eleven years my father and his friend wrote to each other, one in the north and one in the south. They met only four times. The letters were about work, weather, children, and occasionally money. They never wrote about feelings; that was not how men of that generation spoke. When my father died, we found the letters tied in three bundles in his desk. His friend's last letter was a page of very large handwriting, because by then he could hardly see. He wrote: the post is slower than it used to be.",
+  "requirements": [
+   "写两个人的关系",
+   "写时间跨度"
+  ]
+ },
+ "reference": {
+  "model": "我父亲和他的朋友通信十一年，一个在北方，一个在南方。他们只见过四次面。信里写的是工作、天气、孩子，偶尔也写钱。他们从来不写感情，那一代男人不这样说话。父亲去世以后，我们在他书桌里找到那些信，用绳子捆成三捆。他朋友的最后一封信写满一页，字特别大，因为那时候他已经几乎看不清了。他写：现在的邮局比从前慢了。",
+  "notes": [
+   "十一年、只见四次",
+   "三捆信绳子的细节",
+   "结尾那句话说得很轻"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

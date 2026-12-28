@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-24.json",
+  "title": "HSK5 翻译 · The Cost of Speed",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "We save time everywhere now: food in ten minutes, an answer in one second, a film in double speed. Each saving looks harmless, but the total changes what we expect. We begin to think that anything slow is a fault. A friend told me she stopped reading novels because they took too long to get interesting. I understand the feeling, and I think it is a loss: some things only become interesting after you have been bored with them for a while. Speed is a good servant and a poor teacher.",
+  "requirements": [
+   "说明代价",
+   "用具体例子"
+  ]
+ },
+ "reference": {
+  "model": "我们现在处处省时间：十分钟吃到饭，一秒钟得到答案，电影用两倍速看。每一次节省看起来都无害，但加起来就改变了我们的期待。我们开始觉得，任何慢都是毛病。一个朋友告诉我她不读小说了，因为小说要很久才变得有意思。我理解这种感觉，也觉得这是一种损失：有些东西，必须先在里边无聊一阵，才会有意思。速度是好仆人，是差老师。",
+  "notes": [
+   "三个「省时间」的例子",
+   "朋友不读小说的说法",
+   "结尾两句比喻"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

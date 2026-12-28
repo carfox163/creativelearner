@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-12.json",
+  "title": "HSK4 翻译 · 春节前的超市",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "春节前三天，我去超市买东西，人特别多。推车都不够用，我等了十分钟才拿到一辆。到处都挂着红色的东西，有对联、灯笼、还有糖果。我买了米、油、干货和两瓶酒，一共花了四百多块。排队结账的人从收银台一直排到卖水果的地方，我等了半个小时。出来的时候天已经黑了，我提着两个大袋子，觉得过年真的快到了。",
+  "requirements": [
+   "写人多与采购",
+   "用「到处」"
+  ]
+ },
+ "reference": {
+  "model": "Three days before the Spring Festival I went shopping at the supermarket and it was extremely crowded. There were not enough trolleys; I waited ten minutes for one. Red decorations were everywhere: couplets, lanterns and sweets. I bought rice, cooking oil, dried goods and two bottles of wine, which came to over four hundred yuan. The queue for the checkout stretched from the tills all the way to the fruit section, and I waited half an hour. It was already dark when I came out; carrying two big bags, I felt the festival really was coming.",
+  "notes": [
+   "三天前、等十分钟推车",
+   "采购清单与金额",
+   "结尾「真的快到了」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

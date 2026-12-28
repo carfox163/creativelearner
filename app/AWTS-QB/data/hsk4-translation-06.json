@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-06.json",
+  "title": "HSK4 翻译 · 搬家那天",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "上个月我搬了家，从学校的西边搬到东边。搬家那天早上七点就开始了，先装箱，再搬下楼，最后装车。我一共有十二个箱子，其中八个是书，特别重。我的朋友来了三个，帮我把东西抬到四楼，那栋楼没有电梯。中午我们叫了外卖，坐在地上吃。下午收拾到六点，晚上我在新家的第一顿饭是一碗面。",
+  "requirements": [
+   "注意顺序与数字",
+   "用「先……然后……」"
+  ]
+ },
+ "reference": {
+  "model": "Last month I moved house, from the west side of the school to the east side. We started at seven in the morning: first packing the boxes, then carrying them downstairs, and finally loading the van. I had twelve boxes altogether, eight of which were books and very heavy. Three of my friends came and helped me carry everything up to the fourth floor, as that building has no lift. At noon we ordered takeaway and ate sitting on the floor. We sorted things out until six, and my first meal in the new home was a bowl of noodles.",
+  "notes": [
+   "七点、十二箱、八箱书、四楼",
+   "无电梯的现实困难",
+   "第一顿饭一碗面，收尾"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

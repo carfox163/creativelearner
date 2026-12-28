@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-11.json",
+  "title": "HSK4 翻译 · 地铁上的座位",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "昨天早上坐地铁的时候，车厢里人很多。到了第三站，我旁边的人下车了，我坐了下来。下一站上来一位抱着孩子的妈妈，她站在我前面。我本来很想坐着，因为前一天晚上没睡好，但我还是站了起来，把座位让给她。她说了声谢谢，孩子一直在看我。我站在门口，忽然觉得这个早上没有那么累了。",
+  "requirements": [
+   "写一个场景",
+   "用「主动」"
+  ]
+ },
+ "reference": {
+  "model": "When I took the subway yesterday morning, the carriage was very crowded. At the third stop the person next to me got off and I sat down. At the next stop a mother carrying a child got on and stood in front of me. I really wanted to keep sitting because I had not slept well the night before, but I stood up anyway and gave her my seat. She thanked me and the child kept looking at me. Standing by the door, I suddenly felt that the morning was not so tiring after all.",
+  "notes": [
+   "第三站、下一站的时间轴",
+   "「本来很想坐着」的心理",
+   "结尾感受反转"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

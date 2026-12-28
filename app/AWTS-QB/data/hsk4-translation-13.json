@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-13.json",
+  "title": "HSK4 翻译 · 我的房东",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "我的房东是一位六十多岁的阿姨，住在楼下。她不太说话，但是很细心。我刚搬来的时候，她给我一把伞，说这儿的雨来得快。上个月我的热水器坏了，我晚上十点给她发消息，她第二天早上八点就带着师傅来了。修好以后她只收了材料费，人工费没有要。她说，年轻人一个人在外面不容易。",
+  "requirements": [
+   "写人物特点",
+   "写一件事"
+  ]
+ },
+ "reference": {
+  "model": "My landlady is a woman in her sixties who lives downstairs. She does not talk much but is very considerate. When I first moved in she gave me an umbrella and said the rain here comes quickly. Last month my water heater broke; I sent her a message at ten at night, and at eight the next morning she arrived with a repairman. After it was fixed she charged me only for the parts, not for the labour. She said it is not easy for a young person living alone far from home.",
+  "notes": [
+   "年龄、住楼下",
+   "雨伞与热水器两件事",
+   "结尾一句话，点出人"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-04.json",
+  "title": "HSK5 翻译 · 图书馆员",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "我认识一位图书馆员，姓吴，在区图书馆工作了三十年。她有一个本事：读者说一个模糊的印象，她就能找到书。「蓝色封面、讲一个岛、作者好像是法国人」，她走两排书架就能拿出来。她说这不是天赋，是年头。这些年图书馆变了，借书用机器，查书用手机，她的工作变成了教老人用自助机、给孩子讲故事。她说，书还是那些书，人换了。",
+  "requirements": [
+   "写职业特点",
+   "写一件小事"
+  ]
+ },
+ "reference": {
+  "model": "I know a librarian surnamed Wu who has worked at the district library for thirty years. She has a gift: if a reader gives a vague impression, she can find the book. \"A blue cover, about an island, I think the author is French\" — she can walk two rows of shelves and produce it. She says this is not talent but years. The library has changed: books are borrowed from machines and searched on phones, and her work has become teaching elderly readers to use the self-service machines and telling stories to children. The books are the same, she says; the people have changed.",
+  "notes": [
+   "模糊描述找书这个本事",
+   "三十年、两排书架",
+   "结尾「书还是那些书，人换了」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

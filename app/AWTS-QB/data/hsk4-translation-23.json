@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-23.json",
+  "title": "HSK4 翻译 · A Letter from Home",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "Last week I got a letter from my grandmother. She is eighty-one and still writes by hand. The letter was three pages long and mostly about small things: the tomatoes in the garden, a cousin's new job, the cat that has started sleeping on her chair. At the end she wrote that she had put some money in the envelope for me to buy something warm. There was no money inside. I read the letter twice, and then I called her.",
+  "requirements": [
+   "注意信件语气",
+   "译得自然不生硬"
+  ]
+ },
+ "reference": {
+  "model": "上个星期我收到了奶奶的一封信。她八十一岁，还是用手写字，字有点抖，但是很清楚。信有三页，说的都是小事：园子里的西红柿、一个表弟的新工作、那只开始睡在她椅子上的猫。最后她写，她在信封里放了一点钱，让我买点暖和的东西。信封里其实没有钱。我把信从头到尾读了两遍，然后给她打了电话。",
+  "notes": [
+   "信的长度与内容琐碎",
+   "「信封里没有钱」是转折",
+   "结尾打电话，动作"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

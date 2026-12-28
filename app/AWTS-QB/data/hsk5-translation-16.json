@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-16.json",
+  "title": "HSK5 翻译 · The Village Library",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The village library is one room in the old primary school, open three afternoons a week. There are about two thousand books, most of them donated, and they are arranged not by subject but by size, because the shelves came from different places. The woman who runs it is a retired teacher. She keeps a notebook of who has borrowed what, and she writes down what each child says about the book when it comes back. Nobody asked her to do this. She says a library without readers is only a room full of paper.",
+  "requirements": [
+   "注意空间描写",
+   "译出安静的秩序"
+  ]
+ },
+ "reference": {
+  "model": "村里的图书馆就是旧小学的一间教室，一周开三个下午。书大概有两千本，大部分是人捐的，摆法不是按内容，而是按大小，因为书架是从不同地方搬来的。管书的人是一位退休老师。她有一本笔记，记着谁借了什么，孩子还书的时候，她还会把孩子的感受记下来。没有人要求她这么做。她说，没有人看的图书馆，只是一间堆满纸的房子。",
+  "notes": [
+   "一周三个下午、两千本",
+   "按大小排书的细节",
+   "结尾那句话点题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

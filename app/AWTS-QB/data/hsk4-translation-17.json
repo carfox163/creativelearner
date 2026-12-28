@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-17.json",
+  "title": "HSK4 翻译 · Learning to Cook",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "I could not cook at all until I was twenty-two. My first attempt was noodles, and I put them in cold water, so they turned into a paste. After that I watched videos and wrote down every step. For six months I made the same three dishes: eggs with tomatoes, fried rice and soup. Slowly I learned how much salt to add without tasting, and how to tell when the oil is hot. Now my friends come to my flat to eat, and I am the one who cooks.",
+  "requirements": [
+   "写过程与变化",
+   "用「慢慢地」"
+  ]
+ },
+ "reference": {
+  "model": "我二十二岁以前完全不会做饭。第一次做的是面条，我把面放进了凉水里，结果煮成了一团糊。从那以后我看视频，把每一步都写下来。有半年时间我只做三个菜：西红柿炒鸡蛋、炒饭和汤。慢慢地我学会了不用尝就知道该放多少盐，也学会了看油热不热。现在我的朋友会来我家吃饭，做饭的人是我。",
+  "notes": [
+   "第一次失败（凉水下锅）",
+   "半年只做三道菜",
+   "结尾身份的反转"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

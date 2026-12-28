@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-06.json",
+  "title": "HSK5 翻译 · 早起的人",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "我原来是个晚睡的人，两点睡，十点起，觉得早起的人都在浪费时间。去年我换了一份要早起的工作，六点出门。第一个月很难受，第二个月开始，我发现早上的城市是另一个样子：路上人少，天亮得慢，卖早饭的摊子刚生起火。我现在五点半起床，先走二十分钟，再吃一碗面。其实我不是变成了自律的人，我只是发现，早上的两个小时，比晚上的两个小时安静得多。",
+  "requirements": [
+   "写早起的原因与感受",
+   "用「其实」"
+  ]
+ },
+ "reference": {
+  "model": "I used to be a night owl, going to bed at two and getting up at ten, and I thought early risers were wasting their time. Last year I took a job that requires me to leave at six. The first month was hard; from the second month I found that the city in the morning is a different place: few people on the road, the sky brightening slowly, the breakfast stalls just lighting their fires. Now I get up at half past five, walk for twenty minutes and eat a bowl of noodles. I have not become a disciplined person; I have simply found that two hours in the morning are much quieter than two hours at night.",
+  "notes": [
+   "晚睡的具体时间",
+   "早晨城市的三个画面",
+   "结尾「不是自律，是安静」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

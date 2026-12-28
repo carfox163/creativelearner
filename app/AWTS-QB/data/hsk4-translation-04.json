@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-04.json",
+  "title": "HSK4 翻译 · 图书馆的规矩",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "我们学校的图书馆有几个规矩。第一，进馆要刷卡，不许带吃的进去，水可以带。第二，书包要放在门口的柜子里，不能带进阅览室。第三，说话要小声，手机要静音。第四，借的书一个月内必须还，可以续借一次。如果过期不还，一天要交五毛钱。刚开始我觉得规矩太多，后来发现这样看书很安静，也就习惯了。",
+  "requirements": [
+   "注意条例的表达",
+   "用「不许」「必须」"
+  ]
+ },
+ "reference": {
+  "model": "Our school library has several rules. First, you must swipe your card to enter, and you are not allowed to bring food inside; water is fine. Second, bags must be left in the lockers at the entrance and cannot be taken into the reading room. Third, you must speak quietly and keep your phone on silent. Fourth, borrowed books must be returned within a month, and you may renew them once. If they are overdue, you pay fifty cents a day. At first I thought there were too many rules, but later I found it very quiet for reading and got used to them.",
+  "notes": [
+   "四条规矩序号清楚",
+   "罚款金额准确",
+   "结尾态度转变"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

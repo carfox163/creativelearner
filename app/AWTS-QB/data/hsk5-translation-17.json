@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-17.json",
+  "title": "HSK5 翻译 · Why We Still Read",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "People ask why we still read books when a video can explain the same idea in three minutes. The answer is not that books are better; it is that they are slower in a useful way. A video decides for you when to pause, what to skip, which point matters. A book lets you stop in the middle of a sentence, go back two pages, and sit with a question for a week. Thinking needs that kind of space. That is why reading is not old-fashioned; it is simply a different speed.",
+  "requirements": [
+   "说明理由",
+   "用「不是因为……而是因为」"
+  ]
+ },
+ "reference": {
+  "model": "人们问，视频三分钟就能讲清一个道理，为什么还要读书。答案不是书更好，而是书慢，而那种慢有用。视频替你决定了哪里该停、哪里可以跳过、哪个点重要。书让你在一句话中间停下来，往回翻两页，把一个疑问放一个星期。思考需要这样的空间。所以读书不过时，它只是另一种速度。",
+  "notes": [
+   "先否定「书更好」这个答案",
+   "视频与书各说控制权",
+   "结尾「另一种速度」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

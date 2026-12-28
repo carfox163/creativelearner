@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-26.json",
+  "title": "HSK5 翻译 · Work from Anywhere",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Since the pandemic, half of my company works from home three days a week. The advantages are real: no commute, fewer interruptions, and people with children can arrange their day. The problems are also real. New employees learn much more slowly, because what they miss is not information but the small talk around a desk. And it has become harder to know when work ends: the laptop is always there. My team now has one rule: no messages after eight in the evening. It sounds small; it changed how we sleep.",
+  "requirements": [
+   "写变化与问题",
+   "用「一方面……一方面」"
+  ]
+ },
+ "reference": {
+  "model": "疫情以后，我们公司一半的人每周有三天在家工作。好处是真的：不用通勤，打扰少，有孩子的人可以自己安排时间。问题也是真的。新员工学得慢得多，因为他们缺的不是信息，是办公桌旁边的闲谈。而且越来越难知道工作什么时候结束：电脑一直在那儿。我们团队现在有一条规矩：晚上八点以后不发消息。听起来很小，它改变了我们的睡眠。",
+  "notes": [
+   "三天在家、好坏各两点",
+   "新员工缺闲谈这个洞察",
+   "结尾落到一条具体规矩"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

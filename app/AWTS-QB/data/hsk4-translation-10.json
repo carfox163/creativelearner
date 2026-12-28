@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-10.json",
+  "title": "HSK4 翻译 · 妈妈的电话",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "我妈妈每个星期天晚上都给我打电话，每次都说差不多的话：吃饭了没有、天冷不冷、钱够不够用。以前我觉得这些话没有意思，有时候一边看手机一边答应。上个月她生病住了三天院，那个星期天电话没有来，我一直等到十一点。后来我打过去，她说「没事，就是忘了」。从那以后，每次电话我都放下手机，好好听她说。",
+  "requirements": [
+   "写电话内容与情绪",
+   "用「每次都……」"
+  ]
+ },
+ "reference": {
+  "model": "My mother calls me every Sunday evening, and every time she says almost the same things: have you eaten, is it cold there, do you have enough money. I used to find these questions boring and sometimes answered while looking at my phone. Last month she was ill and stayed in hospital for three days, and that Sunday the call did not come; I waited until eleven. When I called her, she said, \"It's nothing, I just forgot.\" Since then I put my phone down every time and listen to her properly.",
+  "notes": [
+   "电话内容三句具体",
+   "住院三天、等到十一点",
+   "结尾的改变，落在行为"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

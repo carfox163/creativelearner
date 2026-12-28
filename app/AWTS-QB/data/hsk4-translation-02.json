@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-02.json",
+  "title": "HSK4 翻译 · 周末市场",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "每个星期六早上，我家附近有一个小市场。市场不大，只有二十几个摊位，卖菜的、卖鱼的、卖花的都有。我一般先去买青菜和鸡蛋，再去买一条鱼，最后买一束花。摊主大多认识我，会给我便宜一点。市场十一点就收了，所以不能去得太晚。回家以后我把菜放进冰箱，花插在瓶子里，屋子里一下就有了颜色。",
+  "requirements": [
+   "注意位置与顺序",
+   "用「有的……有的……」"
+  ]
+ },
+ "reference": {
+  "model": "Every Saturday morning there is a small market near my home. It is not big, only about twenty stalls, selling vegetables, fish and flowers. I usually buy greens and eggs first, then a fish, and finally a bunch of flowers. Most of the stallholders know me and give me a little discount. The market closes at eleven, so you cannot go too late. When I get home I put the vegetables in the fridge and the flowers in a vase, and the room suddenly has colour.",
+  "notes": [
+   "三趟买法清楚",
+   "摊主认识的细节",
+   "结尾「有了颜色」，译出意境"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

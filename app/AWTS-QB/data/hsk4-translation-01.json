@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-01.json",
+  "title": "HSK4 翻译 · 我的新工作",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "我上个月换了一份新工作，在一家旅行社做客服。每天早上九点上班，下午六点下班，中午休息一个小时。我的工作主要是接电话，回答客人关于路线和价格的问题，有时候也要帮他们改机票。刚开始我很紧张，怕听不懂，现在好多了。同事们都很年轻，中午我们一起去楼下吃饭，他们教我很多说法。",
+  "requirements": [
+   "注意工作内容与时间",
+   "用一般现在时"
+  ]
+ },
+ "reference": {
+  "model": "Last month I changed jobs and now work as a customer service assistant at a travel agency. I start at nine in the morning and finish at six in the evening, with an hour's break at noon. My main job is answering the phone, replying to questions about routes and prices, and sometimes changing tickets for customers. I was very nervous at first because I was afraid I would not understand, but now it is much better. My colleagues are all young, we have lunch together downstairs, and they have taught me a lot of expressions.",
+  "notes": [
+   "工作内容三件事分开写",
+   "「怕听不懂」保留原情绪",
+   "结尾同事教说法，落到人"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

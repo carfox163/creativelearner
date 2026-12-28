@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-09.json",
+  "title": "HSK4 翻译 · 健身房的第一天",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "上个星期我办了健身房的卡，一年一千二百块。第一天去的时候我什么也不会，只在跑步机上走了二十分钟。教练过来问我是不是第一次来，然后教我怎么用几种器械，还提醒我先做热身。虽然我一个动作都做不标准，但是他很有耐心。走的时候我的腿有点酸，可是心情很好。我打算一周去三次。",
+  "requirements": [
+   "写第一次的感受",
+   "用「虽然……但是……」"
+  ]
+ },
+ "reference": {
+  "model": "Last week I joined a gym; the annual card cost twelve hundred yuan. On my first day I did not know what to do, so I just walked on the treadmill for twenty minutes. The coach came over and asked whether it was my first time, then showed me how to use several machines and reminded me to warm up first. Although I could not do a single movement properly, he was very patient. My legs ached a little when I left, but I felt good. I plan to go three times a week.",
+  "notes": [
+   "年卡 1200 元具体",
+   "教练的提醒（热身）",
+   "结尾计划三次/周"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

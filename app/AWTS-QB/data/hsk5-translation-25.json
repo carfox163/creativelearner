@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-25.json",
+  "title": "HSK5 翻译 · Repairing Instead of Replacing",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My kettle broke last month. A new one costs sixty yuan; repairing the old one costs forty and takes a week. Most people would buy new. I repaired it, not because I am thrifty, but because the old one boils faster and its lid fits properly. There is also a shop near my home where a man repairs radios, umbrellas and watches. He is seventy and has no apprentice. When he closes, a set of skills closes with him. We talk about saving objects; what we are really saving is the ability to fix them.",
+  "requirements": [
+   "写选择与理由",
+   "用「不是因为……是因为」"
+  ]
+ },
+ "reference": {
+  "model": "上个月我的水壶坏了。新的六十块，修旧的四十块，还要等一个星期。多数人会买新的。我修了，不是因为我节省，而是因为旧的那个烧水更快，盖子也合得严。我家附近还有一家店，一位师傅修收音机、雨伞和手表。他七十岁，没有徒弟。他关门的时候，一门手艺就跟他一起关了。我们说节约东西，其实节约的是修东西的能力。",
+  "notes": [
+   "六十、四十、一星期三个数字",
+   "老修理匠与无徒弟",
+   "结尾区分省物与省能力"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

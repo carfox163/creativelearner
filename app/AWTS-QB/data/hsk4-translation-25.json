@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-25.json",
+  "title": "HSK4 翻译 · A Busy Market",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "The market near my home is busiest on Sunday morning. You can hear it before you see it: people calling out prices, knives on wood, plastic bags being pulled open. The vegetables are arranged in colours, green next to red next to yellow. An old man sells eggs from a basket on the ground and never says a word; you point, and he counts. I go there without a list, because everything looks better than what I planned to buy.",
+  "requirements": [
+   "写声音与颜色",
+   "用「到处」"
+  ]
+ },
+ "reference": {
+  "model": "我家附近的菜市场星期天早上最热闹。还没看见就能听见：喊价的声音、刀切在木板上的声音、塑料袋被拉开的声音。蔬菜按颜色摆着，绿的旁边是红的，红的旁边是黄的。一个老人把鸡蛋放在地上的篮子里卖，一句话也不说；你指一下，他就数。我去那儿从来不带清单，因为看到的东西总比计划要买的更好。",
+  "notes": [
+   "三种声音排列",
+   "老人不说话的卖法",
+   "结尾不带清单，生活感"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

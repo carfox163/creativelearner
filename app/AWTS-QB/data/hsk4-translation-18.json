@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-18.json",
+  "title": "HSK4 翻译 · The Night Bus",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "The last bus leaves the station at eleven forty. I take it twice a week after my evening class. There are usually only five or six passengers, and everyone sits apart. The driver plays the radio quietly, and the windows are always a little fogged. I like this bus because nobody talks. For forty minutes I can look out at the closed shops and the street lamps and think about nothing at all. When I get off, the driver always says, \"Take care.\"",
+  "requirements": [
+   "注意时间与环境",
+   "译出安静的气氛"
+  ]
+ },
+ "reference": {
+  "model": "末班车晚上十一点四十从车站开出去。我一周坐两次，都是晚上上完课以后。车上一般只有五六个人，每个人都坐得很开。司机把收音机开得很小声，车窗上总有一层薄薄的雾。我喜欢这趟车，因为没有人说话。四十分钟里我可以看着关了的店和路灯，什么也不想。下车的时候，司机总说一句：「路上小心。」",
+  "notes": [
+   "十一点四十、五六个人",
+   "车窗有雾的细节",
+   "司机那句话收尾"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

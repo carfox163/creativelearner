@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-08.json",
+  "title": "HSK4 翻译 · 银行办事",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "昨天我去银行办一张新卡。进门先取号，我拿的是 47 号，前面还有九个人。等了大概二十分钟，广播叫到我的号。柜台的工作人员让我出示护照和住址证明，然后让我在几张纸上签字，最后拍照。整个过程不到十五分钟。她还帮我开通了手机银行，教我怎么转账。出来的时候我发现外面下雨了，只好又回银行里等了一会儿。",
+  "requirements": [
+   "写流程与等待",
+   "用「先……再……」"
+  ]
+ },
+ "reference": {
+  "model": "Yesterday I went to the bank to open a new card. I took a number at the door: number 47, with nine people ahead of me. After waiting about twenty minutes, my number was called. The clerk at the counter asked for my passport and proof of address, then had me sign several forms, and finally took my photograph. The whole process took less than fifteen minutes. She also set up mobile banking for me and showed me how to transfer money. When I came out I found it was raining, so I had to wait inside the bank for a while.",
+  "notes": [
+   "取号 47、前面九人",
+   "护照、证明、签字、拍照流程",
+   "结尾下雨，回到现实"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

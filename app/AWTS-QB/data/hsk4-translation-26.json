@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-26.json",
+  "title": "HSK4 翻译 · The Lost Umbrella",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "I left my umbrella on the bus last Tuesday. It was a black one with a wooden handle, and I had used it for six years. I did not expect to see it again, but on Friday I went to the bus company's office and asked. A woman looked through a box and found it in two minutes. She said people leave about thirty umbrellas a week and only a few come back for them. I walked home in the sun, carrying a wet umbrella.",
+  "requirements": [
+   "写丢失与找回",
+   "用「没想到」"
+  ]
+ },
+ "reference": {
+  "model": "上个星期二我把伞忘在公交车上了。那是我用了六年的黑伞，木头把手，边上有一点点掉色。我没想到还能再见到它，可是星期五我去了公交公司的办公室问。一位女士在一个箱子里找了两分钟就找到了。她说一周大概有三十把伞被落下，回来找的只有几个。我走在太阳底下回家，手里拿着一把湿的伞。",
+  "notes": [
+   "六年、木头把手",
+   "一周三十把、回来的少",
+   "结尾晴天拿湿伞，反差"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

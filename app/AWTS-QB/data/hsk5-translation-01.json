@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-01.json",
+  "title": "HSK5 翻译 · 二十四节气的用处",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "二十四节气是中国古人根据太阳和气候总结出来的时间表，一年二十四个，每个大约十五天。它不只用来种地，也管日常生活：到了惊蛰，天气转暖，虫子开始活动；到了霜降，人们知道该收菜、添衣了。现在城市里的人很少种地，可是很多老人还能背出这些名字，因为它们记的不是天气，是一年怎么过。",
+  "requirements": [
+   "保留文化信息",
+   "解释性词语可略加"
+  ]
+ },
+ "reference": {
+  "model": "The twenty-four solar terms are a calendar worked out by the ancient Chinese from the sun and the weather: twenty-four in a year, each lasting about fifteen days. They were used not only for farming but for daily life. At Jingzhe, when the weather warms and insects come out, and at Shuangjiang, people know it is time to harvest vegetables and put on warmer clothes. Few people in cities farm today, yet many older people can still recite these names, because what they record is not the weather but how a year is lived.",
+  "notes": [
+   "总数与每节时长准确",
+   "两个节气各给一个生活动作",
+   "结尾把节气从天气抬到生活"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

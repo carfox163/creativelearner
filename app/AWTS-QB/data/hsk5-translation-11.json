@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-11.json",
+  "title": "HSK5 翻译 · 高铁改变生活",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "十年前我从老家到北京要坐十四个小时的火车，现在坐高铁四个半小时。这个变化改的不只是路程，是人的想法：以前回家一趟要计划很久，一年最多两次；现在周末就能回去吃一顿饭。我同事的丈夫在另一个城市工作，他们每周见一次，孩子也习惯了爸爸周五晚上到家。当然也有代价：车票不便宜，方便了，人就更容易被安排到远处去工作。",
+  "requirements": [
+   "写变化与影响",
+   "用数字说明"
+  ]
+ },
+ "reference": {
+  "model": "Ten years ago it took fourteen hours by train to get from my hometown to Beijing; now the high-speed train takes four and a half. What this changed is not only the journey but the way people think: a trip home used to need long planning, at most twice a year; now you can go back for a meal at the weekend. My colleague's husband works in another city, they see each other once a week, and the children are used to their father arriving on Friday evening. There is a cost as well: tickets are not cheap, and once travel is easy, people are more easily sent to work far away.",
+  "notes": [
+   "十四个小时→四个半小时",
+   "同事家庭的例子",
+   "结尾点出代价，不偏"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-20.json",
+  "title": "HSK4 翻译 · A Rainy Weekend",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "We had planned to go hiking last weekend, but it rained from Saturday morning. We waited until eleven, then gave up and went to a film instead. The cinema was full of people who had the same idea. After the film we had hot pot, and because of the rain we stayed there for three hours. On Sunday it was still grey, so I cleaned my flat and sorted out my photos. It was not the weekend we planned, but I was not sorry.",
+  "requirements": [
+   "写计划被打乱",
+   "用「结果」"
+  ]
+ },
+ "reference": {
+  "model": "上个周末我们本来打算去爬山，可是从星期六早上就开始下雨。我们等到十一点，只好放弃，去看了一场电影。电影院里全是和我们想法一样的人。看完电影我们去吃火锅，因为下雨，我们在那儿坐了三个小时。星期日天还是灰的，我就打扫了房间，整理了照片。这个周末不是我们计划的，但是我一点也不觉得遗憾。",
+  "notes": [
+   "计划—等待—改道的线索",
+   "电影院全是同类人，有趣",
+   "结尾「不觉得遗憾」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

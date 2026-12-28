@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-02.json",
+  "title": "HSK5 翻译 · 一座老桥",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "我们村口有一座石桥，听说有两百多年了。桥面被磨得很光，中间有几道深沟，是独轮车压出来的。以前这是去镇上的唯一一条路，早上桥上全是人，挑担的、推车的、上学的。后来修了新公路，桥上就安静了。现在只有老人傍晚在桥上坐着说话。去年有人提议拆掉它，村里人不同意，最后只修了栏杆。",
+  "requirements": [
+   "写时间与变化",
+   "用「还」强调延续"
+  ]
+ },
+ "reference": {
+  "model": "There is a stone bridge at the entrance to our village; it is said to be more than two hundred years old. Its surface has been worn smooth, with several deep grooves in the middle cut by wheelbarrows. It used to be the only road to town, and in the mornings the bridge was full of people carrying loads, pushing carts and going to school. After a new road was built, the bridge became quiet. Now only elderly people sit there talking in the evening. Last year someone suggested pulling it down, but the villagers refused, and in the end only the railings were repaired.",
+  "notes": [
+   "两百年、独轮车压出的沟",
+   "过去与现在的桥上对比",
+   "拆与不拆的结尾"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

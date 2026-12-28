@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-03.json",
+  "title": "HSK5 翻译 · 手写的信",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "我父亲一辈子写信。他不用电脑，也不发短信，有事就写。他的字不好看，但是一笔一笔很清楚。他写信有个习惯：先写草稿，改完再抄一遍，抄的时候还会再改几个字。一封信常常要写一个晚上。我小时候觉得这样太慢，现在我自己也写信了。我发现手写的时候，人会想得久一点，因为改一个字要划掉，不像屏幕上按一下就行。",
+  "requirements": [
+   "写手感与情绪",
+   "用「一笔一笔」"
+  ]
+ },
+ "reference": {
+  "model": "My father has written letters all his life. He does not use a computer or send text messages; if there is something to say, he writes it. His handwriting is not beautiful, but every stroke is clear. He has a habit: first a draft, then a clean copy, and while copying he changes a few more words. One letter often takes a whole evening. As a child I thought this was too slow; now I write letters myself. I have found that when you write by hand you think longer, because to change a word you must cross it out, unlike pressing a key on a screen.",
+  "notes": [
+   "草稿—抄写—再改的流程",
+   "一晚一封信，具体",
+   "结尾手写与屏幕的对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

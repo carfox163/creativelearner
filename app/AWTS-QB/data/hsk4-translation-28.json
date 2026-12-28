@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-28.json",
+  "title": "HSK4 翻译 · The New Phone",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "I changed my phone last month because the old one could not hold a charge for a whole day. The new one is faster and the camera is much better, but I keep pressing the wrong place. The screen is bigger, so I cannot use it with one hand on the bus. I also lost all my photos when I moved them, and I have not told my family yet. They will ask about the pictures from the holiday.",
+  "requirements": [
+   "写换手机的原因",
+   "写不习惯的地方"
+  ]
+ },
+ "reference": {
+  "model": "上个月我换了手机，因为旧手机的电用不了一整天，下午三点就要找插座。新手机快得多，相机也好很多，可是我总是按错地方。屏幕比原来大了一圈，在公交车上没法一只手用。我搬照片的时候还把所有照片都弄丢了，一张也没剩下，这件事我还没跟家里人说。他们一定会问假期拍的那些照片，我打算说手机坏了。",
+  "notes": [
+   "换机原因具体",
+   "三个不适应点",
+   "结尾不敢说，有生活幽默"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

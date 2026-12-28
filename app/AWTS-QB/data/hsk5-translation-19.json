@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-19.json",
+  "title": "HSK5 翻译 · Learning a Trade",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My cousin left school at seventeen and learned to be an electrician. For the first year he only carried tools and watched. In the second year he was allowed to drill holes, and he made mistakes: one wall had to be repaired twice. In the third year he could finish a flat alone. He is twenty-four now, earns more than many graduates of his age, and can explain why a wire is placed where it is. He says the difference between a good electrician and a bad one is not speed but whether the customer calls again in five years.",
+  "requirements": [
+   "写学手艺的过程",
+   "用「一开始……后来」"
+  ]
+ },
+ "reference": {
+  "model": "我表弟十七岁离开学校，学了电工。第一年他只管拿工具、看别人做。第二年他被允许打孔，出过不少错：有一面墙修了两次。第三年他能一个人做完一套房子。他现在二十四岁，收入比很多同龄的大学毕业生高，也能说清楚一根线为什么要放在那个位置。他说，好电工和差电工的区别不在快慢，而在五年以后客人还会不会找他。",
+  "notes": [
+   "三年的能力递进",
+   "修两次墙的失误",
+   "结尾那句判断，有分量"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

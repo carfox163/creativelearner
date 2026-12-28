@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-12.json",
+  "title": "HSK5 翻译 · 一碗面",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "我离家八年，最想的不是家里的菜，是巷口那家面馆的一碗面。做法很简单：清汤、几片牛肉、一把葱花，面是手拉的。老板记得每个人的口味，我不用说话，他就知道我不要香菜、多放辣。去年回去，那家店还在，老板老了，动作慢了，味道没变。我吃完坐着没走，他过来问：「还是老样子？」我说是。那一刻我觉得，八年好像没有过去。",
+  "requirements": [
+   "写味道与记忆",
+   "用「就是」"
+  ]
+ },
+ "reference": {
+  "model": "I have been away from home for eight years, and what I miss most is not my family's cooking but a bowl of noodles from the shop at the end of our lane. It is simple: clear soup, a few slices of beef, a handful of chopped spring onion, and hand-pulled noodles. The owner remembers everyone's taste; I do not have to speak, he knows I want no coriander and extra chilli. When I went back last year the shop was still there, the owner older and slower, the taste unchanged. I sat without leaving after finishing, and he came over: \"The same as always?\" I said yes. At that moment the eight years seemed not to have passed.",
+  "notes": [
+   "面的做法三项具体",
+   "不用说话就知道口味",
+   "结尾那句对话与感受"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

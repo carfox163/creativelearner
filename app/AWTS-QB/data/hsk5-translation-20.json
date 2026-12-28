@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-20.json",
+  "title": "HSK5 翻译 · A City Without Cars",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "There is a small town in Europe that removed all its cars from the centre ten years ago. Shops expected to lose business; in fact they gained, because people walked more slowly and stayed longer. Children began to play in the street again, and the noise level dropped so much that residents said they could hear birds in the morning. It is not a model for every city: this town is small and flat. But it shows something important: a street is not only a way to move, it is also a place to be.",
+  "requirements": [
+   "写设想与理由",
+   "用「如果……就……」"
+  ]
+ },
+ "reference": {
+  "model": "欧洲有一个小镇，十年前把中心区的汽车全部取消了。商店本来担心生意会差，结果反而好了，因为人们走得慢、待得久。孩子重新在街上玩，噪音小得让居民说早上能听见鸟叫。这不是每个城市都能照搬的样板：这个镇又小又平。但它说明了一件重要的事：街道不只是通行的地方，也是可以待着的地方。",
+  "notes": [
+   "十年前、中心区取消",
+   "商店预期与实际反转",
+   "结尾街道的双重定义"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

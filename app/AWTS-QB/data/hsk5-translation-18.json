@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-18.json",
+  "title": "HSK5 翻译 · The Commute",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My commute takes fifty minutes each way: ten minutes on foot, thirty-five on the metro, five more to the office. I have done it for four years, and I no longer notice it. What I notice are the small routines: the same woman selling newspapers outside the station, the same three students who always get on at the fourth stop, the shop that changes its window display every Monday. A commute is usually described as wasted time. Mine is where I see the city change, one window at a time.",
+  "requirements": [
+   "写通勤的细节",
+   "写人的适应"
+  ]
+ },
+ "reference": {
+  "model": "我上班单程要五十分钟：走路十分钟，地铁三十五分钟，再走五分钟到办公室。我这样走了四年，已经感觉不到它了。我感觉到的是那些小小的固定：车站外卖报纸的同一位女士，总在第四站上车的三个学生，每周一换橱窗的那家店。人们一般把通勤说成浪费掉的时间。我的通勤，是我看见这座城市变化的地方，一次一个橱窗。",
+  "notes": [
+   "三段路程的分钟数",
+   "三样固定的人与店",
+   "结尾反驳「浪费时间」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

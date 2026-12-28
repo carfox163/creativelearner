@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-30.json",
+  "title": "HSK5 翻译 · The Night Market",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "The night market in my city opens at six and closes after midnight. There are about eighty stalls: noodles, grilled fish, fruit, phone cases, socks, and one man who repairs watches under a lamp. It is noisy, the ground is wet, and there is nowhere to sit. People come not only to eat but to be among others at the end of a day. City planners often want to move such markets indoors and make them tidy. Something is usually lost in the process: the mess is part of why it feels alive.",
+  "requirements": [
+   "写市场的样子",
+   "写它存在的理由"
+  ]
+ },
+ "reference": {
+  "model": "我们城市的夜市六点开，过了半夜才收。大概有八十个摊位：面条、烤鱼、水果、手机壳、袜子，还有一个在灯下修表的男人。那里很吵，地上是湿的，也没有地方坐。人们来这儿不只是为了吃，也是为了在一天结束的时候待在别人中间。做城市规划的人常想把这样的市场搬到室内，弄得整齐。这个过程中往往会丢掉一点东西：那些乱，正是它显得有生气的原因之一。",
+  "notes": [
+   "六点到半夜、八十个摊位",
+   "列举里放一个修表的",
+   "结尾为「乱」辩护"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

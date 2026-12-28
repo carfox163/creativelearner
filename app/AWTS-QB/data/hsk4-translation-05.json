@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-05.json",
+  "title": "HSK4 翻译 · 一场大雨",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "昨天下午四点，天忽然黑下来，接着下起了大雨。雨下得特别急，路上的水一会儿就到了脚面。我正好在外面，只好躲进一家便利店。店里已经站了七八个人，大家都在看外面的雨。有一个女孩没有带伞，店主借给她一把。结果雨下了一个小时才停，我到家的时候天已经晴了，路上全是水，走起来很好玩。",
+  "requirements": [
+   "写时间与影响",
+   "用「结果」"
+  ]
+ },
+ "reference": {
+  "model": "At four yesterday afternoon the sky suddenly went dark and then it began to rain heavily. The rain was so sudden that the water on the road was soon up to our ankles. I happened to be outside, so I took shelter in a convenience store. Seven or eight people were already standing there, all watching the rain. One girl had no umbrella, so the shop owner lent her one. In the end the rain lasted an hour. By the time I got home it had cleared up, and the road was full of water, which was fun to walk through.",
+  "notes": [
+   "时间与雨势具体",
+   "便利店避雨的人群",
+   "结尾转晴，有画面"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

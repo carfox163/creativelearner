@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-14.json",
+  "title": "HSK5 翻译 · 医院排队",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "上个月我陪父亲去医院复查。早上七点到，挂号的地方已经排了三十多人。我们挂的是专家号，等到十点半才进去，看病用了八分钟。父亲有点不高兴，我倒觉得正常：一个医生一上午要看四十个病人，平均每人六七分钟。不过这次有一件事改进了：检查结果可以在手机上查，不用再跑一趟取单子。少跑一趟，对老人来说是很大的事。",
+  "requirements": [
+   "写流程与等待",
+   "写一点改进"
+  ]
+ },
+ "reference": {
+  "model": "Last month I took my father to the hospital for a follow-up. We arrived at seven in the morning and more than thirty people were already queuing at registration. We had an appointment with a specialist and got in at half past ten; the consultation took eight minutes. My father was a little unhappy; I thought it was normal, since one doctor sees forty patients in a morning, about six or seven minutes each. One thing had improved, though: test results can now be checked on a phone, so you no longer travel to collect them. One trip saved is a big thing for an old person.",
+  "notes": [
+   "七点到、十点半、八分钟",
+   "医生一上午四十人的算术",
+   "结尾「少跑一趟」的分量"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

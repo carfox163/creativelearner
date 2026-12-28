@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-21.json",
+  "title": "HSK5 翻译 · The Habit of Walking",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "I started walking forty minutes a day for my health, and stayed for another reason. Walking is the only time in my day when nothing is required of me. I do not answer messages, I do not produce anything, and no one can see what I am doing. Ideas arrive in that space, not because I am thinking hard, but because nothing else is competing. Now, when I am stuck on a problem, I stop working and go out. It almost always helps, though not always with the problem I started with.",
+  "requirements": [
+   "写走路的作用",
+   "举自己的经验"
+  ]
+ },
+ "reference": {
+  "model": "我开始每天走四十分钟是为了身体，后来留下来是为了另一个原因。走路是我一天里唯一不需要做任何事的时间。我不回消息，不产出东西，也没有人看得见我在做什么。想法就在那个空间里出现，不是因为我用力想，而是因为没有别的东西在争。现在遇到卡住的问题，我就停下工作出门。几乎每次都有用，只不过解决的常常不是原来那个问题。",
+  "notes": [
+   "从健康到另一个原因的转变",
+   "「没有任何要求」的界定",
+   "结尾那个转折有趣"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

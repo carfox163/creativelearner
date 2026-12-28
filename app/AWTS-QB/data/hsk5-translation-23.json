@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-23.json",
+  "title": "HSK5 翻译 · A Grandmother's Kitchen",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "My grandmother's kitchen is smaller than a car, and everything in it is within arm's reach. Two burners, one sink, a shelf of jars whose labels fell off years ago; she knows each one by the shape of the lid. She cooks without measuring, and the food always tastes the same. I once asked her to teach me her soup. She said, \"Watch.\" I watched for two hours and wrote nothing down. Now I try to make it in my own kitchen, and it is close, but not the same. The missing thing is probably the kitchen itself.",
+  "requirements": [
+   "写厨房的样子",
+   "写一道菜的传承"
+  ]
+ },
+ "reference": {
+  "model": "我奶奶的厨房比一辆汽车还小，里面所有的东西伸手就能拿到。两个灶眼、一个水池、一排罐子，标签多年前就掉了；她靠盖子的形状就能分清哪个是哪个。她做饭从不用量，味道却每次一样。有一次我请她教我她的汤，她说：「看。」我看了两个小时，一个字也没记。现在我在自己的厨房里试着做，味道接近，但不一样。缺的那样东西，大概就是这个厨房本身。",
+  "notes": [
+   "比汽车还小、伸手可及",
+   "靠盖子形状认罐子",
+   "结尾「缺的是厨房本身」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

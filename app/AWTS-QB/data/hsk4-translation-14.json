@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-14.json",
+  "title": "HSK4 翻译 · 手机没电了",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "上星期五我出门的时候忘了充电，手机到中午就没电了。那天我约了朋友三点在书店见面，可是没有手机我不知道时间，也没法告诉他我在哪儿。我只好走进一家咖啡店，问能不能借一个充电器。店员找了一个给我，我在那儿坐了半个小时，顺便把地址发给了朋友。从那以后，我包里总放一个充电宝。",
+  "requirements": [
+   "写困境与解决",
+   "用「只好」"
+  ]
+ },
+ "reference": {
+  "model": "Last Friday I forgot to charge my phone before going out, and by noon the battery was dead. I had arranged to meet a friend at a bookshop at three, but without my phone I did not know the time and could not tell him where I was. I had to go into a coffee shop and ask whether I could borrow a charger. The staff found one for me, I sat there for half an hour, and I sent my friend the address. Since then I always keep a power bank in my bag.",
+  "notes": [
+   "中午没电、三点约书店",
+   "借充电器的解决路径",
+   "结尾养成习惯"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-16.json",
+  "title": "HSK4 翻译 · A Small Coffee Shop",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "There is a small coffee shop at the end of my street. It opens at seven and closes at nine, and there are only four tables. The owner makes the coffee himself and remembers how everyone likes it. I go there twice a week, usually on my way to work. He never asks what I want; he just puts a cup on the counter. Last winter I was away for a month, and when I came back he said, \"You have not been here for a while.\"",
+  "requirements": [
+   "注意人物与位置",
+   "译出熟客的感觉"
+  ]
+ },
+ "reference": {
+  "model": "我住的那条街走到头，有一家小咖啡店。早上七点开门，晚上九点关门，店里只有四张桌子。老板自己做咖啡，还记得每个人喜欢的口味，连加多少牛奶都记得。我一周去两次，一般是上班的路上。他从来不问我要什么，只是把一杯放在柜台上。去年冬天我离开了一个月，回来的时候他说：「你好久没来了。」",
+  "notes": [
+   "七点开门、四张桌子",
+   "不问就端上来的熟客感",
+   "结尾那句话是重点"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

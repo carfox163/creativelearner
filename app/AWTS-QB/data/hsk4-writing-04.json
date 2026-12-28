@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "writing",
+  "file": "hsk4-writing-04.json",
+  "title": "HSK4 写作 · 我的学习计划",
+  "task_kind": "zh_essay",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "写作",
+   "中文写作",
+   "120-200字",
+   "HSK4 书写"
+  ],
+  "words_min": 120,
+  "words_max": 200,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "请按题目要求写一段中文，注意字数、分段与语句完整。",
+  "stem": "请写一段话，说说你接下来半年的学习计划，120-200 字。",
+  "requirements": [
+   "写目标",
+   "写具体安排"
+  ]
+ },
+ "reference": {
+  "model": "接下来半年，我想把汉语从 HSK4 学到 HSK5。目标有两个：一是认识 1200 个新词，二是能跟中国人谈十分钟不紧张。具体安排是这样的：每天早上七点到七点半背词，用卡片，一天二十个，周末把一周的再看一遍；每周二、四晚上和中国朋友吃饭，只许说汉语；每两周写一篇两百字的小文章，请老师改。年底我想考一次 HSK5，如果没通过，就再把听力和写作各练两个月。",
+  "notes": [
+   "两个目标分开说",
+   "时间与频率写清",
+   "结尾留了退路，可信"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构清楚",
+   "max": 4,
+   "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+  },
+  {
+   "dim": "language",
+   "name": "语言通顺",
+   "max": 4,
+   "desc": "句子通顺，用词准确，少病句，有细节描写"
+  },
+  {
+   "dim": "accuracy",
+   "name": "标点书写",
+   "max": 2,
+   "desc": "标点使用正确，格式规范，卷面整洁"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-21.json",
+  "title": "HSK4 翻译 · Moving House",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "I moved into my new flat in September. It is smaller than the old one, and the kitchen is really too small for two people. But it is much closer to the metro, only six minutes on foot, and there is a park behind the building. The first night I could not sleep because the street was too quiet; in the old place there was always traffic. Now I like the quiet. The only problem is the neighbour's piano, which starts at eight every morning.",
+  "requirements": [
+   "写新家与旧家对比",
+   "用「虽然……但是……」"
+  ]
+ },
+ "reference": {
+  "model": "我九月搬进了新房子。它比原来那套小，厨房对两个人来说真的太小了，两个人一起做饭，转身都要小心。但是它离地铁近多了，走路只要六分钟，楼后面还有一个公园。第一晚我睡不着，因为街上太安静了；以前那个地方总有车。现在我喜欢这种安静。唯一的问题是邻居的钢琴，每天早上八点开始弹。",
+  "notes": [
+   "比较两个具体点",
+   "第一晚睡不着的原因",
+   "结尾钢琴，留一个活的问题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

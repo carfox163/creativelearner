@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-15.json",
+  "title": "HSK4 翻译 · 公园里的早晨",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "我家旁边有一个公园，早上六点半就很热闹。有人在跑步，有人在打太极，还有人在树下唱歌。草地边上，几个老人把鸟笼挂在树枝上，坐在旁边聊天。我一般去走三圈，然后在一个卖豆浆的摊子买一杯热的。那个摊主认识我，看见我就先倒好。这个公园不大，但是一个早上能看见很多种生活。",
+  "requirements": [
+   "写看到的几种人",
+   "用「有的……有的……」"
+  ]
+ },
+ "reference": {
+  "model": "There is a park next to my home, and it is already busy at half past six in the morning. Some people are running, some are practising tai chi, and others are singing under the trees. Near the lawn, several elderly men hang their bird cages on the branches and sit talking beside them. I usually walk three laps and then buy a hot cup of soy milk from a stall. The owner knows me and pours it as soon as he sees me. The park is not big, but in one morning you can see many kinds of life.",
+  "notes": [
+   "六点半、三类活动",
+   "鸟笼挂树枝的细节",
+   "摊主先倒好的熟客感"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

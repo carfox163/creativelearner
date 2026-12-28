@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-28.json",
+  "title": "HSK5 翻译 · The Price of Convenience",
+  "task_kind": "ec_to_ce",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "英译中",
+   "70-100词",
+   "HSK5 翻译"
+  ],
+  "words_min": 70,
+  "words_max": 100,
+  "time_min": 20,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+  "stem": "Convenience always has a price, and the price is usually paid by someone else or later. Food delivered in twenty minutes means a rider who cannot stop for rain. Same-day delivery means a warehouse where people work at night. Cheap clothes mean someone sewing at a speed that hurts. I am not saying we should refuse all of it; I use these services every day. But I try to keep the chain visible in my mind. When you can see who is paying, you treat them a little better, and you buy a little less.",
+  "requirements": [
+   "写便利背后的代价",
+   "举一个例子"
+  ]
+ },
+ "reference": {
+  "model": "便利总是有代价的，而这个代价通常由别人付，或者由以后付。二十分钟送到的饭，意味着一个下雨也不能停的骑手。当天送达，意味着有人在仓库里上夜班。便宜的衣服，意味着有人以伤身体的速度缝。我不是说这些都要拒绝；我每天都用这些服务。但我尽量让这条链子在心里是看得见的。当你看得见是谁在付，你会对他好一点，也会少买一点。",
+  "notes": [
+   "三个「意味着」排比",
+   "承认自己也在用",
+   "结尾两个具体改变"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

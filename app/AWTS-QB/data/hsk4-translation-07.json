@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-07.json",
+  "title": "HSK4 翻译 · 快递到了",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "前天我在网上买了一个台灯，卖家说三天到。昨天下午快递员给我打电话，说东西到了，放在楼下的快递柜里。我下班以后去取，可是输入取件码以后柜门没有开。我打了客服电话，他们说系统出了问题，让我等十分钟。十分钟后门开了，灯是好的，就是我买的那一款，白色的。我把它放在桌上，屋子一下亮了很多。",
+  "requirements": [
+   "写收件过程",
+   "用「可是」表转折"
+  ]
+ },
+ "reference": {
+  "model": "The day before yesterday I bought a desk lamp online and the seller said it would arrive in three days. Yesterday afternoon the courier called me and said it had arrived and was in the parcel locker downstairs. After work I went to collect it, but when I entered the code the door did not open. I called customer service, who said there was a system problem and asked me to wait ten minutes. Ten minutes later the door opened. The lamp was fine, exactly the model I had ordered, in white. I put it on my desk and the room immediately became much brighter.",
+  "notes": [
+   "三天到、取件码、柜门不开",
+   "客服处理这一段",
+   "结尾的即时变化"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

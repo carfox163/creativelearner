@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-03.json",
+  "title": "HSK4 翻译 · 学骑自行车",
+  "task_kind": "ce_to_en",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "中译英",
+   "110-130字",
+   "HSK4 翻译"
+  ],
+  "words_min": 85,
+  "words_max": 110,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+  "stem": "我九岁的时候学骑自行车，是我爸爸教的。一开始他扶着后座，我骑得很稳，可是他一放手我就摔。摔了三次以后，我不想学了，坐在路边哭。爸爸没有催我，只说「明天再试」。第二天我又骑上去，骑了十几米才发现他根本没有扶着。那是我第一次知道，有些事情只要再多试一次就成了。",
+  "requirements": [
+   "写清过程与感受",
+   "用「一开始……后来……」"
+  ]
+ },
+ "reference": {
+  "model": "I learned to ride a bicycle when I was nine, and my father taught me. At first he held the back of the seat and I rode steadily, but as soon as he let go I fell. After falling three times I did not want to try any more and sat by the road crying. My father did not push me; he only said, \"Try again tomorrow.\" The next day I got on the bike and rode more than ten metres before I realised he was not holding it at all. That was the first time I learned that some things only need one more try.",
+  "notes": [
+   "时间与教的人清楚",
+   "摔三次、坐路边哭",
+   "结尾一句道理，不拖"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

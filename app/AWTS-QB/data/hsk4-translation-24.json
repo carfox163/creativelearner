@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-24.json",
+  "title": "HSK4 翻译 · The Old Bicycle",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "I bought my bicycle second-hand four years ago for two hundred yuan. It is heavy and the gears make a noise, but it has never let me down. Last month the back brake stopped working, and the repair shop said it would cost eighty to fix, which is almost half of what I paid. I thought about buying a new one, and then I thought about four years of mornings. I had it fixed. It still makes a noise, and I still ride it.",
+  "requirements": [
+   "写物的来历",
+   "写修与不修的选择"
+  ]
+ },
+ "reference": {
+  "model": "四年前我花两百块买了一辆二手自行车。它很重，变速器还有响声，但是它从来没有让我失望，四年里只补过两次胎。上个月后闸坏了，修车店说要八十块才能修好，差不多是我买它的一半价钱。我想过买一辆新的，然后又想到这四年里的每一个早上。我把它修好了。它还是会有响声，我还是骑着它。",
+  "notes": [
+   "两百块、四年",
+   "修理费占一半，形成权衡",
+   "结尾两句重复，有味道"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

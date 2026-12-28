@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-13.json",
+  "title": "HSK5 翻译 · 共享单车",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "共享单车刚出现的时候，大家都觉得方便：从地铁口到家还有一公里，走过去要十五分钟，骑车三分钟。这几年问题也出来了：车停得到处都是，走道被占，坏了没人修，有的车被推到河里。我们小区门口曾经堆了上百辆，物业一个月清了三次。我觉得这不是车的问题，是规矩的问题：谁能停、停哪儿、坏了谁负责，说清楚了，车就好用了。",
+  "requirements": [
+   "写便利与麻烦",
+   "用「一方面……一方面」"
+  ]
+ },
+ "reference": {
+  "model": "When shared bikes first appeared, everyone found them convenient: the last kilometre from the metro to home takes fifteen minutes on foot and three by bike. In recent years problems have appeared too: bikes are parked everywhere, walkways are blocked, broken ones are not repaired, and some have been pushed into rivers. At the gate of our block there were once more than a hundred piled up, and the management cleared them three times in a month. I think the problem is not the bikes but the rules: who may park, where, and who is responsible for repairs — once that is clear, the bikes work well.",
+  "notes": [
+   "一公里、十五分钟、三分钟",
+   "上百辆、一个月清三次",
+   "结尾落到规矩"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

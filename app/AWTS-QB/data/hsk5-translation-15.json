@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk5",
+  "type": "translation",
+  "file": "hsk5-translation-15.json",
+  "title": "HSK5 翻译 · 外卖员",
+  "task_kind": "ce_to_en",
+  "total": 30,
+  "source": "自编原创",
+  "tags": [
+   "HSK5",
+   "翻译",
+   "中译英",
+   "110-150字",
+   "HSK5 翻译"
+  ],
+  "words_min": 90,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+  "stem": "我住的小区门口每天下午都能看见外卖员，最多的时候有十几个，坐在电动车上等单。他们大多三十岁上下，手机架在车把上，一看有单就走。有一次下大雨，我点了一份饭，送到的是一位四十多岁的师傅，雨衣全湿了，饭盒却是干的。他说这一单七块钱，超时要扣一半。我说了两次谢谢。这个城市很多方便，是靠这些人跑出来的。",
+  "requirements": [
+   "写工作状态",
+   "写一点理解"
+  ]
+ },
+ "reference": {
+  "model": "At the gate of my block every afternoon you can see delivery riders, a dozen or more at the busiest times, sitting on their scooters waiting for orders. Most are around thirty, with their phones mounted on the handlebars, and they leave the moment an order appears. Once, in heavy rain, I ordered a meal and it was brought by a man in his forties; his raincoat was soaked but the box was dry. He said the order paid seven yuan and half was deducted if he was late. I thanked him twice. Much of the convenience of this city is run out by people like him.",
+  "notes": [
+   "十几个、三十岁上下",
+   "雨衣湿饭盒干",
+   "七块钱与扣一半，结算清楚"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk5",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

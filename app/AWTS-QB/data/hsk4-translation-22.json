@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk4",
+  "type": "translation",
+  "file": "hsk4-translation-22.json",
+  "title": "HSK4 翻译 · The Neighbour's Dog",
+  "task_kind": "ec_to_ce",
+  "total": 20,
+  "source": "自编原创",
+  "tags": [
+   "HSK4",
+   "翻译",
+   "英译中",
+   "75-90词",
+   "HSK4 翻译"
+  ],
+  "words_min": 75,
+  "words_max": 90,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+  "stem": "My neighbour has a small brown dog. Every morning at seven it waits by the door and barks twice, and that is how I know it is time to get up. In the beginning it annoyed me. Then one day the neighbour was ill and asked me to walk the dog. I did not know how to hold the lead, and the dog kept stopping to smell everything. We were out for an hour. Now, when I hear those two barks, I am somehow relieved.",
+  "requirements": [
+   "写一个反复出现的事",
+   "用「每次」"
+  ]
+ },
+ "reference": {
+  "model": "我家邻居有一只棕色的小狗。每天早上七点，它在门口等着，叫两声，我就知道该起床了。一开始它让我很烦，因为它叫得比闹钟还准。后来有一天，邻居生病了，请我帮他遛狗。我不会拿绳子，那只狗老是停下来闻东西，一段路走得很慢。那段路我们走了整整一个小时。现在，我听到那两声叫，反而觉得安心。",
+  "notes": [
+   "七点两声叫是报时",
+   "遛狗不会拿绳子的细节",
+   "结尾情绪由烦转安心"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk4",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
