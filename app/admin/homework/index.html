@@ -689,6 +689,51 @@ D"></textarea>
     });
   }
 
+  /* ---------- 按题型得分率：全班每道客观题的实得 ÷ 该题满分，按题型汇总 ---------- */
+  var TYPE_NAME={single:"单选",multiple:"多选",judge:"判断",fill:"填空",blank:"选词/填空",short:"简答",translation:"翻译",writing:"写作",note:"便条"};
+  function typeStatHtml(hw, subs){
+    var qs=(hw&&hw.paper_json&&Array.isArray(hw.paper_json.questions))?(hw.paper_json.questions):[];
+    if(!qs.length) return "";
+    var meta={};
+    qs.forEach(function(q){ meta[String(q.no)]={type:String(q.type||"single"),full:Number(q.score||0)}; });
+    var agg={};
+    (subs||[]).forEach(function(s){
+      var det=(s.answers&&s.answers.detail)||[];
+      det.forEach(function(d){
+        if(d==null||d.ok===null||d.ok===undefined) return;      // 主观题（未判/无标准答案）不计入
+        var m=meta[String(d.no)]; if(!m||!m.full) return;
+        var k=TYPE_NAME[m.type]||m.type;
+        if(!agg[k]) agg[k]={full:0,got:0,n:0,no:0};
+        agg[k].full+=m.full; agg[k].got+=Number(d.got||0); agg[k].n++;
+        if(d.ok) agg[k].no++;                                    // 答对题次
+      });
+    });
+    var keys=Object.keys(agg);
+    if(!keys.length) return '<p class="tip" style="margin:6px 0 0">暂无客观题可统计（或还没有人提交自动判分的题）。</p>';
+    var list=keys.map(function(k){
+      var g=agg[k];
+      var rate=g.full?Math.round(g.got/g.full*1000)/10:0;
+      return {k:k,rate:rate,full:g.full,got:Math.round(g.got*10)/10,n:g.n,no:g.no,acc:g.n?Math.round(g.no/g.n*100):0};
+    }).sort(function(a,b){ return b.rate-a.rate; });
+    var best=list[0].k, worstRate=list[list.length-1].rate;
+    var rows=list.map(function(x){
+      var tag="";
+      if(list.length>1){
+        if(x.rate===list[0].rate) tag=' <span class="badge ok">得分率最高</span>';
+        else if(x.rate<=60) tag=' <span class="badge ban">薄弱</span>';
+      }else if(x.rate<=60){ tag=' <span class="badge ban">薄弱</span>'; }
+      var pct=Math.max(2,Math.min(100,x.rate));
+      var col=x.rate>=80?"#2e9e6b":(x.rate>=60?"#e8a33d":"#c0392b");
+      return '<div style="display:flex;align-items:center;gap:10px;font-size:13px;padding:3px 0">'+
+        '<span style="width:86px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(x.k)+tag+'</span>'+
+        '<span style="flex:1;height:9px;background:#eef3f5;border-radius:999px;overflow:hidden"><span style="display:block;height:100%;width:'+pct+'%;background:'+col+';border-radius:999px"></span></span>'+
+        '<span style="width:120px;text-align:right;color:#5b707c;font-variant-numeric:tabular-nums">'+x.rate+'% · 对 '+x.no+'/'+x.n+' 题次</span></div>';
+    }).join("");
+    return '<div style="margin:6px 0 4px"><div style="font-size:13px;font-weight:800;color:#155866;margin-bottom:4px">按题型得分率'+
+      (list.length>1?' <span class="tip" style="font-weight:400;font-size:12px">最强「'+esc(best)+'」'+(worstRate<60?'，有题型低于 60% 需要补练':'')+'</span>':'')+'</div>'+
+      rows+'<p class="tip" style="font-size:12px;margin:2px 0 0">「题次」= 全班该题型被作答的总次数；主观题按人工/AI 给分，不在此表。</p></div>';
+  }
+
   async function openResults(x){
     await freshToken();
     var res=await api("results","id="+encodeURIComponent(x.id));
@@ -706,7 +751,7 @@ D"></textarea>
       '<span class="badge ok">已判 '+_graded+' 份</span>'+
       (_pend.length?'<button class="btn btn-primary btn-sm" type="button" data-grfirst="1">从最早一份待批开始批</button>':'<span class="tip">本份作业已全部批完</span>')+
       (buildSubjective(hwInfo).length?'<button class="btn btn-ghost btn-sm" type="button" data-bulkq="1">⚡ 按题批量给分</button>':'')+
-      '</div>';
+      '</div>'+typeStatHtml(hwInfo,_subs0);
     html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>学号</th><th>姓名</th><th>得分(百分制)</th><th>卷面分</th><th>自动分</th><th>人工分</th><th>迟交</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody>';
     var subs=d.submissions||[];
     var subMap={};
