@@ -823,6 +823,13 @@ D"></textarea>
     // 未交名单（用于一键催交）
     var _doneIds={}; _subs0.forEach(function(z){ _doneIds[z.student_id]=1; });
     var _miss=(d.students||[]).filter(function(p){ return !_doneIds[p.id]; });
+    // 催交记录（本机）：谁已经被催过、什么时间，避免同一天反复催
+    var _nudged={};
+    try{ _nudged=JSON.parse(localStorage.getItem("cl_nudge_v1")||"{}")||{}; }catch(e){}
+    function nudgedAt(sid){ return _nudged[(x.id||"")+"|"+sid]||""; }
+    function nudgedTxt(sid){ var t=nudgedAt(sid); if(!t) return "";
+      var d=new Date(t); if(isNaN(d.getTime())) return "";
+      return (d.getMonth()+1)+"月"+d.getDate()+"日已催"; }
     html+='<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0">'+
       '<span class="badge warn">待批 '+_pend.length+' 份'+(_pend.length?(' · 预计约 '+estMin(_pend.length, subjSecOf(hwInfo).sec)+' 分钟'):'')+'</span>'+
       '<span class="badge ok">已判 '+_graded+' 份</span>'+
@@ -849,7 +856,9 @@ D"></textarea>
     });
     (d.students||[]).forEach(function(p){
       if(done[p.id])return;
-      html+='<tr><td>'+esc(p.student_code||"")+'</td><td class="clu-main">'+esc(p.real_name||p.nickname||p.student_no)+' <span class="badge ban">未交</span></td><td>—</td><td></td><td></td><td></td>'+
+      var _nt=nudgedTxt(p.id);
+      html+='<tr><td>'+esc(p.student_code||"")+'</td><td class="clu-main">'+esc(p.real_name||p.nickname||p.student_no)+' <span class="badge ban">未交</span>'+
+        (_nt?' <span class="badge warn" style="font-weight:400">'+esc(_nt)+'</span>':'')+'</td><td>—</td><td></td><td></td><td></td>'+
         '<td><span class="badge ban">未交</span></td><td>—</td><td></td></tr>';
     });
     html+='</tbody></table></div><button class="btn btn-ghost close" style="margin-top:14px" type="button">关闭</button></div>';
@@ -884,9 +893,10 @@ D"></textarea>
             var rr=await fetch("/api/messages?action=send",{method:"POST",
               headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
               body:JSON.stringify({to_id:_miss[mi].id, content:content})});
-            if(rr.ok) okN++; else badN++;
+            if(rr.ok){ okN++; _nudged[(x.id||"")+"|"+_miss[mi].id]=new Date().toISOString(); } else badN++;
           }catch(err){ badN++; }
         }
+        try{ localStorage.setItem("cl_nudge_v1",JSON.stringify(_nudged)); }catch(e){}
         nd.disabled=false;
         nd.textContent="📨 重发（已提醒 "+okN+" 人）";
         try{ if(window.CLUI&&CLUI.toast) CLUI.toast("已提醒 "+okN+" 名学生"+(badN?("，" + badN + " 人发送失败"):""), badN?"bad":"good"); }catch(e){}
