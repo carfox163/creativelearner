@@ -296,9 +296,15 @@ export default async (req) => {
 
   // A-18：上游限流自动降级链——主模型被限流/不可用时，按序试备选模型，避免整站 AI 一起不可用。
   const modelChain = [model];
+  // 备选顺序：环境变量指定 → 厂商默认 → 内置免费备胎（长输入/限流时自动切换，避免整站 AI 不可用）
   [process.env.AI_MODEL_FALLBACK, provider.defaultModel].forEach(function (m) {
     if (m && modelChain.indexOf(m) < 0) modelChain.push(m);
   });
+  if (providerName === "siliconflow") {
+    ["Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen3-8B"].forEach(function (m) {
+      if (modelChain.indexOf(m) < 0) modelChain.push(m);
+    });
+  }
 
   // —— 命中缓存则直接回放，零上游调用、零算力消耗 ——
   const useCache = payload.cache !== false;
@@ -355,8 +361,9 @@ export default async (req) => {
     lastStatus = r.status;
     lastErrMsg = (body && (body.error?.message || body.message)) || "";
     lastBusy = r.status === 429 || /RPM|rate.?limit|too many|concurren/i.test(lastErrMsg);
-    // 限流/服务端错误时换下一个候选模型；参数类错误（400/401）不再换，直接返回
-    if (!(lastBusy || r.status >= 500)) {
+    // 可换候选的情形：限流、服务端错误、以及"该模型不支持长输入/不支持 json_object/模型名无效"这类 400
+    const modelUnfit = r.status === 400 && /json|response_format|model|token|length|context/i.test(lastErrMsg);
+    if (!(lastBusy || r.status >= 500 || modelUnfit)) {
       const hint401 = (r.status === 402 || r.status === 403)
         ? "上游额度不足或密钥失效，可稍后再试或手动批阅"
         : "上游模型返回错误";
