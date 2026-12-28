@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-02.json",
+  "title": "考研写作 · 申请信：交换项目",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words applying for a one-semester exchange programme at a partner university. Introduce your background and explain what you expect to gain.",
+  "requirements": [
+   "自我介绍与学业背景",
+   "说明动机与期望",
+   "约 100 词"
+  ]
+ },
+ "reference": {
+  "model": "Dear Professor Wang,\nI am writing to apply for the one-semester exchange programme at the University of Leeds.\nI am a second-year student majoring in English, ranked in the top ten percent of my class, and I have passed TEM-4 with a good score. For the past year I have also been a volunteer guide at the city museum, which improved my spoken English.\nWhat I hope to gain is not only language practice but a different way of studying literature: British seminars seem to depend far more on student argument than our lectures do.\nI would be grateful for your consideration.\nYours sincerely,\nLi Ming",
+  "notes": [
+   "背景用可核验的指标（专业排名、TEM-4、博物馆志愿讲解）",
+   "期望写具体差异（研讨课重论证），避免「开阔眼界」",
+   "书信语气克制"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

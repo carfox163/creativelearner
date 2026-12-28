@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-13.json",
+  "title": "考研写作 · 询问信：数据使用许可",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words asking a research centre for permission to use their dataset in your thesis.",
+  "requirements": [
+   "说明用途与范围",
+   "承诺使用规范",
+   "约 100 词"
+  ]
+ },
+ "reference": {
+  "model": "Dear Sir or Madam,\nI am a master's student in applied linguistics, and I am writing to ask permission to use the Provincial Dialect Survey dataset in my thesis on dialect loss among young speakers.\nI would use only the 2015 and 2020 waves, and only the phonological variables; the personal identifiers are not needed for my analysis. I will cite the dataset in the standard form and will not redistribute the raw files. If required, I can send you the relevant chapter before submission.\nCould you also tell me whether an academic-use agreement needs to be signed?\nYours faithfully,\nLi Ming",
+  "notes": [
+   "说明「只用哪两波数据、不用身份信息」，边界清楚",
+   "承诺引用与不再分发，符合数据伦理",
+   "主动提供章节送审"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

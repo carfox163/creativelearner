@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-03.json",
+  "title": "考研写作 · 投诉信：宿舍维修",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words to the campus maintenance office complaining about an unrepaired problem in your dormitory, and ask for action.",
+  "requirements": [
+   "说明问题与时间",
+   "说明已反映过但未解决",
+   "提出明确要求"
+  ]
+ },
+ "reference": {
+  "model": "Dear Sir or Madam,\nI am writing about a leaking pipe in Room 402, Building 7, which I first reported on 3 March.\nWater has been dripping from the ceiling above my desk since then. I have put a basin under it, but the paint has begun to come off the wall, and my roommate's textbooks were damaged last week. I reported it twice by phone and once through the online form; each time I was told that a worker would come within three days.\nI would ask you to send someone this week, or to tell me a definite date. A written reply would be appreciated.\nYours faithfully,\nLi Ming",
+  "notes": [
+   "投诉信要写清「何时反映、反映几次」，避免空泛指责",
+   "材料受损是实际损失，增强正当性",
+   "要求具体（本周派人或给确定日期）"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

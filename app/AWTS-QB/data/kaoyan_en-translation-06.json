@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-06.json",
+  "title": "考研翻译 · 塑料回收的现实",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Recycling is the most popular environmental activity in the world, and one of the least effective. Of all the plastic ever produced, roughly nine percent has been recycled; twelve percent has been incinerated; the rest sits in landfills, in rivers and in the sea. The reason is not that people fail to sort their rubbish. It is that plastic is cheap to make and expensive to sort, and a material that costs less than the labour needed to recover it will not be recovered at scale.\nThis matters because the idea of recycling shifts responsibility from producers to consumers. A household that carefully separates bottles feels it has done its part, and the question of why the bottle exists at all is never asked. Yet the design decision that made the bottle disposable was made in an office, not in a kitchen.\nThe useful conclusion is not to stop recycling, which is still better than landfill, but to stop treating it as a solution. Rules that require producers to pay for collection change behaviour at the point where the decision is actually made.",
+  "requirements": [
+   "注意环保类数据表述",
+   "保留作者对「回收神话」的批评",
+   "逻辑层次清楚"
+  ]
+ },
+ "reference": {
+  "model": "回收是世界上最受欢迎的环境行动，也是效果最差的行动之一。在人类生产过的全部塑料中，大约百分之九被回收，百分之十二被焚烧，其余留在填埋场、河流和海洋里。原因不是人们没有分类垃圾，而是塑料造起来便宜、分起来昂贵；一种比回收它所需的人工更廉价的材料，不会得到规模化回收。\n这一点之所以要紧，是因为「回收」这一观念把责任从生产者转移给了消费者。一个仔细分装瓶子的家庭觉得自己尽到了本分，而「瓶子为什么存在」这个问题从不被提出。然而，让瓶子成为一次性用品的那个设计决定，是在办公室里做出的，不是在厨房里。\n有用的结论不是停止回收——它仍好过填埋——而是不再把它当作解决方案。要求生产者承担回收成本的法规，能在决定真正做出的环节改变行为。",
+  "notes": [
+   "「roughly nine percent」等三组数字准确",
+   "「at the point where the decision is actually made」译为「在决定真正做出的环节」，判断清楚",
+   "「not to stop...but to stop treating...」的双重否定译成转折"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

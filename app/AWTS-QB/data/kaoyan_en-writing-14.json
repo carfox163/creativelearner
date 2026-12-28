@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-14.json",
+  "title": "考研写作 · 招募启事：校园调研助手",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a recruitment notice of about 100 words for two research assistants to help with a campus survey.",
+  "requirements": [
+   "说明工作内容与要求",
+   "写明时间与报酬",
+   "联系方式清楚"
+  ]
+ },
+ "reference": {
+  "model": "Recruitment: Two Research Assistants\nProfessor Lin's project on student sleep patterns needs two assistants for a four-week campus survey starting 6 May.\nDuties: distributing and collecting 300 questionnaires in three dormitory buildings, entering data into the project spreadsheet, and attending a one-hour briefing each Monday.\nRequirements: careful with figures, able to work two evenings a week, and comfortable approaching strangers politely.\nPayment: 400 yuan for the four weeks, plus a letter of participation.\nApply to lin.project@univ.edu.cn with your name, class and two available evenings by 30 April.\nSchool of Foreign Languages",
+  "notes": [
+   "职责、要求、报酬、联系方式四要素齐全",
+   "写清「每周两个晚上」这类实际约束",
+   "报酬与证明都写明，避免含糊"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

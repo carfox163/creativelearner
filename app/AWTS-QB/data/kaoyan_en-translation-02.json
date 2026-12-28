@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-02.json",
+  "title": "考研翻译 · 人工智能与工作",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Predictions about machines replacing workers have a long history, and so does the failure of those predictions to arrive on schedule. What is different now is not that machines can do more, but that they can do work that used to require judgement. A system that drafts a contract, summarises a medical record or writes a routine news report is not merely faster; it is doing a task that employers once paid people to think about.\nThe likely effect is not mass unemployment but a redistribution of tasks. Some parts of a job disappear, others become more valuable. A junior lawyer who no longer drafts routine documents may spend more time with clients, which is better for everyone except the junior lawyer, who now needs a skill she was not hired for.\nThe uncomfortable conclusion is that the people most exposed are often those in the middle of the skill distribution: competent, experienced, and expensive enough to be replaced. Policy that focuses only on the lowest-paid workers will miss them.",
+  "requirements": [
+   "注意技术类术语",
+   "保留作者的保留态度",
+   "长句可断，但逻辑关系不能丢"
+  ]
+ },
+ "reference": {
+  "model": "关于机器取代工人的预言由来已久，这些预言未能如期兑现也同样由来已久。今日的不同之处不在于机器能做得更多，而在于它们能从事过去需要判断力的工作。一套能起草合同、概述病历或写出常规新闻稿的系统不只是更快，它在做雇主过去花钱请人去思考的事。\n其后果很可能不是大规模失业，而是任务的重新分配。一项工作里的某些部分消失了，另一些变得更值钱。不再起草常规文件的初级律师也许会把更多时间花在客户身上，这对所有人都有利——除了这位初级律师本人，因为她现在需要一项当初并不因之受聘的技能。\n令人不安的结论是：最容易受冲击的往往是技能分布中段的人——胜任、有经验，且薪水高到值得被替换。只关注最低收入劳动者的政策会漏掉他们。",
+  "notes": [
+   "「arrive on schedule」译为「如期兑现」，比「按时到达」准确",
+   "「not merely faster; it is doing...」用破折号处理后半句解释",
+   "「middle of the skill distribution」译为「技能分布中段」，术语准确"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

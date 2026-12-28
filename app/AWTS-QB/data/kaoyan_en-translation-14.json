@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-14.json",
+  "title": "考研翻译 · 城市的声音",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Noise is the pollution that nobody photographs. Unlike dirty air, it leaves no visible trace, and unlike contaminated water, it does not announce itself as dangerous. Yet long-term exposure to traffic noise above 55 decibels at night is associated with raised blood pressure, disturbed sleep and, in some studies, a higher risk of heart disease.\nCities have begun to respond, but mostly at the level of the individual building: double glazing, sealed windows, air conditioning instead of ventilation. This is a technological fix for a planning problem. It protects the people who can afford it, keeps them indoors, and leaves the street as loud as before.\nThe more effective measures are duller: quieter road surfaces, lower speed limits at night, freight routed away from housing, and the preservation of quiet courtyards inside blocks. None of these produces a photograph. All of them restore something a city rarely notices until it is gone, which is the possibility of hearing a bird.",
+  "requirements": [
+   "注意声学与环境术语",
+   "数据准确",
+   "保留对「安静」价值的论述"
+  ]
+ },
+ "reference": {
+  "model": "噪音是没人拍照的那种污染。它不像脏空气那样留下可见痕迹，也不像被污染的水那样自我宣告危险。然而，长期暴露于夜间高于五十五分贝的交通噪音，与血压升高、睡眠受扰相关；一些研究还显示与更高的心脏病风险相关。\n城市已开始回应，但大多停留在单栋建筑的层面：双层玻璃、密封窗、以空调代替通风。这是对一个规划问题的技术修补。它保护了付得起代价的人，把他们留在室内，让街道和从前一样吵。\n更有效的措施更乏味：更安静的路面、夜间更低的限速、把货运绕开住宅、保留街区内的安静院落。这些都不上相。但它们恢复了城市在失去之前很少注意到的东西——听见鸟叫的可能。",
+  "notes": [
+   "「the pollution that nobody photographs」译为「没人拍照的那种污染」，保留原文的讽刺",
+   "技术修补与规划措施的对比清楚",
+   "末句破折号与「听见鸟叫的可能」，保留收束感"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-10.json",
+  "title": "考研翻译 · 纸书与屏幕",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Comparisons between paper and screen reading often produce a simple verdict: paper is better for deep reading, screens for quick lookups. The research is more specific, and more useful. In studies where readers are given the same text in both formats, comprehension of plot and argument is roughly equal; what differs is memory for where something appeared, and the sense of how much has been read.\nBoth differences come from the physical object. A paper book gives continuous feedback: the weight shifts from one hand to the other, the left side thickens, the right side thins. A screen shows a percentage, which is information but not sensation. Readers who lose the sense of position also lose one of the cues they use to build a mental map of the text.\nThis does not make screens worse. It suggests that a student who needs to remember the structure of an argument should read it on paper once, and may use a screen freely for everything else.",
+  "requirements": [
+   "注意阅读研究表述",
+   "保留对比结构",
+   "避免绝对化"
+  ]
+ },
+ "reference": {
+  "model": "纸质与屏幕阅读的比较常得出一个简单结论：纸利于深读，屏利于速查。研究更具体，也更有用。在让读者以两种介质读同一文本的研究中，对情节与论证的理解大致相当；不同的是对「某内容出现在哪里」的记忆，以及对「读了多少」的感觉。\n这两种差异都来自实物。纸质书给出连续的反馈：重量从一只手转到另一只手，左边变厚，右边变薄。屏幕显示一个百分比，那是信息，不是感觉。失去位置感的读者，也失去了用来在脑中绘制文本地图的一条线索。\n这并不说明屏幕更差。它提示：一个需要记住某段论证结构的学生，应当在纸上读一遍，其余一切都可以随意用屏幕。",
+  "notes": [
+   "「roughly equal」译为「大致相当」，不夸大差异",
+   "「information but not sensation」译为「信息，不是感觉」，短句有力",
+   "结论给出可执行建议，不作绝对判断"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

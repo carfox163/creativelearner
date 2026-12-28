@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-13.json",
+  "title": "考研翻译 · 无障碍设计",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Design that works for disabled people tends to work for everyone else too. The dropped kerb was fought for by wheelchair users; it now serves parents with prams, travellers with suitcases and delivery workers with trolleys. Subtitles were made for deaf audiences; they are now watched by people in noisy rooms and by learners of a second language. This pattern is so reliable that designers have a name for it: the curb-cut effect.\nThe lesson is not that disability is a convenient route to general improvement. It is that the needs of the minority are often the sharpest test of a design, because a person who cannot use the stairs will notice every flaw in the ramp that a walker never sees.\nInstitutions that treat accessibility as a compliance item tend to build the ramp at the back door. Those that treat it as a design problem tend to build the entrance without steps at all — and everyone walks in.",
+  "requirements": [
+   "注意设计类术语",
+   "保留「为少数人设计、惠及多数人」的论点",
+   "语句清晰"
+  ]
+ },
+ "reference": {
+  "model": "为残障人士奏效的设计，往往对其他人也奏效。路缘坡道是轮椅使用者争取来的，如今服务于推婴儿车的父母、拖行李箱的旅客和拉小车的送货员。字幕原是为失聪观众制作的，如今被处在嘈杂房间里的人和学第二语言的人观看。这个规律如此可靠，设计师给它起了名字：路缘坡效应。\n这里的教训不是「残障是通往普遍改良的便捷途径」，而是少数人的需求常常是对一项设计最尖锐的检验：一个上不了台阶的人，会注意到坐轮椅的人根本看不见的每一处缺陷。\n把无障碍当作合规条目的机构，往往把坡道修在后门。把无障碍当作设计问题的机构，往往干脆把入口做成没有台阶的——而所有人都能走进去。",
+  "notes": [
+   "「curb-cut effect」译为「路缘坡效应」并保留原词",
+   "「the sharpest test of a design」译为「对一项设计最尖锐的检验」",
+   "末句用破折号收束，保留转折"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

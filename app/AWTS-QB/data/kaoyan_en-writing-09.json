@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-09.json",
+  "title": "考研写作 · 道歉信：延误小组任务",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words to your group members apologising for delaying a joint assignment, and propose how to make up for it.",
+  "requirements": [
+   "说明延误原因",
+   "承担责任",
+   "提出补救方案"
+  ]
+ },
+ "reference": {
+  "model": "Dear team,\nI am sorry that my part of the survey report was three days late.\nI underestimated the time needed for the interviews and then fell ill over the weekend, which I should have told you at once instead of hoping to catch up.\nAs a make-up, I will finish the data section tonight and redraft the conclusion so that the rest of you can review it on Monday. I will also take over the formatting and the reference list, which were not assigned to anyone.\nI know the delay cost us the chance to revise twice. It will not happen again.\nLi Ming",
+  "notes": [
+   "原因说明诚实（低估工时、生病、没有及时告知）",
+   "补救分工具体，含额外承担",
+   "承认实际损失，不轻描淡写"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

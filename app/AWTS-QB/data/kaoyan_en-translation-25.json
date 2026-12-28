@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-25.json",
+  "title": "考研翻译 · 慢时尚的可能",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "The fashion industry produces more than a hundred billion garments a year and, by most estimates, less than one percent of them are recycled into new clothing. The average item is worn seven times before it is discarded. These numbers have made 'slow fashion' a slogan, and slogans are easy to sell and hard to practise.\nWhat would slowness require? Better cloth, which costs more; simpler designs, which sell less; and repair, which needs skills that many shoppers no longer have. A shirt made to last a decade can be cheaper per wearing than three cheap shirts, but it requires the buyer to have both the money now and the certainty about her own taste later.\nThe most promising changes are therefore not moral appeals but structural ones: rules that make producers responsible for textile waste, labels that state how many times a garment was tested for durability, and repair services attached to the shops that sell the clothes.",
+  "requirements": [
+   "注意纺织与消费术语",
+   "保留数据",
+   "论述平衡"
+  ]
+ },
+ "reference": {
+  "model": "时装业每年生产超过一千亿件衣物，而按多数估算，其中被回收制成新衣的不到百分之一。平均一件衣服被穿七次便被丢弃。这些数字使「慢时尚」成为口号，而口号好卖、难做。\n「慢」需要什么？更好的布料，成本更高；更简单的设计，卖得更少；以及修补，而这需要许多消费者已不具备的技能。一件打算穿十年的衬衫，按每次穿着的成本算可能比三件便宜衬衫更低，但它要求买主现在有钱，并且对日后自己的品味有把握。\n因此最有希望的变化不是道德呼吁，而是结构性的：让生产者对纺织废弃物负责的法规，标明一件衣服经过多少次耐用测试的标签，以及附设在售衣门店的修补服务。",
+  "notes": [
+   "「cheaper per wearing」译为「按每次穿着的成本算」，准确",
+   "三个设问式条件译出，保留论述节奏",
+   "结尾列举结构性变化三条"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

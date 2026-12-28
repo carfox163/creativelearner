@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-22.json",
+  "title": "考研写作 · 图表作文：短视频使用时长",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write an essay of about 180 words based on this description: a survey of 2,000 university students found average daily short-video time rose from 48 minutes in 2020 to 106 minutes in 2025, while average daily reading of books fell from 34 to 19 minutes.",
+  "requirements": [
+   "描述两个反向变化",
+   "分析机制",
+   "给出可执行建议"
+  ]
+ },
+ "reference": {
+  "model": "In a survey of two thousand university students, daily short-video viewing rose from 48 minutes in 2020 to 106 in 2025, while daily book reading fell from 34 to 19 minutes.\nThe two trends are connected by a mechanism, not by laziness. Short videos are designed to remove every decision point: no choosing, no waiting, no ending. Books require the reader to supply momentum, and momentum is exactly what a tired student lacks at eleven at night.\nThe realistic response is not a ban but a time architecture. Twenty minutes of reading before the phone is picked up, at a fixed hour, with the phone in another room. What matters is the order: reading first, video after, so that the low-effort activity pays for the high-effort one instead of replacing it.\nA society that only consumes what is designed to be irresistible will find fewer and fewer things it can choose to do.",
+  "notes": [
+   "指出「机制而非懒惰」，避免道德指责",
+   "区分「无需决策」与「需要自己供给动力」",
+   "建议落在「顺序」而非「戒断」，实用"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

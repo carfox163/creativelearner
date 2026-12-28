@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-03.json",
+  "title": "考研翻译 · 可步行的城市",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "A city that is pleasant to walk in is not simply a city with wide pavements. What matters is whether the walk leads somewhere worth reaching, and whether the route offers what a person needs on the way: a bench, a tree, a shop, a toilet. Planners call this mixture of uses 'fine grain', and it is easier to destroy than to build. One large supermarket can replace forty small shops, and the street becomes faster to shop in and emptier to walk along.\nMeasurements bear this out. Studies of walking in European cities find that the strongest predictor of whether people walk is not weather or income but the number of destinations within a ten-minute walk. Residents of districts with thirty destinations walk several times more than residents of districts with five, even when both have similar pavements and similar incomes.\nThe policy implication is uncomfortable for cities that prefer large projects. A new bridge is visible and can be opened with a ribbon; a hundred small shops are invisible and take a decade to appear.",
+  "requirements": [
+   "注意城市与交通术语",
+   "数据与对比关系精确",
+   "保持说明性语气"
+  ]
+ },
+ "reference": {
+  "model": "一座适宜步行的城市并不只是人行道很宽的城市。关键在于这条路是否通向值得抵达之处，以及沿途是否提供一个人所需之物：长椅、树、店铺、厕所。规划者把这种功能混合称为「细颗粒度」，它毁起来容易、建起来难。一家大型超市可以替代四十家小店，于是这条街购物更快，走起来却更空。\n测量结果支持这一点。对欧洲城市步行的研究发现，人们是否愿意步行的最强预测因素不是天气或收入，而是十分钟步行范围内目的地的数量。拥有三十个目的地的街区居民，其步行次数是有五个目的地的街区居民的数倍，即便两者的人行道与收入水平相近。\n对偏好大项目的城市来说，这一政策含义并不舒服。一座新桥看得见，可以剪彩通车；一百家小店看不见，要十年才长出来。",
+  "notes": [
+   "「fine grain」译为「细颗粒度」并保留原词提示",
+   "「emptier to walk along」译为「走起来却更空」，保留原文对照",
+   "结尾两句对比结构保留，突出政策含义"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

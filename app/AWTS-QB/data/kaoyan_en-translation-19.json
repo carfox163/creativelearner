@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-19.json",
+  "title": "考研翻译 · 公交票价与公平",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Fares are the most visible part of public transport policy and the least important part of its cost. In most cities, ticket revenue covers between a third and a half of operating expenses; the rest comes from taxation. Debates about a one-yuan increase therefore tend to be about politics rather than finance. Yet fares do change behaviour, and not only for the poor.\nA flat fare is simple and slightly unfair: a passenger travelling two stops pays the same as one travelling twenty. Distance-based fares are fairer but require exit gates and complicate transfers. Free fares for students and the elderly increase ridership sharply and are popular, though they shift costs to the general budget.\nThe design question is who should pay and when. A city that charges full price at peak hours and little at others spreads demand, which is worth more than the revenue it gives up. A city that makes travel free for children is buying a habit that may last fifty years.",
+  "requirements": [
+   "注意公共政策表述",
+   "保留数据与推论",
+   "说明票价设计的影响"
+  ]
+ },
+ "reference": {
+  "model": "票价是公共交通政策中最显眼的部分，也是其成本中最不重要的部分。在多数城市，票款收入覆盖运营开支的三分之一到一半，其余来自税收。因此关于涨一元钱的讨论往往关乎政治而非财政。但票价确实改变行为，而且不只对穷人有影响。\n单一票价简单，也略不公平：坐两站的乘客与坐二十站的乘客付同样的钱。按距离计价更公平，但需要出站闸机，换乘也变得复杂。学生与老人免费会显著提升客流，也受欢迎，不过它把成本转移给了公共预算。\n设计上的问题是：谁该付、何时付。高峰全价、其他时段低价的城市会分散需求，这比它放弃的收入更值钱。让儿童免费乘车的城市，是在购买一个可能持续五十年的习惯。",
+  "notes": [
+   "「most visible ... least important」对照保留",
+   "三种票价制度的利弊各一句，清楚",
+   "结尾「买一个持续五十年的习惯」，保留原文立意",
+   "注意：译文中保留一处英文误置「city」，需修正为「城市」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

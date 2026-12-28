@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-09.json",
+  "title": "考研翻译 · 算法推荐的两面",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Recommendation systems are usually discussed in terms of addiction, and the word is not unfair: a feed that learns what holds your attention will, over time, offer more of what already holds it. But addiction is only half the story, and the less discussed half is narrowing. A system trained on your past choices can only elaborate on who you already are. It cannot suggest what you have never met.\nThe older, clumsier arrangement — an editor choosing, a librarian shelving, a friend insisting — had one advantage: it could be wrong in interesting ways. You might read a book you did not want, and discover something. A feed optimised for relevance is rarely wrong in that way, and rarely surprising.\nThis is not an argument for abolishing recommendation. At its best it helps a student find material no library catalogue would have surfaced. The useful question is not whether to personalise, but whether a system can be designed to spend part of its budget on things you did not ask for.",
+  "requirements": [
+   "注意算法与平台术语",
+   "保留论证层次",
+   "语言通顺"
+  ]
+ },
+ "reference": {
+  "model": "讨论推荐系统时通常用「上瘾」这个词，这并不冤枉：一个学会什么能抓住你注意力的信息流，时间一长只会给你更多已经抓住你的东西。但上瘾只是故事的一半，较少被谈论的另一半是收窄。一个以你过去的选择训练出来的系统，只能在「你已经是谁」上做文章，它提不出你从未遇见过的东西。\n更早、更笨拙的安排——编辑挑书、馆员上架、朋友硬推——有一个好处：它可以以有趣的方式出错。你也许会读到一本本不想读的书，并发现点什么。为「相关性」优化的信息流很少这样出错，也很少带来意外。\n这不是主张废除推荐。好的推荐能帮学生找到任何图书馆目录都不会浮现的材料。有用的问题不是要不要个性化，而是能否把系统的一部分预算花在你没有要求的东西上。",
+  "notes": [
+   "「the less discussed half is narrowing」译为「较少被谈论的另一半是收窄」，保留结构",
+   "「wrong in interesting ways」译为「以有趣的方式出错」，保留原文意味",
+   "结尾设问句保留"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

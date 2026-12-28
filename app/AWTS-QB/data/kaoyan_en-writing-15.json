@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-15.json",
+  "title": "考研写作 · 图表作文：大学生阅读时间",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write an essay of about 180 words based on the chart description: in 2015 a survey of 1,000 undergraduates found students spent an average of 2.1 hours a day on paper reading and 0.7 on screen reading; in 2025 the figures were 0.9 and 2.6. Describe the trend, explain it and give your comment.",
+  "requirements": [
+   "先描述数据变化",
+   "给出两三条原因",
+   "提出你的判断"
+  ]
+ },
+ "reference": {
+  "model": "The chart compares how a thousand undergraduates spent their reading time in 2015 and 2025. Paper reading fell sharply, from 2.1 hours a day to 0.9, while screen reading rose from 0.7 to 2.6. In ten years the two have almost exchanged places.\nThree forces lie behind this. First, course materials moved online: reading lists, journals and past papers are now distributed as files. Second, phones made reading portable, so odd minutes on a bus became reading time. Third, price: a paper edition often costs five times its digital version.\nThe change is not simply progress or decline. Screen reading suits searching and skimming, but studies of retention favour paper for long arguments. What worries me is not the screen itself but the loss of the slow reading that only paper seems to invite. A student who has never read forty pages in one sitting may never discover what such reading gives.",
+  "notes": [
+   "数据描述准确，并点出「两者几乎互换」的结构",
+   "原因三条分层（课程材料、便携、价格）",
+   "评论不选边，指出「深度阅读能力」的损失"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

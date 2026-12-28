@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-05.json",
+  "title": "考研写作 · 感谢信：导师指导",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words thanking a teacher who helped you with a research project.",
+  "requirements": [
+   "写明具体帮助",
+   "说明帮助带来的结果",
+   "约 100 词"
+  ]
+ },
+ "reference": {
+  "model": "Dear Ms Zhao,\nI am writing to thank you for your help with my term paper on rural left-behind children.\nWhen I brought you the first draft, it was a collection of statistics with no argument. You spent an hour with me going through the structure, and you asked one question I still remember: 'What would change if your conclusion were wrong?' That question forced me to look for evidence I had ignored.\nThe paper was awarded second prize in the faculty competition. More importantly, I now draft an argument before I collect data.\nThank you again for your patience.\nYours sincerely,\nLi Ming",
+  "notes": [
+   "「你问的那句话」是最有分量的致谢要素",
+   "结果与改变各写一句，不夸大",
+   "不用形容词堆砌感谢"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

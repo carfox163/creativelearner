@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-24.json",
+  "title": "考研翻译 · 不可译之处",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Every language contains words that seem to have no equivalent, and translators are often asked what they do with them. The honest answer is that they do not translate the word; they translate the sentence, and sometimes the paragraph, in which the word is doing its work.\nConsider the Chinese word 'yuanfen'. A dictionary may offer 'fate' or 'predestined affinity', both of which are wrong in ordinary use, because the word implies a relationship that is contingent, fortunate and not entirely chosen. In a sentence about two people meeting again after twenty years, the translator does not need the word at all: the situation, rendered accurately, carries it.\nThis is why machine translation, which works word by word and then adjusts, struggles with such terms, while a human translator with a feel for the whole passage often manages without noticing the difficulty. Untranslatability is less a property of words than of the habits of readers.",
+  "requirements": [
+   "注意翻译学术语",
+   "保留例子",
+   "论述辩证"
+  ]
+ },
+ "reference": {
+  "model": "每种语言里都有看似没有对应词的说法，译者常被问起如何处理它们。诚实的回答是：他们并不翻译那个词，而是翻译那个词在起作用的句子，有时是整段。\n以中文的「缘分」为例。词典可能给出 fate 或 predestined affinity，在通常用法里这两个都不对，因为这个说法指的是一段机缘性的、幸运的、并非完全由自己选择的关系。在一句关于两人二十年后重逢的话里，译者根本不需要这个词：把情境准确呈现出来，它自然就在其中。\n这也说明了为什么逐词处理再作调整的机器翻译会在这种词上吃力，而一位对整段有感觉的人类译者常常不觉得这里有困难。不可译性与其说是词语的属性，不如说是读者习惯的属性。",
+  "notes": [
+   "「translate the sentence, and sometimes the paragraph」保留层次",
+   "「缘分」例证具体，译出三个含义（机缘、幸运、非全由选择）",
+   "末句把「不可译」归于读者习惯，学理判断到位"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-15.json",
+  "title": "考研翻译 · 食物浪费的链条",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Food is wasted at every stage of the chain, and the stage matters more than the total. In low-income countries most loss happens early: grain spoils because storage is poor, milk sours because there is no refrigeration, fruit is bruised in transit on bad roads. In high-income countries most waste happens late: supermarkets reject vegetables that are the wrong shape, restaurants serve portions nobody finishes, households buy more than they cook.\nThe two problems look similar on a chart and require opposite solutions. Early loss is solved by infrastructure: silos, cold chains, roads, and credit for farmers to buy them. Late waste is solved by standards and habits: contracts that accept imperfect produce, portion sizes that match appetite, and shopping lists written before hunger arrives.\nConfusing the two produces policies that miss. Building a cold chain in a country whose problem is that consumers throw away a third of what they buy will not reduce waste; it will only make the discarded food fresher.",
+  "requirements": [
+   "注意供应链术语",
+   "保留数据",
+   "说明清楚损失发生在哪一环"
+  ]
+ },
+ "reference": {
+  "model": "食物在链条的每个环节都在被浪费，而发生在哪个环节比总量更重要。在低收入国家，多数损失发生在早期：粮食因储藏条件差而霉变，牛奶因没有冷藏而变酸，水果在路况不佳的运输中被磕坏。在高收入国家，多数浪费发生在后期：超市拒收形状不合规的蔬菜，餐厅端上谁也吃不完的分量，家庭买得比做得更多。\n这两种问题在图表上看起来相似，却需要相反的解决办法。早期损失要靠基础设施：粮仓、冷链、道路，以及让农民买得起这些东西的信贷。后期浪费要靠标准与习惯：接受不完美品相的收购合同、与胃口相配的分量，以及在自己饿之前就写好的购物清单。\n把两者混为一谈，就会制定出落空的政策。在一个问题在于消费者扔掉所购三分之一的国度里建冷链，并不会减少浪费，只会让被丢弃的食物更新鲜。",
+  "notes": [
+   "早期/后期损失的对照结构保留",
+   "「missses」译成「落空」，政策批评准确",
+   "末句的讽刺语气保留"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

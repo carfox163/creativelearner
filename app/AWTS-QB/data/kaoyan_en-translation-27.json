@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-27.json",
+  "title": "考研翻译 · 教师的疲惫",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Teacher burnout is often described as a personal failure of resilience, and the description is convenient for institutions. Research on the subject points elsewhere: the strongest predictors are workload, lack of autonomy, and the feeling that one's efforts are not recognised. A teacher who has thirty-five students, four meetings a week and no say in the syllabus is not fragile; she is overloaded.\nThe consequences are measurable. Schools with high burnout rates have higher staff turnover, and turnover is expensive: recruiting, inducting and mentoring a new teacher costs more than keeping an experienced one. Students notice too. The class that loses its teacher in March loses more than a term of content.\nWhat helps is rarely inspirational. Fewer administrative tasks, protected time for planning, and a leader who asks before deciding. The cheapest of these is the last, and it is also the one most often missing.",
+  "requirements": [
+   "注意教育行业表述",
+   "保留研究结论",
+   "论述克制"
+  ]
+ },
+ "reference": {
+  "model": "教师职业倦怠常被描述为个人韧性的失败，而这种描述对机构来说很方便。关于这一课题的研究指向别处：最强的预测因素是工作负荷、缺乏自主权，以及感觉自己的付出不被认可。一个带三十五个学生、每周开四次会、对教学大纲毫无发言权的教师并不脆弱，她只是超载。\n后果是可以测量的。倦怠率高的学校教师流动率更高，而流动成本很高：招聘、带教和指导一位新教师的花费，超过留住一位有经验的教师。学生也感受得到。三月换了老师的那个班，失去的不只是一个学期的内容。\n真正有帮助的措施很少是励志性的。更少的行政事务、受保护的备课时间，以及一位先问再定的领导者。其中最便宜的是最后一项，也恰恰是最常缺失的一项。",
+  "notes": [
+   "「not fragile; she is overloaded」译为「并不脆弱，她只是超载」",
+   "流动成本的论证保留",
+   "结尾三项措施与「最便宜也最常缺失」的对照保留"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

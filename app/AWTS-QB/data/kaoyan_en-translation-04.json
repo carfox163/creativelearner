@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-04.json",
+  "title": "考研翻译 · 睡眠与学习",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "For decades students have been told that sleep is what happens when there is nothing more important to do. The research says the opposite: sleep is when the day's learning is sorted, and cutting it short does not merely make a student tired, it makes the studying itself less effective.\nIn one well-known experiment, students learned a list of word pairs and were tested either after a normal night's sleep or after a night of deprivation. The sleepers recalled about 20 percent more. More interesting was a second condition: students who were told they would be tested in the evening studied less than those who expected a morning test, even though both groups had the same time available. Anticipating sleep changed how hard they worked.\nThe practical point is not that students should sleep more instead of studying, but that the two are not rivals. A student who studies until two in the morning and rises at seven has not gained three hours; he has borrowed them at a high rate of interest.",
+  "requirements": [
+   "注意科普类表达",
+   "保留实验描述的逻辑",
+   "数字与结论准确"
+  ]
+ },
+ "reference": {
+  "model": "几十年来，学生们一直被告知：睡眠是没什么更要紧的事时才发生的事。研究说的正相反：睡眠正是把白天的学习整理归档的时候，削减睡眠不只是让学生疲倦，还使学习本身变得低效。\n在一项著名的实验中，学生学习一组词对，随后要么在正常睡眠后受测，要么在剥夺睡眠后受测。睡过的那组多回忆起约百分之二十。更有意思的是第二种条件：被告知晚上要测验的学生，比预期早上测验的学生学得更少，尽管两组可用时间相同。对睡眠的预期改变了他们用功的程度。\n实践上的要点不是让学生少学多睡，而是二者并非对手。一个学到凌晨两点、七点起床的学生并没有多赚三个小时，他是以高利率借来了这三个小时。",
+  "notes": [
+   "「borrowed them at a high rate of interest」译为「以高利率借来」，保留比喻",
+   "「Anticipating sleep changed how hard they worked」译出「对睡眠的预期」，不丢因果",
+   "两组数据对照保留"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

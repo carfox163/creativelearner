@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-21.json",
+  "title": "考研翻译 · 便利与隐私",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Privacy is usually discussed as a matter of secrets, which is why so many people shrug: they have nothing to hide. But most of what is collected about us is not secret; it is merely personal, and the harm comes from aggregation rather than from any single item. A record of where a phone has been is unremarkable for one day and revealing for a year.\nThe usual bargain is stated as 'convenience for data'. It is worth asking what kind of convenience. A map application that knows where you are saves you thirty seconds; the same data, retained for years, can reconstruct your working hours, your friendships and your health. The two are not the same trade.\nRegulation tends to focus on consent, which assumes a person can price his own data. Most of us cannot. A more practical rule is data minimisation: collect what the service needs for the task, keep it for the shortest period that works, and delete it without being asked.",
+  "requirements": [
+   "注意数据与隐私术语",
+   "保留权衡论述",
+   "避免情绪化"
+  ]
+ },
+ "reference": {
+  "model": "隐私通常被当作「秘密」的问题来讨论，这也正是许多人耸耸肩的原因：他们没有什么可隐瞒。但被收集的关于我们的信息大多并非秘密，只是私人；伤害来自聚合，而不来自任何单独一项。一条手机位置记录，一天之内平淡无奇，一年之后则会泄露许多。\n常见的交易被表述为「便利换数据」。值得追问的是哪种便利。知道你所在位置的地图应用为你省下三十秒；同样的数据若留存数年，则可以重建你的工作时间、你的社交关系和你的健康状况。这两者并不是同一笔交易。\n监管往往聚焦于「同意」，而这假定一个人能为自己的数据定价。我们多数人做不到。更可行的规则是数据最小化：只采集服务完成该任务所需的数据，只保留能起作用的最短时间，并在无人要求时也予以删除。",
+  "notes": [
+   "「nothing to hide」的常见说法保留",
+   "「one day unremarkable, one year revealing」译为「一天之内平淡无奇，一年之后则会泄露许多」",
+   "结尾具体规则三条"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

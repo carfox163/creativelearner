@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-08.json",
+  "title": "考研写作 · 咨询信：课程安排",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words to the course office asking about the arrangement of a summer course.",
+  "requirements": [
+   "说明身份与关注点",
+   "提出两三个具体问题",
+   "约 100 词"
+  ]
+ },
+ "reference": {
+  "model": "Dear Sir or Madam,\nI am a second-year student interested in the summer course 'Reading Poetry Aloud', and I have three questions about it.\nFirst, is the course open to students outside the English department? Second, does the assessment include a recorded recitation, and if so, may we use our own recording equipment? Third, the timetable on the website lists Tuesday and Thursday mornings; will these hours remain the same in July?\nI would be grateful for a reply before the registration deadline on 30 May.\nYours faithfully,\nLi Ming",
+  "notes": [
+   "三个问题都具体、可回答",
+   "说明为何着急（报名截止日）",
+   "不夹带无关自我介绍"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-12.json",
+  "title": "考研翻译 · 老龄化与照护",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "China's population is ageing faster than almost any in history. In 2023, people aged sixty and over numbered about 297 million, or 21 percent of the population; by 2035 the share is projected to exceed 30 percent. The arithmetic of care follows: the number of people needing help with daily tasks is rising, while the number of adult children per elderly parent is falling.\nMuch of the care that is needed is still provided at home, mostly by women, and mostly unpaid. Surveys find that a family caregiver spends three to five hours a day on tasks that a professional would do in two, because she is working without equipment, training or relief. When the caregiver herself falls ill — which is common among people in their sixties caring for parents in their eighties — the household loses both people at once.\nThe policy response has focused on beds in institutions. It might be cheaper, and kinder, to fund respite care, home modifications and training for family carers.",
+  "requirements": [
+   "注意社会政策表述",
+   "数据准确",
+   "保留作者对「家庭照护」的分析"
+  ]
+ },
+ "reference": {
+  "model": "中国人口老龄化的速度快于历史上几乎所有国家。二〇二三年，六十岁及以上人口约两亿九千七百万，占总人口的百分之二十一；到二〇三五年，这一比例预计将超过百分之三十。照护的算术随之而来：需要日常帮助的人数在上升，而每位老人所对应的成年子女数在下降。\n所需照护的很大一部分仍由家庭提供，多数由女性承担，且多数没有报酬。调查发现，一位家庭照护者每天要花三到五小时做专业人员两小时能做完的事，因为她在没有设备、没有培训、也没有喘息的情况下工作。当照护者本人病倒——这在六十多岁照顾八十多岁父母的人中很常见——这个家庭会同时失去两个人。\n政策回应集中于机构床位。为家庭照护者提供喘息服务、居家适老化改造与培训，可能更省钱，也更体恤人。",
+  "notes": [
+   "数字（2.97 亿、21%、30%）准确",
+   "「loses both people at once」译为「同时失去两个人」，保留冲击力",
+   "结尾「cheaper, and kinder」译为「更省钱，也更体恤人」，保留比较"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

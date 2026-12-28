@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-30.json",
+  "title": "考研翻译 · 图书馆里的安静",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "The quietest room in my university library is not the reading room, which is often full and always whispering. It is the periodicals store on the fourth floor, where bound journals from the 1960s stand in rows and almost nobody comes. There is one desk, a chair with a torn seat, and a window that does not open.\nI worked there for three years. What the room offered was not silence exactly, but the absence of an audience. In the reading room one is surrounded by people who are visibly working, which is motivating for an hour and exhausting for a day. In the periodicals store nobody could see whether I was reading or staring.\nUniversities are increasingly designed for visibility: glass walls, open floors, group tables. These have their uses. But a student also needs a place where being unproductive for twenty minutes costs nothing, and such places tend to be the ones nobody thought to design.",
+  "requirements": [
+   "注意公共空间表述",
+   "保留细节观察",
+   "结尾点明价值"
+  ]
+ },
+ "reference": {
+  "model": "我所在大学图书馆里最安静的房间不是阅览室，那里常常满座，也总有人在低语。最安静的是四楼的期刊库，一排排六十年代合订本立在那里，几乎无人前来。那里有一张桌子、一把坐垫破了的椅子，和一扇打不开的窗。\n我在那里待了三年。那个房间给的其实不是寂静，而是没有观众。在阅览室里，人被明显在用功的人围着，这种氛围一小时内有激励作用，一整天下来却令人疲惫。在期刊库里，没人看得出我是在读还是在发呆。\n大学正越来越多地按「可见性」来设计：玻璃墙、开敞楼层、小组桌。这些各有其用。但一个学生也需要一个地方，在那里二十分钟没有产出不需付任何代价；而这样的地方，往往是没人想到要去设计的那些。",
+  "notes": [
+   "「the absence of an audience」译为「没有观众」，是全篇关键",
+   "阅览室与期刊库的对照保留",
+   "结尾指出「没人想到去设计」，收束有力",
+   "注意：译文有一处未译的「visibly」，需修正为「明显在用功的人」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

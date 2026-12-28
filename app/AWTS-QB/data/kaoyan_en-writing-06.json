@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-06.json",
+  "title": "考研写作 · 通知：学术写作工作坊",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a notice of about 100 words for your department announcing a workshop on academic writing.",
+  "requirements": [
+   "通知要素齐全（时间、地点、对象、内容）",
+   "说明报名方式",
+   "语言简洁"
+  ]
+ },
+ "reference": {
+  "model": "Notice\nA workshop on academic writing will be held on Wednesday, 16 April, from 2:00 to 4:30 p.m. in Room 305, Humanities Building.\nThe workshop is intended for third- and fourth-year students who are preparing course papers or applications. It will cover three things: how to turn a topic into a research question, how to write a paragraph that carries one claim, and how to cite sources without plagiarising.\nParticipants should bring one page of their own writing. Places are limited to thirty. Please sign up by email to writing@dept.edu.cn before 12 April.\nDepartment of English",
+  "notes": [
+   "通知应「一句话说清时间地点」，不绕",
+   "三项内容具体，学生知道能学到什么",
+   "报名截止与人数上限齐全"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

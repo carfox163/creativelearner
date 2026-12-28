@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-28.json",
+  "title": "考研翻译 · 气味与记忆",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Of all the senses, smell is the one most directly connected to memory. The pathway runs from the nose to regions of the brain that are old in evolutionary terms and are involved in emotion and place, bypassing the relay station that most other senses pass through. This may explain why a smell can return a scene whole — a kitchen, a person, a particular afternoon — while a photograph of the same scene returns only its surface.\nThe effect is not merely nostalgic. Odours are used deliberately in therapy for people with dementia, because a familiar smell can sometimes bring back words when questions cannot. They are used in museums to make an exhibition memorable, and in shops to make a brand recognisable.\nThe odd thing is how little we have words for it. Most languages have many words for colours and few for smells, which is why people describe an odour by naming its source: it smells like rain on stone.",
+  "requirements": [
+   "注意神经科学表述",
+   "保留个人化语气",
+   "语言自然"
+  ]
+ },
+ "reference": {
+  "model": "在所有感官中，嗅觉是与记忆联系最直接的一种。这条通路从鼻腔直通大脑中在演化意义上古老、且与情绪和场所相关的区域，绕过了大多数其他感官都要经过的中转站。这也许能解释：为什么一种气味可以把一个场景整体带回——一间厨房、一个人、某个特定的下午——而同一场景的照片只带回它的表面。\n这种效应并不只是怀旧。气味被有意用于失智症患者的治疗，因为熟悉的气味有时能在提问无效时唤回语言。气味也被用于博物馆，让一个展览易于记住；用于商店，让一个品牌易于辨认。\n奇怪的是，我们描述它的词语如此之少。多数语言有大量颜色词，却几乎没有气味词，因此人们用来源来命名气味：闻起来像石头上的雨。",
+  "notes": [
+   "神经通路描述准确，保留「绕过中转站」的机制",
+   "三处应用（治疗、博物馆、商店）各一句",
+   "末句「石头上的雨」保留原文意象"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

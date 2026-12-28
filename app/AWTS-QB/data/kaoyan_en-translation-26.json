@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-26.json",
+  "title": "考研翻译 · 城市里的农业",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Urban farming is often presented as a solution to food security, which it is not. A rooftop garden of fifty square metres can supply herbs and a few vegetables for one household; it cannot feed a city. What urban agriculture can do is different and, in some ways, more useful.\nIt can reduce the distance food travels, which matters for perishable greens that lose value in transit. It can make waste useful: compost from kitchen scraps replaces soil and fertiliser. It can also keep land open. In several cities, the strongest argument for preserving a vacant plot has been that a community garden already exists on it, which is a political fact rather than an agricultural one.\nThe constraints are real: contaminated soil in older districts, uncertain tenure, and the time that growing things demands. Programmes that succeed tend to be modest in ambition and long in lease — twenty years, not two.",
+  "requirements": [
+   "注意农业与城市空间术语",
+   "保留数字与限制",
+   "论述客观"
+  ]
+ },
+ "reference": {
+  "model": "都市农业常被当作粮食安全的解决方案，其实它不是。五十平方米的屋顶菜园能为一户人家提供香草和几样蔬菜，却养不活一座城市。都市农业能做的是另外一些事，而且在某些方面更有用。\n它能缩短食物运输的距离，这对运输中会贬值的易腐绿叶菜很重要。它能让废弃物变得有用：厨余堆肥替代土壤与化肥。它也能让土地保持开放。在若干城市，保全一块空地的最有力理由，是上面已经有一个社区菜园——这是政治事实，而非农业事实。\n限制是真实的：老城区的土壤污染、不稳定的使用权，以及种植所要求的时间。成功的项目往往野心不大而租期很长——二十年，而不是两年。",
+  "notes": [
+   "「which it is not」直接否定，译文保留干脆语气",
+   "「political fact rather than an agricultural one」译为「政治事实，而非农业事实」",
+   "结尾「二十年，而不是两年」保留对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

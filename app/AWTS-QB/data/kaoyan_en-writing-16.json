@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-16.json",
+  "title": "考研写作 · 图表作文：城市通勤时间",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write an essay of about 180 words based on this description: average one-way commuting time in a Chinese megacity rose from 42 minutes in 2010 to 47 in 2025, while the share of trips by metro rose from 12% to 41%. Explain the apparent contradiction and give your view.",
+  "requirements": [
+   "指出表面矛盾",
+   "解释原因",
+   "给出看法"
+  ]
+ },
+ "reference": {
+  "model": "Between 2010 and 2025, average one-way commuting time in one Chinese megacity rose from 42 to 47 minutes, even though the metro's share of trips grew from 12 to 41 percent.\nThe contradiction is only apparent. A metro is faster per kilometre than a bus, but the city also grew: housing has spread outward faster than jobs, so the distance travelled increased by more than the speed did. Second, metro trips include walking and waiting at both ends, time that statistics of 'travel' often ignore. Third, the metro made long-distance living possible, so people chose homes they could not have reached by bus.\nThe lesson is that speed and distance compete. Building faster transport can lengthen journeys by making distant housing acceptable. If policy aims at shorter commutes rather than faster vehicles, the lever is not rail but where jobs and affordable housing are placed.",
+  "notes": [
+   "先说「矛盾只是表面」，再给三条机制",
+   "指出统计口径问题（两端步行等待）",
+   "结论落在「岗位与住房布局」，超出常规答案"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

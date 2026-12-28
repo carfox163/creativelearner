@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-30.json",
+  "title": "考研写作 · 图表作文：大学生心理健康求助",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write an essay of about 180 words based on this description: in a survey of 5,000 students, 31% reported feeling persistently anxious in 2025 (18% in 2019), while the share who had contacted a counsellor rose from 6% to 22%. Discuss.",
+  "requirements": [
+   "描述两个上升",
+   "分析求助率上升的双重含义",
+   "提出改进"
+  ]
+ },
+ "reference": {
+  "model": "In a survey of five thousand students, 31 percent reported persistent anxiety in 2025, up from 18 percent in 2019. Over the same period the share who had contacted a counsellor rose from 6 to 22 percent.\nThe second figure is not bad news. Part of the rise in counselling reflects reduced stigma: students now treat anxiety as something to be discussed rather than hidden. If reporting rises while actual illness stays flat, that is progress in disclosure.\nBut supply has not kept pace. Many campuses have one counsellor for several thousand students, with waiting lists of three weeks. A student who finally asks for help and is told to wait a month learns that asking does not work.\nThe response should be tiered. Brief screening and peer support for mild cases, guaranteed first appointments within a week, and clear referral for serious cases. Mental health services are judged by the second appointment, not the first.",
+  "notes": [
+   "区分「患病率」与「求助率」，避免误读数据",
+   "指出「等候三周」的具体失灵",
+   "方案分层，并给出评价指标"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

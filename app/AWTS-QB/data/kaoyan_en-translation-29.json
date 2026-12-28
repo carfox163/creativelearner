@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-29.json",
+  "title": "考研翻译 · 水的价格",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Water is cheap in most cities, and that is one reason it is wasted. A cubic metre of tap water costs less than a bottle of soft drink, although delivering it requires reservoirs, pipes, pumps, treatment plants and a workforce that must be paid every month. The gap between what water costs and what it is priced at is covered by public budgets, which makes the true cost invisible to the person turning on the tap.\nRaising prices is politically difficult, and rightly so: water is not a luxury, and a household should not have to choose between washing and eating. But a tariff can be designed to protect the poor and still signal scarcity. The common method is a rising block tariff: a generous cheap allowance for essential use, and much higher prices above it.\nCities that have done this report modest reductions in peak demand, and, more importantly, fewer failures in the systems that deliver the water, because investment is funded by those who use the most.",
+  "requirements": [
+   "注意资源经济表述",
+   "保留数字与对比",
+   "论述清晰"
+  ]
+ },
+ "reference": {
+  "model": "在多数城市，水很便宜，这也是它被浪费的原因之一。一立方米自来水的价格低于一瓶软饮料，尽管供水需要水库、管道、泵站、处理厂，以及一支每月都要发薪的队伍。水的成本与其定价之间的差额由公共预算填补，这就使真实成本对拧开水龙头的人来说不可见。\n涨价在政治上困难，而且理当如此：水不是奢侈品，一个家庭不该在洗衣与吃饭之间做选择。但水价可以被设计得既保护穷人，又传递稀缺信号。常见的方法是阶梯式递增水价：基本用量给足且便宜，超过部分价格高得多。\n这样做的城市报告说，高峰需求有小幅下降；更重要的是，供水系统的故障更少，因为投资由用水最多的人来支付。",
+  "notes": [
+   "成本构成四项保留",
+   "「rising block tariff」译为「阶梯式递增水价」",
+   "结尾「由用水最多的人支付」保留论证"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-18.json",
+  "title": "考研翻译 · 手写的用处",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "The claim that handwriting helps learning is older than the research, and the research is more modest than the claim. In experiments where students take notes by hand or on a laptop and are tested later, the handwriting group often does slightly better on questions about concepts, and about the same on questions about facts. The usual explanation is that handwriting is slower, so students cannot transcribe everything and must choose, and choosing is where understanding begins.\nThat explanation suggests the benefit is not in the pen but in the constraint. A student who types slowly, or who takes notes on a tablet with a stylus, may get the same advantage. Conversely, a fast handwriting student who copies lectures verbatim may get none.\nSo the useful advice is not 'use a pen'. It is: whatever the tool, do not try to record everything. The point of a note is to decide, in the moment, what you will need later.",
+  "requirements": [
+   "注意认知研究表述",
+   "保留实验对比",
+   "不作绝对化结论"
+  ]
+ },
+ "reference": {
+  "model": "「手写有助于学习」这一说法比研究更早出现，而研究比这一说法更谨慎。在让学生手写笔记或用笔记本电脑记笔记、随后测验的实验中，手写组在概念类问题上往往略好，在事实类问题上大致相当。通常的解释是：手写更慢，学生无法全部抄录，必须做出选择，而理解正是从选择开始的。\n这一解释提示，好处不在笔，而在限制。一个打字很慢、或用触控笔在平板上做笔记的学生，可能得到同样的优势。反过来，一个写字很快、把讲课逐字抄下的学生，可能一点好处也得不到。\n所以有用的建议不是「用笔」，而是：无论用什么工具，都不要试图记下全部。笔记的意义在于当场决定：你以后会需要什么。",
+  "notes": [
+   "「older than the research / more modest than the claim」的双重比较保留",
+   "「the benefit is not in the pen but in the constraint」译为「好处不在笔，而在限制」，是全篇关键",
+   "结尾建议具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

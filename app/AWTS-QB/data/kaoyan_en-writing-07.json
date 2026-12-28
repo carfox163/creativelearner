@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-07.json",
+  "title": "考研写作 · 求职信：暑期实习",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words applying for a summer internship at a publishing house.",
+  "requirements": [
+   "说明申请岗位与来源",
+   "写出匹配的能力",
+   "约 100 词"
+  ]
+ },
+ "reference": {
+  "model": "Dear Ms Liu,\nI am writing to apply for the summer editorial internship advertised on your website.\nI am a third-year English major. Over the past two years I have proofread for our department journal, checking about forty articles a term, and I have translated two short stories for a campus magazine. I am comfortable with the Chicago style and can work with track changes.\nI am available from 8 July to 25 August, five days a week.\nI have attached a sample of my editing work. I would welcome the chance to discuss the position.\nYours sincerely,\nLi Ming",
+  "notes": [
+   "投递来源、可核验经历（校对四十篇、翻译两篇）、可用时间三项齐全",
+   "点名具体规范（Chicago style、修订模式），显专业",
+   "结尾一句请求面试"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

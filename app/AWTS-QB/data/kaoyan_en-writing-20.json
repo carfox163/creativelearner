@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-20.json",
+  "title": "考研写作 · 图表作文：考研报名人数",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write an essay of about 180 words based on this description: national postgraduate entrance exam registrations rose from 1.7 million in 2015 to 4.7 million in 2023, then fell to 4.3 million in 2025. Discuss the rise and the recent fall.",
+  "requirements": [
+   "描述升降两段",
+   "分析原因",
+   "给出判断"
+  ]
+ },
+ "reference": {
+  "model": "Registrations for the national postgraduate entrance exam rose steeply from 1.7 million in 2015 to 4.7 million in 2023, then fell to 4.3 million in 2025.\nThe rise had clear drivers: a degree became a filter for better jobs, and in a slack labour market, studying looked safer than searching. The recent fall is explained less by a loss of interest in study than by arithmetic. Two-year master's programmes, rising living costs in big cities and the shrinking premium on a master's degree have made the investment less attractive. Meanwhile, more graduates choose civil service exams or vocational training, which pay off sooner.\nI read the fall as a correction rather than a rejection. It is healthy if it means students compare paths instead of following one crowd. What concerns me is that the correction happens in household decisions, not in the structure of opportunity. As long as hiring screens by diploma, the pressure will return whenever jobs tighten.",
+  "notes": [
+   "数据两段（升—降）分别解读，不混为一谈",
+   "原因分析区分「文凭溢价下降」与「成本上升」",
+   "判断落在「机会结构未变」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

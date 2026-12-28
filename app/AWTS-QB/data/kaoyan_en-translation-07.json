@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-07.json",
+  "title": "考研翻译 · 语言学习的迁移",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Learning a second language is often described as adding a new set of words to an old set of ideas. The experience of most learners is messier. The second language rearranges the first: a student who learns that English marks time on the verb may notice for the first time that Chinese marks it with particles, and may begin to hear her own language differently.\nThis transfer runs both ways, and not always helpfully. A Chinese learner of English who translates word by word will produce sentences that are grammatically correct and socially odd, because the politeness rules differ. An English learner of Chinese who uses the word for 'please' too often sounds distant, since the same request in Chinese is usually made by tone rather than by a formula.\nThe practical lesson for teachers is that errors are information. A mistake rarely means the student has not studied; it usually means he is applying a rule from somewhere. Finding that somewhere is more useful than correcting the surface.",
+  "requirements": [
+   "注意外语学习术语",
+   "保留例子",
+   "语句自然"
+  ]
+ },
+ "reference": {
+  "model": "学习第二语言常被描述为在一套旧观念上增加一套新词汇。多数学习者的经验要混乱得多。第二语言会重新安排第一语言：一个得知英语在动词上标记时间的学生，可能第一次注意到中文是用助词来标记的，并开始以不同的方式听见自己的母语。\n这种迁移是双向的，而且并不总是有帮助。逐词翻译的英语学习者会造出语法正确而社交上别扭的句子，因为礼貌规则不同。过多使用「请」这个词的中文学习者则显得疏远，因为同样的请求在中文里通常靠语气而不是套语来完成。\n对教师而言，实践上的教训是：错误即信息。一个错误很少意味着学生没学过，它通常意味着他在使用某处得来的规则。找到那处所在，比纠正表面更有用。",
+  "notes": [
+   "「transfer runs both ways」译为「迁移是双向的」，术语准确",
+   "「grammatically correct and socially odd」译为「语法正确而社交上别扭」，保留对照",
+   "末句「surface」译为「表面」，不引申"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

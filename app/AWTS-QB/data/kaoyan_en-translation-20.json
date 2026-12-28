@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-20.json",
+  "title": "考研翻译 · 博物馆的解说牌",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "A museum label is a small piece of writing with an unusually large job. It must identify an object for a visitor who knows nothing about it, suggest why it matters to someone who knows a great deal, and do both in fewer than a hundred words, in a space the size of a postcard, under lighting that makes small type difficult.\nMost labels fail at the second task. They give date, material and provenance, and stop there, as if a bronze vessel were interesting because it is old. The best labels do something else: they compare, they ask a question, they mention a person. 'This pot was repaired three times' tells a visitor more about its owners than a paragraph on alloy composition.\nCurators sometimes resist this, fearing that a vivid sentence oversimplifies. But a visitor who is not interested will not read the careful paragraph at all. Attention is the first thing a label has to earn, and only then can it be accurate.",
+  "requirements": [
+   "注意文博术语",
+   "保留作者对「解说文字」的分析",
+   "文字简洁"
+  ]
+ },
+ "reference": {
+  "model": "展签是一小段文字，却担负着格外大的任务。它要为毫无所知的观众说明这是什么，也要为十分了解的观众提示它为何重要；而这两件事都得在不到一百字、明信片大小的版面、以及让小字难辨的灯光下完成。\n多数展签在第二件事上失败。它们给出年代、材质与来源，然后停住，仿佛一件铜器之所以有趣，只因为它古老。最好的展签做别的事：它们作比较、提问题、提到人。「这只罐子修补过三次」比一段关于合金成分的文字，更能告诉观众它的主人是谁。\n策展人有时抗拒这种做法，担心一句生动的话会过度简化。可一个不感兴趣的观众，根本不会去读那段谨慎的文字。注意力是展签首先要赢到的东西，赢到之后才谈得上准确。",
+  "notes": [
+   "「a small piece of writing with an unusually large job」译为「一小段文字，却担负着格外大的任务」",
+   "「repair three times」的例子保留，是全篇最有力处",
+   "结尾两句秩序保留（先赢注意力，再谈准确）"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

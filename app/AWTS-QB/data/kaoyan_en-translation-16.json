@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-16.json",
+  "title": "考研翻译 · 青少年与社交媒体",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "The evidence on social media and adolescent mental health is often presented as a verdict, but it reads more like a puzzle. Rates of anxiety and depression among teenagers have risen in many countries since about 2012, and so has the time spent on social platforms. The two trends move together; whether one causes the other is much harder to establish.\nThe difficulty is not only statistical. Platforms shape behaviour in ways that are hard to measure: a girl who compares herself with edited photographs may feel worse without spending more time online. Conversely, a lonely teenager may use an app to maintain friendships that would otherwise disappear, which helps.\nWhat the research does support is a distinction between use and use. Passive scrolling is consistently associated with lower wellbeing; active contact with people one actually knows is not. This suggests that advice framed as 'less screen time' is less useful than advice about what the time is spent on.",
+  "requirements": [
+   "注意研究与因果表述",
+   "保留作者对「相关不等于因果」的谨慎",
+   "语言通顺"
+  ]
+ },
+ "reference": {
+  "model": "关于社交媒体与青少年心理健康的证据常被当作定论呈现，读起来却更像一道谜题。自二〇一二年左右以来，许多国家青少年的焦虑与抑郁比例上升，花在社交平台上的时间也上升。两种趋势同步变化；但其中一个是否导致另一个，要确立起来困难得多。\n困难不只在统计上。平台以难以测量的方式塑造行为：一个拿自己与修过的照片比较的女孩，可能并未多花时间上网，却感觉更糟。反过来，一个孤独的少年也许用某个应用维持了本来会消失的友谊，这是有益的。\n研究确实支持的，是区分「使用」与「使用」。被动刷看始终与更低的幸福感相关；与自己真正认识的人主动联系则不是。这提示：「少看屏幕」这类建议，不如关于「把时间花在什么上」的建议有用。",
+  "notes": [
+   "「reads more like a puzzle」译为「读起来更像一道谜题」，保留原文",
+   "「use and use」的双关译为「使用与使用」，加引号处理",
+   "被动/主动区分的结论清晰"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

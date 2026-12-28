@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-11.json",
+  "title": "考研翻译 · 科学如何抵达公众",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Science journalism is often judged by how much it simplifies, and simplification is not the problem. A reader who does not know what a genome is needs an analogy before he needs a mechanism. The problem is a particular kind of simplification that removes uncertainty, because uncertainty is what makes a finding a finding rather than a fact.\nA study that reports a 20 percent increase in risk, with confidence intervals that include zero, may be worth reporting; it is not worth reporting as 'coffee causes cancer'. When the caveats are cut, the story travels faster and does more damage, and the correction, published three weeks later, reaches a fraction of the audience.\nThe remedy is not to make every reader a statistician. It is to insist on two sentences in every report: how strong the evidence is, and what would change the conclusion. A public that knows how confident it should be is better protected than one that has been told a simpler story.",
+  "requirements": [
+   "注意科学传播术语",
+   "保留作者对「简化」的批评",
+   "逻辑连贯"
+  ]
+ },
+ "reference": {
+  "model": "科学新闻常以「简化了多少」来评判，而简化并不是问题。一个不知道基因组是什么的读者，在需要机制之前先需要一个类比。问题出在一种特定的简化：它去掉了不确定性，而正是不确定性使一项发现成为发现，而不是事实。\n一项报告风险上升百分之二十、其置信区间包含零的研究，也许值得报道；但不值得报道为「咖啡致癌」。当限定条件被剪掉，这个故事传得更快，破坏更大，而三周后发表的更正，只能到达原受众的一小部分。\n解决办法不是让每个读者都成为统计学家，而是坚持每条报道里有两句话：证据有多强，以及什么会改变结论。知道自己该有多确信的公众，比被告知一个更简单故事的公众受到更好的保护。",
+  "notes": [
+   "「confidence intervals that include zero」译出「置信区间包含零」，术语准确",
+   "「coffee causes cancer」加引号保留原文批评对象",
+   "结尾两句对照，保留论证力度"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

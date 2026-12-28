@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-10.json",
+  "title": "考研写作 · 推荐信（为同学写）",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words recommending a classmate for a volunteer teaching programme.",
+  "requirements": [
+   "说明推荐人与被推荐人的关系",
+   "举一件具体事例",
+   "说明适任理由"
+  ]
+ },
+ "reference": {
+  "model": "Dear Selection Committee,\nI am writing to recommend my classmate Wang Yue for the summer volunteer teaching programme.\nWang Yue and I have run the English corner together for two years. When our attendance fell to five people last winter, she changed the format from free talk to a fifteen-minute news briefing followed by discussion, and the number rose to over thirty within a month. She also keeps a list of every participant's weak points and prepares material for each of them.\nShe is patient with slow learners and firm about preparation. I believe she will do the same in a village classroom.\nYours sincerely,\nLi Ming",
+  "notes": [
+   "推荐信的关键是「一件可核验的事」，此处写社团人数从五到三十",
+   "补一个软素质细节（记录每人的薄弱点）",
+   "结尾一句落到岗位情境"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

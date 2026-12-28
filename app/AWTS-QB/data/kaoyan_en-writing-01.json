@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "writing",
+  "file": "kaoyan_en-writing-01.json",
+  "title": "考研写作 · 建议信：图书馆延长开放",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "写作",
+   "考研",
+   "100-190词",
+   "考研真题风格"
+  ],
+  "words_min": 90,
+  "words_max": 190,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Directions: Write an essay of about 100-180 words according to the instructions below.",
+  "stem": "Directions: Write a letter of about 100 words to the librarian of your university, suggesting that the library stay open longer during the exam period. State your suggestion and give two reasons.",
+  "requirements": [
+   "书信格式，语域正式",
+   "一条建议 + 两条理由",
+   "约 100 词"
+  ]
+ },
+ "reference": {
+  "model": "Dear Librarian,\nI am a third-year student writing to suggest that the main library stay open until midnight during the exam period.\nAt present the library closes at ten. Many students, especially those sharing crowded dormitories, find their most productive hours are between ten and twelve, when the building is quiet. Last term I regularly studied in a corridor after closing time.\nIf staffing is a problem, a trial of one week in the two buildings nearest the dormitories would show whether the demand is real.\nThank you for considering this suggestion.\nYours sincerely,\nLi Ming",
+  "notes": [
+   "先给建议，再给两条理由（宿舍拥挤、安静时段），最后给可试行的折中方案",
+   "「在走廊自习」这一细节使诉求可信",
+   "结尾礼貌收束，不长篇解释"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

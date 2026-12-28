@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-05.json",
+  "title": "考研翻译 · 公共图书馆的用途",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "People who do not use public libraries tend to imagine them as warehouses of books, useful mainly to students and to readers who cannot afford to buy. Anyone who spends an afternoon in one sees something else. The library is one of the few indoor places in a city where a person may stay for hours without buying anything, and where no one asks why he is there.\nThat function is easy to overlook because it is not what libraries were built for. It turns out to matter most to the people with the least private space: teenagers whose flat has no desk, retired men whose day has no structure, and job seekers who need a table and a socket. During the hottest weeks of summer, attendance in some branches rises with the temperature, which tells you what people are actually using the building for.\nNone of this is an argument against books. It is an argument for recognising that a public room, heated in winter and open to all, is a piece of social infrastructure as real as a road.",
+  "requirements": [
+   "注意机构与功能类表达",
+   "保留作者对社会功能的强调",
+   "语句连贯"
+  ]
+ },
+ "reference": {
+  "model": "不用公共图书馆的人往往把它们想象成书库，主要对买不起书的学生和读者有用。任何在那里待过一个下午的人看到的却是另一番景象。图书馆是城市里少有的几处室内空间之一：一个人可以不买任何东西就待上几个小时，也没有人问他为什么在这里。\n这一功能容易被忽视，因为它并不是图书馆最初建造的目的。但事实证明，它对私人空间最少的人最为重要：家里没有书桌的少年、一天没有结构的退休男子、需要一张桌子和一个插座的在找工作的人。在夏天最热的几周，一些分馆的到馆人数随气温上升，这说明了人们实际在把这座建筑用作什么。\n这一切都不是反对书。它是在主张承认：一间冬天有暖气、向所有人开放的公共房间，是和道路一样真实的社会基础设施。",
+  "notes": [
+   "「warehouses of books」译为「书库」，简洁",
+   "「as real as a road」译为「和道路一样真实」，保留原比喻",
+   "三个并列人群译出，保留具体性"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

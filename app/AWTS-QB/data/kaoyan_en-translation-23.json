@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-23.json",
+  "title": "考研翻译 · 大学排名的效应",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Rankings were invented to help students choose and have ended up helping universities choose students. Once a league table becomes familiar, institutions begin to optimise for its indicators: more citations, smaller classes, a higher share of international faculty. Some of these changes are genuine improvements. Others are the academic equivalent of teaching to the test.\nThe distortion is easiest to see in what rankings cannot measure. A university that admits students from poor families and spends its resources on them looks worse on almost every index than one that admits the already-prepared. The second institution rises; the first is punished for doing the harder work.\nReform proposals usually suggest better indicators — teaching quality, graduate satisfaction, social mobility. These are worth trying, and each brings its own distortions. The deeper problem is not the metric but the ranking: a single number cannot represent a dozen purposes, and the attempt to make it do so always rewards whatever is easiest to count.",
+  "requirements": [
+   "注意评价体系术语",
+   "保留批评与复杂性",
+   "语句连贯"
+  ]
+ },
+ "reference": {
+  "model": "排名原本是为帮学生择校而发明，最终却帮大学挑选学生。一旦某种榜单为人熟知，院校便开始按其指标做优化：更多引用、更小的班额、更高比例的国际教师。其中有些变化是真实的改进，另一些则是学术版的「为考试而教学」。\n失真之处在排名无法测量的部分最容易看见。一所录取贫困家庭学生并把资源花在他们身上的大学，在几乎所有指数上都比一所录取早已准备充分的学生的大学显得更差。后者上升，前者因承担了更难的工作而受罚。\n改革建议通常提出更好的指标——教学质量、毕业生满意度、社会流动。这些都值得一试，而每一种都带来自己的失真。更深的问题不在指标，而在排名本身：一个数字无法代表十几种目的，而让它勉力为之的尝试，总是奖赏最容易计数的东西。",
+  "notes": [
+   "「teaching to the test」译为「为考试而教学」，保留引号",
+   "「punished for doing the harder work」译为「因承担了更难的工作而受罚」，判断准确",
+   "结尾区分「指标」与「排名」，层次清楚"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

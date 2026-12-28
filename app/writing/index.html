@@ -215,6 +215,7 @@
 <script>
 const DIR="AWTS-QB", TOOL="awts", LS_REC="awts_records_v1", DRAFT_PREFIX="awts_draft_";
 let levels={}, typeNames={writing:"写作",translation:"翻译"};
+const KIND_NAME={ce_to_en:"中译英",ec_to_ce:"英译汉",essay:"写作",ai_essay:"写作",zh_essay:"中文写作"};
 let items=[], mode="random", task=null, profile=null, records=[], cloudRows=[];
 let timerLeft=0, timerId=null, timerRunning=false;
 
@@ -314,7 +315,8 @@ async function drawOne(){
       title:d.meta.title, taskKind:d.meta.task_kind,
       direction:d.task.direction, stem:d.task.stem, requirements:d.task.requirements||[],
       model:d.reference.model, notes:d.reference.notes||[], rubric:d.rubric||[],
-      wordsMin:d.meta.words_min, wordsMax:d.meta.words_max, timeMin:d.meta.time_min, total:d.meta.total
+      wordsMin:d.meta.words_min, wordsMax:d.meta.words_max, timeMin:d.meta.time_min, total:d.meta.total,
+      ansLang:d.meta.ans_lang||''
     });
     toast("已抽到一套（"+ (levels[d.meta.level]||d.meta.level) + (typeNames[d.meta.type]||"") + "）");
   }catch(e){ toast("抽题失败："+e.message); }
@@ -328,12 +330,13 @@ function hideTask(){
 function useTask(t){
   task=t;
   t.isZh=String(t.level||"").startsWith("zh");
+  t.ansZh=(t.ansLang?t.ansLang==="zh":t.isZh);   // 作答语言：zh=用中文写（中文写作 / 英译汉），en=用英文写
   $("taskNo").textContent=t.title||"";
   $("taskMeta").innerHTML=[
     t.level?'<span class="chip">'+(levels[t.level]||t.level)+'</span>':'',
     '<span class="chip">'+(typeNames[t.type]||t.type)+'</span>',
-    t.taskKind?'<span class="chip">'+esc(t.taskKind)+'</span>':'',
-    t.wordsMin?'<span class="chip">建议 '+t.wordsMin+'–'+t.wordsMax+(t.isZh?' 字':' 词')+'</span>':'',
+    (t.taskKind&&t.type==="translation")?'<span class="chip">'+esc(KIND_NAME[t.taskKind]||t.taskKind)+'</span>':'',
+    t.wordsMin?'<span class="chip">'+(t.ansZh&&t.type==="translation"?'原文 ':'建议 ')+t.wordsMin+'–'+t.wordsMax+(t.ansZh&&t.type==="translation"?' 词':' '+(t.ansZh?'字':'词'))+'</span>':'',
     t.timeMin?'<span class="chip warn">限时 '+t.timeMin+' 分钟</span>':'',
     '<span class="chip">满分 '+(t.total||15)+'</span>',
     t.source==="ai"?'<span class="chip warn">AI 即席命题</span>':'',
@@ -343,10 +346,11 @@ function useTask(t){
   $("taskDir").style.display=t.direction?"":"none";
   $("taskStem").textContent=t.stem||"";
   $("taskReqs").innerHTML=(t.requirements||[]).map(x=>'<li>'+esc(x)+'</li>').join("");
-  $("wordTarget").textContent=t.wordsMin?((t.wordsMin+"–"+t.wordsMax)+(t.isZh?" 字":" 词")):"—";
-  if($("unitLabel")) $("unitLabel").textContent=t.isZh?"字数":(t.type==="translation"?"词数":"词数");
+  const _tw=t.wordsMin?(t.ansZh&&t.type==="translation"?(Math.round(t.wordsMin*1.6)+"–"+Math.round(t.wordsMax*1.9)+" 字"):(t.wordsMin+"–"+t.wordsMax+(t.ansZh?" 字":" 词"))):"—";
+  $("wordTarget").textContent=_tw;
+  if($("unitLabel")) $("unitLabel").textContent=t.ansZh?"字数":"词数";
   $("taskCard").style.display=""; $("answerCard").style.display="";
-  const rub=(t.rubric&&t.rubric.length)?t.rubric:(t.isZh?RUBRIC_ZW:(t.type==="translation"?RUBRIC_T:RUBRIC_W));
+  const rub=(t.rubric&&t.rubric.length)?t.rubric:(t.ansZh?RUBRIC_ZW:(t.type==="translation"?RUBRIC_T:RUBRIC_W));
   t.rubric=rub;
   $("rubBody").innerHTML=rub.map(d=>'<tr><td><b>'+esc(d.name||d.dim)+'</b></td><td>'+d.max+'</td><td class="muted">'+esc(d.desc||"")+'</td></tr>').join("");
   $("rubTotal").textContent="满分 "+(rub.reduce((a,b)=>a+(b.max||0),0)||15);
@@ -501,7 +505,7 @@ function wordCount(text){
 }
 function updateCount(){
   const v=$("draft").value, c=wordCount(v);
-  if(task&&task.isZh && task.type==="writing"){ $("wordCount").textContent=c.zh+" 字"; }
+  if(task&&task.ansZh){ $("wordCount").textContent=c.zh+" 字"; }
   else{ $("wordCount").textContent=(task&&task.type==="translation")?(c.en+" 词 / "+c.zh+" 汉字"):c.en; }
   $("charCount").textContent=v.length;
 }
@@ -543,17 +547,23 @@ function selfCheck(){
   const lens=sents.map(s=>s.split(/\s+/).filter(Boolean).length);
   const avg=lens.length?(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1):0;
   const low=text.toLowerCase(), usedC=CONNECTORS.filter(x=>low.includes(x));
-  const zhMode=!!(task&&task.isZh);
+  const zhMode=!!(task&&task.ansZh);
   $("statsBox").innerHTML=zhMode?[["字数",c.zh],["句数",sents.length],["段数",text.split(/\n+/).filter(x=>x.trim()).length],["汉字占比",(c.zh?Math.round(c.zh/Math.max(1,text.replace(/\s/g,"").length)*100):0)+"%"]]
     :[["词数",c.en],["句子数",sents.length],["句均词数",avg],["衔接词",usedC.length]]
     .map(x=>'<div class="stat"><div class="num">'+x[1]+'</div><div class="label">'+x[0]+'</div></div>').join("");
   const checks=[];
-  if(task&&task.isZh && task.type==="writing"){
+  if(task&&task.ansZh && task.type==="writing"){
     const mn=task.wordsMin||240, mx=task.wordsMax||400;
     checks.push([c.zh>=mn&&c.zh<=mx?"ok":"warn","字数 "+c.zh+"（目标 "+mn+"–"+mx+" 字）"]);
     checks.push([!/[,.;:!?]/.test(text)?"ok":"warn",/[,.;:!?]/.test(text)?"出现半角英文标点，中文写作应用全角标点":"标点为全角，规范"]);
     const paras=text.split(/\n+/).filter(x=>x.trim()).length;
     checks.push([paras>=3?"ok":"warn","段落 "+paras+" 段（建议 3 段以上）"]);
+    checks.push([/[。！？]$/.test(text)?"ok":"warn","结尾标点"+(/[。！？]$/.test(text)?"完整":"缺失")]);
+  } else if(task&&task.type==="translation"&&task.ansZh){
+    const mn=task.wordsMin||100, mx=task.wordsMax||200;
+    checks.push([c.zh>=Math.round(mn*1.5)?"ok":"warn","译文汉字 "+c.zh+"（原文 "+mn+"–"+mx+" 词，中文译本一般不少于原文词数的 1.5 倍）"]);
+    checks.push([!/[,.;:!?]/.test(text)?"ok":"warn",/[,.;:!?]/.test(text)?"出现半角英文标点，中文译文应用全角标点":"标点为全角，规范"]);
+    checks.push([!/[A-Za-z]{4,}/.test(text)?"ok":"warn",/[A-Za-z]{4,}/.test(text)?"译文里仍留有成段英文，检查是否漏译":"未见成段英文残留"]);
     checks.push([/[。！？]$/.test(text)?"ok":"warn","结尾标点"+(/[。！？]$/.test(text)?"完整":"缺失")]);
   } else if(task&&task.type==="translation"){
     checks.push([c.zh>=40?"ok":"warn","译文汉字 "+c.zh]);
@@ -564,7 +574,7 @@ function selfCheck(){
     checks.push([/^[A-Z]/.test(text)?"ok":"warn","首字母"+(/^[A-Z]/.test(text)?"已大写":"建议大写")]);
     checks.push([/[.!?]$/.test(text)?"ok":"warn","结尾标点"+(/[.!?]$/.test(text)?"完整":"缺失")]);
   }
-  if(task&&task.isZh){
+  if(task&&task.ansZh){
     const ZH_LINK=["首先","然后","接着","最后","因为","所以","虽然","但是","不仅如此","就这样","过了一会儿"];
     const zhUsed=ZH_LINK.filter(x=>text.indexOf(x)>=0);
     checks.push([zhUsed.length?"ok":"warn",zhUsed.length?("已用衔接词："+zhUsed.slice(0,5).join("、")):"建议加入 首先 / 然后 / 最后 / 因为 / 所以 等衔接词"]);
@@ -601,9 +611,10 @@ async function runReview(){
   const body=text.length>2000?text.slice(0,2000)+"…（后文略）":text;
   const rub=task.rubric||[];
   const rubTxt=rub.map(d=>(d.dim+"/"+d.name+"（满分"+d.max+"）："+(d.desc||""))).join("\n");
-  const sys="你是高校英语写作与翻译评分专家，严格按给定评分细则逐维给分。只输出严格JSON。";
+  const sys=(task.ansZh?"你是高校中文写作与英译汉翻译评分专家，严格按给定评分细则逐维给分。学生作答为中文，请按中文表达与译文准确度评审。":"你是高校英语写作与翻译评分专家，严格按给定评分细则逐维给分。")+"只输出严格JSON。";
   const lines=[
-    "任务：批阅以下"+(task.type==="translation"?"翻译":"写作")+"作答。",
+    "任务：批阅以下"+(task.type==="translation"?(task.ansZh?"英译汉译文":"翻译"):"写作")+"作答。",
+    (task.ansZh?"作答语言：中文（译文须忠实、通顺，允许调整语序，但不得漏译、增译）":"作答语言：英文"),
     "题目："+(task.title||""),
     (task.direction?("命题指令："+task.direction):""),
     "题干/原文："+(task.stem||""),
@@ -611,7 +622,7 @@ async function runReview(){
     (task.model?("参考范文：\n\"\"\"\n"+task.model+"\n\"\"\""):""),
     "学生作答：","\"\"\"",body,"\"\"\"",
     '输出JSON：{"dims":{'+rub.map(d=>'"'+d.dim+'"').join(",")+'},"level":"优秀|良好|合格|待提高","summary":"80字内点评",',
-    '"issues":[{"tag":"语法|用词|结构|逻辑|标点|中式表达|漏译","severity":"high|mid|low","quote":"原文片段","fix":"怎么改","why":"原因"}],',
+    '"issues":[{"tag":"语法|用词|结构|逻辑|标点|中式表达|漏译|误译","severity":"high|mid|low","quote":"原文片段","fix":"怎么改","why":"原因"}],',
     '"highlights":["做得好的一点"],"rewrite":"问题最集中的1-2句改写示例","next":["下一步练什么"]}',
     "dims 各维为数字且不超满分；issues 3–6 条按严重度排序；分数要有区分度。"
   ].filter(Boolean).join("\n");

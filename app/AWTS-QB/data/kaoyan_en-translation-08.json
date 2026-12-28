@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-08.json",
+  "title": "考研翻译 · 气候与一杯咖啡",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Coffee is a crop with a narrow tolerance. Arabica, which supplies most of the world's specialty coffee, grows best between eighteen and twenty-two degrees, and above about twenty-four it begins to suffer: the cherries ripen unevenly, the beans lose acidity, and pests that once lived at lower altitudes move uphill.\nThe consequences are already visible in the cup. Growers in parts of Ethiopia and Colombia have moved fields to higher ground, where the soil is thinner and the slopes steeper; some have abandoned coffee altogether and planted cocoa or khat, which tolerate heat better and pay less. Among those who remain, the price of a kilogram of cherries has risen, and so has the share of defective beans.\nConsumers notice this as inconsistency: the same brand tastes different from one year to the next. What looks like a quality problem is often an agricultural one, arriving in the cup several years after the temperature rose.",
+  "requirements": [
+   "注意农业与气候表述",
+   "保留数据链",
+   "避免术语生硬"
+  ]
+ },
+ "reference": {
+  "model": "咖啡是一种耐受范围很窄的作物。供应全球大部分精品咖啡的阿拉比卡，在十八到二十二摄氏度之间生长最好；超过约二十四度便受害：果实成熟不均，豆子失去酸度，原本生活在低海拔的害虫往山上迁移。\n后果在杯中已经可见。埃塞俄比亚和哥伦比亚部分产区的种植者把田地移到更高处，那里的土更薄、坡更陡；有些人干脆放弃咖啡，改种更耐热但收益更低的可可或恰特草。留下的人当中，一公斤果实的价格上涨了，瑕疵豆的比例也上升了。\n消费者把这感受为不稳定：同一品牌今年与明年的味道不同。看起来像质量问题的事，往往是农业问题——它在气温上升数年之后，才抵达杯中。",
+  "notes": [
+   "温度区间与因果链准确",
+   "「what looks like a quality problem is often an agricultural one」译为「看起来像质量问题的事，往往是农业问题」，是全篇收束",
+   "末句「arriving in the cup several years after」译出时间差"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

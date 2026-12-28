@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "kaoyan_en",
+  "type": "translation",
+  "file": "kaoyan_en-translation-17.json",
+  "title": "考研翻译 · 公民科学",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "考研",
+   "翻译",
+   "英译汉",
+   "原文145-185词",
+   "考研真题风格"
+  ],
+  "words_min": 145,
+  "words_max": 185,
+  "time_min": 30,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "Directions: Translate the following English passage into Chinese.",
+  "stem": "Citizen science — research in which volunteers collect or classify data — has moved from the margins to the mainstream of several fields. Bird counts organised by amateur societies now feed into national conservation policy; images from backyard telescopes have been credited in papers on comets; a protein-folding game enrolled hundreds of thousands of players who solved a problem that had resisted specialists for a decade.\nIts value is not only cheap labour. Volunteers can be in many places at once, which is exactly what studies of insects, rainfall or light pollution require. They can also notice the unusual: a fisherman who reports a strange fish is performing the function that a monitoring station cannot.\nThe risks are correspondingly real. Data quality varies, coverage follows population rather than need, and volunteers may be asked to work for free in projects that later become commercial. Good programmes invest in training, publish their methods, and say clearly who owns the results.",
+  "requirements": [
+   "注意科研组织形式",
+   "保留例子与数据",
+   "说明价值与风险"
+  ]
+ },
+ "reference": {
+  "model": "公民科学——由志愿者采集或分类数据的研究——已从边缘进入若干领域的主流。业余协会组织的鸟类计数如今进入国家保护政策；来自后院望远镜的图像在关于彗星的论文中被列为贡献；一款蛋白质折叠游戏招募了数十万玩家，解决了一个专家十年未能攻克的问题。\n它的价值不只是廉价劳动力。志愿者可以同时身处多地，而这正是昆虫、降雨或光污染研究所需要的。他们也能注意到异常：一位报告怪鱼的渔民，正在发挥监测站无法发挥的作用。\n相应的风险也真实存在。数据质量参差，覆盖范围随人口分布而非随需要分布，志愿者可能被要求在日后转为商业化的项目里免费工作。好的项目会投入培训、公开方法，并明确说明成果归谁所有。",
+  "notes": [
+   "三种例子（鸟类计数、后院望远镜、折叠游戏）保留",
+   "「coverage follows population rather than need」译为「随人口分布而非随需要分布」，准确",
+   "结尾三条做法具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-kaoyan_en",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
