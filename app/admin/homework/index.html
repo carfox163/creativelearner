@@ -262,7 +262,7 @@ D"></textarea>
         <button class="btn btn-primary" id="newBtn" type="button">＋ 新建作业/考试</button>
       </div>
       <div id="pendBar" class="hidden" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffdf5;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin:4px 0 10px">
-        <span style="font-size:13px">✍️ <b id="pendNum">0</b> 份主观题待批阅，涉及 <b id="pendHw">0</b> 份作业/考试（跨班合计）</span>
+        <span style="font-size:13px">✍️ <b id="pendNum">0</b> 份主观题待批阅，涉及 <b id="pendHw">0</b> 份作业/考试（跨班合计）<span id="pendMin" style="display:none;margin-left:8px;color:#8a5a00"></span></span>
         <span class="spacer"></span>
         <button class="btn btn-primary btn-sm" id="pendGo" type="button">从最早的一份开始批</button>
         <button class="btn btn-ghost btn-sm" id="pendHide" type="button">稍后</button>
@@ -451,7 +451,7 @@ D"></textarea>
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){ say(msg,d.error||"加载失败",false); return; }
     items=d.items||[];
-    window.__pendTotal=(d.pending_total|0); window.__pendHw=(d.pending_homework|0); window.__pendSnooze=0;
+    window.__pendTotal=(d.pending_total|0); window.__pendHw=(d.pending_homework|0); window.__pendMin=(d.pending_min_total|0); window.__pendSnooze=0;
     renderList();
     say(msg,"共 "+items.length+" 份（"+(me.role==="owner"?"全部班级":"本人管辖班级")+"）");
   }
@@ -472,7 +472,7 @@ D"></textarea>
     var out="";
     if(x.status==="draft") out+=' <span class="badge warn">草稿</span>';
     else if(x.status==="closed") out+=' <span class="badge ban">已关闭</span>';
-    if(Number(x.pending||0)>0) out+=' <span class="badge warn">待批 '+x.pending+'</span>';
+    if(Number(x.pending||0)>0) out+=' <span class="badge warn">待批 '+x.pending+(x.pending_min?' · 约 '+x.pending_min+' 分钟':'')+'</span>';
     out+=dueBadge(x);
     return out;
   }
@@ -521,7 +521,7 @@ D"></textarea>
       tr.innerHTML="<td class='clu-main' data-label='标题'><b>"+esc(x.title)+"</b> <span class='clu-mobi'>· "+(x.kind==="exam"?"考试":"作业")+" · "+esc(x.class_name)+mobileFlags(x)+"</span></td>"+
         "<td data-label='类型'>"+(x.kind==="exam"?"考试":"作业")+"</td><td data-label='班级'>"+esc(clsLabel)+(groupRows.length>1?" <span class='badge ok'>共享</span>":"")+"</td>"+
         "<td data-label='题数/总分'>"+x.question_count+" 题 / "+x.total_score+" 分</td><td data-label='开始'>"+fmt(x.open_at)+"</td><td data-label='截止'>"+fmt(x.due_at)+dueBadge(x)+"</td>"+
-        "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+((x.pending|0)?' <span class="badge warn">待批 '+x.pending+'</span>':'')+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
+        "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+((x.pending|0)?' <span class="badge warn">待批 '+x.pending+(x.pending_min?' · 约 '+x.pending_min+' 分钟':'')+'</span>':'')+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
       var td=document.createElement("td");
       var __btns=[["结果",function(){openResults(x);}]];
       if(groupRows.length>1) __btns.push(["合并统计",function(){openGroupResults(x,groupRows);}]);
@@ -557,6 +557,12 @@ D"></textarea>
     bar.classList.remove("hidden"); bar.style.display="flex";
     document.getElementById("pendNum").textContent=tot;
     document.getElementById("pendHw").textContent=hw;
+    var pm=window.__pendMin|0;
+    var pEl=document.getElementById("pendMin");
+    if(pEl){
+      if(pm) { pEl.textContent="预计约 "+pm+" 分钟批完"; pEl.style.display="inline"; }
+      else { pEl.textContent=""; pEl.style.display="none"; }
+    }
   }
   function startPendQueue(){
     var cand=items.filter(function(x){ return (x.pending|0)>0; })

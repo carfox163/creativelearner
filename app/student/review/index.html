@@ -90,6 +90,12 @@
   </div>
 
   <div class="card">
+    <h2>🗓 本周 15 分钟计划 <span class="tip" id="weekHint">按你的错题与问题自动排</span></h2>
+    <div id="weekBox"><div class="empty">加载中…</div></div>
+    <p class="tip" style="margin-top:8px">每天只排一件事，约 6–20 分钟：把最常犯的问题与手上的错题按优先级铺到这一周。做完点「打勾」记录，下周一自动重排。想多练就点「再来一遍」，同一任务可重复。</p>
+  </div>
+
+  <div class="card">
     <h2>作业错题 <span class="tip" id="hwCount">按已提交的作业/考试汇总</span></h2>
     <div id="hwBox"><div class="empty">加载中…</div></div>
     <p class="tip" style="margin-top:8px">作业里答错的客观题会列在这里（只记题号与你选/填的答案），点「看解析」回到那份作业逐题对照；作业里还没判分的主观题不计入。</p>
@@ -221,6 +227,75 @@
     });
   }
 
+  /* ---------- 本周 15 分钟计划：把标签与错题铺到这一周 ---------- */
+  var WEEK_LS = "review_week_v1";
+  var DAY_NAME = ["周一","周二","周三","周四","周五","周六","周日"];
+  function fmtD(d){ function p(n){ return (n<10?"0":"")+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+  function mondayOf(){ var d=new Date(); var w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return fmtD(d); }
+  function weekStore(){
+    var st={mon:"",done:{}};
+    try{ var raw=JSON.parse(localStorage.getItem(WEEK_LS)||"null"); if(raw&&typeof raw==="object") st=raw; }catch(e){}
+    if(st.mon!==mondayOf()){ st={mon:mondayOf(),done:{}}; try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){} }
+    return st;
+  }
+  function weekPool(){
+    var withFix=all.filter(function(r){ return r.fixes&&r.fixes.length; });
+    var tags={};
+    withFix.forEach(function(r){ r.fixes.forEach(function(f){ var t=String(f.tag||"").trim(); if(t) tags[t]=(tags[t]||0)+1; }); });
+    var tagKeys=Object.keys(tags).sort(function(a,b){ return tags[b]-tags[a]; });
+    var pool=[];
+    tagKeys.slice(0,4).forEach(function(t){
+      pool.push({label:"只练「"+t+"」",desc:"按标签自动抽同档同型新题（共 "+tags[t]+" 次出现），题面会提示本次重点",href:"../../writing/?focus="+encodeURIComponent(t),min:15});
+    });
+    var ls=listeningWrong().length;
+    if(ls) pool.push({label:"听力错题 "+ls+" 道",desc:"用当时的错题快照整套重做，练对即从错题本移除，不再请求 AI",href:"../../AALTS/?wrong=1",min:Math.min(20,Math.max(6,ls*3))});
+    hwRows.slice(0,4).forEach(function(x){
+      pool.push({label:"对照「"+x.title+"」",desc:(x.kind==="exam"?"考试":"作业")+" · 错 "+x.wrong.length+" 道（第 "+x.wrong.slice(0,6).map(function(w){ return w.no; }).join("、")+" 题），逐题看解析",href:"../../homework/?hw="+encodeURIComponent(x.id),min:6});
+    });
+    if(!pool.length) pool.push({label:"先做一套写作 / 翻译",desc:"做完点「AI 辅助评阅」，明天这里就有针对性任务",href:"../../writing/",min:15});
+    return pool;
+  }
+  function renderWeek(){
+    var box=$("weekBox"); if(!box) return;
+    var pool=weekPool(), st=weekStore();
+    var totalMin=0, doneN=0;
+    var rows=[];
+    for(var i=0;i<7;i++){
+      var it;
+      if(i<pool.length) it=pool[i];
+      else it={label:"机动日：自选一份复盘重做",desc:"从下面的复盘清单挑一份，只看问题点再写一遍",href:"#revBox",min:10};
+      if(!it) continue;
+      totalMin+=it.min;
+      if(st.done[i]) doneN++;
+      rows.push({i:i,it:it,done:!!st.done[i]});
+    }
+    var todayIdx=(new Date().getDay()+6)%7;
+    $("weekHint").textContent="本周 "+doneN+"/7 天已完成 · 合计约 "+totalMin+" 分钟";
+    box.innerHTML=rows.map(function(r){
+      var isToday=r.i===todayIdx;
+      return '<div class="rev" data-day="'+r.i+'"'+(isToday?' style="border:1px solid #2e9e6b"':'')+'>'+
+        '<div class="hd"><b'+(r.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+DAY_NAME[r.i]+(isToday?' · 今天':'')+'</b>'+
+        '<span class="m">'+esc(r.it.label)+'</span>'+
+        '<span class="m" style="margin-left:auto">约 '+r.it.min+' 分钟</span></div>'+
+        '<div class="tip" style="font-size:12.5px">'+esc(r.it.desc)+'</div>'+
+        '<div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">'+
+        '<a class="btn '+(isToday&&!r.done?"btn-primary":"btn-ghost")+' btn-sm" href="'+r.it.href+'">'+(r.done?"再来一遍":"开始")+'</a>'+
+        '<button class="btn btn-ghost btn-sm" type="button" data-wkdone="'+r.i+'">'+(r.done?"已打勾 ✓（点此取消）":"打勾：做完了")+'</button>'+
+        '</div></div>';
+    }).join("")+
+      (doneN>=7?'<div class="tip" style="color:#2e9e6b;margin-top:8px">这一周排的 7 天全部打勾了，很棒。周一会自动按新的错题重排。</div>':
+       '<div class="tip" style="margin-top:8px">打勾只是帮你记进度，不打勾也能直接练；计划本身按你手上的错题实时生成，练完错题变少这里会跟着变。</div>');
+    box.querySelectorAll("[data-wkdone]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var d=Number(b.getAttribute("data-wkdone"));
+        var s2=weekStore();
+        if(s2.done[d]) delete s2.done[d]; else s2.done[d]=true;
+        try{ localStorage.setItem(WEEK_LS,JSON.stringify(s2)); }catch(e){}
+        renderWeek();
+      });
+    });
+  }
+
   /* ---------- 作业错题：读 /api/homework?action=list 里每份提交的 wrong 摘要 ---------- */
   async function loadHomework(){
     var box=$("hwBox"); if(!box) return;
@@ -241,6 +316,7 @@
       });
       hwRows = rows.sort(function(a,b){ return String(b.sub||"").localeCompare(String(a.sub||"")); });
       renderDrill();
+      renderWeek();
       var total=rows.reduce(function(a,x){ return a+x.wrong.length; },0);
       $("hwCount").textContent = rows.length ? ("共 "+total+" 道 · 来自 "+rows.length+" 份") : "";
       if(!rows.length){
@@ -260,6 +336,7 @@
     }catch(e){
       box.innerHTML='<div class="empty">读取作业记录失败（可能未登录或网络问题）：'+esc(String(e.message||e))+'</div>';
       renderDrill();
+      renderWeek();
     }
   }
 
@@ -277,6 +354,7 @@
     var seen={};
     all=all.filter(function(r){ var k=(r.title||"")+"|"+(r.at||""); if(seen[k]) return false; seen[k]=1; return true; });
     render();
+    renderWeek();
   }
 
   (function boot(){
@@ -286,6 +364,7 @@
     }catch(e){}
     render();
     renderDrill();
+    renderWeek();
     loadCloud();
     loadHomework();
   })();

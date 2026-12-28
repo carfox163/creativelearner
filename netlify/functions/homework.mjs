@@ -449,7 +449,7 @@ export default async (req) => {
     }
 
     // 教师/管理员：附「待批」份数（该份作业里已交但尚未判分的主观题提交数），供跨班待批队列汇总
-    let pendingMap = {}, pendingTotal = 0, pendingHw = 0;
+    let pendingMap = {}, pendingTotal = 0, pendingHw = 0, pendingMinTotal = 0;
     if (isStaff && Array.isArray(items) && items.length) {
       const allIds = items.map(function (x) { return x.id; });
       for (let i = 0; i < allIds.length; i += 50) {
@@ -467,6 +467,38 @@ export default async (req) => {
         x.pending = pendingMap[x.id] || 0;
         if (x.pending) { pendingTotal += x.pending; pendingHw += 1; }
       });
+
+      // 批改工作量预估：主观题逐题人工判分，写作/翻译按每题 90 秒、其他主观题 30 秒，客观题自动判不计
+      const GER = new Set(["short", "translation", "writing", "note"]);
+      const pendIds = items.filter(function (x) { return x.pending > 0; }).map(function (x) { return x.id; });
+      if (pendIds.length) {
+        const secMap = {};
+        for (let i = 0; i < pendIds.length; i += 40) {
+          const chunk = pendIds.slice(i, i + 40);
+          const pu = await fetch(SUPABASE_URL + "/rest/v1/homework?id=in.(" + chunk.map(encodeURIComponent).join(",") +
+            ")&select=id,paper_json", { headers: sbHeaders() });
+          const prows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+          (Array.isArray(prows) ? prows : []).forEach(function (h) {
+            let sec = 0, n = 0;
+            const qs = (h.paper_json && Array.isArray(h.paper_json.questions)) ? h.paper_json.questions : [];
+            qs.forEach(function (q) {
+              const t = String((q && q.type) || "");
+              if (!GER.has(t)) return;
+              n++;
+              sec += (t === "writing" || t === "translation") ? 90 : 30;
+            });
+            secMap[h.id] = { sec: sec || (n ? n * 30 : 0), n: n };
+          });
+        }
+        items.forEach(function (x) {
+          if (!(x.pending > 0)) { x.subj_count = 0; x.pending_min = 0; return; }
+          const m = secMap[x.id] || { sec: 0, n: 0 };
+          x.subj_count = m.n;
+          const sec = m.sec || 120;                                  // 拿不到卷时按每题 2 分钟保守估
+          x.pending_min = Math.max(1, Math.round(x.pending * sec / 60));
+          pendingMinTotal += x.pending_min;
+        });
+      }
     }
 
     return json(200, {
@@ -475,7 +507,8 @@ export default async (req) => {
       role: actor.role,
       submissions: mine,
       pending_total: pendingTotal,
-      pending_homework: pendingHw
+      pending_homework: pendingHw,
+      pending_min_total: pendingMinTotal
     });
   }
 
