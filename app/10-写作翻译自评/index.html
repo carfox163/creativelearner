@@ -300,7 +300,7 @@ function renderAI(d,r){
   const nx=(d.next||[]).map(h=>`<div class="ai-item"><span class="ai-tag">下一步</span>${esc(h)}</div>`).join("");
   $("aiList").innerHTML=(d.summary?`<div class="ai-item"><b>总评：</b>${esc(d.summary)}</div>`:"")+issues+hi+nx;
   if(d.rewrite){ $("aiPoly").style.display=""; $("aiPoly").innerHTML="<b>改写示例</b><br>"+esc(d.rewrite); }
-  $("aiCard").style.display="";
+  $("aiCard").style.display="block";   // #aiCard 在样式表里是 display:none，必须显式设 block
   $("aiCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
