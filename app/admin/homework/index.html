@@ -252,6 +252,12 @@ D"></textarea>
         <span class="tip" style="margin-right:8px">组卷区默认收起，点右侧展开（题库难度 / 题型 / 篇目都在里面）</span>
         <button class="btn btn-primary" id="newBtn" type="button">＋ 新建作业/考试</button>
       </div>
+      <div id="pendBar" class="hidden" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffdf5;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin:4px 0 10px">
+        <span style="font-size:13px">✍️ <b id="pendNum">0</b> 份主观题待批阅，涉及 <b id="pendHw">0</b> 份作业/考试（跨班合计）</span>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="pendGo" type="button">从最早的一份开始批</button>
+        <button class="btn btn-ghost btn-sm" id="pendHide" type="button">稍后</button>
+      </div>
       <div class="table-scroll">
         <table>
           <thead><tr><th>标题</th><th>类型</th><th>班级</th><th>题数/总分</th><th>开始</th><th>截止</th><th>补交</th><th>状态</th><th>发布人</th><th>操作</th></tr></thead>
@@ -436,6 +442,7 @@ D"></textarea>
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){ say(msg,d.error||"加载失败",false); return; }
     items=d.items||[];
+    window.__pendTotal=(d.pending_total|0); window.__pendHw=(d.pending_homework|0); window.__pendSnooze=0;
     renderList();
     say(msg,"共 "+items.length+" 份（"+(me.role==="owner"?"全部班级":"本人管辖班级")+"）");
   }
@@ -473,7 +480,7 @@ D"></textarea>
       tr.innerHTML="<td class='clu-main' data-label='标题'><b>"+esc(x.title)+"</b> <span class='clu-mobi'>· "+(x.kind==="exam"?"考试":"作业")+" · "+esc(x.class_name)+"</span></td>"+
         "<td data-label='类型'>"+(x.kind==="exam"?"考试":"作业")+"</td><td data-label='班级'>"+esc(clsLabel)+(groupRows.length>1?" <span class='badge ok'>共享</span>":"")+"</td>"+
         "<td data-label='题数/总分'>"+x.question_count+" 题 / "+x.total_score+" 分</td><td data-label='开始'>"+fmt(x.open_at)+"</td><td data-label='截止'>"+fmt(x.due_at)+"</td>"+
-        "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
+        "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+((x.pending|0)?' <span class="badge warn">待批 '+x.pending+'</span>':'')+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
       var td=document.createElement("td");
       var __btns=[["结果",function(){openResults(x);}]];
       if(groupRows.length>1) __btns.push(["合并统计",function(){openGroupResults(x,groupRows);}]);
@@ -489,6 +496,23 @@ D"></textarea>
       });
       tr.appendChild(td); listBody.appendChild(tr);
     });
+    renderPendBar();
+  }
+
+  // 跨班待批队列：顶部汇总 + 一键从最早的一份开始批
+  function renderPendBar(){
+    var bar=document.getElementById("pendBar"); if(!bar) return;
+    var tot=window.__pendTotal|0, hw=window.__pendHw|0;
+    if(!tot||window.__pendSnooze){ bar.classList.add("hidden"); bar.style.display="none"; return; }
+    bar.classList.remove("hidden"); bar.style.display="flex";
+    document.getElementById("pendNum").textContent=tot;
+    document.getElementById("pendHw").textContent=hw;
+  }
+  function startPendQueue(){
+    var cand=items.filter(function(x){ return (x.pending|0)>0; })
+      .sort(function(a,b){ return new Date(a.open_at||a.created_at||0)-new Date(b.open_at||b.created_at||0); });
+    if(!cand.length){ alert("目前没有待批的主观题"); return; }
+    openResults(cand[0]);
   }
 
   async function toggleStatus(x){
@@ -560,6 +584,12 @@ D"></textarea>
   }
   function previewAsStudent(x){ return previewAs(x,"student"); }
   function previewAsTeacher(x){ return previewAs(x,"teacher"); }
+
+  (function(){
+    var g=document.getElementById("pendGo"), h=document.getElementById("pendHide");
+    if(g) g.addEventListener("click",function(){ startPendQueue(); });
+    if(h) h.addEventListener("click",function(){ window.__pendSnooze=1; renderPendBar(); });
+  })();
 
   // ---------- 结果 ----------
   // 多班共享组：合并统计（各班独立，另给全组汇总）

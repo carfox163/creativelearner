@@ -439,11 +439,34 @@ export default async (req) => {
       });
     }
 
+    // 教师/管理员：附「待批」份数（该份作业里已交但尚未判分的主观题提交数），供跨班待批队列汇总
+    let pendingMap = {}, pendingTotal = 0, pendingHw = 0;
+    if (isStaff && Array.isArray(items) && items.length) {
+      const allIds = items.map(function (x) { return x.id; });
+      for (let i = 0; i < allIds.length; i += 50) {
+        const chunk = allIds.slice(i, i + 50);
+        const pu = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=in.(" +
+          chunk.map(encodeURIComponent).join(",") + ")&select=homework_id,graded,score,manual_score&limit=5000",
+          { headers: sbHeaders() });
+        const prows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+        (Array.isArray(prows) ? prows : []).forEach(function (r) {
+          if (r.graded === true) return;
+          pendingMap[r.homework_id] = (pendingMap[r.homework_id] || 0) + 1;
+        });
+      }
+      items.forEach(function (x) {
+        x.pending = pendingMap[x.id] || 0;
+        if (x.pending) { pendingTotal += x.pending; pendingHw += 1; }
+      });
+    }
+
     return json(200, {
       items: Array.isArray(items) ? items : [],
       my_class: actor.class_name,
       role: actor.role,
-      submissions: mine
+      submissions: mine,
+      pending_total: pendingTotal,
+      pending_homework: pendingHw
     });
   }
 

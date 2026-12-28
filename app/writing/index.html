@@ -202,6 +202,11 @@
     <div class="muted" style="margin-top:8px">提交后按「得分 ÷ 满分 × 100」折合百分制，与平台其他成绩口径一致。</div>
   </div>
 
+  <div class="card" id="trendCard">
+    <h2 class="sec">这一档练得怎么样 <span class="muted" id="trendScope"></span></h2>
+    <div id="trendBox" class="muted">抽题或出题后，这里会显示本档的趋势。</div>
+  </div>
+
   <div class="card">
     <h2 class="sec">我的练习记录 <span class="muted" id="recHint"></span></h2>
     <div id="recordBox" class="muted">暂无记录。</div>
@@ -383,6 +388,7 @@ function useTask(t){
   lockRef(!doneSet().has(t.file||""));
   $("refHint").textContent=doneSet().has(t.file||"")?"（已提交，可对照）":"（提交后解锁）";
   $("aiCard").style.display="none"; $("checkCard").style.display="none"; $("aiHint").textContent=""; window.__lastAI=null;
+  try{ renderTrend((cloudRows||[]).concat(records||[])); }catch(e){}
   resetTimer(true);
   $("taskCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -672,7 +678,10 @@ function renderAI(d,r){
   $("aiList").innerHTML=(d.summary?'<div class="ai-item"><b>总评：</b>'+esc(d.summary)+'</div>':'')+issues+hi+nx;
   if(d.rewrite){ $("aiPoly").style.display=""; $("aiPoly").innerHTML="<b>改写示例</b><br>"+esc(d.rewrite); }
   $("aiCard").style.display="block"; $("aiCard").scrollIntoView({behavior:"smooth",block:"start"});
-  window.__lastAI={score:pct,level:d.level||"",summary:d.summary||"",got,full};
+  const tagList=[];
+  (d.issues||[]).forEach(it=>{ const t=String(it.tag||"").trim(); if(t&&tagList.indexOf(t)<0) tagList.push(t); });
+  const fixList=(d.issues||[]).slice(0,3).map(it=>({tag:String(it.tag||""),quote:String(it.quote||""),fix:String(it.fix||"")}));
+  window.__lastAI={score:pct,level:d.level||"",summary:d.summary||"",got,full,tags:tagList.slice(0,5),fixes:fixList};
 }
 
 /* ---------- 提交 ---------- */
@@ -683,7 +692,8 @@ async function submitWork(){
   const c=wordCount(text), ai=window.__lastAI||null;
   if(!ai) $("aiHint").textContent="提示：可先点「AI 辅助评阅」看建议分再提交；直接提交也可，提交后解锁范文。";
   const item={title:task.title||"未命名",file:task.file||"",source:task.source,level:task.level,type:task.type,
-    words:c.en,zh:c.zh,score:ai?ai.score:null,levelName:ai?ai.level:"",summary:ai?ai.summary:"",at:new Date().toLocaleString()};
+    words:c.en,zh:c.zh,score:ai?ai.score:null,levelName:ai?ai.level:"",summary:ai?ai.summary:"",at:new Date().toLocaleString(),
+    tags:(ai&&ai.tags)||[],fixes:(ai&&ai.fixes)||[]};
   records.unshift(item); records=records.slice(0,300);
   try{ localStorage.setItem(LS_REC,JSON.stringify(records)); }catch(e){}
   if(task.file){ const s=doneSet(); s.add(task.file); try{ localStorage.setItem("awts_done_",JSON.stringify([...s])) }catch(e){} }
@@ -717,18 +727,81 @@ async function loadCloudRecords(){
     renderRecords();
   }catch(e){}
 }
+/* ---------- 本档趋势与待改句子 ---------- */
+const tsOf=r=>{ const t=Date.parse(String((r&&r.at)||"").replace(/-/g,"/")); return isNaN(t)?0:t; };
+function renderTrend(all){
+  const box=$("trendBox"); if(!box) return;
+  all=Array.isArray(all)?all:[];
+  const scope=task?(task.level||""):((all[0]&&all[0].level)||"");
+  $("trendScope").textContent=scope?("当前："+(levels[scope]||scope)+(task&&task.type?(" · "+(typeNames[task.type]||task.type)):"")):"（全部档位）";
+  const rows=all.filter(r=>!scope||r.level===scope).slice().sort((a,b)=>tsOf(a)-tsOf(b));
+  if(!rows.length){
+    box.innerHTML='<div class="muted">'+(scope?"本档还没有练习记录。抽一套做完并提交，这里就会出现得分趋势与待改句子清单。":"还没有任何练习记录。")+'</div>';
+    return;
+  }
+  const scored=rows.filter(r=>r.score!=null&&isFinite(Number(r.score)));
+  const n=rows.length;
+  const avg=scored.length?(scored.reduce((a,b)=>a+Number(b.score),0)/scored.length):null;
+  const last=scored.length?Number(scored[scored.length-1].score):null;
+  const prev=scored.length>1?Number(scored[scored.length-2].score):null;
+  const delta=(last!=null&&prev!=null)?Math.round((last-prev)*10)/10:null;
+  const best=scored.length?Math.max.apply(null,scored.map(r=>Number(r.score))):null;
+  const dTxt=delta==null?'<span class="muted">首次记录</span>':(delta>0?'<b style="color:#0f766e">↑ '+delta+'</b>':(delta<0?'<b style="color:#b45309">↓ '+Math.abs(delta)+'</b>':'<span class="muted">持平</span>'));
+  let html='<div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px">'+
+    '<div><div class="muted" style="font-size:12px">本档练习</div><b style="font-size:20px">'+n+'</b> 次</div>'+
+    '<div><div class="muted" style="font-size:12px">平均折合分</div><b style="font-size:20px">'+(avg==null?"—":Math.round(avg*10)/10)+'</b></div>'+
+    '<div><div class="muted" style="font-size:12px">最近一次</div><b style="font-size:20px">'+(last==null?"—":last)+'</b></div>'+
+    '<div><div class="muted" style="font-size:12px">比上次</div><div style="font-size:20px">'+dTxt+'</div></div>'+
+    '<div><div class="muted" style="font-size:12px">最好一次</div><b style="font-size:20px">'+(best==null?"—":best)+'</b></div>'+
+  '</div>';
+  if(scored.length){
+    const bars=scored.slice(-8);
+    html+='<div class="muted" style="font-size:12px;margin-bottom:4px">最近 '+bars.length+' 次（条越长分越高）</div>';
+    bars.forEach(function(r){
+      const s=Math.max(0,Math.min(100,Number(r.score)));
+      const d=new Date(tsOf(r)||Date.now());
+      const lab=(d.getMonth()+1)+"/"+d.getDate()+"　"+(levels[r.level]||r.level||"")+"·"+(typeNames[r.type]||r.type||"");
+      html+='<div style="display:flex;align-items:center;gap:8px;margin:3px 0">'+
+        '<span style="width:38px;text-align:right;font-size:12px">'+s+'</span>'+
+        '<span style="flex:1;background:#eef2f5;border-radius:6px;overflow:hidden"><i style="display:block;height:10px;width:'+s+'%;background:#0f766e;border-radius:6px"></i></span>'+
+        '<span class="muted" style="font-size:12px">'+esc(lab)+'</span></div>';
+    });
+  }else{
+    html+='<div class="muted" style="margin-bottom:6px">已提交的作答还没有 AI 评分（先点「AI 辅助评阅」再提交，可留下分数用于趋势）。</div>';
+  }
+  const cnt={};
+  rows.forEach(function(r){ (r.tags||[]).forEach(function(t){ if(t) cnt[t]=(cnt[t]||0)+1; }); });
+  const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4);
+  if(top.length){
+    html+='<div style="margin-top:10px"><span class="muted" style="font-size:12px">最常出现的问题</span> '+
+      top.map(t=>'<span class="chip">'+esc(t)+' ×'+cnt[t]+'</span>').join(" ")+'</div>';
+  }
+  const latest=rows.slice().reverse().filter(r=>(r.fixes&&r.fixes.length))[0];
+  if(latest){
+    html+='<div style="margin-top:12px;background:#fffdf5;border:1px solid #fde68a;border-radius:10px;padding:10px">'+
+      '<b style="font-size:13px">下次先改这几句</b> <span class="muted" style="font-size:12px">（来自 '+esc(latest.title||"最近一份")+' · '+esc(latest.at||"")+'）</span>';
+    latest.fixes.forEach(function(f,i){
+      html+='<div style="margin-top:6px;font-size:13px">'+(i+1)+'. '+(f.tag?'<span class="chip">'+esc(f.tag)+'</span> ':'')+
+        (f.quote?'「<i>'+esc(f.quote)+'</i>」 → ':'')+esc(f.fix||"")+'</div>';
+    });
+    html+='</div>';
+  }
+  box.innerHTML=html;
+}
+
 function renderRecords(){
   const box=$("recordBox");
   const seen=new Set(cloudRows.map(x=>x.title+"|"+x.at));
   const local=records.filter(r=>!seen.has(r.title+"|"+r.at));
   const all=cloudRows.concat(local);
-  if(!all.length){ box.innerHTML="暂无记录。"; $("recHint").textContent=""; return; }
+  if(!all.length){ box.innerHTML="暂无记录。"; $("recHint").textContent=""; renderTrend([]); return; }
   $("recHint").textContent="共 "+all.length+" 条（云端 "+cloudRows.length+" 条）";
   const row=(r,cloud)=>'<tr><td>'+esc(r.title)+'</td><td>'+esc(levels[r.level]||r.level||"")+'</td><td>'+esc(typeNames[r.type]||r.type||"")+
     '</td><td>'+r.words+'</td><td>'+(r.score==null?"—":r.score)+'</td><td>'+esc(r.at||"")+'</td><td><span class="chip">'+(cloud?"云端":"本机")+'</span>'+
     ((String(r.file||"").indexOf("pool:")===0||/AI/i.test(String(r.source||"")))?' <span class="chip">来源：AI</span>':'')+'</td></tr>';
   box.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>题目</th><th>档</th><th>型</th><th>词数</th><th>折合分</th><th>时间</th><th>来源</th></tr></thead><tbody>'+
     cloudRows.map(r=>row(r,true)).join("")+local.map(r=>row(r,false)).join("")+"</tbody></table></div>";
+  renderTrend(all);
 }
 
 window.addEventListener("beforeunload",saveDraft);
