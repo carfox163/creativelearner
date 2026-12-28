@@ -32,8 +32,11 @@
   .msg{margin-top:10px;font-size:13px;min-height:18px}
   .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
   .table-scroll{overflow-x:auto}
+  .wide-table{min-width:1150px}   /* 列多：交横滚，避免「最近登录/操作」被压断 */
+  .wide-tip{display:none;font-size:12px;color:var(--sub);margin:6px 0 0}
+  .wide-tip.show{display:block}
   table{width:100%;border-collapse:collapse;font-size:13px;min-width:1020px}
-  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
   th{color:var(--sub);font-size:12px;font-weight:700;background:#fafcfd}
   td.num,th.num{text-align:right}
   .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
@@ -146,8 +149,9 @@
         </details>
         <span class="tip">按当前筛选的班级导出；三种内容不同，合在一个菜单里</span>
       </div>
-      <div class="table-scroll">
-        <table style="min-width:1240px">
+      <p class="wide-tip" id="wideTip">表格列较多：按住表头左右滑动可查看「最近提交 / 最近登录 / 状态」；手机上每行会折叠成一张卡片。</p>
+      <div class="table-scroll" id="tblWrap">
+        <table class="wide-table">
           <thead>
             <tr>
               <th>学号</th><th>账号</th><th>姓名</th><th>班级</th>
@@ -190,6 +194,9 @@
   function srcTag(x){ var p=(x&&x.payload)||{}; var f=String(p.file||""); var src=String(p.source||""); return (f.indexOf("pool:")===0 || /AI/i.test(src)) ? '<span class="chip" title="由 AI 生成、已自动入库，无需审核">来源：AI</span>' : ''; }
   function fmt(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return iso;
     function p(n){return (n<10?"0":"")+n;} return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
+  // 表格内时间用短格式：只到「月-日 时:分」，年份在缺省年份内不必要，省出列宽
+  function fmtS(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return String(iso).slice(0,10);
+    function p(n){return (n<10?"0":"")+n;} return p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes()); }
   function roleLabel(r){ return r==="owner"?"管理员":(r==="teacher"?"教师账户":"学生"); }
   function say(t,ok){ msg.className="msg "+(ok===false?"err":"ok"); msg.textContent=t||""; }
 
@@ -430,6 +437,10 @@
     renderStats(rows);
     try{ renderModules(rows); }catch(e){}
     if(!rows.length){ body.innerHTML='<tr><td colspan="17" class="empty">暂无学生数据。</td></tr>'; return; }
+    setTimeout(function(){
+      var w=document.getElementById("tblWrap"), tp=document.getElementById("wideTip");
+      if(w&&tp) tp.className="wide-tip"+(w.scrollWidth>w.clientWidth+4?" show":"");
+    },60);
     body.innerHTML="";
     rows.forEach(function(r){
       var tr=document.createElement("tr");
@@ -445,7 +456,7 @@
         '<td class="num" data-label="考试次数">'+(r.exam_count||0)+'</td><td class="num" data-label="考试均分">'+n1(r.exam_avg)+'</td>'+
         '<td class="num" data-label="综合成绩"><b>'+n1(composite(r))+'</b></td>'+
         '<td class="num" data-label="换算后">'+n1(convMap[r.id])+'</td><td class="num" data-label="迟交">'+r.hw_late+'</td>'+
-        "<td data-label='最近提交'>"+(r.last_submit?fmt(r.last_submit):"—")+"</td><td data-label='最近登录'>"+fmt(r.last_login_at)+"</td><td data-label='状态'>"+st+"</td>";
+        "<td data-label='最近提交' title='"+esc(fmt(r.last_submit))+"'>"+(r.last_submit?fmtS(r.last_submit):"—")+"</td><td data-label='最近登录' title='"+esc(fmt(r.last_login_at))+"'>"+fmtS(r.last_login_at)+"</td><td data-label='状态'>"+st+"</td>";
       var td=document.createElement("td");
       var b=document.createElement("button"); b.className="btn btn-ghost"; b.type="button"; b.textContent="明细";
       b.addEventListener("click",function(){ openDetail(r); });
