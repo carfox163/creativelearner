@@ -24,7 +24,20 @@
   .stat b{display:block;font-size:23px;font-weight:900;color:var(--brand-d);line-height:1.25}
   .stat span{font-size:12.5px;color:var(--sub)}
   .list{display:flex;flex-direction:column;gap:10px}
-  .item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .sc-cell{display:inline-block;vertical-align:top;width:calc(50% - 6px);margin:0 6px 8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfdfe}
+  .sc-cell b{display:block;font-size:22px;color:var(--brand-d);line-height:1.2}
+  .sc-cell span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
+  @media(min-width:721px){ .sc-cell{width:calc(25% - 8px)} }
+  .item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .item .m .tag{margin-left:4px}
+  .tag.warn2{background:#fff7e6;color:#a15c00;border:1px solid #ffe0a3}
+  .tag.late{background:#feecec;color:#b42318;border:1px solid #ffd1d1}
+  @media(max-width:720px){
+    .item{padding:9px 12px;gap:8px;border-radius:10px}
+    .item .t{font-size:14px}
+    .item .m{font-size:12px;line-height:1.5}
+    .item .btn{padding:6px 12px;font-size:12.5px;border-radius:8px}
+  }
   .item .t{font-size:14.5px;font-weight:800;color:var(--ink)}
   .item .m{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.6}
   .tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;background:#e6f1f3;color:var(--brand-d)}
@@ -88,6 +101,12 @@
       <div class="list" id="noticeList"><div class="empty">加载中…</div></div>
     </div>
 
+    <div class="card" id="scoreCard">
+      <h2>📊 我的成绩 <span class="tip" id="scHint" style="font-size:12px;margin-left:auto">按教师设置的比例汇总</span></h2>
+      <div class="stat" id="scRows"><div class="empty">加载中…</div></div>
+      <p class="tip" id="scFoot" style="font-size:12px">所有分数均已按 得分 ÷ 试卷总分 × 100 折算为百分制；缺交记 0 分。</p>
+    </div>
+
     <div class="card">
       <h2>🚀 开始练习</h2>
       <div class="quick">
@@ -118,6 +137,62 @@
     function p(n) { return (n < 10 ? "0" : "") + n; }
     return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + p(d.getHours()) + ":" + p(d.getMinutes());
   }
+  // ── 我的成绩：自主学习均分 / 作业均分 / 考试均分 / 综合（按教师比例，缺项平均，缺交 0 分）──
+  async function loadMyScore(meId, clsName){
+    var rows=$("scRows"); if(!rows) return;
+    setTimeout(function(){ try{ if(rows.textContent.indexOf("加载中")>=0) rows.innerHTML='<div class="empty">成绩加载较慢，点这里刷新</div>'; }catch(e){} }, 6000);
+    if(!meId){ rows.innerHTML='<div class="empty">成绩暂不可用：账号信息缺少 id</div>'; return; }
+    try{
+      var hp={"Content-Type":"application/json"}; if(token) hp["Authorization"]="Bearer "+token;
+      var [rd, wd] = await Promise.all([
+        fetch("/api/users-admin?action=student-detail&id="+encodeURIComponent(meId),{headers:hp}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),
+        fetch("/api/homework?action=grade-weights",{headers:hp}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+      ]);
+      if(!rd){ rows.innerHTML='<div class="empty">成绩暂时读取不到，稍后刷新试试</div>'; return; }
+      var recs=(rd.records||[]).filter(function(x){ return x.score!=null && isFinite(Number(x.score)); });
+      var prac=recs.length? Math.round(recs.reduce(function(a,x){return a+Number(x.score);},0)/recs.length*10)/10 : null;
+      var hm={},subs=(rd.submissions||[]);
+      var hwMap=rd.homework||{};
+      var hwv=[],exv=[];
+      subs.forEach(function(x){
+        var t=hwMap[x.homework_id]||{};
+        var pv=(x.percent!=null)?Number(x.percent):null;
+        if(pv==null) return;
+        if(String(t.kind||"") === "exam") exv.push(pv); else hwv.push(pv);
+      });
+      function avg(a){ return a.length? Math.round(a.reduce(function(x,y){return x+y;},0)/a.length*10)/10 : null; }
+      var hwA=avg(hwv), exA=avg(exv);
+      // 比例：优先本班，其次默认；都没有则三项平均
+      var w=null, W=(wd&&wd.weights)||{};
+      if(clsName&&W[clsName]) w=W[clsName]; else if(W["_default"]) w=W["_default"];
+      var parts=[], comp=null;
+      if(w){
+        var pr=Number(w.practice||0), hr=Number(w.homework||0), er=Number(w.exam||0);
+        var tot=pr+hr+er;
+        if(tot>0){
+          var sum=0, wsum=0;
+          if(prac!=null){ sum+=prac*pr; wsum+=pr; }
+          if(hwA!=null){ sum+=hwA*hr; wsum+=hr; }
+          if(exA!=null){ sum+=exA*er; wsum+=er; }
+          comp = wsum>0? Math.round(sum/wsum*10)/10 : null;
+        }
+      }
+      if(comp==null){
+        var vals=[prac,hwA,exA].filter(function(v){return v!=null;});
+        comp = vals.length? Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length*10)/10 : null;
+      }
+      function cell(label,val,extra){
+        return '<div class="sc-cell"><b>'+(val==null?"—":val)+'</b><span>'+label+(extra?(" · "+extra):"")+'</span></div>';
+      }
+      rows.innerHTML = cell("自主学习均分",prac,recs.length?(recs.length+" 次练习"):"暂无记录")+
+        cell("作业均分",hwA,hwv.length?(hwv.length+" 份已判"):"暂无")+
+        cell("考试均分",exA,exv.length?(exv.length+" 场已判"):"暂无")+
+        cell("综合作业成绩",comp, w?("自主 "+w.practice+"% / 作业 "+w.homework+"% / 考试 "+w.exam+"%"):"三项平均");
+      var hint=$("scHint");
+      if(hint) hint.textContent = w? "比例：自主 "+w.practice+"% / 作业 "+w.homework+"% / 考试 "+w.exam+"%" : "教师未设比例，按三项平均";
+    }catch(e){ rows.innerHTML='<div class="empty">成绩读取失败：'+esc(e.message)+'</div>'; }
+  }
+
   function api(path, query) {
     var h = { "Content-Type": "application/json" };
     if (token) h.Authorization = "Bearer " + token;
@@ -145,6 +220,7 @@
 
     loadHomework();
     loadNotices();
+    loadMyScore(me.id, me.class_name || "").catch(function(e){ $("scRows").innerHTML='<div class="empty">成绩读取失败：'+esc(e&&e.message||e)+'</div>'; });
     api("/api/messages?action=unread").then(function (r) { return r.json(); }).then(function (x) {
       $("kDm").textContent = (x && typeof x.unread === "number") ? x.unread : "0";
     }).catch(function () { $("kDm").textContent = "0"; });
@@ -173,14 +249,24 @@
     var rows = pend.concat(fin.slice(0, 2)).map(function (it) {
       var sub = subs[it.id] || null;
       var finished = !!(sub && sub.submitted_at);
-      var due = it.due_at ? fmt(it.due_at) : "—";
+      var due = it.due_at ? fmt(it.due_at) : "未设截止";
+      var left = "";
+      if (it.due_at) {
+        var dl = new Date(it.due_at).getTime() - Date.now();
+        if (isFinite(dl)) {
+          if (dl < 0) left = ' <span class="tag late">已过截止</span>';
+          else if (dl < 3600e3) left = ' <span class="tag late">剩 ' + Math.max(1, Math.round(dl / 60000)) + " 分钟</span>";
+          else if (dl < 24 * 3600e3) left = ' <span class="tag warn2">剩 ' + Math.round(dl / 3600e3) + " 小时</span>";
+          else if (dl < 7 * 24 * 3600e3) left = ' <span class="tag">剩 ' + Math.round(dl / 86400e3) + " 天</span>";
+        }
+      }
       var tag = finished ? '<span class="tag done">已提交' + (sub.percent != null ? " · " + sub.percent + " 分（百分制）" : " · 待判分") + "</span>"
         : '<span class="tag todo">待完成</span>';
       return '<div class="item"><div><div class="t">' + esc(it.title || "未命名作业") + "</div>" +
         '<div class="m">' + esc(it.kind === "exam" ? "考试" : "作业") +
         (it.question_count ? " · " + esc(it.question_count) + " 题" : "") +
         (it.total_score ? " · 卷面 " + esc(it.total_score) + " 分（按百分制折算）" : "") +
-        " · 截止 " + esc(due) + " " + tag + "</div></div>" +
+        " · " + (it.due_at ? "截止 " + esc(due) : "未设截止") + left + " " + tag + "</div></div>" +
         '<a class="btn ' + (finished ? "btn-ghost" : "btn-primary") + '" href="../homework/?hw=' +
         encodeURIComponent(it.id) + '">' + (finished ? "查看" : "去作答") + "</a></div>";
     });

@@ -85,9 +85,9 @@
 
     <div class="sect">本班日常</div>
     <div class="grid">
-      <div class="mod">
+      <div class="mod" id="modStud">
         <div class="ic">👥</div>
-        <h2>学生与账号</h2>
+        <h2>本班学生与账号</h2>
         <p>查名单、建号、改学号与班级、停用、删除、重置密码（默认＝学号）、发布本班通知与维护讨论板。教师账户仅限本人管辖班级。</p>
         <div class="go">
           <a class="btn btn-primary" href="users.html">进入学生管理 →</a>
@@ -136,6 +136,12 @@
           <h2>创建管理员 / 教师账号</h2>
           <p>教师与管理员账号只能由校管理员创建；创建时指定管辖班级（留空＝暂无管辖，填 <b>*</b> ＝全部班级）。初始密码可与其他账号相同，系统不会因此拒绝。</p>
           <div class="go"><a class="btn btn-primary" href="users.html#cardAcc">创建账号 →</a></div>
+        </div>
+        <div class="mod">
+          <div class="ic">🤖</div>
+          <h2>AI 服务状态</h2>
+          <p id="aiStat">读取中…</p>
+          <p class="tip" style="font-size:12px">免费档用于日常批阅与解析；后期开通付费增强档只需在服务端设置 <b>AI_MODEL_SMART</b>，前端无需改动。今日配额用完会自动拒绝并提示手动批阅。</p>
         </div>
         <div class="mod">
           <div class="ic">🏫</div>
@@ -196,7 +202,23 @@
     $("roleLine").textContent = a.role==="owner"
       ? "校管理员（一级管理员）：可管理全部班级、全部教师与学生账号，向下兼容教师端的全部功能。"
       : "教师账户：只看到本人管辖班级的学生、作业与成绩；账号与班级由校管理员创建。";
-    if(a.role==="owner"){ $("ownerSect").classList.remove("hidden"); }
+    if(a.role==="owner"){
+      $("ownerSect").classList.remove("hidden");
+      var ms=$("modStud"); if(ms) ms.classList.add("hidden");   // 管理员用「全站班级与账号」，不重复摆本班入口
+      loadAiStat();
+    }
+    async function loadAiStat(){
+      var box=$("aiStat"); if(!box) return;
+      try{
+        var r=await fetch("/api/ai-proxy?status=1",{headers:{"Accept":"application/json"}});
+        var d=await r.json();
+        if(!r.ok){ box.textContent="读取失败："+(d.error||r.status); return; }
+        var q=d.quota||{}, t=d.tier||{};
+        box.innerHTML="厂商：<b>"+esc(d.providerLabel||d.provider||"—")+"</b> · 密钥："+(d.hasKey?'<b style="color:#0b6b44">已配置</b>':'<b style="color:#b42318">未配置</b>')+
+          "<br>每日配额：<b>"+(q.limit? (q.used+" / "+q.limit) : "不限")+"</b> 次（"+esc(q.day||"")+"，按访客/登录分别计）"+
+          "<br>免费档模型：<b>"+esc(t.fast||"—")+"</b> · 增强档："+(t.smartReady?("<b>"+esc(t.smart)+"</b>"):"未开通");
+      }catch(e){ box.textContent="读取失败："+e.message; }
+    }
 
     await freshToken();
     api("/api/users-admin","scores").then(function(r){return r.json();}).then(function(x){

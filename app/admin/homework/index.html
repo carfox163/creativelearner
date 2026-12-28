@@ -598,6 +598,8 @@ D"></textarea>
       '.gr-lbl{font-size:12px;color:#64748b;margin:6px 0 2px}'+
       '.gr-ans{white-space:pre-wrap;font-size:13px;background:#fff;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}'+
       '.gr-a{background:#fffdf5;border:1px solid #fde68a;border-radius:10px;padding:10px;margin-bottom:10px}'+
+      '.gr-a.gr-blank{background:#fafafa;border-color:#e2e8f0}'+
+      '.gr-a.gr-focus{outline:3px solid #b9e6ef;outline-offset:1px}'+
       '.gr-a b{color:#b45309}'+
       '.gr-a input{width:70px;margin-left:6px}'+
       '.gr-cm{font-size:12px;color:#475569;white-space:pre-wrap;margin-top:6px}'+
@@ -614,10 +616,11 @@ D"></textarea>
     }).join("");
     var right=subj.map(function(q){
       var ai=aiMap[Number(q.no)], mm=manMap[Number(q.no)];
-      var init=(mm&&mm.score!=null?mm.score:(ai&&ai.score!=null?ai.score:""));
+      var blank=!(String(givenMap[String(q.no)]||"").trim());
+      var init=blank?"0":(mm&&mm.score!=null?mm.score:(ai&&ai.score!=null?ai.score:""));
       var cmInit=(mm&&mm.comment)?mm.comment:((ai&&ai.comment)||"");
-      return '<div class="gr-a" data-q="'+q.no+'"><b>第 '+q.no+' 题</b>（满分 '+Number(q.score||0)+'）'+
-        '<span class="tip" data-ai="'+q.no+'">'+(ai&&ai.score!=null?("AI 建议 "+ai.score+" 分"):"尚未给建议")+'</span>'+
+      return '<div class="gr-a'+(blank?" gr-blank":"")+'" data-q="'+q.no+'"'+(blank?' data-empty="1"':'')+'><b>第 '+q.no+' 题</b>（满分 '+Number(q.score||0)+'）'+
+        '<span class="tip" data-ai="'+q.no+'">'+(blank?"未作答 · 自动 0 分":(ai&&ai.score!=null?("AI 建议 "+ai.score+" 分"):"尚未给建议"))+'</span>'+
         '<div class="gr-lbl">给分 <input type="number" min="0" step="0.5" data-score="'+q.no+'" value="'+init+'"> 分'+
         ' <button class="btn btn-ghost btn-sm" type="button" data-adopt="'+q.no+'">对／采纳</button>'+
         ' <button class="btn btn-ghost btn-sm" type="button" data-reai="'+q.no+'">重评本题</button></div>'+
@@ -631,7 +634,7 @@ D"></textarea>
       ' · 主观题 '+subj.length+' 题（满分 '+subj.reduce(function(a,q){return a+Number(q.score||0);},0)+'）· 学生成绩＝卷面得分÷卷面总分×100</p>'+
       '<div class="clu-group" style="margin:8px 0"><button class="btn btn-primary btn-sm" type="button" id="gAiAll">AI 逐题批改</button>'+
       '<button class="btn btn-ghost btn-sm" type="button" id="gAdoptAll">全部采纳 AI 建议</button>'+
-      '<span class="tip" id="gAiMsg">逐题串行调用，避免限流；每题可单独重评或改分</span></div>'+
+      '<span class="tip" id="gAiMsg">逐题串行；Enter＝采纳本题并跳下一题，Ctrl/⌘+Enter＝保存退出；未作答题自动 0 分</span></div>'+
       '<div class="gr-wrap"><div id="gLeft">'+(left||'<p class="tip">这份作业没有主观题</p>')+'</div><div id="gRight">'+(right||'<p class="tip">—</p>')+'</div></div>'+
       '<div class="clu-group" style="margin-top:12px"><button class="btn btn-primary btn-sm" type="button" id="gSave">保存批改</button>'+
       '<button class="btn btn-ghost btn-sm" type="button" id="gClose">关闭</button><span class="tip" id="gSum"></span></div>'+
@@ -648,6 +651,37 @@ D"></textarea>
     }
     paintSum();
     mask.addEventListener("input", function(e){ if(e.target && e.target.getAttribute("data-score")!=null) paintSum(); });
+
+    // —— 键盘批阅流：Enter 采纳当前题 AI 建议并跳到下一题；Ctrl/⌘+Enter 保存并关闭 ——
+    function focusBox(i){
+      var box=mask.querySelectorAll(".gr-a")[i];
+      if(!box) return;
+      mask.querySelectorAll(".gr-a").forEach(function(b){ b.classList.remove("gr-focus"); });
+      box.classList.add("gr-focus");
+      var inp=box.querySelector("[data-score]"); if(inp){ inp.focus(); inp.select&&inp.select(); }
+      box.scrollIntoView({block:"nearest"});
+    }
+    function curIndex(){
+      var f=document.activeElement;
+      var box=f&&f.closest?f.closest(".gr-a"):null;
+      if(!box){ var i=mask.querySelectorAll(".gr-a.gr-focus")[0]; box=i; }
+      var all=Array.prototype.slice.call(mask.querySelectorAll(".gr-a"));
+      return box?all.indexOf(box):-1;
+    }
+    mask.addEventListener("keydown", async function(e){
+      if(e.key!=="Enter") return;
+      if(e.ctrlKey||e.metaKey){ e.preventDefault(); var sv=mask.querySelector("#gSave"); if(sv) sv.click(); return; }
+      if(e.shiftKey) return;                       // Shift+Enter 换行，保留手动输入
+      var idx=curIndex(); if(idx<0) return;
+      e.preventDefault();
+      var box=mask.querySelectorAll(".gr-a")[idx];
+      var qno=box.getAttribute("data-q");
+      var isBlank=box.getAttribute("data-empty")==="1";
+      if(!isBlank){
+        var b=box.querySelector('[data-adopt="'+qno+'"]'); if(b) b.click();
+      }
+      if(idx+1<mask.querySelectorAll(".gr-a").length) focusBox(idx+1);
+    });
 
     async function aiOne(qno, btn){
       if(btn){ btn.disabled=true; btn.textContent="评…"; }
@@ -700,13 +734,18 @@ D"></textarea>
         return;
       }
       if(t.id==="gAdoptAll"){
+        var skipped=0;
         subj.forEach(function(q){
+          var box=mask.querySelector('.gr-a[data-q="'+q.no+'"]');
+          if(box&&box.getAttribute("data-empty")==="1"){ skipped++; return; }
           var ai=aiMap[Number(q.no)];
           var sp=mask.querySelector('[data-ai="'+q.no+'"]');
           var m=sp&&sp.textContent.match(/([0-9.]+)/);
           if(m){ var inp=mask.querySelector('[data-score="'+q.no+'"]'); if(inp) inp.value=m[1]; }
         });
         paintSum();
+        msg.className="msg";
+        msg.textContent="已采纳 AI 建议分"+(skipped?("；跳过 "+skipped+" 道未作答题（按 0 分计）"):"");
         return;
       }
       if(t.getAttribute && t.getAttribute("data-reai")!=null){

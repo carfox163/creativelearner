@@ -43,6 +43,18 @@ function json(status, obj) {
 }
 
 // ───────────────────────────── 同源与限流（防盗刷额度） ─────────────────────────────
+// ───────────────────────────── 档位（免费档 / 增强档） ─────────────────────────────
+// 前端只传 tier="fast"|"smart"（默认 fast）；真正用哪个模型由服务端环境变量决定：
+//   AI_MODEL_FAST  免费/低成本模型（默认取各厂商 defaultModel）
+//   AI_MODEL_SMART 付费增强模型（例如 GLM-4.6、doubao-pro）；未配置时自动回落 fast，
+//                  并在响应头 X-AI-Tier 标注 "fast(fallback)"，前端可据此提示"增强档未开通"。
+const TIERS = { fast: "AI_MODEL_FAST", smart: "AI_MODEL_SMART" };
+
+// 每日调用配额（按天内存计数）：防收费模型上线后被刷爆。0 或未设置＝不限。
+const DAILY_ANON = Number(process.env.AI_DAILY_ANON || 60);
+const DAILY_USER = Number(process.env.AI_DAILY_USER || 300);
+const dailyBuckets = new Map();   // key -> { d:"2026-12-28", n:1 }
+
 const RATE_WINDOW_MS = 60000;
 const RATE_LIMIT_ANON = 12;      // 匿名访客每分钟 12 次（保留公开体验，阻断批量盗刷）
 const RATE_LIMIT_USER = 60;      // 携带登录令牌每分钟 60 次
@@ -80,6 +92,24 @@ function allowRate(req) {
   b.n += 1;
   return b.n <= limit;
 }
+function dayKey() {
+  const d = new Date(Date.now() + 8 * 3600 * 1000);   // 按北京时间切日
+  return d.toISOString().slice(0, 10);
+}
+function allowDaily(req) {
+  const limit = rateKey(req).startsWith("u:") ? DAILY_USER : DAILY_ANON;
+  if (!limit || limit <= 0) return { ok: true, used: 0, limit: 0 };
+  const key = rateKey(req), today = dayKey();
+  const b = dailyBuckets.get(key);
+  const used = (b && b.d === today) ? b.n : 0;
+  if (used >= limit) return { ok: false, used, limit };
+  dailyBuckets.set(key, { d: today, n: used + 1 });
+  if (dailyBuckets.size > 20000) {
+    for (const [k, v] of dailyBuckets) if (v.d !== today) dailyBuckets.delete(k);
+  }
+  return { ok: true, used: used + 1, limit };
+}
+
 function sameOrigin(req) {
   const host = String(req.headers.get("host") || "");
   let origin = String(req.headers.get("origin") || "");
@@ -180,26 +210,57 @@ function cachePut(key, body) {
   }).catch(() => {});
 }
 
-function sseResponse(body, cacheState) {
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
-      "X-Accel-Buffering": "no",
-      "X-AI-Cache": cacheState
-    }
-  });
+function sseResponse(body, cacheState, meta) {
+  const h = {
+    "Content-Type": "text/event-stream; charset=utf-8",
+    "Cache-Control": "no-cache, no-transform",
+    "X-Accel-Buffering": "no",
+    "X-AI-Cache": cacheState
+  };
+  if (meta) {
+    if (meta.provider) h["X-AI-Provider"] = meta.provider;
+    if (meta.model) h["X-AI-Model"] = encodeURIComponent(meta.model);
+    if (meta.tier) h["X-AI-Tier"] = meta.tier;
+  }
+  return new Response(body, { headers: h });
 }
 
 export default async (req) => {
-  if (req.method !== "POST") {
+  // 管理端状态查询：只回公开元信息（厂商、档位、模型名、今日配额用量），绝不回密钥
+  if (req.method === "GET") {
+    const url = new URL(req.url);
+    if (url.searchParams.get("status") === "1") {
+      const pn = process.env.AI_PROVIDER || DEFAULT_PROVIDER;
+      const pv = PROVIDERS[pn] || PROVIDERS[DEFAULT_PROVIDER];
+      const hasKey = !!process.env[pv.envKey];
+      const q = allowDaily(req);
+      return json(200, {
+        provider: pn,
+        providerLabel: pn === "volcengine" ? "火山方舟（豆包）" : pn === "zhipu" ? "智谱 GLM" : "硅基流动",
+        hasKey,
+        tier: {
+          fast: process.env.AI_MODEL_FAST || pv.defaultModel,
+          smart: process.env.AI_MODEL_SMART || "",
+          smartReady: !!process.env.AI_MODEL_SMART
+        },
+        quota: { used: q.used, limit: q.limit, day: dayKey() },
+        cache: { store: CACHE_STORE, ttlDays: Math.round(CACHE_TTL_MS / 86400000) }
+      });
+    }
     return json(405, { error: "仅支持 POST 请求" });
   }
   if (!sameOrigin(req)) {
     return json(403, { error: "仅本站页面可调用 AI 服务" });
   }
   if (!allowRate(req)) {
-    return json(429, { error: "请求过于频繁，请稍后再试" });
+    return json(429, { error: "请求过于频繁，请稍后再试", code: "AI_RATE" });
+  }
+  const quota = allowDaily(req);
+  if (!quota.ok) {
+    return json(429, {
+      error: "今日 AI 调用额度已用完（" + quota.used + "/" + quota.limit + "），明天自动恢复；可先手动批阅",
+      code: "AI_QUOTA"
+    });
   }
 
   let payload = {};
@@ -222,11 +283,16 @@ export default async (req) => {
     return json(500, { error: `服务端尚未配置 ${provider.envKey} 环境变量` });
   }
 
+  // 档位：fast（默认，免费/低成本）| smart（付费增强，未配置时回落 fast 并在头里标注）
+  const wantTier = String(payload.tier || "fast").toLowerCase() === "smart" ? "smart" : "fast";
+  const tierModel = wantTier === "smart" ? process.env.AI_MODEL_SMART : process.env.AI_MODEL_FAST;
+  const tierFallback = wantTier === "smart" && !tierModel;
+
   // 前端传来的 model 若不属于当前厂商（例如切到硅基后仍带智谱模型名），回退到当前厂商默认模型。
   const incomingModel = payload.model || "";
-  const model = incomingModel && incomingModel.includes(provider.modelPrefix)
-    ? incomingModel
-    : provider.defaultModel;
+  const model = tierModel
+    || (incomingModel && incomingModel.includes(provider.modelPrefix) ? incomingModel : provider.defaultModel);
+  const tierHeader = tierFallback ? "fast(fallback)" : wantTier;
 
   // —— 命中缓存则直接回放，零上游调用、零算力消耗 ——
   const useCache = payload.cache !== false;
@@ -235,7 +301,7 @@ export default async (req) => {
     : "";
   if (useCache) {
     const cached = await cacheGet(cKey);
-    if (cached) return sseResponse(cached, "hit");
+    if (cached) return sseResponse(cached, "hit", { provider: providerName, model, tier: tierHeader });
   }
 
   const ctrl = new AbortController();
@@ -261,16 +327,21 @@ export default async (req) => {
     });
   } catch (e) {
     clearTimeout(timer);
-    return json(502, { error: "转发到上游模型失败：" + e.message });
+    return json(503, { error: "AI 服务暂时不可用，请稍后重试或先手动批阅", code: "AI_UNAVAILABLE", detail: String(e.message || e) });
   }
 
   // 上游错误：读取错误 JSON 并透传状态码（非流式）。
   if (!upstream.ok) {
     const data = await upstream.json().catch(() => ({}));
     clearTimeout(timer);
-    return new Response(JSON.stringify(data), {
-      status: upstream.status,
-      headers: { "Content-Type": "application/json; charset=utf-8" }
+    // 402/403/429 多半是额度或密钥问题，明确告诉前端可降级手动操作
+    const hint = (upstream.status === 402 || upstream.status === 429)
+      ? "上游额度不足或限流，可稍后再试或手动批阅"
+      : "上游模型返回错误";
+    return json(upstream.status === 402 ? 429 : upstream.status, {
+      error: (data && (data.error?.message || data.message)) || hint,
+      code: "AI_UPSTREAM",
+      upstreamStatus: upstream.status
     });
   }
 
@@ -294,7 +365,10 @@ export default async (req) => {
       "Content-Type": "text/event-stream; charset=utf-8",
       "Cache-Control": "no-cache, no-transform",
       "X-Accel-Buffering": "no",
-      "X-AI-Cache": useCache ? "miss" : "off"
+      "X-AI-Cache": useCache ? "miss" : "off",
+      "X-AI-Provider": providerName,
+      "X-AI-Model": encodeURIComponent(model),
+      "X-AI-Tier": tierHeader
     }
   });
 };

@@ -506,7 +506,9 @@ export default async (req) => {
   // ---------- 鉴权 ----------
   let resolved;
   try {
-    resolved = await resolveActor(req);
+    // 「学生查本人明细」是学生端学习台看成绩用的只读接口，按学生身份放行（路由内再校验 id 必须等于本人）
+    const wantSelf = req.method === "GET" && qAction === "student-detail";
+    resolved = await resolveActor(req, wantSelf);
   } catch (e) {
     return json(502, { error: "鉴权服务暂不可用：" + e.message });
   }
@@ -851,7 +853,9 @@ export default async (req) => {
     if (!id) return json(400, { error: "缺少学生 id" });
     const profiles = await fetchAllProfiles(actor);
     const me2 = profiles.find(function (p) { return p.id === id; });
-    if (!me2 || !inScope(actor, me2)) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
+    // 学生本人可查自己的明细（用于学习台「我的成绩」看板），教师/管理员按管辖范围
+    const self = actor && actor.id && actor.id === id;
+    if (!me2 || (!inScope(actor, me2) && !self)) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
 
     const recUrl = SUPABASE_URL + "/rest/v1/activity_records?user_id=eq." + encodeURIComponent(id) +
       "&select=tool,score,duration_sec,payload,created_at&order=created_at.desc&limit=500";
