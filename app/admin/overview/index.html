@@ -92,6 +92,10 @@
 
     <div class="card">
       <h2>班级健康度 <span class="tip" id="clsTip"></span></h2>
+      <div class="clu-group" style="margin:0 0 10px">
+        <button class="btn btn-ghost btn-sm" type="button" id="clsExport">导出 CSV</button>
+        <span class="tip">只导出当前页面的统计口径（人数 / 近 7 日活跃 / 活跃率 / 待批），不含学生个人信息。</span>
+      </div>
       <div id="clsBox"><p class="tip">加载中…</p></div>
       <p class="tip" style="margin-top:8px">只读口径：人数＝该班学生账号数；近 7 日活跃＝近 7 天有练习记录的人数；待批＝该班已发布作业里未判分的主观题份数。活跃率低于 30% 标红、30–60% 标黄、60% 以上标绿；这里只做查看，不改教学数据。</p>
     </div>
@@ -146,6 +150,8 @@
   }
   function showGate(t){ gate.classList.remove("hidden"); panel.classList.add("hidden"); if(t) q("gateMsg").textContent=t; }
   function fmt(n){ return n==null?"—":Number(n).toLocaleString("zh-CN"); }
+  function ymd(){ var d=new Date(), p=function(n){ return String(n).length<2?("0"+n):String(n); };
+    return ""+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()); }
   function stat(label,val,note){ return '<div class="stat"><b>'+fmt(val)+'</b><span>'+esc(label)+'</span>'+(note?'<i>'+esc(note)+'</i>':'')+'</div>'; }
   function toolLabel(k){
     var M={aalts:"听力训练 AALTS",aarts:"阅读训练 AARTS",awts:"写作翻译自评",writing:"写作翻译自评",
@@ -198,6 +204,15 @@
             '<td><span class="badge '+cls+'">'+rate+'%</span></td><td>'+(x.pending?('<span class="badge warn">'+fmt(x.pending)+'</span>'):'0')+'</td></tr>';
         }).join("")+'</tbody></table></div>';
     }
+    var ce=q("clsExport");
+    if(ce) ce.onclick=function(){
+      if(!ch.length){ alert("当前没有可导出的班级数据。"); return; }
+      var rows=[["班级","学生数","近7日活跃","活跃率(%)","待批主观题"]];
+      ch.forEach(function(x){ rows.push([x.cls,x.total,x.active7,(Number(x.rate||0)),x.pending||0]); });
+      var fn=(window.CLUI&&CLUI.csv)?CLUI.csv(rows,"班级健康度-"+ymd()+".csv"):false;
+      if(fn) q("clsTip").textContent="已导出 "+fn+"（"+(rows.length-1)+" 行）";
+      else alert("导出失败：浏览器不支持或数据为空。");
+    };
 
     // 按班级并列（默认各班独立；点「合并统计」才追加合计行）
     var bcRows=(d.class_health||[]).slice().sort(function(a,b){ return (b.total||0)-(a.total||0); });
@@ -230,23 +245,16 @@
     renderByClass(bcShow);
     var bcBtn=q("bcMerge");
     if(bcBtn) bcBtn.onclick=function(){ bcShow=!bcShow; renderByClass(bcShow); };
-    // 导出当前所见（默认各班；点了「合并统计」时含全站合计行）
-    function csvCell(v){ var t=(v==null?"":String(v)); return /[",\n]/.test(t)?('"'+t.replace(/"/g,'""')+'"'):t; }
+    // 导出当前所见（默认各班；点了「合并统计」时含全站合计行）；与健康度共用 CLUI.csv
     var bcExp=q("bcExport");
     if(bcExp) bcExp.onclick=function(){
       if(!bcRows.length){ alert("当前没有可导出的班级数据。"); return; }
       var rows=[["班级","学生数","近7日活跃","近30天练习","已交作业","作业均分","待批"]];
       bcRows.forEach(function(x){ rows.push([x.cls,x.total,x.active7,x.records,x.hw_sub,(x.hw_avg==null?"":x.hw_avg),x.pending||0]); });
       if(bcShow && bcTotal){ rows.push([bcTotal.cls+"（合计）",bcTotal.total,bcTotal.active7,bcTotal.records,bcTotal.hw_sub,(bcTotal.hw_avg==null?"":bcTotal.hw_avg),bcTotal.pending||0]); }
-      var csv="\ufeff"+rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n");
-      var dt=new Date(), pad=function(n){ return String(n).length<2?("0"+n):String(n); };
-      var name="按班级并列-"+dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate())+".csv";
-      try{
-        var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
-        var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
-        document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
-        q("bcTip").textContent="已导出 "+name+"（"+(rows.length-1)+" 行）";
-      }catch(e){ alert("导出失败："+(e&&e.message?e.message:"浏览器不支持")); }
+      var fn=(window.CLUI&&CLUI.csv)?CLUI.csv(rows,"按班级并列-"+ymd()+".csv"):false;
+      if(fn) q("bcTip").textContent="已导出 "+fn+"（"+(rows.length-1)+" 行）";
+      else alert("导出失败：浏览器不支持或数据为空。");
     };
 
     var list=(d.practice.byTool||[]);

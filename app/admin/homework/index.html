@@ -1016,7 +1016,12 @@ D"></textarea>
         say("按规则给分：准备写入 "+jobsF.length+" 份 …");
         var nF=await submit(jobsF);
         af.disabled=false;
-        if(nF){ document.body.removeChild(mask); openResults(x); loadList(); }
+        if(nF){
+          document.body.removeChild(mask); openResults(x); loadList();
+          setTimeout(function(){
+            try{ if(window.CLUI&&CLUI.toast) CLUI.toast("已按规则写入 "+nF+" 份，建议抽查 3–5 份再定稿"); }catch(e){}
+          },260);
+        }
         return;
       }
       if(e.target===mask){ document.body.removeChild(mask); return; }

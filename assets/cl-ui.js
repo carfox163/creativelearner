@@ -337,8 +337,31 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 
+  // 通用 CSV 导出：rows 为二维数组（第一行当表头），带 BOM 便于 Excel 直接打开
+  function csvDownload(rows, filename) {
+    if (!rows || !rows.length) return false;
+    var cell = function (v) {
+      var t = (v == null ? "" : String(v));
+      return /[",\n\r]/.test(t) ? ('"' + t.replace(/"/g, '""') + '"') : t;
+    };
+    var csv = "\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n");
+    var d = new Date(), pad = function (n) { return String(n).length < 2 ? ("0" + n) : String(n); };
+    var name = filename || ("导出-" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + ".csv");
+    try {
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) {} }, 1500);
+      return name;
+    } catch (e) { return false; }
+  }
+
   window.CLUI = {
     esc: esc,
+    csv: csvDownload,
     navCurrent: navCurrent,
     tableCards: tableCards,
     refresh: refresh,
