@@ -504,6 +504,50 @@ export default async (req) => {
     return json(200, { homework: hw, submissions: subsOut, students: Array.isArray(students) ? students : [] });
   }
 
+  // ---- 共享组（多班共享一份作业）合并统计 ----
+  if (req.method === "GET" && action === "results-group") {
+    if (!isStaff) return json(403, { error: "仅教师与管理员可查看全班结果" });
+    const g = String(url.searchParams.get("group") || "");
+    if (!g) return json(400, { error: "缺少共享组标识" });
+    const hu = await fetch(SUPABASE_URL + "/rest/v1/homework?share_group=eq." + encodeURIComponent(g) +
+      "&select=id,class_name,title,total_score,question_count,status&limit=50", { headers: sbHeaders() });
+    const hws = hu.ok ? await hu.json().catch(function () { return []; }) : [];
+    if (!Array.isArray(hws) || !hws.length) return json(404, { error: "该共享组不存在" });
+    for (const h of hws) if (!inScope(actor, h.class_name)) return json(403, { error: "不在你的管辖班级范围" });
+
+    const groups = [];
+    let mStudents = 0, mSubs = 0, mScoreSum = 0;
+    for (const h of hws) {
+      const su = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=eq." + encodeURIComponent(h.id) +
+        "&select=student_id,score,submitted_at&limit=2000", { headers: sbHeaders() });
+      const subs = su.ok ? await su.json().catch(function () { return []; }) : [];
+      const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(h.class_name) +
+        "&role=eq.student&banned=eq.false&select=id&limit=2000", { headers: sbHeaders() });
+      const stu = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+      const arr = Array.isArray(subs) ? subs : [];
+      const done = new Set(arr.filter(function (x) { return x.score != null; }).map(function (x) { return x.student_id; }));
+      let sum = 0, cnt = 0;
+      arr.forEach(function (x) { if (x.score != null) { sum += pct(x.score, h.total_score); cnt++; } });
+      const n = Array.isArray(stu) ? stu.length : 0;
+      mStudents += n; mSubs += cnt; mScoreSum += sum;
+      groups.push({
+        class_name: h.class_name, homework_id: h.id, title: h.title,
+        total_score: h.total_score, question_count: h.question_count, status: h.status,
+        students: n, submitted: cnt, missing: Math.max(0, n - cnt),
+        graded: done.size, avg: cnt ? Math.round(sum / cnt * 10) / 10 : null
+      });
+    }
+    return json(200, {
+      share_group: g,
+      classes: groups,
+      merged: {
+        classes: groups.length, students: mStudents, submitted: mSubs,
+        missing: Math.max(0, mStudents - mSubs),
+        avg: mSubs ? Math.round(mScoreSum / mSubs * 10) / 10 : null
+      }
+    });
+  }
+
   // ================= POST =================
   if (req.method !== "POST") return json(405, { error: "仅支持 GET / POST" });
 
@@ -680,6 +724,19 @@ export default async (req) => {
 
     const kind = body.kind === "exam" ? "exam" : "homework";
     const status = body.status === "draft" ? "draft" : "published";
+    // —— 多班共享（2026-12-28）：一次发布到多个班，各班一行、同一 share_group，学生端查询不变、各班独立统计 ——
+    let clsList = Array.isArray(body.class_names)
+      ? body.class_names.map(function (c) { return clean(c, 40); }).filter(Boolean)
+      : [];
+    clsList = Array.from(new Set(clsList));
+    if (!clsList.length) clsList = [cls];
+    if (clsList.indexOf(cls) < 0) clsList.unshift(cls);
+    for (const c of clsList) {
+      if (!inScope(actor, c)) return json(403, { error: "你只能给本人管辖的班级发布（不包含：" + c + "）" });
+    }
+    const shareGroup = clsList.length > 1
+      ? ("sg_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8))
+      : null;
     // 截止时间默认：未填时取后台配置的「本学期期末」；未配置则不过期（null）
     const termEnd = await getSetting("term_end_at");
     const dueIso = body.due_at ? new Date(body.due_at).toISOString() : (termEnd || null);
@@ -704,13 +761,70 @@ export default async (req) => {
       author_id: actor.id,
       author_name: actor.name
     };
+    const rows = clsList.map(function (c) {
+      return Object.assign({}, row, { class_name: c, share_group: shareGroup });
+    });
     const up = await fetch(SUPABASE_URL + "/rest/v1/homework", {
-      method: "POST", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(row)
+      method: "POST", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(rows)
     });
     if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "发布失败", detail: d }); }
     const created = await up.json().catch(function () { return []; });
-    return json(200, { ok: true, id: (Array.isArray(created) ? created[0] : created || {}).id || null,
-      message: (status === "draft" ? "已存为草稿" : "已发布") + "：" + title + "（" + questions.length + " 题，卷面 " + totalScore + " 分，学生成绩按百分制换算）" });
+    const cl = Array.isArray(created) ? created : [created];
+    return json(200, { ok: true, id: (cl[0] || {}).id || null, ids: cl.map(function (x) { return x && x.id; }).filter(Boolean),
+      class_names: clsList, share_group: shareGroup,
+      message: (status === "draft" ? "已存为草稿" : "已发布") + "：" + title + "（" + questions.length + " 题，卷面 " + totalScore + " 分）"
+        + (clsList.length > 1 ? "，同步 " + clsList.length + " 个班（" + clsList.join("、") + "），各班独立收卷与统计" : "（学生成绩按百分制换算）") });
+  }
+
+  // ---------------- 多班共享：把已发布的这份作业同步到其他班级 ----------------
+  if (action2 === "share-to") {
+    if (!isStaff) return json(403, { error: "仅教师与管理员可同步作业" });
+    const id0 = clean(body.id, 40);
+    if (!id0) return json(400, { error: "缺少作业 id" });
+    const hu = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id0) + "&limit=1", { headers: sbHeaders() });
+    const hr = hu.ok ? await hu.json().catch(function () { return []; }) : [];
+    const src = Array.isArray(hr) ? hr[0] : null;
+    if (!src) return json(404, { error: "作业不存在" });
+    if (!inScope(actor, src.class_name)) return json(403, { error: "不在你的管辖班级范围" });
+    let targets = Array.isArray(body.class_names) ? body.class_names.map(function (c) { return clean(c, 40); }).filter(Boolean) : [];
+    targets = Array.from(new Set(targets)).filter(function (c) { return c !== src.class_name; });
+    if (!targets.length) return json(400, { error: "请至少选择一个要同步的其他班级" });
+    for (const c of targets) if (!inScope(actor, c)) return json(403, { error: "不在你的管辖班级范围：" + c });
+
+    const g = src.share_group || ("sg_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+    // 原行补上共享组（若是单班新建的）
+    if (!src.share_group) {
+      await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id0), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify({ share_group: g })
+      });
+    }
+    // 该组里已有的班级不再重复插入
+    const gu = await fetch(SUPABASE_URL + "/rest/v1/homework?share_group=eq." + encodeURIComponent(g) + "&select=class_name&limit=50", { headers: sbHeaders() });
+    const gs = gu.ok ? await gu.json().catch(function () { return []; }) : [];
+    const have = new Set((Array.isArray(gs) ? gs : []).map(function (x) { return x.class_name; }));
+    const toAdd = targets.filter(function (c) { return !have.has(c); });
+
+    const rows = toAdd.map(function (c) {
+      return {
+        class_name: c, share_group: g, title: src.title, kind: src.kind,
+        instructions: src.instructions, source: src.source, paper_ref: src.paper_ref || null,
+        paper_json: src.paper_json, question_count: src.question_count, total_score: src.total_score,
+        open_at: src.open_at, due_at: src.due_at, allow_late: src.allow_late, late_due_at: src.late_due_at,
+        auto_grade: src.auto_grade, status: src.status, author_id: actor.id, author_name: actor.name
+      };
+    });
+    let ids = [];
+    if (rows.length) {
+      const ins = await fetch(SUPABASE_URL + "/rest/v1/homework", {
+        method: "POST", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(rows)
+      });
+      if (!ins.ok) { const d = await ins.json().catch(function () { return {}; }); return json(ins.status, { error: "同步失败", detail: d }); }
+      const made = await ins.json().catch(function () { return []; });
+      ids = (Array.isArray(made) ? made : []).map(function (x) { return x.id; });
+    }
+    return json(200, { ok: true, share_group: g, added: toAdd, skipped: targets.filter(function (c) { return have.has(c); }), ids: ids,
+      message: "已同步到 " + toAdd.length + " 个班" + (targets.length - toAdd.length ? ("（" + (targets.length - toAdd.length) + " 个班已有，跳过）") : "")
+        + "；各班独立收卷与统计，可在列表用「合并统计」看全组汇总" });
   }
 
   // ---------------- 修改 ----------------

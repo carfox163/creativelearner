@@ -455,21 +455,34 @@ D"></textarea>
       return;
     }
     listBody.innerHTML="";
+    var __groups={}, __order=[];
     rows.forEach(function(x){
+      var k=x.share_group||("one:"+x.id);
+      if(!__groups[k]){ __groups[k]=[]; __order.push(k); }
+      __groups[k].push(x);
+    });
+    __order.forEach(function(k){
+      var groupRows=__groups[k];
+      var x=groupRows[0];
+      var clsLabel = groupRows.length>1
+        ? (groupRows.length+" 个班（"+groupRows.map(function(a){return a.class_name;}).join("、")+"）")
+        : x.class_name;
       var tr=document.createElement("tr");
       var st={draft:'<span class="badge warn">草稿</span>',published:'<span class="badge ok">已发布</span>',closed:'<span class="badge ban">已关闭</span>'}[x.status]||x.status;
       tr.innerHTML="<td class='clu-main' data-label='标题'><b>"+esc(x.title)+"</b> <span class='clu-mobi'>· "+(x.kind==="exam"?"考试":"作业")+" · "+esc(x.class_name)+"</span></td>"+
-        "<td data-label='类型'>"+(x.kind==="exam"?"考试":"作业")+"</td><td data-label='班级'>"+esc(x.class_name)+"</td>"+
+        "<td data-label='类型'>"+(x.kind==="exam"?"考试":"作业")+"</td><td data-label='班级'>"+esc(clsLabel)+(groupRows.length>1?" <span class='badge ok'>共享</span>":"")+"</td>"+
         "<td data-label='题数/总分'>"+x.question_count+" 题 / "+x.total_score+" 分</td><td data-label='开始'>"+fmt(x.open_at)+"</td><td data-label='截止'>"+fmt(x.due_at)+"</td>"+
         "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
       var td=document.createElement("td");
-      [["结果",function(){openResults(x);}],
+      var __btns=[["结果",function(){openResults(x);}]];
+      if(groupRows.length>1) __btns.push(["合并统计",function(){openGroupResults(x,groupRows);}]);
+      __btns.concat([
        ["教师视角",function(){previewAsTeacher(x);}],
        ["学生视角",function(){previewAsStudent(x);}],
        [x.status==="published"?"关闭":"发布",function(){toggleStatus(x);}],
        ["改时间",function(){editTimes(x);}],
        ["公开分享",function(){shareHomework(x);}],
-       ["删除",function(){delHw(x);}]].forEach(function(pair){
+       ["删除",function(){delHw(x);}]]).forEach(function(pair){
         var b=document.createElement("button");b.className="btn btn-ghost btn-sm";b.type="button";b.textContent=pair[0];
         b.style.marginRight="4px";b.addEventListener("click",pair[1]);td.appendChild(b);
       });
@@ -548,6 +561,37 @@ D"></textarea>
   function previewAsTeacher(x){ return previewAs(x,"teacher"); }
 
   // ---------- 结果 ----------
+  // 多班共享组：合并统计（各班独立，另给全组汇总）
+  async function openGroupResults(x,groupRows){
+    await freshToken();
+    var g=x.share_group;
+    if(!g){ alert("该作业未加入共享组"); return; }
+    var res=await api("results-group","group="+encodeURIComponent(g));
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ alert(d.error||"读取失败"); return; }
+    var mask=document.createElement("div");mask.className="modal-mask";
+    var html='<div class="modal"><h3>'+esc(x.title)+' · 多班共享统计</h3><p class="tip">同一份题目、同样的开放与截止时间；各班独立收卷，下表另给全组汇总</p>';
+    html+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>班级</th><th>学生</th><th>已交</th><th>未交</th><th>均分(百分制)</th><th>状态</th></tr></thead><tbody>';
+    (d.classes||[]).forEach(function(c){
+      html+='<tr><td><b>'+esc(c.class_name)+'</b></td><td>'+c.students+'</td><td>'+c.submitted+'</td><td>'+(c.missing||0)+'</td><td>'+(c.avg==null?"—":c.avg)+'</td><td>'+esc(c.status||"")+'</td></tr>';
+    });
+    var m=d.merged||{};
+    html+='<tr style="background:#f4f8f6"><td><b>全组合计</b></td><td><b>'+m.students+'</b></td><td><b>'+m.submitted+'</b></td><td><b>'+(m.missing||0)+'</b></td><td><b>'+(m.avg==null?"—":m.avg)+'</b></td><td>'+m.classes+' 个班</td></tr>';
+    html+='</tbody></table></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost" id="gpCsv">导出本组汇总 CSV</button><button class="btn btn-primary" id="gpClose">关闭</button></div></div>';
+    mask.innerHTML=html; document.body.appendChild(mask);
+    function close(){ mask.remove(); }
+    mask.addEventListener("click",function(e){ if(e.target===mask) close(); });
+    mask.querySelector("#gpClose").addEventListener("click",close);
+    mask.querySelector("#gpCsv").addEventListener("click",function(){
+      var lines=[["班级","学生数","已交","未交","均分"].join(",")];
+      (d.classes||[]).forEach(function(c){ lines.push([c.class_name,c.students,c.submitted,c.missing,c.avg==null?"":c.avg].map(function(v){return '"'+String(v)+'"';}).join(",")); });
+      var m2=d.merged||{}; lines.push(["全组合计",m2.students,m2.submitted,m2.missing,m2.avg==null?"":m2.avg].map(function(v){return '"'+String(v)+'"';}).join(","));
+      var blob=new Blob([ "\ufeff"+lines.join("\n") ],{type:"text/csv;charset=utf-8"});
+      var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+      a.download=(x.title||"共享作业")+"-多班汇总.csv"; a.click();
+    });
+  }
+
   async function openResults(x){
     await freshToken();
     var res=await api("results","id="+encodeURIComponent(x.id));
@@ -1419,11 +1463,13 @@ D"></textarea>
     };
     await freshToken();
     say(edMsg,"正在提交…");
-    window.__lastPublishBody=body;
+    window.__lastPublishBody=body; window.__lastPublishIds=null;
     var res=await api("create",null,{method:"POST",body:JSON.stringify(body)});
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){say(edMsg,d.error||"发布失败",false);return;}
     say(edMsg,d.message||"已提交");
+    window.__lastPublishIds=(d.ids&&d.ids.length)?d.ids:[d.id];
+    if(d.share_group){ window.__lastPublishBody.share_group=d.share_group; }
     window.__lastPaper={title:title,instructions:document.getElementById("cInstr").value||"",
       class_name:cls,paper:{title:title,instructions:document.getElementById("cInstr").value||"",questions:clean}};
     document.getElementById("shareAfterBtn").classList.remove("hidden");
@@ -1452,24 +1498,18 @@ D"></textarea>
   document.getElementById("syncGoBtn").addEventListener("click",async function(){
     var base=window.__lastPublishBody;
     var msg=document.getElementById("syncMsg");
-    if(!base){ msg.textContent="请先发布一份作业"; return; }
     var picked=Array.prototype.map.call(document.querySelectorAll(".sync-cls"),function(el){ return el.checked?el.value:null; }).filter(Boolean);
     if(!picked.length){ msg.textContent="请至少勾选一个班级"; return; }
+    var hid=(window.__lastPublishIds&&window.__lastPublishIds[0])||"";
     this.disabled=true; msg.textContent="正在同步到 "+picked.length+" 个班级…";
-    var ok=0, fail=[];
-    for(var i=0;i<picked.length;i++){
-      var b=JSON.parse(JSON.stringify(base)); b.class_name=picked[i];
-      try{
-        await freshToken();
-        var res=await api("create",null,{method:"POST",body:JSON.stringify(b)});
-        var d=await res.json().catch(function(){return{};});
-        if(res.ok){ ok++; } else { fail.push(picked[i]+"："+(d.error||("HTTP "+res.status))); }
-      }catch(e){ fail.push(picked[i]+"："+(e&&e.message||e)); }
-    }
+    try{
+      await freshToken();
+      var res=await api("share-to",null,{method:"POST",body:JSON.stringify({action:"share-to",id:hid,class_names:picked})});
+      var d=await res.json().catch(function(){return{};});
+      if(!res.ok){ msg.textContent=d.error||"同步失败"; }
+      else{ msg.textContent=d.message||"已同步（多班共享，各班独立统计）"; await loadList(); if(window.__refreshSyncPicker) window.__refreshSyncPicker(); }
+    }catch(e){ msg.textContent="同步失败："+(e&&e.message||e); }
     this.disabled=false;
-    msg.textContent="同步完成：成功 "+ok+" 个班"+(fail.length?("；失败 "+fail.length+" 个："+fail.join(" / ")):"");
-    await loadList();
-    if(!fail.length) setTimeout(function(){ document.getElementById("syncPanel").classList.add("hidden"); },1200);
   });
 
   // ---------- 绑定 ----------

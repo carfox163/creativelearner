@@ -110,6 +110,9 @@
         <div style="flex:0 0 auto"><button class="btn primary" onclick="drawOne()">🎲 抽一套</button></div>
       </div>
       <div class="muted" style="margin-top:8px" id="libHint">—</div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);margin-top:6px;cursor:pointer">
+        <input type="checkbox" id="useAiPool" checked style="width:auto;margin:0"> 优先从「AI 新题池」抽（AI 出过的题会去重入库，可反复练）
+      </label>
     </div>
 
     <!-- AI 出题 -->
@@ -155,7 +158,7 @@
     <h2 class="sec">③ 我的作答 <span class="muted" id="draftHint"></span></h2>
     <textarea id="draft" rows="10" placeholder="在这里写作 / 翻译（自动存本地草稿）"></textarea>
     <div class="countbar">
-      <span>词数 <b id="wordCount">0</b> / 目标 <span id="wordTarget">—</span></span>
+      <span><b id="unitLabel">词数</b> <b id="wordCount">0</b> / 目标 <span id="wordTarget">—</span></span>
       <span>字符 <b id="charCount">0</b></span>
       <span>计时 <span class="timer" id="timer">--:--</span></span>
       <button class="btn ghost" onclick="toggleTimer()" id="timerBtn">▶ 开始计时</button>
@@ -217,6 +220,7 @@ let timerLeft=0, timerId=null, timerRunning=false;
 
 const RUBRIC_W=[{dim:"content",name:"内容切题",max:5,desc:"切题、要点完整、有细节支撑"},{dim:"structure",name:"结构连贯",max:4,desc:"分段合理、逻辑清楚、衔接自然"},{dim:"language",name:"语言表达",max:4,desc:"句式多样、用词准确"},{dim:"accuracy",name:"准确得体",max:2,desc:"语域与格式正确"}];
 const RUBRIC_T=[{dim:"accuracy",name:"信息完整",max:6,desc:"要点不漏译、不错译"},{dim:"language",name:"语言质量",max:6,desc:"语法正确、用词地道"},{dim:"structure",name:"衔接流畅",max:3,desc:"句间衔接自然、无逐句硬译"}];
+const RUBRIC_ZW=[{dim:"content",name:"内容切题",max:5,desc:"中心明确、材料具体、不跑题"},{dim:"structure",name:"结构清楚",max:4,desc:"分段合理、先后清楚、首尾照应"},{dim:"language",name:"语言通顺",max:4,desc:"句子通顺、用词准确、有细节"},{dim:"accuracy",name:"标点书写",max:2,desc:"标点正确、格式规范"}];
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -276,8 +280,28 @@ function setMode(m){
 
 /* ---------- 抽题 / 出题 / 自拟 ---------- */
 async function drawOne(){
+  const lv0=$("levelSel").value, ty0=$("typeSel").value;
+  const usePool=$("useAiPool")&&$("useAiPool").checked;
+  if(usePool){
+    try{
+      const r=await fetch("/api/awts-ai-bank?action=draw&level="+encodeURIComponent(lv0)+"&type="+encodeURIComponent(ty0),{cache:"no-cache"});
+      if(r.ok){
+        const j=await r.json();
+        if(j&&j.item){
+          const d=j.item;
+          useTask({source:"pool",file:"pool:"+d.id,poolId:d.id,level:d.level,type:d.type,title:d.title||("AI 题池 · "+(levels[d.level]||d.level)),
+            taskKind:d.type==="translation"?"ce_to_en":"essay",direction:d.direction,stem:d.stem,
+            requirements:d.requirements||[],model:d.model,notes:d.notes||[],
+            rubric:(d.rubric&&d.rubric.length)?d.rubric:(d.type==="translation"?RUBRIC_T:RUBRIC_W),
+            wordsMin:d.words_min,wordsMax:d.words_max,timeMin:d.time_min,total:d.total||15});
+          toast("已从 AI 新题池抽到一套");
+          return;
+        }
+      }
+    }catch(e){}
+  }
   const list=curList();
-  if(!list.length){ toast("该档该型暂无题目"); return; }
+  if(!list.length){ toast("该档该型暂无题目，可关闭「从 AI 新题池抽」或改用 AI 出题 / 自拟题目"); return; }
   const done=doneSet();
   const pool=list.filter(x=>!done.has(x.file));
   const arr=pool.length?pool:list;
@@ -303,12 +327,13 @@ function hideTask(){
 }
 function useTask(t){
   task=t;
+  t.isZh=String(t.level||"").startsWith("zh");
   $("taskNo").textContent=t.title||"";
   $("taskMeta").innerHTML=[
     t.level?'<span class="chip">'+(levels[t.level]||t.level)+'</span>':'',
     '<span class="chip">'+(typeNames[t.type]||t.type)+'</span>',
     t.taskKind?'<span class="chip">'+esc(t.taskKind)+'</span>':'',
-    t.wordsMin?'<span class="chip">建议 '+t.wordsMin+'–'+t.wordsMax+' 词</span>':'',
+    t.wordsMin?'<span class="chip">建议 '+t.wordsMin+'–'+t.wordsMax+(t.isZh?' 字':' 词')+'</span>':'',
     t.timeMin?'<span class="chip warn">限时 '+t.timeMin+' 分钟</span>':'',
     '<span class="chip">满分 '+(t.total||15)+'</span>',
     t.source==="ai"?'<span class="chip warn">AI 即席命题</span>':'',
@@ -318,9 +343,10 @@ function useTask(t){
   $("taskDir").style.display=t.direction?"":"none";
   $("taskStem").textContent=t.stem||"";
   $("taskReqs").innerHTML=(t.requirements||[]).map(x=>'<li>'+esc(x)+'</li>').join("");
-  $("wordTarget").textContent=t.wordsMin?(t.wordsMin+"–"+t.wordsMax):"—";
+  $("wordTarget").textContent=t.wordsMin?((t.wordsMin+"–"+t.wordsMax)+(t.isZh?" 字":" 词")):"—";
+  if($("unitLabel")) $("unitLabel").textContent=t.isZh?"字数":(t.type==="translation"?"词数":"词数");
   $("taskCard").style.display=""; $("answerCard").style.display="";
-  const rub=(t.rubric&&t.rubric.length)?t.rubric:(t.type==="translation"?RUBRIC_T:RUBRIC_W);
+  const rub=(t.rubric&&t.rubric.length)?t.rubric:(t.isZh?RUBRIC_ZW:(t.type==="translation"?RUBRIC_T:RUBRIC_W));
   t.rubric=rub;
   $("rubBody").innerHTML=rub.map(d=>'<tr><td><b>'+esc(d.name||d.dim)+'</b></td><td>'+d.max+'</td><td class="muted">'+esc(d.desc||"")+'</td></tr>').join("");
   $("rubTotal").textContent="满分 "+(rub.reduce((a,b)=>a+(b.max||0),0)||15);
@@ -390,7 +416,36 @@ async function aiMakeTask(){
   const lv=$("aiLevel").value, ty=$("aiType").value, topic=$("aiTopic").value.trim();
   const btn=$("aiTaskBtn"); btn.disabled=true; btn.textContent="🤖 出题中…";
   try{
-    const sys="你是中国高校英语命题组专家，熟悉中高考、四六级、考研、专四专八、雅思托福与 HSK 各档的写作/翻译命题规范。只输出严格JSON，不要解释。";
+    const isZhLevel=String(lv||"").startsWith("zh");
+    const sys=isZhLevel
+      ? "你是中国语文教学与命题专家，熟悉小学、初中、高中、大学语文作文（记叙文、说明文、议论文、应用文）的命题与评分规范。只输出严格JSON，不要解释。"
+      : "你是中国高校英语命题组专家，熟悉中高考、四六级、考研、专四专八、雅思托福与 HSK 各档的写作/翻译命题规范。只输出严格JSON，不要解释。";
+    if(isZhLevel){
+      const zhTask=[
+        "任务：命制 1 道"+(levels[lv]||lv)+"写作题，并给出参考范文。",
+        topic?("主题方向："+topic):"",
+        "要求：题干用中文（含题目与提示），文体与字数按学段（小学 250–400 字记叙文；初中 500–600 字记叙文或说明文；高中 700–800 字议论文或记叙文；大学 800 字以上议论文或应用文）。",
+        "输出JSON：{\"title\":\"中文标题\",\"direction\":\"写作要求（中文）\",\"stem\":\"题目与提示（中文）\",\"requirements\":[\"要求1\",\"要求2\"],\"model\":\"参考范文（中文）\",\"notes\":[\"亮点1\",\"亮点2\",\"亮点3\"],\"words_min\":数字,\"words_max\":数字,\"time_min\":数字}",
+        "范文必须原创、字数达标、不出现提示性括号或省略号。"
+      ].filter(Boolean).join("\n");
+      const r=await _aiPost({tier:"fast",maxTokens:2000,messages:[{role:"system",content:sys},{role:"user",content:zhTask}]});
+      const d=extractJson(r.content);
+      useTask({source:"ai",level:lv,type:"writing",title:d.title||(levels[lv]+"写作"),
+        taskKind:"zh_essay",direction:d.direction||"",stem:d.stem||"",requirements:d.requirements||[],
+        model:d.model||"",notes:d.notes||[],rubric:RUBRIC_ZW,
+        wordsMin:d.words_min||null,wordsMax:d.words_max||null,timeMin:d.time_min||40,total:15});
+      toast("AI 已出题，可开始作答");
+      if(profile){
+        try{
+          await fetch("/api/awts-ai-bank",{method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({action:"save",set:{level:lv,type:"writing",title:d.title||"",direction:d.direction||"",stem:d.stem||"",
+              model:d.model||"",requirements:d.requirements||[],notes:d.notes||[],rubric:RUBRIC_ZW,
+              tags:[levels[lv]||lv,"写作","AI命题"],words_min:d.words_min,words_max:d.words_max,time_min:d.time_min,total:15}})});
+        }catch(e){}
+      }
+      btn.disabled=false; btn.textContent="🤖 生成一套";
+      return;
+    }
     const task=[
       "任务：命制 1 道"+ (levels[lv]||lv) + (ty==="writing"?"英语写作题":"翻译题（中译英）") +"，并给出参考范文。",
       topic?("主题方向："+topic):"",
@@ -407,7 +462,22 @@ async function aiMakeTask(){
       model:d.model||"",notes:d.notes||[],rubric:(ty==="translation"?RUBRIC_T:RUBRIC_W),
       wordsMin:d.words_min||null,wordsMax:d.words_max||null,timeMin:d.time_min||null,
       total:(ty==="translation"?15:15)});
+    const t={source:"ai",level:lv,type:ty,title:d.title||(levels[lv]+typeNames[ty]),
+      taskKind:ty==="writing"?"ai_essay":"ce_to_en",direction:d.direction||"",stem:d.stem||"",requirements:d.requirements||[],
+      model:d.model||"",notes:d.notes||[],rubric:(ty==="translation"?RUBRIC_T:RUBRIC_W),
+      wordsMin:d.words_min||null,wordsMax:d.words_max||null,timeMin:d.time_min||null,total:15};
     toast("AI 已出题，可开始作答");
+    // 去重入库（登录后）
+    if(profile){
+      try{
+        const r2=await fetch("/api/awts-ai-bank",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({action:"save",set:{level:lv,type:ty,title:t.title,direction:t.direction,stem:t.stem,model:t.model,
+            requirements:t.requirements,notes:t.notes,rubric:t.rubric,tags:[levels[lv]||lv,typeNames[ty],"AI命题"],
+            words_min:t.wordsMin,words_max:t.wordsMax,time_min:t.timeMin,total:15}})});
+        const j2=await r2.json().catch(()=>({}));
+        if(j2&&j2.ok) toast(j2.duplicate?"AI 已出题（此题早前已在题池，未重复入库）":"AI 已出题并已入库，可在「AI 新题池」反复抽取");
+      }catch(e){}
+    }
   }catch(e){ toast("AI 出题失败："+(e.quota?e.message:e.message)); }
   btn.disabled=false; btn.textContent="🤖 生成一套";
 }
@@ -431,7 +501,8 @@ function wordCount(text){
 }
 function updateCount(){
   const v=$("draft").value, c=wordCount(v);
-  $("wordCount").textContent=(task&&task.type==="translation")?(c.en+" 词 / "+c.zh+" 汉字"):c.en;
+  if(task&&task.isZh && task.type==="writing"){ $("wordCount").textContent=c.zh+" 字"; }
+  else{ $("wordCount").textContent=(task&&task.type==="translation")?(c.en+" 词 / "+c.zh+" 汉字"):c.en; }
   $("charCount").textContent=v.length;
 }
 let saveTimer=null;
@@ -472,10 +543,19 @@ function selfCheck(){
   const lens=sents.map(s=>s.split(/\s+/).filter(Boolean).length);
   const avg=lens.length?(lens.reduce((a,b)=>a+b,0)/lens.length).toFixed(1):0;
   const low=text.toLowerCase(), usedC=CONNECTORS.filter(x=>low.includes(x));
-  $("statsBox").innerHTML=[["词数",c.en],["句子数",sents.length],["句均词数",avg],["衔接词",usedC.length]]
+  const zhMode=!!(task&&task.isZh);
+  $("statsBox").innerHTML=zhMode?[["字数",c.zh],["句数",sents.length],["段数",text.split(/\n+/).filter(x=>x.trim()).length],["汉字占比",(c.zh?Math.round(c.zh/Math.max(1,text.replace(/\s/g,"").length)*100):0)+"%"]]
+    :[["词数",c.en],["句子数",sents.length],["句均词数",avg],["衔接词",usedC.length]]
     .map(x=>'<div class="stat"><div class="num">'+x[1]+'</div><div class="label">'+x[0]+'</div></div>').join("");
   const checks=[];
-  if(task&&task.type==="translation"){
+  if(task&&task.isZh && task.type==="writing"){
+    const mn=task.wordsMin||240, mx=task.wordsMax||400;
+    checks.push([c.zh>=mn&&c.zh<=mx?"ok":"warn","字数 "+c.zh+"（目标 "+mn+"–"+mx+" 字）"]);
+    checks.push([!/[,.;:!?]/.test(text)?"ok":"warn",/[,.;:!?]/.test(text)?"出现半角英文标点，中文写作应用全角标点":"标点为全角，规范"]);
+    const paras=text.split(/\n+/).filter(x=>x.trim()).length;
+    checks.push([paras>=3?"ok":"warn","段落 "+paras+" 段（建议 3 段以上）"]);
+    checks.push([/[。！？]$/.test(text)?"ok":"warn","结尾标点"+(/[。！？]$/.test(text)?"完整":"缺失")]);
+  } else if(task&&task.type==="translation"){
     checks.push([c.zh>=40?"ok":"warn","译文汉字 "+c.zh]);
     checks.push([!/[，。；：]/.test(text)?"ok":"warn",/[，。；：]/.test(text)?"出现中文标点，请改为英文标点":"标点全为英文"]);
   }else{
@@ -484,7 +564,13 @@ function selfCheck(){
     checks.push([/^[A-Z]/.test(text)?"ok":"warn","首字母"+(/^[A-Z]/.test(text)?"已大写":"建议大写")]);
     checks.push([/[.!?]$/.test(text)?"ok":"warn","结尾标点"+(/[.!?]$/.test(text)?"完整":"缺失")]);
   }
-  checks.push([usedC.length?"ok":"warn",usedC.length?("已用衔接词："+usedC.slice(0,5).join("、")):"建议加入 however / therefore / for example 等衔接词"]);
+  if(task&&task.isZh){
+    const ZH_LINK=["首先","然后","接着","最后","因为","所以","虽然","但是","不仅如此","就这样","过了一会儿"];
+    const zhUsed=ZH_LINK.filter(x=>text.indexOf(x)>=0);
+    checks.push([zhUsed.length?"ok":"warn",zhUsed.length?("已用衔接词："+zhUsed.slice(0,5).join("、")):"建议加入 首先 / 然后 / 最后 / 因为 / 所以 等衔接词"]);
+  }else{
+    checks.push([usedC.length?"ok":"warn",usedC.length?("已用衔接词："+usedC.slice(0,5).join("、")):"建议加入 however / therefore / for example 等衔接词"]);
+  }
   $("checkList").innerHTML=checks.map(x=>'<div class="check-item"><span class="'+(x[0]==="ok"?"ok":"warn")+'">'+(x[0]==="ok"?"✔":"⚠")+'</span> '+esc(x[1])+'</div>').join("");
   $("checkCard").style.display=""; $("checkCard").scrollIntoView({behavior:"smooth",block:"start"});
 }

@@ -56,7 +56,7 @@
 </head>
 <body class="locked">
 <header class="top"><div class="top-inner">
-  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">AWTS 题库一览 · 写作 / 翻译</div><div class="brand-sub">Writing &amp; Translation Bank Overview · 每档每型目标 30 套</div></div></div>
+  <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">AWTS 题库一览 · 写作 / 翻译</div><div class="brand-sub">Writing &amp; Translation Bank Overview · 每档每型目标 30 套 · 中文档只出写作</div></div></div>
   <div class="navrow"><a class="solid" href="index.html">进入练习</a><a href="../../index.html">返回主页</a><a href="../admin/">管理控制台</a></div>
 </div></header>
 
@@ -137,14 +137,17 @@ function counts(){
 function render(){
   const c=counts();
   const lvIds=Object.keys(LEVELS).length?Object.keys(LEVELS):[...new Set(all.map(x=>x.level))];
-  const total=all.length, target=lvIds.length*2*TARGET;
-  const fullCells=lvIds.filter(lv=>((c[lv+"|writing"]||0)>=TARGET)&&((c[lv+"|translation"]||0)>=TARGET)).length;
+  const isZhLv=lv=>String(lv||"").indexOf("zh_")===0;   // 大中小学中文写作档不出翻译
+  const typesOf=lv=>isZhLv(lv)?["writing"]:["writing","translation"];
+  const total=all.length;
+  const target=lvIds.reduce((a,lv)=>a+typesOf(lv).length*TARGET,0);
+  const fullCells=lvIds.filter(lv=>typesOf(lv).every(tp=>(c[lv+"|"+tp]||0)>=TARGET)).length;
   $("kpis").innerHTML=[
     ["在库套数",total],["目标套数",target],["完成度",(target?Math.round(total/target*100):0)+"%"],["达标档数",fullCells+"/"+lvIds.length]
   ].map(x=>'<div class="kpi"><div class="num">'+x[1]+'</div><div class="label">'+x[0]+'</div></div>').join("");
   const pct=target?Math.min(100,Math.round(total/target*100)):0;
   $("barFill").style.width=pct+"%";
-  $("progText").textContent="共 "+lvIds.length+" 个难度档 × 写作/翻译 2 型 × 目标 30 套 = "+target+" 套；当前缺口 "+Math.max(0,target-total)+" 套。";
+  $("progText").textContent="共 "+lvIds.length+" 个难度档（英文档与 HSK 为写作+翻译两型，大中小学中文档只出写作）× 目标 30 套 = "+target+" 套；当前缺口 "+Math.max(0,target-total)+" 套。";
   // 矩阵
   const rows=lvIds.map(lv=>{
     const w=c[lv+"|writing"]||0, t=c[lv+"|translation"]||0, s=w+t, gap=Math.max(0,TARGET-w)+Math.max(0,TARGET-t);
