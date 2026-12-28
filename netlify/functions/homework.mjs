@@ -959,7 +959,7 @@ export default async (req) => {
       });
     }
     // 该组里已有的班级不再重复插入
-    const gu = await fetch(SUPABASE_URL + "/rest/v1/homework?share_group=eq." + encodeURIComponent(g) + "&select=class_name&limit=50", { headers: sbHeaders() });
+    const gu = await fetch(SUPABASE_URL + "/rest/v1/homework?share_group=eq." + encodeURIComponent(g) + "&select=class_name&limit=500", { headers: sbHeaders() });
     const gs = gu.ok ? await gu.json().catch(function () { return []; }) : [];
     const have = new Set((Array.isArray(gs) ? gs : []).map(function (x) { return x.class_name; }));
     const toAdd = targets.filter(function (c) { return !have.has(c); });
@@ -992,7 +992,7 @@ export default async (req) => {
     if (!isStaff) return json(403, { error: "仅教师与管理员可修改" });
     const id = clean(body.id, 40);
     if (!id) return json(400, { error: "缺少作业 id" });
-    const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&select=id,class_name,status&limit=1", { headers: sbHeaders() });
+    const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&select=id,class_name,status,share_group&limit=1", { headers: sbHeaders() });
     const hrows = hup.ok ? await hup.json().catch(function () { return []; }) : [];
     const hw = Array.isArray(hrows) ? hrows[0] : null;
     if (!hw) return json(404, { error: "作业不存在" });
@@ -1015,7 +1015,20 @@ export default async (req) => {
       method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }), body: JSON.stringify(patch)
     });
     if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "修改失败", detail: d }); }
-    return json(200, { ok: true, message: "已更新" });
+    // 多班共享组：改标题/说明/时间/状态要同步到同组所有班，否则会出现「一班改了截止、别的班没改」
+    // 题目本身（paper_json）不在 patch 里，不会被这里带上，避免误改别人的卷子
+    let synced = 0;
+    if (hw.share_group) {
+      const syncUp = await fetch(SUPABASE_URL + "/rest/v1/homework?share_group=eq." +
+        encodeURIComponent(hw.share_group) + "&id=neq." + encodeURIComponent(id), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(patch)
+      });
+      if (syncUp.ok) {
+        const made = await syncUp.json().catch(function () { return []; });
+        synced = Array.isArray(made) ? made.length : 0;
+      }
+    }
+    return json(200, { ok: true, synced: synced, message: "已更新" + (synced ? ("（同组另有 " + synced + " 个班已同步）") : "") });
   }
 
   // ---------------- 删除 ----------------

@@ -596,6 +596,13 @@
             arr=arr.filter(function(x){ return x&&x.hw!==cur.id; });
             arr.unshift({hw:cur.id,title:cur.title||"作业",n:n,types:tp,at:new Date().toISOString()});
             localStorage.setItem("cl_redo_fixed_v1",JSON.stringify(arr.slice(0,20)));
+            if(window.CLAuth&&window.CLAuth.getAccessToken){
+              window.CLAuth.getAccessToken().then(function(tk){
+                if(!tk) return;
+                fetch("/api/review-state",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
+                  body:JSON.stringify({key:"fixed",value:arr.slice(0,20)})}).catch(function(){});
+              }).catch(function(){});
+            }
           }catch(e){}
         }
         function paintRedoStat(){
@@ -755,6 +762,14 @@
         arrT=arrT.filter(function(x){ return x && x.hw!==cur.id; });
         arrT.unshift({hw:cur.id,title:cur.title||"",nos:thin,at:new Date().toISOString()});
         localStorage.setItem(TKEY,JSON.stringify(arrT.slice(0,20)));
+        var _tn=arrT.slice(0,20);
+        if(window.CLAuth&&window.CLAuth.getAccessToken){
+          window.CLAuth.getAccessToken().then(function(_tk){
+            if(!_tk) return;
+            fetch("/api/review-state",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+_tk},
+              body:JSON.stringify({key:"thin",value:_tn})}).catch(function(){});
+          }).catch(function(){});
+        }
       }catch(e){}
     }
     await freshToken();

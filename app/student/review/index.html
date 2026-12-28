@@ -240,6 +240,57 @@
   }
 
   /* ---------- 本周 15 分钟计划：把标签与错题铺到这一周 ---------- */
+  // 状态同步：服务端优先、本机兜底。写时先写本机再同步，失败不影响本地使用
+  function syncState(key, value){
+    try{
+      if(!window.CLAuth||!window.CLAuth.getAccessToken) return;
+      window.CLAuth.getAccessToken().then(function(tk){
+        if(!tk) return;
+        fetch("/api/review-state",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tk},
+          body:JSON.stringify({key:key,value:value})}).catch(function(){});
+      }).catch(function(){});
+    }catch(e){}
+  }
+  var STATE_KEYS = { thin: "cl_hw_thin_v1", fixed: "cl_redo_fixed_v1" };
+  // 两份列表按 hw 合并：同一份作业取 at 更新的那条，其余按时间倒序，最多 20
+  function mergeList(a, b){
+    var out={}, push=function(x){
+      if(!x||!x.hw) return;
+      var cur=out[x.hw];
+      if(!cur || String(x.at||"")>String(cur.at||"")) out[x.hw]=x;
+    };
+    (Array.isArray(a)?a:[]).forEach(push);
+    (Array.isArray(b)?b:[]).forEach(push);
+    return Object.keys(out).map(function(k){ return out[k]; })
+      .sort(function(x,y){ return String(y.at||"").localeCompare(String(x.at||"")); }).slice(0,20);
+  }
+  async function pullState(){
+    try{
+      if(!window.CLAuth||!window.CLAuth.getAccessToken) return;
+      var tk=await window.CLAuth.getAccessToken(); if(!tk) return;
+      var r=await fetch("/api/review-state",{headers:{"Authorization":"Bearer "+tk}});
+      if(!r.ok) return;
+      var d=await r.json().catch(function(){return{};});
+      var items=(d&&d.items)||{};
+      Object.keys(STATE_KEYS).forEach(function(k){
+        var local=null; try{ local=JSON.parse(localStorage.getItem(STATE_KEYS[k])||"null"); }catch(e){}
+        var remote=items[k];
+        if(remote==null) return;
+        // 合并而不是覆盖：本机与别的设备各记一份，按作业去重、取较新的一条
+        var merged=mergeList(local, remote);
+        try{ localStorage.setItem(STATE_KEYS[k],JSON.stringify(merged)); }catch(e){}
+        if(JSON.stringify(merged)!==JSON.stringify(remote)) syncState(k, merged);
+      });
+      var w=items.week;
+      if(w&&w.mon===mondayOf()){
+        var lw=null; try{ lw=JSON.parse(localStorage.getItem(WEEK_LS)||"null"); }catch(e){}
+        if(!lw||lw.mon!==w.mon||JSON.stringify(lw.done)!==JSON.stringify(w.done)){
+          try{ localStorage.setItem(WEEK_LS,JSON.stringify(w)); }catch(e){}
+        }
+      }
+    }catch(e){}
+  }
+
   var WEEK_LS = "review_week_v1";
   var DAY_NAME = ["周一","周二","周三","周四","周五","周六","周日"];
   function fmtD(d){ function p(n){ return (n<10?"0":"")+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
@@ -247,7 +298,8 @@
   function weekStore(){
     var st={mon:"",done:{}};
     try{ var raw=JSON.parse(localStorage.getItem(WEEK_LS)||"null"); if(raw&&typeof raw==="object") st=raw; }catch(e){}
-    if(st.mon!==mondayOf()){ st={mon:mondayOf(),done:{}}; try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){} }
+    if(st.mon!==mondayOf()){ st={mon:mondayOf(),done:{}}; try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){}
+      syncState("week", st); }
     return st;
   }
   // 打勾后顺手把本周进度上传（同一账号换设备/清缓存不丢）；失败不影响本地
@@ -268,7 +320,7 @@
         if(p.mon!==mon) continue;
         var st=weekStore(), changed=false;
         (p.done||[]).forEach(function(d){ var k=Number(d); if(k>=0&&k<7&&!st.done[k]){ st.done[k]=true; changed=true; } });
-        if(changed){ try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){} renderWeek(); }
+        if(changed){ try{ localStorage.setItem(WEEK_LS,JSON.stringify(st)); }catch(e){} syncState("week", st); renderWeek(); }
         break;                                   // 只认本周最新一条
       }
     }catch(e){}
@@ -445,6 +497,7 @@
         var s2=weekStore();
         if(s2.done[d]) delete s2.done[d]; else s2.done[d]=true;
         try{ localStorage.setItem(WEEK_LS,JSON.stringify(s2)); }catch(e){}
+        syncState("week", s2);
         weekOpen[d]=true;
         renderWeek();
         syncWeekUp();
@@ -534,6 +587,8 @@
     renderWeek();
     renderFixed();
     renderNet();
+    // 拉服务端状态（换设备也能看到自己的记录），回来再刷三块展示
+    pullState().then(function(){ renderWeek(); renderFixed(); renderNet(); }).catch(function(){});
     loadCloud();
     loadCloudWeek();
     loadHomework();
