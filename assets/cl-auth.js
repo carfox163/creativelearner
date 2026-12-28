@@ -275,7 +275,7 @@
   }
 
   function roleLabel(role) {
-    if (role === "owner") return "校管理员（一级管理员）";
+    if (role === "owner") return "管理员";
     if (role === "teacher") return "教师账户";
     return "学生";
   }

@@ -1,9 +1,9 @@
 // =============================================================
 // 作业 / 在线考试 · 服务端接口（2026-12-27 四期）
 //   鉴权：Authorization: Bearer <Supabase access_token> → profiles（角色/班级）
-//   GET  ?action=list                 ：教师/校管理员=本人管辖班级全部；学生=本班已发布
+//   GET  ?action=list                 ：教师/管理员=本人管辖班级全部；学生=本班已发布
 //   GET  ?action=get&id=              ：取一份卷（学生额外返回本人提交）
-//   GET  ?action=results&id=          ：教师/校管理员查看全班提交与成绩
+//   GET  ?action=results&id=          ：教师/管理员查看全班提交与成绩
 //   POST action=create                ：创建并发布（或存草稿）
 //   POST action=update                ：改标题/说明/起止时间/补交规则/状态
 //   POST action=delete                ：删除（连同提交）
@@ -216,7 +216,7 @@ function gradeOne(q, given) {
 
 // =============================================================
 // 截止前 24 小时站内私信提醒
-//   触发：Cloudflare Worker 每日 scheduled（带 x-cl-cron-key: <SUPABASE_SECRET_KEY>）或校管理员手动
+//   触发：Cloudflare Worker 每日 scheduled（带 x-cl-cron-key: <SUPABASE_SECRET_KEY>）或管理员手动
 //   去重：homework_reminders(homework_id, student_id) 唯一，每份作业每人只提醒一次
 // =============================================================
 function fmtCnDate(iso) {
@@ -481,7 +481,7 @@ export default async (req) => {
 
   // ---------------- 全班结果 ----------------
   if (req.method === "GET" && action === "results") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可查看全班结果" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可查看全班结果" });
     const id = String(url.searchParams.get("id") || "");
     if (!id) return json(400, { error: "缺少作业 id" });
     const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&limit=1", { headers: sbHeaders() });
@@ -513,7 +513,7 @@ export default async (req) => {
 
   // ---------------- 后台配置：学期结束日期（仅 owner） ----------------
   if (action2 === "set-grade-weights") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可设置成绩比例" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可设置成绩比例" });
     const cls = clean(body.class_name, 40) || "_default";
     if (cls !== "_default" && !inScope(actor, cls)) return json(403, { error: "你只能设置本人管辖班级的比例" });
     const pv = Number(body.practice), hv = Number(body.homework), ev = Number(body.exam);
@@ -530,7 +530,7 @@ export default async (req) => {
   }
 
   if (action2 === "set-term-end") {
-    if (actor.role !== "owner") return json(403, { error: "仅校管理员可配置学期结束日期" });
+    if (actor.role !== "owner") return json(403, { error: "仅管理员可配置学期结束日期" });
     let v = null;
     if (body.term_end_at) {
       const d = new Date(body.term_end_at);
@@ -546,7 +546,7 @@ export default async (req) => {
 
   // ---------------- 教师自建试题库（后台 QB 文件夹） ----------------
   if (action2 === "save-custom-paper") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可保存自建试题" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可保存自建试题" });
     const title = clean(body.title, 120);
     if (!title) return json(400, { error: "请填写试题名称" });
     const qs = Array.isArray(body.paper && body.paper.questions) ? body.paper.questions : [];
@@ -583,7 +583,7 @@ export default async (req) => {
   }
 
   if (action2 === "load-custom-paper" || action2 === "toggle-custom-share" || action2 === "delete-custom-paper") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可访问自建试题库" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可访问自建试题库" });
     const rawId = clean(body.id, 60);
     if (!rawId) return json(400, { error: "缺少试题 id" });
     // 来自「已发布作业/考试」的卷（id 带 hw: 前缀）：先取作业原文，再做分享/引用
@@ -643,7 +643,7 @@ export default async (req) => {
 
   // ---------------- 创建 ----------------
   if (action2 === "create") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可发布作业与考试" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可发布作业与考试" });
     let title = clean(body.title, 120);
     const cls = clean(body.class_name, 40);
     if (!cls) return json(400, { error: "请选择班级" });
@@ -715,7 +715,7 @@ export default async (req) => {
 
   // ---------------- 修改 ----------------
   if (action2 === "update") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可修改" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可修改" });
     const id = clean(body.id, 40);
     if (!id) return json(400, { error: "缺少作业 id" });
     const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&select=id,class_name,status&limit=1", { headers: sbHeaders() });
@@ -746,7 +746,7 @@ export default async (req) => {
 
   // ---------------- 删除 ----------------
   if (action2 === "delete") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可删除" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可删除" });
     const id = clean(body.id, 40);
     if (!id) return json(400, { error: "缺少作业 id" });
     const hup = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(id) + "&select=id,class_name,author_id&limit=1", { headers: sbHeaders() });
@@ -846,7 +846,7 @@ export default async (req) => {
   // 主观题 AI 建议（逐题）：给出每题建议分 + 逐题评语，写入 ai_items/ai_comment/ai_score，不自动改分
   //   body: { submission_id, qno? }   qno 有值 = 只评这一题（前端串行队列调用，规避限流）
   if (action2 === "ai-grade") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可使用 AI 批阅" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可使用 AI 批阅" });
     const sid0 = clean(body.submission_id, 40);
     if (!sid0) return json(400, { error: "缺少提交记录 id" });
     const su0 = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0) + "&limit=1", { headers: sbHeaders() });
@@ -962,7 +962,7 @@ export default async (req) => {
   }
 
   if (action2 === "grade") {
-    if (!isStaff) return json(403, { error: "仅教师与校管理员可批改" });
+    if (!isStaff) return json(403, { error: "仅教师与管理员可批改" });
     const sid = clean(body.submission_id, 40);
     if (!sid) return json(400, { error: "缺少提交记录 id" });
     const su = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid) + "&limit=1", { headers: sbHeaders() });

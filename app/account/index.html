@@ -167,7 +167,7 @@
     $("fQq").value=me.qq||"";
     var isStudent=(me.role==="student");
     $("joinCard").style.display=(isStudent && !me.class_name)?"block":"none";
-    // 教师与校管理员没有学号与班级归属：隐藏相关字段，避免语义错位
+    // 教师与管理员没有学号与班级归属：隐藏相关字段，避免语义错位
     $("rowClass").style.display = isStudent ? "flex" : "none";
     $("rowCode").style.display  = isStudent ? "flex" : "none";
     $("fieldCode").style.display = isStudent ? "block" : "none";

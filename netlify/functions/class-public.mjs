@@ -5,7 +5,7 @@
 //   POST {action:"post", class_name, title, content}
 //                       ：登录后在本班发起讨论（通知 / 公告只能由教师在后台发布）
 //
-// 教师 / 校管理员发布通知与公告、删除内容，走 /api/users-admin（add-post / delete-post）。
+// 教师 / 管理员发布通知与公告、删除内容，走 /api/users-admin（add-post / delete-post）。
 // service_role 只在服务端环境变量，绝不下发前端。
 // =============================================================
 
@@ -74,7 +74,7 @@ function canAccessClass(profile, cls) {
 }
 
 // 显示名口径（与前端 assets/cl-ui.js 的 CLUI.nameOf 一致）
-//   校管理员 → "管理员"；学生看教师 → "X老师"；其余保留姓名
+//   管理员 → "管理员"；学生看教师 → "X老师"；其余保留姓名
 function surnameOf(name) {
   const t = String(name == null ? "" : name).trim();
   if (!t) return "";
@@ -149,7 +149,7 @@ export default async (req) => {
     const content = clean(body.content, 2000);
     if (!content) return json(400, { error: "请填写发言内容" });
     const title = clean(body.title, 80);
-    // 教师与校管理员可发「通知 / 公告」并置顶；学生一律为讨论
+    // 教师与管理员可发「通知 / 公告」并置顶；学生一律为讨论
     const isStaff = auth.profile.role === "owner" || auth.profile.role === "teacher";
     let kind = "discussion";
     if (isStaff) {

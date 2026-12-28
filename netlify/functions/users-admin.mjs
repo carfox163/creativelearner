@@ -5,10 +5,10 @@
 // 鉴权：统一 Supabase Auth
 //   · 前端持 access_token（短效 JWT，约 1 小时，supabase-js 自动刷新）
 //   · 服务端用 /auth/v1/user 校验令牌，再读 profiles.role / scope_classes
-//   · 角色：owner（一级管理员/校管理员，最高权限）｜teacher（教师账户）｜student（普通用户）
+//   · 角色：owner（一级管理员/管理员，最高权限）｜teacher（教师账户）｜student（普通用户）
 //   · student 无后台权限；teacher 仅能查看/管理本人 scope_classes 内的学生
 //   · 明文口令表 admins 已停用；仅保留一次性初始化入口（x-bootstrap-pass = ADMIN_PASS，
-//     且只在「库里还没有任何 owner」时可用，建好首个校管理员后自动失效）
+//     且只在「库里还没有任何 owner」时可用，建好首个管理员后自动失效）
 //
 // 接口：
 //   GET  ?action=me                        → 当前身份 + 是否需要初始化
@@ -16,7 +16,7 @@
 //   GET  ?action=records&id=<uuid>         → 某生练习明细
 //   GET  ?action=export&type=list|records   → 导出 CSV
 //   GET  ?action=accounts                  → 老师/管理员账号列表（仅 owner）
-//   POST ?action=bootstrap                 → 初始化首个校管理员（一次性）
+//   POST ?action=bootstrap                 → 初始化首个管理员（一次性）
 //   POST {action:"create-account"}         → 建 owner / teacher（仅 owner）
 //   POST {action:"update-account"}         → 改角色/管辖班级/姓名（仅 owner）
 //   POST {action:"import-accounts",rows}   → 批量导入老师/学生（仅 owner）
@@ -94,7 +94,7 @@ async function auditLog(req, actor, action, target, detail) {
 }
 
 const ROLES = ["owner", "teacher", "student"];
-const ROLE_LABEL = { owner: "校管理员", teacher: "教师账户", student: "学生" };
+const ROLE_LABEL = { owner: "管理员", teacher: "教师账户", student: "学生" };
 const RE_ACCOUNT = /^[A-Za-z0-9._-]{3,30}$/;
 const MAX_IMPORT = 5000;
 
@@ -138,7 +138,7 @@ function normScope(v) {
 function classAllowed(actor, cls) {
   if (actor.role === "owner") return true;
   if (!actor.scope.length) return false;           // 未指派班级 = 暂无管辖
-  if (actor.scope.indexOf("*") >= 0) return true;  // "*" = 全部班级（仅校管理员显式授予）
+  if (actor.scope.indexOf("*") >= 0) return true;  // "*" = 全部班级（仅管理员显式授予）
   const c = String(cls || "").trim();
   return actor.scope.some(function (s) { return String(s).trim() === c; });
 }
@@ -272,7 +272,7 @@ async function countOwners() {
   );
   if (!up.ok) return -1;
   const rows = await up.json().catch(function () { return []; });
-  // 注意：不能加 limit=1，否则永远数出 1 个校管理员，导致「保留一个校管理员」误判
+  // 注意：不能加 limit=1，否则永远数出 1 个管理员，导致「保留一个管理员」误判
   return Array.isArray(rows) ? rows.length : 0;
 }
 
@@ -389,7 +389,7 @@ export default async (req) => {
   const url = new URL(req.url, "http://localhost");
   const qAction = url.searchParams.get("action") || "";
 
-  // ---------- 一次性初始化校管理员 ----------
+  // ---------- 一次性初始化管理员 ----------
   // 库里还没有任何 owner 时可用；建好首个 owner 后此入口永久失效（返回 409）。
   if (req.method === "POST" && qAction === "bootstrap") {
     const given = String(req.headers.get("x-bootstrap-pass") || "").trim();
@@ -397,7 +397,7 @@ export default async (req) => {
     if (given !== ADMIN_PASS) return json(401, { error: "初始化口令不正确" });
     const owners = await countOwners();
     if (owners < 0) return json(502, { error: "读取账号库失败" });
-    if (owners > 0) return json(409, { error: "校管理员账号已存在，初始化入口已关闭" });
+    if (owners > 0) return json(409, { error: "管理员账号已存在，初始化入口已关闭" });
 
     let body = {};
     try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
@@ -405,7 +405,7 @@ export default async (req) => {
       account: body.account, real_name: body.real_name, password: body.password, role: "owner"
     });
     if (!r.ok) return json(r.status || 400, { error: r.error, detail: r.detail });
-    return json(200, { ok: true, account: r.account, message: "校管理员账号已创建，请用该账号在账号登录页登录" });
+    return json(200, { ok: true, account: r.account, message: "管理员账号已创建，请用该账号在账号登录页登录" });
   }
 
   // ---------- 学生也可用的自助动作（在角色拦截之前处理）----------
@@ -561,9 +561,9 @@ export default async (req) => {
     return json(200, { classes: out, can_create: (actor.role === "owner" || actor.role === "teacher") });
   }
 
-  // ---------- 审计日志（仅校管理员）----------
+  // ---------- 审计日志（仅管理员）----------
   if (req.method === "GET" && action === "audit") {
-    if (actor.role !== "owner") return json(403, { error: "仅校管理员可查看审计日志" });
+    if (actor.role !== "owner") return json(403, { error: "仅管理员可查看审计日志" });
     const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 200), 1), 500);
     const tf = String(url.searchParams.get("target") || "").trim();
     let qs = "/rest/v1/admin_audit_logs?select=*&order=created_at.desc&limit=" + limit;
@@ -619,7 +619,7 @@ export default async (req) => {
 
   // ---------- 管理员/老师账号列表（仅 owner）----------
   if (req.method === "GET" && action === "accounts") {
-    if (actor.role !== "owner") return json(403, { error: "仅校管理员可查看并管理管理员与老师账号" });
+    if (actor.role !== "owner") return json(403, { error: "仅管理员可查看并管理管理员与老师账号" });
     const up = await fetch(
       SUPABASE_URL + "/rest/v1/profiles?role=in.(owner,teacher)&select=id,student_no,real_name,nickname,class_name,role,scope_classes,banned,created_at,last_login_at&order=role.asc,created_at.desc",
       { headers: sbHeaders() }
@@ -1003,9 +1003,9 @@ export default async (req) => {
     const action2 = String(body.action || "");
     const id = String(body.id || "");
 
-    // ---------- 班级主数据：建班（仅校管理员）----------
+    // ---------- 班级主数据：建班（仅管理员）----------
     if (action2 === "class-create") {
-      if (!(actor.role === "owner" || actor.role === "teacher")) return json(403, { error: "仅校管理员与教师可创建班级" });
+      if (!(actor.role === "owner" || actor.role === "teacher")) return json(403, { error: "仅管理员与教师可创建班级" });
       const name = clean(body.name, 30);
       const term = clean(body.term, 20);
       if (!name) return json(400, { error: "请填写班级名称" });
@@ -1052,9 +1052,9 @@ export default async (req) => {
         message: "班级已创建，班级码 " + cls.code + "（发给学生即可入班）" });
     }
 
-    // ---------- 班级主数据：改名 / 换学期 / 停用 / 换班级码（仅校管理员）----------
+    // ---------- 班级主数据：改名 / 换学期 / 停用 / 换班级码（仅管理员）----------
     if (action2 === "class-update") {
-      if (!(actor.role === "owner" || actor.role === "teacher")) return json(403, { error: "仅教师与校管理员可维护班级" });
+      if (!(actor.role === "owner" || actor.role === "teacher")) return json(403, { error: "仅教师与管理员可维护班级" });
       if (!id) return json(400, { error: "缺少班级 id" });
       const g = await fetch(
         SUPABASE_URL + "/rest/v1/classes?id=eq." + encodeURIComponent(id) + "&select=*&limit=1",
@@ -1070,7 +1070,7 @@ export default async (req) => {
           return json(403, { error: "你只能修改本人管辖班级的名称" });
         }
         if (body.new_code || body.disabled != null || body.term != null) {
-          return json(403, { error: "换班级码 / 停用 / 换学期仅校管理员可操作" });
+          return json(403, { error: "换班级码 / 停用 / 换学期仅管理员可操作" });
         }
       }
       const patch = { updated_at: new Date().toISOString() };
@@ -1099,7 +1099,7 @@ export default async (req) => {
 
     // 建账号：owner / teacher（仅 owner）
     if (action2 === "create-account") {
-      if (actor.role !== "owner") return json(403, { error: "仅校管理员可创建管理员与老师账号" });
+      if (actor.role !== "owner") return json(403, { error: "仅管理员可创建管理员与老师账号" });
       const role = String(body.role || "teacher");
       if (role === "student") return json(400, { error: "学生账号请走学生自主注册或批量导入" });
       if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });
@@ -1114,7 +1114,7 @@ export default async (req) => {
 
     // 建学生账号：教师（限本班）/ owner
     if (action2 === "create-student") {
-      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或校管理员可创建学生账号" });
+      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或管理员可创建学生账号" });
       const cls = clean(body.class_name, 30);
       if (!cls) return json(400, { error: "请填写班级" });
       if (!classAllowed(actor, cls)) return json(403, { error: "只能在自己管辖的班级下创建学生账号" });
@@ -1132,7 +1132,7 @@ export default async (req) => {
 
     // 改学生班级 / 姓名（教师限本班，且目标班级也须在本班）
     if (action2 === "update-student") {
-      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或校管理员可修改学生账号" });
+      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或管理员可修改学生账号" });
       if (!id) return json(400, { error: "缺少学生 id" });
       const g = await fetch(
         SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=id,role,class_name,real_name,nickname,student_code&limit=1",
@@ -1175,7 +1175,7 @@ export default async (req) => {
 
     // 整班改名（把 A 班全部学生与班级内容改为 B 班）
     if (action2 === "rename-class") {
-      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或校管理员可修改班级名称" });
+      if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或管理员可修改班级名称" });
       const from = clean(body.from, 30);
       const to = clean(body.to, 30);
       if (!from || !to) return json(400, { error: "请填写原班级与新班级名称" });
@@ -1247,7 +1247,7 @@ export default async (req) => {
     // 批量导入：老师 / 学生（仅 owner）
     // 导入班级名单：只要姓名 + 学号（班级可选），只匹配不覆盖
     if (action2 === "roster-import") {
-      if (actor.role !== "owner" && actor.role !== "teacher") return json(403, { error: "仅教师与校管理员可导入名单" });
+      if (actor.role !== "owner" && actor.role !== "teacher") return json(403, { error: "仅教师与管理员可导入名单" });
       const defCls = clean(body.class_name, 40);
       let rows = Array.isArray(body.rows) ? body.rows : [];
       if (!rows.length) return json(400, { error: "没有可导入的行" });
@@ -1311,7 +1311,7 @@ export default async (req) => {
     }
 
     if (action2 === "import-accounts") {
-      if (actor.role !== "owner" && actor.role !== "teacher") return json(403, { error: "仅校管理员或教师账户可批量导入账号" });
+      if (actor.role !== "owner" && actor.role !== "teacher") return json(403, { error: "仅管理员或教师账户可批量导入账号" });
       const rows = Array.isArray(body.rows) ? body.rows : [];
       if (!rows.length) return json(400, { error: "没有可导入的行" });
       const importCap = actor.role === "teacher" ? 500 : MAX_IMPORT;
@@ -1345,7 +1345,7 @@ export default async (req) => {
 
     // 改角色 / 管辖班级 / 姓名（仅 owner，且只作用于 owner/teacher 账号）
     if (action2 === "update-account") {
-      if (actor.role !== "owner") return json(403, { error: "仅校管理员可修改管理员与老师账号" });
+      if (actor.role !== "owner") return json(403, { error: "仅管理员可修改管理员与老师账号" });
       if (!id) return json(400, { error: "缺少账号 id" });
       const patch = {};
       if (body.real_name != null) patch.real_name = clean(body.real_name, 30);
@@ -1353,7 +1353,7 @@ export default async (req) => {
       if (body.role != null) {
         const role = String(body.role);
         if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });
-        if (id === actor.id && role !== "owner") return json(400, { error: "不能降级当前登录的校管理员账号" });
+        if (id === actor.id && role !== "owner") return json(400, { error: "不能降级当前登录的管理员账号" });
         patch.role = role;
       }
       if (!Object.keys(patch).length) return json(400, { error: "没有需要修改的字段" });
@@ -1397,7 +1397,7 @@ export default async (req) => {
     const isPrivilegedTarget = !!(target && (target.role === "owner" || target.role === "teacher"));
 
     if (isPrivilegedTarget && actor.role !== "owner") {
-      return json(403, { error: "只有校管理员可以操作管理员或老师账号" });
+      return json(403, { error: "只有管理员可以操作管理员或老师账号" });
     }
     if (!target) return json(403, { error: "无权操作该账号，或该账号不在你的管辖范围" });
     if (!isPrivilegedTarget && !inScope(actor, target)) {
@@ -1435,7 +1435,7 @@ export default async (req) => {
       if (id === actor.id) return json(400, { error: "不能删除当前登录的账号" });
       if (isPrivilegedTarget) {
         const owners = await countOwners();
-        if (owners <= 1 && target.role === "owner") return json(400, { error: "至少要保留一个校管理员账号" });
+        if (owners <= 1 && target.role === "owner") return json(400, { error: "至少要保留一个管理员账号" });
       }
       const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
         method: "DELETE", headers: sbHeaders()

@@ -247,7 +247,7 @@ export default async (req) => {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
   }
   if (!(await authorized(req))) {
-    return json(401, { error: "请以校管理员或教师账号登录" });
+    return json(401, { error: "请以管理员或教师账号登录" });
   }
 
   const url = new URL(req.url);
@@ -293,7 +293,7 @@ export default async (req) => {
     return json(400, { error: "请求体不是合法 JSON" });
   }
   if (!(await ownerOnly(req))) {
-    return json(403, { error: "金考帮审核、采纳与消化操作仅限校管理员，教师账号可查看" });
+    return json(403, { error: "金考帮审核、采纳与消化操作仅限管理员，教师账号可查看" });
   }
   const act = String(body.action || "");
   const id = Number(body.id);

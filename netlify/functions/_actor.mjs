@@ -9,7 +9,7 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
 
-const ROLE_LABEL = { owner: "校管理员（一级管理员）", teacher: "教师账户", student: "学生" };
+const ROLE_LABEL = { owner: "管理员", teacher: "教师账户", student: "学生" };
 
 export function supabaseConfigured() {
   return !!(SUPABASE_URL && SUPABASE_KEY);
@@ -37,7 +37,7 @@ export async function resolveActor(req, opts) {
   const roles = (opts && opts.roles) || ["owner"];
   const denyText = (opts && opts.denyText) ||
     (roles.length === 1 && roles[0] === "owner"
-      ? "该后台仅限校管理员（一级管理员）使用"
+      ? "该后台仅限管理员使用"
       : "该后台仅限指定角色使用");
 
   if (!supabaseConfigured()) {

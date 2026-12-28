@@ -6,8 +6,8 @@
  *   · 未登录 → 显示「游客」标识 + 「登录」「注册」两个入口，并带上 next 回跳地址
  *   · 已登录 → 显示头像首字 + 姓名 + 角色徽标，点开为下拉菜单
  *       - 我的账号
- *       - 用户管理后台（校管理员 / 教师账户）
- *       - 论文审核（仅校管理员）
+ *       - 用户管理后台（管理员 / 教师账户）
+ *       - 论文审核（仅管理员）
  *       - 退出登录
  *   · 挂载点优先级：#cl-account-slot → header.hero 的 .brand-row → 页面 .top 行末
  *   · 找不到挂载点则不渲染，绝不改动页面原有布局
@@ -98,7 +98,7 @@
 
   function buildUser(host, dark, profile) {
     var role = profile.role === "owner" ? "owner" : (profile.role === "teacher" ? "teacher" : "student");
-    var roleText = role === "owner" ? "校管理员" : (role === "teacher" ? "老师" : "学生");
+    var roleText = role === "owner" ? "管理员" : (role === "teacher" ? "老师" : "学生");
     var name = profile.real_name || profile.nickname || profile.student_no || "我的账号";
     // 头像只放角色图标：避免「李 李测试」这种姓氏与全名重复、读起来像两个名字
     var initial = role === "owner" ? "🛡" : (role === "teacher" ? "👤" : "🎓");

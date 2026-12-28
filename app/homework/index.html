@@ -181,7 +181,7 @@
     if(!res.ok){ document.getElementById("listBox").innerHTML='<p class="msg err">'+(d.error||"加载失败")+'</p>'; return; }
     if(d.role!=="student"){
       document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">这是学生作答页</div>'+
-        '<div class="clu-empty-d">当前登录的是教师或校管理员账号，请到管理端组卷、发布与批改。</div>'+
+        '<div class="clu-empty-d">当前登录的是教师或管理员账号，请到管理端组卷、发布与批改。</div>'+
         '<div class="clu-empty-a"><a class="btn btn-primary" href="../admin/homework/">作业与考试管理</a>'+
         '<a class="btn btn-ghost" href="../admin/">管理控制台</a></div></div>';
       return;

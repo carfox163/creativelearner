@@ -1,7 +1,7 @@
 // =============================================================
 // 站内私信 · 服务端接口（2026-12-27 四期）
 //   GET  ?action=inbox        ：我收到的私信（含已读标记）＋我发出的最近 50 条
-//   GET  ?action=targets      ：可发信对象（学生→本班教师＋校管理员；教师→本班学生＋校管理员）
+//   GET  ?action=targets      ：可发信对象（学生→本班教师＋管理员；教师→本班学生＋管理员）
 //   GET  ?action=unread       ：未读条数
 //   POST action=send          ：发私信 {to_id, content, reply_to?}
 //   POST action=read          ：标记已读 {id}
@@ -10,9 +10,9 @@
 // =============================================================
 
 // 显示名口径（与前端 assets/cl-ui.js 的 CLUI.nameOf 保持一致）
-//   · 校管理员 → 一律"管理员"
+//   · 管理员 → 一律"管理员"
 //   · 学生看教师 → "X老师"（取真名首字）
-//   · 教师/校管理员 → 完整姓名
+//   · 教师/管理员 → 完整姓名
 function surnameOf(name) {
   const t = String(name == null ? "" : name).trim();
   if (!t) return "";
@@ -108,7 +108,7 @@ export default async (req) => {
       { headers: sbHeaders() });
     const sent = sentUp.ok ? await sentUp.json().catch(function () { return []; }) : [];
     const inboxRows = (Array.isArray(inbox) ? inbox : []).map(function (x) {
-      // 收件箱按“当前阅读者角色”重算显示名：校管理员恒为“管理员”，学生看到的教师只显示“X老师”
+      // 收件箱按“当前阅读者角色”重算显示名：管理员恒为“管理员”，学生看到的教师只显示“X老师”
       const role = x.from_role || "student";
       const nm = shownName({ role: role, real_name: x.from_name }, actor.role);
       return Object.assign({}, x, { from_name: nm });
@@ -132,7 +132,7 @@ export default async (req) => {
   if (req.method === "GET" && action === "targets") {
     const out = [];
     if (actor.role === "student") {
-      // 本班教师 + 校管理员
+      // 本班教师 + 管理员
       const tu = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=in.(teacher,owner)" +
         "&select=id,student_no,real_name,nickname,role,scope_classes,class_name&limit=200", { headers: sbHeaders() });
       const staff = tu.ok ? await tu.json().catch(function () { return []; }) : [];
@@ -203,7 +203,7 @@ export default async (req) => {
         )
       );
     }
-    if (!allowed) return json(403, { error: "只能给本班老师、本班学生或校管理员发送私信" });
+    if (!allowed) return json(403, { error: "只能给本班老师、本班学生或管理员发送私信" });
 
     const row = {
       from_id: actor.id,

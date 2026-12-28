@@ -131,14 +131,14 @@
     var role = profile.role || "student";
     var isStaff = role === "owner" || role === "teacher";
     document.getElementById("roleLine").textContent =
-      role === "owner" ? "校管理员：可查看并发布任一班级的通知、公告与讨论"
+      role === "owner" ? "管理员：可查看并发布任一班级的通知、公告与讨论"
       : (role === "teacher" ? "教师账户：仅限本人管辖班级" : "");
     document.getElementById("navHome").setAttribute("href", isStaff ? "../admin/" : "../student/");
     document.getElementById("navHome").textContent = isStaff ? "管理控制台" : "学习台";
     if(isStaff){
       document.getElementById("staffKindBox").classList.remove("hidden");
       document.getElementById("postHead").textContent = "发布通知 / 公告 / 讨论";
-      document.getElementById("postHint").textContent = "教师与校管理员发布的「通知 / 公告」会置顶展示给学生，学生可参与讨论。";
+      document.getElementById("postHint").textContent = "教师与管理员发布的「通知 / 公告」会置顶展示给学生，学生可参与讨论。";
       document.getElementById("pBtn").textContent = "发布到本班";
     }
     window.__isStaff = isStaff;
@@ -161,7 +161,7 @@
     }
 
     if(role === "owner"){
-      // 校管理员：可进入任一班级
+      // 管理员：可进入任一班级
       var cr = await fetch("/api/users-admin?action=classes", { headers:{ Authorization:"Bearer "+token } });
       var cd = await cr.json().catch(function(){ return {}; });
       var names = (cd.classes || []).map(function(c){ return c.name; }).filter(Boolean);

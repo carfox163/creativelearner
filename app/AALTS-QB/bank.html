@@ -122,6 +122,7 @@
     body{background:#fff}.card{box-shadow:none}
   }
 </style>
+<script src="/assets/cl-auth.js"></script>
 </head>
 <body>
 <style>
@@ -140,7 +141,7 @@
 <div class="qb-gate" id="qbGate">
   <div class="qb-modal" role="dialog" aria-label="题库一览访问验证">
     <h3>题库一览 · 访问验证</h3>
-    <div class="tip">本题库一览为内部教研使用，请输入口令进入。</div>
+    <div class="tip" id="qbGateTip">本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看：先确认登录身份，再输入独立口令。</div>
     <input type="password" id="qbPwd" placeholder="口令" autocomplete="off" spellcheck="false">
     <div class="err" id="qbPwdErr"></div>
     <div class="actions"><button class="btn btn-primary" type="button" id="qbPwdOk">确认</button></div>
@@ -179,7 +180,7 @@
     <div class="bd">
       <span class="dot"></span>
       <span id="status" class="hint">正在读取题库清单…</span>
-      <div class="note">数据源：<code>data/index.json</code>（题库每新增一套题并登记索引，这里自动统计）。
+      <div class="note">数据源：<code>/api/qb-admin</code>（需 管理员 / 教师账户 登录 + 独立口令令牌，题库登记表由该接口汇总后下发）。
         “套数”按“含该题型的卷”计数，一份多题型卷会在多个题型列各计一次，故矩阵列合计可能大于总卷数。</div>
     </div>
   </section>
@@ -240,7 +241,7 @@
         <table class="spec">
           <thead><tr><th>用途</th><th>方法与地址</th><th>说明</th></tr></thead>
           <tbody>
-            <tr><th>题库清单</th><td><code>GET https://creativelearner.org/app/AALTS-QB/data/index.json</code></td><td>全部听力卷的登记表，统计与本看板都以它为准</td></tr>
+            <tr><th>题库清单</th><td><code>GET /api/qb-admin?action=list&amp;bank=AALTS（需 x-qb-token）</code></td><td>全部听力卷的登记表，统计与本看板都以它为准</td></tr>
             <tr><th>单卷内容</th><td><code>GET https://creativelearner.org/app/AALTS-QB/data/{file}</code></td><td><code>file</code> 取自清单条目，如 <code>cet4-l01.json</code></td></tr>
             <tr><th>本看板 / 组卷页</th><td><code>/app/AALTS-QB/bank</code> · <code>/app/AALTS-QB/</code></td><td>看板观测缺口，组卷页真实抽题朗读答题</td></tr>
           </tbody>
@@ -503,8 +504,19 @@ let lastSig="";
 /* ================= 取数 ================= */
 async function loadBank(){
   try{
-    const r=await fetch("data/index.json?ts="+Date.now(),{cache:"no-store"});
-    if(!r.ok) throw new Error("HTTP "+r.status);
+    // 题库一览数据走受门禁保护的接口（登录 + 独立口令令牌），不再直接抓静态索引
+    const r=await qbFetch("overview");
+    if(!r.ok){
+      const e=await r.json().catch(()=>({}));
+      if(r.status===401){
+        try{ sessionStorage.removeItem("cl_qb_tok"); }catch(_){}
+        document.body.classList.add("locked");
+        document.getElementById("qbGate").classList.remove("hidden");
+        const tip=document.getElementById("qbGateTip");
+        if(tip) tip.textContent="口令令牌已过期，请重新输入独立口令。";
+      }
+      throw new Error(e.error||("HTTP "+r.status));
+    }
     const d=await r.json();
     bankItems=(Array.isArray(d.items)?d.items:[]).map(it=>{
       if(Array.isArray(it.types)&&it.types.length) return {...it, types:it.types.map(normType)};
@@ -734,7 +746,7 @@ function startTimer(){
 }
 $("auto").addEventListener("change",startTimer);
 document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible"&&$("auto").checked) loadBank();
+  if(document.visibilityState==="visible"&&$("auto").checked&&!document.body.classList.contains("locked")) loadBank();
 });
 
 /* ================= 文档页签（接口 / 格式 / 规范 / 提示词） ================= */
@@ -758,23 +770,67 @@ $("btnCopyPrompt").addEventListener("click",async e=>{
   setTimeout(()=>btn.textContent=old,1600);
 });
 
-loadBank();
+async function qbSysHeaders(){
+  var h={"Accept":"application/json"};
+  try{ var t=await CLAuth.getAccessToken(); if(t) h.Authorization="Bearer "+t; }catch(e){}
+  try{ var k=sessionStorage.getItem("cl_qb_tok"); if(k) h["x-qb-token"]=k; }catch(e){}
+  return h;
+}
+async function qbFetch(action){
+  var h=await qbSysHeaders();
+  return fetch("/api/qb-admin?action="+action+"&bank=AALTS&ts="+Date.now(),{headers:h,cache:"no-store"});
+}
+
+// 取数由门禁解锁后触发（未登录/无令牌时不再请求，避免误报令牌过期）
 startTimer();
 </script>
 <script>
 (function(){
-  var QB_PWD="aaaaaa", GATE_KEY="cl_qb_gate";
+  // 门禁与「金考帮」对齐：①账号登录且为管理员/教师账户 ②独立模糊口令换 30 分钟令牌
   var gate=document.getElementById("qbGate"), pwd=document.getElementById("qbPwd"), err=document.getElementById("qbPwdErr");
+  var tip=document.getElementById("qbGateTip"), okBtn=document.getElementById("qbPwdOk");
+  var TOK_KEY="cl_qb_tok";
   document.body.classList.add("locked");
+  function tok(){ try{ return sessionStorage.getItem(TOK_KEY)||""; }catch(e){ return ""; } }
   function unlock(){ document.body.classList.remove("locked"); gate.classList.add("hidden"); }
-  try{ if(sessionStorage.getItem(GATE_KEY)==="1"){ unlock(); return; } }catch(e){}
-  setTimeout(function(){ pwd.focus(); },50);
-  function submit(){
-    if(pwd.value===QB_PWD){ try{sessionStorage.setItem(GATE_KEY,"1");}catch(e){} unlock(); }
-    else { err.textContent="口令不正确，请重试。"; pwd.select(); }
+  function busy(on){ if(okBtn){ okBtn.disabled=!!on; okBtn.textContent=on?"校验中…":"进入"; } }
+
+  (async function(){
+    if(!window.CLAuth){ if(tip) tip.textContent="登录组件未加载，请刷新页面重试。"; return; }
+    var prof=null;
+    try{ prof=await CLAuth.getProfile(true); }catch(e){}
+    if(!prof){
+      if(tip) tip.innerHTML='本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看。请先到 <a href="/app/00-账号登录/" style="font-weight:700">账号登录</a> 页登录后再回来。';
+      if(okBtn) okBtn.disabled=true; if(pwd) pwd.disabled=true;
+      return;
+    }
+    if(prof.role!=="owner" && prof.role!=="teacher"){
+      if(tip) tip.innerHTML='当前账号（学生）无权查看题库一览；如需教研使用，请用 <b>教师账户</b> 或 <b>管理员</b> 登录。';
+      if(okBtn) okBtn.disabled=true; if(pwd) pwd.disabled=true;
+      return;
+    }
+    if(tip) tip.textContent="已确认身份："+(prof.role==="owner"?"管理员":"教师账户")+"，再输入独立口令即可进入。";
+    if(tok()){ unlock(); if(typeof loadBank==="function") loadBank(); return; }
+    setTimeout(function(){ try{ pwd.focus(); }catch(e){} },50);
+  })();
+
+  async function submit(){
+    if(!pwd||!pwd.value){ if(err) err.textContent="请输入独立口令"; return; }
+    busy(true); if(err) err.textContent="";
+    try{
+      var at="";
+      try{ at=(await CLAuth.getAccessToken())||""; }catch(e){}
+      var r=await fetch("/api/qb-admin?action=token&pass="+encodeURIComponent(pwd.value),{headers:{Authorization:"Bearer "+at}});
+      var d=await r.json().catch(function(){return{};});
+      if(!r.ok){ if(err) err.textContent=d.error||("校验失败 HTTP "+r.status); return; }
+      try{ sessionStorage.setItem(TOK_KEY,d.token||""); }catch(e){}
+      unlock();
+      if(typeof loadBank==="function") loadBank();
+    }catch(e){ if(err) err.textContent="校验失败："+e.message; }
+    busy(false);
   }
-  document.getElementById("qbPwdOk").addEventListener("click",submit);
-  pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+  if(okBtn) okBtn.addEventListener("click",submit);
+  if(pwd) pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
 })();
 </script>
 </body>

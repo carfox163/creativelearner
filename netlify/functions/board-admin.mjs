@@ -1,12 +1,12 @@
 // 留言板 · 管理员端（serverless function）
 // 浏览器 → 本站 /api/board-admin → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
 // 鉴权（2026-12-27 起）：统一账号体系 —— Authorization: Bearer <access_token>，
-//       由 /auth/v1/user 验票后读 profiles.role，仅 owner（校管理员）可进入；不再使用 x-admin-pass 明文口令。
+//       由 /auth/v1/user 验票后读 profiles.role，仅 owner（管理员）可进入；不再使用 x-admin-pass 明文口令。
 //   GET    : 列出全部留言（含待审 / 已公开 / 已驳回），按时间倒序
 //   POST   : body { id, action }
 //              action = approve  → 置为 approved，记录审核时间与审核人
 //              action = reject   → 置为 rejected
-//              action = reply    → 写入校管理员回复（自动置为 approved 并记录回复时间）
+//              action = reply    → 写入管理员回复（自动置为 approved 并记录回复时间）
 //              action = delete   → 物理删除该留言
 // 鉴权凭据一律来自账号登录后的短效令牌，页面不保存任何独立口令。
 
@@ -20,7 +20,7 @@ export default async (req) => {
   }
   let resolved;
   try {
-    resolved = await resolveActor(req, { roles: ["owner"], denyText: "留言管理后台仅限校管理员（一级管理员）使用" });
+    resolved = await resolveActor(req, { roles: ["owner"], denyText: "留言管理后台仅限管理员使用" });
   } catch (e) {
     return json(502, { error: "鉴权服务暂不可用：" + e.message });
   }

@@ -114,7 +114,7 @@
   <!-- 登录门：未登录不放行 -->
   <section class="card" id="gate">
     <h2>需要登录</h2>
-    <div class="tip">本页仅限<strong>校管理员（一级管理员）</strong>与<strong>教师账户</strong>进入，鉴权使用账号登录后的短效令牌，不再使用后台口令。</div>
+    <div class="tip">本页仅限<strong>管理员</strong>与<strong>教师账户</strong>进入，鉴权使用账号登录后的短效令牌，不再使用后台口令。</div>
     <div class="msg" id="gateMsg"></div>
     <div class="toolbar" style="margin-top:14px">
       <a class="btn btn-primary" href="../00-账号登录/" style="text-decoration:none;display:inline-block">去账号登录页登录</a>
@@ -122,14 +122,14 @@
     </div>
 
     <details class="init" id="initBox">
-      <summary>首次使用：初始化校管理员账号（仅当系统还没有任何校管理员时可用）</summary>
+      <summary>首次使用：初始化管理员账号（仅当系统还没有任何管理员时可用）</summary>
       <div class="grid" style="margin-top:12px">
         <div class="field">
           <label for="bsPass">初始化口令</label>
           <input id="bsPass" type="password" autocomplete="off" placeholder="部署时配置的口令" spellcheck="false">
         </div>
         <div class="field">
-          <label for="bsAccount">校管理员账号</label>
+          <label for="bsAccount">管理员账号</label>
           <input id="bsAccount" type="text" placeholder="如 CreativeLearner" spellcheck="false" maxlength="30">
         </div>
         <div class="field">
@@ -141,7 +141,7 @@
           <input id="bsPwd" type="password" autocomplete="new-password" placeholder="至少 6 位">
         </div>
         <div class="field">
-          <button class="btn btn-primary" type="button" id="bsBtn">创建校管理员账号</button>
+          <button class="btn btn-primary" type="button" id="bsBtn">创建管理员账号</button>
         </div>
       </div>
       <p class="foot-tip">创建成功后即可在上方「去账号登录页登录」，本初始化入口会自动永久关闭。</p>
@@ -234,10 +234,10 @@
       <p class="foot-tip">老师账号仅能查看、导出和管理本人管辖班级的学生；未指派班级的老师看不到学生与作业。停用后该账号无法登录，删除会同时清除档案与练习记录。</p>
     </div>
 
-    <!-- 班级主数据与班级码（校管理员与教师均可建班；教师只看本人管辖班级） -->
+    <!-- 班级主数据与班级码（管理员与教师均可建班；教师只看本人管辖班级） -->
     <div class="card" id="cardCls">
       <h2>② 班级与班级码</h2>
-      <div class="tip">学生注册时不能自填班级，只能凭 8 位班级码入班；教师在本人班级内可把学生拉入 / 转出。<b>校管理员和教师都可以建班</b>：教师建的班自动归到自己名下（自动当班主任 + 加入本人管辖范围），班级码当场生成；改名、换码、停用由校管理员操作。</div>
+      <div class="tip">学生注册时不能自填班级，只能凭 8 位班级码入班；教师在本人班级内可把学生拉入 / 转出。<b>管理员和教师都可以建班</b>：教师建的班自动归到自己名下（自动当班主任 + 加入本人管辖范围），班级码当场生成；改名、换码、停用由管理员操作。</div>
       <div id="classCreateBox" class="toolbar" style="display:none">
         <input id="clsName" type="text" placeholder="新班级名称，如 2026级五班" maxlength="30" style="max-width:220px">
         <input id="clsTerm" type="text" placeholder="学期（选填）如 2026-2027-1" maxlength="20" style="max-width:200px">
@@ -257,7 +257,7 @@
     <!-- 班级通知 / 公告 / 讨论板（教师限本班，owner 全部） -->
     <div class="card" id="cardNotice">
       <h2>③ 通知与讨论板</h2>
-      <div class="tip">教师账户在本班发布通知 / 公告、维护讨论主题；学生登录后可在「班级空间」查看通知并参与讨论。校管理员可对任意班级发布。</div>
+      <div class="tip">教师账户在本班发布通知 / 公告、维护讨论主题；学生登录后可在「班级空间」查看通知并参与讨论。管理员可对任意班级发布。</div>
       <div class="toolbar">
         <select id="cpClass" style="max-width:240px"></select>
         <span class="spacer"></span>
@@ -290,12 +290,12 @@
       <div id="cpList" style="margin-top:14px"><div class="empty">加载中…</div></div>
     </div>
 
-    <!-- 批量导入：校管理员可导教师+学生；教师账户只能导本班学生 -->
+    <!-- 批量导入：管理员可导教师+学生；教师账户只能导本班学生 -->
     <div class="card" id="cardRoster">
       <h2>④ 班级名单（只要姓名 + 学号）</h2>
       <div class="clu-note">
         在这里导入你班的<strong>姓名、学号</strong>名单即可：<strong>只匹配、不覆盖</strong>——学生自己注册账号（自定账号与密码），注册时填了学号就会自动匹配入班；已在本班的学生标「已加入」，还没来的标「未加入」，可直接按未加入名单通知学生加入。<br>
-        表格列：<strong>姓名、学号</strong>（班级可留空＝用下面选择的班级；也可在第三列写班级）。单次最多 <strong>500 行</strong>（校管理员 5000 行）。Excel 可直接拖到方框。
+        表格列：<strong>姓名、学号</strong>（班级可留空＝用下面选择的班级；也可在第三列写班级）。单次最多 <strong>500 行</strong>（管理员 5000 行）。Excel 可直接拖到方框。
       </div>
       <div class="row">
         <div><label for="rosterClass">导入到班级</label><select id="rosterClass" style="max-width:220px"></select></div>
@@ -337,7 +337,7 @@
         <strong>日常名单请用上面「④ 班级名单」</strong>：只要姓名 + 学号，学生自己注册账号和密码，按学号自动入班。<br>
         本卡片用于<strong>批量预建账号</strong>（需要一次性把账号、密码、角色都建好时）。</div>
       <div class="clu-note">表格列顺序：<strong>账号、姓名、班级、角色、初始密码、学号</strong>（有表头时按表头识别，顺序可乱；学号列可空，导入后在名单里「补学号」补齐）。角色可写 <code>老师</code>/<code>教师</code>/<code>teacher</code> 或 <code>学生</code>/<code>student</code>。<br>
-        <strong>文件导入单次最多 5000 行（教师账户 500 行）、文本导入单次最多 500 行</strong>；教师账户导入的学生会自动归入本人管辖班级，且不能创建教师／校管理员账号。<br>Excel 可直接把 .xlsx / .xls 拖到下面方框，系统自动识别表头。</div>
+        <strong>文件导入单次最多 5000 行（教师账户 500 行）、文本导入单次最多 500 行</strong>；教师账户导入的学生会自动归入本人管辖班级，且不能创建教师／管理员账号。<br>Excel 可直接把 .xlsx / .xls 拖到下面方框，系统自动识别表头。</div>
       <details class="init" open>
 
 
@@ -363,17 +363,17 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       </details>
     </div>
 
-    <!-- 管理员 / 教师账户管理（仅校管理员） -->
+    <!-- 管理员 / 教师账户管理（仅管理员） -->
     <div class="card hidden" id="cardAcc">
       <h2>⑥ 管理员与教师账户</h2>
-      <div class="tip">校管理员（一级管理员）拥有最高权限，可创建其他校管理员与教师账户；教师账户只能进入本后台管理本班学生（建号、改班、重置、停用、删除、发布通知与公告、维护讨论板），同时保留学生身份的全部练习功能。密码由 Supabase Auth 哈希托管，页面不保存任何明文口令。</div>
+      <div class="tip">管理员拥有最高权限，可创建其他管理员与教师账户；教师账户只能进入本后台管理本班学生（建号、改班、重置、停用、删除、发布通知与公告、维护讨论板），同时保留学生身份的全部练习功能。密码由 Supabase Auth 哈希托管，页面不保存任何明文口令。</div>
 
       <div class="grid">
         <div class="field">
           <label for="newRole">角色</label>
           <select id="newRole">
             <option value="teacher">教师账户</option>
-            <option value="owner">校管理员（一级管理员）</option>
+            <option value="owner">管理员</option>
           </select>
         </div>
         <div class="field">
@@ -453,7 +453,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     var same = d.getFullYear() === new Date().getFullYear();
     return (same ? "" : (d.getFullYear()+"-")) + p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
-  function roleLabel(r){ return r==="owner"?"校管理员":(r==="teacher"?"教师账户":"学生"); }
+  function roleLabel(r){ return r==="owner"?"管理员":(r==="teacher"?"教师账户":"学生"); }
 
   /* ---------- 主题化弹窗（替代原生 prompt/alert，手机上不再是浏览器原生小窗） ---------- */
   function uiAlert(msg){ if(window.CLUI && CLUI.alert) return CLUI.alert(String(msg||"")); window.alert(msg); return Promise.resolve(true); }
@@ -1020,7 +1020,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   });
 
   // ---------- 管理员 / 老师账号 ----------
-  // 角色可见性（审计等仅校管理员可见）
+  // 角色可见性（审计等仅管理员可见）
   function syncRole(){ if(window.CLUI&&CLUI.applyRole&&me) CLUI.applyRole(me.role); }
 
   async function loadAccounts(){
@@ -1041,7 +1041,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         : (sc0.length ? (sc0.indexOf("*")>=0 ? "全部班级" : sc0.join("、")) : "未指派（无管辖）");
       var status = a.banned ? '<span class="badge ban">停用</span>' : '<span class="badge ok">正常</span>';
       var roleBadge = a.role==="owner"
-        ? '<span class="badge owner">校管理员</span>'
+        ? '<span class="badge owner">管理员</span>'
         : '<span class="badge teacher">教师账户</span>';
       var ops = document.createElement("div"); ops.className="row-ops";
 
@@ -1352,7 +1352,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
 
   async function runImport(rows){
     var owners = rows.filter(function(r){ return r.role==="owner"; }).length;
-    if(owners){ await uiAlert("批量导入不允许创建校管理员账号，请改用上方「创建账号」单独创建"); return; }
+    if(owners){ await uiAlert("批量导入不允许创建管理员账号，请改用上方「创建账号」单独创建"); return; }
     var noPwd = rows.filter(function(r){ return String(r.password||"").length < 6; }).length;
     if(noPwd){ await uiAlert("有 "+noPwd+" 行初始密码为空或不足 6 位，请先补齐"); return; }
     if(!(await uiConfirm("确认导入 "+describeRows(rows)+"？导入过程中请不要关闭本页。"))) return;
@@ -1454,7 +1454,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     finally{ btn.disabled=false; btn.textContent="导入文本数据"; }
   });
 
-  // ---------- 初始化校管理员 ----------
+  // ---------- 初始化管理员 ----------
   document.getElementById("bsBtn").addEventListener("click", async function(){
     var pass = document.getElementById("bsPass").value.trim();
     var account = document.getElementById("bsAccount").value.trim();
@@ -1471,9 +1471,9 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       var data = await res.json().catch(function(){return{}});
       if(!res.ok){ gateMsg.className="msg err"; gateMsg.textContent = data.error||"创建失败"; return; }
       gateMsg.className="msg ok";
-      gateMsg.textContent = data.message || "校管理员账号已创建，请到账号登录页登录";
+      gateMsg.textContent = data.message || "管理员账号已创建，请到账号登录页登录";
       document.getElementById("bsPwd").value="";
-    } finally { btn.disabled=false; btn.textContent="创建校管理员账号"; }
+    } finally { btn.disabled=false; btn.textContent="创建管理员账号"; }
   });
 
   // ---------- 启动 ----------
@@ -1482,7 +1482,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     if(!auth){ showGate("登录组件未加载，请刷新页面重试"); return; }
     var tries=0;
     while(!token && tries<6){ await freshToken(); if(!token) await new Promise(function(r){setTimeout(r,600);}); tries++; }
-    if(!token){ showGate("尚未登录，请先到账号登录页登录校管理员或老师账号"); return; }
+    if(!token){ showGate("尚未登录，请先到账号登录页登录管理员或老师账号"); return; }
 
     var res = await api("me");
     var data = await res.json().catch(function(){return{}});

@@ -1,7 +1,7 @@
 // 科研成果论文板块 · 管理员端（serverless function）
 // 浏览器 → 本站 /api/papers-admin → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
 // 鉴权：统一账号体系（2026-12-27 起）—— 请求头 Authorization: Bearer <access_token>，
-//       由 /auth/v1/user 校验后读 profiles.role，仅 owner（校管理员/一级管理员）可进入；
+//       由 /auth/v1/user 校验后读 profiles.role，仅 owner（管理员/一级管理员）可进入；
 //       不再使用 x-admin-pass 明文口令门。
 //   GET    : 列出全部论文（含待上架 / 已下架）+ 全部评论（含待审 / 已公开 / 已驳回）
 //   POST   : body { action, ... }
@@ -41,7 +41,7 @@ function supabaseHeaders(extra) {
 function resolveActor(req) {
   return baseResolveActor(req, {
     roles: ["owner"],
-    denyText: "论文审核后台仅限校管理员（一级管理员）使用"
+    denyText: "论文审核后台仅限管理员使用"
   });
 }
 
@@ -54,7 +54,7 @@ export default async (req) => {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
   }
   // 「我是谁」只判登录、不判角色：教师/学生打开本页也能拿到身份，前端据此提示
-  // “仅校管理员可进入”，避免先抛一个 403 让页面卡在“已登录，重试”。
+  // “仅管理员可进入”，避免先抛一个 403 让页面卡在“已登录，重试”。
   const url0 = new URL(req.url, "http://localhost");
   if (req.method === "GET" && url0.searchParams.get("action") === "me") {
     let who;

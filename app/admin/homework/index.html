@@ -85,14 +85,14 @@
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
-    <p class="tip">本页仅校管理员与教师账户可用。若已登录，请点「返回管理控制台」重新进入，或重新登录一次。</p>
+    <p class="tip">本页仅管理员与教师账户可用。若已登录，请点「返回管理控制台」重新进入，或重新登录一次。</p>
     <p class="msg err" id="gateMsg"></p>
     <p><a class="btn btn-primary" href="../" style="text-decoration:none;display:inline-block">返回管理控制台</a>
        <a class="btn btn-ghost" href="../../00-账号登录/" style="text-decoration:none;display:inline-block">去账号登录</a></p>
   </div>
 
   <div id="panel" class="hidden">
-    <!-- 学期结束日期（校管理员可配置；未配置则不过期） -->
+    <!-- 学期结束日期（管理员可配置；未配置则不过期） -->
     <div class="card hidden" id="termCard">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
@@ -269,7 +269,7 @@ D"></textarea>
         <select id="shBank" style="max-width:150px"><option value="">全部题库</option></select>
         <select id="shType" style="max-width:150px"><option value="">全部题型</option></select>
         <select id="shSharer" style="max-width:170px"><option value="">全部分享人</option></select>
-        <span class="tip" style="flex:1 1 100%">其他教师与校管理员公开分享的现成试卷（含分享人），可预览后一键布置。你自己公开分享的卷在上方「我的」里标为 [公开]。</span>
+        <span class="tip" style="flex:1 1 100%">其他教师与管理员公开分享的现成试卷（含分享人），可预览后一键布置。你自己公开分享的卷在上方「我的」里标为 [公开]。</span>
       </div>
       <div id="sharedPapers" class="clu-shared-list"><p class="tip">正在读取共享试卷…</p></div>
       <p class="msg" id="customMsg"></p>
@@ -292,7 +292,7 @@ D"></textarea>
   function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
     function p(n){return(n<10?"0":"")+n;}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
   function say(el,t,ok){el.className="msg "+(ok===false?"err":"ok");el.textContent=t||"";}
-  function roleLabel(r){return r==="owner"?"校管理员":(r==="teacher"?"教师账户":"学生");}
+  function roleLabel(r){return r==="owner"?"管理员":(r==="teacher"?"教师账户":"学生");}
 
   async function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){await new Promise(function(r){setTimeout(r,100);});w+=100;}return window.CLAuth||null;}
   async function freshToken(){try{token=(await CLAuth.getAccessToken())||"";}catch(e){token="";}return token;}
@@ -1131,7 +1131,7 @@ D"></textarea>
     return false;
   }
 
-  // 已发布作业/考试 → 公开分享到共享试卷库（其他教师与校管理员可直接布置）
+  // 已发布作业/考试 → 公开分享到共享试卷库（其他教师与管理员可直接布置）
   async function shareHomework(x){
     try{
       await freshToken();
@@ -1529,7 +1529,7 @@ D"></textarea>
     var res=await adminApi("me");
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){showGate(d.error||"登录已失效，请重新登录");return;}
-    if(!d.actor){showGate("当前是学生账号，请用教师或校管理员账号");return;}
+    if(!d.actor){showGate("当前是学生账号，请用教师或管理员账号");return;}
     me=d.actor;
     whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
       : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));

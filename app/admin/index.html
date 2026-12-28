@@ -46,7 +46,7 @@
 <div class="wrap">
   <div id="gate" class="gate hidden">
     <h2>需要登录</h2>
-    <p id="gateMsg">请用教师账户或校管理员账号登录后再进入管理控制台。</p>
+    <p id="gateMsg">请用教师账户或管理员账号登录后再进入管理控制台。</p>
     <a class="btn btn-primary" href="../00-账号登录/?next=/app/admin/">去账号登录</a>
   </div>
 
@@ -66,7 +66,7 @@
       <h1>管理控制台</h1>
       <span class="clu-who" id="scopeLine"></span>
     </div>
-    <div class="clu-sub" id="roleLine">按角色显示可用功能：教师账户只看到本人管辖班级的学生、作业与成绩；校管理员向下兼容全部班级。</div>
+    <div class="clu-sub" id="roleLine">按角色显示可用功能：教师账户只看到本人管辖班级的学生、作业与成绩；管理员向下兼容全部班级。</div>
 
     <div class="todo-bar" id="todoBar">
       <span class="tb-title">本班待办</span>
@@ -129,12 +129,12 @@
     </div>
 
     <div id="ownerSect" class="hidden">
-      <div class="sect">校管理员专属（一级管理员 · 最高权限）</div>
+      <div class="sect">管理员专属（一级管理员 · 最高权限）</div>
       <div class="grid">
         <div class="mod">
           <div class="ic">🔐</div>
           <h2>创建管理员 / 教师账号</h2>
-          <p>教师与管理员账号只能由校管理员创建；创建时指定管辖班级（留空＝暂无管辖，填 <b>*</b> ＝全部班级）。初始密码可与其他账号相同，系统不会因此拒绝。</p>
+          <p>教师与管理员账号只能由管理员创建；创建时指定管辖班级（留空＝暂无管辖，填 <b>*</b> ＝全部班级）。初始密码可与其他账号相同，系统不会因此拒绝。</p>
           <div class="go"><a class="btn btn-primary" href="users.html#cardAcc">创建账号 →</a></div>
         </div>
         <div class="mod">
@@ -154,8 +154,8 @@
 
     <div class="sect">使用提示</div>
     <div class="card tips">
-      <p>· 教师账户只看到自己被指派的班级；未指派班级时各页面为空，请联系校管理员设置。</p>
-      <p>· 学生自助注册的账号一律是学生账号；教师与管理员账号由校管理员创建。</p>
+      <p>· 教师账户只看到自己被指派的班级；未指派班级时各页面为空，请联系管理员设置。</p>
+      <p>· 学生自助注册的账号一律是学生账号；教师与管理员账号由管理员创建。</p>
       <p>· 口令只用英文字母、数字与英文标点，避免中文全角字符导致「账号或密码不正确」。</p>
       <p>· 系统不保存也不能查看明文密码：忘记密码只能重置，一键重置的默认密码＝该生学号。</p>
     </div>
@@ -183,7 +183,7 @@
     var auth=await waitAuth(4000);
     if(!auth){gate("登录组件未加载，请刷新页面重试。");return;}
     var tries=0;while(!token&&tries<6){await freshToken();if(!token)await new Promise(function(r){setTimeout(r,600);});tries++;}
-    if(!token){gate("尚未登录。请用教师账户或校管理员账号登录后再进入管理控制台。");return;}
+    if(!token){gate("尚未登录。请用教师账户或管理员账号登录后再进入管理控制台。");return;}
 
     var res=await api("/api/users-admin","me");
     var d=await res.json().catch(function(){return{};});
@@ -198,10 +198,10 @@
     $("main").classList.remove("hidden");
     var sc=a.scope||[];
     $("scopeLine").textContent = a.role==="owner" ? "管辖：全部班级" :
-      ("管辖："+((sc.length)?(sc.indexOf("*")>=0?"全部班级":sc.join("、")):"暂无（请联系校管理员指派）"));
+      ("管辖："+((sc.length)?(sc.indexOf("*")>=0?"全部班级":sc.join("、")):"暂无（请联系管理员指派）"));
     $("roleLine").textContent = a.role==="owner"
-      ? "校管理员（一级管理员）：可管理全部班级、全部教师与学生账号，向下兼容教师端的全部功能。"
-      : "教师账户：只看到本人管辖班级的学生、作业与成绩；账号与班级由校管理员创建。";
+      ? "管理员：可管理全部班级、全部教师与学生账号，向下兼容教师端的全部功能。"
+      : "教师账户：只看到本人管辖班级的学生、作业与成绩；账号与班级由管理员创建。";
     if(a.role==="owner"){
       $("ownerSect").classList.remove("hidden");
       var ms=$("modStud"); if(ms) ms.classList.add("hidden");   // 管理员用「全站班级与账号」，不重复摆本班入口
