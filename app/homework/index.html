@@ -478,9 +478,46 @@
           var line=document.createElement("div");
           line.className="ansline "+(subjQ?"wait":(okd&&okd.ok?"ok":"bad"));
           line.textContent=subjQ
-            ? ("主观题：已提交，待教师批改"+((q.answer)?("　参考答案："+String(q.answer).slice(0,120)+(String(q.answer).length>120?"…":"")):""))
+            ? ("主观题（待老师批改）　你的答案："+((okd&&okd.given)||"（空）")+
+               ((q.answer)?("　参考答案："+String(q.answer).slice(0,120)+(String(q.answer).length>120?"…":"")):""))
             : ("你的答案："+((okd&&okd.given)||"（空）")+"　正确答案："+(q.answer||"—"));
           card.appendChild(line);
+          // 主观题：已提交后学生可自己拿一个「参考分」（本地规则，不占 AI 额度，不是教师给的分）
+          if(subjQ){
+            var gs=(okd&&okd.given)||"";
+            if(String(gs).trim()){
+              var rbar=document.createElement("div"); rbar.className="clu-group"; rbar.style.margin="6px 0 0";
+              var rb=document.createElement("button");
+              rb.type="button"; rb.className="btn btn-ghost btn-sm"; rb.textContent="看参考分（本地规则）";
+              var rbox=document.createElement("div"); rbox.className="ansline"; rbox.style.display="none";
+              rb.addEventListener("click",function(){
+                if(rb.disabled) return;
+                rb.disabled=true; rb.textContent="估算中…";
+                var refTxt=String(q.answer==null?"":q.answer);
+                var zh=/[\u4e00-\u9fff]/.test(String(q.q||"")+refTxt+gs);
+                fetch("/api/ai-suggest",{method:"POST",headers:{"Content-Type":"application/json"},
+                  body:JSON.stringify({type:(q.type==="writing"?"writing":(q.type==="translation"?"translation":"short")),
+                    lang:(zh?"zh":"en"),text:String(gs),ref:refTxt,wordsMin:0,
+                    rubric:[{dim:"main",name:"本题",max:Number(q.score||0)||10}]})})
+                .then(function(r){ return r.ok?r.json():null; })
+                .then(function(d){
+                  if(!d||d.error){ rb.disabled=false; rb.textContent="看参考分（本地规则）"; rbox.style.display="none"; return; }
+                  var mx=(d.full!=null?d.full:(Number(q.score||0)||10));
+                  rbox.style.display="";
+                  rbox.className="ansline wait";
+                  rbox.textContent="参考分约 "+d.score+" / 100（卷面 "+d.got+" / "+mx+"），"+(d.level||"")+
+                    "。"+(d.summary||"").replace(/^规则速评（未接入大模型）：/,"")+
+                    (d.issues&&d.issues.length?("　可改："+d.issues.slice(0,2).map(function(x){return x.fix;}).join("；")):"")+
+                    "　※不是老师给的分，仅帮你自查；最终以教师批改为准。";
+                  rb.textContent="参考分 "+d.got+" / "+mx;
+                })
+                .catch(function(){ rb.disabled=false; rb.textContent="看参考分（本地规则）"; });
+              });
+              rbar.appendChild(rb);
+              card.appendChild(rbar);
+              card.appendChild(rbox);
+            }
+          }
           if(q.explain){ var ex=document.createElement("div");ex.className="exline";ex.textContent="解析："+q.explain;card.appendChild(ex); }
         });
       });
