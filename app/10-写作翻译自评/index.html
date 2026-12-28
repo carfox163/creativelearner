@@ -203,6 +203,7 @@ async function _aiPost(payload){
       try{ const j=JSON.parse(tx); if(j&&j.error) msg=j.error; if(j&&j.code==="AI_UNAVAILABLE") msg="AI 服务暂不可用，可先用规则自检"; }catch(e){ if(tx) msg+="："+tx.slice(0,120); }
       const busy=/RPM|rate.?limit|too many|429|超时|timeout/i.test(msg);
       if(busy) msg="AI 服务繁忙（触发限流），请稍后再试；规则自检可先用。";
+      if(busy){ const e=new Error(msg); e.busy=true; throw e; }
       if((resp.status>=500||resp.status===429||busy)&&attempt<2){
         lastErr=new Error(msg);
         await new Promise(r=>setTimeout(r,attempt===0?4000:9000));
@@ -228,13 +229,39 @@ async function aiReview(){
   const text=$("draft").value.trim();
   if(!text){alert("请先输入正文");return}
   if(!profile){ if(confirm("AI 智能评阅需登录（记录会与账号关联）。现在去登录？")) location.href="/app/00-账号登录/"; return; }
-  const btn=$("aiBtn"); btn.disabled=true; btn.textContent="🤖 评阅中…"; $("aiHint").textContent="正在生成四维评分与修改建议，约 10–25 秒…";
+  const btn=$("aiBtn"); btn.disabled=true;
+  let round=0, ok=false;
+  while(round<2 && !ok){
+    try{
+      await runReview(round);
+      ok=true;
+    }catch(e){
+      if(e.busy && round===0){
+        round=1;
+        for(let s=31;s>0;s--){
+          btn.textContent="⏳ "+s+" 秒后自动重试";
+          $("aiHint").textContent="AI 免费档限流，已为你排队（第 1 次重试倒计时）。规则自检可先用。";
+          await new Promise(r=>setTimeout(r,1000));
+          if(!document.body.contains(btn)) return;
+        }
+        continue;
+      }
+      $("aiHint").textContent="AI 评阅失败："+e.message;
+      break;
+    }
+  }
+  btn.disabled=false; btn.textContent="🤖 AI 智能评阅";
+}
+async function runReview(round){
+  const text=$("draft").value.trim();
+  const btn=$("aiBtn"); btn.textContent="🤖 评阅中…"; $("aiHint").textContent="正在生成四维评分与修改建议，约 10–25 秒…";
+  const body=text.length>1600?text.slice(0,1600)+"…（后文略）":text;
   const title=$("title").value.trim()||"未命名";
   const sys="你是高校英语写作与翻译评分专家，熟悉CET-4/6与考研评分标准。只输出严格JSON，不要任何解释文字。";
   const task=[
     "任务：批阅下面这份"+(type==="essay"?"英语作文":"英译中/中译英翻译练习")+"。",
     "题目/主题："+title,
-    "正文：","\"\"\"",text,"\"\"\"",
+    "正文：","\"\"\"",body,"\"\"\"",
     (($("model").value.trim())?("参考范文（可对照，不必逐句比对）："+"\"\"\"\n"+$("model").value.trim()+"\n\"\"\""):""),
     "输出JSON结构：",
     '{"total":0-100整数,"dims":{"content":0-25,"structure":0-25,"language":0-25,"accuracy":0-25},',
@@ -252,9 +279,8 @@ async function aiReview(){
     $("aiHint").textContent="评阅完成"+(r.tier?("（"+r.tier+"）"):"");
     window.__lastAI={total:d.total,level:d.level,summary:d.summary};
   }catch(e){
+    if(e.busy) throw e;
     $("aiHint").textContent="AI 评阅失败："+e.message+"（规则自检仍可用）";
-  }finally{
-    btn.disabled=false; btn.textContent="🤖 AI 智能评阅";
   }
 }
 function renderAI(d,r){
