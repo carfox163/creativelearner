@@ -1264,8 +1264,12 @@ function buildQuestionEl(q,gi){
     qbody=(q.options||[]).map((o,oi)=>`<div class="opt" data-aq="${gi-1}" data-ao="${oi}"><span>${optLetter(oi)}. ${esc(o)}</span></div>`).join("");
   }
   const score=q.score?` <span class="muted">（${q.score} 分）</span>`:"";
+  // 七选五/段落填空类题库题：题干只留 ___ 占位符时，学生看不出在问哪一空，兜底成「第 N 空（见文中空格）」
+  const rawQ=String(q.q||"").trim();
+  const placeholderOnly=!!rawQ && /^[_\-—.…\s]+$/.test(rawQ);
+  const qtTxt=(!rawQ||placeholderOnly)?`第 ${gi} 空（见文中空格）`:rawQ;
   d.innerHTML=
-    `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span>${score} ${esc(q.q)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+qbody;
+    `<div class="qt"><b>${gi}.</b> <span class="badge good">${QTYPE_META[q.type].label}</span>${score} ${esc(qtTxt)} <button class="a-tts" data-quiz="${gi-1}">🔊</button></div>`+qbody;
   return d;
 }
 
