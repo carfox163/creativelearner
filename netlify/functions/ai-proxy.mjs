@@ -301,7 +301,8 @@ export default async (req) => {
     if (m && modelChain.indexOf(m) < 0) modelChain.push(m);
   });
   if (providerName === "siliconflow") {
-    ["Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen3-8B"].forEach(function (m) {
+    // 备胎优先选「非推理」模型：推理模型会先吐大段思考，拖慢响应且挤占 token
+    ["Qwen/Qwen2.5-7B-Instruct", "THUDM/glm-4-9b-chat"].forEach(function (m) {
       if (modelChain.indexOf(m) < 0) modelChain.push(m);
     });
   }
@@ -340,6 +341,8 @@ export default async (req) => {
           temperature: 0.4,
           max_tokens: payload.maxTokens || 4000,
           stream: true,
+          // Qwen3 这类推理模型默认会先输出大段思考，评阅场景统一关闭以提速
+          ...(/qwen3/i.test(modelName) ? { enable_thinking: false } : {}),
           ...(payload.forceJson === false ? {} : { response_format: { type: "json_object" } })
         })
       });
