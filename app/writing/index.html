@@ -215,6 +215,10 @@
 
   <div class="card">
     <h2 class="sec">我的练习记录 <span class="muted" id="recHint"></span></h2>
+    <div class="row" id="recFilter" style="margin-bottom:10px">
+      <div><label class="muted">看哪一档</label><select id="recLv" onchange="renderRecords()"><option value="">全部档位</option></select></div>
+      <div><label class="muted">看哪一型</label><select id="recTy" onchange="renderRecords()"><option value="">全部题型</option><option value="writing">写作</option><option value="translation">翻译</option></select></div>
+    </div>
     <div id="recordBox" class="muted">暂无记录。</div>
   </div>
 </div>
@@ -271,6 +275,7 @@ async function loadIndex(){
   syncTypeSel($("aiType"),$("aiLevel").value); syncTypeSel($("selfType"),$("selfLevel").value);
   refreshLib();
   try{ resumeBanner(); }catch(e){}
+  try{ renderRecords(); }catch(e){}
 }
 function doneSet(){ try{ return new Set(JSON.parse(localStorage.getItem("awts_done_")||"[]")) }catch(e){ return new Set() } }
 function curList(){
@@ -926,20 +931,60 @@ document.addEventListener("click",function(e){
   retryByTag(b.getAttribute("data-tag")||"");
 });
 
+function fillRecLevels(){
+  const sel=$("recLv"); if(!sel) return;
+  if(!(items&&items.length)) return;          // 题库还没加载完就先不填，等加载后重绘
+  if(sel.dataset.sig==="1") return;
+  const seen={}; (items||[]).forEach(x=>{ if(x.level) seen[x.level]=1; });
+  const opts=Object.keys(seen).map(k=>'<option value="'+esc(k)+'">'+esc(levels[k]||k)+'</option>').join("");
+  sel.innerHTML='<option value="">全部档位</option>'+opts; sel.dataset.sig="1";
+}
 function renderRecords(){
   const box=$("recordBox");
   const seen=new Set(cloudRows.map(x=>x.title+"|"+x.at));
   const local=records.filter(r=>!seen.has(r.title+"|"+r.at));
   const all=cloudRows.concat(local);
   if(!all.length){ box.innerHTML="暂无记录。"; $("recHint").textContent=""; renderTrend([]); return; }
-  $("recHint").textContent="共 "+all.length+" 条（云端 "+cloudRows.length+" 条）";
-  const row=(r,cloud)=>'<tr><td>'+esc(r.title)+'</td><td>'+esc(levels[r.level]||r.level||"")+'</td><td>'+esc(typeNames[r.type]||r.type||"")+
-    '</td><td>'+r.words+'</td><td>'+(r.score==null?"—":r.score)+'</td><td>'+esc(r.at||"")+'</td><td><span class="chip">'+(cloud?"云端":"本机")+'</span>'+
-    ((String(r.file||"").indexOf("pool:")===0||/AI/i.test(String(r.source||"")))?' <span class="chip">来源：AI</span>':'')+'</td></tr>';
-  box.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>题目</th><th>档</th><th>型</th><th>词数</th><th>折合分</th><th>时间</th><th>来源</th></tr></thead><tbody>'+
-    cloudRows.map(r=>row(r,true)).join("")+local.map(r=>row(r,false)).join("")+"</tbody></table></div>";
+  try{ fillRecLevels(); }catch(e){}
+  const flv=($("recLv")&&$("recLv").value)||"", fty=($("recTy")&&$("recTy").value)||"";
+  const shown=all.filter(r=>((!flv||r.level===flv)&&(!fty||r.type===fty)));
+  $("recHint").textContent=(flv||fty)
+    ? ("筛选后 "+shown.length+" 条 / 共 "+all.length+" 条（云端 "+cloudRows.length+" 条）")
+    : ("共 "+all.length+" 条（云端 "+cloudRows.length+" 条）");
+  let idx=0;
+  const row=(r,cloud)=>{
+    const k="rec"+(idx++);
+    const fx=(r.fixes&&r.fixes.length)?r.fixes:[];
+    const main='<tr><td>'+esc(r.title)+'</td><td>'+esc(levels[r.level]||r.level||"")+'</td><td>'+esc(typeNames[r.type]||r.type||"")+
+      '</td><td>'+r.words+'</td><td>'+(r.score==null?"—":r.score)+'</td><td>'+esc(r.at||"")+'</td><td style="white-space:nowrap"><span class="chip">'+(cloud?"云端":"本机")+'</span>'+
+      ((String(r.file||"").indexOf("pool:")===0||/AI/i.test(String(r.source||"")))?' <span class="chip">来源：AI</span>':'')+
+      (fx.length?(' <button type="button" class="btn ghost btn-sm rec-toggle" data-t="'+k+'" data-n="'+fx.length+'">复盘'+fx.length+'</button>'):'')+
+      '</td></tr>';
+    if(!fx.length) return main;
+    const more='<tr class="rec-more" id="'+k+'" style="display:none"><td colspan="7" style="background:#fffdf5">'+
+      '<b style="font-size:13px">这份的问题清单</b> <span class="muted" style="font-size:12px">（当时 AI 给的原句与改法，可照着改）</span>'+
+      fx.map((f,i)=>'<div style="margin-top:6px;font-size:13px">'+(i+1)+'. '+(f.tag?'<span class="chip">'+esc(f.tag)+'</span> ':'')+
+        (f.quote?'「<i>'+esc(f.quote)+'</i>」 → ':'')+esc(f.fix||"")+'</div>').join("")+
+      '</td></tr>';
+    return main+more;
+  };
+  box.innerHTML=shown.length
+    ? ('<div style="overflow-x:auto"><table><thead><tr><th>题目</th><th>档</th><th>型</th><th>词数</th><th>折合分</th><th>时间</th><th>来源</th></tr></thead><tbody>'+
+       cloudRows.filter(r=>shown.indexOf(r)>=0).map(r=>row(r,true)).join("")+
+       local.filter(r=>shown.indexOf(r)>=0).map(r=>row(r,false)).join("")+"</tbody></table></div>")
+    : '<div class="muted">这一筛选条件下没有记录，换个档位或选「全部」。</div>';
   renderTrend(all);
 }
+document.addEventListener("click",function(e){
+  const b=e.target&&e.target.closest?e.target.closest(".rec-toggle"):null;
+  if(!b) return;
+  e.preventDefault();
+  const tr=document.getElementById(b.getAttribute("data-t"));
+  if(!tr) return;
+  const open=tr.style.display==="none";
+  tr.style.display=open?"":"none";
+  b.textContent=open?"收起":("复盘"+(b.getAttribute("data-n")||""));
+});
 
 window.addEventListener("beforeunload",saveDraft);
 loadIndex().catch(e=>{ $("bankHint").textContent="题库加载失败："+e.message+ "（仍可用 AI 出题 / 自拟题目）"; });

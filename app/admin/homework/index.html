@@ -247,6 +247,7 @@ D"></textarea>
         <select id="kindFilter" style="max-width:140px">
           <option value="">全部类型</option><option value="homework">作业</option><option value="exam">考试</option>
         </select>
+        <label class="tip" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" id="onlyPend" style="width:auto;margin:0"> 只看待批</label>
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
         <span class="spacer"></span>
         <span class="tip" style="margin-right:8px">组卷区默认收起，点右侧展开（题库难度 / 题型 / 篇目都在里面）</span>
@@ -455,6 +456,7 @@ D"></textarea>
       if(cls&&x.class_name!==cls)return false;
       if(kind&&x.kind!==kind)return false;
       if(kw&&String(x.title||"").toLowerCase().indexOf(kw)<0)return false;
+      if(window.__onlyPend&&!(Number(x.pending||0)>0))return false;
       return true;
     });
     if(!rows.length){
@@ -607,12 +609,28 @@ D"></textarea>
       html+='<tr><td><b>'+esc(c.class_name)+'</b></td><td>'+c.students+'</td><td>'+c.submitted+'</td><td>'+(c.missing||0)+'</td><td>'+(c.avg==null?"—":c.avg)+'</td><td>'+esc(c.status||"")+'</td></tr>';
     });
     var m=d.merged||{};
-    html+='<tr style="background:#f4f8f6"><td><b>全组合计</b></td><td><b>'+m.students+'</b></td><td><b>'+m.submitted+'</b></td><td><b>'+(m.missing||0)+'</b></td><td><b>'+(m.avg==null?"—":m.avg)+'</b></td><td>'+m.classes+' 个班</td></tr>';
-    html+='</tbody></table></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost" id="gpCsv">导出本组汇总 CSV</button><button class="btn btn-primary" id="gpClose">关闭</button></div></div>';
+    html+='<div id="gpMergeBox" style="display:none;background:#f4f8f6;border:1px solid #d7e7df;border-radius:10px;padding:10px 12px;margin-top:10px">'+
+      '<b style="font-size:13px">全组合计（'+m.classes+' 个班合并）</b>'+
+      '<div style="margin-top:6px;font-size:13px">学生 <b>'+m.students+'</b> 人 · 已交 <b>'+m.submitted+'</b> · 未交 <b>'+(m.missing||0)+'</b> · 均分（百分制）<b>'+(m.avg==null?"—":m.avg)+'</b></div>'+
+      '<div class="muted" style="font-size:12px;margin-top:4px">这是把几个班当成一个整体算出来的数字，仅在你主动合并时出现；各班独立数字见上表。</div></div>';
+    html+='</tbody></table></div>'+
+      '<p class="tip" id="gpMergeTip" style="margin-top:10px">默认按各班独立看（同一份题目、同样时间，各班各自收卷）。需要把几个班当成一个整体看时，再点「合并统计」。</p>'+
+      '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'+
+      '<button class="btn btn-ghost" id="gpMerge">合并统计（'+(d.classes||[]).length+' 个班）</button>'+
+      '<button class="btn btn-ghost" id="gpCsv">导出本组汇总 CSV</button>'+
+      '<button class="btn btn-primary" id="gpClose">关闭</button></div></div>';
     mask.innerHTML=html; document.body.appendChild(mask);
     function close(){ mask.remove(); }
     mask.addEventListener("click",function(e){ if(e.target===mask) close(); });
     mask.querySelector("#gpClose").addEventListener("click",close);
+    var mBtn=mask.querySelector("#gpMerge"), mRow=mask.querySelector("#gpMergeBox");
+    mBtn.addEventListener("click",function(){
+      var open=mRow.style.display==="none";
+      mRow.style.display=open?"":"none";
+      mBtn.textContent=open?"只看各班独立":"合并统计（"+(d.classes||[]).length+" 个班）";
+      var tip=mask.querySelector("#gpMergeTip");
+      if(tip) tip.textContent=open?"已合并：这块「全组合计」是把这几个班当一个整体算出来的数字；再点一次可回到各班独立。":"默认按各班独立看（同一份题目、同样时间，各班各自收卷）。需要把几个班当成一个整体看时，再点「合并统计」。";
+    });
     mask.querySelector("#gpCsv").addEventListener("click",function(){
       var lines=[["班级","学生数","已交","未交","均分"].join(",")];
       (d.classes||[]).forEach(function(c){ lines.push([c.class_name,c.students,c.submitted,c.missing,c.avg==null?"":c.avg].map(function(v){return '"'+String(v)+'"';}).join(",")); });
@@ -1712,6 +1730,8 @@ D"></textarea>
   document.getElementById("qbRand5Btn").addEventListener("click",function(){ randomAddPassages(5); });
   document.getElementById("qbPerScore").addEventListener("change",loadQbPassages);
   document.getElementById("qbFile").addEventListener("change",loadQbPassages);
+  var _op=document.getElementById("onlyPend");
+  if(_op) _op.addEventListener("change",function(){ window.__onlyPend=this.checked; renderList(); });
   document.getElementById("draftBtn").addEventListener("click",function(){publish("draft");});
   document.getElementById("clearBtn").addEventListener("click",function(){if(confirm("清空试卷中的全部题目？")){basket=[];renderBasket();}});
   var pvT=document.getElementById("pvTeacherBtn"), pvS=document.getElementById("pvStudentBtn");
