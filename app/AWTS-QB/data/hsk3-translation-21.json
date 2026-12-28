@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-21.json",
+  "title": "HSK3 翻译 · The Rainy Weekend",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "It rained all weekend, so I could not go hiking. I stayed at home, cleaned the kitchen and watched two old films. On Sunday afternoon I cooked soup and read for three hours. In the evening the rain stopped and I walked to the shop for milk. The street was empty and smelled very fresh.",
+  "requirements": [
+   "注意天气与活动",
+   "用「只好」"
+  ]
+ },
+ "reference": {
+  "model": "整个周末都在下雨，所以我没能去爬山。我待在家里，打扫了厨房，看了两部老电影。星期天下午我煮了汤，看了三个小时的书。晚上雨停了，我去商店买牛奶。街上没有什么人，空气很新鲜。",
+  "notes": [
+   "「只好」类转折",
+   "三件事具体",
+   "结尾嗅觉细节"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

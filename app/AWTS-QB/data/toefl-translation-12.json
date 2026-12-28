@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-12.json",
+  "title": "托福翻译 · 城市雾霾的治理",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "这座城市治理雾霾用了将近十年。措施包括：把重工业企业迁到郊区、提高机动车排放标准、冬季取暖改用天然气、在重污染天气限制施工。监测数据显示，细颗粒物年均浓度从二〇一三年的九十八微克每立方米下降到二〇二二年的三十三微克。治理成本很高，部分企业因此关闭或外迁，但居民健康收益的估算高于成本。",
+  "requirements": [
+   "政策过程",
+   "保留数据",
+   "语气客观"
+  ]
+ },
+ "reference": {
+  "model": "It took this city almost ten years to bring its smog under control. Measures included relocating heavy industry to the outskirts, tightening vehicle emission standards, switching winter heating to natural gas and restricting construction during episodes of severe pollution. Monitoring data show that the annual average concentration of fine particles fell from ninety-eight micrograms per cubic metre in 2013 to thirty-three in 2022. The cost was high, and some firms closed or moved away, but estimates of the health benefits to residents exceed those costs.",
+  "notes": [
+   "四项措施",
+   "98→33 微克数据",
+   "成本与收益对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

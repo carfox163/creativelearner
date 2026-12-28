@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-10.json",
+  "title": "托福翻译 · 咖啡的流传",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "咖啡最初产自埃塞俄比亚的高地，十五世纪传入也门的苏菲教团，用于夜间祈祷时保持清醒。十七世纪，咖啡馆在欧洲城市兴起，成为交换消息的场所，商人和作家在那里谈生意、争论、读报。有人形容咖啡馆是「一便士买一份谈话」。同期，咖啡的种植扩展到东南亚和美洲，成为重要的殖民贸易商品，种植园的扩张也带来了严重的劳工问题。",
+  "requirements": [
+   "物品史",
+   "地名与时间",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Coffee originated in the highlands of Ethiopia and reached Sufi communities in Yemen in the fifteenth century, where it was used to stay awake during night prayers. In the seventeenth century coffee houses appeared in European cities and became places for exchanging news, where merchants and writers discussed business, argued and read the papers. One observer described a coffee house as 'conversation for a penny'. Meanwhile cultivation spread to Southeast Asia and the Americas, and coffee became an important colonial commodity; the expansion of plantations also brought serious problems of forced labour.",
+  "notes": [
+   "15/17 世纪时间线",
+   "「一便士买谈话」引语",
+   "结尾殖民与劳工问题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

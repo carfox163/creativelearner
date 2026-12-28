@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-24.json",
+  "title": "托福写作 · 学生自选课程",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should students be allowed to choose all their own courses? Give your opinion.",
+  "requirements": [
+   "讨论自由与结构",
+   "提出折中"
+  ]
+ },
+ "reference": {
+  "model": "Complete freedom in course selection sounds respectful and usually produces a degree with gaps, because a student can only choose what she knows exists.\nThe problem is information. An eighteen-year-old does not know that a course on statistics will matter more than one on her favourite topic, and she cannot know, because the value of a method often appears years later. Choice without guidance therefore favours students whose families can advise them.\nStructure also has a purpose beyond coverage. A coherent programme builds on itself: the second-year course assumes the first, and a student who has skipped the foundation spends the advanced class copying rather than understanding.\nThe reasonable arrangement is generous choice within a frame: a small core, a requirement to distribute across areas, and free choice for the remainder. Students should also be able to propose a substitution with reasons, which teaches them to argue for their own education instead of merely selecting from a menu.\nSo I support choice as the majority of a degree and not as all of it. The aim is a graduate who can design a course of study, which requires practice inside a structure that makes the consequences visible.",
+  "notes": [
+   "「只能选知道存在的东西」有力",
+   "指出选择自由偏向有家庭指导者",
+   "结尾「框架内的自由」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

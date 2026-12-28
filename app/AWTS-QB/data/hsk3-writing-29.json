@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "writing",
+  "file": "hsk3-writing-29.json",
+  "title": "HSK3 写作 · 我的房间",
+  "task_kind": "zh_essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "写作",
+   "中文写作",
+   "80-130字",
+   "HSK3 书写"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+  "stem": "请写一段话，介绍你的房间，80-120 字。",
+  "requirements": [
+   "写房间的布置",
+   "写你最喜欢的地方"
+  ]
+ },
+ "reference": {
+  "model": "我的房间不大，一张床、一张桌子、一个书架，还有一把椅子。桌子上有一台电脑和一盏灯，书架上的书放得不太整齐。窗台上放了两盆植物，一盆是绿萝，很容易养。我最喜欢的地方是窗边，下午有阳光的时候，我坐在那里喝茶，看一会儿外面。",
+  "notes": [
+   "房间布置三项，具体",
+   "「窗边下午有光」是偏好所在",
+   "结尾动作收束"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构清楚",
+   "max": 4,
+   "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+  },
+  {
+   "dim": "language",
+   "name": "语言通顺",
+   "max": 4,
+   "desc": "句子通顺，用词准确，少病句，有细节描写"
+  },
+  {
+   "dim": "accuracy",
+   "name": "标点书写",
+   "max": 2,
+   "desc": "标点使用正确，格式规范，卷面整洁"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

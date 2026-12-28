@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-08.json",
+  "title": "托福翻译 · 印刷术之前的手抄本",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "在中世纪的欧洲，一本书要由抄写员一笔一笔写成，一部《圣经》大约需要一年，用掉三百多张羊皮。抄写员常在页边画小幅插图，有的还写下自己的抱怨，比如「手冷」「天黑了看不见」。这些手抄本极其昂贵，通常属于修道院或贵族。因为数量少，知识集中在少数人手里。印刷术出现后，一本书的价格在几十年内下降到一个工人几天的工资。",
+  "requirements": [
+   "历史细节",
+   "数字准确",
+   "结尾评价"
+  ]
+ },
+ "reference": {
+  "model": "In medieval Europe a book was written out by a scribe, stroke by stroke; a Bible took about a year and more than three hundred animal skins. Scribes often drew small illustrations in the margins, and some added complaints of their own, such as 'my hands are cold' or 'it is too dark to see'. Such manuscripts were extremely expensive and usually belonged to monasteries or nobles, and because copies were few, knowledge remained in few hands. After printing appeared, the price of a book fell within a few decades to a few days' wages for a worker.",
+  "notes": [
+   "一年、三百张羊皮等数据",
+   "页边抱怨的细节有趣",
+   "结尾价格对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

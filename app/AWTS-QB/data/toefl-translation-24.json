@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-24.json",
+  "title": "托福翻译 · 咖啡因的作用",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "咖啡因的作用方式是阻断一种让人感到疲倦的物质与受体的结合，从而推迟困意的出现。它并不能消除疲劳，只是暂时掩盖。咖啡因在体内的半衰期约为五小时，也就是说，下午四点喝的一杯咖啡，到晚上九点仍有一半留在体内。研究建议，睡前六小时内避免摄入咖啡因；对咖啡因敏感的人，这个时间还应更长。同时，长期大量摄入会提高耐受性，效果逐渐减弱。",
+  "requirements": [
+   "生理机制",
+   "剂量说明",
+   "建议"
+  ]
+ },
+ "reference": {
+  "model": "Caffeine works by blocking the binding of a substance that makes people feel tired to its receptors, thereby postponing sleepiness. It does not remove fatigue; it merely conceals it. The half-life of caffeine in the body is about five hours, which means that half of a cup drunk at four in the afternoon is still present at nine in the evening. Research suggests avoiding caffeine within six hours of bedtime, and longer for people who are sensitive to it. Heavy long-term consumption also raises tolerance, so that the effect gradually weakens.",
+  "notes": [
+   "阻断受体机制",
+   "五小时半衰期与举例",
+   "结尾耐受性"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-11.json",
+  "title": "托福翻译 · 玻璃的回收",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "玻璃可以无限次回收而不损失质量，这一点优于许多材料。回收的玻璃被粉碎成碎屑，与原料一起熔炼，每使用一成的碎屑，熔炉的温度就可以降低约二十度，从而节省能源。问题在于收集与分选：不同颜色的玻璃必须分开，混在一起会改变产品的颜色；陶瓷和耐热玻璃只要混入少量，就可能导致整批废品。因此，回收率高的地区通常依赖押金制度和细致的分类。",
+  "requirements": [
+   "循环说明",
+   "数字准确",
+   "指出限制"
+  ]
+ },
+ "reference": {
+  "model": "Glass can be recycled indefinitely without losing quality, which gives it an advantage over many materials. Collected glass is crushed into cullet and melted with raw materials; every ten per cent of cullet used allows the furnace temperature to fall by about twenty degrees, saving energy. The difficulty lies in collection and sorting: glass of different colours must be separated, since mixing changes the colour of the product, and a small amount of ceramics or heat-resistant glass can ruin an entire batch. Regions with high recycling rates therefore tend to rely on deposit schemes and careful sorting.",
+  "notes": [
+   "「无限次而不降质」",
+   "10%/20 度关系具体",
+   "结尾押金制度"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

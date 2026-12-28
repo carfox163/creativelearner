@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-29.json",
+  "title": "托福写作 · 学生评价教师",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should students evaluate their teachers at the end of every course? Give your opinion.",
+  "requirements": [
+   "区分用途",
+   "讨论偏差"
+  ]
+ },
+ "reference": {
+  "model": "Student evaluations are useful evidence and a poor verdict, and universities get into trouble when they treat them as the second.\nAs evidence, they are hard to replace. Nobody else sees a teacher's work week by week, and students notice things administrators cannot: whether a difficult concept is explained twice, whether questions are welcomed, whether the reading is actually discussed. Collected over many courses, the patterns are informative.\nAs a verdict, they are distorted by three biases. Students reward grades, so a course with generous marking tends to score well; students dislike being challenged, so the demanding teacher who produces the most learning often scores worse; and students cannot judge whether the syllabus is well designed, because they have not yet used the knowledge.\nThe reasonable arrangement is to use evaluations for diagnosis rather than for ranking: published averages by course, comments read by the department, and weight given to teaching by colleagues who observe and to what students can do afterwards.\nSo I support evaluation as one input among several, and I would warn against the version where the score is the whole judgement. That version teaches teachers to be popular, which is not the same as being good.",
+  "notes": [
+   "指出三种偏差（给分、厌难、无法判断设计）",
+   "把评价定位为诊断",
+   "结尾「受欢迎≠教得好」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-27.json",
+  "title": "托福写作 · AI 参与评分",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should artificial intelligence be used to grade student writing? Give your opinion.",
+  "requirements": [
+   "区分用途",
+   "讨论风险"
+  ]
+ },
+ "reference": {
+  "model": "AI can usefully grade some things and should not be the final judge of others, and the division is fairly clear once the purpose is stated.\nFor mechanics and organisation, machine scoring is reliable and fast. Spelling, agreement, paragraph structure and the presence of a thesis can be detected with high consistency, and consistency is what human markers often lack at the end of a long day. Immediate feedback also helps: a student who receives comments within a minute will revise, while one who waits two weeks has moved on.\nFor content, the machine is weak in a way that matters. It rewards fluency and length, which are correlated with quality but not identical to it, and it cannot tell an original argument from a confident restatement of the obvious.\nThe defensible arrangement is AI as a first reader and a human as the judge: the machine handles mechanics and flags problems, the teacher reads for ideas and makes the final decision. Students should be told which parts were scored by machine, since a grade they cannot contest is a grade they cannot learn from.\nSo I support using AI to make marking faster and more consistent, not to make it cheaper.",
+  "notes": [
+   "区分机械/内容两层面",
+   "指出 AI 偏爱流畅与长度",
+   "结尾「更快更一致，而非更便宜」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

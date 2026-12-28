@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-02.json",
+  "title": "托福翻译 · 睡眠与记忆",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "睡眠对记忆的作用已经被反复验证。人在深度睡眠时，大脑会把白天学到的信息从临时存储区转移到长期存储区，这个过程被称为记忆巩固。实验中，学习同一批词汇后睡够八小时的人，第二天能记住约七成；被剥夺睡眠的人只能记住四成左右。研究者提醒，睡眠不足影响的不只是记忆的数量，还有提取的速度和准确度。",
+  "requirements": [
+   "研究说明",
+   "术语准确",
+   "结论谨慎"
+  ]
+ },
+ "reference": {
+  "model": "The role of sleep in memory has been demonstrated repeatedly. During deep sleep the brain transfers information learned during the day from temporary to long-term storage, a process called consolidation. In experiments, people who slept eight hours after learning a list of words recalled about seventy per cent of them the next day, while those deprived of sleep recalled only about forty per cent. Researchers note that insufficient sleep affects not only how much is remembered but also how quickly and accurately it can be retrieved.",
+  "notes": [
+   "七成/四成数据保留",
+   "巩固机制说明",
+   "结尾强调提取速度"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

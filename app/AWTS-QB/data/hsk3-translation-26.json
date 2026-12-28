@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-26.json",
+  "title": "HSK3 翻译 · The Weekend Market",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "Every Sunday morning there is a market in the square near my home. Farmers bring vegetables, eggs and honey, and someone always sells hot bread. It is crowded before ten, and the prices are lower than in the supermarket. I usually buy enough vegetables for the whole week and a small jar of honey.",
+  "requirements": [
+   "场景描写",
+   "注意声音与商品"
+  ]
+ },
+ "reference": {
+  "model": "每个星期天上午，我家附近的广场上都有集市。农民带来蔬菜、鸡蛋和蜂蜜，总有人在卖热面包。十点以前人最多，价格比超市便宜。我一般买够一个星期吃的菜，再买一小罐蜂蜜。",
+  "notes": [
+   "三类商品＋热面包",
+   "十点前人最多、价格对比",
+   "结尾固定采购"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

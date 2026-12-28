@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-27.json",
+  "title": "HSK3 翻译 · Studying at Night",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "I study best at night, but I also get tired quickly. Last term I tried to study from nine to twelve every night, and after two weeks I could not remember anything in the morning. Now I stop at ten thirty and review for fifteen minutes before bed. My marks have improved and I sleep better.",
+  "requirements": [
+   "写困难与办法",
+   "注意因果"
+  ]
+ },
+ "reference": {
+  "model": "我晚上学习效率最高，但是也容易累。上个学期我每天晚上从九点学到十二点，两个星期以后，早上什么都记不住。现在我十点半就停，睡前复习十五分钟。成绩提高了，觉也睡得好了。",
+  "notes": [
+   "九点到十二点的失败实验",
+   "改为十点半+15 分钟复习",
+   "结尾双收益"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

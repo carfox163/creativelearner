@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-14.json",
+  "title": "HSK3 翻译 · 用手机付钱",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "在中国，买菜、坐车、吃饭都可以用手机付钱，只要扫一下就行，不用带钱包。我觉得很方便，可是有一次手机没电了，我连一瓶水都买不了。从那以后，我口袋里总放二十块现金，虽然很少用到。老人用手机付钱比较慢，商店一般也会收现金。",
+  "requirements": [
+   "说明便利与问题",
+   "用「只要……就」"
+  ]
+ },
+ "reference": {
+  "model": "In China you can pay by phone for vegetables, transport and meals: you simply scan a code, and you do not need a wallet. I find this very convenient, but once my phone ran out of battery and I could not even buy a bottle of water. Since then I always keep twenty yuan in cash, though I rarely use it. Older people are slower with phone payments, and shops usually accept cash as well.",
+  "notes": [
+   "三项支付场景",
+   "没电买不了水的经历",
+   "结尾兼顾老人与现金"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

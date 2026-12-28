@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-23.json",
+  "title": "托福翻译 · 地震预警",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "地震预警不是预测，而是利用时间差。地震发生时，纵波传播得快，破坏性强的横波传播得慢，两者到达同一地点的时间差通常是几秒到几十秒。监测台网在检测到纵波后立即发出警报，通过手机、广播和列车控制系统传达。这几秒钟足够让列车减速、电梯就近停靠、手术室暂停操作。预警也有局限：震中附近的人几乎没有时间反应，因此它不能替代建筑抗震。",
+  "requirements": [
+   "原理说明",
+   "时间尺度",
+   "限制条件"
+  ]
+ },
+ "reference": {
+  "model": "Earthquake early warning is not prediction; it exploits a difference in speed. When an earthquake occurs, the faster P-waves arrive before the destructive S-waves, and the interval between them at a given place is usually a few seconds to several tens of seconds. After detecting the P-waves, a monitoring network issues an alert at once, through phones, broadcast and train control systems. Those seconds are enough to slow a train, stop a lift at the nearest floor or pause an operation in a hospital. There are limits: people close to the epicentre have almost no time to react, so warning cannot replace earthquake-resistant construction.",
+  "notes": [
+   "纵波/横波速度差原理",
+   "三项应用场景",
+   "结尾局限与替代关系"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

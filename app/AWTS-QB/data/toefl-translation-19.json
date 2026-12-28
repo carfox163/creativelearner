@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-19.json",
+  "title": "托福翻译 · 气候模型",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "气候模型是用数学方程描述大气、海洋、冰面和陆地之间的相互作用，然后在超级计算机上计算未来的可能状态。模型的可靠性可以通过「回测」检验：用过去的观测数据作为起点，看模型能否重现已知的历史。目前主流模型对全球平均温度的模拟比较准确，但对区域性降水的预测仍有较大差异。因此，政策制定者在使用模型结论时，通常更关注趋势而不是某个具体数值。",
+  "requirements": [
+   "模型说明",
+   "可信度讨论",
+   "结论谨慎"
+  ]
+ },
+ "reference": {
+  "model": "Climate models describe the interactions among atmosphere, ocean, ice and land with mathematical equations, and then compute possible future states on supercomputers. Their reliability can be tested by hindcasting: starting from past observations and checking whether the model reproduces what is known to have happened. Current models simulate global average temperature fairly well, but their regional rainfall predictions still differ considerably. For this reason, policy makers using model results tend to focus on trends rather than on any single figure.",
+  "notes": [
+   "回测方法说明",
+   "全球温度准/区域降水差异",
+   "结尾政策使用方式"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

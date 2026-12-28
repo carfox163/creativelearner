@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-11.json",
+  "title": "HSK3 翻译 · 养花",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "我在窗台上养了三盆花。一盆是绿萝，很容易养，一个星期浇两次水就行。另外两盆是月季，比较麻烦，要晒太阳，还要施肥。去年冬天我忘了把月季搬进屋，冻死了一盆。今年我记住了，天冷以前一定搬进来。",
+  "requirements": [
+   "写方法",
+   "写结果"
+  ]
+ },
+ "reference": {
+  "model": "I keep three plants on my windowsill. One is a pothos, which is easy: watering twice a week is enough. The other two are roses, which need more care, since they require sun and fertiliser. Last winter I forgot to move the roses indoors and one of them froze to death. This year I have remembered, and I will bring them in before the cold weather comes.",
+  "notes": [
+   "两种花对比",
+   "冻死一盆的教训",
+   "结尾改正做法"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

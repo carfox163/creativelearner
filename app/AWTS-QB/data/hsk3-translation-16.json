@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-16.json",
+  "title": "HSK3 翻译 · My First Week",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "My first week in Beijing was difficult but interesting. I arrived on a Sunday evening and did not know how to take a bus. On Monday I got lost twice and was late for class. My teacher was kind and drew a map for me. By Friday I could buy food, take the subway and ask for directions. I still spoke slowly, but I was no longer afraid.",
+  "requirements": [
+   "注意时态：过去时",
+   "人名地名保留"
+  ]
+ },
+ "reference": {
+  "model": "在北京的第一周又难又有意思。我是星期天晚上到的，那时候还不会坐公交车。星期一我迷了两次路，上课迟到了。老师很好，给我画了一张地图。到星期五，我已经能买东西、坐地铁、问路了。我说话还是很慢，但是不再害怕了。",
+  "notes": [
+   "时态转中文时间词（星期一/到星期五）",
+   "三件事递进",
+   "结尾心理变化"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

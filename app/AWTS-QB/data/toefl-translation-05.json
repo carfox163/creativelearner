@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-05.json",
+  "title": "托福翻译 · 极地冰与海平面",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "极地的冰分为两类，作用完全不同。海冰浮在海面上，融化后不改变海平面，就像杯中的冰块化掉，水位并不上升。冰盖位于陆地上，融化后水流入海，会直接抬高海平面。目前格陵兰和南极的冰盖正在加速流失，科学家估计，如果格陵兰冰盖全部融化，全球海平面将上升约七米。这一过程不会在短期完成，但一旦开始，很难逆转。",
+  "requirements": [
+   "科学说明",
+   "区分海冰与冰盖",
+   "结论谨慎"
+  ]
+ },
+ "reference": {
+  "model": "Polar ice falls into two categories that behave very differently. Sea ice floats on the ocean, and its melting does not raise sea levels, just as ice cubes melting in a glass do not make the water overflow. Ice sheets rest on land, and when they melt the water flows into the sea and raises it directly. The ice sheets of Greenland and Antarctica are currently losing mass at an accelerating rate; scientists estimate that if Greenland's sheet melted entirely, global sea level would rise by about seven metres. That will not happen soon, but once under way it is hard to reverse.",
+  "notes": [
+   "「杯中冰块」类比保留",
+   "七米数据",
+   "结尾不可逆判断"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

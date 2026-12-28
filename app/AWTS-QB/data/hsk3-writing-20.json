@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "writing",
+  "file": "hsk3-writing-20.json",
+  "title": "HSK3 写作 · 我的爱好",
+  "task_kind": "zh_essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "写作",
+   "中文写作",
+   "80-130字",
+   "HSK3 书写"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+  "stem": "请写一段话，介绍你的爱好，80-120 字。",
+  "requirements": [
+   "写怎么开始",
+   "写现在花多少时间"
+  ]
+ },
+ "reference": {
+  "model": "我的爱好是拍照。上大学的时候室友有一台旧相机，他不用的时候我就借来玩，慢慢喜欢上了。现在我用手机拍，一个星期拍两三次，主要在早上或者傍晚，那时候光好看。我拍得不算好，但是每次看自己的照片，都会想起那天发生的事。",
+  "notes": [
+   "爱好怎么开始（借相机）",
+   "时间与光线说明",
+   "结尾照片与记忆的关系"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构清楚",
+   "max": 4,
+   "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+  },
+  {
+   "dim": "language",
+   "name": "语言通顺",
+   "max": 4,
+   "desc": "句子通顺，用词准确，少病句，有细节描写"
+  },
+  {
+   "dim": "accuracy",
+   "name": "标点书写",
+   "max": 2,
+   "desc": "标点使用正确，格式规范，卷面整洁"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

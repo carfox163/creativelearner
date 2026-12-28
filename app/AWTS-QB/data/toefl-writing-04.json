@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-04.json",
+  "title": "托福写作 · 在线课程能否替代课堂",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Some people think online courses can replace traditional classroom teaching. Do you agree?",
+  "requirements": [
+   "区分课程类型",
+   "分析缺失"
+  ]
+ },
+ "reference": {
+  "model": "Online courses have already replaced the lecture, and they cannot replace the classroom, because the two do different work.\nFor content delivery, video is better: a student can pause, replay, and watch the best lecturer in the country instead of the only one available locally. Recorded lectures also free classroom time for discussion, which is where the value now lies.\nWhat the classroom supplies is accountability and improvisation. A student who has not prepared is visible; a teacher who senses confusion can change the plan in thirty seconds. Neither of these survives a screen, and both matter most to students who are least able to study alone — precisely the group that online courses serve worst.\nThere is also the matter of formation. Much of what students learn at university comes from watching how a physicist behaves when she is wrong, or how a seminar handles disagreement. This is learned by presence, not by transmission.\nMy conclusion is a division of labour: online for content, in person for thinking together. The mistake is to treat the choice as a single decision about a whole programme.",
+  "notes": [
+   "把「替代」拆为内容/责任两件事",
+   "指出线上课对最弱学生最不利",
+   "结尾分工结论"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

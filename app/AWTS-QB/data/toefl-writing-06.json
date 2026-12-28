@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-06.json",
+  "title": "托福写作 · 基因编辑的边界",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should gene editing be used to prevent serious inherited diseases? Explain your position.",
+  "requirements": [
+   "区分治疗与增强",
+   "说明监管"
+  ]
+ },
+ "reference": {
+  "model": "Editing genes to prevent serious inherited disease is defensible; editing them to choose traits is not, and the line between the two is clearer than it first appears.\nFor disease, the ethical case is close to that of any medical treatment. A child born with a condition that causes early death or constant pain has not consented to that condition, and parents already make medical decisions on behalf of children. Where the technique is precise and the alternative is suffering, refusal looks like caution that costs someone else.\nFor enhancement, the case collapses. Height, eye colour and memory are not diseases, and there is no point at which the intervention could be called necessary. More importantly, enhancement is available only to those who can pay, which would convert a medical advance into a mechanism for inherited advantage.\nThe practical requirement is regulation rather than prohibition: a public register of approved indications, long-term follow-up of those treated, and a strict ban on germline enhancement. Prohibiting all editing would drive it underground; permitting all of it would make the market the only authority.\nSo I support disease prevention under strict oversight, and I would treat the line between treatment and enhancement as a legal boundary rather than a matter of personal judgement.",
+  "notes": [
+   "区分治疗/增强并给出理由",
+   "指出增强的阶层后果",
+   "结尾监管方案具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

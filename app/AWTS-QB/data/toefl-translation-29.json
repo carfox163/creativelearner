@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-29.json",
+  "title": "托福翻译 · 纸张的酸性",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "十九世纪中期以后，造纸工业改用木材纤维和酸性施胶工艺，成本大幅下降，纸张产量迅速增加。但这些纸会缓慢地自我分解：酸性物质使纤维断裂，纸张变黄、变脆，一翻就碎。许多那一时期的书籍和报纸如今已无法阅读。二十世纪后期，图书馆开始采用无酸纸，并对旧书进行脱酸处理，但成本很高，只能选择性进行。",
+  "requirements": [
+   "材料问题",
+   "解决方案",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "From the mid-nineteenth century the paper industry turned to wood fibre and acidic sizing, which cut costs sharply and rapidly increased output. Such paper, however, slowly destroys itself: the acid breaks down the fibres, so that the sheets turn yellow, become brittle and crumble when handled. Many books and newspapers from that period can no longer be read. In the late twentieth century libraries began using acid-free paper and treating old volumes to remove the acid, but the process is expensive and can only be applied selectively.",
+  "notes": [
+   "木材纤维+酸性施胶",
+   "「一翻就碎」的后果",
+   "结尾选择性处理"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

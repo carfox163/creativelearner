@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-07.json",
+  "title": "HSK3 翻译 · 介绍家乡",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "我的家乡是一个小城市，人口大概一百万。那里最有名的是水果，特别是苹果，又甜又便宜。城市中间有一条河，夏天很多人在河边散步。冬天不太冷，很少下雪。我每年回家两次，一次是春节，一次是暑假。",
+  "requirements": [
+   "先说大小再说特色",
+   "用「有名」"
+  ]
+ },
+ "reference": {
+  "model": "My hometown is a small city with a population of about one million. It is best known for its fruit, especially apples, which are sweet and cheap. A river runs through the middle of the city, and in summer many people walk along it. Winter is not very cold and it seldom snows. I go home twice a year, once for the Spring Festival and once in the summer holidays.",
+  "notes": [
+   "人口一百万、苹果两项",
+   "河流与散步",
+   "两次回家的时间"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-20.json",
+  "title": "HSK3 翻译 · A Letter Home",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "Dear Mum and Dad, I have been here for two months and everything is fine. My room is small but warm, and the food is not bad. Classes are from nine to twelve, and in the afternoon I study in the library. I have made two friends from Korea. Please do not worry about me. I will call you on Sunday evening.",
+  "requirements": [
+   "书信语气",
+   "注意称呼"
+  ]
+ },
+ "reference": {
+  "model": "爸爸妈妈，我来这里已经两个月了，一切都好。我的房间不大，但是很暖和，吃的也不错。上午九点到十二点上课，下午我在图书馆学习。我交了两个韩国朋友。你们不用担心我。星期天晚上我给你们打电话。",
+  "notes": [
+   "称呼与结尾落款习惯",
+   "9-12 点课程",
+   "结尾打电话"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

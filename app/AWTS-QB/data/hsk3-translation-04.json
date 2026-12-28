@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-04.json",
+  "title": "HSK3 翻译 · 学汉语最难的地方",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "学汉语最难的对我来说是听。中国人说话很快，而且常常连在一起，我刚听懂第一个词，他们已经说到第三句了。我的办法是每天听十五分钟录音，先听一遍，再看文字听一遍，最后不看文字再听一遍。两个月以后好了一些。",
+  "requirements": [
+   "说明困难与办法",
+   "用「最……的是」"
+  ]
+ },
+ "reference": {
+  "model": "For me the hardest part of learning Chinese is listening. Chinese people speak fast and often run their words together, so by the time I understand the first word they are already on the third sentence. My method is to listen to a recording for fifteen minutes every day: first without the text, then with it, and finally without it again. After two months it has improved a little.",
+  "notes": [
+   "三层听法清楚",
+   "「第一词/第三句」具体",
+   "结尾「好了一些」不夸大"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

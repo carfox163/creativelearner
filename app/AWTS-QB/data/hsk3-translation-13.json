@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-13.json",
+  "title": "HSK3 翻译 · 图书馆",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "学校的图书馆有三层，二楼是中文书，三楼可以自习。进去要刷卡，不能带食物，说话要小声。我一般星期二和星期四去，坐三个小时，中间休息一次。那里的椅子很舒服，空调也合适，所以我比在宿舍更能专心。",
+  "requirements": [
+   "写规则",
+   "写自己的习惯"
+  ]
+ },
+ "reference": {
+  "model": "The school library has three floors: Chinese books are on the second floor, and you can study on the third. You need a card to enter, food is not allowed, and you must keep your voice down. I usually go on Tuesdays and Thursdays and stay three hours with one break. The chairs are comfortable and the air conditioning is just right, so I concentrate better there than in my room.",
+  "notes": [
+   "楼层功能与三条规则",
+   "固定时间与时长",
+   "结尾对比宿舍"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

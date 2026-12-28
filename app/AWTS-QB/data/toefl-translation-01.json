@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-01.json",
+  "title": "托福翻译 · 城市热岛",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "城市中心的温度通常比郊区高两到五度，这一现象被称为热岛效应。原因有三：柏油和混凝土吸热快、散热慢；建筑密集，风道被挡住；绿地和水面减少，蒸发降温的作用随之减弱。研究显示，热岛效应在夜间最明显，因为白天蓄的热量在夜里慢慢释放。缓解办法包括增加行道树、把屋顶刷成浅色、保留透水地面。",
+  "requirements": [
+   "说明现象与成因",
+   "用词准确",
+   "避免口语"
+  ]
+ },
+ "reference": {
+  "model": "Temperatures in city centres are usually two to five degrees higher than in the surrounding countryside, a phenomenon known as the heat island effect. There are three causes: asphalt and concrete absorb heat quickly and release it slowly; dense buildings block the wind; and with fewer green spaces and water surfaces, cooling by evaporation is reduced. Research shows the effect is strongest at night, when heat stored during the day is slowly released. Remedies include planting more street trees, painting roofs in light colours and keeping permeable ground surfaces.",
+  "notes": [
+   "两到五度、三项成因、夜间最强",
+   "蒸发降温机制保留",
+   "三项缓解措施并列"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

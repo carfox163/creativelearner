@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-11.json",
+  "title": "托福写作 · 名人公益代言",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should celebrities be used to promote social causes? Explain your view.",
+  "requirements": [
+   "分析利弊",
+   "给出条件"
+  ]
+ },
+ "reference": {
+  "model": "Celebrities can draw attention to a cause faster than any expert, and that is both the argument for using them and the reason to be careful.\nThe benefit is real. A singer's two-minute video about a disease will reach more people than a decade of public health leaflets, and attention is the scarcest resource in any campaign. Celebrities can also legitimise a topic that is considered shameful, which is often the main obstacle.\nThe risk is that attention is not understanding. A famous face lends credibility to claims that may be wrong, and audiences cannot tell whether the celebrity has read the research or simply been paid. When the campaign ends, the cause may be associated with a person rather than with an issue, which makes it fragile.\nThe workable arrangement is to use celebrities as door-openers rather than as authorities: they introduce the topic and hand over to people who know it, and they commit to a period longer than a photo opportunity. Disclosure of payment should be mandatory.\nSo I support the practice under those conditions. A famous person is an excellent way to begin a conversation and a poor way to finish one.",
+  "notes": [
+   "「注意力而非理解」是核心风险",
+   "提出 door-opener 分工",
+   "结尾对偶句"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

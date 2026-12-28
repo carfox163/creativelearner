@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-22.json",
+  "title": "HSK3 翻译 · My Neighbour",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "My neighbour is an old man who lives alone on the same floor. Every morning he waters the plants in the corridor. When I moved in, he gave me a bag of oranges and told me where the nearest market was. Last week I helped him carry rice upstairs. We do not talk much, but we always say hello.",
+  "requirements": [
+   "人物描写",
+   "写一件事"
+  ]
+ },
+ "reference": {
+  "model": "我的邻居是一位老人，一个人住在同一层。他每天早上给走廊里的花浇水。我搬来的时候，他送了我一袋橘子，还告诉我最近的菜市场在哪里。上个星期我帮他把米搬上楼。我们话不多，但是见面总是打招呼。",
+  "notes": [
+   "三件事（浇花、送橘子、搬米）",
+   "「话不多但打招呼」",
+   "结尾收在关系上"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

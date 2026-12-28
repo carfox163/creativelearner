@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-05.json",
+  "title": "HSK3 翻译 · 坐火车",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "上个月我坐火车去北京，一共四个半小时。我先在网上买了票，到车站以后取票、过安检，然后找站台。车上人不多，我坐在窗边看书。中间停了三站。到北京的时候是下午两点，天气很好，我直接坐地铁去了朋友家。",
+  "requirements": [
+   "注意时间与流程",
+   "用「先……再……」"
+  ]
+ },
+ "reference": {
+  "model": "Last month I took a train to Beijing; the journey took four and a half hours. I bought the ticket online first, then collected it at the station, went through security and found the platform. The train was not crowded, and I sat by the window reading. It stopped at three stations on the way. We arrived in Beijing at two in the afternoon; the weather was fine, and I took the subway straight to my friend's home.",
+  "notes": [
+   "网购—取票—安检—站台流程",
+   "4.5 小时、三站数据",
+   "结尾地铁换乘"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

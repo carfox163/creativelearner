@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-01.json",
+  "title": "HSK3 翻译 · 我的学校",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "我的学校在城市西边，不大，但是很安静。教学楼有四层，前面有一个操场。早上七点半开始上课，下午五点下课。我们班有二十个学生，来自七个国家。下课以后大家常常一起去食堂吃饭，都说汉语，说错了也没有关系。",
+  "requirements": [
+   "注意「先说地点再说事」",
+   "短句为主"
+  ]
+ },
+ "reference": {
+  "model": "My school is in the west of the city. It is not big, but it is very quiet. The classroom building has four floors, and there is a playground in front of it. Classes begin at half past seven and end at five in the afternoon. There are twenty students in our class, from seven countries. After class we often go to the canteen together, and everyone speaks Chinese. It does not matter if we make mistakes.",
+  "notes": [
+   "地点—建筑—时间—班级顺序保留",
+   "「说错了也没关系」保留原语气",
+   "最后一句独立成句"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

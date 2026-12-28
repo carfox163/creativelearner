@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "writing",
+  "file": "hsk3-writing-11.json",
+  "title": "HSK3 写作 · 我的生日",
+  "task_kind": "zh_essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "写作",
+   "中文写作",
+   "80-130字",
+   "HSK3 书写"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+  "stem": "请写一段话，说说你的一次生日，80-120 字。",
+  "requirements": [
+   "写谁陪你过",
+   "写收到什么"
+  ]
+ },
+ "reference": {
+  "model": "今年生日过得很简单。下午我在图书馆看书，晚上回宿舍的时候，室友把灯关了，桌上有一个小蛋糕，还有一张卡片，上面写着「祝你越来越聪明」。蛋糕不大，四个人很快就吃完了。那天没有礼物，但是我很高兴。",
+  "notes": [
+   "「灯关了＋小蛋糕」场景",
+   "卡片上的话具体",
+   "结尾「没有礼物但高兴」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构清楚",
+   "max": 4,
+   "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+  },
+  {
+   "dim": "language",
+   "name": "语言通顺",
+   "max": 4,
+   "desc": "句子通顺，用词准确，少病句，有细节描写"
+  },
+  {
+   "dim": "accuracy",
+   "name": "标点书写",
+   "max": 2,
+   "desc": "标点使用正确，格式规范，卷面整洁"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-03.json",
+  "title": "HSK3 翻译 · 我的房间",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "我的房间在二楼，窗户朝南，白天很亮。屋里有一张床、一张桌子和两个书架。桌子上放着电脑和一盏灯，书架上大部分是汉语书。墙上有一张地图，是中国地图。房间不算大，但是我很喜欢，因为安静，而且离教室很近。",
+  "requirements": [
+   "注意方位表达",
+   "用「有」字句"
+  ]
+ },
+ "reference": {
+  "model": "My room is on the second floor. The window faces south, so it is bright during the day. In the room there is a bed, a desk and two bookshelves. On the desk are a computer and a lamp, and most of the books on the shelves are Chinese books. On the wall there is a map of China. The room is not very big, but I like it because it is quiet and close to the classroom.",
+  "notes": [
+   "方位（朝南、二楼）准确",
+   "「大部分是汉语书」",
+   "结尾两个理由」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

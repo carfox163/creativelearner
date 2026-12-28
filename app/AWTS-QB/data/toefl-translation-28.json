@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-28.json",
+  "title": "托福翻译 · 相机与记忆",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "心理学研究发现，拍照会影响记忆。参观博物馆时被要求拍照的人，对展品细节的记忆比不拍照的人更差，这一现象被称为「拍照损伤效应」。原因可能是：拍照让人把注意力放在「记录」而不是「体验」上，大脑判断信息已被外部保存，于是减少了内部编码。但如果拍照时需要选择角度、调整构图，或者事后会整理照片，记忆反而更好。因此，问题不在相机，而在拍摄时的心理状态。",
+  "requirements": [
+   "心理学研究",
+   "现象说明",
+   "结论克制"
+  ]
+ },
+ "reference": {
+  "model": "Psychological research has found that taking photographs affects memory. Visitors to a museum who were asked to take pictures remembered fewer details of the exhibits than those who did not, a phenomenon called the 'photo-taking impairment effect'. The likely reason is that photographing directs attention to recording rather than to experiencing, and the brain, judging that the information has been stored externally, encodes less internally. If taking the picture requires choosing an angle or composing a shot, however, or if the photographs are later reviewed, memory improves. The problem is therefore not the camera but the state of mind while using it.",
+  "notes": [
+   "「拍照损伤效应」命名",
+   "编码机制解释",
+   "结尾条件反转"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

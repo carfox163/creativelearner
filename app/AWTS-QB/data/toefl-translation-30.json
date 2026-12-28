@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-30.json",
+  "title": "托福翻译 · 城市夜间照明",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "过度照明不仅浪费能源，也影响生物节律。研究显示，夜间暴露在强光下会抑制褪黑素的分泌，使人难以入睡；对野生动物而言，灯光会改变觅食、繁殖和迁徙的行为。一些城市因此改造路灯：换成发出暖色光的灯具、加装遮光罩让光只照路面、在后半夜降低亮度。改造后的一条街道，照明用电下降了四成，而路面照度仍符合安全标准。",
+  "requirements": [
+   "问题与对策",
+   "数据",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Excessive lighting not only wastes energy but also disturbs biological rhythms. Research shows that exposure to bright light at night suppresses the secretion of melatonin and makes sleep difficult, while for wildlife artificial light alters feeding, breeding and migration. Some cities have therefore replaced their street lamps with warmer colours, fitted shields so that light falls only on the road, and dimmed them after midnight. On one street that was converted, electricity for lighting fell by forty per cent while road illuminance still met safety standards.",
+  "notes": [
+   "褪黑素/野生动物两方面",
+   "三项改造措施",
+   "四成/达标数据"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

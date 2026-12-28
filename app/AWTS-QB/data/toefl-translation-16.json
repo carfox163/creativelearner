@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-16.json",
+  "title": "托福翻译 · 公共交通的数据",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "公交公司现在可以从刷卡机和车载设备获得大量数据：每个站点的上下客人数、每趟车的实际到站时间、每个路段的平均速度。这些数据用于调整线路和班次，比过去的抽样调查准确得多。例如，数据显示某条线路在早上七点二十的客流比其他时段高出四成，公司因此加开了两班车。也有城市把实时到站信息开放给手机应用，乘客可以据此决定什么时候出门。",
+  "requirements": [
+   "技术应用",
+   "举例",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Bus companies now obtain large amounts of data from card readers and on-board devices: how many passengers board and alight at each stop, when each vehicle actually arrives, and the average speed on each section of route. The data are used to adjust routes and frequencies, and are far more accurate than the sample surveys of the past. For example, data showed that one route carried forty per cent more passengers at twenty past seven in the morning than at other times, so two extra departures were added. Some cities also publish real-time arrival information to mobile apps, so that passengers can decide when to leave home.",
+  "notes": [
+   "四成、两班车例子",
+   "抽样调查对比",
+   "结尾开放数据"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

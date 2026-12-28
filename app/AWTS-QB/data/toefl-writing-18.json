@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-18.json",
+  "title": "托福写作 · 图书馆 24 小时开放",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should university libraries be open 24 hours a day? Give your opinion.",
+  "requirements": [
+   "成本与需求",
+   "替代方案"
+  ]
+ },
+ "reference": {
+  "model": "Keeping a library open all night is a popular demand that is usually better met with a smaller, targeted arrangement.\nThe demand is real but concentrated: it comes from students in a few programmes with heavy deadlines, and it spikes before examinations. Serving that demand with a fully staffed building for the whole year is expensive — security, lighting, heating and staff for hours when a hundred seats may be used by twenty people.\nThe alternative is a night study room: one wing, card access, no staffed services, camera coverage. Several universities have done this and found that it meets most of the need at a fraction of the cost. The library proper can then keep normal hours, with its staff available when their help is actually useful.\nThere is a safety argument that should not be dismissed. A student walking home alone at three in the morning is at risk, and a campus that keeps buildings open all night has some responsibility for what happens on the way out. Shuttle services or subsidised taxis are cheaper than lighting a library for the few.\nSo I support extended hours rather than round-the-clock opening, matched to demand and paired with safe transport.",
+  "notes": [
+   "「需求集中」的成本分析",
+   "提出夜读室的替代",
+   "补充安全责任，角度全"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-12.json",
+  "title": "托福写作 · 强制体育课",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should physical education be a required subject in universities? Give your opinion.",
+  "requirements": [
+   "讨论必要性与形式",
+   "考虑自主性"
+  ]
+ },
+ "reference": {
+  "model": "Requiring physical education at university is defensible, but only if the requirement is about habit rather than about attendance.\nThe health argument is straightforward. Most students arrive having done no structured exercise for years, and the habits formed between eighteen and twenty-two tend to persist. A required course can introduce activities that do not need a gym or a team: swimming, walking programmes, strength training with minimal equipment.\nThe objection is that adults should choose their own priorities. This has force, but universities already require subjects students would not choose, on the grounds that a graduate should know certain things. Whether a body that functions at forty belongs on that list is a reasonable question, and I think it does.\nWhat makes such courses fail is the format: a compulsory 800-metre run, graded on time, teaches students to dread exercise. A course assessed on participation and on a personal plan that the student designs is more likely to survive graduation.\nSo I support the requirement in a specific form: choice among activities, assessment on habit, and no ranking of fitness. The goal is a student who keeps moving when nobody is marking.",
+  "notes": [
+   "承认「成年人自主」的反驳再回应",
+   "批评以时间评分的形式",
+   "结尾「无人打分仍运动」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

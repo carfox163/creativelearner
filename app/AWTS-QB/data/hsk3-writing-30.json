@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "writing",
+  "file": "hsk3-writing-30.json",
+  "title": "HSK3 写作 · 一次迷路",
+  "task_kind": "zh_essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "写作",
+   "中文写作",
+   "80-130字",
+   "HSK3 书写"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+  "stem": "请写一段话，说说你一次迷路的经历，80-120 字。",
+  "requirements": [
+   "写发生了什么",
+   "写怎么解决"
+  ]
+ },
+ "reference": {
+  "model": "去年在南京旅游的时候，我迷过一次路。那天我想去博物馆，可是从地铁出来以后走错了方向，越走越远。手机没有电了，路上人不多。后来我看到一个卖水果的阿姨，就把地图给她看。她说了很长一段话，怕我听不懂，最后带我走到了路口。",
+  "notes": [
+   "时间地点清楚",
+   "「手机没电」是困难点",
+   "结尾热心人帮忙"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构清楚",
+   "max": 4,
+   "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+  },
+  {
+   "dim": "language",
+   "name": "语言通顺",
+   "max": 4,
+   "desc": "句子通顺，用词准确，少病句，有细节描写"
+  },
+  {
+   "dim": "accuracy",
+   "name": "标点书写",
+   "max": 2,
+   "desc": "标点使用正确，格式规范，卷面整洁"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

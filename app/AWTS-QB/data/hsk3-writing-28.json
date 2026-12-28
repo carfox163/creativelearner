@@ -1,0 +1,68 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "writing",
+  "file": "hsk3-writing-28.json",
+  "title": "HSK3 写作 · 一条街的变化",
+  "task_kind": "zh_essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "写作",
+   "中文写作",
+   "80-130字",
+   "HSK3 书写"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+  "stem": "请写一段话，说说你熟悉的一条街的变化，80-120 字。",
+  "requirements": [
+   "写以前的样子",
+   "写现在的样子"
+  ]
+ },
+ "reference": {
+  "model": "我家门口那条街这两年变了不少。以前路很窄，两边都是小摊，晚上很吵。现在路宽了，摊子都搬进了一个小市场，还种了一排树，加了路灯。买东西没有以前方便，要走两分钟，但是晚上安静多了，走路也安全。",
+  "notes": [
+   "以前与现在对照",
+   "三项变化",
+   "结尾权衡，不绝对"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构清楚",
+   "max": 4,
+   "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+  },
+  {
+   "dim": "language",
+   "name": "语言通顺",
+   "max": 4,
+   "desc": "句子通顺，用词准确，少病句，有细节描写"
+  },
+  {
+   "dim": "accuracy",
+   "name": "标点书写",
+   "max": 2,
+   "desc": "标点使用正确，格式规范，卷面整洁"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-15.json",
+  "title": "托福翻译 · 儿童阅读习惯",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "一项持续十年的追踪研究发现，家里有多少书，与孩子后来的阅读能力相关，但这种相关在超过一定数量后不再增强。真正起作用的不是藏书量，而是父母是否读书、是否和孩子讨论书里的内容。研究还发现，每周去一次图书馆的孩子，阅读量是没有去的孩子的两倍以上。研究者建议，家庭不必追求藏书多，而应固定一段共同的阅读时间。",
+  "requirements": [
+   "调查结果",
+   "因果说明",
+   "建议"
+  ]
+ },
+ "reference": {
+  "model": "A ten-year follow-up study found that the number of books in the home correlates with children's later reading ability, but that the correlation stops increasing beyond a certain number. What actually matters is not the size of the collection but whether parents read and whether they discuss what they read with their children. The study also found that children who visited a library once a week read more than twice as much as those who never did. The researchers suggest that families need not accumulate books, but should set aside a fixed time for reading together.",
+  "notes": [
+   "「超过一定数量不再增强」",
+   "图书馆频率对比",
+   "结尾建议具体"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

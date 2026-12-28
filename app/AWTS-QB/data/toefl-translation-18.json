@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-18.json",
+  "title": "托福翻译 · 开源软件",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "开源软件的代码公开，任何人都可以查看、修改和分发。它的优势在于透明：漏洞容易被发现，也容易被修复；同时，企业不必从头开发，可以直接使用成熟的组件。问题在于维护。许多被广泛使用的开源项目由一两个人利用业余时间维护，缺少资金和保障。一旦维护者停止工作，依赖它的成千上万个系统就会陷入风险。近年出现的「关键基础设施」讨论，正是针对这一问题。",
+  "requirements": [
+   "机制说明",
+   "指出问题",
+   "结论"
+  ]
+ },
+ "reference": {
+  "model": "Open-source software publishes its code, so that anyone may inspect, modify and redistribute it. Its advantage is transparency: defects are easier to find and easier to fix, and firms need not build everything from scratch but can use mature components. The problem is maintenance. Many widely used projects are maintained by one or two people in their spare time, without funding or security. If a maintainer stops working, the thousands of systems that depend on the project are exposed. The recent discussion of 'critical infrastructure' in software addresses exactly this problem.",
+  "notes": [
+   "透明与复用两项优势",
+   "「一两人业余维护」现实",
+   "结尾关键基础设施议题"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

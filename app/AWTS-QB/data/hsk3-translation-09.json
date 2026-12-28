@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-09.json",
+  "title": "HSK3 翻译 · 我的工作",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "我在一家小公司工作，负责接电话和整理文件。每天早上九点上班，晚上六点下班，中间休息一个小时。工作不难，但是事情很多，有时候要加班。同事都很年轻，我们中午一起吃饭。我很喜欢这份工作，因为可以学到很多东西。",
+  "requirements": [
+   "写清工作内容与时间",
+   "用「负责」"
+  ]
+ },
+ "reference": {
+  "model": "I work in a small company. I answer the phone and organise documents. Work starts at nine in the morning and ends at six in the evening, with an hour's break at midday. The work is not difficult, but there is a lot of it, and sometimes I have to work overtime. My colleagues are all young and we have lunch together. I like this job because I learn a lot.",
+  "notes": [
+   "三项职责、9-18 点",
+   "「不难但事多」",
+   "结尾学习收获"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

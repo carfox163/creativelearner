@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-06.json",
+  "title": "托福翻译 · 土壤的形成",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "土壤不是天生的，而是岩石在气候、生物和时间共同作用下慢慢变成的。雨水渗进石缝，结冰膨胀把岩石裂开；苔藓和地衣附着其上，分泌酸性物质加速分解；植物死后，根系和落叶混进碎屑，形成腐殖质。这个过程非常慢，形成一厘米厚的表土通常需要几百年。因此，土壤被看作是缓慢更新的资源，一旦被侵蚀，短期内无法恢复。",
+  "requirements": [
+   "过程说明",
+   "时间尺度",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Soil is not given; it is rock gradually transformed by climate, living organisms and time. Rainwater seeps into cracks and, freezing, splits the stone; mosses and lichens attach themselves and secrete acids that speed up the breakdown; when plants die, roots and fallen leaves mix with the fragments to form humus. The process is extremely slow, and a centimetre of topsoil usually takes several hundred years to form. Soil is therefore treated as a slowly renewable resource: once eroded, it cannot be restored within a human lifetime.",
+  "notes": [
+   "三步风化过程",
+   "一厘米/几百年时间尺度",
+   "结尾资源属性判断"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

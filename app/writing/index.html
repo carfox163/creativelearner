@@ -329,7 +329,8 @@ function hideTask(){
 }
 function useTask(t){
   task=t;
-  t.isZh=String(t.level||"").startsWith("zh");
+  // 中文档：zh_ 前缀（大中小学语文）或 task_kind 为 zh_essay（HSK 各档中文写作）
+  t.isZh=String(t.level||"").startsWith("zh") || t.taskKind==="zh_essay";
   t.ansZh=(t.ansLang?t.ansLang==="zh":t.isZh);   // 作答语言：zh=用中文写（中文写作 / 英译汉），en=用英文写
   $("taskNo").textContent=t.title||"";
   $("taskMeta").innerHTML=[
@@ -420,7 +421,8 @@ async function aiMakeTask(){
   const lv=$("aiLevel").value, ty=$("aiType").value, topic=$("aiTopic").value.trim();
   const btn=$("aiTaskBtn"); btn.disabled=true; btn.textContent="🤖 出题中…";
   try{
-    const isZhLevel=String(lv||"").startsWith("zh");
+    // HSK 档的中文写作同样走中文命题分支
+    const isZhLevel=String(lv||"").startsWith("zh") || (/^hsk/.test(String(lv||"")) && ty==="writing");
     const sys=isZhLevel
       ? "你是中国语文教学与命题专家，熟悉小学、初中、高中、大学语文作文（记叙文、说明文、议论文、应用文）的命题与评分规范。只输出严格JSON，不要解释。"
       : "你是中国高校英语命题组专家，熟悉中高考、四六级、考研、专四专八、雅思托福与 HSK 各档的写作/翻译命题规范。只输出严格JSON，不要解释。";

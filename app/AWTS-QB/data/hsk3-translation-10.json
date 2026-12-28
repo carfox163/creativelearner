@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-10.json",
+  "title": "HSK3 翻译 · 看病",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "前天我肚子疼，还吐了一次，就去了医院。医生先问我吃了什么，然后让我去检查。检查结果是没有大问题，可能是吃得太快。他给我开了药，让我这两天吃清淡一点，多喝热水。今天已经好多了，明天可以上班。",
+  "requirements": [
+   "写症状与医嘱",
+   "用「先……然后……」"
+  ]
+ },
+ "reference": {
+  "model": "The day before yesterday I had a stomach ache and was sick once, so I went to the hospital. The doctor first asked what I had eaten, then sent me for a test. The result showed nothing serious; I had probably eaten too quickly. He gave me some medicine and told me to eat plain food for a couple of days and drink warm water. I am much better today and can go to work tomorrow.",
+  "notes": [
+   "问诊—检查—开药",
+   "医嘱两条",
+   "结尾恢复情况"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

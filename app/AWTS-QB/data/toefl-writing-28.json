@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-28.json",
+  "title": "托福写作 · 间隔年",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should students take a gap year before university? Give your opinion.",
+  "requirements": [
+   "讨论收益",
+   "讨论风险"
+  ]
+ },
+ "reference": {
+  "model": "A gap year is valuable for students who use it and merely a delay for those who drift, and the difference is almost entirely in what is arranged beforehand.\nThe benefit is that a year away from classrooms lets a student discover what work is like. Serving in a hospital, teaching in a village or holding a job in a warehouse produces a kind of knowledge that no lecture conveys: that most jobs are tiring, that colleagues matter more than the mission statement, that one's intended career may be unbearable in practice. Students who return often choose differently, and more deliberately.\nThe risk is that a year without structure becomes a year of screens. Without a plan, savings and a destination, the time is spent waiting for something to happen. A gap year also costs money, and for students who need to earn, the arrangement may be a year of work rather than of exploration — which can be equally valuable if it is recognised as such.\nSo I support the gap year with conditions: a written plan, a paid or structured placement, and a date for return. A year that is designed is an education; one that is merely postponed is a habit.",
+  "notes": [
+   "「事先安排决定成败」",
+   "举三类工作体验",
+   "结尾条件清单"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

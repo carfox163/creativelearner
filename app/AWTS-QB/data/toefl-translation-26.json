@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-26.json",
+  "title": "托福翻译 · 铁路与标准时间",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "在铁路出现之前，各地按自己的太阳时安排作息，相邻城镇的时间可能相差十几分钟，对步行和马车来说无关紧要。火车速度快，同一份时刻表必须在不同城市都成立，时间不统一就会撞车。十九世纪四十年代起，英国铁路公司率先统一使用「铁路时间」，随后各国陆续划分时区。可以说，是火车把时间标准化了，此后人们才习惯看钟而不是看太阳。",
+  "requirements": [
+   "历史因果",
+   "时间线",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Before railways, each place kept its own solar time, and neighbouring towns might differ by a quarter of an hour, which hardly mattered for walking or for horse-drawn transport. Trains moved fast, and a single timetable had to hold in every city; without a common time, they would collide. From the 1840s British railway companies began using a single 'railway time', and other countries gradually divided themselves into time zones. It can be said that trains standardised time, and that only afterwards did people grow used to reading a clock instead of the sun.",
+  "notes": [
+   "太阳时/铁路时间对比",
+   "1840s 时间点",
+   "结尾判断"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

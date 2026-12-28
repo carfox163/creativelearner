@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-26.json",
+  "title": "托福写作 · 社区花园",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should cities fund community gardens? Give your opinion.",
+  "requirements": [
+   "列举收益",
+   "讨论成本"
+  ]
+ },
+ "reference": {
+  "model": "Community gardens are a good use of a small part of a city's budget, provided the city treats them as infrastructure rather than as decoration.\nThe benefits are practical. A garden produces food, which matters in neighbourhoods where fresh vegetables are expensive; it absorbs rainwater, which reduces flooding; and it gives retired people a reason to leave the house at a fixed hour. In dense districts, the social effect is often the most valuable: a garden creates neighbours who know each other's names.\nThe costs are real but modest: land, water, tools and, above all, coordination. Gardens fail when a plot is assigned once and then abandoned, or when a waiting list is managed by whoever shouts loudest.\nThe design that works assigns plots for a year with renewal conditional on use, provides a paid coordinator for several sites rather than one per site, and sets aside part of the harvest for a local food bank. That last condition turns a private hobby into a public service.\nSo I support funding, at a scale proportional to demand, with rules that keep the plots in use and the benefits shared.",
+  "notes": [
+   "「社会效应最有价值」",
+   "指出失败模式（弃耕、靠嗓门）",
+   "结尾把收获部分捐出"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

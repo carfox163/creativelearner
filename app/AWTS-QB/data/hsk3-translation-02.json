@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-02.json",
+  "title": "HSK3 翻译 · 周末去超市",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "每个星期六上午我都去超市买东西。超市离我家很近，走路十分钟。我一般买牛奶、面包、水果，还有鸡蛋。一星期大概花一百块钱。有时候人多，要排队，等十分钟左右。回家以后我把东西放进冰箱。",
+  "requirements": [
+   "注意数量与价格",
+   "用一般现在时"
+  ]
+ },
+ "reference": {
+  "model": "Every Saturday morning I go to the supermarket. It is close to my home, ten minutes on foot. I usually buy milk, bread, fruit and eggs, and spend about one hundred yuan a week. Sometimes there are a lot of people and I have to queue for about ten minutes. When I get home I put everything in the fridge.",
+  "notes": [
+   "四项商品与 100 元/周",
+   "「排队十分钟」具体",
+   "结尾动作句"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

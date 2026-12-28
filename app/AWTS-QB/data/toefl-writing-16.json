@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-16.json",
+  "title": "托福写作 · 新能源补贴",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should governments subsidise renewable energy? Explain your position.",
+  "requirements": [
+   "论述市场失灵",
+   "讨论退出机制"
+  ]
+ },
+ "reference": {
+  "model": "Subsidising renewable energy is justified as a correction to a market that cannot price the future, and it becomes harmful when the subsidy outlives its purpose.\nThe market failure is well understood. Fossil fuels impose costs — air quality, climate, health — that are not in the price, so renewables compete against an artificially cheap rival. A subsidy is one way to correct the comparison, and it has worked: the cost of solar and wind has fallen by more than eighty per cent in a decade, largely because subsidy created a market large enough for manufacturers to scale.\nThe danger is permanence. Once an industry is established, a subsidy that continues becomes a transfer from taxpayers to shareholders, and it can protect inefficient producers from the competition that would improve them. Support should be tied to a declining schedule, published in advance, so that firms invest on the basis of becoming competitive rather than of remaining subsidised.\nThere is also the question of who pays. Funding subsidies through consumer bills is regressive; funding them through general taxation, or through a charge on the fuels they displace, is fairer.\nSo I support subsidy with a timetable and a source of revenue — a temporary correction, not a permanent arrangement.",
+  "notes": [
+   "成本下降 80% 的实证",
+   "「补贴应与递减时间表绑定」",
+   "讨论资金来源的累退性"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

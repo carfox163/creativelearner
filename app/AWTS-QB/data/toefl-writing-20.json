@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "writing",
+  "file": "toefl-writing-20.json",
+  "title": "托福写作 · 方言保护",
+  "task_kind": "essay",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "写作",
+   "165-250词",
+   "TOEFL 独立写作"
+  ],
+  "words_min": 165,
+  "words_max": 250,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "Write an essay of about 200 words answering the question below.",
+  "stem": "Should schools teach local dialects alongside the standard language? Give your opinion.",
+  "requirements": [
+   "论述理由",
+   "回应担忧"
+  ]
+ },
+ "reference": {
+  "model": "Teaching local dialects in schools is worthwhile, and the concern that it will damage standard-language learning is not supported by the evidence.\nThe practical reason is comprehension. In regions where the dialect is widely spoken, a child who understands only the standard language cannot follow an elderly neighbour, a grandparent, or a patient explaining symptoms. Public services in those places work better when the staff can hear what is being said.\nThe cultural reason is that dialects carry knowledge with no equivalent elsewhere: local names for plants and weather, forms of politeness, songs and jokes. When these disappear, nothing replaces them, because the standard language never needed those distinctions.\nThe concern about interference is real in theory and weak in practice. Bilingual children routinely separate codes; the risk arises only where a dialect is stigmatised, so that a child learns to be ashamed of the way his family speaks. Teaching it as a subject rather than correcting it as an error avoids exactly that.\nSo I support dialect teaching, in modest amounts, taught as something to know rather than something to be corrected.",
+  "notes": [
+   "「理解」与「知识」两条理由",
+   "指出污名化才是真正风险",
+   "结尾「教而非纠」"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "content",
+   "name": "内容切题",
+   "max": 5,
+   "desc": "切题、要点完整、有细节支撑，不跑题"
+  },
+  {
+   "dim": "structure",
+   "name": "结构连贯",
+   "max": 4,
+   "desc": "分段合理、逻辑清楚、衔接自然"
+  },
+  {
+   "dim": "language",
+   "name": "语言表达",
+   "max": 4,
+   "desc": "句式多样、用词准确、语法错误少"
+  },
+  {
+   "dim": "accuracy",
+   "name": "准确得体",
+   "max": 2,
+   "desc": "语域与文体得体，格式（书信/通知等）正确"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-writing-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-19.json",
+  "title": "HSK3 翻译 · The Gym",
+  "task_kind": "ec_to_ce",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "英译中",
+   "80-150字",
+   "HSK3 翻译"
+  ],
+  "words_min": 50,
+  "words_max": 80,
+  "time_min": 15,
+  "ans_lang": "zh"
+ },
+ "task": {
+  "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+  "stem": "I joined a gym near my office last spring. I go three times a week, usually at seven in the evening, for about an hour. The trainer gave me a simple plan: twenty minutes running, some weights, and stretching. The first two weeks were hard, and my legs hurt. After a month I felt stronger and began to sleep better.",
+  "requirements": [
+   "说明规律",
+   "注意频率"
+  ]
+ },
+ "reference": {
+  "model": "去年春天我在办公室附近办了一张健身卡。我一个星期去三次，一般晚上七点去，练一个小时左右。教练给了我一个简单的计划：跑步二十分钟，做一些力量练习，然后拉伸。前两个星期很难，腿也疼。一个月以后我觉得自己有力气了，睡觉也好一些。",
+  "notes": [
+   "三次/一小时/20 分钟",
+   "前两周与一个月后的对比",
+   "结尾双重效果"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

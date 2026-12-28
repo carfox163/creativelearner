@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "hsk3",
+  "type": "translation",
+  "file": "hsk3-translation-12.json",
+  "title": "HSK3 翻译 · 运动的习惯",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "HSK3",
+   "翻译",
+   "中译英",
+   "60-100字",
+   "HSK3 翻译"
+  ],
+  "words_min": 40,
+  "words_max": 75,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+  "stem": "我以前很少运动，坐得太多，腰常常疼。去年开始我每天走路上班，单程二十分钟，来回四十分钟。周末再加一次游泳。现在腰不疼了，睡觉也好一些。医生说，运动不用很多，但是要坚持，一个星期三次也比一个月一次好。",
+  "requirements": [
+   "写频率与时长",
+   "写变化"
+  ]
+ },
+ "reference": {
+  "model": "I used to exercise very little and sat too much, so my back often hurt. Last year I started walking to work, twenty minutes each way, forty minutes a day. At weekends I also go swimming. My back no longer hurts and I sleep better. The doctor says you do not need much exercise, but you must keep it up: three times a week is better than once a month.",
+  "notes": [
+   "过去与现在对比",
+   "20/40 分钟数据",
+   "引用医生建议"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-hsk3",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

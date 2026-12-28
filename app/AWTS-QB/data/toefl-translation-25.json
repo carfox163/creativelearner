@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-25.json",
+  "title": "托福翻译 · 儿童近视",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "近视在东亚城市的青少年中迅速增加，部分城市的高中生近视率超过八成。遗传只能解释一部分，因为同一人群在两代人之内的变化太快。研究普遍认为，户外活动时间不足是关键因素：自然光的强度远高于室内，能刺激视网膜释放一种抑制眼轴过度增长的物质。建议的做法是每天户外活动两小时，同时控制近距离用眼时间，而不是简单地禁止使用电子设备。",
+  "requirements": [
+   "流行病学发现",
+   "解释机制",
+   "建议具体"
+  ]
+ },
+ "reference": {
+  "model": "Short-sightedness has risen rapidly among adolescents in East Asian cities, and in some the rate among senior high students exceeds eighty per cent. Genetics explains only part of this, since the change within two generations in the same population is too fast. Research generally points to insufficient time outdoors as the key factor: natural light is far more intense than indoor lighting and stimulates the retina to release a substance that restrains excessive elongation of the eye. The recommended approach is two hours outdoors every day, together with limits on sustained close work, rather than a simple ban on electronic devices.",
+  "notes": [
+   "八成、两代人变化",
+   "自然光机制",
+   "结尾建议对比"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "toefl",
+  "type": "translation",
+  "file": "toefl-translation-21.json",
+  "title": "托福翻译 · 方言地图",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "托福",
+   "翻译",
+   "中译英",
+   "140-170字",
+   "TOEFL 学术语体"
+  ],
+  "words_min": 80,
+  "words_max": 130,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+  "stem": "语言学家用地图记录方言的分布：同一个词在不同村庄的不同说法，用不同的符号标在图上，符号之间会形成一条条分界线。这些线叫等语线，往往与山脉、河流或旧时的行政边界重合，说明地理和历史共同塑造了语言。有趣的是，不同的词画出的分界线并不完全重合，因为它们传播的年代和路径不同。研究方言地图，实际上是在读一部没有文字的地方史。",
+  "requirements": [
+   "语言学方法",
+   "说明发现",
+   "结尾一句"
+  ]
+ },
+ "reference": {
+  "model": "Linguists map the distribution of dialects: different words for the same thing in different villages are marked with different symbols, and the symbols form boundary lines. These are called isoglosses, and they often coincide with mountains, rivers or old administrative borders, showing that geography and history have shaped language together. Interestingly, the lines drawn for different words do not coincide exactly, because the words spread at different times and along different routes. To study a dialect atlas is in effect to read a local history that was never written down.",
+  "notes": [
+   "等语线概念与成因",
+   "「线不重合」的观察",
+   "结尾比喻"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-toefl",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
