@@ -579,6 +579,77 @@ export default async (req) => {
     return json(200, { logs: Array.isArray(logs) ? logs : [] });
   }
 
+  // ---------- 全站概况（只读，仅管理员）----------
+  if (req.method === "GET" && action === "overview") {
+    if (actor.role !== "owner") return json(403, { error: "仅管理员可查看全站概况" });
+    async function cnt(path) {
+      try {
+        const r = await fetch(SUPABASE_URL + path, { headers: sbHeaders({ Prefer: "count=exact", Range: "0-0" }) });
+        const cr = r.headers.get("content-range") || "";
+        const m = cr.match(/\/(\d+)/);
+        if (m) return Number(m[1]);
+        const rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+        return Array.isArray(rows) ? rows.length : 0;
+      } catch (e) { return null; }
+    }
+    const iso7 = new Date(Date.now() - 7 * 86400000).toISOString();
+    const iso30 = new Date(Date.now() - 30 * 86400000).toISOString();
+    const [stuA, stuNull, tea, own, banned, clsAll, clsOff, clsCode, recAll, rec7, hwPub, hwDraft, subAll, subPend, postAll] =
+      await Promise.all([
+        cnt("/rest/v1/profiles?role=eq.student&select=id"),
+        cnt("/rest/v1/profiles?role=is.null&select=id"),
+        cnt("/rest/v1/profiles?role=eq.teacher&select=id"),
+        cnt("/rest/v1/profiles?role=eq.owner&select=id"),
+        cnt("/rest/v1/profiles?banned=is.true&select=id"),
+        cnt("/rest/v1/classes?select=id"),
+        cnt("/rest/v1/classes?disabled=is.true&select=id"),
+        cnt("/rest/v1/classes?code=not.is.null&select=id"),
+        cnt("/rest/v1/activity_records?select=id"),
+        cnt("/rest/v1/activity_records?created_at=gte." + encodeURIComponent(iso7) + "&select=id"),
+        cnt("/rest/v1/homework?status=eq.published&select=id"),
+        cnt("/rest/v1/homework?status=eq.draft&select=id"),
+        cnt("/rest/v1/homework_submissions?select=id"),
+        cnt("/rest/v1/homework_submissions?graded=is.false&select=id"),
+        cnt("/rest/v1/class_posts?select=id")
+      ]);
+    // 近 30 天按工具/模块统计（最多取 5000 行，够用且不会拖慢页面）
+    let byTool = [];
+    let active7 = null;
+    try {
+      const rr = await fetch(SUPABASE_URL + "/rest/v1/activity_records?created_at=gte." + encodeURIComponent(iso30) +
+        "&select=user_id,tool&order=created_at.desc&limit=5000", { headers: sbHeaders() });
+      const rows = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+      const list = Array.isArray(rows) ? rows : [];
+      const map = {};
+      const u7 = {};
+      const t7 = new Date(iso7).getTime();
+      list.forEach(function (r) {
+        const k = String(r.tool || "其他");
+        map[k] = (map[k] || 0) + 1;
+        if (r.user_id && r.created_at && new Date(r.created_at).getTime() >= t7) u7[r.user_id] = 1;
+      });
+      byTool = Object.keys(map).map(function (k) { return { tool: k, n: map[k] }; })
+        .sort(function (a, b) { return b.n - a.n; }).slice(0, 10);
+      active7 = Object.keys(u7).length;
+    } catch (e) { /* 统计失败不影响其它数字 */ }
+    let auditRows = [];
+    try {
+      const ar = await fetch(SUPABASE_URL + "/rest/v1/admin_audit_logs?select=id,actor_name,action,target_label,created_at&order=created_at.desc&limit=6",
+        { headers: sbHeaders() });
+      const aj = ar.ok ? await ar.json().catch(function () { return []; }) : [];
+      auditRows = Array.isArray(aj) ? aj : [];
+    } catch (e) { auditRows = []; }
+    return json(200, {
+      at: new Date().toISOString(),
+      users: { student: (stuA || 0) + (stuNull || 0), teacher: tea || 0, owner: own || 0, banned: banned || 0 },
+      classes: { total: clsAll || 0, disabled: clsOff || 0, withCode: clsCode || 0 },
+      practice: { total: recAll, last7: rec7, active7: active7, byTool: byTool, window: "30d", capped: (rec7 != null && rec7 > 5000) },
+      homework: { published: hwPub || 0, draft: hwDraft || 0, submissions: subAll || 0, pending: subPend || 0 },
+      posts: postAll || 0,
+      audit: auditRows
+    });
+  }
+
   // ---------- 学生列表（teacher 按班级过滤）----------
   if (req.method === "GET" && action === "list") {
     const profiles = await fetchAllProfiles(actor);

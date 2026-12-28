@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#155866">
+<meta name="robots" content="noindex,nofollow">
+<title>全站使用概况 · CreativeLearner</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;
+    --good:#2e9e6b;--bad:#c0392b;--warn:#e8a33d;--shadow:0 2px 12px rgba(20,60,70,.10);--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:#f7fbfc;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;color:var(--brand-d);font-weight:900;line-height:1.25}
+  .stat span{font-size:12px;color:var(--sub)}
+  .stat i{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--sub)}
+  h2{font-size:15px;font-weight:900;color:var(--brand-d);margin-bottom:10px}
+  .tip{font-size:12px;color:var(--sub);line-height:1.85}
+  .hidden{display:none!important}
+  .btn{border:none;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .msg{margin-top:10px;font-size:13px;min-height:18px}
+  .msg.ok{color:var(--good)} .msg.err{color:var(--bad)}
+  .bars{display:flex;flex-direction:column;gap:8px}
+  .bar{display:flex;align-items:center;gap:10px;font-size:13px}
+  .bar .nm{width:130px;flex:none;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar .tr{flex:1;height:10px;background:#eef3f5;border-radius:999px;overflow:hidden}
+  .bar .tr>span{display:block;height:100%;background:linear-gradient(90deg,#1f7a8c,#3aa0b4);border-radius:999px}
+  .bar .n{width:64px;text-align:right;flex:none;color:var(--sub);font-variant-numeric:tabular-nums}
+  .log{font-size:13px;border-top:1px solid var(--line)}
+  .log .row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .log .t{color:var(--sub);font-size:12px;flex:none;width:120px}
+  .log .a{font-weight:700;color:var(--brand-d);flex:none}
+  .log .g{color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  @media(max-width:560px){
+    .log .row{flex-wrap:wrap;gap:4px 10px}
+    .log .t{width:auto}
+    .log .g{white-space:normal;width:100%;overflow:visible}
+    .bar .nm{width:104px}
+  }
+</style>
+<link rel="stylesheet" href="/assets/cl-ui.css">
+<link rel="icon" href="../../../assets/favicon.png" type="image/png">
+<link rel="icon" href="../../../favicon.ico" sizes="any">
+</head>
+<body>
+<div class="wrap">
+  <nav class="clu-nav">
+    <a class="is-home" href="../">← 管理控制台</a>
+    <a href="../users.html">用户与账号</a>
+    <a href="../scores/">成绩汇总</a>
+    <a href="../homework/">作业与考试</a>
+    <a href="../qbank/">题库总览</a>
+    <a href="../audit/">审计日志</a>
+    <a href="../../../index.html" class="clu-home-link">返回主页</a>
+  </nav>
+  <div class="clu-top">
+    <h1>📈 全站使用概况</h1>
+    <span class="clu-who" id="whoAmI"></span>
+  </div>
+  <div class="clu-sub">只读统计 · 仅管理员可见 · 全部为服务端实时计数，不改任何数据</div>
+
+  <div id="gate" class="card hidden">
+    <h2>仅管理员可查看</h2>
+    <p class="tip">本页只给管理员做全站体检用，教师端与学生端各有自己的页面。若已登录管理员账号仍看到此提示，请点下方重新进入。</p>
+    <p class="msg err" id="gateMsg"></p>
+    <p><a class="btn btn-primary" href="../">返回管理控制台</a> <a class="btn btn-ghost" href="../../00-账号登录/">去账号登录</a></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <div class="stats" id="userBox"></div>
+      <p class="tip" id="userTip" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card">
+      <h2>练习与作业</h2>
+      <div class="stats" id="workBox"></div>
+      <p class="tip" id="workTip" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card">
+      <h2>近 30 天模块使用</h2>
+      <div class="bars" id="barBox"></div>
+      <p class="tip" id="barTip" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card">
+      <h2>最近管理员操作</h2>
+      <div class="log" id="logBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="clu-group">
+        <span class="tip" id="atTip"></span>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
+      </div>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/cl-auth.js"></script>
+<script src="/assets/cl-ui.js"></script>
+<script>
+(function(){
+  var me=null;
+  var gate=document.getElementById("gate"), panel=document.getElementById("panel");
+  function q(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function say(t,ok){ var m=q("msg"); m.className="msg "+(ok===false?"err":"ok"); m.textContent=t||""; }
+  async function api(action,query){
+    var h={};
+    try{ if(window.CLAuth&&window.CLAuth.getAccessToken){ var t=await window.CLAuth.getAccessToken(); if(t) h.Authorization="Bearer "+t; } }catch(e){}
+    var url="/api/users-admin?action="+encodeURIComponent(action)+(query||"");
+    return fetch(url,{headers:h,credentials:"include"});
+  }
+  function showGate(t){ gate.classList.remove("hidden"); panel.classList.add("hidden"); if(t) q("gateMsg").textContent=t; }
+  function fmt(n){ return n==null?"—":Number(n).toLocaleString("zh-CN"); }
+  function stat(label,val,note){ return '<div class="stat"><b>'+fmt(val)+'</b><span>'+esc(label)+'</span>'+(note?'<i>'+esc(note)+'</i>':'')+'</div>'; }
+  function toolLabel(k){
+    var M={aalts:"听力训练 AALTS",aarts:"阅读训练 AARTS",awts:"写作翻译自评",writing:"写作翻译自评",
+      icct:"跨文化测试 ICCCT",phonetic:"音标练习",vocab:"单词挑战",tts:"TTS 配音坊",hsk:"汉语听力",
+      converter:"成绩转换器",board:"留言板",paper:"科研论文",reading:"阅读题库",listening:"听力题库"};
+    return M[String(k||"").toLowerCase()]||k;
+  }
+  function render(d){
+    q("userBox").innerHTML =
+      stat("学生账号",d.users.student) + stat("教师账号",d.users.teacher) +
+      stat("管理员账号",d.users.owner) + stat("已停用账号",d.users.banned) +
+      stat("班级数",d.classes.total,d.classes.withCode+" 个有班级码") +
+      stat("近 7 日活跃学生",d.practice.active7,"按练习记录去重");
+    q("userTip").innerHTML = "学生账号含未设角色的历史账号；教师只能由管理员创建，自主注册一律为学生。";
+
+    q("workBox").innerHTML =
+      stat("练习记录总数",d.practice.total) + stat("近 7 日练习",d.practice.last7) +
+      stat("作业/考试已发布",d.homework.published,"草稿 "+fmt(d.homework.draft)+" 份") +
+      stat("提交份数",d.homework.submissions) + stat("待批主观题",d.homework.pending) +
+      stat("班级帖子",d.posts);
+    q("workTip").innerHTML = "「待批主观题」= 学生已交但教师未判分的份数，与教师端待批统计同一口径；练习记录包含自主训练、写作翻译自评等全部模块。";
+
+    var list=(d.practice.byTool||[]);
+    if(!list.length){ q("barBox").innerHTML='<p class="tip">近 30 天暂无练习记录</p>'; }
+    else{
+      var max=Math.max.apply(null,list.map(function(x){ return Number(x.n)||0; }))||1;
+      q("barBox").innerHTML=list.map(function(x){
+        var pct=Math.round((Number(x.n)||0)/max*100);
+        return '<div class="bar"><span class="nm" title="'+esc(x.tool)+'">'+esc(toolLabel(x.tool))+'</span>'+
+          '<span class="tr"><span style="width:'+pct+'%"></span></span><span class="n">'+fmt(x.n)+'</span></div>';
+      }).join("");
+    }
+    q("barTip").innerHTML = "只统计最近 30 天、最多取 5000 条记录，用于看各模块的实际使用热度"+(d.practice.capped?"（已达上限，数值按 5000 条截断）":"")+"；工具名未知的会原样显示。";
+
+    var logs=d.audit||[];
+    if(!logs.length){ q("logBox").innerHTML='<p class="tip">暂无管理员操作记录</p>'; }
+    else{
+      q("logBox").innerHTML=logs.map(function(l){
+        var t=String(l.created_at||"").replace("T"," ").slice(0,16);
+        return '<div class="row"><span class="t">'+esc(t)+'</span><span class="a">'+esc(l.actor_name||"管理员")+'</span>'+
+          '<span class="g">'+esc(l.action||"")+(l.target_label?(" · "+l.target_label):"")+'</span></div>';
+      }).join("");
+    }
+    var at=d.at?String(d.at).replace("T"," ").slice(0,16):"";
+    q("atTip").textContent="统计时间 "+at+"（北京时间）";
+  }
+  async function load(){
+    say("");
+    try{
+      var r=await api("me");
+      var d=await r.json().catch(function(){ return {}; });
+      if(r.status===401){ showGate("登录状态已失效，请重新登录。"); return; }
+      me=(d&&d.actor)||null;
+      if(!me||me.role!=="owner"){
+        showGate("当前账号角色为「"+((me&&me.role_label)||(me&&me.role)||"未登录")+"」，全站概况只对管理员开放。");
+        return;
+      }
+      q("whoAmI").textContent=(me.name||me.account||"管理员")+" · "+((me.role_label)||"管理员");
+      var r2=await api("overview");
+      var d2=await r2.json().catch(function(){ return {}; });
+      if(r2.status===403){ showGate(d2.error||"仅管理员可查看全站概况"); return; }
+      if(!r2.ok){ say("加载失败："+(d2.error||r2.status),false); gate.classList.remove("hidden"); return; }
+      gate.classList.add("hidden"); panel.classList.remove("hidden");
+      render(d2);
+    }catch(e){ showGate("加载出错："+e.message); }
+  }
+  q("reloadBtn").addEventListener("click",function(){ load(); });
+  load();
+})();
+</script>
+</body>
+</html>
