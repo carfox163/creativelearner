@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>题库总览（只读）· CreativeLearner 管理控制台</title>
+<style>
+  :root{--bg:#f4f7f9;--card:#fff;--ink:#1d2b34;--sub:#5b707c;--line:#e3ecef;--brand:#1f7a8c;--brand-d:#155866;--warn:#b45309;--ok:#0f766e;--radius:14px;--shadow:0 1px 2px rgba(16,40,50,.06),0 8px 24px rgba(16,40,50,.06)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 60px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .top h1{font-size:19px;margin:0}
+  .btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px;border-radius:10px;text-decoration:none;font-size:14px;cursor:pointer}
+  .btn:hover{border-color:var(--brand)}
+  .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-d)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+  h2{font-size:16px;margin:0 0 10px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+  .stat{background:#f7fbfc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat b{display:block;font-size:20px}
+  .stat span{font-size:12px;color:var(--sub)}
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f7fbfc;font-weight:600;font-size:12px;color:var(--sub);white-space:nowrap}
+  .chip{display:inline-block;background:#eef6f7;color:#155866;border-radius:999px;padding:1px 8px;font-size:12px;margin:2px 4px 2px 0;white-space:nowrap}
+  .chip.warn{background:#fdf3e0;color:#8a5a00}
+  .chip.ok{background:#e8f5f1;color:#0f6b5f}
+  .muted{color:var(--sub);font-size:12px}
+  .msg{margin:8px 0 0;font-size:13px;color:var(--sub)}
+  .tip{font-size:12.5px;color:var(--sub);margin:6px 0 0}
+  .gate{max-width:520px;margin:60px auto;text-align:center}
+  .hidden{display:none!important}
+  details summary{cursor:pointer;font-size:13px;color:#155866;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>📚 题库总览（只读）</h1>
+    <span class="muted" id="whoLine">读取身份中…</span>
+    <span style="flex:1"></span>
+    <a class="btn" href="/app/admin/" id="backBtn">← 返回控制台</a>
+    <button class="btn btn-primary" type="button" id="csvBtn" disabled>导出题库清单 CSV</button>
+  </div>
+
+  <div class="card gate hidden" id="gate"><h2>需要管理员或教师身份</h2><p class="muted" id="gateMsg">请登录后再进入题库总览。</p></div>
+
+  <div id="main" class="hidden">
+    <div class="card">
+      <h2>三库合计</h2>
+      <div class="stats" id="sumBox"></div>
+      <p class="tip">本页只汇总数字，不提供组卷与编辑：抽题、组卷、改题分别在教师端「作业与考试」与各库一览页里做。页面数据直接读三库的 <b>index.json</b>，与线上题库同步。</p>
+    </div>
+
+    <div class="card">
+      <h2>写作 / 翻译主观题库（AWTS-QB）· 建成情况</h2>
+      <div class="stats" id="awtsBox"></div>
+      <p class="tip" id="awtsTip"></p>
+      <div class="table-scroll" style="margin-top:10px">
+        <table id="awtsTable" class="clu-plain">
+          <thead><tr><th>档位</th><th>写作</th><th>翻译</th><th>状态</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>阅读题库（AARTS-QB）分布</h2>
+      <div class="table-scroll"><table id="aartsTable" class="clu-plain"><thead><tr><th>档位</th><th>套数</th><th>题数</th><th>题型分布</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2>听力题库（AALTS-QB）分布</h2>
+      <div class="table-scroll"><table id="aaltsTable" class="clu-plain"><thead><tr><th>档位</th><th>套数</th><th>题数</th><th>题型分布</th></tr></thead><tbody></tbody></table></div>
+    </div>
+
+    <div class="card">
+      <h2>说明</h2>
+      <p class="tip">· 套数＝可抽取的最小单位（一份文件可含多篇/多题，题数为其中的小题合计）。<br>
+      · 主观库口径：18 档 × 适型 × 每组合 30 套＝960 套；「达标」指该档该题型已满 30 套。<br>
+      · 本页只读，不写库、不改题；题库文件与索引的维护在仓库侧进行。</p>
+    </div>
+  </div>
+
+  <p class="msg" id="msg"></p>
+</div>
+
+<script src="/assets/cl-ui.js"></script>
+<script src="/assets/cl-auth.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+  var LEVELS={cet4:"四级",cet6:"六级",kaoyan_en:"考研",tem4:"专四",tem8:"专八",ielts:"雅思",toefl:"托福",
+    gaokao_en:"高考",zhongkao_en:"中考",hsk3:"HSK3",hsk4:"HSK4",hsk5:"HSK5",hsk6:"HSK6",hsk7_9:"HSK7-9",
+    mhk3:"民族汉考三级",mhk4:"民族汉考四级",zhongkao_zh:"中考语文",gaokao_zh:"高考语文",daxue_zh:"大学语文",
+    xingce_zh:"行测语文",zh_primary:"小学语文",zh_junior:"初中语文",zh_senior:"高中语文",zh_university:"大学语文"};
+  var TYPES={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",tf:"判断正误",short:"简答",summary:"概要写作",
+    conclude:"结论推断",sdialog:"短对话",ldialog:"长对话",passage:"听力篇章",match:"信息匹配",dictation:"听写",
+    translation:"翻译",retelling:"复述",listening:"听力综合",news:"新闻听力",writing:"写作"};
+  function lvName(x){ return LEVELS[x]||x; }
+  function tyName(x){ return TYPES[x]||x; }
+  function num(n){ return (n||0).toLocaleString(); }
+  var AWTS_TARGET=30;
+
+  var token="";
+  function waitAuth(ms){var w=0;while(!window.CLAuth&&w<(ms||4000)){w+=100;}return window.CLAuth||null;}
+  async function freshToken(){ try{ token=(await CLAuth.getAccessToken())||""; }catch(e){ token=""; } return token; }
+  function gate(msg){ $("main").classList.add("hidden"); $("gate").classList.remove("hidden"); $("gateMsg").textContent=msg; }
+
+  function agg(items){
+    var by={};   // level -> {sets, q, types:{}}
+    (items||[]).forEach(function(x){
+      var lv=String(x.level||"");
+      if(!by[lv]) by[lv]={sets:0,q:0,types:{}};
+      by[lv].sets+=1;
+      by[lv].q+=Number(x.count||0);
+      var ty=String(x.type||"");
+      by[lv].types[ty]=(by[lv].types[ty]||0)+1;
+    });
+    return by;
+  }
+  function sortedKeys(by){
+    return Object.keys(by).sort(function(a,b){
+      var ia=Object.keys(LEVELS).indexOf(a), ib=Object.keys(LEVELS).indexOf(b);
+      if(ia<0)ia=99; if(ib<0)ib=99;
+      return ia-ib||a.localeCompare(b);
+    });
+  }
+  function typesHtml(tmap){
+    return Object.keys(tmap).sort(function(a,b){return tmap[b]-tmap[a];}).map(function(t){
+      return '<span class="chip">'+esc(tyName(t))+' '+tmap[t]+'</span>';
+    }).join("");
+  }
+
+  var DATA={};
+  async function loadIndex(path){
+    var r=await fetch(path,{cache:"no-store"});
+    if(!r.ok) throw new Error(path+" 读取失败（"+r.status+"）");
+    var d=await r.json();
+    return Array.isArray(d)?{items:d,levels:{}}:d;
+  }
+
+  function renderSum(){
+    var a=DATA.aarts||[], l=DATA.aalts||[], w=DATA.awts||[];
+    var qa=a.reduce(function(s,x){return s+Number(x.count||0);},0);
+    var ql=l.reduce(function(s,x){return s+Number(x.count||0);},0);
+    var qw=w.reduce(function(s,x){return s+Number(x.count||0);},0);
+    var lvSet={}; a.concat(l,w).forEach(function(x){ if(x&&x.level) lvSet[x.level]=1; });
+    $("sumBox").innerHTML=
+      '<div class="stat"><b>'+num(a.length+l.length+w.length)+'</b><span>套数合计（三库）</span></div>'+
+      '<div class="stat"><b>'+num(qa+ql+qw)+'</b><span>小题合计</span></div>'+
+      '<div class="stat"><b>'+num(a.length)+'</b><span>阅读（AARTS）</span></div>'+
+      '<div class="stat"><b>'+num(l.length)+'</b><span>听力（AALTS）</span></div>'+
+      '<div class="stat"><b>'+num(w.length)+'</b><span>写作/翻译（AWTS）</span></div>'+
+      '<div class="stat"><b>'+num(Object.keys(lvSet).length)+'</b><span>覆盖档位</span></div>';
+  }
+
+  function renderAwts(){
+    var items=DATA.awts||[];
+    var by=agg(items);
+    var combos=0, full=0, short=0;
+    var rows="";
+    sortedKeys(by).forEach(function(lv){
+      var t=by[lv].types||{};
+      var wr=t.writing||0, tr=t.translation||0;
+      var need=(wr?1:0)+(tr?1:0);
+      combos+=need;
+      var okAll=true, anyShort=false;
+      if(wr){ if(wr>=AWTS_TARGET) full++; else {short++; okAll=false; anyShort=true;} }
+      if(tr){ if(tr>=AWTS_TARGET) full++; else {short++; okAll=false; anyShort=true;} }
+      var st=anyShort?'<span class="chip warn">待补</span>':'<span class="chip ok">达标</span>';
+      var wrCell = wr? (wr+' <span class="muted">套</span>') : '— <span class="muted">（本档无写作）</span>';
+      var trCell = tr? (tr+' <span class="muted">套</span>') : '— <span class="muted">（本档不出翻译）</span>';
+      rows+='<tr><td><b>'+esc(lvName(lv))+'</b></td><td>'+wrCell+'</td><td>'+trCell+'</td><td>'+st+'</td></tr>';
+    });
+    $("awtsBox").innerHTML=
+      '<div class="stat"><b>'+num(items.length)+'</b><span>已建套数</span></div>'+
+      '<div class="stat"><b>'+combos+'</b><span>档位×题型组合</span></div>'+
+      '<div class="stat"><b>'+full+'</b><span>达标组合（≥'+AWTS_TARGET+'）</span></div>'+
+      '<div class="stat"><b>'+short+'</b><span>待补组合</span></div>'+
+      '<div class="stat"><b>'+(combos*AWTS_TARGET)+'</b><span>目标总套数</span></div>';
+    $("awtsTip").textContent = short? ("还有 "+short+" 个组合未满 "+AWTS_TARGET+" 套。") :
+      ("全部 "+combos+" 个组合均已满 "+AWTS_TARGET+" 套，共 "+items.length+" 套，无缺口。");
+    $("awtsTable").querySelector("tbody").innerHTML=rows||'<tr><td colspan="4" class="muted">未读到主观库索引</td></tr>';
+  }
+
+  function renderDist(id,tbl){
+    var by=agg(DATA[tbl]||[]);
+    var rows=sortedKeys(by).map(function(lv){
+      var v=by[lv];
+      return '<tr><td><b>'+esc(lvName(lv))+'</b></td><td>'+num(v.sets)+'</td><td>'+num(v.q)+'</td><td>'+typesHtml(v.types)+'</td></tr>';
+    }).join("");
+    var t=document.querySelector("#"+id+" tbody");
+    t.innerHTML=rows||'<tr><td colspan="4" class="muted">未读到索引</td></tr>';
+  }
+
+  function exportCsv(){
+    var lines=[["库","档位代码","档位","题型代码","题型","套数","题数"].join(",")];
+    function push(bank,code,items){
+      var m={};
+      (items||[]).forEach(function(x){
+        var k=String(x.level||"")+"|"+String(x.type||"");
+        if(!m[k]) m[k]={lv:x.level,ty:x.type,sets:0,q:0};
+        m[k].sets+=1; m[k].q+=Number(x.count||0);
+      });
+      Object.keys(m).sort().forEach(function(k){
+        var v=m[k];
+        lines.push([bank,v.lv,lvName(v.lv),v.ty,tyName(v.ty),v.sets,v.q].map(function(z){return '"'+String(z)+'"';}).join(","));
+      });
+    }
+    push("AARTS-QB 阅读","aarts",DATA.aarts);
+    push("AALTS-QB 听力","aalts",DATA.aalts);
+    push("AWTS-QB 写作翻译","awts",DATA.awts);
+    var blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="CreativeLearner-题库清单.csv"; a.click();
+    $("msg").textContent="已导出题库清单（"+lines.length+" 行，含明细到档位×题型）。";
+  }
+
+  (async function boot(){
+    var auth=await waitAuth(4000);
+    if(!auth){ gate("登录组件未加载，请刷新页面重试。"); return; }
+    var tries=0; while(!token&&tries<6){ await freshToken(); if(!token) await new Promise(function(r){setTimeout(r,600);}); tries++; }
+    if(!token){ gate("尚未登录。请用教师账户或管理员账号登录后再进入题库总览。"); return; }
+    var res=await fetch("/api/users-admin?action=me",{headers:{"Content-Type":"application/json","Authorization":"Bearer "+token}});
+    var d=await res.json().catch(function(){return{};});
+    if(!res.ok){ gate(d.error||"登录已失效，请重新登录。"); return; }
+    if(!d.actor){ location.replace("/app/student/"); return; }
+    var role=d.actor.role==="owner"?"管理员":"教师账户";
+    $("whoLine").textContent="当前身份："+role;
+
+    $("main").classList.remove("hidden");
+    try{
+      var r=await Promise.all([
+        loadIndex("/app/AARTS-QB/data/index.json"),
+        loadIndex("/app/AALTS-QB/data/index.json"),
+        loadIndex("/app/AWTS-QB/data/index.json")
+      ]);
+      DATA.aarts=r[0].items||[]; DATA.aalts=r[1].items||[]; DATA.awts=r[2].items||[];
+      renderSum(); renderAwts(); renderDist("aartsTable","aarts"); renderDist("aaltsTable","aalts");
+      $("csvBtn").disabled=false;
+      $("msg").textContent="已读取三库索引：阅读 "+DATA.aarts.length+" 套、听力 "+DATA.aalts.length+" 套、写作翻译 "+DATA.awts.length+" 套。";
+    }catch(e){
+      $("msg").textContent="题库索引读取失败："+e.message;
+    }
+  })();
+
+  $("csvBtn").addEventListener("click",exportCsv);
+})();
+</script>
+</body>
+</html>

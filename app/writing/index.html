@@ -96,6 +96,7 @@
   <!-- 出题方式 -->
   <div class="card">
     <h2 class="sec">① 出题方式 <span class="muted" id="bankHint"></span></h2>
+    <div id="draftResume" style="display:none;background:#fffdf5;border:1px solid #fde68a;border-radius:10px;padding:10px;margin-bottom:12px"></div>
     <div class="modetabs">
       <button class="on" id="mRand" onclick="setMode('random')">🎲 题库随机抽题</button>
       <button id="mAi" onclick="setMode('ai')">🤖 AI 出题</button>
@@ -264,6 +265,7 @@ async function loadIndex(){
   $("selfLevel").addEventListener("change",()=>syncTypeSel($("selfType"),$("selfLevel").value));
   syncTypeSel($("aiType"),$("aiLevel").value); syncTypeSel($("selfType"),$("selfLevel").value);
   refreshLib();
+  try{ resumeBanner(); }catch(e){}
 }
 function doneSet(){ try{ return new Set(JSON.parse(localStorage.getItem("awts_done_")||"[]")) }catch(e){ return new Set() } }
 function curList(){
@@ -389,6 +391,7 @@ function useTask(t){
   $("refHint").textContent=doneSet().has(t.file||"")?"（已提交，可对照）":"（提交后解锁）";
   $("aiCard").style.display="none"; $("checkCard").style.display="none"; $("aiHint").textContent=""; window.__lastAI=null;
   try{ renderTrend((cloudRows||[]).concat(records||[])); }catch(e){}
+  try{ resumeBanner(); }catch(e){}
   resetTimer(true);
   $("taskCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -537,10 +540,52 @@ function updateCount(){
 }
 let saveTimer=null;
 $("draft").addEventListener("input",()=>{ updateCount(); clearTimeout(saveTimer); saveTimer=setTimeout(saveDraft,700); });
+const LS_LAST="awts_draft_last_v1";
+function taskSnap(t){
+  return {source:t.source,file:t.file,poolId:t.poolId,level:t.level,type:t.type,title:t.title,taskKind:t.taskKind,
+    direction:t.direction,stem:t.stem,requirements:t.requirements||[],model:t.model||"",notes:t.notes||[],
+    rubric:t.rubric||[],wordsMin:t.wordsMin,wordsMax:t.wordsMax,timeMin:t.timeMin,total:t.total,ansZh:t.ansZh};
+}
 function saveDraft(){
   if(!task||!task.draftKey) return;
-  try{ localStorage.setItem(DRAFT_PREFIX+task.draftKey,$("draft").value); }catch(e){}
-  if($("draft").value.trim()) $("draftHint").textContent="草稿已自动保存";
+  const v=$("draft").value;
+  try{ localStorage.setItem(DRAFT_PREFIX+task.draftKey,v); }catch(e){}
+  try{
+    if(v.trim()){
+      const wc=wordCount(v), now=new Date();
+      const at=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+
+        " "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+      localStorage.setItem(LS_LAST,JSON.stringify({key:task.draftKey,at:at,
+        words:(task.ansZh?wc.zh:wc.en),preview:v.replace(/\s+/g," ").slice(0,36),task:taskSnap(task)}));
+    }
+  }catch(e){}
+  if(v.trim()) $("draftHint").textContent="草稿已自动保存";
+}
+/* 上次没提交的草稿：随机抽题基本不会抽回同一套，所以单独给一个「继续写」入口 */
+function resumeBanner(){
+  const box=$("draftResume"); if(!box) return;
+  let last=null; try{ last=JSON.parse(localStorage.getItem(LS_LAST)||"null"); }catch(e){ last=null; }
+  const curKey=(task&&task.draftKey)||"";
+  if(!last||!last.task||last.key===curKey){ box.style.display="none"; box.innerHTML=""; return; }
+  const lv=levels[last.task.level]||last.task.level||"";
+  const ty=typeNames[last.task.type]||last.task.type||"";
+  box.style.display="";
+  box.innerHTML='<b style="font-size:13px">📝 上次还没提交</b> '+
+    '<span class="muted" style="font-size:12px">'+esc(lv)+' · '+esc(ty)+'《'+esc(last.task.title||"")+'》写了 '+last.words+' '+(last.task.ansZh?"字":"词")+'（'+esc(last.at||"")+'）</span><br>'+
+    '<span class="muted" style="font-size:12px;display:block;margin:6px 0">写到「'+esc(last.preview||"")+'…」，点继续写会回到同一道题并恢复内容。</span>'+
+    '<button class="btn primary" type="button" id="resumeGo">继续写这份</button> '+
+    '<button class="btn ghost" type="button" id="resumeDrop">不要了</button>';
+  const go=$("resumeGo"), drop=$("resumeDrop");
+  if(go) go.onclick=function(){
+    try{ useTask(last.task); }catch(e){ toast("恢复失败，请重新抽题"); }
+    if(task&&task.draftKey===last.key){ $("answerCard").scrollIntoView({behavior:"smooth",block:"start"}); }
+    box.style.display="none";
+  };
+  if(drop) drop.onclick=function(){
+    try{ localStorage.removeItem(LS_LAST); localStorage.removeItem(DRAFT_PREFIX+last.key); }catch(e){}
+    if(task&&task.draftKey===last.key){ $("draft").value=""; updateCount(); }
+    box.style.display="none"; toast("已丢弃上次草稿");
+  };
 }
 function toggleTimer(){
   if(!task) return;
@@ -695,6 +740,11 @@ async function submitWork(){
     words:c.en,zh:c.zh,score:ai?ai.score:null,levelName:ai?ai.level:"",summary:ai?ai.summary:"",at:new Date().toLocaleString(),
     tags:(ai&&ai.tags)||[],fixes:(ai&&ai.fixes)||[]};
   records.unshift(item); records=records.slice(0,300);
+  try{
+    const last=JSON.parse(localStorage.getItem(LS_LAST)||"null");
+    if(last&&last.key===task.draftKey){ localStorage.removeItem(LS_LAST); }
+  }catch(e){}
+  try{ resumeBanner(); }catch(e){}
   try{ localStorage.setItem(LS_REC,JSON.stringify(records)); }catch(e){}
   if(task.file){ const s=doneSet(); s.add(task.file); try{ localStorage.setItem("awts_done_",JSON.stringify([...s])) }catch(e){} }
   renderRecords(); refreshLib();
@@ -773,8 +823,8 @@ function renderTrend(all){
   rows.forEach(function(r){ (r.tags||[]).forEach(function(t){ if(t) cnt[t]=(cnt[t]||0)+1; }); });
   const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,4);
   if(top.length){
-    html+='<div style="margin-top:10px"><span class="muted" style="font-size:12px">最常出现的问题</span> '+
-      top.map(t=>'<span class="chip">'+esc(t)+' ×'+cnt[t]+'</span>').join(" ")+'</div>';
+    html+='<div style="margin-top:10px"><span class="muted" style="font-size:12px">最常出现的问题（点标签＝按这个毛病再练一套）</span><br>'+
+      top.map(t=>'<button type="button" class="chip trend-retry" data-tag="'+esc(t)+'" style="cursor:pointer;border:1px solid #cfe3e6">'+esc(t)+' ×'+cnt[t]+' ↗</button>').join(" ")+'</div>';
   }
   const latest=rows.slice().reverse().filter(r=>(r.fixes&&r.fixes.length))[0];
   if(latest){
@@ -788,6 +838,33 @@ function renderTrend(all){
   }
   box.innerHTML=html;
 }
+
+/* 弱项标签 → 建议题型：译文类问题练翻译，其余练写作 */
+function typeForTag(tag){
+  const t=String(tag||"");
+  if(/漏译|误译|缺译|译|翻译/.test(t)) return "translation";
+  return "writing";
+}
+async function retryByTag(tag){
+  const lv=(task&&task.level)||$("levelSel").value;
+  let ty=typeForTag(tag);
+  if(!items.some(x=>x.level===lv&&x.type===ty)){
+    ty=items.some(x=>x.level===lv&&x.type==="writing")?"writing":((task&&task.type)||$("typeSel").value);
+  }
+  if($("levelSel").value!==lv){ $("levelSel").value=lv; }
+  syncTypeSel($("typeSel"),lv);
+  $("typeSel").value=ty;
+  refreshLib();
+  setMode("random");
+  await drawOne();
+  toast("已按「"+tag+"」从"+(levels[lv]||lv)+" · "+(typeNames[ty]||ty)+"再抽一套");
+}
+document.addEventListener("click",function(e){
+  const b=e.target&&e.target.closest?e.target.closest(".trend-retry"):null;
+  if(!b) return;
+  e.preventDefault();
+  retryByTag(b.getAttribute("data-tag")||"");
+});
 
 function renderRecords(){
   const box=$("recordBox");
