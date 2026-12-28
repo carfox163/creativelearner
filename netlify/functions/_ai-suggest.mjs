@@ -81,7 +81,12 @@ export function ruleReview(opt) {
   const rub = (Array.isArray(o.rubric) && o.rubric.length) ? o.rubric
     : [{ dim: "content", name: "内容", max: 40 }, { dim: "lang", name: "语言", max: 40 }, { dim: "org", name: "结构", max: 20 }];
   const ref = String(o.ref || "");
-  const exp = Math.max(20, Number(o.wordsMin || 0) || expectLen(type, lang));
+  // 给定了参考答案时，以参考答案长度为准（翻译题尤其如此：要求 100 词但原句只有 10 词）
+  let exp = Math.max(20, Number(o.wordsMin || 0) || expectLen(type, lang));
+  if (ref) {
+    const rn = countUnits(ref, lang);
+    if (rn >= 5) exp = Math.max(20, Math.min(exp, Math.round(rn * (type === "translation" ? 1.3 : 1.0))));
+  }
   const cap = type === "translation" ? 0.9 : 0.85;
   const full = rub.reduce(function (a, x) { return a + (Number(x.max) || 0); }, 0) || 100;
   if (!text) {

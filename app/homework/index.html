@@ -255,6 +255,9 @@
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){alert(d.error||"读取失败");return;}
     cur=d.homework;
+    // get 接口返回用户自己的完整提交（含 answers.detail）；列表里的 sub 只有摘要，
+    // 不合并就会让「你的答案」全显示为空——这里以 get 的为准。
+    if(d.submission) sub=d.submission;
     try{ history.replaceState(null,"","?hw="+encodeURIComponent(cur.id)+(wantAgain?"&again=1":"")); }catch(e){}
     show("paperCard");
     document.getElementById("pTitle").textContent=cur.title;
@@ -505,8 +508,9 @@
                   var mx=(d.full!=null?d.full:(Number(q.score||0)||10));
                   rbox.style.display="";
                   rbox.className="ansline wait";
-                  rbox.textContent="参考分约 "+d.score+" / 100（卷面 "+d.got+" / "+mx+"），"+(d.level||"")+
-                    "。"+(d.summary||"").replace(/^规则速评（未接入大模型）：/,"")+
+                  var det=String(d.summary||""), di=det.indexOf("判定依据");
+                  det = di>=0 ? det.slice(di) : "";
+                  rbox.textContent="参考分约 "+d.score+" / 100（卷面 "+d.got+" / "+mx+"），"+(d.level||"")+"。"+det+
                     (d.issues&&d.issues.length?("　可改："+d.issues.slice(0,2).map(function(x){return x.fix;}).join("；")):"")+
                     "　※不是老师给的分，仅帮你自查；最终以教师批改为准。";
                   rb.textContent="参考分 "+d.got+" / "+mx;
