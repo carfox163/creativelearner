@@ -281,8 +281,8 @@
     hwRows.slice(0,4).forEach(function(x){
       pool.push({label:"对照「"+x.title+"」",desc:(x.kind==="exam"?"考试":"作业")+" · 错 "+x.wrong.length+" 道（第 "+x.wrong.slice(0,6).map(function(w){ return w.no; }).join("、")+" 题），逐题看解析",
         href:"../../homework/?hw="+encodeURIComponent(x.id),min:6,
-        steps:[{t:"① 逐题看解析，标出错因",h:"../../homework/?hw="+encodeURIComponent(x.id)},
-               {t:"② 每题把正确思路写一句",h:""}]});
+        steps:[{t:"① 只留错题重做一遍（本地判分）",h:"../../homework/?hw="+encodeURIComponent(x.id)+"&again=1"},
+               {t:"② 逐题看解析，标出错因",h:"../../homework/?hw="+encodeURIComponent(x.id)}]});
     });
     if(!pool.length) pool.push({label:"先做一套写作 / 翻译",desc:"做完点「AI 辅助评阅」，明天这里就有针对性任务",
       href:"../../writing/",min:15,

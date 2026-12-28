@@ -1119,7 +1119,9 @@ D"></textarea>
         var it=(d.items||[])[0];
         if(it){
           var sp=mask.querySelector('[data-ai="'+qno+'"]');
-          if(sp) sp.textContent=(it.score!=null?("AI 建议 "+it.score+" 分"):"AI 未给分");
+          var isRule=(d.source==="rule");
+          if(sp) sp.textContent=(it.score!=null?((isRule?"建议 ":"AI 建议 ")+it.score+" 分"+(isRule?"（规则）":"")):(isRule?"规则未给分":"AI 未给分"));
+          if(isRule && mask) mask.setAttribute("data-ai-rule","1");
           var cm=mask.querySelector('[data-cm="'+qno+'"]'); if(cm && !cm.value) cm.value=it.comment||"";
           if(it.score!=null){ var inp=mask.querySelector('[data-score="'+qno+'"]'); if(inp && !inp.value) inp.value=it.score; }
           paintSum();
@@ -1160,7 +1162,9 @@ D"></textarea>
         }
         t.disabled=false;
         msg.className="msg";
-        msg.textContent="AI 批改完成：成功 "+doneN+" 题"+(failed?("，失败 "+failed+" 题，可点「重评本题」补评"):"");
+        var tailHints=[];
+        if(mask.querySelector('[data-ai-rule="1"]')) tailHints.push("未接入大模型，本次给的是本地规则参考分");
+        msg.textContent="批改完成：成功 "+doneN+" 题"+(failed?("，失败 "+failed+" 题，可点「重评本题」补评"):"")+(tailHints.length?("（"+tailHints.join("；")+"）"):"");
         return;
       }
       if(t.id==="gAdoptAll"){

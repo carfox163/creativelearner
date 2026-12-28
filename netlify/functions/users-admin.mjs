@@ -655,19 +655,50 @@ export default async (req) => {
         byCls[c].total++;
         if (u7set[p.id]) byCls[c].active7++;
       });
-      const hr = await fetch(SUPABASE_URL + "/rest/v1/homework?status=eq.published&select=id,class_name&limit=500", { headers: sbHeaders() });
+      const hr = await fetch(SUPABASE_URL + "/rest/v1/homework?status=eq.published&select=id,class_name,total_score&limit=500", { headers: sbHeaders() });
       const hrows = hr.ok ? await hr.json().catch(function () { return []; }) : [];
       const hw2cls = {};
-      (Array.isArray(hrows) ? hrows : []).forEach(function (h) { hw2cls[h.id] = String(h.class_name || "").trim() || "（未填班级）"; });
+      const hwTotal = {};
+      (Array.isArray(hrows) ? hrows : []).forEach(function (h) {
+        hw2cls[h.id] = String(h.class_name || "").trim() || "（未填班级）";
+        hwTotal[h.id] = Number(h.total_score || 0);
+      });
       const sr = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?graded=is.false&select=homework_id&limit=5000", { headers: sbHeaders() });
       const srows = sr.ok ? await sr.json().catch(function () { return []; }) : [];
       (Array.isArray(srows) ? srows : []).forEach(function (r) {
         const c = hw2cls[r.homework_id];
         if (c && byCls[c]) byCls[c].pending++;
       });
+      // 按班级并列用的两个补充数字：近 30 天练习条数、已交作业份数与均分（只读）
+      const uidCls = {};
+      (Array.isArray(prows) ? prows : []).forEach(function (p) { uidCls[p.id] = String(p.class_name || "").trim() || "（未填班级）"; });
+      (Array.isArray(list) ? list : []).forEach(function (r) {
+        const c = uidCls[r.user_id]; if (!c) return;
+        if (!byCls[c]) byCls[c] = { cls: c, total: 0, active7: 0, pending: 0 };
+        byCls[c].records = (byCls[c].records || 0) + 1;
+      });
+      try {
+        const ar = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?select=homework_id,score&limit=5000", { headers: sbHeaders() });
+        const arows = ar.ok ? await ar.json().catch(function () { return []; }) : [];
+        (Array.isArray(arows) ? arows : []).forEach(function (r) {
+          const c = hw2cls[r.homework_id]; if (!c) return;
+          if (!byCls[c]) byCls[c] = { cls: c, total: 0, active7: 0, pending: 0 };
+          byCls[c].hw_sub = (byCls[c].hw_sub || 0) + 1;
+          const tot = hwTotal[r.homework_id] || 0;
+          if (tot > 0 && r.score != null) {
+            const pct = Math.max(0, Math.min(100, Number(r.score) / tot * 100));
+            byCls[c].pct_sum = (byCls[c].pct_sum || 0) + pct;
+            byCls[c].pct_n = (byCls[c].pct_n || 0) + 1;
+          }
+        });
+      } catch (e) { /* 提交统计失败不影响其它数字 */ }
       classHealth = Object.keys(byCls).map(function (k) {
         const x = byCls[k];
         x.rate = x.total ? Math.round(x.active7 / x.total * 100) : 0;
+        x.records = x.records || 0;
+        x.hw_sub = x.hw_sub || 0;
+        x.hw_avg = x.pct_n ? Math.round(x.pct_sum / x.pct_n * 10) / 10 : null;
+        delete x.pct_sum; delete x.pct_n;
         return x;
       }).sort(function (a, b) {
         if (a.cls === "（未填班级）") return 1;
@@ -752,6 +783,18 @@ export default async (req) => {
       homework: { published: hwPub || 0, draft: hwDraft || 0, submissions: subAll || 0, pending: subPend || 0 },
       posts: postAll || 0,
       class_health: classHealth,
+      class_total: (function () {
+        const t = { cls: "全站合计", total: 0, active7: 0, pending: 0, records: 0, hw_sub: 0, hw_avg: null, rate: 0, _s: 0, _n: 0 };
+        classHealth.forEach(function (x) {
+          t.total += x.total || 0; t.active7 += x.active7 || 0; t.pending += x.pending || 0;
+          t.records += x.records || 0; t.hw_sub += x.hw_sub || 0;
+          if (x.hw_avg != null) { t._s += x.hw_avg * (x.hw_sub || 0); t._n += (x.hw_sub || 0); }
+        });
+        t.rate = t.total ? Math.round(t.active7 / t.total * 100) : 0;
+        t.hw_avg = t._n ? Math.round(t._s / t._n * 10) / 10 : null;
+        delete t._s; delete t._n;
+        return t;
+      })(),
       alerts: alerts,
       audit: auditRows
     });

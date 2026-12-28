@@ -97,6 +97,16 @@
     </div>
 
     <div class="card">
+      <h2>按班级并列 <span class="tip" id="bcTip"></span></h2>
+      <div class="clu-group" style="margin:0 0 10px">
+        <button class="btn btn-ghost btn-sm" type="button" id="bcMerge">合并统计</button>
+        <span class="tip" id="bcHint">默认各班独立数字；需要看全站合计时点「合并统计」，避免把多个班的数据当成一个班。</span>
+      </div>
+      <div id="bcBox"><p class="tip">加载中…</p></div>
+      <p class="tip" style="margin-top:8px">只读口径：练习条数＝近 30 天该班学生产生的练习记录数；已交作业＝该班学生已提交的份数；作业均分＝按百分制折算后的平均分（缺交不计入均分，但计入「已交」）。这里只给管理员做横向对照，不改任何数据。</p>
+    </div>
+
+    <div class="card">
       <h2>近 30 天模块使用</h2>
       <div class="bars" id="barBox"></div>
       <p class="tip" id="barTip" style="margin-top:10px"></p>
@@ -187,6 +197,38 @@
             '<td><span class="badge '+cls+'">'+rate+'%</span></td><td>'+(x.pending?('<span class="badge warn">'+fmt(x.pending)+'</span>'):'0')+'</td></tr>';
         }).join("")+'</tbody></table></div>';
     }
+
+    // 按班级并列（默认各班独立；点「合并统计」才追加合计行）
+    var bcRows=(d.class_health||[]).slice().sort(function(a,b){ return (b.total||0)-(a.total||0); });
+    var bcTotal=d.class_total||null;
+    function renderByClass(showTotal){
+      q("bcTip").textContent = bcRows.length ? ("共 "+bcRows.length+" 个班（按人数）") : "";
+      if(!bcRows.length){ q("bcBox").innerHTML='<p class="tip">还没有学生账号，或学生都未填班级。</p>'; return; }
+      var head='<div class="table-scroll"><table><thead><tr><th>班级</th><th>学生</th><th>近 7 日活跃</th><th>近 30 天练习</th><th>已交作业</th><th>作业均分</th><th>待批</th></tr></thead><tbody>';
+      var body=bcRows.map(function(x){
+        return '<tr><td class="clu-main">'+esc(x.cls)+
+          '<span class="clu-mobi"> · '+fmt(x.total)+' 人 · 练习 '+fmt(x.records)+' · 均分 '+(x.hw_avg==null?"—":x.hw_avg)+'</span></td>'+
+          '<td>'+fmt(x.total)+'</td><td>'+fmt(x.active7)+'</td><td>'+fmt(x.records)+'</td>'+
+          '<td>'+fmt(x.hw_sub)+'</td><td>'+(x.hw_avg==null?"—":('<span class="badge '+(x.hw_avg>=75?"ok":(x.hw_avg>=60?"warn":"ban"))+'">'+x.hw_avg+'</span>'))+'</td>'+
+          '<td>'+(x.pending?('<span class="badge warn">'+fmt(x.pending)+'</span>'):'0')+'</td></tr>';
+      }).join("");
+      if(showTotal && bcTotal){
+        body+='<tr style="font-weight:900;background:#f7fbfc"><td class="clu-main">'+esc(bcTotal.cls)+
+          '<span class="clu-mobi"> · '+fmt(bcTotal.total)+' 人 · 练习 '+fmt(bcTotal.records)+' · 均分 '+(bcTotal.hw_avg==null?"—":bcTotal.hw_avg)+'</span></td>'+
+          '<td>'+fmt(bcTotal.total)+'</td><td>'+fmt(bcTotal.active7)+'</td><td>'+fmt(bcTotal.records)+'</td>'+
+          '<td>'+fmt(bcTotal.hw_sub)+'</td><td>'+(bcTotal.hw_avg==null?"—":bcTotal.hw_avg)+'</td><td>'+fmt(bcTotal.pending)+'</td></tr>';
+      }
+      q("bcBox").innerHTML=head+body+'</tbody></table></div>';
+      q("bcHint").textContent = showTotal
+        ? "已合并：合计行只用于总览，各班独立数字仍在上方各行。"
+        : "默认各班独立数字；需要看全站合计时点「合并统计」，避免把多个班的数据当成一个班。";
+      var btn=q("bcMerge");
+      if(btn){ btn.classList.toggle("btn-primary",showTotal); btn.classList.toggle("btn-ghost",!showTotal); btn.textContent=showTotal?"只看各班":"合并统计"; }
+    }
+    var bcShow=false;
+    renderByClass(bcShow);
+    var bcBtn=q("bcMerge");
+    if(bcBtn) bcBtn.onclick=function(){ bcShow=!bcShow; renderByClass(bcShow); };
 
     var list=(d.practice.byTool||[]);
     if(!list.length){ q("barBox").innerHTML='<p class="tip">近 30 天暂无练习记录</p>'; }

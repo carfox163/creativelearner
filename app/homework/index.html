@@ -249,12 +249,13 @@
   }
 
   async function openPaper(x,sub){
+    var wantAgain=new URLSearchParams(location.search).get("again")==="1";
     await freshToken();
     var res=await api("get","id="+encodeURIComponent(x.id));
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){alert(d.error||"读取失败");return;}
     cur=d.homework;
-    try{ history.replaceState(null,"","?hw="+encodeURIComponent(cur.id)); }catch(e){}
+    try{ history.replaceState(null,"","?hw="+encodeURIComponent(cur.id)+(wantAgain?"&again=1":"")); }catch(e){}
     show("paperCard");
     document.getElementById("pTitle").textContent=cur.title;
     document.getElementById("pMeta").textContent=(cur.kind==="exam"?"在线考试":"作业")+" · "+cur.question_count+" 题 · 卷面 "+cur.total_score+" 分（最终按百分制折算） · "+
@@ -487,6 +488,86 @@
       document.getElementById("pMsg").className="msg ok";
       document.getElementById("pMsg").textContent="已于 "+fmt(sub.submitted_at)+" 提交"+(sub.percent==null?"，等待老师批改":"，得分 "+sub.percent+" 分（百分制，卷面 "+sub.score+" / 满分 "+((typeof hw!=="undefined"&&hw&&hw.total_score)||"—")+"）");
       document.getElementById("pTimer").textContent="已提交";
+      // ── 错题模式：只看错题 / 重做错题（前端本地判分，不写回服务器） ──
+      var wrongNos={};
+      ((sub.wrong)||[]).forEach(function(w){ wrongNos[String(w.no)]=true; });
+      var wN=Object.keys(wrongNos).length;
+      if(wN){
+        var bar=document.createElement("div");
+        bar.className="clu-group"; bar.style.margin="10px 0";
+        bar.innerHTML='<button class="btn btn-ghost btn-sm" type="button" id="onlyWrongBtn">只看错题（'+wN+' 道）</button>'+
+                      '<button class="btn btn-ghost btn-sm" type="button" id="showAllBtn">显示全部</button>'+
+                      '<button class="btn btn-primary btn-sm" type="button" id="redoBtn">重做这些错题</button>'+
+                      '<span class="tip" id="againTip"></span>';
+        var pMsg2=document.getElementById("pMsg");
+        pMsg2.parentNode.insertBefore(bar, pMsg2.nextSibling);
+        var onlyWrongOn=false, redoing=false;
+        function groupsVisible(){
+          // 每组里若没有可见卡片，整组（含材料）一起隐藏，避免只剩空材料块
+          body.querySelectorAll(".pgroup").forEach(function(gd){
+            var any=false;
+            gd.querySelectorAll(".qcard[data-no]").forEach(function(c){ if(c.style.display!=="none") any=true; });
+            gd.style.display=any?"":"none";
+          });
+        }
+        function norm(v,type){
+          var x=String(v==null?"":v).trim();
+          if(type==="multiple") return x.toUpperCase().replace(/[^A-Z]/g,"").split("").sort().join("");
+          if(type==="single"||type==="judge") return x.toUpperCase().replace(/[^A-Z]/g,"");
+          return x.toLowerCase().replace(/\s+/g,"");
+        }
+        function applyOnlyWrong(){
+          body.querySelectorAll(".qcard[data-no]").forEach(function(c){
+            var no=String(c.getAttribute("data-no"));
+            c.style.display=(!onlyWrongOn||wrongNos[no])?"":"none";
+          });
+          groupsVisible();
+          document.getElementById("onlyWrongBtn").classList.toggle("btn-primary",onlyWrongOn);
+          document.getElementById("onlyWrongBtn").classList.toggle("btn-ghost",!onlyWrongOn);
+          document.getElementById("againTip").textContent=onlyWrongOn?("现在只看 "+wN+" 道错题"+(redoing?"（已清空这些题的旧答案，做完点每题「对答案」）":"，解析仍然显示")):"";
+        }
+        function startRedo(){
+          onlyWrongOn=true; redoing=true;
+          applyOnlyWrong();
+          body.querySelectorAll(".qcard[data-no]").forEach(function(c){
+            var no=String(c.getAttribute("data-no"));
+            if(!wrongNos[no]) return;
+            c.querySelectorAll(".ansline,.exline,.redo-line").forEach(function(x){ x.remove(); });
+            c.querySelectorAll("[name]").forEach(function(el){
+              el.disabled=false;
+              if(el.type==="radio"||el.type==="checkbox"){ el.checked=false; var lb=el.closest(".opt"); if(lb) lb.classList.remove("sel"); }
+              else el.value="";
+            });
+            var q=qs.filter(function(x){ return String(x.no)===no; })[0]||{};
+            var btn=document.createElement("button");
+            btn.type="button"; btn.className="btn btn-ghost btn-sm"; btn.style.marginTop="6px";
+            btn.textContent="对答案";
+            btn.addEventListener("click",function(){
+              var got="";
+              var els=Array.prototype.slice.call(c.querySelectorAll('[name="q'+no+'"]'));
+              if(els.length&&(els[0].type==="radio"||els[0].type==="checkbox")) got=els.filter(function(e){return e.checked;}).map(function(e){return e.value;}).join("");
+              else if(els.length) got=String(els[0].value||"");
+              var ok=norm(got,q.type)&&norm(got,q.type)===norm(q.answer,q.type);
+              var old=c.querySelector(".redo-line"); if(old) old.remove();
+              var line=document.createElement("div");
+              line.className="ansline redo-line "+(ok?"ok":"bad");
+              line.textContent=(ok?"✓ 对了":"✗ 再想想")+"　你的答案："+(got||"（空）")+"　正确答案："+(q.answer||"—");
+              c.appendChild(line);
+              if(q.explain){
+                var ex2=c.querySelector(".exline"); if(!ex2){ ex2=document.createElement("div"); ex2.className="exline"; c.appendChild(ex2); }
+                ex2.textContent="解析："+q.explain;
+              }
+            });
+            c.appendChild(btn);
+          });
+          document.getElementById("againTip").textContent="已清空这 "+wN+" 道错题的旧答案，选好后点每题「对答案」（本地评分，不交卷、不影响原成绩）";
+        }
+        document.getElementById("onlyWrongBtn").addEventListener("click",function(){ onlyWrongOn=!onlyWrongOn; applyOnlyWrong(); });
+        document.getElementById("showAllBtn").addEventListener("click",function(){ onlyWrongOn=false; applyOnlyWrong(); });
+        document.getElementById("redoBtn").addEventListener("click",startRedo);
+        applyOnlyWrong();
+        if(wantAgain) startRedo();
+      }
     } else {
       document.getElementById("submitBtn").classList.remove("hidden");
       document.getElementById("pMsg").textContent="";

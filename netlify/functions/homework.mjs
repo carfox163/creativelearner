@@ -1046,11 +1046,47 @@ export default async (req) => {
     ((sub0.answers && sub0.answers.detail) || []).forEach(function (d) { givenMap[String(d.no)] = d.given; });
 
     const key = process.env.SILICONFLOW_API_KEY || "";
-    if (!key) return json(400, { error: "AI 批阅未配置密钥（SILICONFLOW_API_KEY），请先在后台配置后再用" });
 
     const only = body.qno != null ? Number(body.qno) : null;
     const targets = (only != null) ? subj.filter(function (q) { return Number(q.no) === only; }) : subj;
     if (!targets.length) return json(400, { error: "没有找到第 " + only + " 题（该题不是主观题）" });
+
+    // ── 未配置大模型时的免费通道：本地规则给可解释的参考分，写回同一套字段，教师照样一键采纳 ──
+    if (!key) {
+      const ai = await import("./_ai-suggest.mjs");
+      let aiItemsR = Array.isArray(sub0.ai_items) ? sub0.ai_items.slice() : [];
+      if (!aiItemsR.length && sub0.ai_comment) {
+        try { const p0 = JSON.parse(sub0.ai_comment); if (p0 && Array.isArray(p0.items)) aiItemsR = p0.items.slice(); } catch (e) {}
+      }
+      const resultsR = [];
+      for (let i = 0; i < targets.length; i++) {
+        const q = targets[i];
+        const it = ai.ruleSuggest({ q: q, given: givenMap[String(q.no)], pts: Number(q.score || 0) });
+        aiItemsR = aiItemsR.filter(function (x) { return Number(x.no) !== Number(it.no); });
+        aiItemsR.push(it);
+        resultsR.push(it);
+      }
+      aiItemsR.sort(function (a, b) { return Number(a.no) - Number(b.no); });
+      const scoredR = aiItemsR.filter(function (x) { return x.score != null; });
+      const aiTotalR = Math.round(scoredR.reduce(function (a, x) { return a + Number(x.score || 0); }, 0) * 10) / 10;
+      const allDoneR = subj.every(function (q) { return aiItemsR.some(function (x) { return Number(x.no) === Number(q.no) && x.score != null; }); });
+      const commentTextR = "建议分（" + ai.aiChannel().model + "）：\n" + aiItemsR.map(function (x) {
+        return "第" + x.no + "题 " + (x.score == null ? "未给分" : (x.score + "/" + x.max)) + (x.comment ? ("　" + x.comment) : "");
+      }).join("\n");
+      const upR = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?id=eq." + encodeURIComponent(sid0), {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
+        body: JSON.stringify({ ai_items: aiItemsR, ai_score: allDoneR ? aiTotalR : null, ai_comment: commentTextR, ai_at: new Date().toISOString() })
+      });
+      if (!upR.ok) return json(upR.status, { error: "建议分保存失败" });
+      return json(200, {
+        ok: true, source: "rule", model: ai.aiChannel().model,
+        items: resultsR, all_items: aiItemsR, subjective_total: subjTotal,
+        ai_total: allDoneR ? aiTotalR : null, done: allDoneR,
+        message: only != null
+          ? ("第" + only + "题建议分（规则）：" + (resultsR[0] && resultsR[0].score != null ? (resultsR[0].score + "/" + resultsR[0].max + " 分") : "未给分"))
+          : ("规则建议分：" + scoredR.length + "/" + subj.length + " 题已给分，合计 " + aiTotalR + " / " + subjTotal)
+      });
+    }
 
     // 已有结果（逐题累积）
     let aiItems = [];
