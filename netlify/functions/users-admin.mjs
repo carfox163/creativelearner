@@ -255,18 +255,27 @@ async function fetchRecordMap() {
   const map = new Map();
   (Array.isArray(rows) ? rows : []).forEach(function (r) {
     if (!r.user_id) return;
-    if (!map.has(r.user_id)) map.set(r.user_id, { count: 0, tools: {}, avg: null, scores: [] });
+    if (!map.has(r.user_id)) map.set(r.user_id, { count: 0, tools: {}, avg: null, scores: [], toolSum: {}, toolCount: {} });
     const agg = map.get(r.user_id);
     agg.count += 1;
     agg.tools[r.tool] = (agg.tools[r.tool] || 0) + 1;
     // 自主学习均分只取客观题训练（aalts/aarts 的正确率）；
     // 写作/翻译自评的 score 是 AI 写作质量分，与正确率不同量纲，单独在明细里看，不混入均分
     if (PRACTICE_TOOLS.indexOf(String(r.tool || "")) >= 0 && r.score != null && r.score !== "") {
-      agg.scores.push(Number(r.score));
+      const n = Number(r.score);
+      agg.scores.push(n);
+      const tk = String(r.tool);
+      agg.toolSum[tk] = (agg.toolSum[tk] || 0) + n;
+      agg.toolCount[tk] = (agg.toolCount[tk] || 0) + 1;
     }
   });
   map.forEach(function (agg) {
     if (agg.scores.length) agg.avg = Math.round(agg.scores.reduce(function (a, b) { return a + b; }, 0) / agg.scores.length * 10) / 10;
+    // 分模块（aalts/aarts）均分：同一模块内的正确率才可比，跨模块不混算
+    agg.toolAvg = {};
+    Object.keys(agg.toolCount || {}).forEach(function (k) {
+      if (agg.toolCount[k]) agg.toolAvg[k] = Math.round(agg.toolSum[k] / agg.toolCount[k] * 10) / 10;
+    });
   });
   return map;
 }
@@ -816,7 +825,7 @@ export default async (req) => {
     });
 
     const rows = students.map(function (p) {
-      const agg = recordMap.get(p.id) || { count: 0, avg: null };
+      const agg = recordMap.get(p.id) || { count: 0, avg: null, tools: {}, toolAvg: {} };
       const hw = subMap.get(p.id) || { done: 0, late: 0, scores: [], hw: [], exam: [], last: "" };
       return {
         id: p.id,
@@ -828,6 +837,8 @@ export default async (req) => {
         banned: !!p.banned,
         record_count: agg.count,
         avg_score: agg.avg,
+        tools: agg.tools || {},
+        tool_avg: agg.toolAvg || {},
         hw_done: hw.done,
         hw_late: hw.late,
         hw_avg: hw.scores.length ? Math.round(hw.scores.reduce(function (a, b) { return a + b; }, 0) / hw.scores.length * 10) / 10 : null,

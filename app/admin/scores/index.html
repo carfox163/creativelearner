@@ -110,6 +110,15 @@
 
     <div class="card">
       <div class="clu-group">
+        <b style="font-size:15px">模块强弱</b>
+        <span class="tip" id="modHint">按当前筛选范围统计</span>
+      </div>
+      <div id="modBox" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px"></div>
+      <p class="tip" style="margin:8px 0 0">听力、阅读是<b>正确率</b>，可直接比强弱；写作/翻译的分数是 <b>AI 写作质量分</b>，与正确率不是同一把尺子，所以只统计练习量、不参与强弱排序。人均次数＝该模块总次数 ÷ 练过该模块的人数。</p>
+    </div>
+
+    <div class="card">
+      <div class="clu-group">
         <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
         <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名" style="max-width:240px">
         <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
@@ -152,7 +161,7 @@
         </table>
       </div>
       <p class="msg" id="msg"></p>
-      <p class="tip">说明：自主学习均分＝<strong>听力/阅读客观题训练</strong>的平均正确率（写作/翻译自评的 AI 分不混入，另见练习明细）；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均；<strong>缺交记 0 分</strong>；某项全班都还没有记录时不参与）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
+      <p class="tip">说明：自主学习均分＝<strong>听力/阅读客观题训练</strong>的平均正确率（写作/翻译自评的 AI 分不混入，分模块强弱见上方「模块强弱」卡，逐条明细见导出的「练习明细」）；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均；<strong>缺交记 0 分</strong>；某项全班都还没有记录时不参与）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
     </div>
   </div>
 </div>
@@ -361,6 +370,52 @@
       '<p class="tip" style="margin:8px 0 0">练习/作业/考试均分<b>只算已有记录的学生</b>；综合均分按你设置的班级比例加权，<b>缺交记 0 分</b>，所以「练习均分高但综合低」通常是有学生没交或缺练——看最后的「零练习」列即可定位。</p>';
   }
 
+  /* ---------- 模块强弱：听力/阅读正确率可比，写作翻译只看量 ---------- */
+  function renderModules(list){
+    var box=document.getElementById("modBox");
+    if(!box) return;
+    var MODS=[{k:"aalts",n:"听力训练 AALTS"},{k:"aarts",n:"阅读训练 AARTS"},{k:"awts",n:"写作 / 翻译（AI 评阅）"}];
+    var out=MODS.map(function(m){
+      var who=0,tot=0,sum=0,cnt=0;
+      (list||[]).forEach(function(r){
+        var t=Number((r.tools&&r.tools[m.k])||0);
+        tot+=t; if(t>0) who++;
+        var ta=(r.tool_avg&&r.tool_avg[m.k]);
+        if(ta!=null&&isFinite(Number(ta))){ sum+=Number(ta); cnt++; }
+      });
+      return {k:m.k,n:m.n,who:who,tot:tot,avg:cnt?Math.round(sum/cnt*10)/10:null,per:who?Math.round(tot/who*10)/10:0};
+    });
+    var graded=out.filter(function(x){ return x.avg!=null && x.who>0; });
+    var strong="",weak="";
+    if(graded.length>=2){
+      var s2=graded.slice().sort(function(a,b){ return b.avg-a.avg; });
+      strong=s2[0].k;
+      if(s2[0].avg-s2[s2.length-1].avg>=2) weak=s2[s2.length-1].k;  // 差距不足 2 分不下"待加强"结论，避免误伤
+    }
+    var hint=document.getElementById("modHint");
+    if(hint){
+      var t1=list.length+" 人";
+      var nameBy={aalts:"听力",aarts:"阅读"};
+      hint.textContent = strong
+        ? (t1+" · "+(weak?("最强：听力/阅读里的「"+nameBy[strong]+"」，待加强：「"+nameBy[weak]+"」"):("「"+nameBy[strong]+"」相对更好，班内差距不大")))
+        : (t1+" · 暂无可比的正确率数据（需要有听力/阅读练习记录）");
+    }
+    box.innerHTML=out.map(function(x){
+      var rate=Math.round((x.who/list.length||0)*100);
+      var tag="";
+      if(x.k===strong) tag='<span class="badge ok">相对最强</span>';
+      if(x.k===weak) tag='<span class="badge warn">待加强</span>';
+      var avgTxt = x.avg==null ? "—" : (x.avg+(x.k==="awts"?" 分":" %"));
+      return '<div style="background:#f7fbfc;border:1px solid #e3ecef;border-radius:12px;padding:12px 14px">'+
+        '<div style="display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b style="font-size:13.5px">'+esc(x.n)+'</b>'+tag+
+        '<span style="margin-left:auto;font-size:12px;color:#5b707c">'+x.who+' 人练过</span></div>'+
+        '<div style="margin-top:6px;font-size:12px;color:#5b707c">人均 <b style="color:#1f7a8c">'+x.per+'</b> 次 · 合计 '+x.tot+' 次 · 覆盖 '+rate+'%</div>'+
+        '<div style="margin-top:4px;font-size:12px;color:#5b707c">模块均分 <b style="color:#155866;font-size:15px">'+avgTxt+'</b></div>'+
+        (x.avg==null?'<div style="margin-top:4px;font-size:11.5px;color:#c0392b">该模块还没有可计分的记录</div>':'')+
+        '</div>';
+    }).join("");
+  }
+
   function render(){
     var cls=classFilter.value, q=searchBox.value.trim().toLowerCase();
     rows=allRows.filter(function(r){
@@ -373,6 +428,7 @@
     try{ renderCompare(allRows); }catch(e){}
     computeDimOn(rows);
     renderStats(rows);
+    try{ renderModules(rows); }catch(e){}
     if(!rows.length){ body.innerHTML='<tr><td colspan="17" class="empty">暂无学生数据。</td></tr>'; return; }
     body.innerHTML="";
     rows.forEach(function(r){
