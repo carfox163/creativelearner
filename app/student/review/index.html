@@ -268,15 +268,39 @@
     var tagKeys=Object.keys(tags).sort(function(a,b){ return tags[b]-tags[a]; });
     var pool=[];
     tagKeys.slice(0,4).forEach(function(t){
-      pool.push({label:"只练「"+t+"」",desc:"按标签自动抽同档同型新题（共 "+tags[t]+" 次出现），题面会提示本次重点",href:"../../writing/?focus="+encodeURIComponent(t),min:15});
+      pool.push({label:"只练「"+t+"」",desc:"按标签自动抽同档同型新题（共 "+tags[t]+" 次出现），题面会提示本次重点",
+        href:"../../writing/?focus="+encodeURIComponent(t),min:15,
+        steps:[{t:"① 先看这类问题我丢在哪",h:"#revBox"},
+               {t:"② 同档同型 3 题再练",h:"../../writing/?focus="+encodeURIComponent(t)}]});
     });
     var ls=listeningWrong().length;
-    if(ls) pool.push({label:"听力错题 "+ls+" 道",desc:"用当时的错题快照整套重做，练对即从错题本移除，不再请求 AI",href:"../../AALTS/?wrong=1",min:Math.min(20,Math.max(6,ls*3))});
+    if(ls) pool.push({label:"听力错题 "+ls+" 道",desc:"用当时的错题快照整套重做，练对即从错题本移除，不再请求 AI",
+      href:"../../AALTS/?wrong=1",min:Math.min(20,Math.max(6,ls*3)),
+      steps:[{t:"① 过一遍当时的错题",h:"#hwBox"},
+             {t:"② 整套重做，对一题删一题",h:"../../AALTS/?wrong=1"}]});
     hwRows.slice(0,4).forEach(function(x){
-      pool.push({label:"对照「"+x.title+"」",desc:(x.kind==="exam"?"考试":"作业")+" · 错 "+x.wrong.length+" 道（第 "+x.wrong.slice(0,6).map(function(w){ return w.no; }).join("、")+" 题），逐题看解析",href:"../../homework/?hw="+encodeURIComponent(x.id),min:6});
+      pool.push({label:"对照「"+x.title+"」",desc:(x.kind==="exam"?"考试":"作业")+" · 错 "+x.wrong.length+" 道（第 "+x.wrong.slice(0,6).map(function(w){ return w.no; }).join("、")+" 题），逐题看解析",
+        href:"../../homework/?hw="+encodeURIComponent(x.id),min:6,
+        steps:[{t:"① 逐题看解析，标出错因",h:"../../homework/?hw="+encodeURIComponent(x.id)},
+               {t:"② 每题把正确思路写一句",h:""}]});
     });
-    if(!pool.length) pool.push({label:"先做一套写作 / 翻译",desc:"做完点「AI 辅助评阅」，明天这里就有针对性任务",href:"../../writing/",min:15});
+    if(!pool.length) pool.push({label:"先做一套写作 / 翻译",desc:"做完点「AI 辅助评阅」，明天这里就有针对性任务",
+      href:"../../writing/",min:15,
+      steps:[{t:"① 挑一套，写完先自查",h:"../../writing/"},
+             {t:"② 点 AI 辅助评阅拿建议分",h:"../../writing/"}]});
     return pool;
+  }
+  /* 展开状态：只记本次会话，不落盘；今天那行默认展开 */
+  var weekOpen={};
+  function weekStepsHtml(it,done){
+    var out='<div style="margin:6px 0 2px;display:flex;flex-direction:column;gap:6px">';
+    (it.steps||[]).forEach(function(x){
+      var chip='<span class="chip" style="margin:0">'+esc(x.t)+'</span>';
+      out+='<div>'+(x.h?'<a href="'+x.h+'" style="text-decoration:none">'+chip+'</a>':chip)+'</div>';
+    });
+    out+='<div><span class="chip" style="margin:0;background:'+(done?'#e7f6ee':'#fff6e5')+';color:'+(done?'#2e9e6b':'#8a5b00')+'">③ '+(done?'已完成，点下面「已打勾」可取消':'做完点下面「打勾」记进度')+'</span></div>';
+    out+='</div>';
+    return out;
   }
   function renderWeek(){
     var box=$("weekBox"); if(!box) return;
@@ -286,7 +310,8 @@
     for(var i=0;i<7;i++){
       var it;
       if(i<pool.length) it=pool[i];
-      else it={label:"机动日：自选一份复盘重做",desc:"从下面的复盘清单挑一份，只看问题点再写一遍",href:"#revBox",min:10};
+      else it={label:"机动日：自选一份复盘重做",desc:"从下面的复盘清单挑一份，只看问题点再写一遍",href:"#revBox",min:10,
+               steps:[{t:"① 从下面清单挑一份复盘",h:"#revBox"},{t:"② 只看问题点再写一遍",h:""}]};
       if(!it) continue;
       totalMin+=it.min;
       if(st.done[i]) doneN++;
@@ -296,26 +321,39 @@
     $("weekHint").textContent="本周 "+doneN+"/7 天已完成 · 合计约 "+totalMin+" 分钟";
     box.innerHTML=rows.map(function(r){
       var isToday=r.i===todayIdx;
+      var open=(typeof weekOpen[r.i]==="boolean")?weekOpen[r.i]:isToday;
       return '<div class="rev" data-day="'+r.i+'"'+(isToday?' style="border:1px solid #2e9e6b"':'')+'>'+
-        '<div class="hd"><b'+(r.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+DAY_NAME[r.i]+(isToday?' · 今天':'')+'</b>'+
-        '<span class="m">'+esc(r.it.label)+'</span>'+
-        '<span class="m" style="margin-left:auto">约 '+r.it.min+' 分钟</span></div>'+
+        '<div class="hd" data-wkopen="'+r.i+'" style="cursor:pointer">'+
+          '<b'+(r.done?' style="text-decoration:line-through;opacity:.6"':'')+'>'+DAY_NAME[r.i]+(isToday?' · 今天':'')+'</b>'+
+          '<span class="m">'+esc(r.it.label)+'</span>'+
+          '<span class="m" style="margin-left:auto">约 '+r.it.min+' 分钟 '+(open?'▾ 收起':'▸ 3 步做法')+'</span></div>'+
         '<div class="tip" style="font-size:12.5px">'+esc(r.it.desc)+'</div>'+
+        (open? weekStepsHtml(r.it,r.done) : '')+
         '<div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap">'+
-        '<a class="btn '+(isToday&&!r.done?"btn-primary":"btn-ghost")+' btn-sm" href="'+r.it.href+'">'+(r.done?"再来一遍":"开始")+'</a>'+
-        '<button class="btn btn-ghost btn-sm" type="button" data-wkdone="'+r.i+'">'+(r.done?"已打勾 ✓（点此取消）":"打勾：做完了")+'</button>'+
+          '<a class="btn '+(isToday&&!r.done?"btn-primary":"btn-ghost")+' btn-sm" href="'+r.it.href+'">'+(r.done?"再来一遍":"开始")+'</a>'+
+          '<button class="btn btn-ghost btn-sm" type="button" data-wkdone="'+r.i+'">'+(r.done?"已打勾 ✓（点此取消）":"打勾：做完了")+'</button>'+
         '</div></div>';
     }).join("")+
       (doneN>=7?'<div class="tip" style="color:#2e9e6b;margin-top:8px">这一周排的 7 天全部打勾了，很棒。周一会自动按新的错题重排。</div>':
-       '<div class="tip" style="margin-top:8px">打勾只是帮你记进度，不打勾也能直接练；计划本身按你手上的错题实时生成，练完错题变少这里会跟着变。</div>');
+       '<div class="tip" style="margin-top:8px">点日期或右侧「3 步做法」可展开三步；打勾只是记进度，不打勾也能直接练，计划会随错题实时重排。</div>');
     box.querySelectorAll("[data-wkdone]").forEach(function(b){
       b.addEventListener("click",function(){
         var d=Number(b.getAttribute("data-wkdone"));
         var s2=weekStore();
         if(s2.done[d]) delete s2.done[d]; else s2.done[d]=true;
         try{ localStorage.setItem(WEEK_LS,JSON.stringify(s2)); }catch(e){}
+        weekOpen[d]=true;
         renderWeek();
         syncWeekUp();
+      });
+    });
+    box.querySelectorAll("[data-wkopen]").forEach(function(el){
+      el.addEventListener("click",function(e){
+        var d=Number(el.getAttribute("data-wkopen"));
+        var cur=(typeof weekOpen[d]==="boolean")?weekOpen[d]:(d===todayIdx);
+        if(e.target.closest("[data-wkdone]")) return;
+        weekOpen[d]=!cur;
+        renderWeek();
       });
     });
   }
