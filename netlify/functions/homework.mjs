@@ -429,13 +429,22 @@ export default async (req) => {
     if (!isStaff && Array.isArray(items) && items.length) {
       const ids = items.map(function (x) { return x.id; });
       const su = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?student_id=eq." + encodeURIComponent(actor.id) +
-        "&homework_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=homework_id,score,auto_score,graded,late,submitted_at",
+        "&homework_id=in.(" + ids.map(encodeURIComponent).join(",") + ")&select=homework_id,score,auto_score,graded,late,submitted_at,answers",
         { headers: sbHeaders() });
       const rows = su.ok ? await su.json().catch(function () { return []; }) : [];
       const totalMap = {};
       items.forEach(function (x) { totalMap[x.id] = x.total_score; });
       (Array.isArray(rows) ? rows : []).forEach(function (r) {
-        mine[r.homework_id] = Object.assign({}, r, { percent: pct(r.score, totalMap[r.homework_id]) });
+        // 学生端「作业错题」用：只回传答错的客观题（题号/我的答案/正确答案），不把整份 answers 抛给前端
+        var wrong = [];
+        try {
+          ((r.answers && r.answers.detail) || []).forEach(function (d) {
+            if (d && d.ok === false) wrong.push({ no: d.no, got: d.got, correct: d.correct, score: d.got, mine: d.given });
+          });
+        } catch (e) {}
+        var plain = Object.assign({}, r);
+        delete plain.answers;
+        mine[r.homework_id] = Object.assign(plain, { percent: pct(r.score, totalMap[r.homework_id]), wrong: wrong });
       });
     }
 
