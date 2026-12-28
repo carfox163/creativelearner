@@ -246,7 +246,7 @@ async function aiReview(){
     "issues 给3-6条，按严重程度排序；分数要有区分度，不要一律给中间分。"
   ].filter(Boolean).join("\n");
   try{
-    const r=await _aiPost({tier:"fast",maxTokens:1600,messages:[{role:"system",content:sys},{role:"user",content:task}]});
+    const r=await _aiPost({tier:"fast",maxTokens:1100,messages:[{role:"system",content:sys},{role:"user",content:task}]});
     const d=extractJson(r.content);
     renderAI(d,r);
     $("aiHint").textContent="评阅完成"+(r.tier?("（"+r.tier+"）"):"");

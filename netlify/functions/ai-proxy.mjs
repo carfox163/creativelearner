@@ -131,7 +131,9 @@ function sameOrigin(req) {
 // 开关：请求体 cache:false 可绕过缓存；temperature 固定 0.4，故同输入即同结果，语义安全。
 const CACHE_STORE = "ai-cache";
 const CACHE_TTL_MS = 7 * 24 * 3600 * 1000;   // 7 天
-const CACHE_MAX_CHARS = 400000;               // 单条上限 ~400KB，超出不缓存
+const CACHE_MAX_CHARS = 400000;
+// 单次输出上限：免费档模型对 max_tokens 大值会直接 429，这里统一夹紧
+const TOKEN_CAP = Number(process.env.AI_MAX_TOKENS_CAP || 1200);
 const L1_MAX = 40;                            // 进程内一级缓存条数
 const l1 = new Map();
 
@@ -339,7 +341,8 @@ export default async (req) => {
           model: modelName,
           messages: payload.messages || [],
           temperature: 0.4,
-          max_tokens: payload.maxTokens || 4000,
+          // 免费档模型对大输出会直接限流：统一夹紧上限（可用 AI_MAX_TOKENS_CAP 调整）
+          max_tokens: Math.min(Number(payload.maxTokens) || 4000, TOKEN_CAP),
           stream: true,
           // Qwen3 这类推理模型默认会先输出大段思考，评阅场景统一关闭以提速
           ...(/qwen3/i.test(modelName) ? { enable_thinking: false } : {}),
