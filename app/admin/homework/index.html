@@ -826,6 +826,16 @@ D"></textarea>
     // 催交记录（本机）：谁已经被催过、什么时间，避免同一天反复催
     var _nudged={};
     try{ _nudged=JSON.parse(localStorage.getItem("cl_nudge_v1")||"{}")||{}; }catch(e){}
+    // 服务端留痕优先：换电脑/换浏览器也能看到「谁哪天被催过」
+    try{
+      var _nr=await api("nudges","id="+encodeURIComponent(x.id));
+      if(_nr.ok){
+        var _nd2=await _nr.json().catch(function(){return{};});
+        ((_nd2&&_nd2.items)||[]).forEach(function(it){
+          if(it&&it.student_id) _nudged[(x.id||"")+"|"+it.student_id]=it.created_at||it.day||"";
+        });
+      }
+    }catch(e){}
     function nudgedAt(sid){ return _nudged[(x.id||"")+"|"+sid]||""; }
     function nudgedTxt(sid){ var t=nudgedAt(sid); if(!t) return "";
       var d=new Date(t); if(isNaN(d.getTime())) return "";
@@ -885,7 +895,7 @@ D"></textarea>
         var content="【作业提醒】《"+(hwInfo.title||x.title||"作业")+"》还没看到你的提交，请在截止前完成；有困难直接回这条消息。";
         if(!confirm("给未交的 "+_miss.length+" 人各发一条站内私信？\n\n"+content)) return;
         nd.disabled=true; nd.textContent="发送中 0/"+_miss.length;
-        var okN=0, badN=0;
+        var okN=0, badN=0, okIds=[];
         for(var mi=0; mi<_miss.length; mi++){
           nd.textContent="发送中 "+(mi+1)+"/"+_miss.length+"（成功 "+okN+"）";
           try{
@@ -893,10 +903,14 @@ D"></textarea>
             var rr=await fetch("/api/messages?action=send",{method:"POST",
               headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
               body:JSON.stringify({to_id:_miss[mi].id, content:content})});
-            if(rr.ok){ okN++; _nudged[(x.id||"")+"|"+_miss[mi].id]=new Date().toISOString(); } else badN++;
+            if(rr.ok){ okN++; okIds.push(_miss[mi].id); _nudged[(x.id||"")+"|"+_miss[mi].id]=new Date().toISOString(); } else badN++;
           }catch(err){ badN++; }
         }
         try{ localStorage.setItem("cl_nudge_v1",JSON.stringify(_nudged)); }catch(e){}
+        // 落服务端，跨设备可见；失败不影响已经发出的私信
+        if(okIds.length){
+          try{ await api("nudge",null,{method:"POST",body:JSON.stringify({id:x.id,student_ids:okIds})}); }catch(e){}
+        }
         nd.disabled=false;
         nd.textContent="📨 重发（已提醒 "+okN+" 人）";
         try{ if(window.CLUI&&CLUI.toast) CLUI.toast("已提醒 "+okN+" 名学生"+(badN?("，" + badN + " 人发送失败"):""), badN?"bad":"good"); }catch(e){}

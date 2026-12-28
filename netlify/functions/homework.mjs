@@ -666,12 +666,54 @@ export default async (req) => {
     });
   }
 
+  // ---------------- 催交留痕（跨设备可见） ----------------
+  if (req.method === "GET" && action === "nudges") {
+    if (!isStaff) return json(403, { error: "仅教师与管理员可查看" });
+    const idn = String(url.searchParams.get("id") || "");
+    if (!idn) return json(400, { error: "缺少作业 id" });
+    const hn = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(idn) + "&limit=1", { headers: sbHeaders() });
+    const hns = hn.ok ? await hn.json().catch(function () { return []; }) : [];
+    const hwn = Array.isArray(hns) ? hns[0] : null;
+    if (!hwn) return json(404, { error: "作业不存在" });
+    if (!inScope(actor, hwn.class_name)) return json(403, { error: "不在你的管辖班级范围" });
+    const nn = await fetch(SUPABASE_URL + "/rest/v1/homework_nudges?homework_id=eq." + encodeURIComponent(idn) +
+      "&select=student_id,day,created_at&order=created_at.desc&limit=1000", { headers: sbHeaders() });
+    const nitems = nn.ok ? await nn.json().catch(function () { return []; }) : [];
+    return json(200, { ok: true, items: Array.isArray(nitems) ? nitems : [] });
+  }
+
   // ================= POST =================
   if (req.method !== "POST") return json(405, { error: "仅支持 GET / POST" });
 
   let body = {};
   try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
   const action2 = String(body.action || "");
+
+  // ---------------- 催交留痕（发信由 /api/messages 完成，这里只记「谁在哪天被催过」） ----------------
+  if (action2 === "nudge") {
+    if (!isStaff) return json(403, { error: "仅教师与管理员可催交" });
+    const hwId = clean(body.id, 60);
+    const ids = Array.isArray(body.student_ids) ? body.student_ids.filter(function (x) { return x && String(x).length <= 60; }).slice(0, 500) : [];
+    if (!hwId) return json(400, { error: "缺少作业 id" });
+    if (!ids.length) return json(400, { error: "缺少学生 id" });
+    const hq = await fetch(SUPABASE_URL + "/rest/v1/homework?id=eq." + encodeURIComponent(hwId) + "&limit=1", { headers: sbHeaders() });
+    const hqs = hq.ok ? await hq.json().catch(function () { return []; }) : [];
+    const hwr = Array.isArray(hqs) ? hqs[0] : null;
+    if (!hwr) return json(404, { error: "作业不存在" });
+    if (!inScope(actor, hwr.class_name)) return json(403, { error: "不在你的管辖班级范围" });
+    const rowsIn = ids.map(function (sid) {
+      return { homework_id: hwId, student_id: sid, teacher_id: actor.id };
+    });
+    // 同一天同一份作业只留一条（唯一约束 homework_id+student_id+day）
+    const up = await fetch(SUPABASE_URL + "/rest/v1/homework_nudges?on_conflict=homework_id,student_id,day", {
+      method: "POST",
+      headers: sbHeaders({ Prefer: "resolution=merge-duplicates,return=representation" }),
+      body: JSON.stringify(rowsIn)
+    });
+    if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "记录催交失败", detail: d }); }
+    const saved = await up.json().catch(function () { return []; });
+    return json(200, { ok: true, saved: Array.isArray(saved) ? saved.length : ids.length });
+  }
 
   // ---------------- 后台配置：学期结束日期（仅 owner） ----------------
   if (action2 === "set-grade-weights") {
