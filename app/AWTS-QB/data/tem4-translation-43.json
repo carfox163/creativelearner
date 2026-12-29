@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-43.json",
+    "title": "专四翻译 · 父亲的背影",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "父亲话不多，在家总是忙这忙那。送我上学那天，他拎着箱子走在前面，我跟在后面。站台人多，他把行李安顿好，回头嘱咐几句，便转身往里走。我看着他的背影，肩膀有些宽，脚步不慢。火车开动，那背影留在原地，越来越模糊。那时不懂，只觉得分别平常。离家多年后才明白，许多背影都是这样：站在身后看的人走远，留下的人还站在原处。",
+    "requirements": [
+      "背影意象贯穿",
+      "克制抒情",
+      "时间转折清楚"
+    ]
+  },
+  "reference": {
+    "model": "My father spoke little and was always busy about the house. The day he saw me off to school, he carried the suitcase ahead and I followed behind. The platform was crowded; after settling the luggage he turned back to give a few words of advice, then turned and walked inward. I watched his back, shoulders fairly broad, steps not slow. As the train pulled away that back stayed in place, growing blurred. At the time I did not understand, taking parting as ordinary. Only after years away did I realise many backs are like this: the one looking on from behind goes farther, while the one left behind still stands there.",
+    "notes": [
+      "「安顿好」settle",
+      "「嘱咐」advice",
+      "「原处」place"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

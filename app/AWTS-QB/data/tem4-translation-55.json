@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-55.json",
+    "title": "专四翻译 · 母亲的手艺",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "母亲手巧，饭菜、针线都拿得出手。家里来客，她一桌菜很快做出来，味道家常却下饭。衣服破了，她补得看不出痕迹。我在外吃饭，总想起家里的味道。母亲做的事都不张扬，可一日三餐、缝补浆洗，把家撑了起来。如今我也学着做饭，手艺还差得远。可拿起锅铲、捏起针线，就像接过她从前做过的事。一份家常的手艺，就这样从母亲手里传到我手上。",
+    "requirements": [
+      "人物性格贴合",
+      "手艺细节",
+      "传承收束"
+    ]
+  },
+  "reference": {
+    "model": "Mother was deft-handed, good at cooking and needlework. When guests came she quickly set a table of home-style dishes, tasty with rice. When clothes tore she mended them without a trace. Eating out, I always recall the taste of home. What she did was never showy, yet three meals a day and mending and washing held the home together. Now I too am learning to cook, my craft still far behind. Yet taking up the spatula or the needle is like taking over what she did before. A homely craft passes from Mother's hands to mine in this way.",
+    "notes": [
+      "「手巧」deft-handed",
+      "「浆洗」washing",
+      "「锅铲」spatula"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

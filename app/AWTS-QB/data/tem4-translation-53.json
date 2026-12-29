@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-53.json",
+    "title": "专四翻译 · 街角裁缝",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "街角有一家裁缝铺，师傅戴顶布帽，坐在缝纫机后。顾客拿来布料，量好尺寸，他比划着记下。缝纫机嗒嗒响，布料送进针下，一件衣服慢慢成形。缝好的衣裳挂在架上，试了不合身再改。如今成衣店遍地，裁缝铺少见了。可他量体裁剪、反复修改的耐心，是流水线上比不了的。路过那一带，我还想起那间小铺子和嗒嗒的机声。慢下来的手艺，总有人记得它的好。",
+    "requirements": [
+      "手艺细节译出",
+      "今今对比",
+      "术语搭配自然"
+    ]
+  },
+  "reference": {
+    "model": "At the street corner stood a tailor's shop, the master in a cloth cap behind the sewing machine. Customers brought cloth; measurements were taken and he noted them with gestures. The machine clattered, cloth fed under the needle, and a garment slowly took shape. Finished clothes hung on the rack, altered if the fit was wrong. Ready-to-wear shops are everywhere now and tailors are rare. Yet his patience in measuring and repeated alteration cannot be matched by a production line. Passing that area, I still recall the small shop and the clatter of the machine. Slower crafts, their good points are remembered by those who know.",
+    "notes": [
+      "「缝纫机」sewing machine",
+      "「量体裁剪」measure and cut",
+      "「流水线」production line"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

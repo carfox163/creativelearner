@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-51.json",
+    "title": "专四翻译 · 冬日围炉",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "乡下的冬天冷，夜里一家人围着火炉。炉上烧着水，壶嘴冒着白汽。大家剥花生、说闲话，孩子凑在火边烤手。火光一跳一跳，屋里暖而安静。外面风大，屋里却不急不慢。那样的冬天没有暖气，可一家人挨在一起，就不觉得冷。如今取暖方便，屋子干爽暖和，可少了围炉时那种挨近的热乎气。炉火烧过的冬夜，成了后来想起来就暖的记忆。",
+    "requirements": [
+      "围炉氛围译出",
+      "今昔对照",
+      "避免中式英语"
+    ]
+  },
+  "reference": {
+    "model": "Winter in the countryside was cold, and at night the family gathered around the stove. Water was heated on it, white steam from the kettle spout. We shelled peanuts and chatted, the children holding their hands near the fire. The flame flickered, the room warm and quiet. Outside the wind blew hard, yet indoors there was no hurry. That winter had no heating, but huddled together, the family did not feel cold. Warming is convenient now, rooms dry and warm, yet it lacks the closeness of gathering around a fire. Those stove-lit winter nights became memories that warm one recalling them.",
+    "notes": [
+      "「围炉」gather around the stove",
+      "「白汽」white steam",
+      "「挨近」huddle close"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

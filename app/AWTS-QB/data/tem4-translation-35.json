@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-35.json",
+    "title": "专四翻译 · 夏夜",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "小时候的夏夜是在院子里度过的。天热得睡不着，大人搬出门板当床，铺上凉席。我躺在上面看星星，听邻人摇蒲扇说话。萤火虫在墙角一明一灭，蚊子在耳边嗡嗡地转。奶奶坐在旁边赶蚊子，讲些讲过许多遍的旧事。后来住进楼房，空调一吹，夏夜安静又凉快，可我总觉得少了点什么。少的大概就是那晚的风、虫鸣，和身边人低声说话的声音。",
+    "requirements": [
+      "感官细节译出",
+      "回忆与今昔对比",
+      "避免逐句直译"
+    ]
+  },
+  "reference": {
+    "model": "Summer nights in childhood were spent in the courtyard. The heat kept us awake, so the adults carried out a door plank as a bed and spread a cool mat. I lay there watching the stars and listening to neighbours talk while waving their fans. Fireflies glowed on and off by the wall, mosquitoes droning around my ears. Grandma sat beside me swatting them, telling old tales she had told many times. Later, living in a block, the air conditioner made summer nights quiet and cool, yet I always felt something was missing. What was missing was probably that night's breeze, the insects' hum, and the low voices of those beside me.",
+    "notes": [
+      "「凉席」cool mat",
+      "「一明一灭」glowed on and off",
+      "「虫鸣」insects' hum"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

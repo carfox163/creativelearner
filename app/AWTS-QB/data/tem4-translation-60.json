@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-60.json",
+    "title": "专四翻译 · 回程火车",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "探亲结束，坐火车往回走。窗外的风景一路换，熟悉的地方渐渐远了。车厢里有人打瞌睡，有人看手机，孩子在过道里跑。我靠在窗边，回想这几天在家的日子。相聚时不觉得，真上了回程，才想起没说够的话。火车一站一站往前，离家越来越远，离工作的城越来越近。每次回程都这样：一边舍不得，一边把新攒的念想带回去，等下一次再回来。",
+    "requirements": [
+      "归途叙事",
+      "惜别情绪",
+      "流水句拆分"
+    ]
+  },
+  "reference": {
+    "model": "After visiting relatives, I took the train back. The scenery changed along the way, familiar places drawing farther. In the carriage some napped, some watched phones, children ran in the aisle. Leaning by the window, I thought over these days at home. One does not feel it while together, yet on the return trip the words left unsaid come to mind. The train moved station by station, farther from home and nearer the working city. Each return trip is like this: half reluctant, carrying back newly gathered memories, waiting to come again.",
+    "notes": [
+      "「探亲」visit relatives",
+      "「过道」aisle",
+      "「念想」memory"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

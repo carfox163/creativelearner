@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-33.json",
+    "title": "专四翻译 · 故乡的河",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "故乡有一条小河，水不深，清得能看见底下的卵石。夏天午后，我们结伴到河边玩水，踩着凉水捡石头。河边长着芦苇，风一吹就轻轻摇晃。傍晚炊烟从村子升起，水面映着晚霞。后来我在外读书工作，很少回去。有一年回乡，河还在，只是岸边的老屋拆了几间。我站在桥上看了很久，河水慢慢流，和记忆里一样。许多东西变了，可这条河把我的童年留在了原处。",
+    "requirements": [
+      "景物描写层次清晰",
+      "时态区分回忆与现状",
+      "避免逐字硬译"
+    ]
+  },
+  "reference": {
+    "model": "A small river ran through my hometown, not deep, clear enough to show the pebbles below. On summer afternoons we went together to play in the water, picking stones with our feet in the cool flow. Reeds grew along the bank, swaying gently when the wind rose. In the evening kitchen smoke rose from the village and the sunset glowed on the water. Later I studied and worked away and rarely returned. One year going back, the river was still there, though a few old houses on the bank had been pulled down. I stood on the bridge watching a long while; the water flowed slowly, just as in memory. Many things have changed, yet this river keeps my childhood in its place.",
+    "notes": [
+      "「卵石」pebbles",
+      "「芦苇」reeds",
+      "「留在原处」keeps childhood in its place"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

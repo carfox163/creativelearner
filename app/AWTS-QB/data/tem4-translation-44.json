@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-44.json",
+    "title": "专四翻译 · 图书馆角落",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "读书时常去图书馆，总坐在靠窗的一个角落。那里光线好，旁边是一排旧杂志。早到的人占了座位，翻开书各自安静。翻累了就望一眼窗外，看树影在墙上移动。考试那阵，角落坐满了人，只有笔尖的沙沙声。毕业后再没这样成块读过书。偶尔想起那个角落，想起一盏灯、一排书和一段不被打扰的时间。安静的地方不多，能让人沉下心来的，更值得记住。",
+    "requirements": [
+      "场景细节译出",
+      "今昔对照",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "In my student years I often went to the library, always sitting in a corner by the window. The light was good there, beside a row of old magazines. Those arriving early took their seats and opened their books in silence. When tired of reading, I glanced out the window at the tree shadow moving on the wall. In exam season the corner was full, only the scratch of pens heard. After graduation I never read in such long blocks again. Sometimes recalling that corner, I remember a lamp, a row of books and an undistracted stretch of time. Quiet places are few, and those that let one settle are worth remembering.",
+    "notes": [
+      "「角落」corner",
+      "「沙沙声」scratch of pens",
+      "「成块时间」long blocks"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-49.json",
+    "title": "专四翻译 · 一碗热汤",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "念书那年冬天，我感冒发烧，躺在宿舍起不来。同学帮我打了饭，又在食堂端回一碗热汤。汤端到手里还冒着气，喝下一口，身上暖了些。生病时人最脆弱，一点照顾就记很久。后来我也遇过别人难处，递过水、陪过话，才知道帮忙不必多大，一碗热汤也能让人撑过难受的一阵。那碗汤的味道早记不清了，可捧着碗的那份暖和，一直留到现在。",
+    "requirements": [
+      "身体感受译出",
+      "情感递进自然",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "In winter during my student years I caught a cold with fever and lay in the dorm unable to get up. A classmate brought me a meal and carried back a bowl of hot soup from the canteen. The bowl still steamed in hand; one sip warmed the body a little. When ill one is most vulnerable, and a little care is remembered long. Later, seeing others in trouble, I have handed water and kept someone company, and learned help need not be grand; a bowl of hot soup can carry a person through an uncomfortable spell. The soup's taste has long faded, yet the warmth of holding the bowl has stayed until now.",
+    "notes": [
+      "「发烧」fever",
+      "「脆弱」vulnerable",
+      "「撑过一阵」carry through a spell"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

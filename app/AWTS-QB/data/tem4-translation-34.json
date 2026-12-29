@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-34.json",
+    "title": "专四翻译 · 恩师留言",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "毕业时，班主任在我本子上写了一句话：「做事先做人。」字不多，我当时不太懂，只当是寻常叮嘱。工作几年后遇上难事，心里发慌，翻开旧本子看见那行字，才慢慢咂摸出意思。做人稳了，事才立得住；急着求成，反而容易出错。那位老师平日话不多，可一句叮嘱，搁在多年以后还能帮上忙。我后来也把这句话写给身边的年轻人，算是把一份好意接着传下去。",
+    "requirements": [
+      "格言语体转换自然",
+      "时间顺序清楚",
+      "保留转折与递进"
+    ]
+  },
+  "reference": {
+    "model": "At graduation, my class adviser wrote one sentence in my notebook: 'Be a person first, then do things.' The words were few, and at the time I hardly understood, taking it for an ordinary reminder. Years into work, facing a hard problem and anxious, I opened the old notebook and saw that line, and only then began to grasp its meaning. Once one's character is steady, work can stand; rushing for success only invites mistakes. The teacher seldom spoke much, yet a single reminder still helped years later. Later I wrote the same sentence for young people around me, passing on a kindness.",
+    "notes": [
+      "「咂摸出意思」grasp its meaning",
+      "「立得住」stand",
+      "「传下去」pass on"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

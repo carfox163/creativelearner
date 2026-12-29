@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-38.json",
+    "title": "专四翻译 · 校园银杏",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "教学楼前有两株老银杏，秋天一到叶子黄得透亮。风过时，叶子打着旋落下来，铺了一地金黄。课间同学在树下捡叶子，夹进书里当书签。冬天银杏落尽，光秃秃的枝桠伸向天空，等来年再绿。四年过去，我离开学校时又赶上秋天。回头看那两株树，才明白青春也像这叶子：绿过、黄过，落下时留一片在书页里。树每年都再发芽，人却走过了那个秋天。",
+    "requirements": [
+      "景物与抒情结合",
+      "比喻自然译出",
+      "时态清楚"
+    ]
+  },
+  "reference": {
+    "model": "In front of the teaching building stood two old ginkgo trees; once autumn came their leaves turned a clear yellow. When the wind rose, the leaves spun down and carpeted the ground in gold. Between classes classmates picked leaves under the tree and tucked them into books as bookmarks. In winter the ginkgo shed all leaves, bare branches reaching for the sky, waiting to turn green again next year. Four years later I left school as autumn came round again. Looking back at the two trees, I understood that youth too is like these leaves: green and yellowing, leaving one in a book as it falls. The trees sprout again each year, but one has walked past that autumn.",
+    "notes": [
+      "「打着旋」spinning",
+      "「金黄」gold",
+      "「枝桠」branch"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

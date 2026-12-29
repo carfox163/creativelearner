@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-56.json",
+    "title": "专四翻译 · 秋晚",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "秋天傍晚，天色暗得早。放学走在回家的路上，风从田野吹来，带一点凉。路边的稻子熟了，黄一片，远处山影发青。太阳落下去，天边剩一道红。我背着书包走得不快，看云一点点收尽。这样的傍晚没有什么事发生，可心里安静。多年后想起秋天，最先来的就是这种凉风、暖色的天和慢慢走回家的路。日子大多平常，能留下来的，往往就是这样的傍晚。",
+    "requirements": [
+      "傍晚景物层次",
+      "情绪自然",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "On autumn evenings the sky darkens early. Walking home from school, the wind blew from the field with a touch of cool. The roadside rice was ripe, a stretch of gold, distant hills turning blue-green. The sun went down, leaving a red band on the horizon. I walked slowly with my schoolbag, watching the clouds thin out. Nothing happened that evening, yet the heart was quiet. Years later recalling autumn, the first thing that comes is this cool wind, the warm-coloured sky and the slow walk home. Most days are ordinary, and what stays behind is often just such an evening.",
+    "notes": [
+      "「稻子」rice",
+      "「山影」hill shadow",
+      "「收尽」thin out"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

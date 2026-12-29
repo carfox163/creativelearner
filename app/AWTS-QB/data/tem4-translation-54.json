@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-54.json",
+    "title": "专四翻译 · 读书习惯",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我读书不快，习惯一边看一边画线、写批注。遇到喜欢的段落，反复读两遍，再合上想一会儿。一本好书不在读得多少，而在有没有读进去。从前条件有限，能借到的书不多；如今书单随手可得，可静下心读完一本却不容易。习惯慢慢养成：睡前翻几页，通勤路上听一段。读书不图快，图的是文字留在心里的那点东西。一本本读下来，看事情的眼光也跟着宽了。",
+    "requirements": [
+      "习惯描写有条理",
+      "说理与抒情结合",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "I read slowly, in the habit of underlining and annotating as I go. On a passage I like I read it twice, then close the book and think a while. A good book matters not in how many are read but in whether one has entered it. In the past opportunities were limited and few books could be borrowed; now reading lists are at hand, yet settling through one whole book is not easy. The habit forms gradually: a few pages before sleep, an audio stretch on the commute. Reading does not aim at speed but at what words leave in the heart. Book by book, one's way of seeing things broadens.",
+    "notes": [
+      "「批注」annotation",
+      "「读进去」enter it",
+      "「眼光」way of seeing"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

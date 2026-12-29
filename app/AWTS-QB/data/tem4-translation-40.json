@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-40.json",
+    "title": "专四翻译 · 老照片",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "抽屉里压着一本老相册，照片已经泛黄，边角卷起。照片里是年轻时的父母、过世的长辈和老屋的院子。我一张一张翻看，认出不少叫得出名字的人，也有几位已经记不清模样。黑白照片没有声音，可看着他们站在那里笑，像还能听见当年的说话声。照片留住了过去，却留不住时间。合上相册，我想趁家里老人还在，多问一些旧事，免得以后只剩照片可看。",
+    "requirements": [
+      "照片描写层次",
+      "今昔与感慨",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "An old album lies at the back of a drawer, the photos yellowed with curled corners. They show my parents when young, elders who have passed away, and the old house courtyard. Turning page by page, I recognised many whose names I know, though a few whose faces I can no longer recall. Black-and-white photos carry no sound, yet seeing them stand there smiling, one can almost hear voices from that year. Photos keep the past but cannot keep time. Closing the album, I thought to ask the old people at home about old stories while they are still here, lest later there be only photos left to look at.",
+    "notes": [
+      "「泛黄」yellowed",
+      "「边角卷起」curled corners",
+      "「过世」passed away"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

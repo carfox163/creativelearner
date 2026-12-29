@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-50.json",
+    "title": "专四翻译 · 童年院子",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "老家院子不大，墙角种着一棵枣树，旁边是花池。夏天枣花开，落了一地小黄花。我在院里跳皮筋、拍纸片，追着鸡跑。傍晚乘凉，竹椅摆在树下，奶奶摇扇说话。院子不大，装下了整个童年。后来翻修，院子收窄，枣树也砍了。可闭上眼，那个有枣树、有鸡声、有蒲扇的院子还在。人长大离开，心里总会留一小块地方，给小时候的院子。",
+    "requirements": [
+      "院落景物与活动",
+      "回忆收束",
+      "避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The old courtyard was small: a date tree in the corner, a flower bed beside it. In summer the date blossoms fell, small yellow flowers covering the ground. In the yard I skipped rubber bands, slapped cards and chased the chickens. At dusk we cooled off, bamboo chairs under the tree, Grandma waving her fan and talking. The courtyard was small, yet it held my whole childhood. Later, in renovation, the yard narrowed and the date tree was cut down. Yet with eyes closed, that courtyard with the date tree, chickens and fan is still there. When one grows up and leaves, a small place is always kept in the heart for the childhood courtyard.",
+    "notes": [
+      "「枣树」date tree",
+      "「跳皮筋」skip rubber bands",
+      "「竹椅」bamboo chair"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-39.json",
+    "title": "专四翻译 · 一次迷路",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "年轻时独自去一座陌生城市，我在老巷里迷了路。手机信号不好，地图也对不上。巷子里房子排得密，门牌看不清楚。我心里发急，越走越乱。后来一位买菜回来的阿姨见我站着张望，问明去处，干脆领我绕出巷子。一路上她指给我哪条是主街，哪条能走到车站。到了路口我连声道谢，她摆摆手走开了。在外头迷路，让人慌张；可陌生人领的这一段路，也让我记住了一座城市的好意。",
+    "requirements": [
+      "叙事顺序清楚",
+      "情绪变化译出",
+      "避免中式英语"
+    ]
+  },
+  "reference": {
+    "model": "When young and alone in an unfamiliar city, I lost my way in the old lanes. The phone signal was poor and the map did not match. Houses stood densely in the lane, and the house numbers were hard to read. My heart raced and the more I walked, the more confused I became. Later an aunt returning with groceries saw me standing and looking around; hearing where I was bound, she simply led me out of the lane. On the way she pointed out the main street and the route to the station. At the crossing I thanked her again and again, and she waved and walked off. Getting lost abroad is alarming, yet this stretch guided by a stranger also made me remember a city's kindness.",
+    "notes": [
+      "「迷路」lose one's way",
+      "「发急」heart raced",
+      "「连声道谢」thanked again and again"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

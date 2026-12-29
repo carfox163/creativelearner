@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-57.json",
+    "title": "专四翻译 · 初次登台",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "第一次上台朗诵，我在后台攥紧了稿子，心怦怦跳。幕一拉开，台下黑压压坐满了人，灯光晃得人眼花。我站定，开口念第一句，声音有点发紧。念到中段，慢慢不那么慌了，眼睛敢抬起来看台下。下台时腿还有点软，可手心出了汗，心里却痛快。许多事都是这样，开头最怕，真上去了，也就撑下来了。那一次紧张现在还记得，可它也教会我：怕的时候，先站上去再说。",
+    "requirements": [
+      "登台过程与情绪",
+      "动作细节",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "Reciting on stage for the first time, I gripped the script backstage, heart thumping. Once the curtain opened the audience filled the dark room, lights dazzling. I stood still and spoke the first line, my voice a little tight. Midway, I grew less anxious and dared lift my eyes to the audience. Coming offstage my legs were still weak, yet my hands had sweated and the heart felt relieved. Many things are like this: the opening is the worst, yet once on stage one gets through it. That nervousness I still remember, but it taught me: when afraid, step up first and speak later.",
+    "notes": [
+      "「朗诵」recite",
+      "「怦怦跳」thumping",
+      "「痛快」relieved"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

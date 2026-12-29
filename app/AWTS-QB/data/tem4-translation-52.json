@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-52.json",
+    "title": "专四翻译 · 毕业前的教室",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "毕业前那段日子，教室里不像从前闹。课桌上堆着复习资料，同学埋头看书，偶尔商量题目。黑板上还留着上节课的板书。放学不走，几个人留在教室聊天，说起以后要去哪里、做什么。谁也没把分别说出口，可心里都清楚这是最后一段。如今再路过学校，教室换了新的学生。可那间临毕业的教室，安静里带着舍不得，一直留在我念书的记忆里。",
+    "requirements": [
+      "离别氛围译出",
+      "时间线索",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "The days before graduation were not as noisy as before. Review materials piled on the desks, classmates buried in reading, occasionally discussing problems. The board still held the previous lesson's writing. After school a few stayed behind in the classroom, talking about where to go and what to do afterward. No one said the parting aloud, yet all knew it was the last stretch. Passing the school now, the classrooms hold new students. That classroom before graduation, quiet and reluctant to let go, has stayed in my memory of school.",
+    "notes": [
+      "「板书」board writing",
+      "「舍不得」reluctant to let go",
+      "「最后一段」last stretch"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

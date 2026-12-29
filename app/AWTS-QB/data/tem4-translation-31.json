@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-31.json",
+    "title": "专四翻译 · 第一次离家",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "十八岁那年我第一次离家去外地读书。母亲替我收拾箱子，把衣服叠了又叠，塞进一包家里做的干货。火车开动时，她站在月台上挥手，身影越来越小。车厢里人来人往，我靠窗坐着，忽然觉得心里空了一块。从前总盼着离开家，真走了，才发现牵挂是什么滋味。那一路窗外的田地和房屋往后退，我却一直回头看。长大大概就是这样：离开熟悉的地方，一边舍不得，一边往前走。",
+    "requirements": [
+      "第一人称回忆视角",
+      "流水句适当拆分",
+      "避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "At eighteen I left home for the first time to study in another city. Mother packed my suitcase, folding the clothes again and again, and tucked in a bag of dried food made at home. When the train pulled away she stood on the platform waving, her figure growing smaller. The carriage was full of people coming and going; I sat by the window and suddenly felt a hollow space in my heart. I had always longed to leave home, yet once gone I understood what it was to miss someone. Along the way the fields and houses outside the window drifted backward, but I kept looking back. Growing up is perhaps like this: leaving a familiar place, half reluctant and half walking on.",
+    "notes": [
+      "「心里空了一块」a hollow space in my heart",
+      "「牵挂」miss someone",
+      "「一边舍不得，一边往前走」half reluctant and half walking on"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

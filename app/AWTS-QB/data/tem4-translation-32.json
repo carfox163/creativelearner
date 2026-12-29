@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-32.json",
+    "title": "专四翻译 · 旧书店",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "学校旁边有一家旧书店，门面不大，推门进去却很宽敞。书架从地面顶到天花板，过道窄得只能侧身过。老板坐在角落里翻书，客人来了也不招呼。我常在午后钻进去，在架上翻找便宜的旧版书。书页发黄，夹着前人留下的纸条和书签。买下一本书，等于接过别人读过的一段时光。如今那条街翻新，书店早不在了，可我还记得灰尘在斜阳里浮动、纸张微微发潮的气味。",
+    "requirements": [
+      "散文细节保留",
+      "地点与动作衔接自然",
+      "避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Beside the school stood a secondhand bookshop, small in front yet spacious once pushed open. Shelves rose from floor to ceiling, the aisles so narrow one could only pass sideways. The owner sat in a corner reading, not greeting customers when they arrived. In the afternoons I often ducked in, hunting the shelves for cheap old editions. The pages were yellowed, holding slips and bookmarks left by earlier readers. Buying a book was taking over a stretch of time someone else had spent reading. The street has been renovated now and the shop long gone, yet I still remember dust drifting in the slanting sun and the faintly damp smell of paper.",
+    "notes": [
+      "「侧身过」pass sideways",
+      "「前人留下的」left by earlier readers",
+      "「灰尘在斜阳里浮动」dust drifting in the slanting sun"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

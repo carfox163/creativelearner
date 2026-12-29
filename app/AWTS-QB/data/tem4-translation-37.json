@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-37.json",
+    "title": "专四翻译 · 外婆的针线",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "外婆眼睛花了，还常在灯下做针线。针线笸箩里放着顶针、线头和剪子，她戴上老花镜，一针一针缝补旧衣。手有点抖，可针脚仍整齐。我问她为什么不买新的，她说东西坏了先补，补一补还能用。她缝的不只是衣服，也是过日子的心思。如今笸箩收在柜子里，针线活也没人做了。可想起那件补过的衣裳，我仍记得灯下她低头引线的样子。",
+    "requirements": [
+      "动作细节保留",
+      "人物语气贴合",
+      "流水句拆分"
+    ]
+  },
+  "reference": {
+    "model": "Grandma's eyes were failing, yet she still did needlework by the lamp. Her sewing basket held a thimble, threads and scissors; with reading glasses on she mended old clothes stitch by stitch. Her hands trembled a little, but the stitches stayed neat. When I asked why she did not buy new ones, she said things should be mended first, and last a while longer. What she sewed was not only clothing but a way of living thoughtfully. The basket is now put away in the cabinet, and the needlework is no longer done. Yet remembering that mended garment, I still see her head bent over the thread by the lamp.",
+    "notes": [
+      "「针线笸箩」sewing basket",
+      "「顶针」thimble",
+      "「针脚」stitch"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

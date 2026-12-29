@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem4",
+    "type": "translation",
+    "file": "tem4-translation-58.json",
+    "title": "专四翻译 · 老街铁匠",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专四",
+      "翻译",
+      "中译英",
+      "150-190字",
+      "TEM-4 真题风格"
+    ],
+    "words_min": 100,
+    "words_max": 170,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "老街尽头有家铁匠铺，炉火常年不熄。师傅光着胳膊，抡起锤子打在烧红的铁上，火星四溅。叮叮当当地敲打，铁片一点点成型。打好的锄头、菜刀挂在墙边，黑沉沉的。他话不多，只顾手里的活。如今农具多是机器做的，铁匠铺一家家关了。可那种一锤一锤敲出来的铁活，带着手劲和火候。路过旧铺，我还想起炉火映红的脸和满铺子的叮叮声。",
+    "requirements": [
+      "打铁细节译出",
+      "今昔对照",
+      "动作词搭配"
+    ]
+  },
+  "reference": {
+    "model": "At the far end of the old street was a blacksmith's forge, the fire never out. The master, bare-armed, swung his hammer on the red-hot iron, sparks flying in all directions. Ring after ring of blows, the iron slowly took shape. The finished hoes and knives hung along the wall, dark and solid. He spoke little, intent on the work. Farm tools today are mostly machine-made, and blacksmith shops have closed one by one. Yet ironwork hammered out stroke by stroke carries hand effort and heat. Passing an old forge, I still recall the fire-lit face and the clatter filling the shop.",
+    "notes": [
+      "「铁匠铺」blacksmith's forge",
+      "「火星四溅」sparks flying",
+      "「火候」heat"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
