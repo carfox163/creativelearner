@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-36.json",
+    "title": "专八翻译 · 方言",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "方言是一地人说话的腔调，连着当地的吃食、气候和脾气。在外乡听见乡音，陌生人一下子就近了。方言里藏着旧词、旧俗和笑话，译成普通话，味道总要折损几分。如今到处通行普通话，孩子在家也说标准话，方言说得少了。可一方水土的腔调，是地方记忆的一部分。老人还在说，方言就断不了；等下一代接不住，许多词和说法也就带进了土里。留住一种方言，多少是留住一块地方的声音。",
+    "requirements": [
+      "方言概念阐释",
+      "今昔对照",
+      "说理自然"
+    ]
+  },
+  "reference": {
+    "model": "A dialect is the tone in which a locality speaks, tied to its food, climate and temper. Hearing one's native tongue in a foreign place, strangers draw close at once. The dialect holds old words, customs and jokes; translated into standard speech, their flavour loses something. Standard Mandarin is common everywhere now, and children speak it even at home, so the dialect is spoken less. Yet a locality's accent is part of its memory. As long as elders still speak it, the dialect cannot break; when the next generation cannot carry it, many words and sayings are carried into the earth. Keeping a dialect is, to some extent, keeping the sound of a place.",
+    "notes": [
+      "「腔调」tone",
+      "「折损」lose",
+      "「接不住」cannot carry"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

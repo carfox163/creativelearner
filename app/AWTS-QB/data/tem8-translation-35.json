@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-35.json",
+    "title": "专八翻译 · 读书与行路",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "读书和行路，向来被并提。书上得来的是他人的经验，行路见到的是眼前的实在。只读不走，知识容易悬空；只走不读，见闻又散得拢不起来。两者相济，眼界才宽。年轻时多出外走，山水、街巷和陌生人，都能教人些书本上没有的东西。走得远了，回头再读旧书，理解又深一层。行路不是为了攒一张里程，读书也不是为了记几条结论。把所见所读在心里化一化，才算真正长成自己的见识。",
+    "requirements": [
+      "说理层次",
+      "对仗与递进",
+      "避免中式英语"
+    ]
+  },
+  "reference": {
+    "model": "Reading and travel have long been spoken of together. What books give is another person's experience; what travel shows is the reality before the eyes. Reading only without walking leaves knowledge suspended; walking only without reading scatters what one sees beyond gathering. The two support each other before the view broadens. Going out more in youth, landscapes, streets and strangers all teach things no book carries. Having travelled far, returning to old books, one's understanding deepens a layer. Travel is not to accumulate mileage, nor reading to memorise a few conclusions. Only when the seen and read are digested in the heart do they become one's own insight.",
+    "notes": [
+      "「相济」support each other",
+      "「悬空」suspended",
+      "「化一化」digest"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

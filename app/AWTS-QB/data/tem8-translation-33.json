@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-33.json",
+    "title": "专八翻译 · 茶馆说书",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "老茶馆里常有说书人。醒木一拍，场子静下来，他一把折扇，讲古论今。说的是三国水浒，英雄得失，一段接一段。茶客端着盖碗，边喝边听，听到精彩处叫一声好。评书不靠布景，全凭一张嘴把人物和场面立起来。如今茶馆说书少见，录音影像倒随时能听。可围坐一处、同喜同叹的热闹，是一个人对着屏幕替代不了的。一门口头艺术，活着的不只是故事，还有听故事的那份气氛。",
+    "requirements": [
+      "说书场景译出",
+      "口头艺术概念",
+      "节奏自然"
+    ]
+  },
+  "reference": {
+    "model": "Old teahouses often had a storyteller. A rap of the wooden block silenced the room; with a folding fan he spoke of past and present. His tales drew on the Three Kingdoms and Water Margin, heroes' gains and losses, episode after episode. Tea drinkers held lidded bowls, listening and sipping, and called out approval at the highlights. The spoken tale relies on no scenery, only one voice to bring characters and scenes to life. Teahouse storytelling is rare today, yet recordings and images are available anytime. Yet the bustle of sitting together, sharing joy and sighs, cannot be replaced by a person facing a screen. In an oral art, what lives on is not only the story but the atmosphere of hearing it.",
+    "notes": [
+      "「醒木」wooden block",
+      "「评书」spoken tale",
+      "「场子」room"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

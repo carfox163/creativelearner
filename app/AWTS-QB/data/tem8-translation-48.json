@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-48.json",
+    "title": "专八翻译 · 邻里乡情",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "乡里邻里，住得近，来往也密。谁家做了好菜，端一碗给隔壁；老人拎不动，年轻人搭把手。农忙时互相帮工，平日聚在一处说闲话。抬头不见低头见，情分是一点点攒下的。如今住进楼房，对门姓什么都未必清楚。可乡情不只是客气，是有事真照应。旧邻居那种知根知底的热络，搬进小区后淡了不少。人走远了，才念起从前邻里之间那份不靠客套的亲近。",
+    "requirements": [
+      "邻里关系",
+      "今今对照",
+      "情感自然"
+    ]
+  },
+  "reference": {
+    "model": "In the countryside neighbours live close and keep close contact. When one household cooks well, a bowl goes next door; when an elder cannot carry, the young lend a hand. In busy farm work they help one another; on ordinary days they gather to chat. Heads meet and neighbours are seen often, the bond accumulated little by little. Now in blocks, one may not even know the surname opposite. Yet rural neighbourliness is not mere politeness but real care when trouble comes. The old neighbours' plain warmth, knowing each other through and through, has thinned since moving into the community. Only after people drift away do they recall the closeness that needed no formal words.",
+    "notes": [
+      "「乡情」neighbourliness",
+      "「帮工」help in work",
+      "「知根知底」know through and through"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

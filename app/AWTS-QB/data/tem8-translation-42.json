@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-42.json",
+    "title": "专八翻译 · 乡宴",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "村里办喜事，要摆乡宴。院中支起灶台，大锅烧菜，帮厨的婶娘忙前忙后。肉、鱼、豆腐、时蔬一盘盘端上圆桌。亲戚邻居围坐，喝酒说笑，孩子在桌间钻。菜是家常味，分量却足。一席宴吃下来，人情也热络了。如今谁家办事也可上馆子，可院里大灶、熟人帮衬的热闹，馆子里头摆不出。乡宴吃的不只是菜，是一村人凑在一处的亲近。这样的宴散了，那股热闹仍在记忆里留一阵。",
+    "requirements": [
+      "宴席场景",
+      "人情描写",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "When a village holds a wedding, a country banquet is set up. Stoves are erected in the yard, large pots cook, and the helping aunts bustle about. Meat, fish, tofu and seasonal vegetables are carried to round tables dish by dish. Relatives and neighbours sit together, drinking and chatting, children threading between tables. The food is home-style, yet generous in portion. Through a banquet, human warmth grows closer. One can hold an event at a restaurant now, yet the bustle of the yard stove and familiar help cannot be laid out there. The country banquet eats not only food but the closeness of a village gathered together. Once such a banquet ends, its bustle remains in memory a while.",
+    "notes": [
+      "「乡宴」country banquet",
+      "「帮厨」help in kitchen",
+      "「热络」warmth"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

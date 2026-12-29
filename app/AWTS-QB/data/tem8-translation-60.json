@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-60.json",
+    "title": "专八翻译 · 旧时光",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "旧时光总被想起，哪怕当时平常。老巷、旧物、从前的人，搁进回忆里就泛了暖。那时日子慢，一件东西用许多年，邻里来往也密。没有如今的方便，可人之间离得近。走过一些路才懂，怀念的不是旧事本身，而是那段从容和亲近。旧时光留不住，只能在偶尔想起时回看一眼。珍惜当下的日子，也是为了多年以后，有一段值得回望的旧时光。",
+    "requirements": [
+      "时光抒情",
+      "今昔感悟",
+      "收束自然"
+    ]
+  },
+  "reference": {
+    "model": "Old times are always recalled, however ordinary they were then. Old lanes, worn things, people of the past, warmed once placed in memory. Days were slow then, a thing used for many years, neighbours in close contact. Without today's convenience, yet people were closer to one another. Having walked some roads, one understands what is missed is not the old affairs themselves but that composure and closeness. Old times cannot be kept, only glanced back at when they occasionally come to mind. Valuing the present days is also so that, years hence, there is an old stretch worth looking back on.",
+    "notes": [
+      "「旧时光」old times",
+      "「泛暖」warm",
+      "「从容」composure"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

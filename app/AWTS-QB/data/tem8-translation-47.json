@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-47.json",
+    "title": "专八翻译 · 山水游记",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "出游不必去名山大川，寻常山水自有可观。沿一条溪走，看石头错落，听水声忽急忽缓。转过山弯，一片稻田铺开，远处有村。行旅之乐，不在赶景点，而在随走随看。走到哪算哪，遇见什么看什么。山水安静地在那里，等人走近。游记写的是景，也是看景时的心境。人从日常里抽身出来，松一口气，再回去，便多了些从容。一趟好的出行，回来时心里是轻的。",
+    "requirements": [
+      "游记笔法",
+      "心境与景结合",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "One need not travel to famous peaks and rivers; ordinary landscapes are worth viewing. Along a stream, watching scattered stones and hearing the water now quick, now slow. Turning a mountain bend, a stretch of rice field opens, a village in the distance. The pleasure of travel lies not in racing sights but in looking as one goes. Where one stops, one stops; whatever meets the eye, one watches. The mountains and waters stay quietly there, waiting to be approached. A travel note writes scenery and the mood of watching it. Drawing out of routine, one breathes, and returns with some composure. A good trip leaves the heart light on return.",
+    "notes": [
+      "「景点」sight",
+      "「抽身」draw out",
+      "「从容」composure"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

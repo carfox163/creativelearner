@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-44.json",
+    "title": "专八翻译 · 四季农事",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "农人跟着四季下地：春耕、夏耘、秋收、冬藏。春天下种，盼一场及时雨；夏天除草，日头最毒；秋天收粮，颗粒归仓；冬天地里闲，修农具、积肥，等来年。四季各有各的活，也各有各的盼头。收成好坏看天，也看人下了多少力。节气一代代传，田地里的节奏就没乱过。如今机器替了不少力气，可一年四季那套忙闲次序，还留在庄稼人的心里。顺着天时过日子，是乡土里长出来的智慧。",
+    "requirements": [
+      "四季结构",
+      "农事概括",
+      "节奏清楚"
+    ]
+  },
+  "reference": {
+    "model": "Farmers go to the plot through the four seasons: spring ploughing, summer weeding, autumn harvest, winter storage. Seed goes down in spring, hoping for a timely rain; weeds are pulled in summer under the harshest sun; grain is gathered in autumn, every seed returned to store; in winter the field rests, tools repaired and manure accumulated for the next year. Each season has its work and its hopes. The harvest depends on the sky as much as on the effort spent. The solar terms pass down generation to generation, and the rhythm of the fields has never broken. Machines now replace much of the strength, yet the order of busy and rest through the year stays in the farmers' hearts. Living by the seasons is wisdom grown from the soil.",
+    "notes": [
+      "「春耕」spring ploughing",
+      "「积肥」accumulate manure",
+      "「天时」seasons"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

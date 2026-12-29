@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-54.json",
+    "title": "专八翻译 · 年关",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "临近年关，乡里就忙起来。打扫屋子、备年货、杀年猪，一桩接一桩。在外的人陆续往回赶，村口多了熟面孔。腊月里天气冷，可家家厨房热气腾腾。算着日子等团圆，孩子盼新衣，老人盼子女回来。一年到头，辛苦都攒到这几天松口气。年关也是关口：旧的一年要收尾，新的一年要启程。忙归忙，一家人凑到一处，再累也觉得值。年一过完，又各自上路，带着新的盼头往外走。",
+    "requirements": [
+      "年关氛围",
+      "叙事层次",
+      "情绪自然"
+    ]
+  },
+  "reference": {
+    "model": "As the year-end nears, the countryside grows busy. Cleaning the house, preparing festival goods, slaughtering the New Year pig, one task after another. Those away head back one after another, familiar faces at the village mouth. The twelfth lunar month is cold, yet every kitchen steams. Counting the days to reunion, children look forward to new clothes, elders to their children's return. Through the year, the busyness is held in these few days of relief. The year-end is also a pass: the old year closes, the new year sets out. Busy as it is, once the family gathers, any fatigue feels worthwhile. After the festival everyone sets off again, carrying new hopes outward.",
+    "notes": [
+      "「年关」year-end",
+      "「备年货」prepare festival goods",
+      "「松口气」relief"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

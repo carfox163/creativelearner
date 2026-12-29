@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-51.json",
+    "title": "专八翻译 · 城市与乡土",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "人多往城里走，可心里总留着一块乡土。城市快、热闹、机会多，乡土慢、清静、熟人多。在城里久了，想念的是老家的饭、院里的树和认识半辈子的人。回去住几日，又惦念城里的方便。两头拉扯，是许多在外人的常态。城市给人谋生的地方，乡土给人回头的去处。所谓安顿，不是选定一头，而是走到哪里都带一份根在心里。城与乡，就这样轮流出现在一个人的回望里。",
+    "requirements": [
+      "城乡对比",
+      "常态概括",
+      "说理自然"
+    ]
+  },
+  "reference": {
+    "model": "People mostly move to the city, yet keep a piece of countryside in the heart. The city is fast, lively and full of opportunity; the countryside slow, quiet and full of acquaintances. Long in the city, what one misses is home cooking, the courtyard tree and those known for half a life. Staying home a few days, one then misses the city's convenience. Tugged between two ends is the common state of many outsiders. The city gives where one earns a living; the countryside gives where one returns. Settled means not choosing one end, but carrying a root in the heart wherever one goes. City and countryside thus appear in turn in a person's looking back.",
+    "notes": [
+      "「乡土」countryside",
+      "「拉扯」tug",
+      "「安顿」settled"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

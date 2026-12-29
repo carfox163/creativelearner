@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-55.json",
+    "title": "专八翻译 · 故园回望",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "离开故园多年，回望时看见的常是记忆里的样子。老屋、老树、田埂和巷子，都还在脑子里清清楚楚。现实里回去，房子旧了，人散了，可记忆不跟着老。人走远了，才越发念起从前：夏天的院子、冬夜的炉火、放学的路。故园不一定再住，却是每次累了想退回去的地方。回望不是不肯走，而是知道身后有个来处。一个人走得再远，心里那座旧院子，一直留着灯。",
+    "requirements": [
+      "回望意象",
+      "今昔对照",
+      "抒情收束"
+    ]
+  },
+  "reference": {
+    "model": "Years after leaving the old home, what one looks back at is often its remembered look. The old house, old tree, field ridge and lane all stay clear in the mind. Returning in reality, houses have aged and people dispersed, yet memory does not age. Only after drifting far does one more deeply recall the past: the summer courtyard, the winter-night fire, the road from school. The old home may no longer be lived in, yet it is the place one wants to retreat to when tired. Looking back is not refusing to leave, but knowing where one came from. However far one walks, an old courtyard keeps a lamp lit in the heart.",
+    "notes": [
+      "「故园」old home",
+      "「来处」origin",
+      "「留着灯」keep lamp lit"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

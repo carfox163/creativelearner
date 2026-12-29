@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-41.json",
+    "title": "专八翻译 · 梅雨",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "江南的梅雨一连下上半个月。天总阴着，雨不大，却不停。墙根发黑，衣裳晾不干，屋里有股返潮的味。出门得带伞，裤脚总沾着湿。梅子在这时黄，空气里都是润的。可雨停间隙，树叶绿得发亮，巷子洗得干净。梅雨季闷，却也是一年里水汽最足的时候。等出了梅，日头一烈，人才想起那段湿漉漉的日子。季节就这样，有它潮的时候，也有它晴开的时候。",
+    "requirements": [
+      "梅雨特征",
+      "环境细节",
+      "抒情收束"
+    ]
+  },
+  "reference": {
+    "model": "The plum rain in Jiangnan lasts a fortnight on end. The sky stays overcast, the rain light yet unceasing. The wall base darkens, clothes will not dry, and the room smells of damp. An umbrella goes out, trouser cuffs always wet. Plums ripen yellow in this season, the air thoroughly moist. Between showers the leaves shine green and the lane is washed clean. The plum season is close, yet it holds the richest moisture of the year. Once the rain breaks and the sun turns harsh, one recalls that wet stretch. So the seasons have their damp spells and their clearing ones.",
+    "notes": [
+      "「梅雨」plum rain",
+      "「返潮」damp",
+      "「出梅」rain breaks"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

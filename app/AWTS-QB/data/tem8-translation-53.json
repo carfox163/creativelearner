@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-53.json",
+    "title": "专八翻译 · 手作食物",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "自家做的吃食，总比外头多一分用心。磨豆浆、腌咸菜、蒸馒头，一道道费工夫。食材是寻常的，可手艺和耐心在里头。做一锅酱，要等它慢慢发酵；腌一坛菜，要算准日子。手作食物卖相不齐整，味道却扎实。如今流水线食品又快又多，可家里那口老味道，机器仿不来。亲手做的不光是吃的，也是一份记挂：把日子过得仔细。这份手上的做法，一代传一代，就是家里的味道。",
+    "requirements": [
+      "食物描写",
+      "手艺立意",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Food made at home always carries a measure of care beyond what outside shops give. Grinding soy milk, pickling vegetables, steaming buns, each dish takes time. The ingredients are ordinary, yet skill and patience lie within. A pot of sauce waits to ferment slowly; a jar of vegetables is cured with the right days counted. Handmade food is uneven in appearance, yet solid in taste. Production-line food today is fast and abundant, yet that old home flavour cannot be imitated by machine. What is made by hand is not only food but a care: living daily life with attention. This hand practice, passed generation to generation, is the taste of home.",
+    "notes": [
+      "「咸菜」pickled vegetables",
+      "「发酵」ferment",
+      "「卖相」appearance"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

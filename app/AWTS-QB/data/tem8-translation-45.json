@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-45.json",
+    "title": "专八翻译 · 书信",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "从前联络靠书信。写在纸上，贴上邮票，等几天才到。一封信要斟酌着写，说不完的话摊开在纸上。收到信拆开，纸角常磨毛了。等回信的日子长，可拆开那一刻，字里行间都是郑重。如今消息即时到，语音视频随手就来，写信的人少了。可纸笔往来的那份慢和重，屏幕上替代不了。信写的是近况，也是把心思安顿下来留给对方。纸笔退了，可那份认真记下的心意，仍是值得留住的东西。",
+    "requirements": [
+      "书信今昔",
+      "情绪描写",
+      "避免中式英语"
+    ]
+  },
+  "reference": {
+    "model": "Once communication rested on letters. Written on paper, stamped, days before arrival. A letter is weighed as written, words that cannot be said spread on the page. Opening a received letter, the paper corner is often worn. The wait for reply is long, yet at that opening the words carry solemnity. Messages arrive instantly now, voice and video at hand, and few write letters. Yet the slowness and weight of paper correspondence cannot be replaced on a screen. A letter writes recent news and settles one's thoughts for the other. As paper and pen retreat, that carefully recorded care remains worth keeping.",
+    "notes": [
+      "「邮票」stamp",
+      "「磨毛」worn",
+      "「郑重」solemnity"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

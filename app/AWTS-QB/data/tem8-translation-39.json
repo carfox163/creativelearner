@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-39.json",
+    "title": "专八翻译 · 月色",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "乡下的月亮比城里亮。天暗下来，月亮升过树梢，光铺在场院和稻场上。夜静，虫声密，人搬个凳子坐在院里看月。月光不耀眼，清清白白落在屋瓦和麦垛上。小时候不懂什么是思乡，只觉得月亮好看。离家以后，每逢月圆，抬头看同一轮，才懂得古人望月怀远的意思。月色还是那月色，可看月的人走了许多路，心里装了牵挂。一轮明月，照得见眼前，也照得见回不去的旧时光。",
+    "requirements": [
+      "月色意象贯穿",
+      "今昔与思乡",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "The moon in the countryside shines brighter than in the city. As dark falls it rises over the treetops, its light spread across the threshing ground and rice yard. The night is still, insects dense; one carries a stool to the courtyard to watch the moon. Its light is not dazzling, falling clean and white on the tiles and wheat stacks. As a child I did not know what homesickness was, only that the moon was beautiful. After leaving home, whenever the moon is full and I look up at the same round, I understand the ancients' gazing at the moon to recall the distant. The moonlight is the same, yet the watcher has walked many roads and carries a care. One bright moon lights the present and the old days to which one cannot return.",
+    "notes": [
+      "「场院」threshing ground",
+      "「麦垛」wheat stack",
+      "「怀远」recall the distant"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

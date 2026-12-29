@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-59.json",
+    "title": "专八翻译 · 节庆饮食",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "每个节令都有对应的吃食。端午粽子，中秋月饼，冬至饺子，元宵汤圆。食物跟着节气走，到了哪天就吃哪样。做法各家各有门道，味道却都是家里的。节庆的饭不只为填饱肚子，更为人凑到一处。一家人围坐，端上应景的菜和点心，话说着，节也就过了。如今外地菜馆什么节令菜都能点，可少了自家灶上的那股热气。舌尖记住的味道，往往就是团圆的味道。",
+    "requirements": [
+      "饮食与节令",
+      "团圆立意",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Each festival has its matching food. Zongzi for the Dragon Boat, mooncakes for Mid-Autumn, dumplings at the Winter Solstice, sweet dumplings on the Lantern Festival. Food follows the solar terms, and on a given date a given dish is eaten. Each household has its method, yet the taste is that of home. Festival meals are not only to fill the stomach but to gather people together. The family sits round, fitting dishes and pastries served, and as words pass, the festival is kept. A restaurant outside can order any seasonal dish now, yet it lacks the steam from one's own stove. The taste remembered on the tongue is often the taste of reunion.",
+    "notes": [
+      "「汤圆」sweet dumpling",
+      "「应景」fitting",
+      "「灶上」stove"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

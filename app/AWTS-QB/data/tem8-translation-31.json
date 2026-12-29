@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-31.json",
+    "title": "专八翻译 · 江南水乡",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "江南的镇子多依水而建，河道穿街而过，石桥横在水面上。白墙黑瓦，廊檐挑出，人家推窗便是河。乌篷船缓缓摇过，桨声摇碎了倒影。清早妇人在河埠头洗衣，傍晚灯火映在水里。水把镇子连成一片，也把日子过得不慌不忙。近年游人多了，店铺开得密，可只要河水还流，石桥还在，水乡的底子就没散。所谓江南，不在多富，而在这一份临水而居、从容度日的气。",
+    "requirements": [
+      "风物描写层次",
+      "文化地名处理",
+      "散文节奏"
+    ]
+  },
+  "reference": {
+    "model": "Towns in the Jiangnan region are mostly built along the water, canals threading through the streets and stone bridges spanning the surface. White walls and black tiles, eaves projecting out, and a household opens its window onto the river. A wupeng boat glides past, the oar breaking the reflection. In the morning women wash by the river steps; in the evening lamplight reflects on the water. The water links the town together and keeps daily life unhurried. Recent years have brought many visitors and dense shops, yet as long as the river flows and the bridges stand, the region's foundation has not dispersed. Jiangnan lies not in wealth but in this air of dwelling by the water and living at ease.",
+    "notes": [
+      "「河埠头」river steps",
+      "「乌篷船」wupeng boat",
+      "「底子」foundation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

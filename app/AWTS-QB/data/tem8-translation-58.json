@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-58.json",
+    "title": "专八翻译 · 田野黄昏",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "黄昏的田野最安静。太阳往西沉，光变软，铺满稻穗和土路上。劳作的人收了农具往回走，影子拉得长。天边一抹橘红，归鸟斜着飞过。风从田埂上来，带着泥土和草的味。这时不收紧脚步，只想多站一会儿。白天的忙乱落下去，天地间只剩平和。田野一天的收成藏在这片光里，等着明天。人站在这样的黄昏里，心里的事也跟着慢慢沉下来。",
+    "requirements": [
+      "黄昏景物",
+      "情绪层次",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "The field at dusk is quietest. The sun sinks west, its light softening and spreading over rice ears and the dirt path. Workers gather their tools and walk back, shadows drawn long. A band of orange red lines the horizon, homeward birds slanting past. Wind comes from the ridge, carrying the smell of soil and grass. One does not hurry at this hour, only wants to stand a while longer. The day's bustle falls away, leaving peace between heaven and earth. The field's harvest of the day hides in this light, waiting for tomorrow. Standing in such dusk, the affairs in the heart slowly settle too.",
+    "notes": [
+      "「田埂」field ridge",
+      "「归鸟」homeward bird",
+      "「收成」harvest"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-32.json",
+    "title": "专八翻译 · 贴春联",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "除夕一早，家家贴春联。红纸裁成条幅，毛笔蘸墨，写些迎祥纳福的句子。上下联分贴门框两侧，横批横在门楣。贴前先把旧年的残联揭下，墙面擦净。字有好有坏，可红纸一挂，门庭就有了年味。春联写的是愿望，也是把一年的盼头郑重贴上墙。如今买现成的印刷联也方便，可手写的墨迹里，总多一份当年的心思。这一红一黑之间，连着中国人辞旧迎新的老规矩。",
+    "requirements": [
+      "节俗细节",
+      "对仗概念自然传达",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Early on New Year's Eve, every household pastes spring couplets. Red paper is cut into strips, the brush dipped in ink, and auspicious lines of welcome and blessing are written. The two lines are pasted on either doorframe, the horizontal scroll across the lintel. Before pasting, last year's faded couplets are removed and the wall wiped clean. Calligraphy varies, yet once the red paper hangs, the doorway takes on festival air. The couplet writes wishes, and the year's hopes set solemnly on the wall. Printed ready-made couplets are convenient now, yet handwritten ink always carries that year's thought. Between this red and black runs the old Chinese custom of bidding farewell to the old and welcoming the new.",
+    "notes": [
+      "「春联」spring couplet",
+      "「横批」horizontal scroll",
+      "「门楣」lintel"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-34.json",
+    "title": "专八翻译 · 山间秋意",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "进山时秋已深。坡上的树层层换色，黄、红、赭相间，风过叶响。溪水瘦了，石头露出来，水声清浅。沿着石阶往上，雾气在山腰缠了又散。高处望下去，村落和田地缩成一小块一块。秋山不热闹，却静得有内容：叶子在落，果子在熟，一年的收成慢慢收进仓里。人在这样的山里走一趟，心里的燥气也跟着退下去。季节自有它的安排，人只顺着看、顺着走就好。",
+    "requirements": [
+      "秋景层次",
+      "拟人与比喻",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "Autumn was already deep when I entered the mountains. Trees on the slopes changed colour in layers, yellow, red and ochre alternating, leaves rustling in the wind. The stream had shrunk, stones exposed, its water clear and shallow. Climbing the stone steps, mist coiled about the mid-slope and dispersed. Looking down from the height, villages and fields shrank into small patches. The autumn mountain is not lively, yet its quiet holds substance: leaves fall, fruit ripens, the year's harvest slowly gathered into store. Walking through such a mountain, one's inner restlessness recedes with it. The season has its own arrangement; one only follows, watching and walking.",
+    "notes": [
+      "「赭」ochre",
+      "「瘦了」shrink",
+      "「燥气」restlessness"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

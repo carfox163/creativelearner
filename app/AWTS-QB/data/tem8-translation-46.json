@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-46.json",
+    "title": "专八翻译 · 非遗集市",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "城里办过一场非遗集市，手艺人支起摊子。剪纸、面塑、竹编、年画，一样样摆开。老师傅当场捏塑、编织，围观的人递上钱，带走一件小物。这些手艺原在乡里乡间，如今摆到闹市，才让人重新看见。一件小物件背后，是经年累月的功夫。集市散了，摊子收了，可手艺不能断在这一辈。有人学、有人用、有人捧场，老物件才活得到今天，也传得到往后。",
+    "requirements": [
+      "集市场景",
+      "传承立意",
+      "节奏紧凑"
+    ]
+  },
+  "reference": {
+    "model": "The city once held an intangible-heritage fair, craftsmen setting up stalls. Paper-cutting, dough figurines, bamboo weaving, New Year pictures, laid out one by one. Old masters shaped and wove on the spot; the crowd paid and carried away a small craft. These skills once lived in villages and towns; brought to the busy market, they are seen anew. Behind a small object lies years of accumulated effort. The fair ends, stalls put away, yet the craft must not break on this generation. When someone learns, someone uses and some patronage arrives, old objects live to today and pass to what follows.",
+    "notes": [
+      "「非遗」intangible heritage",
+      "「面塑」dough figurine",
+      "「捧场」patronage"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

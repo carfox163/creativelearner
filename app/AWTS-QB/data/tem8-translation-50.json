@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-50.json",
+    "title": "专八翻译 · 匠人",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "匠人做事，认的是手里的活。一把刀、一拃布，反复打磨，不到满意不撒手。旁人嫌慢，他自有他的章法。手艺人的名声，不靠吆喝，靠一件件活计传出去。时代变得快，许多老行当换了模样，可肯沉下心做一件物事的人，仍让人敬重。匠人不图花哨，图的是东西结实、耐看。一门手艺守到最后，守的也是一份不肯将就的性子。这样的人，走到哪里都带着一股踏实的气。",
+    "requirements": [
+      "匠人形象",
+      "品格提炼",
+      "用词成熟"
+    ]
+  },
+  "reference": {
+    "model": "A craftsman answers to the work in hand. A knife, a span of cloth, worked over again and again, not released until satisfied. Others call it slow, yet he has his own method. The craftsperson's reputation spreads not by calling out but through finished pieces. The times change fast and many old trades have altered, yet those willing to settle a heart on one object are still respected. The craftsman seeks no flourish, only that the thing be solid and lasting to the eye. Keeping a craft to the end also keeps an uncompromising temper. Such a person carries a steadiness wherever he goes.",
+    "notes": [
+      "「匠人」craftsman",
+      "「章法」method",
+      "「将就」compromise"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-40.json",
+    "title": "专八翻译 · 手艺与机器",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "机器做的东西又快又齐整，手作的慢，却各有各的脾气。一只碗、一把椅，经人手反复琢磨，纹路、轻重都带着做的人的习惯。流水线上出来的彼此相像，手作留下的却看得出分寸。如今买东西图省事，成品大半是机器出的，纯手艺越来越少见。可手作里那点人工的温度，机器仿不来。慢下来做一件物事，不光是为了用，也为了让人还记着：东西是怎么做出来的。手艺退一步，人对物的理解也跟着薄一层。",
+    "requirements": [
+      "对比说理",
+      "术语搭配",
+      "节奏成熟"
+    ]
+  },
+  "reference": {
+    "model": "Machine-made goods are fast and uniform, handwork slow, each with its own temper. A bowl or a chair, worked over by hand, carries the maker's habit in grain and weight. Output from the line resembles itself, while handwork shows a sense of measure. Buying today aims at convenience, most finished goods machine-made, pure craft rare yet the human warmth in handwork the machine cannot imitate. Taking time over an object is not only for use but to keep in mind how things are made. As craft retreats a step, one's understanding of objects thins with it.",
+    "notes": [
+      "「流水线」production line",
+      "「分寸」sense of measure",
+      "「物事」object"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

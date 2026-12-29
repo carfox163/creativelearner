@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-52.json",
+    "title": "专八翻译 · 雨巷",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "雨天的巷子最安静。青石板被雨打湿，发亮，两侧屋檐滴水成线。行人撑伞走过，脚步声轻。墙根长着苔，木门半掩。雨不大，却把巷子洗得干干净净。这时适合慢走，看水珠从檐角落下，听水淌进沟里。巷子里没有急事，时间跟着雨变慢。雨停了，墙根还冒着潮气，阳光一点点透进来。一条雨巷，藏着小城最静的一段光阴。走过后再想起，记得的是湿润的墙和滴水的檐。",
+    "requirements": [
+      "雨巷氛围",
+      "环境细节",
+      "收束意象"
+    ]
+  },
+  "reference": {
+    "model": "The lane in rain is quietest. The flagstones are wet by rain and shine, eaves on both sides dripping into threads. Pedestrians pass under umbrellas, footsteps light. Moss grows by the wall base, wooden doors half ajar. The rain is light yet washes the lane clean. This is the time to walk slowly, watching water drops fall from the eaves and hear water run into the ditch. There are no urgent matters in the lane; time slows with the rain. When it stops, the wall base still breathes damp, sunlight seeping in little by little. A rainy lane holds the quietest stretch of the small town's time. Recalling it after, one remembers the damp wall and dripping eaves.",
+    "notes": [
+      "「青石板」flagstone",
+      "「苔」moss",
+      "「光阴」time"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

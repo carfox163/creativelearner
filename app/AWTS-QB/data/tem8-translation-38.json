@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-38.json",
+    "title": "专八翻译 · 农忙",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "芒种前后是田里最忙的时候。麦子熟黄，得趁天晴抢收；稻秧等着插，一刻也拖不得。天不亮下地，日头偏西才回，晌午在地头扒两口饭。汗水顺着脊背淌，腰弯下去直不起来。忙是真忙，可看着粮归了仓，心里踏实。农人讲天时，也讲力气，节气到了就不等人。如今机器下了地，人轻省些，可那股争分夺秒的劲头，还留在庄稼人的身上。",
+    "requirements": [
+      "农事细节",
+      "口语节奏转化",
+      "动作词准确"
+    ]
+  },
+  "reference": {
+    "model": "Around mangzhong the fields are at their busiest. Wheat ripens yellow and must be snatched in while the sun holds; rice seedlings wait to be transplanted, and not a moment can be dragged. They leave the plot before dawn and return after the sun slants, eating a quick bite at the field edge at midday. Sweat runs down the back, the waist bent and slow to rise. The busyness is real, yet seeing grain returned to store settles the heart. Farmers read the seasons and rely on strength; once the term arrives it waits for no one. Machines have entered the fields now and lighten the load, yet that rush against time still stays on the farmers.",
+    "notes": [
+      "「抢收」snatch in",
+      "「晌午」midday",
+      "「轻省」lighten load"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

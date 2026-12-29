@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-56.json",
+    "title": "专八翻译 · 笔墨",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "写字讲究笔墨。毛笔蘸墨，落在纸上有轻重干湿。一笔下去，墨色浓淡、笔锋缓急，都在手里。字写得好坏，一半在临帖，一半在心静。笔墨不急，急了笔画就飘。旧时读书人案头常置笔墨纸砚，写书信、记笔记都用它。如今键盘敲字，提笔的机会少了。可蘸墨落笔那份从容，屏幕上替代不了。一支笔留下的痕迹，连着写字人的性情，也连着一份慢下来的工夫。",
+    "requirements": [
+      "笔墨文化",
+      "动作与心境",
+      "用词成熟"
+    ]
+  },
+  "reference": {
+    "model": "Writing rests on brush and ink. The brush dipped in ink, its fall on the paper carrying weight, dryness and moisture. Once a stroke goes down, the ink's depth and the brush's pace are all in the hand. Good writing half depends on copying models, half on a settled mind. Brush and ink are not hurried; hurry makes the strokes float. In the old days a scholar kept brush, ink, paper and inkstone at the desk for letters and notes. Today the keyboard is typed and chances to hold a brush are few. Yet the composure of dipping ink and setting it down cannot be replaced on a screen. The trace left by a brush ties to the writer's temper and to the craft of slowing down.",
+    "notes": [
+      "「笔墨」brush and ink",
+      "「笔锋」brush pace",
+      "「临帖」copy model"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

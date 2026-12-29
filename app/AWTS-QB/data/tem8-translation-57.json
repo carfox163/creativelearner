@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-57.json",
+    "title": "专八翻译 · 渡口",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "老河上有一处渡口，从前人货都靠船摆渡。艄公撑篙，船在两岸之间来回。晨雾里离岸，夕阳中靠岸，多少脚程从这里过河。后来架了桥，渡口就闲了，旧船泊在岸边，绳上生了锈。来往的人少了，可渡口记着往日的繁忙。一条河拦路时，它是必经的口子；桥通了，它便退成记忆。地名还留在老人嘴里，渡口的水照样流。许多旧事也是这样，不用了，却没真从日子里消失。",
+    "requirements": [
+      "渡口今昔",
+      "叙事写景",
+      "立意收束"
+    ]
+  },
+  "reference": {
+    "model": "An old ferry crossed the river, once carrying people and goods by boat. The boatman pushed the pole, the craft moving between the two banks. Leaving in morning mist, tying up in sunset, how many journeys crossed the river here. Later a bridge was built and the ferry fell idle, the old boat moored at the bank, its rope rusted. Fewer people pass, yet the ferry keeps its past bustle. When the river blocked the road it was the necessary crossing; once the bridge opened, it retreated into memory. The place name stays in elders' speech, the ferry water still flows. Many old things are like this: no longer used, yet not truly gone from daily life.",
+    "notes": [
+      "「渡口」ferry",
+      "「艄公」boatman",
+      "「泊」moor"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

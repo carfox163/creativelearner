@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-37.json",
+    "title": "专八翻译 · 古镇戏台",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "古镇中心有一座老戏台，木结构，飞檐翘角。逢年过节，台上唱地方戏，台下站满看戏的人。锣鼓一响，胡琴拉起，演员着戏袍上台。戏台不算高，看客挤在院里，孩子趴在墙头上。戏文多是忠孝节义，一辈讲给一辈听。后来剧团散了，戏台空着，风吹日晒。逢集时仍有人在台下歇脚。一座老戏台记着镇上的热闹，也记着谁在台上唱过、谁在台下听过。",
+    "requirements": [
+      "戏台场景",
+      "戏曲词汇",
+      "氛围收束"
+    ]
+  },
+  "reference": {
+    "model": "At the centre of the old town stood an ancient stage, wooden, with upturned eaves. On festivals local opera was performed, the yard below packed with onlookers. With gong and drum struck and the huqin raised, actors came on in opera robes. The stage was not high; spectators crowded the yard, children leaning on the wall top. The tales were mostly loyalty, filial piety, honour and righteousness, passed from one generation to the next. Later the troupe dispersed, the stage lay empty, exposed to wind and sun. On market days people still rest beneath it. An old stage keeps the town's bustle, and remembers who sang on it and who listened below.",
+    "notes": [
+      "「戏台」stage",
+      "「飞檐翘角」upturned eaves",
+      "「戏文」opera tale"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

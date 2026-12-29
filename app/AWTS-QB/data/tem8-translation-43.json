@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "translation",
+    "file": "tem8-translation-43.json",
+    "title": "专八翻译 · 老街店铺",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "翻译",
+      "中译英",
+      "130-180字",
+      "TEM-8 汉译英风格"
+    ],
+    "words_min": 110,
+    "words_max": 180,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意汉语散文的节奏与文化专有表达的处理。",
+    "stem": "老街的店铺一家挨一家，招牌旧，门面窄。剃头铺、杂货铺、糕点坊，各做各的买卖。店主多半是本地人，认得往来的熟客，见面招呼一声。柜台上摆着陈货，梁上挂着干货。买东西不靠吆喝，靠的是常年攒下的信誉。如今街上换成连锁店面，玻璃透亮，货色齐全。可老店那种不紧不慢、买卖里带着人情的劲头，新店学不像。老街的店会换，可那条街留给人的踏实，还在。",
+    "requirements": [
+      "店铺风貌",
+      "今今对比",
+      "细节自然"
+    ]
+  },
+  "reference": {
+    "model": "Old-street shops stand one after another, signs faded, fronts narrow. Barbers, general stores, pastry shops, each doing its trade. The owners are mostly locals who know regulars and greet them by name. Old goods lie on the counter, dry provisions hang from the beams. Trade relies not on calling out but on credit accumulated over years. The street now has chain stores, bright glass and a full range of goods. Yet the old shop's unhurried air, the human warmth in the trade, new stores cannot imitate. The shops on the old street will change, but the steadiness the street leaves remains.",
+    "notes": [
+      "「杂货铺」general store",
+      "「信誉」credit",
+      "「陈货」old goods"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
