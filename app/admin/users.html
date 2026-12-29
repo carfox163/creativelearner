@@ -1761,9 +1761,10 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     var q = this.value.trim().toLowerCase();
     var cls = document.getElementById("classFilter").value;
     var rows = students.filter(function(s){
-      if(cls && s.class_name!==cls) return false;
+      var cns = (Array.isArray(s.class_names) && s.class_names.length) ? s.class_names : (s.class_name ? [s.class_name] : []);
+      if(cls && cns.indexOf(cls)<0) return false;
       if(!q) return true;
-      return [s.student_no,s.real_name,s.nickname,s.phone,s.email,s.qq,s.class_name].some(function(f){ return String(f||"").toLowerCase().includes(q); });
+      return [s.student_no,s.real_name,s.nickname,s.phone,s.email,s.qq,s.class_name,cns.join("、")].some(function(f){ return String(f||"").toLowerCase().includes(q); });
     });
     renderStudents(rows);
   });
