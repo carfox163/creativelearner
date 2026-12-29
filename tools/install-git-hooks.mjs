@@ -12,7 +12,7 @@ const preCommit = `#!/bin/sh
 # CreativeLearner · 提交前自检（两道）
 #   ① 接口登记完整性：新增 /api/<name> 必须同时在 netlify.toml 与 workers/index.mjs 的 LOADERS 登记
 #   ② UI 冒烟：核心页 × 桌面/手机，查横向溢出、JS 报错、首页首屏是否有可点入口
-# 紧急绕过：git commit --no-verify；只想跳过 UI：SKIP_UI=1 git commit ...
+# 紧急绕过：git commit --no-verify；跳过单项：SKIP_UI=1 / SKIP_QB=1 git commit ...
 # 新增 /api/<name> 函数必须同时在 netlify.toml 与 workers/index.mjs 的 LOADERS 登记，
 # 否则线上 404（本地 devsrv 按文件名自动映射，看不到问题）。
 # 紧急绕过：git commit --no-verify
@@ -23,6 +23,19 @@ node tools/check-api-map.mjs || {
   echo "   确需跳过请用 git commit --no-verify。"
   exit 1
 }
+
+# ② 半：题库档位格式抽检（每档每型 2 套，几秒）
+if [ "$SKIP_QB" = "1" ]; then
+  echo "（已按 SKIP_QB=1 跳过题库抽检）"
+else
+  python3 tools/spot_check_levels.py --per-type 2 >/tmp/cl_spot.log 2>&1 || {
+    echo ""
+    echo "❌ 提交中断：题库档位格式抽检未通过"
+    tail -20 /tmp/cl_spot.log
+    exit 1
+  }
+  echo "✅ 题库抽检通过（三库全档位，每档 2 套）"
+fi
 
 if [ "$SKIP_UI" = "1" ]; then
   echo "（已按 SKIP_UI=1 跳过 UI 冒烟）"
