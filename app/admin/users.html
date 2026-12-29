@@ -548,6 +548,16 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       dl.addEventListener("click", function(){ delAccount(s, true); });
       ops.appendChild(dl);
 
+      // 班级单元格：主班在前，附加班用小字另起一行标出（跨班学生一眼可见）
+      var clsAll = (Array.isArray(s.class_names) && s.class_names.length) ? s.class_names : (s.class_name ? [s.class_name] : []);
+      var clsMain = s.class_name || clsAll[0] || "";
+      var clsExtra = clsAll.filter(function (c) { return c && c !== clsMain; });
+      var clsCell = clsMain
+        ? (esc(clsMain) + (clsExtra.length
+            ? '<span style="display:block;font-size:11px;color:#14746d;line-height:1.5">＋ ' + esc(clsExtra.join("、")) + '</span>'
+            : ""))
+        : "未填写";
+
       var name = s.real_name || s.nickname || s.student_no || "未命名";
       var codeCell = s.student_code ? esc(s.student_code)
         : '<span style="color:#c0392b;font-weight:700">待补填</span>';
@@ -560,7 +570,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         "<td data-label='手机'>"+esc(s.phone||"未填写")+"</td>"+
         "<td data-label='邮箱'>"+esc(s.email||"未填写")+"</td>"+
         "<td data-label='QQ'>"+esc(s.qq||"未填写")+"</td>"+
-        "<td data-label='班级'>"+esc(s.class_name||"未填写")+"</td>"+
+        "<td data-label='班级'>"+clsCell+"</td>"+
         "<td data-label='身份'>学生</td>"+
         "<td data-label='状态'>"+banBadge+"</td>"+
         "<td data-label='练习条数'>"+esc(s.record_count)+"</td>"+
@@ -694,7 +704,24 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       return;
     }
     var pend = stuRoster.filter(function(x){ return x.state!=="joined"; });
-    el.innerHTML = "本班名册（<b>"+esc(stuRosterClass||"")+"</b>）：名单 <b>"+stuRoster.length+"</b> 人 · 已加入 <b>"+ (stuRoster.length-pend.length) +"</b> 人 · <b style=\"color:#c2410c\">未加入 "+pend.length+" 人</b>（未加入的已列在表格末尾，可直接通知或复制学号）";
+    el.innerHTML = "本班名册（<b>"+esc(stuRosterClass||"")+"</b>）：名单 <b>"+stuRoster.length+"</b> 人 · 已加入 <b>"+ (stuRoster.length-pend.length) +"</b> 人 · <b style=\"color:#c2410c\">未加入 "+pend.length+" 人</b>（未加入的已列在表格末尾，可直接通知或复制学号）"
+      + (function () {
+          var list = students || [];
+          var inCls = list.filter(function (x) {
+            var a = (Array.isArray(x.class_names) && x.class_names.length) ? x.class_names : (x.class_name ? [x.class_name] : []);
+            return a.indexOf(stuRosterClass) >= 0;
+          });
+          var fromOther = inCls.filter(function (x) { return x.class_name && x.class_name !== stuRosterClass; });
+          var alsoOther = inCls.filter(function (x) {
+            var a = Array.isArray(x.class_names) ? x.class_names : [];
+            return x.class_name === stuRosterClass && a.length > 1;
+          });
+          var nm = function (arr) { return esc(arr.map(function (x) { return x.real_name || x.nickname || x.student_no; }).join("、")); };
+          var tip = "";
+          if (fromOther.length) tip += "<br><span style=\"font-size:12px;color:#14746d\">另有 " + fromOther.length + " 名<strong>跨班学生</strong>（主班在别的班，也在这个班）：" + nm(fromOther) + "</span>";
+          if (alsoOther.length) tip += "<br><span style=\"font-size:12px;color:#14746d\">本班有 " + alsoOther.length + " 名学生在<strong>其他班级</strong>也有课：" + nm(alsoOther) + "</span>";
+          return tip;
+        })();
   }
 
   // ---------- 班级主数据（班级码） ----------
@@ -950,14 +977,49 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   // 再加入一个班级（保留原班）：填班级名称，或直接选下拉里的现有班级
   async function addStudentToClass(s){
     var name = s.real_name || s.nickname || s.student_no;
-    var cur = (s.class_names && s.class_names.length) ? s.class_names.join("、") : (s.class_name || "无");
-    var v = await uiPrompt("让 "+name+"（"+s.student_no+"）再加入一个班级。\n当前所在："+cur+"\n请输入要加入的班级名称（如 2026级五班）：", "");
-    if(v===null) return;
-    var target = v.trim();
-    if(!target){ await uiAlert("班级不能为空"); return; }
-    if(((s.class_names||[s.class_name]).indexOf(target) >= 0)){ await uiAlert("该生已在「"+target+"」里了"); return; }
+    var mine = (s.class_names && s.class_names.length) ? s.class_names : (s.class_name ? [s.class_name] : []);
+    var cur = mine.length ? mine.join("、") : "无";
+    // 只列出「该生还不在」的班级，直接下拉选，避免手打班名打错
+    // classes 是班级名字符串数组；cpClassList() 更全（含班级主数据与名册班级）
+    var src = (typeof cpClassList === "function" ? cpClassList() : (classes || []));
+    var avail = (src || []).filter(function (n) { return n && mine.indexOf(n) < 0; });
+    if (!avail.length) { await uiAlert("目前没有其他可加入的班级。\n可用「改班级」把学生转到别的班，或先新建班级。"); return; }
+    var target = await uiPickClass("让 "+name+" 再加入一个班级",
+      avail, "该生现在在：" + cur + "\n加入新班后仍保留原班，作业与公告会按班级分别出现。");
+    if(!target) return;
     var r = await postAction({ action:"update-student", id:s.id, add_class: target });
     if(r){ await uiAlert((name+" 已加入「"+target+"」，现在在 "+(((s.class_names||[s.class_name]).concat([target])).length)+" 个班级")); loadStudents(); }
+  }
+
+  // 轻量下拉选择弹层：返回选中的班级名，取消返回 null
+  function uiPickClass(title, items, tipText){
+    return new Promise(function (resolve) {
+      var mask=document.createElement("div"); mask.className="modal-mask";
+      mask.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px";
+      var box=document.createElement("div");
+      box.style.cssText="background:#fff;border-radius:12px;padding:18px;width:360px;max-width:92vw;box-shadow:0 12px 40px rgba(0,0,0,.22)";
+      var h=document.createElement("h3"); h.textContent=title;
+      h.style.cssText="margin:0 0 6px;font-size:15px;color:#134e4a";
+      box.appendChild(h);
+      if(tipText){ var tp=document.createElement("p"); tp.textContent=tipText;
+        tp.style.cssText="margin:0 0 10px;font-size:12px;color:#6b7c7c;line-height:1.6"; box.appendChild(tp); }
+      var sel=document.createElement("select");
+      sel.style.cssText="width:100%;padding:9px;border:1px solid #cfd8d8;border-radius:8px;font-size:14px;background:#fff";
+      var ph=document.createElement("option"); ph.value=""; ph.textContent="请选择班级…"; sel.appendChild(ph);
+      items.forEach(function(n){ var o=document.createElement("option"); o.value=n; o.textContent=n; sel.appendChild(o); });
+      box.appendChild(sel);
+      var row=document.createElement("div");
+      row.style.cssText="display:flex;gap:8px;justify-content:flex-end;margin-top:14px";
+      var c=document.createElement("button"); c.className="btn btn-ghost"; c.type="button"; c.textContent="取消";
+      var ok=document.createElement("button"); ok.className="btn btn-primary"; ok.type="button"; ok.textContent="加入";
+      row.appendChild(c); row.appendChild(ok); box.appendChild(row); mask.appendChild(box);
+      document.body.appendChild(mask);
+      function done(v){ try{ document.body.removeChild(mask); }catch(e){} resolve(v); }
+      c.addEventListener("click", function(){ done(null); });
+      ok.addEventListener("click", function(){ if(!sel.value){ sel.focus(); return; } done(sel.value); });
+      sel.addEventListener("dblclick", function(){ if(sel.value) done(sel.value); });
+      setTimeout(function(){ sel.focus(); }, 40);
+    });
   }
 
   async function editStudentClass(s){

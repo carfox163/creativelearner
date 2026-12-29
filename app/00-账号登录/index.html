@@ -234,7 +234,13 @@
     $("meRole").textContent=CLAuth.roleLabel(role);
     $("meReal").textContent=profile.real_name||"—";
     $("rowClass").style.display = isStaff ? "none" : "flex";
-    $("meClass").textContent=profile.class_name||"未加入班级";
+    // 一个学生可加入多个班级：全部列出，多班时标注数量
+    var myCls = (Array.isArray(profile.classes) && profile.classes.length) ? profile.classes
+      : (Array.isArray(profile.class_names) && profile.class_names.length ? profile.class_names
+      : (profile.class_name ? [profile.class_name] : []));
+    $("meClass").textContent = myCls.length
+      ? (myCls.join("、") + (myCls.length > 1 ? "（" + myCls.length + " 个班）" : ""))
+      : "未加入班级";
     $("rowScope").style.display = isStaff ? "flex" : "none";
     var sc=profile.scope_classes||[];
     $("meScope").textContent = role==="owner" ? "全部班级"

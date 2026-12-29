@@ -98,6 +98,12 @@
     </div>
     <div class="clu-sub" id="subLine">CreativeLearner · 待完成作业、班级通知与成绩一目了然</div>
 
+    <div class="card" id="classCard">
+      <h2>🏫 我所在的班级 <a class="btn btn-ghost" href="../account/" style="margin-left:auto">加入其他班级 →</a></h2>
+      <div id="classChips"><div class="empty">加载中…</div></div>
+      <p class="tip" style="font-size:12px">一个账号可以同时加入多个班级：作业、公告与讨论会按班级分别出现；成绩按各班老师设置的比例汇总。</p>
+    </div>
+
     <div class="stats">
       <div class="stat"><b id="kTodo">—</b><span>待完成作业/考试</span></div>
       <div class="stat"><b id="kDone">—</b><span>已完成</span></div>
@@ -153,6 +159,33 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var token = "", me = null;
+
+  // 本人所在班级集合（一个学生可加入多个班级）
+  function clsOf(o) {
+    if (!o) return [];
+    var a = Array.isArray(o.classes) ? o.classes : (Array.isArray(o.class_names) ? o.class_names : null);
+    if (a && a.length) return a.slice();
+    return o.class_name ? [o.class_name] : [];
+  }
+  function paintClasses() {
+    var box = $("classChips"); if (!box) return;
+    var arr = clsOf(me);
+    if (!arr.length) {
+      box.innerHTML = '<div class="empty">还没有加入班级 —— 用老师发的 8 位班级码入班，入班后作业、公告与成绩就会出现在这里。</div>';
+      return;
+    }
+    box.innerHTML = '<div class="quick">' + arr.map(function (c, i) {
+      return '<a href="../homework/"><b>' + esc(c) + '</b><span>' + (i === 0 ? "主班 · " : "") + "作业 / 公告 / 讨论</span></a>";
+    }).join("") + '</div>';
+  }
+  function paintSubLine() {
+    var el = $("subLine"); if (!el) return;
+    var arr = clsOf(me);
+    el.textContent = (arr.length
+        ? ("班级：" + arr.join("、") + (arr.length > 1 ? "（" + arr.length + " 个班）" : "") + " · ")
+        : "尚未加入班级（可到「我的账号」用班级码入班） · ")
+      + "账号：" + ((me && me.student_no) || "—");
+  }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
   function fmt(iso) {
@@ -252,8 +285,8 @@
     token = sess.access_token || (await CLAuth.getAccessToken()) || "";
     var name = me.real_name || me.nickname || me.student_no || "同学";
     $("hello").textContent = "你好，" + name;
-    $("subLine").textContent = (me.class_name ? "班级：" + me.class_name + " · " : "尚未加入班级（可到「我的账号」用班级码入班） · ")
-      + "账号：" + (me.student_no || "—");
+    paintSubLine();
+    paintClasses();
 
     loadHomework();
     loadNotices();
@@ -269,10 +302,9 @@
       if (p.role === "owner" || p.role === "teacher") { location.replace("/app/admin/"); return; }
       var pn = p.real_name || p.nickname || p.student_no || "同学";
       if (pn !== name) $("hello").textContent = "你好，" + pn;
-      if (p.class_name && p.class_name !== me.class_name) {
-        $("subLine").textContent = "班级：" + p.class_name + " · 账号：" + (p.student_no || me.student_no || "—");
-      }
       me = p;
+      paintSubLine();
+      paintClasses();
     }).catch(function () {});
   }
 
@@ -359,7 +391,7 @@
     var box = $("noticeList");
     if (!res.ok) {
       var msg = (d && d.error) || "暂时读不到班级内容";
-      var noClass = !me.class_name;
+      var noClass = clsOf(me).length === 0;
       box.innerHTML = '<div class="clu-empty"><div class="clu-empty-t">' + (noClass ? "你还没有加入班级" : "暂无班级公告") + "</div>" +
         '<div class="clu-empty-d">' + (noClass ? "用老师发的 8 位班级码入班，就能看到本班公告、作业与讨论。" : esc(msg)) + "</div>" +
         '<div class="clu-empty-a">' + (noClass

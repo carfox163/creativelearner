@@ -1122,6 +1122,7 @@ export default async (req) => {
         real_name: p.real_name || "",
         nickname: p.nickname || "",
         class_name: p.class_name || "",
+        class_names: (Array.isArray(p.class_names) && p.class_names.length) ? p.class_names : (p.class_name ? [p.class_name] : []),
         banned: !!p.banned,
         record_count: agg.count,
         avg_score: agg.avg,
@@ -1304,17 +1305,30 @@ export default async (req) => {
     const profiles = await fetchAllProfiles(actor);
     const recordMap = await fetchRecordMap();
 
-    let rows = profiles.map(function (p) {
+    // 一个学生可加入多个班级：class_names 为准，主班 class_name 兜底；主班排在最前
+    const clsListOf = function (p) {
+      const main = (p.class_name || "").trim();
+      const arr = (Array.isArray(p.class_names) ? p.class_names : [])
+        .map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+      if (main && arr.indexOf(main) < 0) arr.unshift(main);
+      return arr;
+    };
+    const inCls = function (p, c) {
+      if (!c) return true;
+      return clsListOf(p).indexOf(c) >= 0;
+    };
+
+    const profList = classFilter ? profiles.filter(function (p) { return inCls(p, classFilter); }) : profiles;
+    let rows = profList.map(function (p) {
       const agg = recordMap.get(p.id) || { count: 0, avg: null };
       return {
         student_no: p.student_no, student_code: p.student_code || "", real_name: p.real_name || "", nickname: p.nickname,
-        phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
+        phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: clsListOf(p).join("、"),
         role: ROLE_LABEL[p.role || "student"] || "学生", banned: p.banned ? "停用" : "正常",
         created_at: p.created_at || "", last_login_at: p.last_login_at || "",
         record_count: agg.count, avg_score: agg.avg == null ? "" : agg.avg
       };
     });
-    if (classFilter) rows = rows.filter(function (r) { return r.class_name === classFilter; });
 
     let csv, filename, columns;
     if (type === "records") {
@@ -1324,7 +1338,7 @@ export default async (req) => {
       const profMap = new Map(profiles.map(function (p) { return [p.id, p]; }));
       rows = (Array.isArray(allRec) ? allRec : []).filter(function (r) {
         const p = profMap.get(r.user_id);
-        return p && (!classFilter || (p.class_name || "") === classFilter);
+        return p && inCls(p, classFilter);
       }).map(function (r) {
         const p = profMap.get(r.user_id);
         let payloadSummary = "";
@@ -1335,7 +1349,7 @@ export default async (req) => {
         }
         return {
           student_no: p.student_no, student_code: p.student_code || "", real_name: p.real_name || "", nickname: p.nickname,
-          phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: p.class_name || "",
+          phone: p.phone || "", email: p.email || "", qq: p.qq || "", class_name: clsListOf(p).join("、"),
           tool: r.tool, score: r.score == null ? "" : r.score, duration_sec: r.duration_sec == null ? "" : r.duration_sec,
           created_at: r.created_at || "", detail: payloadSummary
         };
