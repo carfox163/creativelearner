@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-50.json",
+    "title": "HSK7-9 翻译 · The Evening Fair",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "英译中",
+      "110-140词",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 140,
+    "time_min": 30,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "The evening fair closes early, and vendors begin to pack up. Half a bundle of greens remains, carrots still caked with mud, fish barely moving in the basin. Housewives with bags come to pick up last stock, bargaining the price down; the seller does not mind, adding a handful of onion after weighing. Tricycles are pushed out, baskets stacked on and tied with rope. The sun drops behind the buildings, leaving leaves and footprints on the ground. Here the day was noisy, but by now a certain quiet shows. The fair acts like a timer, gathering the day's bustle into baskets one after another, and settling people's appetites and minds as well.",
+    "requirements": [
+      "场面—比喻",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "傍晚集市散得早，摊主开始收摊。青菜剩下半捆，萝卜沾着泥，鱼在盆里不怎么动了。主妇拎着袋子来捡尾货，价钱压得低，摊主也不恼，称完再添一把葱。三轮车推出来，筐子摞上车，绳子一捆。日头落进楼后，地上留下菜叶和脚印。白天这里闹哄哄，到这时候反倒显出几分安静。集市像个定时器，把一天的忙碌收成一筐一筐，也把人的胃口和心思安顿下来。",
+    "notes": [
+      "「last stock」尾货",
+      "「bargain down」压价",
+      "结尾比喻"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-40.json",
+    "title": "HSK7-9 翻译 · 过冬的人",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "天一冷，街上的人都裹紧了衣服。买菜的老人把手揣进袖筒，骑车的人缩着脖子赶路。早点摊的热气比平时更白，锅碗碰得响。冬天的人不多话，脚步快，都想赶紧进到暖和的地方。可太阳好的午后，墙根下仍聚着几个晒太阳的，眯着眼，说几句家常。冷是冷的，人照样把日子过下去。这城市的冬天不张扬，就像这些赶路的人，不声不响，把一年剩下的日子一天天走完。",
+    "requirements": [
+      "群像—抒情",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "Once it turns cold, everyone on the street wraps their clothes tighter. Elders buying vegetables tuck their hands into their sleeves, cyclists hunch their necks and hurry on. The breakfast stall's steam is whiter than usual, pots and bowls clinking. People in winter speak little and walk fast, all wanting to reach somewhere warm. Yet on a sunny afternoon a few still gather at the wall base to bask, squinting and exchanging small talk. It is cold, yet people go on with their lives. The city's winter makes no show, much like these people on their way: without fanfare, they finish the remaining days of the year one by one.",
+    "notes": [
+      "「揣袖筒」tuck into sleeves",
+      "「晒太阳」bask",
+      "结尾类比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

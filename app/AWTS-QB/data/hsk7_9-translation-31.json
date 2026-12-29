@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-31.json",
+    "title": "HSK7-9 翻译 · 早市开张",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "天刚亮，早市便张罗起来。卖菜的把一筐筐青菜摆上摊，露水还沾在叶尖；鱼贩敲开木盆，银亮的鱼在水里翻跳；豆腐担子停在墙根，白白的块码得齐整。主妇们挎着篮子挨个比价，手指在菜叶上掂一掂新鲜。摊贩手脚不停，吆喝声和秤杆的磕碰声混在一起。等太阳升到楼檐，市上已经挤满了人。这一片早市不做游客的生意，它伺候的是街坊一日三餐的米和菜，热闹里全是踏实的烟火气。",
+    "requirements": [
+      "市井细节三段",
+      "长短句交错"
+    ]
+  },
+  "reference": {
+    "model": "Barely dawn, the morning market is already being set up. Vegetable vendors lay baskets of greens on their stalls, dew still on the leaf tips; fishmongers rap their wooden basins, silvery fish leaping in the water; the tofu pole rests by the wall, white blocks stacked neatly. Housewives with baskets compare prices from stall to stall, touching the leaves to weigh their freshness. Vendors keep moving, their calls mixing with the clink of scale rods. By the time the sun climbs above the eaves, the market is packed. This morning market does not cater to visitors; it supplies the neighbours' three meals of rice and vegetables, its bustle full of steady, ordinary warmth.",
+    "notes": [
+      "「早市」morning market",
+      "「露水」dew",
+      "结尾判断"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

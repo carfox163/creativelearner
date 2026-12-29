@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-34.json",
+    "title": "HSK7-9 翻译 · 街角修车铺",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "街角有个修车铺，卷帘门半拉着，师傅坐在小马扎上补胎。地上摆着扳手、气门芯和一摞旧轮胎，墙上挂着半圈自行车。车推过来，他先捏捏胎，听声音判断漏在哪，再把内胎撬出来浸水。他话不多，收钱只收本钱，熟客有时递根烟。天黑了铺子也不挂灯，就借街灯下的亮。这条街换过不少门面，这间小铺一直没挪。手艺人守着一门旧活，守的其实也是街坊们的一段日子。",
+    "requirements": [
+      "手艺—人情",
+      "保留细节"
+    ]
+  },
+  "reference": {
+    "model": "At the street corner there is a repair shop, the roller shutter half down, the master sitting on a small stool patching a tyre. Wrenches, valve cores and a stack of old tyres lie on the ground, half a circle of bikes hanging on the wall. When a bike is pushed over, he first squeezes the tyre and listens to judge the leak, then pries out the inner tube to soak in water. He speaks little, charges only the cost, and regulars sometimes offer a cigarette. When dark falls he hangs no lamp, borrowing the street light. Many shop fronts on this street have changed, but this small stall has never moved. A craftsman keeps an old trade; what he guards is also a stretch of his neighbours' days.",
+    "notes": [
+      "「补胎」patch a tyre",
+      "「气门芯」valve core",
+      "结尾感悟"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

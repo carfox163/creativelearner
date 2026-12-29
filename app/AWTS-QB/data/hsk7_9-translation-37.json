@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-37.json",
+    "title": "HSK7-9 翻译 · 老巷黄昏",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "黄昏的老巷慢慢暗下来。砖墙上的影子拉长，归巢的鸟从檐角掠过。各家开始生火，烟筒冒出淡白的烟，空气里有饭菜味。老人坐在门口摇扇子，孩子追着跑过，书包还没摘。路灯一盏盏亮，光落在青石板上。这时候巷子不热闹，却有人气，声音都放得低。老巷的黄昏像一页翻旧的书，慢慢把一天收住。住在这里的人不图新鲜，守的就是这份不慌不忙的日常。",
+    "requirements": [
+      "画面—抒情",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "The old alley darkens slowly at dusk. Shadows stretch on the brick wall, and birds returning to their nests dart past the eaves. Homes begin to light fires; pale white smoke rises from the chimneys, and the air carries the smell of food. Elders sit at their doors fanning themselves, children run past still wearing their bags. Street lamps come on one by one, light falling on the bluestone. The alley is not lively at this hour, yet it has warmth, and all sounds are kept low. Its dusk is like an old page turned, closing the day slowly. Those who live here seek no novelty; what they keep is this unhurried daily life.",
+    "notes": [
+      "「檐角」eaves",
+      "「青石板」bluestone",
+      "结尾点题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-58.json",
+    "title": "HSK7-9 翻译 · The Crowd by the River",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "英译中",
+      "110-140词",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 140,
+    "time_min": 30,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "By the river in the evening quite a crowd gathers. Anglers sit on small stools, rods slanting over the bank; dancers wave their arms to the beat, children weaving through the crowd. Elders walk slowly along the embankment, turning two iron balls in their hands. Wind rises off the water, carrying away the day's heat. No one has specially arranged to meet, yet each doing their own thing makes for a lively scene. When dark falls and lamps come on, the crowd disperses in twos and threes. The river is not wide, but it catches the people who have loosened up after a day, letting them set down their accumulated tiredness by the water.",
+    "requirements": [
+      "群像—抒情",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "傍晚河边聚了不少人。钓鱼的坐在小马扎上，竿子斜搭在岸；跳舞的随着节拍摆手，孩子在人群里钻来钻去。老人沿堤慢慢走，手里转着两个铁球。风从水面上来，吹走一天的热。没人特意约谁，可各做各的，倒也热闹。天黑下来，路灯亮了，人群才三三两两散去。这条河不宽，却接住了一天里松下来的人，让他们在水边把积攒的疲惫慢慢卸下来。",
+    "notes": [
+      "「embankment」堤",
+      "「iron balls」铁球",
+      "结尾拟人"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-46.json",
+    "title": "HSK7-9 翻译 · The Morning of the City",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "英译中",
+      "110-140词",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 140,
+    "time_min": 30,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "At twenty to six the city is not fully awake. The street sweeper finishes the last stretch and pushes his cart under the bridge; the woman selling soy milk props her tricycle at the lane mouth, lifts the quilt, and steam rises at once; the noodle cook kneads the first lump of dough, his palm pressing the board with a dull sound, again and again, like a heartbeat. At twenty past six the first children arrive, schoolbags on chair backs, eating a bowl of noodles in a hurry. By seven the street jams and nobody speaks; everyone is on their way. The morning of this city has never belonged to visitors. It belongs to the people who repeat the same movements day after day.",
+    "requirements": [
+      "市井细节三段",
+      "长短句交错"
+    ]
+  },
+  "reference": {
+    "model": "五点四十，城还没醒透。环卫工扫完最后一段路，推车往桥下走；卖豆浆的女人把三轮车支在巷口，掀开棉被，热气一下涌上来；面馆师傅揉第一团面，手掌按在案板上，声音很闷，一下一下，像心跳。六点二十，第一批上学的孩子来了，书包挂在椅背上，一碗面吃得很急。七点街上开始堵，谁也不再说话，各自赶路。这座城的早晨从来不属于游客，它属于这些每天重复同一套动作的人。",
+    "notes": [
+      "「street sweeper」环卫工",
+      "「lift the quilt」掀棉被",
+      "结尾判断"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-47.json",
+    "title": "HSK7-9 翻译 · The Last Bus",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "英译中",
+      "110-140词",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 140,
+    "time_min": 30,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "The last bus leaves at half past nine, carrying mostly people back from overtime. Some nod off against the window, heads bobbing; some stare at their phones, screen light on their faces. The conductor announces stops at an even pace, and no one speaks loudly in the carriage. Outside the window street lamps retreat one by one, and shops close up. At the terminal passengers rise one after another and step into the night wind. The city's day belongs to work, yet this one ride carries each person's worn-out tiredness. Lights thin out beyond the window, and everyone wants to reach their own lamp sooner.",
+    "requirements": [
+      "车厢群像",
+      "议论收尾"
+    ]
+  },
+  "reference": {
+    "model": "末班公交九点半发车，车上多半是加班回来的人。有人靠着窗打盹，头一点一点；有人低头刷手机，屏幕的光映在脸上。司机不紧不慢报站，车厢里没人高声说话。窗外路灯一盏盏往后退，店铺陆续关门。到终点站，乘客陆续起身，挤进夜里的风里。城市的白天属于工作，这一趟车却装着各人卸下的疲惫。车窗外灯火渐稀，谁都想快点回到自己那盏灯下。",
+    "notes": [
+      "「last bus」末班公交",
+      "「nod off」打盹",
+      "结尾归处"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

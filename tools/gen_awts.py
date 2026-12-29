@@ -113,6 +113,8 @@ def build(level, typ, idx, row, tpl, existing):
         "words_max": row.get("words_max", tm.get("words_max")),
         "time_min": row.get("time_min", tm.get("time_min")),
     }
+    if row.get("ans_lang") or tm.get("ans_lang"):
+        meta["ans_lang"] = row.get("ans_lang") or tm.get("ans_lang")
     if tm.get("textbook"):
         meta["textbook"] = tm["textbook"]
     task = {

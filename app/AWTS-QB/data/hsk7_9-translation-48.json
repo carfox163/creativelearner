@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-48.json",
+    "title": "HSK7-9 翻译 · Reading Under the Lamp",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "英译中",
+      "110-140词",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 140,
+    "time_min": 30,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "After finishing homework at night, I usually read a few pages for pleasure. The desk lamp is turned low, light on the page, and the room is quiet enough to hear the clock tick. What I read are mostly old prose collections, short sentences about landscapes, old friends and seasonal terms. On a good passage I close the book and sit a while, and the night outside grows deeper. People today are busy with socializing, and a solid block of time for reading is hard to find. Yet these dozen pages under the lamp let me step back from the day's rush and stay quietly for a while; they last longer than the bustle I scroll through.",
+    "requirements": [
+      "习惯—感悟",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "夜里写完作业，我习惯再翻几页闲书。台灯压得低，光落在书页上，屋里静得听见时钟走针。读的多是旧散文集，句子不长，讲山水、旧人和节气。读到好段落，我合上书坐一会儿，窗外的夜反而更深。现在的人应酬忙，整块读书的时间难得。可灯下这十几页，让人从一天的匆忙里退出来，安安静静待一会儿，比刷到的热闹更经得住留。",
+    "notes": [
+      "「pleasure reading」闲书",
+      "「tick」走针",
+      "结尾对比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

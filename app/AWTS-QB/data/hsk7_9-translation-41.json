@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-41.json",
+    "title": "HSK7-9 翻译 · 旧书与时光",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "翻一本旧书，常从书页里掉出从前的夹物：一张车票、一片压干的花、一行随手写的小字。书是几年前读的，留下的记号却记着当时的人。纸页发黄，墨色也淡，可读的人还能想起那天的天气和心情。新书来得容易，可旧书里藏着时间的痕迹。一本本摞起来，不只是文字，也是自己走过的一段日子。翻到哪一页，就回到哪一段光景，这是新印刷的书给不了的。",
+    "requirements": [
+      "旧物—时光",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "Turning an old book, something often drops from its pages: a ticket, a pressed flower, a line of small writing scribbled down. The book was read years ago, yet the marks it keeps record the person one was then. Pages yellow, ink fading, but the reader still recalls that day's weather and mood. New books come easily, but old ones hold traces of time. Stacked one by one, they are not merely words but a stretch of days one has walked. Open to any page, and one returns to that stretch of time; this is something freshly printed books cannot give.",
+    "notes": [
+      "「压干的花」pressed flower",
+      "「记号」mark",
+      "结尾对比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

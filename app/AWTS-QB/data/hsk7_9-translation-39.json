@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-39.json",
+    "title": "HSK7-9 翻译 · 窗外的树",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "书桌窗外有一棵树，叶子绿了又黄，落了再长。我来时它还不高，几年过去，枝桠伸过了窗沿。刮风的日子叶子响成一片，下雪时枝上压着白。我埋头看书，它在窗外静静立着，像个不说话的伴。换季时它先变颜色，提醒我又过了一年。人忙起来顾不上留意周围，可这棵树一直在那儿，把看不见的时间，长成看得见的年轮。",
+    "requirements": [
+      "景物—感悟",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "Outside the study window stands a tree whose leaves turn green then yellow, fall and grow again. When I arrived it was still short; over the years its branches have reached past the sill. On windy days the leaves rustle in a mass, and in snow the boughs hold white. I bend over my books while it stands quietly outside, a companion who says nothing. At each season change it changes colour first, reminding me that another year has passed. Busy, people neglect what is around them, yet this tree has stayed there, growing invisible time into visible rings.",
+    "notes": [
+      "「枝桠」branch",
+      "「年轮」rings",
+      "结尾比喻"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

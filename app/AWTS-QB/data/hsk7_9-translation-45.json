@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-45.json",
+    "title": "HSK7-9 翻译 · 年节的味道",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "一进腊月，年就有了动静。集市上开始备年货，腊肉挂成一排，干果摊前挤满了人。家里扫房、擦窗，母亲陆续腌菜、炸丸子。小孩子数着日子等新衣和放炮。年味不是某一样东西，是这些准备一点点堆出来的。如今平时什么都买得到，可年还是要照旧俗过。一家人凑在一起，把旧的一年收好，再把新的一年盼起来。这股热乎气，就是年节留给人最实在的念想。",
+    "requirements": [
+      "民俗—抒情",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "Once the twelfth month arrives, the new year stirs. The fair starts stocking festival goods, cured meat hanging in rows, crowds packed before the dried-fruit stall. At home rooms are swept and windows wiped; mother pickles vegetables and fries meatballs one after another. Children count the days until new clothes and firecrackers. The festival taste is not one thing, but piled up little by little through these preparations. Now anything can be bought year-round, yet the year is still kept by old customs. The family gathers, putting away the old year and looking forward to the new. This warmth is the most solid memory the festival leaves behind.",
+    "notes": [
+      "「腊月」twelfth month",
+      "「腊肉」cured meat",
+      "结尾点题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

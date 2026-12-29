@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-36.json",
+    "title": "HSK7-9 翻译 · 雨后爬山",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "中译英",
+      "160-200字",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 120,
+    "words_max": 160,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次、语气与文化信息。",
+    "stem": "雨停的第二天，我约朋友去爬山。石阶被淋得发亮，路边的草叶挂着水珠。爬到半山腰，云从脚下过去，远处的楼和河都朦朦胧胧。山顶风大，把汗吹散，人站在高处说话声音都放轻。我们没有赶速度，走走停停，捡了几块好看的石头。下山时太阳出来，树林里透亮。登山不为到顶，倒是这一路上喘着气、望着云的时刻，让人从日常里抽离出来，看清自己本来的样子。",
+    "requirements": [
+      "叙事—感悟",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "The day after the rain stopped, I climbed the hill with a friend. The stone steps gleamed wet, and grass leaves by the path hung with droplets. Halfway up, clouds passed beneath our feet, and the distant buildings and river looked hazy. On the peak the wind was strong, blowing away the sweat, and people spoke softly at a height. We did not rush the pace, stopping and going, picking up a few fine stones. On the way down the sun came out, and the woods grew bright. Climbing is not for reaching the top; rather, these moments of breathing hard and watching the clouds pull one out of daily routine, to see oneself as one really is.",
+    "notes": [
+      "「石阶」stone steps",
+      "「半山腰」halfway up",
+      "结尾升华"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

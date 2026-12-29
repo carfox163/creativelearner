@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk7_9",
+    "type": "translation",
+    "file": "hsk7_9-translation-53.json",
+    "title": "HSK7-9 翻译 · A Bowl of Hot Soup",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK7-9",
+      "翻译",
+      "英译中",
+      "110-140词",
+      "HSK7-9 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 140,
+    "time_min": 30,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "On a cold evening, the first thing after getting home is a bowl of hot soup. It is radish and pork rib, rising with white steam; I hold it to warm my hands first. Going down, the stomach settles and the shoulders loosen. The day's tiredness seems to dissolve with this mouthful. No complex seasoning goes into the soup; it relies on slow simmering. However strong the wind outside, this one bowl indoors gives one confidence. In the end, life is not held up by big events alone; more often it is such mouthfuls of warmth that keep a person steady.",
+    "requirements": [
+      "细节—感悟",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "天冷的晚上，回到家先喝一碗热汤。汤是萝卜排骨炖的，冒着白气，捧在手里先暖一暖。喝下去，胃里踏实，肩膀也松下来。一天的疲惫好像跟着这口热汤化开。汤里不放复杂的料，靠慢炖的火候。外面风再大，屋里有这一碗，人就有了底气。日子说到底，不全是大事撑着，更多是这样一口一口的热乎，把人留在安稳里。",
+    "notes": [
+      "「pork rib」排骨",
+      "「slow simmer」慢炖",
+      "结尾升华"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk7_9",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
