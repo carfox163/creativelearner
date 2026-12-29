@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-57.json",
+    "title": "四级翻译 · 校园食堂",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "校园食堂"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "学校食堂是学生每日用餐的地方。窗口提供米饭、面食和各种蔬菜肉类，价格实惠。食堂注重卫生，餐具集中清洗消毒，用餐环境干净明亮。学生可以按自己的口味打饭，也能和同学边吃边聊。食堂不仅解决了就餐问题，也为同学之间的交流提供了方便。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The school canteen is where students have their meals every day. Its counters serve rice, noodles and various vegetables and meat at affordable prices. The canteen pays attention to hygiene: dishes are collected, washed and disinfected, and the dining hall is clean and bright. Students can choose dishes to their taste and chat with classmates while eating. The canteen not only solves the problem of meals but also makes it convenient for students to communicate.",
+    "notes": [
+      "食堂 canteen / dining hall",
+      "消毒 disinfect",
+      "实惠 affordable"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

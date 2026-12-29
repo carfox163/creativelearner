@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-53.json",
+    "title": "四级翻译 · 非物质文化遗产",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "非遗"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "非物质文化遗产包括民间技艺、传统音乐和节庆习俗等。它们代代相传，承载着一个民族的记忆与情感。随着时间推移，有些技艺面临失传的危险，需要年轻人接手学习。学校和社区通过展览、讲座保护这些遗产。留住它们，就是留住文化的根，也让后人了解先辈的智慧。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Intangible cultural heritage includes folk crafts, traditional music and festival customs. Passed down from generation to generation, it carries the memory and feelings of a people. As time goes by, some crafts face the risk of being lost and need young people to take them up. Schools and communities protect this heritage through exhibitions and lectures. Keeping it means keeping the roots of culture and letting later generations understand the wisdom of their ancestors.",
+    "notes": [
+      "非物质文化遗产 intangible cultural heritage",
+      "代代相传 passed down from generation to generation",
+      "失传 be lost / die out"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

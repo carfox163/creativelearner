@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-56.json",
+    "title": "四级翻译 · 环保包装",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "环保包装"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "过度包装造成了不少资源浪费。许多商品用精美的纸盒、丝带和泡沫层层包裹，拆开后包装大多被丢弃。近年来，商家开始改用简洁而可回收的材料，消费者也更愿意选择包装环保的产品。减少不必要的包装，既节约了材料，也减轻了环境负担。这一习惯，需要企业和消费者共同坚持。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Over-packaging has caused a good deal of waste. Many goods are wrapped in layers of fancy boxes, ribbons and foam, and most of the packaging is thrown away after being opened. In recent years, shops have begun to use simple, recyclable materials, and consumers prefer products with eco-friendly packaging. Reducing unnecessary packaging saves materials and eases the burden on the environment. This habit needs to be kept up by both companies and consumers.",
+    "notes": [
+      "包装 packaging",
+      "可回收 recyclable",
+      "环境负担 environmental burden"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

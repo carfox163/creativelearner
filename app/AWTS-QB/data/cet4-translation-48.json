@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-48.json",
+    "title": "四级翻译 · 城市公园",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "城市公园"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "城市里的公园是居民休闲的重要去处。清晨，老人在园中打太极、散步；傍晚，家长带着孩子在草坪上玩耍。公园里绿树成荫，湖边种满了花草，空气清新。不少公园免费开放，方便市民随时休息。一片安静的绿地，缓解了工作学习带来的紧张，也让城市生活更加宜人。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Parks are an important place for city residents to relax. In early morning, the elderly practise tai chi and take walks there; in the evening, parents bring their children to play on the lawn. The parks are shaded with green trees and lined by flowers and grass around the lake, with fresh air. Many parks are open free of charge, so citizens can rest there whenever they wish. A quiet green space relieves the tension from work and study and makes city life more pleasant.",
+    "notes": [
+      "公园 park",
+      "打太极 do tai chi",
+      "草坪 lawn"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

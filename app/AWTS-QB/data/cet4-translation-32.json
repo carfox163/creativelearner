@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-32.json",
+    "title": "四级翻译 · 民间剪纸",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "剪纸"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "剪纸是中国古老的民间艺术之一。艺人用一把剪刀在红纸上剪出花鸟、人物和吉祥图案，贴在窗户或门上增添节日气氛。一张剪纸往往凝结着普通人对生活的美好愿望。如今，许多学校把剪纸引入课堂，年轻人也开始喜欢这门手艺。作为非物质文化遗产，剪纸正在被更多人认识和传承。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Paper-cutting is one of the oldest folk arts in China. With a pair of scissors, artists cut flowers, birds, figures and lucky patterns out of red paper, which are then pasted on windows or doors to add a festive mood. A single paper-cut often carries ordinary people's good wishes for life. Nowadays, many schools have introduced paper-cutting into classes, and young people have begun to enjoy this craft. As an intangible cultural heritage, paper-cutting is being recognised and carried on by more people.",
+    "notes": [
+      "剪纸 paper-cutting",
+      "非物质文化遗产 intangible cultural heritage",
+      "传承 pass down / carry on"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-34.json",
+    "title": "四级翻译 · 国潮品牌",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "国潮"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "近年来，带有中国元素的国潮品牌受到年轻人追捧。它们把传统图案和现代设计结合起来，在服装、文具和饰品中融入东方审美。与外来品牌相比，这些国产品牌更了解本地消费者的喜好。越来越多的企业开始重视传统文化，用设计讲述中国故事。国潮的兴起，也反映出年轻人对自身文化的自信与热爱。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "In recent years, domestic brands featuring Chinese elements have become popular among young people. Combining traditional patterns with modern design, they bring Eastern aesthetics into clothing, stationery and accessories. Compared with foreign brands, these local products understand the preferences of domestic consumers better. More and more companies have begun to value traditional culture and use design to tell Chinese stories. The rise of this domestic trend also reflects young people's confidence in and love for their own culture.",
+    "notes": [
+      "国潮 brands with Chinese elements / domestic trend brands",
+      "东方审美 Eastern aesthetics",
+      "自信 confidence"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

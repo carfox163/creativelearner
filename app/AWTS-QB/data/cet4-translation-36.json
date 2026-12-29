@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-36.json",
+    "title": "四级翻译 · 老年人用手机",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "老年人"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "如今，越来越多的老年人开始使用智能手机。他们用手机与远方的子女视频通话，也能查看天气、阅读新闻。不过，不少老人面对复杂的菜单感到困难，容易受骗或误操作。社区志愿者经常开设培训班，耐心教老人拍照、发消息和扫码支付。帮助老人跨越数字鸿沟，已经成为社会关注的话题。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Nowadays, more and more elderly people have begun to use smartphones. They video-call their children living far away, check the weather and read news on the phone. However, many seniors find complex menus hard to follow and may fall for tricks or operate the phone by mistake. Community volunteers often run training classes, patiently teaching them to take photos, send messages and scan codes to pay. Helping the elderly cross the digital divide has become a topic of public concern.",
+    "notes": [
+      "智能手机 smartphone",
+      "数字鸿沟 digital divide",
+      "扫码支付 scan a code to pay"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-58.json",
+    "title": "四级翻译 · 太极拳",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "太极拳"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "太极拳是中国传统武术之一，动作缓慢柔和，讲究呼吸与身体的配合。清晨，常能在公园看到人们练习太极，他们神情平静，一招一式舒展从容。长期练习有助于放松身心，增强体质。如今，太极拳传到了海外，受到许多外国人的喜爱，成为中国文化对外交流的一部分。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Tai chi is one of the traditional Chinese martial arts, with slow, soft movements that combine breathing with body motion. In early morning, people can often be seen practising it in parks, calm in expression and moving each step in a relaxed, steady way. Long practice helps relax the mind and body and improves physical fitness. Today, tai chi has spread overseas and is loved by many foreigners, becoming part of China's cultural exchange with the world.",
+    "notes": [
+      "太极拳 tai chi",
+      "呼吸与身体配合 breathing and body movement",
+      "体质 physical fitness"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-37.json",
+    "title": "四级翻译 · 绿色出行",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "绿色出行"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "为减少污染，许多人选择绿色出行方式。短距离的路程步行或骑车，长距离则乘坐公交和地铁。自行车道在城市里越来越多，骑行既锻炼身体，又不排放尾气。不少家庭开始拼车上下班，减少了道路上的车辆数量。绿色出行不仅改善了环境，也让人们的生活更加健康和便利。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "To reduce pollution, many people choose green ways of travel. They walk or cycle for short trips and take buses and subways for longer ones. Cycle lanes are growing in number in cities, and cycling both exercises the body and produces no exhaust. Many families now carpool to work, which reduces the number of cars on the road. Green travel not only improves the environment but also makes people's lives healthier and more convenient.",
+    "notes": [
+      "绿色出行 green travel / low-carbon travel",
+      "尾气 exhaust emissions",
+      "拼车 carpool"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

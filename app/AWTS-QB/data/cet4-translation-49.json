@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-49.json",
+    "title": "四级翻译 · 节水节电",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "节水节电"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "节约水电是每个人都能做到的小事。随手关灯、修理漏水的水龙头，洗澡时间缩短一些，都能省下不少资源。在学校，老师提醒学生离开教室时关掉电灯和风扇。不少家庭开始关注电器的耗电量。养成节约的习惯，既减少了开支，也为保护环境出了一份力。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Saving water and electricity are small acts everyone can do. Turning off lights, repairing a leaking tap and shortening bath time can save a good deal of resources. At school, teachers remind students to switch off the lights and fans when leaving the classroom. Many families have begun to pay attention to the power their appliances use. Forming the habit of saving not only cuts costs but also does one's part to protect the environment.",
+    "notes": [
+      "节水节电 save water and electricity",
+      "水龙头 tap",
+      "资源 resource"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

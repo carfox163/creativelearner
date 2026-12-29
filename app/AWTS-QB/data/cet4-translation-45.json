@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-45.json",
+    "title": "四级翻译 · 传统服饰汉服",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "汉服"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "近年来，汉服重新走进年轻人的生活。这种传统服装宽袖长裙，面料讲究，款式随朝代而变化。年轻人在节日和文化活动中穿上汉服，拍照留念，向外界展示传统之美。与影视剧里的描写不同，真实的汉服讲究纹样与剪裁。它的流行，也带动了人们对传统服饰文化的关注。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "In recent years, Hanfu, the traditional clothing of the Han people, has returned to the lives of young people. This traditional dress has wide sleeves and long skirts, with fine fabrics and styles that varied by dynasty. Young people wear it at festivals and cultural events, take photos and show traditional beauty to the outside world. Unlike what appears in television dramas, real Hanfu pays attention to patterns and tailoring. Its popularity has also drawn people's attention to traditional clothing culture.",
+    "notes": [
+      "汉服 Hanfu / traditional Han clothing",
+      "纹样 pattern",
+      "剪裁 tailoring"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

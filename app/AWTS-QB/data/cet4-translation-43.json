@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-43.json",
+    "title": "四级翻译 · 志愿者服务",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "志愿者"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "志愿者活动在校园和社区中越来越常见。学生们利用课余时间帮助老人、整理图书或参与环保宣传。志愿服务不仅帮助了他人，也让志愿者学会合作与担当。许多人在活动中认识到自己能为社会做些什么。这份善意通过一次次服务传递下去，让身边的环境变得更加温暖。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Volunteer activities have become more common in schools and communities. In their spare time, students help the elderly, sort books or take part in environmental campaigns. Volunteer service helps others and teaches volunteers to cooperate and take responsibility. Through these activities, many realise what they can do for society. This kindness is passed on through repeated service, making the world around them warmer.",
+    "notes": [
+      "志愿者 volunteer",
+      "担当 responsibility",
+      "传递 pass on"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

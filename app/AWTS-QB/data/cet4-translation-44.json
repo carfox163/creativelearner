@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-44.json",
+    "title": "四级翻译 · 校园社团",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "校园社团"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "大学开学后，学生会通过社团招新了解各种兴趣组织。喜欢演讲的加入辩论社，爱好运动的加入球队，热爱音乐的则参加合唱团。社团活动安排在课后，不影响正常学习。在这里，学生结识志同道合的朋友，也锻炼了组织和表达能力。多彩的社团生活，是大学生活中重要的一部分。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "After the term begins, students learn about various interest groups through club recruitment. Those who enjoy speaking join the debating club, sports lovers join a team, and music fans take part in the choir. Club activities are held after class and do not interfere with normal study. Here, students make like-minded friends and practise organising and expressing themselves. The colourful club life is an important part of college life.",
+    "notes": [
+      "社团 club / society",
+      "辩论社 debating club",
+      "志同道合 like-minded"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

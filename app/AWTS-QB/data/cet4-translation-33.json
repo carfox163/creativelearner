@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-33.json",
+    "title": "四级翻译 · 江南水乡",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "江南水乡"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "江南水乡以小桥流水和白墙黑瓦闻名。河巷纵横交错，船只在窄窄的河道中往来穿行。清晨，两岸的茶馆冒着热气，居民在河边洗衣、聊天。这里的生活节奏缓慢而安宁，吸引了大量游客前来感受水乡风情。近年来，当地在发展旅游的同时，也努力保护着古老的街巷和传统建筑。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The water towns of southern China are famous for their bridges over flowing water and houses with white walls and dark tiled roofs. Canals and lanes run in every direction, and boats travel back and forth along the narrow waterways. In early morning, teahouses on both sides give off steam, while residents wash clothes and chat by the river. Life here moves slowly and peacefully, attracting many visitors who come to enjoy the waterside scenery. In recent years, while developing tourism, the local people have also worked to protect the old streets and traditional buildings.",
+    "notes": [
+      "水乡 water town",
+      "白墙黑瓦 white walls and dark tiled roofs",
+      "河道 canal / waterway"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

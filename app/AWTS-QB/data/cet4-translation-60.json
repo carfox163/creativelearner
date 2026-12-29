@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-60.json",
+    "title": "四级翻译 · 出行方式变迁",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "出行变迁"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "几十年来，人们的出行方式发生了很大变化。过去，出门主要靠步行和自行车；后来，公交车和私家车逐渐普及；如今，地铁、高铁和网约车让出行更加快捷。手机上可以随时查询路线、预约车辆。交通的进步缩短了路程，也让人们的生活更加便利。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Over the past decades, people's ways of travel have changed greatly. In the past, people mainly walked or cycled; later, buses and private cars gradually became common. Today, subways, high-speed rails and ride-hailing services make travel faster and easier. Routes can be checked and cars booked at any time on the phone. Transport progress has shortened journeys and made people's lives more convenient.",
+    "notes": [
+      "出行方式 ways of travel",
+      "高铁 high-speed rail",
+      "网约车 ride-hailing service"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-31.json",
+    "title": "四级翻译 · 端午节",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "端午节"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "端午节是中国最重要的传统节日之一，时间在农历五月初五。人们在这一天吃粽子、赛龙舟，纪念古代诗人屈原。粽子用糯米包成，里面常放红枣或肉类。龙舟比赛是节日里最热闹的活动，队员们在鼓声中划桨前进。如今，端午节已经走向世界，成为中国文化的一张名片。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The Dragon Boat Festival is one of the most important traditional festivals in China, falling on the fifth day of the fifth month in the lunar calendar. On this day, people eat zongzi and hold dragon boat races to honour the ancient poet Qu Yuan. Zongzi are made of glutinous rice, often filled with red dates or meat. The dragon boat race is the liveliest event of the festival, with rowers paddling forward to the beat of drums. Today, the festival has spread to the world and has become a calling card of Chinese culture.",
+    "notes": [
+      "粽子 zongzi / rice dumpling",
+      "龙舟赛 dragon boat race",
+      "农历 the lunar calendar"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

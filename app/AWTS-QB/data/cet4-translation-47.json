@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-47.json",
+    "title": "四级翻译 · 博物馆参观",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "博物馆"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "周末，不少家长带孩子走进博物馆，了解家乡的历史与文化。馆内陈列着古老的工具、服饰和艺术品，讲解员耐心地介绍每件展品的来历。孩子们一边观看，一边记下自己感兴趣的内容。参观博物馆，不仅增长了见识，也让年轻一代更加珍惜本地的文化遗产。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "On weekends, many parents take their children to museums to learn about the history and culture of their hometown. On display are ancient tools, clothing and works of art, and the guide patiently explains the background of each exhibit. While watching, the children note down what interests them. Visiting a museum not only broadens their knowledge but also makes the younger generation value local cultural heritage.",
+    "notes": [
+      "博物馆 museum",
+      "展品 exhibit",
+      "文化遗产 cultural heritage"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

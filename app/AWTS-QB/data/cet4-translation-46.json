@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-46.json",
+    "title": "四级翻译 · 地方美食火锅",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "火锅"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "火锅是中国广受欢迎的地方美食之一。一家人围坐在桌边，把肉片、蔬菜和豆腐放入滚烫的汤底中煮熟，边煮边吃。不同地区的汤底口味各异，有的麻辣鲜香，有的清淡醇厚。火锅不仅味道独特，也适合亲友团聚，在热气中分享亲情与友情。如今，不少火锅店开到了海外，让外国人也能尝到这道中国味道。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Hot pot is one of the most popular local foods in China. A family gathers around the table, cooking slices of meat, vegetables and tofu in a boiling broth and eating as they cook. The soup base varies by region: some are spicy and rich, while others are light and mellow. Hot pot not only has a unique taste but also suits family and friends, who share warmth and friendship in the rising steam. Today, many hot pot restaurants have opened overseas, letting foreigners taste this Chinese dish as well.",
+    "notes": [
+      "火锅 hot pot",
+      "汤底 soup base / broth",
+      "团聚 gather together"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

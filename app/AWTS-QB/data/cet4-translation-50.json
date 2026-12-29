@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-50.json",
+    "title": "四级翻译 · 乡村振兴",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "乡村振兴"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "近年来，许多乡村发生了可喜的变化。道路修到了家门口，网络覆盖了村庄，农产品通过快递销往城市。不少年轻人返乡创业，开办民宿和手工作坊。村里还建起了图书室和健身场地，老人孩子都有了去处。乡村的发展，让农民的生活更加富裕，也留住了熟悉的乡情与传统。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "In recent years, many villages have seen encouraging changes. Roads have been built to every doorstep, the internet covers the villages, and farm products are sold to cities by express delivery. Many young people have returned home to start businesses, running homestays and craft workshops. The villages have also built libraries and exercise grounds, giving the elderly and children a place to go. Rural development has made farmers' lives better-off while keeping the familiar warmth and traditions of the countryside.",
+    "notes": [
+      "乡村振兴 rural revitalisation",
+      "民宿 homestay / guesthouse",
+      "农产品 agricultural products"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

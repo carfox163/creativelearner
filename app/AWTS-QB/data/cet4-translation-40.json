@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-40.json",
+    "title": "四级翻译 · 家庭教育",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "家庭教育"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "家庭教育对孩子的成长有着深远影响。父母不仅要照顾孩子的生活，更要以身作则，培养他们诚实、善良和负责的品质。许多家长重视陪伴，利用周末带孩子户外活动，增进相互了解。良好的家庭氛围，能让孩子在安全感中长大，也为他们未来的学习和人际交往打下基础。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Family education has a deep influence on a child's growth. Parents should not only look after their daily life, but also set an example and help them develop honesty, kindness and a sense of responsibility. Many parents value companionship and take their children outdoors on weekends to understand each other better. A warm family atmosphere lets children grow up with a sense of security and lays a foundation for their later study and social relationships.",
+    "notes": [
+      "家庭教育 family education",
+      "以身作则 set an example",
+      "品质 character / quality"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

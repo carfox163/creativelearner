@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-39.json",
+    "title": "四级翻译 · 古镇旅游",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "古镇"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "许多游客喜欢到古镇游玩，感受慢节奏的传统生活。古镇里保留着石板路、老石桥和临河的民居，傍晚时分炊烟袅袅。当地居民开起小饭馆和手工艺品店，向客人介绍本地习俗。为了吸引游客，古镇也修复了部分旧宅，同时尽量保留原来的风貌。游客在这里既能放松身心，也能了解传统民俗。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Many tourists enjoy visiting ancient towns to experience the slow pace of traditional life. The old towns keep stone-paved roads, old stone bridges and houses along the river, where cooking smoke rises in the evening. Local residents run small restaurants and craft shops, introducing local customs to their guests. To attract visitors, the towns have repaired some old houses while trying to preserve their original look. Tourists here can relax and learn about traditional folk customs at the same time.",
+    "notes": [
+      "古镇 ancient water town",
+      "石板路 stone-paved road",
+      "民俗 folk customs"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

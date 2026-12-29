@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-51.json",
+    "title": "四级翻译 · 校园阅读",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "校园阅读"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "阅读是校园生活的重要部分。图书馆里安静有序，学生们在书架间寻找书籍，在窗边阅读笔记。除了教材，大家还读文学、历史和科普作品。许多老师鼓励学生写下读后感，与同学交流。长期坚持阅读，不仅开阔了眼界，也让人学会独立思考。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Reading is an important part of campus life. The library is quiet and orderly, where students search among the shelves and read their notes by the window. Beyond textbooks, they also read literature, history and popular science. Many teachers encourage students to write down their reflections and exchange ideas with classmates. Keeping up reading over time not only broadens the horizons but also teaches independent thinking.",
+    "notes": [
+      "读后感 reading reflection",
+      "科普 popular science",
+      "开阔眼界 broaden one's horizons"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

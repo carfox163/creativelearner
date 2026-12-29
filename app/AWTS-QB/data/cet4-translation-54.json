@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-54.json",
+    "title": "四级翻译 · 中外文化交流",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "文化交流"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "随着开放程度加深，中外文化交流日益频繁。外国朋友通过展览、电影和旅游认识中国的节日、饮食和艺术，中国人也了解了世界各地的文化。交流不是简单的模仿，而是在相互尊重中增进理解。通过语言学习和民间往来，两种文化得以对话，彼此的距离也越来越近。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "As China opens up further, cultural exchange between China and the world has grown increasingly frequent. Foreign friends learn about Chinese festivals, food and art through exhibitions, films and travel, while Chinese people come to know cultures around the world. Exchange is not simple imitation; it deepens understanding on the basis of mutual respect. Through language study and people-to-people contact, the two cultures can talk with each other, and the distance between them grows ever smaller.",
+    "notes": [
+      "文化交流 cultural exchange",
+      "相互尊重 mutual respect",
+      "民间往来 people-to-people contact"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-35.json",
+    "title": "四级翻译 · 校园读书节",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "读书节"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "学校每年举办读书节，鼓励学生多读好书。活动期间，图书馆举办新书展览和读书分享会，班级还组织了朗读比赛。学生可以把自己喜欢的书籍推荐给同学，交流阅读感受。不少老师认为，读书不仅增长知识，也能培养独立思考的能力。读书节结束后，许多学生仍保持着每天阅读的习惯。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The school holds a reading festival every year to encourage students to read more good books. During the festival, the library holds new book exhibitions and book-sharing sessions, and classes organise recitation contests. Students can recommend their favourite books to classmates and exchange their reading impressions. Many teachers believe that reading not only adds to knowledge but also develops the ability to think independently. After the festival ends, many students still keep the habit of reading every day.",
+    "notes": [
+      "读书节 reading festival",
+      "读书分享会 book-sharing session",
+      "独立思考 independent thinking"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-52.json",
+    "title": "四级翻译 · 老年教育",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "老年教育"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "老年大学为退休后的老人提供了新的学习机会。在这里，他们学习书法、唱歌和智能手机操作，也参加集体活动。课堂上没有考试压力，大家凭兴趣相聚。许多老人说，学习让生活更加充实，也认识了新朋友。老年教育不仅丰富了晚年生活，也帮助老人保持积极的心态。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Universities for the elderly offer retired people new learning opportunities. Here, they learn calligraphy, singing and how to use smartphones, and join group activities. There is no exam pressure in class, and they gather out of shared interest. Many seniors say learning makes their life fuller and brings them new friends. Elderly education not only enriches later life but also helps them keep a positive attitude.",
+    "notes": [
+      "老年大学 university for the elderly",
+      "书法 calligraphy",
+      "充实 fulfilling"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

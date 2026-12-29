@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-38.json",
+    "title": "四级翻译 · 中国瓷器",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "瓷器"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "瓷器是中国古代伟大的发明之一，曾通过丝绸之路远销海外。中国瓷器造型优美，釉色温润，既有实用价值，也具艺术美感。宋代以后，瓷器烧制技艺不断成熟，各地形成了不同风格的名窑。如今，中国瓷器仍是中外文化交流的重要内容，受到各国收藏者的喜爱。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Porcelain is one of the great inventions of ancient China and was once sold overseas through the Silk Road. Chinese porcelain has elegant shapes and a warm glaze, carrying both practical value and artistic beauty. After the Song Dynasty, the craft of firing porcelain grew steadily mature, and famous kilns with different styles emerged in various regions. Today, Chinese porcelain remains an important part of cultural exchange between China and the world and is loved by collectors everywhere.",
+    "notes": [
+      "瓷器 porcelain / china",
+      "釉色 glaze colour",
+      "名窑 famous kiln"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

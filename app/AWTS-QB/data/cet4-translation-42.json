@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "translation",
+    "file": "cet4-translation-42.json",
+    "title": "四级翻译 · 线上购物",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "翻译",
+      "中译英",
+      "线上购物"
+    ],
+    "words_min": 55,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与搭配，句子可以短一些。",
+    "stem": "网络购物已成为日常生活的一部分。人们在手机上浏览商品、比较价格，快递很快送到家中。电商平台提供了丰富的选择，也给小店打开了新的销路。与此同时，消费者需要看清商品描述，避免冲动下单。线上购物节省了时间，也改变了人们挑选商品的方式。",
+    "requirements": [
+      "忠实原意，数字、专名准确",
+      "句式符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Online shopping has become part of daily life. People browse goods and compare prices on their phones, and the delivery arrives at home soon. E-commerce platforms offer a rich choice of products and open new sales channels for small shops. At the same time, consumers need to read product descriptions carefully and avoid impulse buying. Online shopping saves time and has changed the way people choose goods.",
+    "notes": [
+      "网络购物 online shopping",
+      "电商平台 e-commerce platform",
+      "冲动下单 impulse buying"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 6
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 6
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 3
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
