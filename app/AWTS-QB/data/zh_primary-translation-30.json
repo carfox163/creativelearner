@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_primary",
+  "type": "translation",
+  "file": "zh_primary-translation-30.json",
+  "title": "小学语文翻译 · 增广贤文（节选）",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "小学语文",
+   "翻译",
+   "古诗今译",
+   "40-90字"
+  ],
+  "words_min": 40,
+  "words_max": 90,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+  "stem": "原文：读书须用意，一字值千金。一年之计在于春，一日之计在于晨。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+  "requirements": [
+   "字词意思译准，不漏译",
+   "句子通顺，像现代汉语说话",
+   "保留原诗／原文的语气"
+  ]
+ },
+ "reference": {
+  "model": "读书要用心思，一个字的价值抵得上千金。一年的打算要放在春天，一天的打算要放在早晨。",
+  "notes": [
+   "“用意”＝用心思，不是“有意思”。",
+   "两个“计”都是“打算、谋划”。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_primary",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

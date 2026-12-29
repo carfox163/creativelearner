@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_junior",
+  "type": "translation",
+  "file": "zh_junior-translation-14.json",
+  "title": "初中语文翻译 · 桃花源记（节选）",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "初中语文",
+   "翻译",
+   "文言今译",
+   "60-120字"
+  ],
+  "words_min": 60,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "把下面这段文言文翻译成现代汉语，重点字词要落到实处，句子要通顺，不要一句一句硬译。",
+  "stem": "原文：土地平旷，屋舍俨然，有良田、美池、桑竹之属。阡陌交通，鸡犬相闻。\n任务：把上面这段原文翻译成现代汉语，60—120 字。",
+  "requirements": [
+   "关键字词落实，注意古今异义与词类活用",
+   "句子通顺，避免逐字硬译",
+   "保留原文语气与层次"
+  ]
+ },
+ "reference": {
+  "model": "土地平坦开阔，房屋整整齐齐，有肥沃的田地、美丽的池塘和桑树竹林之类。田间小路纵横交错，村落间能听到鸡鸣狗叫的声音。",
+  "notes": [
+   "“俨然”是整齐的样子。",
+   "“阡陌”是田间小路；“交通”是交错相通。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_junior",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_senior",
+  "type": "translation",
+  "file": "zh_senior-translation-10.json",
+  "title": "高中语文翻译 · 陈情表·祖母病危",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "高中语文",
+   "翻译",
+   "文言今译",
+   "80-160字"
+  ],
+  "words_min": 80,
+  "words_max": 160,
+  "time_min": 25
+ },
+ "task": {
+  "direction": "把下面这段文言文翻译成现代汉语，注意句式特点（判断句、被动句、宾语前置等）与上下文逻辑，译完要能读通。",
+  "stem": "原文：但以刘日薄西山，气息奄奄，人命危浅，朝不虑夕。\n任务：把上面这段原文翻译成现代汉语，80—160 字。",
+  "requirements": [
+   "落实重点实词、虚词与句式（判断句、被动句、宾语前置等）",
+   "语篇连贯，注意上下句的逻辑关系",
+   "保留议论文／抒情文的语气"
+  ]
+ },
+ "reference": {
+  "model": "只是因为祖母刘氏像太阳快要落山一样，气息微弱，生命垂危，早上活着顾不上晚上会怎样。我实在不能离开她。",
+  "notes": [
+   "“薄”是迫近，不是“薄薄的一层”。",
+   "“危浅”是危急短促；“不虑夕”是顾不到晚上。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_senior",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

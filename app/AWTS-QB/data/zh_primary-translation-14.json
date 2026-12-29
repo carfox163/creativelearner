@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_primary",
+  "type": "translation",
+  "file": "zh_primary-translation-14.json",
+  "title": "小学语文翻译 · 游子吟",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "小学语文",
+   "翻译",
+   "古诗今译",
+   "40-90字"
+  ],
+  "words_min": 40,
+  "words_max": 90,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+  "stem": "原文：慈母手中线，游子身上衣。临行密密缝，意恐迟迟归。谁言寸草心，报得三春晖。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+  "requirements": [
+   "字词意思译准，不漏译",
+   "句子通顺，像现代汉语说话",
+   "保留原诗／原文的语气"
+  ]
+ },
+ "reference": {
+  "model": "慈爱的母亲手里拿着针线，缝的是将要远行的儿子身上的衣裳。临出发前她密密地缝着，怕的是儿子很久才能回来。谁说像小草那样微弱的心意，能报答得了春天阳光般的母爱呢。",
+  "notes": [
+   "“意恐”＝心里担心。",
+   "“寸草心”“三春晖”是比喻，要译出“子女的心意”与“母亲的恩情”。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_primary",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

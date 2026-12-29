@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_junior",
+  "type": "translation",
+  "file": "zh_junior-translation-21.json",
+  "title": "初中语文翻译 · 孙权劝学（节选）",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "初中语文",
+   "翻译",
+   "文言今译",
+   "60-120字"
+  ],
+  "words_min": 60,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "把下面这段文言文翻译成现代汉语，重点字词要落到实处，句子要通顺，不要一句一句硬译。",
+  "stem": "原文：卿今当涂掌事，不可不学！孤岂欲卿治经为博士邪？但当涉猎，见往事耳。\n任务：把上面这段原文翻译成现代汉语，60—120 字。",
+  "requirements": [
+   "关键字词落实，注意古今异义与词类活用",
+   "句子通顺，避免逐字硬译",
+   "保留原文语气与层次"
+  ]
+ },
+ "reference": {
+  "model": "你现在当权管事，不可以不学习！我难道是想要你研究儒家经典去做专掌经学的学官吗？只是应当粗略地阅读，了解历史罢了。",
+  "notes": [
+   "“卿”“孤”都是称呼，可译成“你”“我”。",
+   "“治经”是研究经典；“涉猎”是粗略阅读。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_junior",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

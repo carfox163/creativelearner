@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_primary",
+  "type": "translation",
+  "file": "zh_primary-translation-10.json",
+  "title": "小学语文翻译 · 江雪",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "小学语文",
+   "翻译",
+   "古诗今译",
+   "40-90字"
+  ],
+  "words_min": 40,
+  "words_max": 90,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+  "stem": "原文：千山鸟飞绝，万径人踪灭。孤舟蓑笠翁，独钓寒江雪。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+  "requirements": [
+   "字词意思译准，不漏译",
+   "句子通顺，像现代汉语说话",
+   "保留原诗／原文的语气"
+  ]
+ },
+ "reference": {
+  "model": "所有的山上都看不见一只飞鸟，所有的路上都没有一个行人的脚印。只有一叶孤舟上，一位披蓑衣戴斗笠的老翁，独自在寒冷的江面上冒着雪钓鱼。",
+  "notes": [
+   "“绝”“灭”都是“没有了”，要译出空寂的感觉。",
+   "“蓑笠”是蓑衣和斗笠，可用“披着蓑衣、戴着斗笠”展开。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_primary",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

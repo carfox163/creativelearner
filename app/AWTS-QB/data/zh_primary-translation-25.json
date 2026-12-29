@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_primary",
+  "type": "translation",
+  "file": "zh_primary-translation-25.json",
+  "title": "小学语文翻译 · 伯牙鼓琴（节选）",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "小学语文",
+   "翻译",
+   "古诗今译",
+   "40-90字"
+  ],
+  "words_min": 40,
+  "words_max": 90,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+  "stem": "原文：伯牙鼓琴，锺子期听之。方鼓琴而志在太山，锺子期曰：“善哉乎鼓琴，巍巍乎若太山。”\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+  "requirements": [
+   "字词意思译准，不漏译",
+   "句子通顺，像现代汉语说话",
+   "保留原诗／原文的语气"
+  ]
+ },
+ "reference": {
+  "model": "伯牙弹琴，锺子期在旁听。伯牙弹琴时心里想着高山，锺子期就说：“弹得真好啊，高高的样子就像泰山一样。”",
+  "notes": [
+   "“鼓”在这里是“弹”，不是鼓。",
+   "“善哉乎”是赞叹，要译出感叹语气。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_primary",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

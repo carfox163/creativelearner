@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_junior",
+  "type": "translation",
+  "file": "zh_junior-translation-26.json",
+  "title": "初中语文翻译 · 鱼我所欲也（节选）",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "初中语文",
+   "翻译",
+   "文言今译",
+   "60-120字"
+  ],
+  "words_min": 60,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "把下面这段文言文翻译成现代汉语，重点字词要落到实处，句子要通顺，不要一句一句硬译。",
+  "stem": "原文：生，亦我所欲也；义，亦我所欲也。二者不可得兼，舍生而取义者也。\n任务：把上面这段原文翻译成现代汉语，60—120 字。",
+  "requirements": [
+   "关键字词落实，注意古今异义与词类活用",
+   "句子通顺，避免逐字硬译",
+   "保留原文语气与层次"
+  ]
+ },
+ "reference": {
+  "model": "生命是我想要的，道义也是我想要的。如果两者不能同时得到，那就舍弃生命而选取道义。",
+  "notes": [
+   "“所欲”＝所想要的。",
+   "“得兼”＝同时得到。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_junior",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

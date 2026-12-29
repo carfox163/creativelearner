@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_primary",
+  "type": "translation",
+  "file": "zh_primary-translation-06.json",
+  "title": "小学语文翻译 · 望庐山瀑布",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "小学语文",
+   "翻译",
+   "古诗今译",
+   "40-90字"
+  ],
+  "words_min": 40,
+  "words_max": 90,
+  "time_min": 15
+ },
+ "task": {
+  "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+  "stem": "原文：日照香炉生紫烟，遥看瀑布挂前川。飞流直下三千尺，疑是银河落九天。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+  "requirements": [
+   "字词意思译准，不漏译",
+   "句子通顺，像现代汉语说话",
+   "保留原诗／原文的语气"
+  ]
+ },
+ "reference": {
+  "model": "阳光照着香炉峰，升起一片紫色的云雾，远远望去，瀑布像一条白练挂在山前的河面上。水流飞泻直下，足有三千尺长，让人怀疑是银河从高高的天上落了下来。",
+  "notes": [
+   "“挂前川”是像挂着的布匹，要译出这个比喻。",
+   "“三千尺”是夸张，保留夸张语气，不要改成确数。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_primary",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

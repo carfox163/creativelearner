@@ -203,10 +203,25 @@
     refresh: render
   };
 
+  // 登录时若密码被自动修正（全角→半角 / 去首尾空白）才通过，落地页给一条一次性提示
+  function showPwdFixNote() {
+    var note = "";
+    try { note = sessionStorage.getItem("cl_pwd_fix_note") || ""; sessionStorage.removeItem("cl_pwd_fix_note"); } catch (e) { return; }
+    if (!note) return;
+    var d = document.createElement("div");
+    d.textContent = note;
+    d.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:9999;max-width:92vw;" +
+      "background:#fdf9ef;border:1px solid #e6cf9a;color:#8c6113;border-radius:10px;padding:9px 14px;font-size:13px;" +
+      "line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.12)";
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 12000);
+  }
+
   function boot() {
     // 账号登录页自带「登录 / 注册」与返回主页入口，不再挂载账号条，避免重复
     if (/\/app\/00-/.test(location.pathname)) return;
     render();
+    showPwdFixNote();
     if (window.CLAuth && window.CLAuth.onChange) {
       window.CLAuth.onChange(function () { render(); });
     }

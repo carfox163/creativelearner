@@ -305,6 +305,7 @@
     btn.disabled=false; btn.textContent="登录";
     if(!r.ok){ $("loginErr").textContent=r.error; return; }
     try{ localStorage.setItem(LS_LAST, acc); }catch(e){}
+    if(r.fixed){ try{ sessionStorage.setItem("cl_pwd_fix_note","登录成功，但密码是自动修正后通过的："+r.fixed+"。建议到「已登录 → 修改密码」把密码改成你平时稳定的写法。"); }catch(e){} }
     var profile=await CLAuth.getProfile(true);
     if(afterLogin(profile)) return;
     await refresh();

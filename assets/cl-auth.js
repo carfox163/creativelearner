@@ -159,9 +159,31 @@
     return signed;
   }
 
-  // 登录：账号 + 密码（先试无碰撞 hex 伪邮箱，失败回退旧 slug 伪邮箱以兼容存量账号）
+  // 密码常见误输入的兜底归一：中文输入法打出的全角字符、复制粘贴/手机输入法带入的首尾空白。
+  // 账号是标识 → 直接归一；密码按「原样优先、再试归一版」的顺序尝试，绝不改写真正写入的密码。
+  function toHalfText(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\uFF01-\uFF5E]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+      .replace(/\u3000/g, " ");
+  }
+  function pwdVariants(pwd) {
+    var raw = String(pwd == null ? "" : pwd);
+    var list = [{ v: raw, fix: "" }];
+    var half = toHalfText(raw);
+    if (half !== raw) list.push({ v: half, fix: "已把全角字符按半角处理" });
+    var cut = raw.trim();
+    if (cut !== raw && !list.some(function (x) { return x.v === cut; })) list.push({ v: cut, fix: "已去掉密码首尾空白" });
+    var both = toHalfText(raw).trim();
+    if (!list.some(function (x) { return x.v === both; })) list.push({ v: both, fix: "已把全角字符按半角处理并去掉首尾空白" });
+    return list.slice(0, 4);
+  }
+
+  // 登录：账号 + 密码。
+  // 账号历史上存在两种伪邮箱（hex 新口径 / slug 旧口径），未必都存在 → 逐个形态试；
+  // 密码先原样，再试全角→半角、去首尾空白的归一版，命中即记住「修过什么」告知用户。
+  // 遇到限流/网络类错误立刻停手（越试越锁），并明确说明「不是密码错误」。
   async function signIn(account, password) {
-    var acc = String(account == null ? "" : account).trim();
+    var acc = toHalfText(String(account == null ? "" : account).trim()).trim();
     var pwd = String(password == null ? "" : password);
     if (!acc) return { ok: false, error: "请填写账号" };
     if (!pwd) return { ok: false, error: "请填写密码" };
@@ -169,12 +191,27 @@
     var c = await ensureClient();
     if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
 
-    var res = await c.auth.signInWithPassword({ email: hexAccount(acc) + "@student.local", password: pwd });
-    if (res.error) {
-      // 存量账号（自助注册口径升级前 / 早期后台建号）仍使用 slug 伪邮箱，回退一次
-      var legacy = await c.auth.signInWithPassword({ email: slugAccount(acc) + "@student.local", password: pwd });
-      if (legacy.error) return { ok: false, error: friendlyError(res.error), user: null };
-      res = legacy;
+    var forms = [hexAccount(acc) + "@student.local"];
+    var slugMail = slugAccount(acc) + "@student.local";
+    if (slugMail !== forms[0]) forms.push(slugMail);
+
+    var vars = pwdVariants(pwd);
+    var res = null, usedFix = "", lastMsg = "";
+    for (var vi = 0; vi < vars.length && !res; vi++) {
+      for (var fi = 0; fi < forms.length && !res; fi++) {
+        var r = await c.auth.signInWithPassword({ email: forms[fi], password: vars[vi].v });
+        if (!r.error) { res = r; usedFix = vars[vi].fix; break; }
+        lastMsg = String((r.error && r.error.message) || "");
+        if (/rate limit|too many|security purposes|failed to fetch|network|fetch failed/i.test(lastMsg)) {
+          return { ok: false, error: "登录请求过于频繁或网络异常，请等 1 分钟再试（这不是密码错误）", user: null };
+        }
+      }
+    }
+    if (!res) {
+      return {
+        ok: false, user: null,
+        error: "账号或密码不正确。请核对：① 账号填的是登录账号（不是姓名）；② 密码区分大小写；③ 用中文输入法时没有打出全角字母、末尾没带空格。仍不行请按登录页提示联系老师，在后台重置密码。"
+      };
     }
     profileCache = null;
     // 禁用账号拦截：拉取档案，若已被禁用则立即登出并提示
@@ -195,7 +232,7 @@
         }).catch(function () {});
       }
     } catch (e) {}
-    return { ok: true, error: "", user: res.data.user };
+    return { ok: true, error: "", user: res.data.user, fixed: usedFix };
   }
 
   async function signOut() {
@@ -331,6 +368,7 @@
     roleLabel: roleLabel,
     toolLabel: toolLabel,
     slugAccount: slugAccount,
-    hexAccount: hexAccount
+    hexAccount: hexAccount,
+    toHalfText: toHalfText
   };
 })();

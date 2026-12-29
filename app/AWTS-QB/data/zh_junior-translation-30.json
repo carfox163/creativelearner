@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_junior",
+  "type": "translation",
+  "file": "zh_junior-translation-30.json",
+  "title": "初中语文翻译 · 木兰诗（节选）",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "初中语文",
+   "翻译",
+   "文言今译",
+   "60-120字"
+  ],
+  "words_min": 60,
+  "words_max": 120,
+  "time_min": 20
+ },
+ "task": {
+  "direction": "把下面这段文言文翻译成现代汉语，重点字词要落到实处，句子要通顺，不要一句一句硬译。",
+  "stem": "原文：万里赴戎机，关山度若飞。朔气传金柝，寒光照铁衣。\n任务：把上面这段原文翻译成现代汉语，60—120 字。",
+  "requirements": [
+   "关键字词落实，注意古今异义与词类活用",
+   "句子通顺，避免逐字硬译",
+   "保留原文语气与层次"
+  ]
+ },
+ "reference": {
+  "model": "奔赴万里之外的战场，像飞一样越过一道道关口和山岭。北方的寒气传送着打更的声音，清冷的月光照着战士的铠甲。",
+  "notes": [
+   "“戎机”指战争、战场。",
+   "“度”通“渡”，是越过；“金柝”是打更用的器具。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_junior",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -122,6 +122,49 @@ function hexAccount(account) {
   return out;
 }
 
+// 账号 → 旧 slug 伪邮箱前缀（早期后台建号口径，登录端仍会回退兼容）
+function slugAccount(account) {
+  return String(account == null ? "" : account).trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+}
+
+// 同一账号可能并存「hex 伪邮箱」与「旧 slug 伪邮箱」两个 auth 用户：
+// 只改一个，登录时命中另一个就会报「密码错误」，所以重置密码必须全改。
+async function listAllAuthUsers(maxPages) {
+  const out = [];
+  const pages = maxPages || 5;
+  for (let page = 1; page <= pages; page++) {
+    const r = await fetch(SUPABASE_URL + "/auth/v1/admin/users?page=" + page + "&per_page=1000", { headers: sbHeaders() });
+    if (!r.ok) break;
+    const d = await r.json().catch(function () { return {}; });
+    const list = Array.isArray(d.users) ? d.users : [];
+    for (let i = 0; i < list.length; i++) out.push(list[i]);
+    if (list.length < 1000) break;
+  }
+  return out;
+}
+
+function emailsOfAccount(account) {
+  const acc = String(account == null ? "" : account).trim();
+  if (!acc) return [];
+  return Array.from(new Set([hexAccount(acc) + "@student.local", slugAccount(acc) + "@student.local"]));
+}
+
+// 把某账号所有同源 auth 用户（hex / slug）的密码统一改成同一个值
+async function setPasswordEverywhere(account, mainId, pwd, preloaded) {
+  const want = new Set(emailsOfAccount(account).map(function (e) { return e.toLowerCase(); }));
+  const all = preloaded || (want.size ? await listAllAuthUsers() : []);
+  let targets = all.filter(function (u) { return u && want.has(String(u.email || "").toLowerCase()); });
+  if (!targets.length && mainId) targets = [{ id: mainId, email: "" }]; // 兜底：至少改主档案那一个
+  const res = [];
+  for (let i = 0; i < targets.length; i++) {
+    const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(targets[i].id), {
+      method: "PUT", headers: sbHeaders(), body: JSON.stringify({ password: pwd })
+    });
+    res.push({ id: targets[i].id, email: targets[i].email || "", ok: up.ok });
+  }
+  return res;
+}
+
 function clean(v, max) {
   const s = String(v == null ? "" : v).trim();
   return max ? s.slice(0, max) : s;
@@ -1836,6 +1879,7 @@ export default async (req) => {
     if (!ids.length) return json(400, { error: "没有选中学生" });
     const given = String(body.password || "");
     const out = [];
+    const allAuth = await listAllAuthUsers();   // 一次拉全量，循环内只做内存匹配，避免逐账号翻页
     for (let i = 0; i < ids.length; i++) {
       const sid = String(ids[i] || "");
       const pg = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(sid) + "&select=id,role,class_name,student_code,student_no&limit=1", { headers: sbHeaders() });
@@ -1846,10 +1890,9 @@ export default async (req) => {
       if (!classAllowed(actor, st.class_name || "")) { out.push({ id: sid, ok: false, error: "不在你的管辖范围" }); continue; }
       const pwd = given || st.student_code || "";
       if (pwd.length < 6) { out.push({ id: sid, ok: false, error: "该生没有学号，无法按学号重置，请指定密码" }); continue; }
-      const rp = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(sid), {
-        method: "PUT", headers: sbHeaders(), body: JSON.stringify({ password: pwd })
-      });
-      out.push({ id: sid, ok: rp.ok, account: st.student_no, error: rp.ok ? "" : "重置失败" });
+      const rpArr = await setPasswordEverywhere(st.student_no, sid, pwd, allAuth);
+      const okOne = rpArr.some(function (x) { return x.ok; });
+      out.push({ id: sid, ok: okOne, account: st.student_no, error: okOne ? "" : "重置失败" });
     }
     const okN = out.filter(function (x) { return x.ok; }).length;
     await auditLog(req, actor, "reset-batch", { type: "batch", id: null, account: "" }, { total: out.length, success: okN, ids: ids.slice(0, 200) });
@@ -1958,12 +2001,11 @@ export default async (req) => {
         if (!pwd) return json(400, { error: "该账号既没有学号也没有账号名，无法默认重置，请指定密码" });
       }
       if (pwd.length < 6) return json(400, { error: "新密码至少 6 位" });
-      const up = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
-        method: "PUT", headers: sbHeaders(), body: JSON.stringify({ password: pwd })
-      });
-      if (!up.ok) { const d = await up.json().catch(function () { return {}; }); return json(up.status, { error: "重置密码失败", detail: d }); }
-      await auditLog(req, actor, "reset-password", { type: target.role === "student" ? "student" : "account", id: id, account: target.student_no }, { by_student_code: byCode });
-      return json(200, { ok: true, message: byCode ? ("密码已重置为学号（" + pwd + "），学生登录后可在「我的账号」自行修改") : "密码已重置" });
+      const synced = await setPasswordEverywhere(target.student_no, id, pwd);
+      if (!synced.some(function (x) { return x.ok; })) return json(502, { error: "重置密码失败", detail: synced });
+      await auditLog(req, actor, "reset-password", { type: target.role === "student" ? "student" : "account", id: id, account: target.student_no }, { by_student_code: byCode, synced: synced.length });
+      const syncedNote = synced.length > 1 ? ("（已同步该账号的 " + synced.length + " 个登录档案）") : "";
+      return json(200, { ok: true, message: (byCode ? ("密码已重置为学号（" + pwd + "），学生登录后可在「我的账号」自行修改") : "密码已重置") + syncedNote });
     }
 
     return json(400, { error: "未知操作" });

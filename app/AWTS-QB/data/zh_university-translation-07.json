@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "zh_university",
+  "type": "translation",
+  "file": "zh_university-translation-07.json",
+  "title": "大学语文翻译 · 荀子·天论",
+  "task_kind": "zh_trans",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "大学语文",
+   "翻译",
+   "文言今译",
+   "100-180字"
+  ],
+  "words_min": 100,
+  "words_max": 180,
+  "time_min": 30
+ },
+ "task": {
+  "direction": "把下面这段文言文论／序跋翻译成现代汉语，注意术语与典故的准确对应，译文要保留论说的严密与文采。",
+  "stem": "原文：天行有常，不为尧存，不为桀亡。\n任务：把上面这段原文翻译成现代汉语，100—180 字。",
+  "requirements": [
+   "准确处理文论术语与典故",
+   "句式合乎现代汉语，不逐字硬译",
+   "保留论说的严密与文采"
+  ]
+ },
+ "reference": {
+  "model": "自然界的运行有它固定的规律，不因为尧贤明而存在，也不因为桀暴虐而消失。所以人应当掌握规律来为自己服务。",
+  "notes": [
+   "“常”是常规、规律。",
+   "两个“为”都读 wèi，是“因为”。"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "words",
+   "name": "词句落实",
+   "max": 6,
+   "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+  },
+  {
+   "dim": "fluency",
+   "name": "通顺自然",
+   "max": 5,
+   "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+  },
+  {
+   "dim": "style",
+   "name": "文体语气",
+   "max": 4,
+   "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-zh_university",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
