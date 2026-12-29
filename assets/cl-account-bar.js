@@ -32,6 +32,9 @@
     ".clab-light .clab-user{border-color:#d4e2e7;color:#1d2b34;background:#fff}",
     ".clab-avatar{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;background:#1f7a8c;flex:none}",
     ".clab-name{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".clab-float-host{position:fixed;top:10px;right:12px;z-index:9000;margin-left:0}",
+    ".clab-float-host .clab{background:rgba(255,255,255,.96);border:1px solid #e3ecef;border-radius:999px;padding:3px 6px;box-shadow:0 4px 14px rgba(20,60,70,.12)}",
+    "@media(max-width:720px){.clab-float-host{top:6px;right:6px}.clab-float-host .clab-name{max-width:72px}}",
     ".clab-role{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:#e6f1f3;color:#155866}",
     ".clab-dark .clab-role{background:rgba(255,255,255,.22);color:#fff}",
     ".clab-caret{font-size:9px;opacity:.8}",
@@ -74,13 +77,28 @@
 
   function findHost() {
     var slot = document.getElementById("cl-account-slot");
-    if (slot) return { el: slot, dark: !!slot.closest("header.hero,.hero,.dark") };
+    if (slot) {
+      // 槽位落在登录后才显示 / 会被页面脚本重写的容器（学习台、管理台的 #main/#gate/.hidden）内时，
+      // 账号条会随之被隐藏或清空，改走右上角浮动宿主
+      var fragile = slot.closest("#main, #gate, .gate, .hidden");
+      if (!fragile) return { el: slot, dark: !!slot.closest("header.hero,.hero,.dark") };
+    }
     // 深色头图页：header.hero / header.top 里的 .brand-row（题库页用的是 header.top）
     var brand = document.querySelector("header.hero .brand-row, header.top .brand-row");
     if (brand) return { el: brand, dark: !!brand.closest("header.hero,.hero,.dark,header.top") };
     var top = document.querySelector(".top");
     if (top) return { el: top, dark: false };
-    return null;
+    // 兜底：无头部容器的页面（学习台 / 管理控制台 / 名册等 .wrap 结构）用右上角浮动容器，
+    // 不插入任何页面结构，避免影响原有布局；小屏自动收窄，不遮挡主内容
+    var host = document.getElementById("clab-float");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "clab-float";
+      host.className = "clab-float-host";
+      // 挂到 documentElement 而非 body：页面脚本重写 body.innerHTML 时不会被连带清掉
+      (document.documentElement || document.body).appendChild(host);
+    }
+    return { el: host, dark: false, floating: true };
   }
 
   var current = { profile: null, session: null };
@@ -167,22 +185,59 @@
     } catch (e) {}
   }
 
+  // 从本地会话缓存里同步取一份用户信息：首屏立即画出账号条，不必等 Supabase 两次网络往返
+  function cachedProfile() {
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (/^sb-.*-auth-token$/.test(k)) keys.push(k);
+      }
+      for (var j = 0; j < keys.length; j++) {
+        var v = JSON.parse(localStorage.getItem(keys[j]) || "null");
+        if (Array.isArray(v)) v = v[0];
+        var uu = v && (v.user || (v.currentSession && v.currentSession.user));
+        if (!uu) continue;
+        var um = uu.user_metadata || {};
+        return {
+          real_name: um.real_name || um.nickname || String(uu.email || "").split("@")[0],
+          role: um.role || "student",
+          student_no: um.student_no || um.student_code || "",
+          _cached: true
+        };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  var lastPaintKey = "";
+
+  function paint(host, hostInfo, profile) {
+    var key = (profile && (profile.id || profile.real_name) || "guest") + (hostInfo.dark ? "|d" : "|l");
+    var existing = host.querySelector(":scope > .clab");
+    if (existing && key === lastPaintKey) return;
+    lastPaintKey = key;
+    var next = profile ? buildUser(host, hostInfo.dark, profile) : buildGuest(host, hostInfo.dark);
+    if (existing) existing.replaceWith(next); else host.appendChild(next);
+  }
+
   async function render() {
     var hostInfo = findHost();
     if (!hostInfo) return;
     var host = hostInfo.el;
     injectCss();
 
+    // 第一帧：本地缓存秒开（token 过期时下一帧再改成游客）
+    var quick = cachedProfile();
+    if (quick) paint(host, hostInfo, quick);
+
     var session = null, profile = null;
     if (window.CLAuth) {
-      session = await window.CLAuth.getSession();
-      if (session) profile = await window.CLAuth.getProfile(true);
+      try { session = await window.CLAuth.getSession(); } catch (e) { session = null; }
+      if (session) { try { profile = await window.CLAuth.getProfile(true); } catch (e) { profile = null; } }
     }
     current = { session: session, profile: profile };
-
-    var existing = host.querySelector(":scope > .clab");
-    var next = (session && profile) ? buildUser(host, hostInfo.dark, profile) : buildGuest(host, hostInfo.dark);
-    if (existing) existing.replaceWith(next); else host.appendChild(next);
+    paint(host, hostInfo, (session && profile) ? profile : null);
   }
 
   document.addEventListener("click", function () {
@@ -217,10 +272,30 @@
     setTimeout(function () { d.remove(); }, 12000);
   }
 
+  // 浮动宿主保活：部分页面（学习台 / 管理台）登录后会重写主容器，可能连带移除浮动宿主，
+  // 这里用 MutationObserver 检测并在下一帧自动重建，保证账号条始终可见
+  function keepAlive() {
+    if (!window.MutationObserver || !document.body) return;
+    var scheduled = false;
+    var mo = new MutationObserver(function () {
+      if (scheduled) return;
+      scheduled = true;
+      setTimeout(function () {
+        scheduled = false;
+        if (document.getElementById("clab-float")) return;
+        var anySlot = document.querySelector("#cl-account-slot, header.hero .brand-row, header.top .brand-row, .top");
+        if (anySlot && anySlot.querySelector(".clab")) return;
+        render();
+      }, 220);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  }
+
   function boot() {
     // 账号登录页自带「登录 / 注册」与返回主页入口，不再挂载账号条，避免重复
     if (/\/app\/00-/.test(location.pathname)) return;
     render();
+    keepAlive();
     showPwdFixNote();
     if (window.CLAuth && window.CLAuth.onChange) {
       window.CLAuth.onChange(function () { render(); });
