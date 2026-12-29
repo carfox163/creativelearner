@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-53.json",
+    "title": "HSK4 翻译 · School Life",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "There are over thirty classmates in my class, and we come from different places with different personalities. In class we listen together, and after class we gather to chat or play games. Before exams we borrow notes and encourage one another, and teachers often stay to answer questions. I have grown close to many classmates over the years, and we study together rather than compete alone. After graduation I think I will miss this busy but warm daily life, and I plan to stay in touch with the people here.",
+    "requirements": [
+      "群像描写",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "我班里有三十多位同学，来自不同地方，性格也各不相同。上课时一起听讲，下课后凑在一起聊天或玩游戏。考试前我们互相借笔记、互相鼓励，老师也常留下来解答。这几年我和很多同学走得很近，我们一起学习，而不是独自竞争。毕业以后，我想我会想念这段忙碌却温暖的日子，也打算和这里的人保持联系。",
+    "notes": [
+      "「gather」凑在一起",
+      "「grow close」走得近",
+      "结尾设想"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

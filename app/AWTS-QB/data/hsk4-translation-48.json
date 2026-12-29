@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-48.json",
+    "title": "HSK4 翻译 · In the Library",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "The library is behind our classroom building, small but very quiet. I went there yesterday afternoon to borrow a storybook and finish some reading. The shelves hold novels, history books and popular science, with a row of seats by the window. I found a corner seat and read for an hour, taking notes on the passages I liked. Before I left, I put the book back on the shelf and noted its title. It is a good place to study quietly, and I plan to go there more often this semester.",
+    "requirements": [
+      "叙事顺序",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "图书馆在教学楼后面，不大却很安静。昨天下午我去那儿借了一本故事书，还读完了一些阅读材料。书架上摆着小说、历史书和科普读物，靠窗有一排座位。我找到角落的座位看了一个小时，给喜欢的段落做了笔记。离开前我把书放回书架，记下书名。这里很适合安静学习，这学期我打算常来。",
+    "notes": [
+      "「corner seat」角落座位",
+      "「passage」段落",
+      "结尾打算"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

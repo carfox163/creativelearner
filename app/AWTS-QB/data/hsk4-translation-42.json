@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-42.json",
+    "title": "HSK4 翻译 · 学习习惯",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "我有几个坚持很久的学习习惯。每天早起先背二十分钟单词，晚上睡前整理当天笔记。放学回家先把作业做完再玩，吃饭不挑食，饭后散步一刻钟。这些事看起来小，长期坚持就有效果。习惯养成后，不用刻意提醒自己也会去做。好的习惯让学习和生活都更有条理，也减少了临考前的慌乱。我打算把这些习惯一直保持下去。",
+    "requirements": [
+      "习惯条目—效果",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "I have several study habits kept for a long time. Every morning I get up early to recite words for twenty minutes, and before bed I sort out that day's notes. On the way home I finish homework before playing, do not be picky about food, and take a fifteen-minute walk after meals. These things look small, yet persistence over time produces results. Once a habit forms, I do it without reminding myself on purpose. Good habits make study and life more organised and reduce last-minute panic before exams. I plan to keep these habits all along.",
+    "notes": [
+      "「背单词」recite words",
+      "「有条理」organised",
+      "「慌乱」panic"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-34.json",
+    "title": "HSK4 翻译 · 城市里的交通",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "这座城市公交和地铁都很方便，出门我很少打车。上下班高峰人最多，车厢里挤得只能站着。我一般提前十分钟出门，免得赶不上车。换乘时要看清方向，多问一句就不会走反。地铁虽然快，可出站后还要走一段路。对我来说，公共交通既省钱又不堵车，平时上学足够用了。我也想再学骑自行车，短途更方便。",
+    "requirements": [
+      "交通方式—细节",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "Buses and the subway are both convenient in this city, and I seldom take a taxi when going out. Rush hour has the most people, and the carriage is so crowded that one can only stand. I usually leave ten minutes early so as not to miss the bus. When changing lines I must check the direction, and one extra question keeps me from going the wrong way. The subway is fast, but after getting off one still walks a stretch. For me, public transport saves money and avoids traffic, enough for daily school trips. I also want to learn to ride a bike, which is more convenient for short distances.",
+    "notes": [
+      "「高峰」rush hour",
+      "「换乘」change lines",
+      "结尾设想"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

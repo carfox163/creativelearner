@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-32.json",
+    "title": "HSK4 翻译 · 一次短途旅行",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "上个月周末，我和家人去湖边做了一次短途旅行。星期六一早就出发，开车两个小时才到。湖水很蓝，周围的山一片翠绿。我们沿着岸边散步，吃了简单的午饭，还喂了鸭子。下午风大起来，我们收拾东西往回走。虽然路上有些累，可大家都觉得放松。那次出行让我想多出去走走，看看不同的地方。",
+    "requirements": [
+      "叙事顺序",
+      "过去时为主"
+    ]
+  },
+  "reference": {
+    "model": "Last month at the weekend, my family and I took a short trip to the lake. We set out early on Saturday and drove two hours before arriving. The water was blue, and the hills around it were green. We walked along the shore, had a simple lunch and fed the ducks. In the afternoon the wind picked up, so we packed up and drove back. Though a little tired on the way, all of us felt relaxed. That trip made me want to go out more and see different places.",
+    "notes": [
+      "「短途旅行」short trip",
+      "「岸」shore",
+      "结尾愿望"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-36.json",
+    "title": "HSK4 翻译 · 图书馆",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "学校图书馆在教学楼后面，房子不大却很安静。进门先换借阅卡，再上楼找书。书架上摆着小说、历史和科普读物，靠窗有一排座位。我常借一本故事书，坐在角落慢慢看。馆里只听见翻书的声音，很适合集中注意力。离开时我把书放回原处，记下书名，下次课间再来。这里不只是借书的地方，也是我学习放松的去处。",
+    "requirements": [
+      "场景—评价",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "The school library is behind the teaching building; it is small but very quiet. Inside the door I first change the borrowing card, then go upstairs to find books. The shelves hold novels, history and popular science books, with a row of seats by the window. I often borrow a storybook and read slowly in the corner. Only the sound of turning pages is heard, so it is good for focusing. Before leaving I put the book back in place and note the title, returning next break. This place is not only for borrowing books but also where I study and relax.",
+    "notes": [
+      "「科普读物」popular science",
+      "「角落」corner",
+      "结尾评价"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

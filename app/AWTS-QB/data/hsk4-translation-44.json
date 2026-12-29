@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-44.json",
+    "title": "HSK4 翻译 · My Hobby",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "My hobby is taking photos, and I take my camera out whenever the weather is nice. Last Sunday I went to the park and shot flowers, birds and an old man feeding fish by the lake. Most of the pictures turned out well, though a few are a little dark and I keep them anyway. Taking photos makes me notice small beautiful things around me that I might otherwise miss. I have started a small album at home, and I hope to buy a better camera next year so that I can record more trips.",
+    "requirements": [
+      "注意过去时",
+      "避免逐字硬译"
+    ]
+  },
+  "reference": {
+    "model": "我的爱好是拍照，天气一好就带着相机出门。上个星期天我去公园，拍了花、鸟，还有一位在湖边喂鱼的老人。大部分照片拍得不错，有几张有点暗，我还是留了下来。拍照让我留意到身边那些原本容易错过的细小美好。我在家里开始整理一本小相册，希望明年能买一台更好的相机，记录更多次出行。",
+    "notes": [
+      "「shoot」拍",
+      "「album」相册",
+      "结尾愿望"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

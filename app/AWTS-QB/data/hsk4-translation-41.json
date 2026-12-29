@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-41.json",
+    "title": "HSK4 翻译 · 周末家务",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "周末我会帮家里做些家务。先把自己的房间收拾整齐，再扫地、擦桌子。吃完晚饭，我负责洗碗，擦干净灶台。妈妈说，做家务不只是干活，也学会体谅家人的辛苦。看着屋子变干净，心里很有成就感。我不把家务当负担，反而当成休息的一部分。养成动手的习惯，对自己也是一种锻炼，平时学习也更有条理。",
+    "requirements": [
+      "家务过程—认识",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "At weekends I help with some housework. First I tidy my own room, then sweep and wipe the desks. After dinner I wash the dishes and clean the stove. Mother says doing housework is not only work but learning to understand the family's hardship. Seeing the room grow clean gives me a sense of achievement. I do not regard housework as a burden but treat it as part of rest. Forming the habit of using hands is also training, and makes my study more organised.",
+    "notes": [
+      "「灶台」stove",
+      "「成就感」sense of achievement",
+      "「锻炼」training"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

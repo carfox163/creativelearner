@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-40.json",
+    "title": "HSK4 翻译 · 宿舍",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "我住宿舍，房间里四张床，我和三位同学合住。每人一个书桌，放着课本和台灯。窗边摆了两盆绿植，屋子显得有生气。晚上大家聊一会儿天，十点前关灯休息。宿舍不大，可收拾得整齐。和同学住在一起，我学会了互相照应，平时也不孤单。要是谁遇到难处，其他人都会搭把手，这样的集体生活让人安心。",
+    "requirements": [
+      "布局—作息—感受",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "I live in the dormitory. There are four beds in the room, shared with three classmates. Each person has a desk with textbooks and a lamp. Two potted green plants stand by the window, making the room lively. In the evening we chat for a while and turn off the light before ten to rest. The dormitory is not big but kept tidy. Living with classmates, I learned to look out for one another and am not lonely usually. If someone meets trouble, the others offer a hand; this kind of group life feels reassuring.",
+    "notes": [
+      "「合住」share",
+      "「绿植」green plant",
+      "「搭把手」offer a hand"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

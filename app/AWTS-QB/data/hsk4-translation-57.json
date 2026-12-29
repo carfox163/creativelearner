@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-57.json",
+    "title": "HSK4 翻译 · Spring",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "Spring has come, and the weather warms little by little. Ice and snow melt, willows put out new buds, and the grass turns pale green under the trees. Flowers bloom in the park, red and yellow in a stretch, and people take off thick coats to walk or fly kites. Birds call in the branches, and the wind carries the smell of soil after rain. Spring gives me energy and makes me want to start new plans, whether for study or for the small trips I hope to take.",
+    "requirements": [
+      "春景层次",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "春天来了，天气一点点变暖。冰雪融化，柳树抽出嫩芽，树下草地泛出浅绿。公园里花开了，红黄连成一片；人们脱下厚外套，散步、放风筝。鸟儿在枝头叫，风里带着雨后泥土的气味。春天让人有精神，也让人想开始新的计划，不管是学习上的，还是希望成行的那些小旅行。",
+    "notes": [
+      "「bud」嫩芽",
+      "「pale green」浅绿",
+      "结尾愿望"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

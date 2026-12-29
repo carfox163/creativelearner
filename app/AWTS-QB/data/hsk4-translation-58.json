@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-58.json",
+    "title": "HSK4 翻译 · 一次购物",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "周末我去商场买一件外套。店里颜色很多，我试了两件，一件深色，一件浅色，站在镜子前比较。最后选了浅色那件，价钱不算贵。店员帮我包好，我提着袋子出门。天气转凉，这件外套正好可以穿。买完衣服，我顺路买了杯热饮，心里挺满足。换季的时候，我还想再来看看有没有合适的鞋。",
+    "requirements": [
+      "挑选—成交—心情",
+      "过去时为主"
+    ]
+  },
+  "reference": {
+    "model": "Last Saturday I went downtown to look for a winter coat. The shop offered many colours, and I tried on two, one dark and one light, comparing them in front of the mirror. In the end I chose the light one, and it was not expensive. The assistant wraps it for me, and I carry the bag out. The weather is turning cool, and this coat is just right to wear. After buying it, I get a hot drink on the way and feel satisfied. Next season change, I want to come again for suitable shoes.",
+    "notes": [
+      "「镜子」mirror",
+      "「店员」assistant",
+      "「换季」season change"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

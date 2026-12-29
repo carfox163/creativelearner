@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-33.json",
+    "title": "HSK4 翻译 · 周末安排",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "周末我一般先把作业集中做完，再留出时间休息。上午读一本课外书，下午约同学去公园散步，或者在图书馆看书。星期天帮家里打扫卫生，给老家打个电话，问问爷爷奶奶身体。我不总往外跑，可也不让时间白白过去。把学习、休息和陪伴家人安排好，新的一周才更有精神。这样的节奏我已经习惯。",
+    "requirements": [
+      "计划条目",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "At weekends I usually finish my homework first, then leave time for rest. In the morning I read an extracurricular book; in the afternoon I meet classmates to walk in the park, or read in the library. On Sunday I help clean the home and call my hometown to ask how my grandparents are. I do not always go out, but I do not let time pass for nothing. Arranging study, rest and family company well leaves me more energetic for the new week. I have grown used to this rhythm.",
+    "notes": [
+      "「集中做完」finish first",
+      "「白白过去」pass for nothing",
+      "结尾节奏"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

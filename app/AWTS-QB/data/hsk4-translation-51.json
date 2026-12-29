@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-51.json",
+    "title": "HSK4 翻译 · The Park",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "There is a park near my home, and I often walk there after homework. Inside the gate is a path lined with trees, and a lake lies in the middle. Old men fish by the water while children run about and chase one another. In the evening the light slants down, and the shade under the trees is full of people resting and talking. The park is free to enter, which makes it my favourite place to relax. On weekends it is busy, but on weeknights it is quiet enough to clear my mind after study.",
+    "requirements": [
+      "场景层次",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "我家附近有座公园，写完作业我常去散步。进门是一条两旁种树的小路，湖在中间。老人在水边钓鱼，孩子互相追跑。傍晚阳光斜下来，树荫下坐满了休息聊天的人。公园不收费，是我最喜欢放松的地方。周末人多，可工作日晚上很安静，正好在学习后理清思绪。",
+    "notes": [
+      "「line with trees」两旁种树",
+      "「slant down」斜下来",
+      "结尾对比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

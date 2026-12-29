@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-60.json",
+    "title": "HSK4 翻译 · 城市公园",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "城西边有一座公园，离我家不远。进门是一条长道，两旁种着梧桐。湖水在中间，有老人钓鱼，有孩子追跑。早上空气好，锻炼的人很多。傍晚阳光斜下来，树下坐满乘凉的人。公园不收门票，随时能进，是城里热闹的去处之一。写完作业我常绕着湖边走一圈，吹吹风，放松一下心情。这样的公共空间，让日常日子多了不少乐趣。",
+    "requirements": [
+      "场景层次",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "A public park lies a short walk from my flat. Inside its gate is a long path lined with plane trees. The lake lies in the middle; old men fish and children run about. In the morning the air is fresh, and many people exercise. In the evening the sunlight slants down, and the shade is full of people cooling off. The park charges no ticket and can be entered any time, one of the lively spots in town. After homework I often walk a lap around the lake, feel the wind and relax. Such public spaces add much pleasure to daily life.",
+    "notes": [
+      "「梧桐」plane tree",
+      "「乘凉」cool off",
+      "「公共空间」public space"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

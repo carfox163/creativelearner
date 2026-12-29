@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-50.json",
+    "title": "HSK4 翻译 · Winter Day",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "It was very cold this morning, so I put on a thick coat and went out with an umbrella. There were few people on the road, and everyone walked quickly against the wind. The bus was crowded, and I stood by the window watching the street pass by. My hands were cold, but the classroom was warm once I arrived. Winter is quiet, and the short days make me want to stay indoors with a book. I still enjoy the clear mornings, though, and the frost on the grass.",
+    "requirements": [
+      "天气—出行—感受",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "今天早上很冷，我穿上厚外套，带伞出了门。路上行人不多，大家都顶着风走得很快。公交车很挤，我站在窗边，看着街道从眼前经过。手冻得冰凉，可一到教室就暖和了。冬天很安静，白天变短，让人想待在屋里看书。不过我还是喜欢晴朗的清晨，也喜欢草地上的霜。",
+    "notes": [
+      "「thick coat」厚外套",
+      "「frost」霜",
+      "结尾转折"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

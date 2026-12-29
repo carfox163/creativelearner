@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-46.json",
+    "title": "HSK4 翻译 · The Weekend",
+    "task_kind": "ec_to_ce",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "英译中",
+      "75-90词",
+      "HSK4 翻译"
+    ],
+    "words_min": 75,
+    "words_max": 90,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯，不要逐字硬译。",
+    "stem": "I usually spend Saturday morning finishing my homework so that the rest of the day is free. In the afternoon I meet a classmate, and we read in the library or take a walk in the park. Sunday is for family: I help with cleaning, call my grandparents and sometimes cook a simple meal. I do not always go out, but I never feel bored. A quiet weekend leaves me rested and organised for the week ahead, and I try to keep this rhythm rather than rush around.",
+    "requirements": [
+      "一般现在时",
+      "短句顺译"
+    ]
+  },
+  "reference": {
+    "model": "我一般星期六上午把作业做完，下午就空出来。我约一位同学，要么在图书馆看书，要么去公园散步。星期天留给家人：我帮忙打扫，给爷爷奶奶打电话，有时做一顿简单的饭。我不总出门，可从来不觉得无聊。安静的周末让我休息好，也把接下来的一周安排得井井有条；我尽量保持这个节奏，而不是手忙脚乱。",
+    "notes": [
+      "「free」空出来",
+      "「rhythm」节奏",
+      "结尾对比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk4",
+    "type": "translation",
+    "file": "hsk4-translation-37.json",
+    "title": "HSK4 翻译 · 家庭晚餐",
+    "task_kind": "ce_to_en",
+    "total": 20,
+    "source": "自编原创",
+    "tags": [
+      "HSK4",
+      "翻译",
+      "中译英",
+      "110-130字",
+      "HSK4 翻译"
+    ],
+    "words_min": 85,
+    "words_max": 110,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态与连接，句子可以短一些。",
+    "stem": "晚饭由妈妈做，有米饭、青菜和一碗汤。我饿了，先吃半碗饭，再慢慢夹菜。今天的汤有点咸，我配着水喝。饭后我帮着收拾桌子，把碗筷洗干净。窗外天色黑了，屋里灯亮着，一家人坐在一起吃饭，是每天最放松的时候。吃完饭我回房间写作业，父母在客厅看电视。这样平常的日子，让人觉得安稳又踏实。",
+    "requirements": [
+      "饭菜—氛围—感受",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "Mother makes dinner with rice, green vegetables and a bowl of soup. I am hungry, so I eat half a bowl first, then take the vegetables slowly. Today the soup is a little salty, and I drink water with it. After the meal I help clear the table and wash the dishes. Outside the sky is dark, the lamp is on, and eating together as a family is the most relaxed time of the day. After dinner I go back to my room to do homework, while my parents watch TV in the living room. Such ordinary days feel steady and reassuring.",
+    "notes": [
+      "「碗筷」dishes",
+      "「安稳」steady",
+      "「踏实」reassuring"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 8,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 8,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 4,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
