@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-27.json",
+    "title": "MHK3 翻译 · 高原上的牦牛",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "牦牛生活在海拔三千米以上的高原上，全身是黑色的长毛，能抗零下三十度的寒冷。牧民家里养几十头，用它驮东西、挤奶、剪毛，也吃它的肉。牦牛奶浓，脂肪多，做成酸奶要用木桶搅一下午；牦牛毛可以织帐篷和绳子。过去牦牛是牧民的「全部家当」，现在不少年轻人进城打工，家里的牛少了。有人说，牦牛少了，草场反而好了，因为草有时间长回来。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Yaks live on the high plateau above three thousand metres, covered in long black hair that withstands thirty degrees of frost. A herder family keeps several dozen of them and uses them for carrying loads, for milk and wool, and for meat. Yak milk is rich and fatty; making yoghurt from it means churning a wooden bucket for a whole afternoon, and the hair can be woven into tents and ropes. In the past the yaks were a herder's entire property; today many young people have gone to work in cities and households keep fewer animals. Some say that with fewer yaks the grassland has actually improved, because the grass now has time to grow back.",
+    "notes": [
+      "牦牛 yak；零下三十度 thirty degrees of frost",
+      "驮东西 carrying loads；木桶 wooden bucket",
+      "草场 grassland；长回来 grow back"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

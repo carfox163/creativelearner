@@ -114,33 +114,48 @@ export default async function handler(req) {
     const userMsg = plan + "\n要求：题材互不重复，也不要与这些已有题目重复：" + (haveTitles.length ? haveTitles.join("；") : "（暂无）") +
       "\n严禁照抄四级/六级真题原文，必须原创。" +
       '\n只输出 JSON：{"items":[{"title":"中文短标题，如 ' + lvName + (type === "writing" ? "写作 · 校园兼职" : "翻译 · 高铁") + '","direction":"...","stem":"...","model":"...","notes":["英文表达 — 中文释义"],"tags":["' + lvName + '","' + (type === "writing" ? "写作" : "翻译") + '","xx"]}]}';
-    let txt = "", lastErr = "";
-    for (let att = 0; att < 3; att++) {
+    // 2026-12-29：免费模型按账号限流（RPM），单模型 429 后原样重试几乎必失败。
+    // 改为「模型链 + 递增退避」：429 时先同模型等 6s，再换备用模型，最长等 40s，最多 4 轮。
+    const modelChain = [process.env.AI_MODEL || "THUDM/GLM-4-9B-0414", "Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-14B-Instruct"].filter(Boolean);
+    // Netlify 同步函数超时只有 10s，服务端不能长时间等待重试：
+    // 这里对模型链做快速轮询（每次间隔 800ms），全被限流就立刻回 429 + retryAfter，由前端按间隔重试。
+    let txt = "", lastErr = "", usedModel = "";
+    for (let att = 0; att < modelChain.length && !txt; att++) {
+      const model = modelChain[att];
       try {
         const r = await fetch("https://api.siliconflow.cn/v1/chat/completions", {
           method: "POST",
           headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
           body: JSON.stringify({
-            model: process.env.AI_MODEL || "THUDM/GLM-4-9B-0414",
+            model: model,
             messages: [
               { role: "system", content: "你是英语命题专家，负责原创命制写作与翻译题，题目具体可写、贴近真实考试风格。严格只输出 JSON，不要解释。" },
               { role: "user", content: userMsg }
             ],
-            temperature: 0.95, max_tokens: 2600
+            temperature: 0.95, max_tokens: n > 1 ? 4600 : 2800
           })
         });
         const d0 = await r.json().catch(function () { return {}; });
         if (!r.ok) {
           lastErr = (d0 && (d0.message || d0.error)) || ("HTTP " + r.status);
-          if (/429|RPM|rate|limit/i.test(String(lastErr)) && att < 2) { await new Promise(function (rs) { setTimeout(rs, 1500 * (att + 1)); }); continue; }
-          break;
+          if (att < modelChain.length - 1) { await new Promise(function (rs) { setTimeout(rs, 800); }); }
+          continue;
         }
         txt = (d0 && d0.choices && d0.choices[0] && d0.choices[0].message && d0.choices[0].message.content) || "";
-        if (txt) break;
+        if (txt) usedModel = model;
       } catch (e) { lastErr = (e && e.message) || String(e); }
-      await new Promise(function (rs) { setTimeout(rs, 1000 * (att + 1)); });
     }
-    if (!txt) return json(502, { error: "大模型没有返回内容" + (lastErr ? "：" + String(lastErr).slice(0, 140) : "") });
+    if (!txt) {
+      const rate = /429|RPM|rate|limit/i.test(String(lastErr));
+      return json(429, {
+        error: rate
+          ? "上游大模型限流（免费账号按分钟计额度）：请隔 1-2 分钟再点一次，已入库的题会保留"
+          : ("大模型没有返回内容" + (lastErr ? "：" + String(lastErr).slice(0, 140) : "")),
+        code: rate ? "AI_BUSY" : "AI_EMPTY",
+        retryAfter: rate ? 25 : 5,
+        tried: modelChain
+      });
+    }
     const m = txt.match(/\{[\s\S]*\}/);
     let obj = null;
     if (m) { try { obj = JSON.parse(m[0]); } catch (e) { obj = null; } }
@@ -178,7 +193,7 @@ export default async function handler(req) {
       made++;
       saved.push({ id: out && out[0] && out[0].id, title: row.title });
     }
-    return json(200, { ok: true, made: made, duplicate: dup, bad: bad, items: saved, level: level, type: type });
+    return json(200, { ok: true, made: made, duplicate: dup, bad: bad, items: saved, level: level, type: type, model: usedModel });
   }
 
   if (act === "save") {

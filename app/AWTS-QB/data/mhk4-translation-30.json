@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-30.json",
+    "title": "MHK4 翻译 · 城市里的早餐摊",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "在很多中国城市，早上六点到九点，街边会有早餐摊：一辆三轮车，一口锅，几张折叠桌。卖的东西各地不同：武汉是热干面，西安是胡辣汤配肉夹馍，成都是一碗红油抄手，天津是煎饼果子。摊主三点起床备料，九点半收摊，一天卖两三百份，一份五六块。来吃的人有上班的、上学的、扫街的，坐在小凳子上，五分钟吃完就走。有人担心卫生，也有人觉得，一个城市的早上，靠这些摊子才醒过来。这两年，一些街道给摊贩划了固定位置，办了证，发了统一的围裙和垃圾袋。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In many Chinese cities, between six and nine in the morning, breakfast stalls appear along the streets: a three-wheeled cart, a pot, a few folding tables. What they sell differs from place to place: hot dry noodles in Wuhan, pepper soup with a meat sandwich in Xi'an, dumplings in chilli oil in Chengdu, and savoury pancakes in Tianjin. The owners get up at three to prepare and pack away at half past nine, selling two or three hundred portions a day at five or six yuan each. Their customers are office workers, pupils and street cleaners, who sit on low stools, finish in five minutes and leave. Some worry about hygiene, while others feel that a city's morning only wakes up because of these stalls. In the last two years some streets have marked out fixed places for the vendors, issued them licences and handed out uniform aprons and rubbish bags.",
+    "notes": [
+      "早餐摊 breakfast stalls；三轮车 a three-wheeled cart；折叠桌 folding tables",
+      "热干面 hot dry noodles；胡辣汤 pepper soup；煎饼果子 savoury pancakes",
+      "划了固定位置 marked out fixed places；办证 issued licences"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

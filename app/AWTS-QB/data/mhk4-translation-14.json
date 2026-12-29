@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-14.json",
+    "title": "MHK4 翻译 · 一条河的治理",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "很多城市都有一条穿城而过的河。十几年前，这些河大多又黑又臭：工厂的废水、居民的生活污水都往里排，河面上漂着塑料瓶。治理的办法分三步：先把排口一个一个查清，该截的截走，送进污水处理厂；再把河底的污泥清出来；最后在两岸修步道、种水生植物，让水自己慢慢变清。一条河治了五六年，现在夏天有人在下游钓鱼，白鹭也回来了。也有人说，治河不难，难的是不让它再脏回去。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Most Chinese cities have a river running through them. A dozen years ago many of these rivers were black and foul: factory waste water and household sewage were discharged into them, and plastic bottles floated on the surface. Cleaning them up took three steps: first tracing every outfall, diverting the sewage into treatment plants; then dredging the sludge from the riverbed; and finally building footpaths and planting water plants along the banks so the water could clear itself. One river took five or six years, and now people fish downstream in summer and egrets have come back. Others say cleaning a river is not the hard part; keeping it from turning foul again is.",
+    "notes": [
+      "污水 sewage；排口 outfalls；污水处理厂 treatment plants",
+      "污泥 sludge；水生植物 water plants；白鹭 egrets",
+      "不让它再脏回去 keeping it from turning foul again"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-24.json",
+    "title": "MHK4 翻译 · 学一门技术",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "工厂里的机器越来越复杂，会操作的人却不够。为了让年轻人学到真本事，一些地方办起了「校企合作」的班：学生一半时间在学校上理论课，一半时间在工厂跟着师傅干；毕业以后，考核合格就能直接上岗。这样的学生上手快，工资也比一般新人高。企业说，愿意投这个钱，因为招一个熟练工太难；学校说，最难的是让家长接受「上职校不丢人」。有的家长去看了一次车间，回来说，孩子在那儿学的东西，比在教室里背的管用。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Machines in factories grow more complex, yet there are not enough people who can operate them. To give young people real skills, some places have set up school-enterprise classes: students spend half their time on theory at school and half in a factory working beside an experienced technician, and after graduating with a pass they can start the job directly. Such students get up to speed quickly and earn more than ordinary newcomers. Companies say they are willing to pay because skilled workers are so hard to recruit; schools say the hardest part is persuading parents that going to a vocational school is nothing to be ashamed of. One parent visited a workshop and said afterwards that what his child learned there was more useful than what he had memorised in a classroom.",
+    "notes": [
+      "校企合作 school-enterprise classes；师傅 an experienced technician",
+      "上岗 start the job；熟练工 skilled workers",
+      "上职校 a vocational school"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

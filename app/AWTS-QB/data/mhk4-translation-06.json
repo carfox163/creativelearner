@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-06.json",
+    "title": "MHK4 翻译 · 返乡的年轻人",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "近几年，一些大学毕业生不去大城市，回到县城或者村里做事。他们做的事五花八门：有人把家里的果园做成品牌，设计包装，注册网店；有人开民宿，把老屋修好，专门接待来看星星的客人；有人做农业服务，用无人机给周围的农户打药。回来的原因也不一样：有人算过账，在大城市挣一万，房租去掉一半，还不如在家里挣五千。困难是真实的：快递不到、招不到人、家里人不理解。有人说，最难的不是挣钱，是让别人相信这件事能做。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In recent years some college graduates have turned their backs on big cities and gone back to county towns or villages to work. What they do varies widely: some turn the family orchard into a brand, design the packaging and open an online shop; some run guesthouses, restoring old houses and hosting guests who come to look at the stars; some provide farm services, spraying crops for neighbouring farmers with drones. Their reasons differ too: one man worked out that earning ten thousand in a big city, half of it going on rent, is worse than earning five thousand at home. The difficulties are real: couriers do not reach the door, staff are hard to hire, and families do not understand. Some say the hardest thing is not making money but making others believe it can be done.",
+    "notes": [
+      "返乡 go back to villages；果园 orchard；网店 online shop",
+      "无人机 drones；打药 spraying crops",
+      "让别人相信这件事能做 making others believe it can be done"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

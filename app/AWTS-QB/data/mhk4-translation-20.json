@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-20.json",
+    "title": "MHK4 翻译 · 外卖包装",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国每天的外卖订单超过一亿单，一年用掉的塑料餐盒、塑料袋、一次性筷子，数量惊人。这些包装大多不能回收，用完就扔，堆在垃圾桶旁边，风一吹就飘走。这几年，一些平台开始改：有的提供「不要餐具」选项，点了就减一毛钱；有的试用可降解餐盒，成本高一些；有的在城市里放了回收桶，专门收干净的餐盒，洗一洗还能再用。有人说，真正要改的不是包装，是我们习惯了「吃完就扔」的方便。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China places more than a hundred million takeaway orders every day, and the plastic boxes, bags and disposable chopsticks used in a year are staggering. Most of this packaging cannot be recycled: it is thrown away after one use, piled beside the bins, and blows away when the wind rises. In recent years some platforms have begun to change: an option to decline cutlery that takes a tenth of a yuan off the bill, trial runs of degradable containers that cost a little more, and recycling bins in cities for clean boxes that can be washed and used again. Some say the thing that really needs changing is not the packaging but our habit of enjoying the convenience of throwing everything away after a meal.",
+    "notes": [
+      "外卖订单 takeaway orders；一次性筷子 disposable chopsticks",
+      "可降解 degradable；回收桶 recycling bins",
+      "习惯「吃完就扔」the habit of throwing everything away after a meal"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

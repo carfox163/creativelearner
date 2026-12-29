@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-19.json",
+    "title": "MHK4 翻译 · 食堂里的浪费",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "调查发现，学校食堂里每天倒掉的饭菜不少：一盘菜吃一半，米饭剩下小半碗，馒头咬一口就放下。原因有几个：分量太大，学生吃不完；饭菜不合口味；有的学生怕同学笑话，不敢把盘子吃干净。为了减少浪费，一些学校做了改变：米饭分大小份，菜可以点半份，价格按分量算；食堂门口贴出每天的剩饭重量，让大家都看得见；还有学校组织学生去农村收一次玉米，回来以后，盘子干净了很多。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Surveys have found that school canteens throw away a good deal of food every day: half a plate of a dish, half a bowl of rice, a steamed bun with one bite taken out. There are several reasons: the portions are too large, the food does not suit every taste, and some students are afraid of being laughed at and dare not clean their plates. To cut the waste, some schools have made changes: rice comes in two sizes, dishes can be ordered by the half portion and priced by quantity, the daily weight of leftovers is posted at the canteen entrance for all to see, and some schools take students to harvest corn in the countryside once, after which their plates come back much cleaner.",
+    "notes": [
+      "倒掉 throw away；分量太大 the portions are too large",
+      "半份 half portion；剩饭 leftovers",
+      "盘子干净了很多 their plates come back much cleaner"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

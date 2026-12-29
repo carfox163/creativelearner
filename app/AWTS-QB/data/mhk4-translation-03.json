@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-03.json",
+    "title": "MHK4 翻译 · 短视频里的手艺",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "一些做传统手艺的人，从前很少有人知道，现在靠短视频被看见了。做木梳的师傅把一块黄杨木放在案上，从锯料到打磨，一个工序一个工序拍下来，一条视频几十万次播放；做糖画的老人一只手舀糖，一只手在石板上画龙，评论里全是「小时候见过」。有了关注，订单也来了，有的师傅开始带徒弟。不过也有人说，视频拍得好看容易，手上的活儿要练十年，看视频的人未必愿意花这个时间。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Some traditional craftsmen who were hardly known before are now seen thanks to short videos. A comb maker puts a piece of boxwood on his bench and films the work step by step, from sawing to polishing; one video gets hundreds of thousands of views. An old sugar-painting artist scoops melted sugar with one hand and draws a dragon on a stone slab with the other, and the comments are full of \"I saw this as a child\". Attention brings orders, and some craftsmen have begun to take apprentices. Yet others point out that shooting a good video is easy while the craft itself takes ten years to learn, and viewers may not be willing to spend that time.",
+    "notes": [
+      "木梳 comb；黄杨木 boxwood；打磨 polishing",
+      "糖画 sugar painting；舀糖 scoop melted sugar",
+      "带徒弟 take apprentices"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -2268,12 +2268,15 @@ D"></textarea>
       var ctrl=null, tid=null;
       try{
         ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
-        if(ctrl) tid=setTimeout(function(){ try{ctrl.abort();}catch(e){} },28000);
+        if(ctrl) tid=setTimeout(function(){ try{ctrl.abort();}catch(e){} },40000);
         var resp=await fetch("/api/awts-ai-bank",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(token||"")},
-          body:JSON.stringify({action:"gen",level:level,type:type,n:1}), signal: ctrl?ctrl.signal:undefined});
+          body:JSON.stringify({action:"gen",level:level,type:type,n:2}), signal: ctrl?ctrl.signal:undefined});
         if(tid) clearTimeout(tid);
         var d=await resp.json().catch(function(){return{};});
-        if(!resp.ok){ fail++; if(fail>=1) aiGenMsg.innerHTML="<b>"+label+"</b>：接口报错 "+(d&&d.error||("HTTP "+resp.status))+"，重试中（"+fail+"/4）"; if(fail>=4) break; await aiSleep(2000*fail); continue; }
+        if(!resp.ok){ fail++;
+          var wait=resp.status===429?((d&&d.retryAfter)||25)*1000:3000*fail;
+          aiGenMsg.innerHTML="<b>"+label+"</b>：已入库 <b>"+made+"</b>/"+want+"，"+(resp.status===429?"上游限流，"+Math.round(wait/1000)+" 秒后自动重试（"+fail+"/4）":((d&&d.error||("HTTP "+resp.status))+"，重试中（"+fail+"/4）"));
+          if(fail>=4) break; await aiSleep(wait); continue; }
         made+=(d&&d.made)||0; dup+=(d&&d.duplicate)||0; fail=0;
       }catch(e){ if(tid) clearTimeout(tid); fail++; if(fail>=4) break; await aiSleep(2500); }
     }

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-07.json",
+    "title": "MHK3 翻译 · 大学食堂",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国大学的食堂大多便宜，一顿饭十几块钱就能吃饱。中午十二点，食堂里排起长队，窗口后面的大师傅一勺一勺地打菜，动作很快。南方学生爱吃米饭，北方学生离不开面食，所以食堂里总有米饭、馒头、面条几种选择。有的食堂还开了「小份菜」窗口，女生和饭量小的人可以少打一点，不浪费。学生毕业很多年，回校还常常去食堂吃一顿，说那是记忆里最便宜也最热闹的味道。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Most canteens in Chinese universities are cheap: a meal costing a dozen yuan will fill you up. At noon the queues grow long, and behind each counter the cook serves dish after dish with quick movements of the ladle. Students from the south prefer rice while students from the north cannot do without wheat food, so there is always a choice of rice, steamed buns and noodles. Some canteens have also opened a small-portion counter, so that girls and light eaters can take less and nothing is wasted. Many graduates come back to eat in the canteen years after leaving, saying it is the cheapest and liveliest taste in their memory.",
+    "notes": [
+      "食堂 canteen；大师傅 the cook；打菜 serves dish after dish",
+      "「面食」wheat food，比 pasta 准确",
+      "「小份菜」small-portion counter"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

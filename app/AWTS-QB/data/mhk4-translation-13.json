@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-13.json",
+    "title": "MHK4 翻译 · 校园里的心理咨询",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "这几年，大学里的心理咨询室忙了起来。有的学校一周的预约在周一上午就满了，学生要等一两周才能谈上一次。来谈的问题，最多的是学业压力、人际关系和睡不着；也有严重的，需要转到医院。为了接住更多人，学校想了几个办法：开设团体辅导，一次八到十个人；培训辅导员和班级心理委员，让他们早一点发现；开通二十四小时热线，半夜也能打通。老师说，最重要的不是把问题解决掉，而是让学生知道，说出来不丢人。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In recent years the counselling rooms at Chinese universities have become busy. At some schools a whole week's appointments are taken by Monday morning, and students wait one or two weeks for a session. The problems they bring are mostly academic pressure, difficulties with other people and insomnia; some cases are serious enough to be referred to a hospital. To reach more students, the universities have tried several things: group counselling for eight to ten people at a time, training for tutors and class representatives so that problems are spotted earlier, and a hotline that can be reached at midnight. The counsellors say the most important thing is not to solve every problem but to let students know that speaking out is nothing to be ashamed of.",
+    "notes": [
+      "心理咨询室 counselling rooms；预约 appointments",
+      "团体辅导 group counselling；热线 hotline",
+      "说出来不丢人 speaking out is nothing to be ashamed of"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

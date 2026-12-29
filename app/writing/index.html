@@ -287,7 +287,7 @@ async function loadIndex(){
   levels=j.levels||{}; typeNames=j.types||typeNames; items=j.items||[];
   const exist=new Set(items.map(x=>x.level));
   // 难度档（考试类别）分红蓝两组：英文类 / 中文类（中文类含 HSK 汉语水平与语文）
-  const isZhLevelKey=function(k){ return /^zh_/.test(k) || /^hsk/.test(k); };
+  const isZhLevelKey=function(k){ return /^zh_/.test(k) || /^hsk/.test(k) || /^mhk/.test(k); };
   const opts=(function(){
     const en=[], zh=[];
     Object.entries(levels).forEach(function(e){ if(!exist.has(e[0])) return; (isZhLevelKey(e[0])?zh:en).push(e); });

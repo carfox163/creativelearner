@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-21.json",
+    "title": "MHK3 翻译 · 自习室",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "大学里的图书馆座位不够，于是一些城市出现了收费自习室：一间屋子隔成几十个小格子，每人一张桌子、一盏灯、一个插座，一天二三十块钱。来的人多是准备考研、考公务员或者写论文的年轻人，一坐就是一整天。自习室不许说话，手机要静音，吃的东西只能放在门口的架子上。老板说，他卖的不是座位，是「有人跟你一起努力」的感觉。也有人觉得，花这个钱不如在家看书。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "There are not enough seats in university libraries, so paid study rooms have appeared in some cities: a single room divided into dozens of small cubicles, each with a desk, a lamp and a power socket, at twenty or thirty yuan a day. Most of the people who come are young adults preparing for postgraduate entrance exams, civil service exams or a thesis, and they stay all day. Talking is forbidden, phones must be silenced, and food can only be left on the shelf by the door. The owner says what he sells is not a seat but the feeling that someone is working hard alongside you. Others think the money is better spent reading at home.",
+    "notes": [
+      "自习室 paid study rooms；小格子 cubicles；插座 power socket",
+      "考研 postgraduate entrance exams；公务员 civil service exams",
+      "有人跟你一起努力 someone is working hard alongside you"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

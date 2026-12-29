@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-26.json",
+    "title": "MHK3 翻译 · 直播卖货",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "这几年，很多农民开始在网上直播卖自己种的东西。一部手机、一个支架，站在果园里就能开播：把果子摘下来，切开给人看里面的汁，说清楚甜度、产地、几天能到。一场直播三四个小时，卖出去几百箱。好处是少了中间商，钱能多落到农民手里；麻烦也不少，快递费贵，坏果要赔，遇到退货还得重新发。有人说，直播不是喊得响就行，最要紧的是果子真的好，不然明年就没人来了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In recent years many farmers have begun selling their produce through livestreams. With a phone and a stand they can start broadcasting in the orchard: they pick a fruit, cut it open to show the juice inside, and explain its sweetness, where it grows and how many days delivery takes. A session lasts three or four hours and sells several hundred boxes. The advantage is that middlemen are cut out and more of the money reaches the farmer; the troubles are also real, with expensive couriers, compensation for damaged fruit and reshipment after returns. Some say livestreaming is not just about shouting loudly; what matters most is that the fruit is genuinely good, or nobody will come back next year.",
+    "notes": [
+      "直播卖货 selling through livestreams；支架 stand",
+      "中间商 middlemen；坏果要赔 compensation for damaged fruit",
+      "不然明年就没人来了 nobody will come back next year"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-01.json",
+    "title": "MHK4 翻译 · 智慧农业",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "在山东的一些蔬菜大棚里，种菜的人已经不用天天守着了。棚里装着传感器，随时测温度、湿度和土壤的水分，数据传到手机上；该浇水了，手机响一声，点一下，管子就开始滴灌；温度高了，通风口自己打开。一个农民过去只能管两个棚，现在能管十个。不过技术也有门槛：设备一套要几万块，坏了要找人来修，很多上了年纪的人学不会。有人提出，合作社可以统一买设备、统一请技术员，让小户也用得起。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In some vegetable greenhouses in Shandong, growers no longer have to keep watch every day. Sensors inside measure temperature, humidity and soil moisture and send the data to a phone; when watering is due, the phone beeps, the grower taps once and the drip lines start; if it gets too warm, the vents open by themselves. A farmer who used to manage two greenhouses can now manage ten. Yet the technology has a threshold: a set of equipment costs tens of thousands of yuan, breakdowns need a technician, and many older people cannot learn to use it. Some suggest that cooperatives could buy the equipment jointly and hire technicians together, so that small households can afford it too.",
+    "notes": [
+      "大棚 greenhouses；传感器 sensors；滴灌 drip lines",
+      "门槛 threshold；合作社 cooperatives",
+      "让小户也用得起 so that small households can afford it too"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

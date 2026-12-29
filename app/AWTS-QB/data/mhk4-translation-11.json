@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-11.json",
+    "title": "MHK4 翻译 · 停车难",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国的汽车保有量已经超过三亿辆，很多老小区当初没有设计车位，晚上回来找不到地方停。有人把车停在消防通道上，有人占了别人的固定车位，物业贴条、锁车，常常吵起来。解决的办法各地不一样：有的小区把绿化带改成斜列车位，多停了三十辆；有的街道在夜里开放路边停车，白天不许停；有的地方建了立体车库，六层高，能停一百多辆。居民说，最怕的不是没地方停，是天天为这点事吵架。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China now has more than 300 million cars, and many older residential compounds were built without parking spaces, so people coming home at night cannot find anywhere to leave the car. Some park in fire lanes, some take spaces that belong to others, and arguments break out when the management puts notices on windscreens or clamps the wheels. Solutions differ from place to place: one compound turned part of its green belt into diagonal spaces and fitted in thirty more cars; a street office opened roadside parking at night only; and elsewhere a six-storey mechanical car park holds more than a hundred vehicles. Residents say what they dread is not the lack of a space but quarrelling over it every day.",
+    "notes": [
+      "保有量 number of cars；消防通道 fire lanes",
+      "立体车库 mechanical car park；斜列车位 diagonal spaces",
+      "贴条、锁车 notices on windscreens or clamps the wheels"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

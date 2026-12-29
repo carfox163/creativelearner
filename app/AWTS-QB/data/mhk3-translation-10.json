@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-10.json",
+    "title": "MHK3 翻译 · 长城修缮",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "长城全长两万多公里，很多段落已经塌了。修长城是一件很讲究的事：工人先要把散落的旧砖一块块找回来，能用的就用原来的砖，缺的地方才补新砖，而且新砖要做成旧的样子。修的时候不用水泥，用石灰加糯米浆，和古人用的材料一样。有人说，修长城不是为了让它看起来新，而是为了让它再站一千年。游客现在能看到的一些段落，砖缝里还有六百年前的灰浆。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The Great Wall stretches more than twenty thousand kilometres, and many of its sections have collapsed. Restoring it requires great care: workers first collect the scattered old bricks one by one and reuse them wherever possible, placing new bricks only where something is missing, and even the new bricks are made to look old. No cement is used; the mortar is lime mixed with sticky rice paste, the same material the ancients used. People say the point of restoration is not to make the wall look new but to keep it standing for another thousand years. In some sections visitors can see mortar from six hundred years ago still in the joints.",
+    "notes": [
+      "修缮 restoration；灰浆 mortar；糯米浆 sticky rice paste",
+      "「很讲究」requires great care",
+      "「再站一千年」keep it standing for another thousand years"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

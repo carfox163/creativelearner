@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-12.json",
+    "title": "MHK3 翻译 · 夜市",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "夏天晚上，很多城市都有夜市。一条街从头到尾摆满小摊：烤串、凉皮、炒面、水果、袜子、手机壳，什么都有。摊主多是夫妻或者一家人，下午五点出摊，凌晨一两点收摊。夜市里最热闹的是十点到十二点，学生下课、上班的人下班，坐在小马扎上吃一碗炒面，喝一瓶冰啤酒，说话声音很大。有人嫌夜市脏、吵，可也有人说，一个城市如果没有夜市，晚上就太安静了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "On summer evenings many Chinese cities have night markets. A whole street is lined with stalls from one end to the other, selling grilled skewers, cold noodles, fried noodles, fruit, socks, phone cases and much more. Most stallholders are couples or whole families; they set up at five in the afternoon and pack away at one or two in the morning. The market is busiest between ten and midnight, when students and office workers sit on low stools over a bowl of fried noodles and a cold beer, talking loudly. Some people find night markets dirty and noisy, but others say that without them a city would be too quiet at night.",
+    "notes": [
+      "夜市 night market；烤串 grilled skewers；凉皮 cold noodles",
+      "小马扎 low stools",
+      "「太安静了」too quiet at night，补 at night 更自然"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

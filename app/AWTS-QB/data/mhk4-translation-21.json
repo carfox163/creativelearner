@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-21.json",
+    "title": "MHK4 翻译 · 兼职的权益",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "大学生做兼职，常遇到几种情况：干了半个月，老板说试用期没有工资；没有签任何协议，出了工伤不知道该找谁；中介收了两百块「介绍费」，第二天电话就打不通了。法律上，兼职也受保护：干一天就该有一天的钱，工作时间、内容、报酬最好写清楚，哪怕是微信里的一行字。学校的就业中心现在会提醒学生：留下证据，比如排班表、转账记录、工作照片；遇到拖欠，可以先向劳动监察部门反映，也可以找学校帮忙。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "College students who take part-time jobs often run into the same problems: after two weeks the boss says the probation period is unpaid; nothing was signed, so an injury at work leaves them unsure whom to turn to; an agency charges two hundred yuan as an introduction fee and its phone is dead the next day. In law a part-time job is protected too: a day's work earns a day's pay, and the hours, the duties and the pay should be put in writing, even if it is a single line on WeChat. University career centres now remind students to keep evidence, such as shift schedules, transfer records and photographs of the workplace, and to report unpaid wages to the labour inspection department or ask the university for help.",
+    "notes": [
+      "试用期 probation period；工伤 an injury at work；中介 an agency",
+      "转账记录 transfer records；劳动监察部门 the labour inspection department",
+      "拖欠 unpaid wages"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

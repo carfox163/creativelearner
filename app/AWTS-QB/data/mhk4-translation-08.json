@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-08.json",
+    "title": "MHK4 翻译 · 博物馆热",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "这几年，中国的博物馆火了起来。假期里，热门博物馆的门票一放出来就被抢光，有的馆门口排起几百米的长队。来看的人里，年轻人占多数，他们不只是看文物，还要拍照、买文创：把青铜器的花纹印在帆布袋上，把名画做成冰箱贴，把陶俑做成玩偶。有的博物馆还开了夜场，晚上八点还有人在展厅里慢慢走。也有人说，人太多的时候，看展变成了排队，安静看一件东西的机会反而少了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In recent years museums in China have become popular. During holidays tickets to well-known museums sell out the moment they are released, and queues of several hundred metres form outside some of them. Most visitors are young, and they do not merely look at the exhibits: they take photographs and buy merchandise, with bronze patterns printed on canvas bags, famous paintings made into fridge magnets and pottery figures turned into dolls. Some museums now open in the evening, and at eight at night people are still walking slowly through the galleries. Others complain that when the crowds are too large, seeing an exhibition turns into standing in a queue, and there is less chance to look quietly at a single object.",
+    "notes": [
+      "文创 merchandise；帆布袋 canvas bags；冰箱贴 fridge magnets",
+      "夜场 open in the evening",
+      "看展变成了排队 seeing an exhibition turns into standing in a queue"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

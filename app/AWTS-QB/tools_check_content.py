@@ -5,7 +5,7 @@ import json, glob, os, re, collections
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 ZH = re.compile(r'[\u4e00-\u9fff]')
 # 中文档（含 HSK 全部层级）：写作范文应为中文
-ZH_LEVELS = {"hsk3", "hsk4", "hsk5", "hsk6", "hsk7-9", "hsk7_9",
+ZH_LEVELS = {"hsk3", "hsk4", "hsk5", "hsk6", "hsk7-9", "hsk7_9", "mhk3", "mhk4",
              "zh_primary", "zh_junior", "zh_senior", "zh_university"}
 # 档位在 tags 里可能写中文名或大写名
 LV_ALIAS = {
@@ -14,6 +14,7 @@ LV_ALIAS = {
     "toefl": ["托福", "toefl"], "ielts": ["雅思", "ielts"], "tem4": ["专四", "tem4"], "tem8": ["专八", "tem8"],
     "hsk3": ["HSK3", "hsk3"], "hsk4": ["HSK4", "hsk4"], "hsk5": ["HSK5", "hsk5"], "hsk6": ["HSK6", "hsk6"],
     "hsk7-9": ["HSK7-9", "HSK7", "hsk7-9"], "hsk7_9": ["HSK7-9", "HSK7", "hsk7_9"],
+    "mhk3": ["MHK3", "mhk3"], "mhk4": ["MHK4", "mhk4"],
     "zh_primary": ["小学", "小学语文", "zh_primary"], "zh_junior": ["初中", "初中语文", "zh_junior"],
     "zh_senior": ["高中", "高中语文", "zh_senior"], "zh_university": ["大学", "大学语文", "zh_university"],
 }

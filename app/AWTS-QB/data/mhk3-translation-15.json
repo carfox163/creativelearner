@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-15.json",
+    "title": "MHK3 翻译 · 中秋月饼",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中秋节是中国的重要节日，这天一家人要坐在一起吃饭、吃月饼、看月亮。月饼是圆的，象征团圆：里面是甜馅，有豆沙、莲蓉、五仁，也有的放咸蛋黄。过去，月饼多是自家做，或者邻居互相送；现在很多人在网上买，一盒八个，包装很讲究，价格从几十到几百元不等。有人觉得包装太浪费，于是这几年出现了「简装月饼」，纸盒素净，价格便宜，卖得反而更好。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The Mid-Autumn Festival is an important Chinese festival. On this day the whole family sits down together to eat, share mooncakes and look at the full moon. Mooncakes are round, a symbol of reunion; inside is a sweet filling of red bean paste, lotus seed paste or mixed nuts, and some contain a salted egg yolk. In the past mooncakes were mostly made at home or exchanged between neighbours. Now many people buy them online, eight to a box, in fancy packaging, at prices from tens to hundreds of yuan. Some feel the packaging is wasteful, and in recent years plain-boxed mooncakes have appeared: simple cartons, low prices, and they sell better than the luxurious ones.",
+    "notes": [
+      "团圆 reunion；豆沙 red bean paste；莲蓉 lotus seed paste；五仁 mixed nuts",
+      "一盒八个 eight to a box",
+      "简装月饼 plain-boxed mooncakes"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

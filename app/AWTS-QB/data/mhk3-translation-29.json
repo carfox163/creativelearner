@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-29.json",
+    "title": "MHK3 翻译 · 远程看病",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "山区的病人过去看病很难，去一趟县城医院要坐三个小时的车。现在，一些乡镇卫生院装了设备，可以通过网络请省城的专家看病：病人坐在本地的诊室里，屏幕上出现专家的脸，旁边的机器把心电图、B 超的图传过去，专家当场给意见。这样一来，小病不用出乡，大病能早发现。也有人说，机器再快也代替不了人，医生还是要多下乡走一走，看看病人住在什么地方、吃什么水。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "For patients in mountain areas, seeing a doctor used to be hard: a trip to the county hospital meant three hours on the road. Now some township clinics have installed equipment that lets them consult specialists in the provincial capital over the internet: the patient sits in the local consulting room, the specialist appears on screen, machines send the ECG and ultrasound images across, and the specialist gives advice on the spot. Minor illnesses no longer require leaving the township, and serious ones are found earlier. Others say no machine, however fast, can replace a person, and doctors should still go down to the villages to see where their patients live and what water they drink.",
+    "notes": [
+      "乡镇卫生院 township clinics；专家 specialists",
+      "心电图 ECG；B 超 ultrasound",
+      "下乡 go down to the villages"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

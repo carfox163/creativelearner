@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-15.json",
+    "title": "MHK4 翻译 · 方言",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国有一百多种方言，很多方言现在说的人越来越少。在城里长大的孩子，往往只会说普通话，回到老家听不懂爷爷奶奶说话。为了保护方言，一些地方做了几件事：请老人录下日常对话，建成语音档案；在学校开方言兴趣课，教孩子唱本地童谣；电视台办方言节目，用方言播新闻。也有学者提醒，方言不必强行救，关键是让它有使用的场合——家里说、市场上说，它自然就活了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China has more than a hundred dialects, and fewer and fewer people speak many of them. Children who grow up in cities often speak only Mandarin and cannot understand their grandparents when they go back to the village. To protect dialects, some places have done several things: recording the daily conversations of elderly people as sound archives, offering dialect clubs at school where children learn local rhymes, and broadcasting news in dialect on local television. Scholars point out that a dialect need not be rescued by force; what matters is giving it occasions for use — spoken at home and in the market, it comes alive by itself.",
+    "notes": [
+      "方言 dialects；普通话 Mandarin；童谣 local rhymes",
+      "语音档案 sound archives；兴趣课 clubs",
+      "使用的场合 occasions for use"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

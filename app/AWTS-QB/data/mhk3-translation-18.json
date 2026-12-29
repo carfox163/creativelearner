@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-18.json",
+    "title": "MHK3 翻译 · 社区养老",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国六十岁以上的老人已经超过两亿八千万。多数老人愿意在自己家里养老，不愿意去养老院。为了照顾他们，一些社区办起了「日间照料中心」：白天老人可以来这里吃饭、下棋、量血压，晚上回家睡觉。中心还提供上门服务，帮老人洗澡、买菜、去医院取药。收费不高，一顿午饭十块左右。工作人员说，最难的不是干活，是让老人愿意来，很多人怕别人说自己「没人管」。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "There are now more than 280 million people over sixty in China. Most of them prefer to grow old at home rather than move into a nursing home. To look after them, some communities have set up day-care centres: during the day elderly people can come here to eat, play chess and have their blood pressure checked, and at night they go home to sleep. The centres also provide services at people's homes, helping them wash, buy groceries and collect medicine from the hospital. The charge is low, about ten yuan for lunch. The staff say the hardest part is not the work but persuading old people to come, because many are afraid of being thought of as having nobody to care for them.",
+    "notes": [
+      "日间照料中心 day-care centres；量血压 have blood pressure checked",
+      "上门服务 services at people's homes",
+      "怕别人说自己「没人管」afraid of being thought of as having nobody to care for them"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

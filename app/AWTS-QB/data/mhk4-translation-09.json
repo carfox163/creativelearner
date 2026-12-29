@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-09.json",
+    "title": "MHK4 翻译 · 社区食堂",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "一些城市的老小区里，开起了社区食堂：一间大屋子，几张长桌，中午十一点半开饭，一荤两素加一碗汤，六十岁以上的老人十块钱，其他人十五块。来吃饭的多是独居老人和上班的年轻人，吃完不用洗碗，坐下就能聊天。食堂由街道办牵头，有的交给企业经营，有的由居民自己管。难处是账算不平：菜价涨了，人工也涨，十块钱一顿做不下来，很多食堂靠补贴维持。有人说，社区食堂不只是吃饭的地方，它让一个人住的老人每天有一件事要做：下楼。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the older residential areas of some cities, community canteens have opened: one large room, several long tables, lunch served at half past eleven, one meat dish, two vegetable dishes and a bowl of soup, ten yuan for people over sixty and fifteen for everyone else. Most diners are elderly people living alone and young office workers; nobody has to wash up afterwards and people chat as they sit. The canteens are set up by the street office, some run by companies and some managed by residents themselves. The difficulty is the accounts: vegetable prices and wages have risen, a ten-yuan meal does not cover costs, and many canteens survive on subsidies. Some say a community canteen is more than a place to eat: it gives an elderly person living alone one thing to do each day, which is to come downstairs.",
+    "notes": [
+      "社区食堂 community canteens；一荤两素 one meat dish, two vegetable dishes",
+      "街道办 the street office；补贴 subsidies",
+      "账算不平 the accounts do not balance"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-05.json",
+    "title": "MHK3 翻译 · 中国书法",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国书法是用毛笔写汉字的艺术，已经有两千多年历史。写字的人要研墨、铺纸、提笔，一笔下去，粗细、快慢、轻重都在手里。同一个字，不同的人写出来完全不一样：有的方正严整，有的飞扬流动。过去，会写字是读书人的基本功夫；今天，学书法的人反而多了，很多小学生一周上一节书法课，一些上班族下班以后去练字，说写完一张纸，心就静下来了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Chinese calligraphy is the art of writing Chinese characters with a brush, and it has a history of more than two thousand years. The writer grinds the ink, lays out the paper and lifts the brush; once the brush touches the paper, thickness, speed and pressure are all in the hand. The same character written by different people looks completely different: some versions are square and disciplined, others are flowing and free. In the past, good handwriting was basic training for any educated person. Today, more people are learning calligraphy than before: many primary school pupils have one calligraphy lesson a week, and some office workers practise after hours, saying that after finishing a sheet of paper their minds become quiet.",
+    "notes": [
+      "研墨 grind the ink；铺纸 lay out the paper",
+      "「方正严整／飞扬流动」square and disciplined / flowing and free",
+      "「心就静下来了」their minds become quiet，不必译成 heart"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

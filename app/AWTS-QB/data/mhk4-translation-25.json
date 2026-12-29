@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-25.json",
+    "title": "MHK4 翻译 · 给盲人讲电影",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "盲人也能「看电影」，靠的是有人在一旁讲。讲解员要提前看好几遍片子，把画面写成稿子：人物在哪儿、穿什么颜色、脸上什么表情、镜头怎么移动。电影放映时，对白之间的空档只有几秒，讲解员要在这几秒里把画面说出来，不能抢台词。一场电影两个小时，稿子能有几万字。有的城市每个月办一场，志愿者轮流讲。一位盲人说，他以前只听声音，现在能知道银幕上在下雨，还是有人在笑。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Blind people can watch films too, with someone describing the pictures beside them. The describer watches the film several times in advance and writes the images into a script: where the characters are, what colours they wear, what their faces show, how the camera moves. During the screening the gaps between lines of dialogue last only a few seconds, and in those seconds the describer has to put the picture into words without talking over the actors. A two-hour film can need a script of tens of thousands of words. Some cities hold such screenings once a month with volunteers taking turns, and one blind viewer says that where he used to hear only voices, he can now tell whether it is raining on the screen or someone is laughing.",
+    "notes": [
+      "讲解员 describer；对白 dialogue；抢台词 talking over the actors",
+      "稿子 script；志愿者 volunteers",
+      "monthly screenings 每月一场"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

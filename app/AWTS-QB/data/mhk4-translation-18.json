@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-18.json",
+    "title": "MHK4 翻译 · 老村子怎么保",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国的传统村落有一万多个，很多在山里，房子是木头和石头盖的，路是石板铺的。这些年，一部分村子因为人走了，房子塌了；另一部分村子因为修得太新，石板换成了水泥，老屋刷成了白墙，看着整齐，其实坏了。专家说，保护传统村落要守住三样东西：房子原来的样子、村里人的生活方式、还有周围的山水。有的地方做对了：不动外墙，只在里面加固；把废弃的小学改成村史馆；让留下来的人开客栈、卖土产，靠村子自己养活自己。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China has more than ten thousand traditional villages, many of them in the mountains, with houses of wood and stone and lanes paved with flagstones. In recent years some villages have decayed because the people left and the houses fell down, while others have been repaired so thoroughly that flagstones gave way to concrete and old walls were painted white: neat to look at, but spoiled. Experts say protecting a traditional village means keeping three things: the original appearance of the houses, the way the villagers live, and the landscape around them. Some places have got it right: leaving the outer walls untouched while strengthening the inside, turning an abandoned primary school into a village museum, and letting those who stay run guesthouses and sell local produce, so the village supports itself.",
+    "notes": [
+      "传统村落 traditional villages；石板 flagstones",
+      "外墙 the outer walls；加固 strengthening",
+      "靠村子自己养活自己 so the village supports itself"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

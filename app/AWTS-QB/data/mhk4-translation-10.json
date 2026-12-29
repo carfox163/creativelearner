@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-10.json",
+    "title": "MHK4 翻译 · 旧书店",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "在城市的老街里，还开着一些旧书店。书架从地上一直顶到天花板，走道只容一个人侧身过去；书按年份堆着，找一本要蹲下来翻;书脊上写着上一个主人的名字，扉页里有铅笔字、车票、干了的银杏叶。老板大多做了二三十年，收书按斤称，卖书按本算，一本五块十块。来买的人不全是穷人，也有大学教授、做设计的人，他们要的是绝版书、旧版画册。老板说，书店挣钱不多，可总得有人留着这些东西，不然城市只剩下新东西了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the old streets of Chinese cities some second-hand bookshops are still open. Shelves run from the floor to the ceiling and the aisle is wide enough for one person to pass sideways; books are piled up by year, and finding one means crouching down to search. A previous owner's name is written on the spine, and inside the flyleaf there are pencil notes, a bus ticket, a dried ginkgo leaf. Most owners have been in the trade for twenty or thirty years, buying books by weight and selling them by the copy at five or ten yuan. Not all their customers are poor: professors and designers come looking for out-of-print titles and old illustrated albums. The owner says a bookshop does not earn much, but someone has to keep these things, or the city will be left with nothing but the new.",
+    "notes": [
+      "旧书店 second-hand bookshops；书脊 spine；扉页 flyleaf",
+      "按斤称 by weight；绝版书 out-of-print titles",
+      "总得有人留着这些东西 someone has to keep these things"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

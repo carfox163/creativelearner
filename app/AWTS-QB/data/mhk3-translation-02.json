@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-02.json",
+    "title": "MHK3 翻译 · 高铁改变了什么",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国的高铁通车里程已经超过四万公里，很多县城都有了车站。对一个普通家庭来说，最大的变化是距离变短了：以前从成都到西安要坐一整夜的火车，现在四个小时就能到，早上出门，中午就在西安吃肉夹馍。人们的生活方式也跟着变了——周末可以去看外地的父母，年轻人可以到另一个城市上班，病人可以当天到大医院看病。有人说，高铁不只是把城市连起来了，也把人的选择变多了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China now has more than 40,000 kilometres of high-speed railway in operation, and many county towns have their own stations. For an ordinary family, the biggest change is that distances have shrunk. It used to take a whole night by train from Chengdu to Xi'an; now the trip takes four hours, so you can leave in the morning and be eating a roujiamo in Xi'an at noon. Lifestyles have changed with it: people can visit their parents in another city at the weekend, young workers can take a job in a different city, and patients can see a specialist at a big hospital and get home the same day. Some say the high-speed railway has not only linked cities together, but also given people more choices.",
+    "notes": [
+      "通车里程 in operation，避免译成 built",
+      "「把距离变短了」distances have shrunk，比 made distance short 地道",
+      "肉夹馍保留拼音 roujiamo，中国小吃常用做法"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-28.json",
+    "title": "MHK3 翻译 · 打工者的孩子",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "在城市里，有很多跟着父母来的孩子，他们的户口在老家，上学要交借读费，也不能在当地参加高考。为了解决这个问题，一些城市放宽了条件：只要父母有稳定的工作和住处，孩子就能进公立学校，和城里的孩子一起上课。有的学校还专门开了「融合课」，让同学互相说说自己的家乡。老师说，孩子之间没有隔阂，来得快的是大人。一个男孩说，他最好的朋友就是本地人，去过对方家里吃饭。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In Chinese cities there are many children who come with their parents. Their household registration is still in their home village, so they have to pay a fee to attend school and cannot sit the college entrance exam locally. To solve this, some cities have relaxed the rules: as long as the parents have steady work and housing, the children can enter public schools and study alongside local children. Some schools run special integration lessons in which pupils talk about their home towns. Teachers say there is no barrier between the children; it is the adults who take longer. One boy says his best friend is a local and has been to his home for dinner.",
+    "notes": [
+      "户口 household registration；借读费 a fee to attend school",
+      "高考 the college entrance exam；放宽条件 relaxed the rules",
+      "隔阂 barrier；融合课 integration lessons"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

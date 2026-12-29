@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-04.json",
+    "title": "MHK3 翻译 · 回家过年",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "春节前半个月，中国的火车站、机场和长途汽车站就开始忙起来。在外打工的人要回家，学生要回家，有的人要坐三十个小时的硬座，有的人要转三次车。行李里装的不只是衣服，还有给父母买的保健品、给孩子买的玩具。到家那天，家里人早就在门口等着，锅里炖着肉汤，桌子擦得干干净净。有人说，中国人一年忙到头，就是为了这一顿饭。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the two weeks before the Spring Festival, railway stations, airports and long-distance bus terminals across China begin to fill up. Migrant workers go home, students go home, and some of them spend thirty hours on a hard seat or change trains three times. Their luggage holds more than clothes: there are health products bought for their parents and toys for their children. On the day they arrive, the family is already waiting at the door, meat soup is simmering in the pot, and the table has been wiped clean. People say that the Chinese work hard all year round just for this one meal.",
+    "notes": [
+      "「在外打工的人」migrant workers，比 people working outside 准",
+      "硬座 hard seat；转三次车 change trains three times",
+      "「一年忙到头」all year round，别逐字译"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

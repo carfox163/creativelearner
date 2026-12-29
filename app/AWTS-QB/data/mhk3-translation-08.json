@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-08.json",
+    "title": "MHK3 翻译 · 城市地铁",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国已经有四十多个城市开通了地铁。早上七点半到九点是最挤的时候，车门一开，人往里面挤，站在门口的人要侧着身子才能下车。车厢里很安静，几乎所有人都在看手机，偶尔有人给老人让座。地铁站里贴着换乘图，出口用字母编号，A 口出去是商场，B 口出去是医院。很多年轻人租房子的时候，第一件事就是看离地铁站有多远，走路超过十分钟就不考虑了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "More than forty Chinese cities now have a metro system. The busiest time is between half past seven and nine in the morning: as soon as the doors open people push in, and those standing near the door have to turn sideways to get out. The carriage is quiet, with almost everyone looking at a phone and the occasional passenger giving up a seat to an elderly person. Transfer maps are posted in the stations, and exits are marked with letters: Exit A leads to a shopping mall, Exit B to a hospital. When young people rent a flat, the first thing they check is how far it is from the metro; anything more than a ten-minute walk is ruled out.",
+    "notes": [
+      "车厢 carriage；换乘图 transfer maps；侧着身子 turn sideways",
+      "「出口用字母编号」exits are marked with letters",
+      "「就不考虑了」is ruled out，简洁地道"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

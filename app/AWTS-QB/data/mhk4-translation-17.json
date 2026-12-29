@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-17.json",
+    "title": "MHK4 翻译 · 屋顶上的光伏",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "在山东、河北的一些村子里，很多房子的屋顶装上了太阳能板，远远看过去一片深蓝色。装板子的钱一般不用农户出，由公司投资，农户只出租屋顶，一年能收几百到一千块；发出的电卖给电网，公司慢慢收回成本。好处是干净，不烧煤；问题也有：板子怕冰雹，刮大风的时候要检查，屋顶漏了要找公司来修。有农户说，最实在的好处是夏天屋里凉了两三度，空调开得少了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In some villages in Shandong and Hebei, solar panels have been fitted to the roofs of many houses, and from a distance they look like a sheet of deep blue. Farmers usually pay nothing for the panels: a company invests, the household only rents out the roof and receives several hundred to a thousand yuan a year, and the electricity is sold to the grid while the company recovers its cost over time. The advantage is clean power with no coal burnt. There are problems too: panels are damaged by hail, need checking after strong winds, and if the roof leaks the company has to be called to repair it. One farmer says the most practical benefit is that the house is two or three degrees cooler in summer, so the air conditioner runs less.",
+    "notes": [
+      "光伏 solar panels；出租屋顶 rent out the roof",
+      "电网 the grid；冰雹 hail",
+      "空调开得少了 the air conditioner runs less"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

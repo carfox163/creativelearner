@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-07.json",
+    "title": "MHK4 翻译 · 快递进村",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "过去，村里的快递只能送到乡镇，取一次要骑二十分钟的车。这两年，很多地方推行「快递进村」：村里的小卖部、卫生室或者村委会成了代收点，快递车每天来一趟，村民走几步就能拿到包裹。变化很实在：有人在网上买化肥、种子，比镇上便宜；有老人第一次收到儿女从外地寄来的水果；做电商的年轻人，发货也不用再跑镇上。代收点一般收五毛到一块的保管费，也有人说，这笔钱该由快递公司出。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the past parcels for villagers were delivered only to the township, and collecting one meant a twenty-minute bike ride. In the last two years many places have promoted \"delivery to the village\": the village shop, clinic or committee office becomes a pickup point, a van comes once a day, and villagers walk a few steps to collect their parcels. The change is practical: people order fertiliser and seeds online more cheaply than in town; some elderly villagers have received fruit sent by their children from far away for the first time; young people running online shops no longer have to ride into town to send goods. Pickup points usually charge fifty fen to one yuan for storage, and some say the courier companies should pay this instead.",
+    "notes": [
+      "快递进村 delivery to the village；代收点 pickup point",
+      "化肥 fertiliser；保管费 storage fee",
+      "五毛到一块 fifty fen to one yuan"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

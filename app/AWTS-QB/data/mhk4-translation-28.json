@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-28.json",
+    "title": "MHK4 翻译 · 无人便利店",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "一些城市的地铁站、写字楼里开了无人便利店：门口扫脸进去，拿了东西走到结算台，机器自动认出是什么，屏幕上显示价钱，扫码付款，门自动打开。店里没有店员，只有摄像头和货架，货少了后台会提醒补货。方便是方便，半夜也能买；问题也不少：老人不会用，站在门口进不去；有人拿了东西不付钱，或者把贵的商品换成便宜的标签；机器认错了，账要对半天。经营者说，省下的是人工，花掉的是技术，算下来不一定更便宜。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In some subway stations and office buildings there are unmanned convenience stores: you scan your face at the door, pick up what you want and walk to the checkout, where the machine recognises the item and shows the price on a screen; you pay with a code and the door opens. There are no shop assistants, only cameras and shelves, and when stock runs low the back office is alerted to restock. It is convenient, since you can buy at midnight, but there are problems too: elderly people cannot work the door, some customers leave without paying or swap an expensive label for a cheap one, and when the machine misreads an item the accounts take a long time to sort out. The operators say what they save on staff they spend on technology, and the total is not necessarily cheaper.",
+    "notes": [
+      "无人便利店 unmanned convenience stores；扫脸 scan your face；结算台 checkout",
+      "补货 restock；换标签 swap a label",
+      "省下的是人工，花掉的是技术 what they save on staff they spend on technology"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

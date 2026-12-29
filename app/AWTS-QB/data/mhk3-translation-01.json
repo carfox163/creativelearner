@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-01.json",
+    "title": "MHK3 翻译 · 茶马古道",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "茶马古道是古代中国西南一条重要的商路，从四川、云南一直通到西藏。那时候，人们用茶叶换马匹：马帮赶着几十匹骡马，驮着压紧的茶砖，沿着山路走几个月，翻过雪山，渡过急流，才能到达高原上的集市。路上没有客栈，夜里就睡在石洞里，用石头架起锅煮茶。今天，这条路上已经通了公路，马帮几乎看不见了，可沿路的古镇、石阶和旧马蹄印还在。很多年轻人沿着这条路徒步，走完一段，才知道古人走的是怎样的路。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The Tea Horse Road was a major trade route in southwest China in ancient times, running from Sichuan and Yunnan all the way to Tibet. In those days people traded tea for horses. Caravans drove dozens of mules and horses loaded with compressed tea bricks and travelled along mountain paths for months, crossing snow mountains and fording swift rivers before they reached the markets on the plateau. There were no inns on the way, so at night the drivers slept in stone caves and boiled tea in pots set on stones. Today roads have been built along the route and the caravans have almost disappeared, yet the old towns, stone steps and hoof marks are still there. Many young people now hike part of the road, and only after finishing a stretch do they understand what the journey used to be like.",
+    "notes": [
+      "「茶马古道」固定译名 the Tea Horse Road",
+      "马帮 caravans；茶砖 tea bricks；压紧的 compressed",
+      "「才知道古人走的是怎样的路」用 only after … do they understand 强调句式更贴原意"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

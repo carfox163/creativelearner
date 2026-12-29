@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-09.json",
+    "title": "MHK3 翻译 · 广场舞",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "每天傍晚，中国的公园和小区空地上都会响起音乐，几十位中老年人排成几排跳舞。这就是广场舞：动作不难，跟着音乐走，谁都可以加入。对它，人们的看法不一样。跳舞的人说，这是一天里最开心的时候，能活动身体，也能和朋友说说话；住在附近的居民却说，音乐太响，孩子写作业受影响。为了少矛盾，很多地方规定了时间和音量，有的社区还专门装了隔音的设备。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Every evening music starts up in Chinese parks and on the open ground of residential areas, and dozens of middle-aged and elderly people dance in rows. This is square dancing: the steps are simple, you follow the music, and anyone can join in. Opinions about it differ. The dancers say it is the happiest hour of their day, good for the body and a chance to talk with friends; residents living nearby complain that the music is too loud and disturbs their children doing homework. To reduce conflict, many places have set limits on the time and volume, and some communities have installed soundproofing equipment.",
+    "notes": [
+      "广场舞 square dancing；中老年人 middle-aged and elderly",
+      "「排成几排」dance in rows",
+      "「为了少矛盾」To reduce conflict，简洁"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

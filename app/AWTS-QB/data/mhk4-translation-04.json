@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-04.json",
+    "title": "MHK4 翻译 · 新能源汽车",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国现在是世界上最大的新能源汽车市场，路上跑的电动车越来越多。买电动车的人最看重两件事：一是省钱，电比油便宜，一公里只要几分钱；二是不限号，很多城市对燃油车限行，对电动车不管。麻烦的地方是充电：小区里装不了充电桩，公共充电站经常排队，跑长途要在服务区等半小时。这几年充电桩建得很快，高速公路上几乎每个服务区都有，有的还能换电池，几分钟就开走。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China is now the world's largest market for new energy vehicles, and more and more electric cars are on the road. Buyers care about two things most: saving money, since electricity is cheaper than petrol and a kilometre costs only a few fen, and freedom from restrictions, because many cities limit petrol cars on certain days but leave electric ones alone. The trouble lies in charging: charging posts cannot always be installed in residential compounds, public stations often have queues, and on a long trip you may wait half an hour at a service area. Charging points have been built fast in recent years, and almost every service area on the motorway has them; at some you can swap the battery and drive off within minutes.",
+    "notes": [
+      "新能源汽车 new energy vehicles；充电桩 charging posts",
+      "限号 be limited on certain days；服务区 service area",
+      "换电池 swap the battery"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

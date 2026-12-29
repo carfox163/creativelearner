@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-22.json",
+    "title": "MHK3 翻译 · 风筝",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "春天是放风筝的季节。中国的风筝有一千多年历史，最早用木头做，后来用竹子和纸。山东潍坊的风筝最有名，每年四月办风筝节，天上飞着几百只：有长长的蜈蚣，有十几米宽的龙头，还有一排小人手拉手。做一只大风筝要几个人忙一个月，竹条要削得一样粗，糊纸的时候不能有一点皱。放风筝也有讲究，风太大线会断，风太小起不来，最好是不大不小的三四级风。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Spring is the season for flying kites. Chinese kites have a history of more than a thousand years; the earliest were made of wood, later of bamboo and paper. The kites of Weifang in Shandong are the most famous, and every April a kite festival is held there with hundreds of kites in the sky: long centipedes, dragon heads more than ten metres wide, and rows of little figures holding hands. Making a large kite takes several people a whole month; the bamboo strips must be shaved to the same thickness, and not a wrinkle is allowed when the paper is pasted on. Flying a kite also takes skill: too much wind and the line breaks, too little and it will not rise, so a moderate force of three or four is best.",
+    "notes": [
+      "潍坊 Weifang；风筝节 kite festival；蜈蚣 centipede",
+      "竹条 bamboo strips；削得一样粗 shaved to the same thickness",
+      "三四级风 a moderate force of three or four"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

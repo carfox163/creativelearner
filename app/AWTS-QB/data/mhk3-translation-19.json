@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-19.json",
+    "title": "MHK3 翻译 · 治沙",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "中国的沙漠和沙地面积很大，过去每年春天，风把沙子吹到城市里，天空发黄。几十年里，人们在沙区种树种草，用麦草扎成一米见方的格子，把流沙固定住，再在格子里种上沙柳和花棒。这样的方格一片一片连起来，面积已经有几千万亩。如今，一些地方的沙丘不再移动，牧民在树下种药材、养鸡，收入比过去高。也有人说，种树要用水，沙漠本来缺水，怎么种要算清楚。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "China has vast areas of desert and sandy land. In the past, every spring the wind carried sand into the cities and the sky turned yellow. Over several decades people have planted trees and grass in these areas, fixing the moving sand with grids of wheat straw about one metre square and then planting desert willow and sweetvetch inside the grids. Linked together, such grids now cover tens of millions of mu. In some places the dunes no longer move, and herders grow medicinal herbs and raise chickens under the trees, earning more than before. Others point out that trees need water and that the desert has little, so how much to plant has to be carefully calculated.",
+    "notes": [
+      "流沙 moving sand；麦草格子 grids of wheat straw；一米见方 one metre square",
+      "沙柳 desert willow；花棒 sweetvetch；亩 mu（保留单位）",
+      "算清楚 has to be carefully calculated"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

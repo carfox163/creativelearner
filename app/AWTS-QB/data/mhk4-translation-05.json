@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-05.json",
+    "title": "MHK4 翻译 · 改造后的菜市场",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "过去，很多菜市场地上是水，气味重，年轻人不愿意进去。这几年，一些城市把老菜市场重新改造：地面铺防滑砖，装抽风设备，摊位统一做柜台，加电子秤和扫码牌，还留出一块地方放桌椅，买菜的人可以坐下吃碗面。改造以后，来买菜的年轻人多了一半，摊主的生意也好了。不过也有人说，租金涨了，卖菜的老人被挤走了；原来那种喊价、抹零、顺手送一把葱的热闹，慢慢少了。管理者说，改造要留住人，不只是留住地砖。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the past the floor of many food markets was wet, the smell was strong, and young people stayed away. In recent years some cities have renovated their old markets: slip-resistant tiles on the floor, extractor fans, standardised counters, electronic scales and QR codes, and an area with tables and chairs where shoppers can sit down over a bowl of noodles. Since the renovation the number of young shoppers has risen by half and the stallholders are doing better business. Others point out that rents have gone up and older sellers have been pushed out; the old liveliness of shouting prices, rounding down the bill and throwing in a handful of spring onions is slowly fading. The managers say a renovation must keep the people, not only the floor tiles.",
+    "notes": [
+      "菜市场 food market；防滑砖 slip-resistant tiles；抽风设备 extractor fans",
+      "抹零 rounding down the bill；顺手送一把葱 throwing in a handful of spring onions",
+      "留住人 keep the people"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

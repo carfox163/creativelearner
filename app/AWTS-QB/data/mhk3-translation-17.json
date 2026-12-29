@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-17.json",
+    "title": "MHK3 翻译 · 打字与写字",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "现在的年轻人大多用拼音输入法在手机上打字，很少手写。打字快，一分钟能打七八十个字，可问题是「提笔忘字」：很多人能说会用，真要写下来却想不起笔画。有老师发现，学生的字越写越难看，错别字也多了。一些学校因此恢复了书法课和听写练习，每周一次，每次二十分钟。也有成年人开始记手写日记，说一笔一笔写下来，脑子里的东西才真正是自己的。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Most young people today type on their phones with a pinyin input method and rarely write by hand. Typing is fast, seventy or eighty characters a minute, but the problem is that people forget how to write: they know the words and can use them, yet when it comes to putting them on paper they cannot recall the strokes. Teachers have noticed that students' handwriting is getting worse and that more wrong characters appear. Some schools have therefore brought back calligraphy lessons and dictation, once a week, twenty minutes each time. Some adults have also started keeping handwritten diaries, saying that only when they write every stroke themselves do the words really become theirs.",
+    "notes": [
+      "拼音输入法 pinyin input method；提笔忘字 forget how to write",
+      "错别字 wrong characters；听写 dictation",
+      "一笔一笔写 write every stroke themselves"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

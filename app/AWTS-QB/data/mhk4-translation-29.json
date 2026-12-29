@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-29.json",
+    "title": "MHK4 翻译 · 周末做木工",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "城市里出现了不少木工房：交一百多块钱，可以在里面待一下午，用锯子、刨子、砂纸做一件小东西——一个勺子、一块砧板、一个小板凳。来的人多是上班族，平时坐办公室，手上没干过活。第一次做，木头锯歪了，砂纸磨不平，可做完拿在手里，还是高兴。木工房的老板说，来的人不是缺家具，是缺一件「自己动手做成」的事：在单位里干一个月，看不出哪块是自己做的；做一个勺子，两个小时就知道成了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Workshops for woodwork have opened in Chinese cities: for a little over a hundred yuan you can spend an afternoon there using a saw, a plane and sandpaper to make something small — a spoon, a chopping board, a stool. Most customers are office workers who sit at a desk all day and have never worked with their hands. The first attempt goes wrong: the cut is crooked and the sanding uneven, yet holding the finished piece still makes them happy. The owner says people do not come because they lack furniture but because they lack something they have made themselves: after a month at the office you cannot point to the part you did, while a spoon tells you in two hours that it is done.",
+    "notes": [
+      "木工房 workshops for woodwork；锯子 saw；刨子 plane；砂纸 sandpaper",
+      "砧板 chopping board；锯歪了 the cut is crooked",
+      "自己动手做成 something they have made themselves"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

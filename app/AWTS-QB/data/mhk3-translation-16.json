@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-16.json",
+    "title": "MHK3 翻译 · 京剧脸谱",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "京剧里，演员的脸要画上颜色，这叫脸谱。颜色不是随便用的：红脸表示忠勇，黑脸表示正直，白脸表示奸诈，蓝脸和绿脸多是性格刚强的人。观众一看见脸，就知道这个人是好人还是坏人。有的脸谱画一只蝴蝶，有的画一朵云，讲究对称，一笔也不能错。画一次脸要一个多小时，演员早上化好，一直要顶到晚上散场。现在很多年轻人不认识脸谱了，剧院开始办体验活动，让人自己动手画一张。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In Peking opera the actor's face is painted in colours, and this is called the facial mask. The colours are not chosen at random: a red face means loyalty and courage, black means honesty, white means treachery, and blue or green usually marks a strong and fierce character. The moment the audience sees the face, they know whether the person is good or bad. Some masks carry a butterfly, others a cloud, and they must be symmetrical, with not a single stroke out of place. Painting a face takes over an hour; the actor puts it on in the morning and wears it until the curtain falls at night. Many young people no longer recognise the masks, so theatres have begun to hold workshops where people paint one themselves.",
+    "notes": [
+      "脸谱 facial mask；忠勇 loyalty and courage；奸诈 treachery",
+      "对称 symmetrical；一笔也不能错 not a single stroke out of place",
+      "体验活动 workshops"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
