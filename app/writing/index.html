@@ -335,6 +335,7 @@ async function drawOne(){
   if(!items.length){ toast("题库还在加载，请稍等一秒再点一次"); return; }
   const lv0=$("levelSel").value, ty0=$("typeSel").value;
   const usePool=$("useAiPool")&&$("useAiPool").checked;
+  let poolMiss="";
   if(usePool){
     try{
       const r=await fetch("/api/awts-ai-bank?action=draw&level="+encodeURIComponent(lv0)+"&type="+encodeURIComponent(ty0),{cache:"no-cache"});
@@ -350,8 +351,11 @@ async function drawOne(){
           toast("已从 AI 新题池抽到一套");
           return;
         }
+        poolMiss="AI 新题池暂无这一档的题";
+      } else {
+        poolMiss="AI 新题池暂时打不开";
       }
-    }catch(e){}
+    }catch(e){ poolMiss="AI 新题池联网失败"; }
   }
   const list=curList();
   if(!list.length){ toast("该档该型暂无题目，可关闭「从 AI 新题池抽」或改用 AI 出题 / 自拟题目"); return; }
@@ -370,7 +374,7 @@ async function drawOne(){
       wordsMin:d.meta.words_min, wordsMax:d.meta.words_max, timeMin:d.meta.time_min, total:d.meta.total,
       ansLang:d.meta.ans_lang||''
     });
-    toast("已抽到一套（"+ (levels[d.meta.level]||d.meta.level) + (typeNames[d.meta.type]||"") + "）");
+    toast((poolMiss?(poolMiss+"，已改从题库抽题："):"已抽到一套（")+ (levels[d.meta.level]||d.meta.level) + (typeNames[d.meta.type]||"") + "）");
   }catch(e){ toast("抽题失败："+e.message); }
 }
 function hideTask(){
