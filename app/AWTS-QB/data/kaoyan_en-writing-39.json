@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-39.json",
+    "title": "考研写作 · 通知：英语演讲比赛决赛",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "通知",
+      "活动"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write a notice announcing the final of the English speech contest, including the time, place and rules for attendees.",
+    "requirements": [
+      "通知格式；时间地点规则清楚，语气正式"
+    ]
+  },
+  "reference": {
+    "model": "Notice: English Speech Contest Final\n\nThe final of this year's English speech contest will be held at 2:30 p.m. on Friday in the main lecture hall. All students are welcome to attend.\n\nTen finalists will deliver speeches on the theme of youth and responsibility, followed by judges' comments and the award announcement. Audience members are requested to enter the hall ten minutes early, keep silent during speeches and switch phones to silent mode. Photos may be taken after the event, but please do not walk about or disturb the speakers. Students who wish to support a classmate may bring a simple greeting sign, but no loud cheering is allowed during the performances.\n\nThe final is a good chance to listen to well-prepared speeches and improve spoken English. We look forward to seeing you there.\n\nThe Student Union",
+    "notes": [
+      "notice 通知",
+      "time, place, rules",
+      "opening to all students"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

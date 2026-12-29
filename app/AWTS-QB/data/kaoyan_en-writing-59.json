@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-59.json",
+    "title": "考研写作 · 道歉信：损坏借阅书籍",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "书信",
+      "道歉"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write an apology letter to the library for damaging a borrowed book, explaining what happened and how you will make up for it.",
+    "requirements": [
+      "道歉信格式；说明经过与补救，态度诚恳"
+    ]
+  },
+  "reference": {
+    "model": "Dear Librarian,\n\nI am writing to sincerely apologise for damaging a borrowed book and to take responsibility for it.\n\nThe book I borrowed last week was left beside a drink during a break, and the liquid spilled over several pages, leaving stains and making a few pages hard to turn. I should have kept it away from food and drinks, and this carelessness was my fault. I understand the book is shared with other readers, and I am sorry for the inconvenience caused to the library.\n\nTo make up for the loss, I am ready to pay for a new copy of the same book, or to follow whatever compensation the library rules require. I will also be more careful with borrowed materials in future. Thank you for your understanding, and I hope you will accept my apology. Please let me know how I can settle this properly.\n\nYours sincerely,\nLi Ming",
+    "notes": [
+      "apology for damaged book 损坏书籍道歉",
+      "what happened and compensation",
+      "sincere responsible tone"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

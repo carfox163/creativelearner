@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "writing",
+    "file": "zhongkao_en-writing-47.json",
+    "title": "中考写作 · 介绍我的学校",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "写作",
+      "80-120词",
+      "中考真题风格"
+    ],
+    "words_min": 80,
+    "words_max": 120,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "写作要求：按中考要求写一篇短文，语句通顺、要点齐全。",
+    "stem": "Introduce your school to a new student. What do you like about it?",
+    "requirements": [
+      "介绍校园与生活",
+      "写出喜欢之处",
+      "语言简单准确"
+    ]
+  },
+  "reference": {
+    "model": "Welcome to our school! Let me show you around.\n\nOur school has a bright classroom building, a playground and a small library. We have six classes a day, and our teachers are kind and helpful. After class, we can join the reading club or play ball games on the playground.\n\nWhat I like most is my classmates. We study together and help each other when we meet difficulty. The campus trees are green all year, and the library is a quiet place to read.\n\nI hope you will enjoy studying here as much as I do.",
+    "notes": [
+      "设施、课程、同学",
+      "温馨具体"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容",
+      "max": 5
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 4
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 4
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 2
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

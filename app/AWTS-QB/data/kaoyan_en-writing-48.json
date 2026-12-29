@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-48.json",
+    "title": "考研写作 · 感谢信：宿管阿姨",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "书信",
+      "感恩"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write a thank-you letter to the dormitory housekeeper who helped you and other students during your college years.",
+    "requirements": [
+      "感谢信格式；回忆具体帮助，情感真挚"
+    ]
+  },
+  "reference": {
+    "model": "Dear Auntie Zhang,\n\nAs I am about to graduate, I want to write and thank you for the care you gave our dormitory over these years.\n\nYou were always the first to notice when a student was unwell or in trouble. When I had a fever late one night, you brought warm water and medicine, and checked on me again the next morning. You kept the corridor clean, reminded us of safety, and listened patiently when we were upset. Small as these acts were, they made the dormitory feel like a home.\n\nI will remember your kindness after leaving campus. You have taught us by example that care for others matters in daily life. Thank you for your patience and warm heart, and I hope you stay healthy and well. I will come back to see you when I can.\n\nYours sincerely,\nLi Ming",
+    "notes": [
+      "thank-you letter 感谢信",
+      "specific help recalled",
+      "warm closing"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

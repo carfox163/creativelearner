@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-38.json",
+    "title": "考研写作 · 咨询信：奖学金申请",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "书信",
+      "咨询"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write a letter inquiring about the application for a university scholarship, asking about eligibility, materials and the deadline.",
+    "requirements": [
+      "咨询信格式；询问事项清楚，语气礼貌正式"
+    ]
+  },
+  "reference": {
+    "model": "Dear Sir or Madam,\n\nI am writing to inquire about the application for the university scholarship announced on the notice board, and I would be grateful for some details before I apply.\n\nFirst, could you tell me who is eligible to apply: whether there are limits on year of study or grade average, and whether students with part-time jobs may take part? Second, what materials are required, such as a transcript, recommendation letters or a personal statement? I would also like to know the application deadline and how the form should be submitted. Finally, could you explain how the award is decided and whether it is renewed each year?\n\nI hope to prepare my application in advance according to these requirements. Thank you for your time and help. I would be glad to receive a reply, and I look forward to hearing from you soon.\n\nYours sincerely,\nLi Ming",
+    "notes": [
+      "inquiry letter 咨询信",
+      "eligibility, materials, deadline",
+      "结尾等待回复"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

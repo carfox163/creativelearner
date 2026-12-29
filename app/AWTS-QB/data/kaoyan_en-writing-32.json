@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-32.json",
+    "title": "考研写作 · 图表作文：大学生网购支出",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "图表",
+      "消费"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "A 2025 survey of 800 undergraduates shows average monthly online spending: 320 yuan on clothes, 180 on food delivery, 150 on digital products and 90 on books. Describe the distribution, explain the reasons and give your comment.",
+    "requirements": [
+      "先描述数据分布，给出原因，提出判断"
+    ]
+  },
+  "reference": {
+    "model": "The chart breaks down monthly online spending among 800 undergraduates surveyed in 2025. Clothes take the largest share at 320 yuan, followed by food delivery at 180, digital products at 150 and books at only 90. Entertainment and daily convenience clearly weigh more than reading in student purchases.\n\nSeveral reasons account for this pattern. Online shops offer a wide choice of clothing and easy discounts, while delivery apps make meals convenient between classes. Digital products such as earphones and subscriptions are marketed directly to young buyers. Books, by contrast, are often borrowed from the library, so fewer students pay for them online.\n\nThe distribution reflects a reasonable level of convenience spending, but the small book budget deserves attention. Shopping for clothes and meals saves time, yet it does not replace the long-term value of reading. Students would do better to balance daily consumption with a modest, steady budget for books and study materials.",
+    "notes": [
+      "describe the distribution 描述分布",
+      "reasons and comment 原因与评论",
+      "clothes and delivery lead spending"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

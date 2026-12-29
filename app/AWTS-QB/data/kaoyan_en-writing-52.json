@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-52.json",
+    "title": "考研写作 · 邀请信：毕业讲座",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "书信",
+      "邀请"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write an invitation letter to a former graduate, inviting him to give a talk to students about career choices.",
+    "requirements": [
+      "邀请信格式；时间主题清楚，语气诚恳"
+    ]
+  },
+  "reference": {
+    "model": "Dear Mr. Chen,\n\nOn behalf of the Student Union, I am writing to invite you to give a talk to our students about career choices after graduation.\n\nKnowing that you graduated from our university several years ago and have built solid experience in your field, we believe your story would be valuable to students who are unsure about their future path. The talk will be held on a Friday afternoon next month in the main lecture hall, lasting about an hour, with time for questions afterward. The topic can cover your own choices, the difficulties you met, and what you learned about entering the working world.\n\nStudents would benefit greatly from your practical advice. We would arrange the venue and any materials you need. If the date does not suit you, we are glad to discuss another time. We sincerely hope you can accept our invitation and look forward to your reply.\n\nYours sincerely,\nLi Ming",
+    "notes": [
+      "invitation letter 邀请信",
+      "time and topic",
+      "express welcome"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

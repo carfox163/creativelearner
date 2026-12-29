@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "writing",
+    "file": "zhongkao_en-writing-38.json",
+    "title": "中考写作 · 我最喜欢的一本书",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "写作",
+      "80-120词",
+      "中考真题风格"
+    ],
+    "words_min": 80,
+    "words_max": 120,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "写作要求：按中考要求写一篇短文，语句通顺、要点齐全。",
+    "stem": "Introduce your favourite book and explain why you like it.",
+    "requirements": [
+      "介绍书名与内容",
+      "说明喜欢理由",
+      "语言简单准确"
+    ]
+  },
+  "reference": {
+    "model": "My favourite book is The Old Man and the Sea. It tells the story of an old fisherman who struggles with a big fish at sea.\n\nThe language is simple, but the story is strong. The old man never gives up even when things go against him. This taught me to keep trying when I meet difficulty. I also admire his honesty and courage.\n\nI have read the book twice, and I still find new things in it. If you love a story about a strong heart, I think you will enjoy it too.",
+    "notes": [
+      "书名与情节",
+      "收获与感受"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容",
+      "max": 5
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 4
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 4
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 2
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

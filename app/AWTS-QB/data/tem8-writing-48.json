@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "tem8",
+    "type": "writing",
+    "file": "tem8-writing-48.json",
+    "title": "专八写作 · 信息甄别能力",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "专八",
+      "写作",
+      "200-300词",
+      "TEM-8 材料评论型"
+    ],
+    "words_min": 200,
+    "words_max": 300,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "写作要求：阅读下面的观点，写一篇评论，观点清楚、论证有据。",
+    "stem": "Online information mixes facts, rumours and opinion. Write a comment on why readers should judge information critically and how to do so.",
+    "requirements": [
+      "先概括材料观点并表明立场",
+      "两三条论证，含反例"
+    ]
+  },
+  "reference": {
+    "model": "Streams of online information carry facts, rumours and opinion side by side, and the speed of sharing makes a careless message travel far. I believe critical judgement is an essential habit for readers, because every forwarded claim can enter someone's belief as truth without being checked.\n\nNot every post speaks for itself. A headline may leave out the background, a single source may be unreliable, and an opinion can be dressed as a fact. Without asking where the information comes from and whether it can be confirmed elsewhere, readers absorb what the algorithm chose to show them.\n\nThe counter-case shows the real cost. A rumour repeated through shares can mislead decisions, harm reputations and stir public anger, while the original reader often leaves no record of having checked. The ease of forwarding turns a casual reader into a link in the spread, and once the message enters conversation, correcting it becomes hard.\n\nJudgement can be trained in simple steps. Check the source and its background, look for whether other credible reports say the same, and separate reported fact from personal opinion. On uncertain claims, wait before sharing rather than passing them on. Reading long-form sources also builds a sense for how evidence is presented.\n\nIn conclusion, information literacy protects both the reader and others. Keeping a calm, checking attitude before believing or forwarding is a responsible habit in an information-rich world.",
+    "notes": [
+      "概括：信息真假混杂",
+      "立场：保持审慎、多方核对",
+      "反例：随手转发、谣言扩散"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容",
+      "max": 5
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 4
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 4
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 2
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-tem8",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

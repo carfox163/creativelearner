@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-58.json",
+    "title": "考研写作 · 招募启事：校园广播站",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "启事",
+      "招募"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write a recruitment notice for the campus radio station, listing posts, requirements and how to apply.",
+    "requirements": [
+      "招募启事格式；岗位要求与方式清楚，语气积极"
+    ]
+  },
+  "reference": {
+    "model": "Recruitment Notice: Campus Radio Station\n\nThe campus radio station is now recruiting new members for the new term, and we welcome interested students to join.\n\nWe are looking for three kinds of posts: programme hosts who speak clearly and enjoy sharing music or stories; editors who prepare scripts and gather campus news; and technical assistants who operate sound equipment and recordings. Requirements include regular spare time each week, a sense of responsibility, and a basic interest in broadcasting. For hosts, clear spoken Chinese and simple English are preferred; experience is not required if you are willing to learn.\n\nMembership offers a chance to practise speaking, cooperate with a team and bring programmes to the whole campus. If you are interested, please send a brief self-introduction to the station mailbox before the end of this month, and an interview will be arranged. We look forward to your joining.\n\nThe Campus Radio Station",
+    "notes": [
+      "recruitment notice 招募启事",
+      "posts, requirements, application",
+      "welcome new members"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

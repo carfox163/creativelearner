@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "writing",
+    "file": "zhongkao_en-writing-50.json",
+    "title": "中考写作 · 面对考试压力",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "写作",
+      "80-120词",
+      "中考真题风格"
+    ],
+    "words_min": 80,
+    "words_max": 120,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "写作要求：按中考要求写一篇短文，语句通顺、要点齐全。",
+    "stem": "How do you deal with stress before exams? Write about your ways and give examples.",
+    "requirements": [
+      "给出减压方法",
+      "举例说明",
+      "语言简单准确"
+    ]
+  },
+  "reference": {
+    "model": "Before exams, many students feel worried, and I used to be the same. I have found some ways to keep the pressure under control.\n\nFirst, I make a clear study plan. I list the subjects to review and finish one task each day, so the work does not feel endless. Second, I take exercise every afternoon. Movement helps me sleep better and clear my mind. Third, I put the phone outside the bedroom at night and get enough rest.\n\nWhen I feel nervous, I talk with my parents or take a walk. An exam is only one test, not the whole life. With a steady plan and enough rest, I can face the exam calmly.",
+    "notes": [
+      "计划、运动、休息",
+      "心态平稳"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容",
+      "max": 5
+    },
+    {
+      "dim": "structure",
+      "name": "结构",
+      "max": 4
+    },
+    {
+      "dim": "language",
+      "name": "语言",
+      "max": 4
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确",
+      "max": 2
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

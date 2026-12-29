@@ -98,8 +98,8 @@ def validate(level, typ, row, model, stems, models, exist_tags):
 
 def build(level, typ, idx, row, tpl, existing):
     tm = tpl["meta"]
-    tk = tm.get("task_kind")
-    total = tm.get("total", 15)
+    tk = row.get("task_kind") or tm.get("task_kind")
+    total = row.get("total", tm.get("total", 15))
     model = str(row.get("model") or "")
     stem = str(row.get("stem") or "")
     req = row.get("requirements") or tpl["task"].get("requirements") or []
@@ -109,8 +109,9 @@ def build(level, typ, idx, row, tpl, existing):
         "bank": "AWTS", "level": level, "type": typ, "file": fname,
         "title": row["title"], "task_kind": tk, "total": total,
         "source": row.get("source", "自编原创"), "tags": tags,
-        "words_min": tm.get("words_min"), "words_max": tm.get("words_max"),
-        "time_min": tm.get("time_min"),
+        "words_min": row.get("words_min", tm.get("words_min")),
+        "words_max": row.get("words_max", tm.get("words_max")),
+        "time_min": row.get("time_min", tm.get("time_min")),
     }
     if tm.get("textbook"):
         meta["textbook"] = tm["textbook"]
@@ -119,7 +120,7 @@ def build(level, typ, idx, row, tpl, existing):
         "stem": stem, "requirements": req,
     }
     ref = {"model": model, "notes": row.get("notes") or []}
-    rubric = json.loads(json.dumps(tpl.get("rubric") or []))
+    rubric = json.loads(json.dumps(row.get("rubric") or tpl.get("rubric") or []))
     obj = {
         "meta": meta, "task": task, "reference": ref, "rubric": rubric,
         "ai": {"promptKey": f"awts-{typ}-{level}", "schema": "total+dims+issues+rewrite"},

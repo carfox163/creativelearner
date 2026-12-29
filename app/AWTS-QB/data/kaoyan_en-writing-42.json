@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-42.json",
+    "title": "考研写作 · 推荐信：推荐一本书",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "书信",
+      "推荐"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "Write a letter recommending a book to a classmate, introducing its content and the reasons you think it worth reading.",
+    "requirements": [
+      "推荐信格式；内容与推荐理由清楚，语气真诚"
+    ]
+  },
+  "reference": {
+    "model": "Dear Li Fang,\n\nKnowing you are looking for a good book to read this holiday, I would like to recommend The Old Man and the Sea, a short novel by Ernest Hemingway.\n\nThe story follows an old fisherman who struggles for days to catch a big fish, and faces repeated loss and hardship without giving up. Although the plot is simple, it describes his courage and dignity in plain, powerful language. The book shows that a person can be defeated but not broken, and that the value of effort often lies in the struggle itself.\n\nI recommend it because the chapters are short enough to finish in a few evenings, and the message stays with you long after the last page. It also offers clean, clear English that is useful for reading practice. I think you will enjoy both the story and the spirit behind it. If you like it, we can talk about it after you finish.\n\nYours,\nLi Ming",
+    "notes": [
+      "recommendation letter 推荐信",
+      "content and reasons",
+      "recommend a worthwhile book"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

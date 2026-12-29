@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "writing",
+    "file": "kaoyan_en-writing-60.json",
+    "title": "考研写作 · 图画作文：光盘行动",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "写作",
+      "图画",
+      "节约"
+    ],
+    "words_min": 90,
+    "words_max": 190,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按考研要求写作：应用文注意格式与语域，图表或图画作文先描述再评论。",
+    "stem": "The picture shows a clean plate after a meal, with a diner smiling and a sign that reads clear your plate. Describe the scene and comment on the clear-plate campaign.",
+    "requirements": [
+      "描述画面，揭示寓意，评论光盘节约"
+    ]
+  },
+  "reference": {
+    "model": "In the picture, a diner sits at the table holding a clean empty plate after the meal, smiling with satisfaction, while beside him a sign reminds people to clear their plates. Nothing is left over on the table, and the whole scene carries a clear message of saving food.\n\nThe picture supports the clear-plate campaign, which calls on everyone to take only what they can eat and avoid waste. Food is grown through hard work and carried through transport and cooking, so leaving good food untouched wastes all that effort. Finishing the meal also means ordering wisely and taking leftovers home rather than overordering for show.\n\nThe campaign is a habit each person can keep in daily life. In the canteen, we choose portions matching our appetite; in restaurants, we order step by step and pack the rest. Small clean plates add up to large savings. Respecting food and ending waste is a simple way to show responsibility, and it should be kept as a normal practice, not a temporary movement.",
+    "notes": [
+      "clear plate campaign 光盘行动",
+      "finish what you order",
+      "comment on saving food"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
