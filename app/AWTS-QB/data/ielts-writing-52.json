@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "writing",
+    "file": "ielts-writing-52.json",
+    "title": "雅思写作 · 学生评价老师",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "写作",
+      "议论",
+      "教育"
+    ],
+    "words_min": 180,
+    "words_max": 250,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "Write an essay of about 250 words.",
+    "stem": "Some schools allow students to evaluate their teachers, while others see this as inappropriate. Discuss both views and give your own opinion.",
+    "requirements": [
+      "双边讨论；论证评价的利弊，结尾表态"
+    ]
+  },
+  "reference": {
+    "model": "Evaluating teaching quality is a normal part of education, but whether students should judge their own teachers divides opinion. Both positions are examined below.\n\nSupporters believe student evaluation gives useful feedback. Those who experience a lesson daily notice whether explanations are clear, whether questions are answered and whether the classroom is fair. Structured reviews can help teachers adjust their methods, and a system of evaluation makes teaching more accountable to those it serves. Students may also feel their views are respected, which improves engagement.\n\nCritics, however, point to student bias and immaturity. Learners may reward easy, entertaining classes over rigorous teaching, and dislike a strict but capable teacher. Comments made emotionally can damage staff, while pressure to be popular may lead teachers to lower standards. Younger students, in particular, lack the perspective to judge professional competence fairly.\n\nIn my view, student feedback can work if carefully designed. Evaluations should focus on clear questions about learning rather than personal preference, and be combined with head teacher observation and results. Used this way, reviews improve teaching without letting immature opinion undermine professional judgment.",
+    "notes": [
+      "student evaluation of teachers 学生评教",
+      "discuss both views",
+      "feedback, improvement vs. immaturity/bias"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
