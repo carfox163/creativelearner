@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zh_primary",
+    "type": "translation",
+    "file": "zh_primary-translation-40.json",
+    "title": "小学语文翻译 · 望湖楼醉书",
+    "task_kind": "zh_trans",
+    "total": 15,
+    "source": "部编版教材选段",
+    "tags": [
+      "小学语文",
+      "翻译",
+      "部编版",
+      "古诗今译",
+      "40-90字"
+    ],
+    "words_min": 40,
+    "words_max": 90,
+    "time_min": 15,
+    "textbook": "部编版"
+  },
+  "task": {
+    "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+    "stem": "原文：黑云翻墨未遮山，白雨跳珠乱入船。卷地风来忽吹散，望湖楼下水如天。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+    "requirements": [
+      "字词意思译准，不漏译",
+      "句子通顺，像现代汉语说话",
+      "保留原诗／原文的语气"
+    ]
+  },
+  "reference": {
+    "model": "黑云像打翻的墨汁，还没遮住青山；白亮的雨点像跳动的珠子，乱纷纷落进船里。忽然一阵风卷地而来，把云雨吹散；望湖楼下，湖水明净得像蓝天。",
+    "notes": [
+      "“翻墨”比喻黑云像翻倒的墨汁；“跳珠”形容雨点像跳动的珍珠。",
+      "“卷地”是风贴着地面席卷而来；“水如天”写湖水明净开阔。"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "words",
+      "name": "词句落实",
+      "max": 6,
+      "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+    },
+    {
+      "dim": "fluency",
+      "name": "通顺自然",
+      "max": 5,
+      "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+    },
+    {
+      "dim": "style",
+      "name": "文体语气",
+      "max": 4,
+      "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zh_primary",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

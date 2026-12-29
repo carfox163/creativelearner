@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zh_primary",
+    "type": "translation",
+    "file": "zh_primary-translation-47.json",
+    "title": "小学语文翻译 · 九月九日忆山东兄弟",
+    "task_kind": "zh_trans",
+    "total": 15,
+    "source": "部编版教材选段",
+    "tags": [
+      "小学语文",
+      "翻译",
+      "部编版",
+      "古诗今译",
+      "40-90字"
+    ],
+    "words_min": 40,
+    "words_max": 90,
+    "time_min": 15,
+    "textbook": "部编版"
+  },
+  "task": {
+    "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+    "stem": "原文：独在异乡为异客，每逢佳节倍思亲。遥知兄弟登高处，遍插茱萸少一人。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+    "requirements": [
+      "字词意思译准，不漏译",
+      "句子通顺，像现代汉语说话",
+      "保留原诗／原文的语气"
+    ]
+  },
+  "reference": {
+    "model": "独自漂泊在他乡，成了异乡的客人；每到佳节，就更加思念亲人。遥想兄弟们登高的地方，个个插着茱萸，唯独少了我一个人。",
+    "notes": [
+      "“异客”是异乡做客的人；“倍”是加倍、更加。",
+      "“茱萸”是重阳节佩戴的香草；“少一人”指少了诗人自己。"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "words",
+      "name": "词句落实",
+      "max": 6,
+      "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+    },
+    {
+      "dim": "fluency",
+      "name": "通顺自然",
+      "max": 5,
+      "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+    },
+    {
+      "dim": "style",
+      "name": "文体语气",
+      "max": 4,
+      "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zh_primary",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

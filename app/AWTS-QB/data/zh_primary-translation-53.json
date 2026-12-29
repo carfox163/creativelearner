@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zh_primary",
+    "type": "translation",
+    "file": "zh_primary-translation-53.json",
+    "title": "小学语文翻译 · 掩耳盗铃",
+    "task_kind": "zh_trans",
+    "total": 15,
+    "source": "部编版教材选段",
+    "tags": [
+      "小学语文",
+      "翻译",
+      "部编版",
+      "古诗今译",
+      "40-90字"
+    ],
+    "words_min": 40,
+    "words_max": 90,
+    "time_min": 15,
+    "textbook": "部编版"
+  },
+  "task": {
+    "direction": "把下面的古诗／古文翻译成现代汉语，意思要说清楚，句子要通顺，不要逐字硬译。",
+    "stem": "原文：范氏之亡也，百姓有得钟者，欲负而走，则钟大不可负；以椎毁之，钟况然有音。\n任务：把上面这段原文翻译成现代汉语，40—90 字。",
+    "requirements": [
+      "字词意思译准，不漏译",
+      "句子通顺，像现代汉语说话",
+      "保留原诗／原文的语气"
+    ]
+  },
+  "reference": {
+    "model": "范氏逃亡的时候，有个人得到一口钟，想背着它跑，可钟太大背不动；想用槌子砸碎它，钟便轰然发出声响。",
+    "notes": [
+      "“亡”是逃亡、出逃；“负”是背着、驮着。",
+      "“椎”是槌子；“况然”形容钟声轰然作响。"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "words",
+      "name": "词句落实",
+      "max": 6,
+      "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+    },
+    {
+      "dim": "fluency",
+      "name": "通顺自然",
+      "max": 5,
+      "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+    },
+    {
+      "dim": "style",
+      "name": "文体语气",
+      "max": 4,
+      "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zh_primary",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
