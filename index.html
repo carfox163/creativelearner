@@ -37,6 +37,14 @@
   .about-block li b{color:var(--ink)}
   .about-logo{margin-top:22px;text-align:center}
   .about-logo img{max-width:320px;width:100%;height:auto;border-radius:10px}
+  /* 项目合作规划 */
+  .partner{margin-top:18px;background:linear-gradient(180deg,rgba(31,122,140,.07),rgba(31,122,140,.03));border:1px solid rgba(31,122,140,.22);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:16px 18px}
+  .partner h3{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--brand-d);letter-spacing:.5px}
+  .partner p{margin:0 0 8px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+  .partner p:last-child{margin-bottom:0}
+  .partner .en{color:var(--sub);font-size:12.5px;line-height:1.7}
+  .partner .kv{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .partner .kv span{font-size:12.5px;background:#fff;border:1px solid rgba(31,122,140,.28);border-radius:999px;padding:3px 11px;color:var(--brand-d)}
 
   section.group{margin-top:30px}
   .group-title{font-size:17px;font-weight:800;color:var(--brand-d);margin-bottom:14px;display:flex;align-items:center;gap:8px}
@@ -398,13 +406,21 @@
     </ul>
     <p>此外，平台还有词汇关系图谱、写作翻译自评台、口语情景陪练、学习画像与成长档案、AI 备课助手、同伴互评量规、班级薄弱项看板、学习打卡徽章、影视歌曲互动等十多项 AI 大模型支持下的交互式研学项目。</p><p><b>下一步规划（三条主线）：</b>① <b>主观题</b>——翻译与写作接入自主训练、教师组卷与在线考试，采用「AI 初评 + 教师终评」，AI 给出的分数与理由可追溯、可复核；② <b>一体化</b>——练习（自主训练）、作业、考试三部分按教师设定的比例合成<b>综合作业成绩</b>，未设比例时按三项平均；成绩支持一键换算为均分/标准差符合预设的百分制；③ <b>开放性</b>——教师自建试卷与作业可一键公开分享，其他教师与管理员可直接复用或改写，管理员统一管理全部班级与账号。</p>
     <p><b>账号与权限：</b>学生可自主注册（账号自定，注册时填学号即可与教师导入的名单自动匹配入班）；<b>教师与管理员账号均须联系网站管理员创建</b>。教师登录后直达教师管理控制台，可管理本人管辖班级的名单、作业与考试、成绩与讨论板；管理员拥有最高权限，可创建教师账号、管理全部班级与账号、查看全部学情。内部教研系统「金考帮」仅对已登录的教师或管理员开放，并需再输入独立口令方可进入。</p><p>因目前处于内测期，个人维护中受到模型算力、精力、服务器设备等的巨大限制，上线的工具仅做小范围体验使用，旨在初步收集反馈与测试效果，以更好地完善后续升级，并扩大使用规模范围。</p>
+    <div class="partner">
+      <h3>🤝 项目合作规划</h3>
+      <p>本平台面向全球<b>中英语言教学项目</b>的<b>学术与教育机构</b>开放共享：凡拥有<b>独立 AI 算力服务器</b>的院校、科研院所与教学团队，均可<b>无偿分享使用本平台</b>的全部训练与测评模块、题库与教师管理控制台。</p>
+      <p>本站并愿协助使用单位完成以下工作：<b>本地化部署</b>（站点与函数服务、数据库与对象存储）、<b>AI 算力接入</b>（模型厂商与私有算力对接、模型与配额配置）、<b>技术维护指导</b>（题库与账号体系运维、版本升级、故障排查与教学应用培训）。</p>
+      <div class="kv"><span>无偿授权使用</span><span>本地化部署</span><span>AI 算力接入</span><span>技术维护指导</span><span>教学应用培训</span></div>
+      <p class="en">We welcome academic and educational institutions worldwide that run Chinese / English language teaching programmes and own independent AI compute servers to use this platform free of charge. We are glad to assist with localization and on-premise deployment, AI compute integration, and technical maintenance guidance.</p>
+      <p class="en">合作意向：可通过页脚「项目主页」（GitHub）留言，或登录后经站内私信与管理员联系。</p>
+    </div>
     <div class="about-logo"><img src="assets/creativelearner-farseer.png" alt="CreativeLearner &amp; FarSeer"></div>
   </section>
 
 </div>
 
 <div class="foot">
-  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.42</span><br>
+  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.43</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
