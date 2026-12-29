@@ -88,6 +88,11 @@
     // 深色头图页：header.hero / header.top 里的 .brand-row（题库页用的是 header.top）
     var brand = document.querySelector("header.hero .brand-row, header.top .brand-row");
     if (brand) return { el: brand, dark: !!brand.closest("header.hero,.hero,.dark,header.top") };
+    // 管理控制台：账号条内联进导航条，随页面滚动在文档流里，不再钉在右上角悬浮
+    if (/\/app\/admin\//.test(location.pathname)) {
+      var nav = document.querySelector("nav.clu-nav");
+      if (nav) return { el: nav, dark: false, floating: false };
+    }
     var top = document.querySelector(".top");
     if (top) return { el: top, dark: false };
     // 兜底：无头部容器的页面（学习台 / 管理控制台 / 名册等 .wrap 结构）用右上角浮动容器，
@@ -314,7 +319,7 @@
       setTimeout(function () {
         scheduled = false;
         if (document.getElementById("clab-float")) return;
-        var anySlot = document.querySelector("#cl-account-slot, header.hero .brand-row, header.top .brand-row, .top");
+        var anySlot = document.querySelector("#cl-account-slot, header.hero .brand-row, header.top .brand-row, nav.clu-nav, .top");
         if (anySlot && anySlot.querySelector(".clab")) return;
         render();
       }, 220);
