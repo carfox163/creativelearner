@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "writing",
+    "file": "hsk3-writing-42.json",
+    "title": "HSK3 写作 · 邻居家的小孩",
+    "task_kind": "zh_essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "写作",
+      "中文写作",
+      "80-130字",
+      "HSK3 书写"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+    "stem": "请以「邻居家的小孩」为题写一段话，80-120 字。",
+    "requirements": [
+      "写清小孩的样子和你们的交往",
+      "用上「常常」"
+    ]
+  },
+  "reference": {
+    "model": "邻居家有一个小男孩，今年五岁，刚上幼儿园。他常常跑到我家门口，抬头看我种的小花。他说话奶声奶气，叫我哥哥。有一次他把手里的糖分给我一半，我心里暖暖的。他长大以后一定是个很乖的孩子。",
+    "notes": [
+      "抓住小孩的一个细节来写",
+      "结尾给一句简单的评价"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构清楚",
+      "max": 4,
+      "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+    },
+    {
+      "dim": "language",
+      "name": "语言通顺",
+      "max": 4,
+      "desc": "句子通顺，用词准确，少病句，有细节描写"
+    },
+    {
+      "dim": "accuracy",
+      "name": "标点书写",
+      "max": 2,
+      "desc": "标点使用正确，格式规范，卷面整洁"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
