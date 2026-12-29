@@ -28,6 +28,16 @@
   .sc-cell b{display:block;font-size:22px;color:var(--brand-d);line-height:1.2}
   .sc-cell span{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}
   @media(min-width:721px){ .sc-cell{width:calc(25% - 8px)} }
+  .boot{padding:6px 0}
+  .boot .bsk{background:linear-gradient(90deg,#eef3f5 25%,#f6fafb 37%,#eef3f5 63%);background-size:400% 100%;
+    animation:bss 1.25s ease-in-out infinite;border-radius:10px}
+  @keyframes bss{0%{background-position:100% 0}100%{background-position:0 0}}
+  .boot .b1{height:26px;width:42%;margin:8px 0 14px}
+  .boot .brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-bottom:16px}
+  .boot .bcard{height:74px;border-radius:14px}
+  .boot .bline{height:56px;border-radius:12px;margin-bottom:10px}
+  .boot .btip{font-size:12.5px;color:var(--sub);margin-top:12px;text-align:center}
+  @media (prefers-reduced-motion:reduce){.boot .bsk{animation:none}}
   .item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
   .item .m .tag{margin-left:4px}
   .tag.warn2{background:#fff7e6;color:#a15c00;border:1px solid #ffe0a3}
@@ -60,6 +70,12 @@
 </head>
 <body>
 <div class="wrap">
+  <div id="boot" class="boot" aria-busy="true">
+    <div class="bsk b1"></div>
+    <div class="brow"><div class="bsk bcard"></div><div class="bsk bcard"></div><div class="bsk bcard"></div><div class="bsk bcard"></div></div>
+    <div class="bsk bline"></div><div class="bsk bline"></div><div class="bsk bline"></div>
+    <div class="btip">正在读取你的账号与作业…</div>
+  </div>
   <div id="gate" class="gate hidden">
     <h2>需要登录</h2>
     <p id="gateMsg">登录后即可看到你的待完成作业、成绩与班级通知。</p>
@@ -208,19 +224,23 @@
     if (token) h.Authorization = "Bearer " + token;
     return fetch(path + (query ? ("?" + query) : ""), { headers: h });
   }
-  function gate(m) { $("main").classList.add("hidden"); $("gate").classList.remove("hidden"); if (m) $("gateMsg").textContent = m; }
+  function hideBoot(){ var b=$("boot"); if(b) b.remove(); }
+  function gate(m) { hideBoot(); $("main").classList.add("hidden"); $("gate").classList.remove("hidden"); if (m) $("gateMsg").textContent = m; }
 
   async function boot() {
     var w = 0; while (!window.CLAuth && w < 4000) { await new Promise(function (r) { setTimeout(r, 100); }); w += 100; }
     if (!window.CLAuth) { gate("登录组件未加载，请刷新重试。"); return; }
     var sess = await CLAuth.getSession();
     if (!sess) { gate("登录后即可看到你的待完成作业、成绩与班级通知。"); return; }
-    me = await CLAuth.getProfile(true);
+    // 先用本地缓存的档案秒进页面，取不到再强制刷新一次（省掉一次必发的网络往返）
+    me = await CLAuth.getProfile();
+    if (!me) me = await CLAuth.getProfile(true);
     if (!me) { gate("读取账号信息失败，请重新登录。"); return; }
     if (me.banned) { await CLAuth.signOut(); gate("该账号已被停用，请联系管理员。"); return; }
     // 教师 / 管理员不属于学习台：直接送去管理控制台
     if (me.role === "owner" || me.role === "teacher") { location.replace("/app/admin/"); return; }
 
+    hideBoot();
     $("main").classList.remove("hidden");
     token = (await CLAuth.getAccessToken()) || "";
     var name = me.real_name || me.nickname || me.student_no || "同学";
