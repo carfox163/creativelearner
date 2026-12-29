@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-48.json",
+    "title": "六级翻译 · 智慧城市",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "智慧城市",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "智慧城市借助物联网、大数据和人工智能优化城市运行。交通信号灯根据车流调整时长，公共设施通过传感器监测运行状况，居民可以在线办理政务服务。数据在部门之间共享，使管理决策更加及时。智慧城市建设也注重保护居民隐私，避免信息过度采集。技术最终要服务于人，让城市运转更高效、居民生活更便利。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Smart cities use the internet of things, big data and artificial intelligence to improve urban operation. Traffic lights adjust their timing according to traffic flow, public facilities are monitored by sensors, and residents can handle government services online. Data is shared between departments, making decisions more timely. Smart-city development also protects residents' privacy and avoids excessive data collection. Technology should ultimately serve people, making the city run efficiently and daily life more convenient.",
+    "notes": [
+      "智慧城市 smart city",
+      "物联网 internet of things",
+      "传感器 sensor"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

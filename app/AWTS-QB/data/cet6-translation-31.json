@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-31.json",
+    "title": "六级翻译 · 城市轨道交通",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "城市轨道交通",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "近年来，城市轨道交通发展迅速。地铁线路不断延伸，公交与地铁实现了无缝换乘，早晚高峰的出行压力得到缓解。轨道交通不仅速度快、准点，也减少了路面车辆拥堵和尾气排放。不少城市把线路规划与居住区、商圈和产业园区结合起来，带动了周边区域的发展。对市民而言，便捷的公共交通意味着更短的通勤时间和更舒适的日常生活。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "In recent years, urban rail transit has developed rapidly. Subway lines keep extending, buses and metros offer seamless transfers, and the pressure of travel during morning and evening peaks has been eased. Rail transit is not only fast and punctual but also reduces road congestion and exhaust emissions. Many cities align their route plans with residential areas, shopping districts and industrial parks, driving the development of surrounding areas. For residents, convenient public transport means shorter commutes and a more comfortable daily life.",
+    "notes": [
+      "轨道交通 urban rail transit",
+      "无缝换乘 seamless transfer",
+      "通勤 commute"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

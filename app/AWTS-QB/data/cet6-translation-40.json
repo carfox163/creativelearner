@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-40.json",
+    "title": "六级翻译 · 文化遗产保护",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "文化遗产保护",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "文化遗产包括古建筑、遗址、典籍和传统技艺等，是前人留下的宝贵财富。随着城市建设推进，部分古迹面临损坏或搬迁的压力。保护工作既需要专业的修缮技术，也需要法律和资金的支持。许多博物馆和遗址向公众开放，让参观者了解遗产背后的历史。合理利用与严格保护相结合，才能让文化遗产在当代社会继续发挥价值。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Cultural heritage, including ancient buildings, ruins, classics and traditional crafts, is a precious legacy from the past. As urban construction advances, some historic sites face pressure of damage or relocation. Preservation requires professional restoration techniques as well as legal and financial support. Many museums and sites are open to the public, letting visitors learn the history behind the heritage. Only by combining reasonable utilisation with strict protection can cultural heritage continue to play its role in today's society.",
+    "notes": [
+      "文化遗产 cultural heritage",
+      "修缮 restoration",
+      "合理利用 reasonable utilisation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

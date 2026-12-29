@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-53.json",
+    "title": "六级翻译 · 全民健身",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "全民健身",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "健康的生活方式受到越来越多人重视，健身场所和运动场地不断增加。公园绿道、社区球场和健身房为不同人群提供了锻炼选择。跑步、骑行和球类运动既增强体质，也帮助缓解工作压力。运动习惯需要长期坚持，循序渐进，避免受伤。全民健身不仅提升了国民体质，也带动了体育用品、赛事和健康服务等相关产业的发展。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "A healthy lifestyle has been taken more seriously, and fitness venues and sports grounds keep increasing. Park greenways, community courts and gyms offer exercise options for different groups. Running, cycling and ball sports strengthen the body and relieve work pressure. Fitness habits should be kept up over time, built up gradually and guarded against injury. National fitness not only improves physical health but also drives sporting goods, events and health services.",
+    "notes": [
+      "全民健身 national fitness",
+      "绿道 greenway",
+      "循序渐进 step by step"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

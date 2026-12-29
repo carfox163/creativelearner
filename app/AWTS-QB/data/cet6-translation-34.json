@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-34.json",
+    "title": "六级翻译 · 老龄化与养老",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "老龄化与养老",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "人口老龄化是许多国家共同面临的社会课题。老年人口增多，对医疗、护理和养老服务提出了更高要求。传统上，老人多由家庭照料，而随着家庭规模缩小，社会化养老逐渐成为补充。社区日间照料中心、养老机构和上门护理等服务不断完善，以满足不同老人的需求。既要保障老人的生活质量，也要减轻子女的负担，这需要家庭、社区与政府共同承担责任。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Population ageing is a social issue facing many countries. The growing number of seniors raises higher requirements for medical care, nursing and elderly services. Traditionally, elders were looked after by the family, but as families shrink, socialised care has gradually become a complement. Community day-care centres, care institutions and home-visit nursing services have been improved to meet the needs of different seniors. Ensuring the quality of life for the elderly while easing the burden on children requires shared responsibility among families, communities and the government.",
+    "notes": [
+      "老龄化 ageing",
+      "养老服务 elderly care services",
+      "日间照料中心 day-care centre"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

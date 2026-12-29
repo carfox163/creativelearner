@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-55.json",
+    "title": "六级翻译 · 粮食安全",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "粮食安全",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "粮食关系到每个人的生活与社会稳定。随着人口增长和耕地变化，保障粮食供应始终是重要课题。提高单产、改良品种和完善仓储运输，有助于稳定产量与流通。消费者层面，减少餐桌浪费同样是节约粮食的重要环节。粮食生产、储备和消费各环节相互配合，才能守住口粮安全，让民众在任何情况下都能获得充足的食物。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Food concerns everyone's life and social stability. As population grows and farmland changes, ensuring food supply remains a key issue. Raising yield per unit, improving varieties and bettering storage and transport help stabilise output and distribution. On the consumer side, cutting food waste at the table is also vital to saving grain. Coordinated across production, reserve and consumption, food security can be upheld so that people have enough food in any situation.",
+    "notes": [
+      "粮食安全 food security",
+      "单产 yield per unit",
+      "仓储 storage"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

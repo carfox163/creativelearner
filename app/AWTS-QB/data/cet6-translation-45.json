@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-45.json",
+    "title": "六级翻译 · 传统节日新过法",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "传统节日新过法",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "传统节日在当代生活中保留了核心习俗，也出现了新的过节方式。除了阖家团聚、品尝节令食品，年轻人喜欢通过短视频分享节日氛围，或在城市中参加庙会和灯会。节日元素被融入文创产品，使传统文化更容易被接受。无论形式如何变化，团聚、感恩和祈福的情感内核始终未变。传统节日正是在新旧结合中，延续着代代相传的生活记忆。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Traditional festivals keep their core customs in modern life while taking on new ways of celebration. Besides family reunion and seasonal food, young people share the festive mood through short videos and join temple fairs and lantern shows in cities. Festival elements are woven into cultural products, making traditional culture easier to accept. However the form changes, the emotional core of reunion, gratitude and blessing stays the same. It is through combining old and new that traditional festivals carry on the shared life memory of generations.",
+    "notes": [
+      "传统节日 traditional festival",
+      "庙会 temple fair",
+      "情感内核 emotional core"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

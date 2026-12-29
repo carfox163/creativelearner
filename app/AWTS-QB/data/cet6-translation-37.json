@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-37.json",
+    "title": "六级翻译 · 国潮设计",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "国潮设计",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "近年来，融合传统元素的国潮设计受到年轻消费者青睐。服饰、文具和食品包装上出现了传统纹样、书法与戏曲人物等形象。设计师并不简单照搬符号，而是把东方审美与现代生活方式结合起来。国潮产品在海外社交平台上也获得关注，成为传播中国文化的一种轻松方式。传统元素经过重新设计，进入了日常消费，也为本土品牌带来新的活力。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "In recent years, China-chic designs combining traditional elements have won over young consumers. Traditional patterns, calligraphy and opera figures appear on clothing, stationery and food packaging. Designers do not simply copy symbols; they blend Eastern aesthetics with a modern lifestyle. China-chic products have also drawn attention on overseas social platforms, offering a light way to spread Chinese culture. Redesigned traditional elements have entered daily consumption, bringing new vitality to local brands.",
+    "notes": [
+      "国潮 domestic-trend / China-chic",
+      "传统纹样 traditional patterns",
+      "东方审美 Eastern aesthetics"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

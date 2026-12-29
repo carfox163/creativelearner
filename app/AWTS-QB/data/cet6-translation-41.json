@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-41.json",
+    "title": "六级翻译 · 科技与隐私",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "科技与隐私",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "智能设备在带来便利的同时，也收集了大量个人信息。位置、消费习惯和联系人等数据被用于推荐服务，却也可能泄露给第三方。用户往往不清楚自己的信息被如何使用，授权时也难以逐条选择。对此，平台需要明确告知数据用途，完善加密与权限管理；个人也应增强保护意识，谨慎授予敏感权限。技术发展不应以牺牲隐私为代价，安全与便利需要平衡。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "While smart devices bring convenience, they also collect a large amount of personal information. Data such as location, spending habits and contacts are used to recommend services, yet may be leaked to third parties. Users often do not know how their data is used and cannot choose permission item by item when agreeing. Accordingly, platforms should clearly state how data is used and improve encryption and access control, while individuals should raise their awareness and grant sensitive permissions carefully. Technology should not develop at the cost of privacy, and security and convenience must be balanced.",
+    "notes": [
+      "隐私 privacy",
+      "授权 authorisation",
+      "加密 encryption"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

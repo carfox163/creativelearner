@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-50.json",
+    "title": "六级翻译 · 中医药海外传播",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "中医药海外传播",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "中医药以整体观念和辨证施治为特色，近年来在海外受到更多关注。针灸、推拿和中药材被用于缓解部分慢性病症状，也逐渐进入当地医疗体系。海外院校开设了中医课程，留学生前来学习。传播过程中，中医药需要用当地人能理解的语言解释理论，并接受现代医学的检验。讲好中医药故事，有助于这一传统医学在国际上获得更广泛的认可。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Traditional Chinese medicine, characterised by a holistic view and pattern-based treatment, has drawn growing attention overseas in recent years. Acupuncture, massage and herbal medicines are used to relieve some chronic symptoms and have gradually entered local medical systems. Overseas colleges have opened TCM courses, and international students come to study. In spreading TCM, its theories must be explained in locally understandable terms and tested against modern medicine. Telling the TCM story well helps this traditional medicine win wider recognition internationally.",
+    "notes": [
+      "中医药 traditional Chinese medicine",
+      "辨证施治 diagnosis and treatment based on pattern differentiation",
+      "针灸 acupuncture"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

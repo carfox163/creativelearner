@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-32.json",
+    "title": "六级翻译 · 非遗手艺人",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "非遗手艺人",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "在一些古镇里，仍有老匠人坚守着祖辈传下的手工技艺。他们选材、制作、修整，每一道工序都依靠经验与耐心。年轻一代中愿意拜师学艺的人不多，部分技艺面临后继无人的困境。为此，地方政府和学校通过工坊、展览和师徒制为手艺人提供支持，也让更多年轻人有机会接触这些传统技艺。留住手艺人，就是留住一份正在淡出的文化记忆。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "In some old towns, elderly craftsmen still preserve the handcrafts passed down by their ancestors. They select materials, make and polish each piece, relying on experience and patience at every step. Among the younger generation, few are willing to take apprenticeships, and some crafts are in danger of having no successor. To address this, local governments and schools support craftsmen through workshops, exhibitions and a master-apprentice system, giving more young people a chance to learn these traditions. Keeping the craftsmen means preserving a fading cultural memory.",
+    "notes": [
+      "手艺人 craftsman",
+      "后继无人 lack of successors",
+      "师徒制 master-apprentice system"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

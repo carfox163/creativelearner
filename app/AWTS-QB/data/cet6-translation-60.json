@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-60.json",
+    "title": "六级翻译 · 跨境网购",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "跨境网购",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "跨境网购让消费者能够直接购买海外商品。海外品牌、食品和文创产品通过保税仓和国际物流送达，选择更加丰富。跨境电商平台提供双语介绍、售后与退换服务，降低了购买门槛。与此同时，消费者需要留意商品真伪、关税和售后条款。跨境贸易在满足个性化消费的同时，也推动了国内品牌与海外市场的对接。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Cross-border online shopping lets consumers buy goods directly from overseas. Foreign brands, food and cultural products arrive through bonded warehouses and international logistics, widening choice. Cross-border platforms offer bilingual introductions, after-sales and returns, lowering the buying threshold. At the same time, buyers should watch authenticity, customs duties and after-sales terms. Cross-border trade meets personalised consumption while connecting domestic brands with overseas markets.",
+    "notes": [
+      "跨境网购 cross-border online shopping",
+      "保税仓 bonded warehouse",
+      "关税 customs duty"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

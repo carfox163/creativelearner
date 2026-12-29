@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-44.json",
+    "title": "六级翻译 · 中外教育交流",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "中外教育交流",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "中外教育交流通过交换生项目、联合办学和学术研讨等形式展开。学生在异国课堂上接触不同的教学方法，也在生活中了解当地文化。教师之间互访讲学，分享课程设计与研究经验。合作不仅促进了语言学习，也让双方在比较中反思各自的教育理念。随着交流渠道增多，教育领域的国际合作变得更加务实而深入。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Educational exchange between China and the world takes the form of exchange programmes, joint schools and academic seminars. Students encounter different teaching methods in foreign classrooms and learn local culture in daily life. Teachers visit each other to lecture and share course design and research experience. Cooperation promotes language learning and leads both sides to reflect on their own educational ideas through comparison. As more channels open up, international cooperation in education has become more practical and in depth.",
+    "notes": [
+      "交换生 exchange student",
+      "联合办学 joint programme",
+      "学术研讨 academic seminar"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

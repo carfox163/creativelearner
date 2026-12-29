@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-54.json",
+    "title": "六级翻译 · 文化走出去",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "文化走出去",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "文化走出去需要借助多元载体，包括影视、出版、展览和民间交流。海外观众通过中国电影、图书和短视频了解当代中国的生活与思想。文化产品在跨文化传播中需要尊重受众习惯，同时保留自身特色。官方交流与民间往来相互配合，使文化传播更有温度。一个国家的文化影响力，正是在持续的对话与分享中逐步形成的。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Culture going global relies on diverse carriers, including film and television, publishing, exhibitions and people-to-people exchange. Overseas audiences learn about modern Chinese life and ideas through Chinese films, books and short videos. In cross-cultural communication, cultural products should respect audience habits while keeping their own character. Official exchange and private contact work together to make cultural outreach more heartfelt. A country's cultural influence takes shape gradually through ongoing dialogue and sharing.",
+    "notes": [
+      "文化走出去 culture going global",
+      "载体 carrier",
+      "跨文化 cross-cultural"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

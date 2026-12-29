@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-49.json",
+    "title": "六级翻译 · 青年创业",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "青年创业",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "越来越多的年轻人选择创业，把创意转化为产品或服务。他们从生活需求出发，在科技、文化、服务等领域寻找机会。创业过程中，团队协作、资金规划和市场调研都考验着创业者。政府和园区提供孵化空间、培训和政策支持，降低了起步门槛。青年创业不仅带来新的就业岗位，也激发了城市的创新活力。当然，创业者也需要理性评估风险，避免盲目跟风。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "More young people choose to start businesses, turning ideas into products or services. Starting from everyday needs, they look for opportunities in technology, culture and services. In the process, teamwork, financial planning and market research all test the entrepreneur. Governments and business parks offer incubator space, training and policy support, lowering the starting threshold. Youth entrepreneurship brings new jobs and energises urban innovation. Of course, founders should assess risks rationally and avoid following trends blindly.",
+    "notes": [
+      "创业 start a business",
+      "孵化空间 incubator space",
+      "市场调研 market research"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

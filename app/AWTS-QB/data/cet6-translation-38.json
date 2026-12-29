@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-38.json",
+    "title": "六级翻译 · 乡村旅游",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "乡村旅游",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "城市居民利用假期走进乡村，欣赏田园风光、品尝农家饭菜、体验农事活动。民宿经过改造后整洁舒适，既保留了乡土气息，也具备了现代设施。乡村旅游带动了农产品直销和本地就业，让村民分享到旅游带来的收益。各地在开发时也注意保护自然环境与村落风貌，避免过度商业化。一处有特色的乡村，正在成为城市人放松身心、了解乡土文化的去处。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "City residents spend holidays in the countryside, enjoying pastoral scenery, farmhouse meals and farm work. Renovated homestays are clean and comfortable, keeping a local flavour while offering modern facilities. Rural tourism drives direct sales of farm produce and local employment, letting villagers share the benefits. In development, localities also protect the natural environment and village character, avoiding over-commercialisation. A distinctive village has become a place for urban people to relax and learn about rural culture.",
+    "notes": [
+      "乡村旅游 rural tourism",
+      "民宿 homestay",
+      "过度商业化 over-commercialisation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

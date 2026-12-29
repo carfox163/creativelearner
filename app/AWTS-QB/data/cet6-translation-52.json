@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-52.json",
+    "title": "六级翻译 · 电商与传统集市",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "电商与传统集市",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "网购改变了日常购物方式，许多商品直接从产地送到消费者手中。与此同时，传统集市和农贸市场并未消失，仍然承担着采购生鲜、邻里交流的功能。线上平台也接入本地商户，把集市搬到手机应用中，提供配送服务。电商便利了价格比较和异地购买，而集市保留了面对面挑选的乐趣。两种渠道并存，满足了不同人群在不同场景下的消费需求。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Online shopping has changed daily buying, with many goods delivered straight from the producer to the consumer. Meanwhile, traditional markets and farmers' markets have not disappeared and still serve to buy fresh food and exchange with neighbours. Online platforms have also brought local merchants into apps, moving the market to the phone and offering delivery. E-commerce makes price comparison and remote buying easy, while markets keep the pleasure of choosing face to face. The two channels coexist, meeting consumer needs in different situations.",
+    "notes": [
+      "电商 e-commerce",
+      "传统集市 traditional market",
+      "配送 delivery"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

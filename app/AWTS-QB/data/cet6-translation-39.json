@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-39.json",
+    "title": "六级翻译 · 共享办公",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "共享办公",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "共享办公空间为创业者和自由职业者提供了灵活的工作场所。租户按月租用工位，不必承担整间办公室的租金，也能使用会议室、网络和茶水设施。不同行业的人在同一空间交流，常常碰撞出新的合作机会。这种模式降低了初创团队的办公成本，也营造了开放协作的氛围。随着远程工作增多，灵活、社交化的办公方式正在被更多人接受。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Co-working spaces offer flexible workplaces for entrepreneurs and freelancers. Tenants rent a workstation by the month, avoiding the rent of a whole office, while using meeting rooms, internet and pantry facilities. People from different industries exchange ideas in the same space, often sparking new cooperation. This model lowers office costs for startup teams and creates an open, collaborative atmosphere. As remote work grows, flexible and social ways of working are being accepted by more people.",
+    "notes": [
+      "共享办公 co-working space",
+      "工位 work station",
+      "初创团队 startup team"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

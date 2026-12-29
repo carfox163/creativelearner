@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-46.json",
+    "title": "六级翻译 · 海洋经济",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "海洋经济",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "海洋蕴藏着丰富的资源，也为沿海地区发展提供了空间。渔业、港口运输和海洋旅游是传统产业，海上风电、海水淡化和海洋生物利用则是新的增长点。发展海洋经济的同时，必须保护海洋生态，控制污染排放，避免过度捕捞。合理开发近海资源、保护海域环境，才能让海洋成为可持续发展的财富。蓝色经济正在成为沿海地区新的增长动力。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The ocean holds rich resources and provides space for coastal development. Fishing, port transport and marine tourism are traditional industries, while offshore wind power, desalination and marine biotechnology are new growth areas. In developing the marine economy, the ocean ecosystem must be protected, pollution controlled and overfishing avoided. Only by developing nearshore resources reasonably and protecting the marine environment can the sea become a lasting asset. The blue economy is becoming a new driving force for coastal regions.",
+    "notes": [
+      "海洋经济 marine economy",
+      "海水淡化 desalination",
+      "过度捕捞 overfishing"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

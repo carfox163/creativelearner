@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-47.json",
+    "title": "六级翻译 · 短视频与学习",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "短视频与学习",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "短视频平台上出现了大量知识类内容，覆盖科普、语言、历史和技能教学。一条几分钟的视频，往往把一个知识点讲得直观易懂。学习者可以按兴趣自由选择，随时暂停回看。不过，短视频信息零散，难以系统深入，也容易让人沉迷于娱乐内容。把短视频作为课堂学习的补充，搭配教材和练习，才能发挥它在自主学习中的辅助作用。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "A large amount of knowledge-based content has appeared on short-video platforms, covering popular science, language, history and skills teaching. A video of a few minutes often explains one point clearly and directly. Learners can choose freely by interest and pause or replay at any time. However, short videos give fragmented information, are hard to study systematically, and can easily lure people into entertainment. Used as a complement to classroom study, together with textbooks and exercises, short videos can play a supporting role in self-directed learning.",
+    "notes": [
+      "短视频 short video",
+      "知识点 knowledge point",
+      "自主学习 self-directed learning"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

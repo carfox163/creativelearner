@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-36.json",
+    "title": "六级翻译 · 高铁网络",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "高铁网络",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "高速铁路网络的建成，显著改变了人们的出行节奏。城际之间的行程被大幅压缩，相邻城市如同连成一片。高铁班次密集、车厢整洁、运行平稳，乘客可以在途中办公或休息。线路延伸到偏远地区后，当地的旅游、特产和投资机会也随之增加。四通八达的铁路，把不同地区的人口、商品和信息更紧密地连接在一起。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "The completion of the high-speed rail network has markedly changed people's travel pace. Trips between cities have been cut sharply, as if neighbouring cities were joined together. With frequent schedules, clean carriages and smooth rides, passengers can work or rest on board. As lines reach remote areas, local tourism, specialties and investment opportunities have grown along with them. The railway network, extending in all directions, connects people, goods and information across regions more tightly than before.",
+    "notes": [
+      "高速铁路 high-speed railway",
+      "行程被压缩 travel time cut sharply",
+      "四通八达 extending in all directions"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

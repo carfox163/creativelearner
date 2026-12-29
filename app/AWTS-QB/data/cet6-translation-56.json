@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet6",
+    "type": "translation",
+    "file": "cet6-translation-56.json",
+    "title": "六级翻译 · 人工智能与就业",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "六级",
+      "翻译",
+      "中译英",
+      "人工智能与就业",
+      "90-130字"
+    ],
+    "words_min": 90,
+    "words_max": 130,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+    "stem": "人工智能正在改变岗位结构。重复性高、规则明确的工作更容易被机器替代，而需要判断、沟通和创造的岗位仍依赖人。技术进步一方面淘汰部分传统职业，另一方面也催生了新的职业方向。劳动者需要通过培训掌握与 AI 协作的技能，转向更具创造性的工作。如何帮助受冲击的人群平稳转岗，是社会需要共同面对的课题。",
+    "requirements": [
+      "忠实原意，数字、专名与文化专有词准确",
+      "符合英语表达习惯，避免逐字直译"
+    ]
+  },
+  "reference": {
+    "model": "Artificial intelligence is changing the structure of jobs. Highly repetitive, rule-based work is easier for machines to replace, while posts calling for judgement, communication and creativity still rely on people. On the one hand, progress eliminates some traditional occupations; on the other, it creates new career directions. Workers need training to acquire skills for collaborating with AI and move to more creative work. Helping those affected change jobs smoothly is a challenge society must face together.",
+    "notes": [
+      "人工智能 artificial intelligence",
+      "重复性 repetitive",
+      "转岗 change jobs"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-cet6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
