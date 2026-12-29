@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "writing",
+    "file": "cet4-writing-48.json",
+    "title": "四级写作 · 给学弟学妹的一封信",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "写作",
+      "书信",
+      "建议"
+    ],
+    "words_min": 120,
+    "words_max": 180,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按四级要求写一篇短文，结构完整、语言准确。",
+    "stem": "Write a letter to younger students giving advice on making the most of college life.",
+    "requirements": [
+      "书信格式；建议真诚具体，语气鼓励"
+    ]
+  },
+  "reference": {
+    "model": "A Letter to Younger Students\n\nDear fellow students,\n\nAs someone who has spent a few years on campus, I would like to share a few pieces of advice for the years ahead. College is a short but precious time, and wise use of it makes a difference.\n\nFirst, take study seriously but keep a balanced life. Attend classes, review notes on time, and use the library, yet leave room for sports and clubs. Second, get to know classmates and teachers; their ideas and help will support you through difficult days. Finally, try new things carefully: a contest, a volunteer role or a skill you have not tried may open a direction you never expected.\n\nDo not fear mistakes, and plan your time step by step. I hope you make these years full and meaningful. Wish you a happy and rewarding college life.\n\nYours,\nA Senior Student",
+    "notes": [
+      "letter 书信格式",
+      "advice on study and life",
+      "结尾鼓励与祝愿"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

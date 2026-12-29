@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "writing",
+    "file": "cet4-writing-35.json",
+    "title": "四级写作 · 英语角活动公告",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "写作",
+      "公告",
+      "书信"
+    ],
+    "words_min": 120,
+    "words_max": 180,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按四级要求写一篇短文，结构完整、语言准确。",
+    "stem": "The Student Union plans to open an English Corner every Friday evening. Write an announcement for it, covering the time, place and what members can do.",
+    "requirements": [
+      "公告格式：时间地点活动内容清楚，语气友好"
+    ]
+  },
+  "reference": {
+    "model": "Announcement: English Corner\n\nDear fellow students,\n\nAre you worried about speaking English with others? The Student Union is opening an English Corner for anyone who wants to practise.\n\nThe corner will meet every Friday evening from 7:00 to 8:30 in the reading room of the main library. Each night has a simple theme, such as travel, movies or campus life. Members take turns sharing in English, talk in small groups, and play short language games. Teachers and senior students will join to offer advice. No matter your level, you are welcome to make mistakes and speak freely.\n\nCome along with a friend and bring a topic you enjoy. For more information, please follow the Student Union board or ask any member on duty. We look forward to seeing you on Friday.\n\nThe Student Union",
+    "notes": [
+      "announcement 公告格式与称呼",
+      "cover time, place and activities",
+      "结尾邀请报名并留联系渠道"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

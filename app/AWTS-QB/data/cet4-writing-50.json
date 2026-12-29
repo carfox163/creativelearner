@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "writing",
+    "file": "cet4-writing-50.json",
+    "title": "四级写作 · 阅读经典名著",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "写作",
+      "阅读",
+      "议论"
+    ],
+    "words_min": 120,
+    "words_max": 180,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按四级要求写一篇短文，结构完整、语言准确。",
+    "stem": "Some students prefer short online texts to classic books. Write an essay on why reading classics still matters today.",
+    "requirements": [
+      "开头点出阅读偏好，中间讲名著价值，结尾倡导阅读"
+    ]
+  },
+  "reference": {
+    "model": "Why Read Classic Books\n\nShort posts and online articles are quick to read, yet many students rarely open a classic novel. Some classics seem long or old, but reading them remains valuable in today's life.\n\nClassics carry wisdom from writers who studied human life closely. Their characters face choices, friendship and hardship that readers still understand, and these stories teach us about ourselves and others. Classic prose also trains language and thinking: a well-built paragraph teaches how ideas develop, in a way short messages rarely do. Through old books we meet worlds beyond our own daily experience.\n\nReading a classic does not have to be finished in a day. A few pages a week brings steady progress. The ideas and language gained from classics stay with us long after the book closes, and that is a reason they remain worth reading.",
+    "notes": [
+      "classic books 经典名著",
+      "short online texts 网络短文",
+      "wisdom and language 语言与思想"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "writing",
+    "file": "cet4-writing-60.json",
+    "title": "四级写作 · 咨询信：暑期课程",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "写作",
+      "书信",
+      "咨询"
+    ],
+    "words_min": 120,
+    "words_max": 180,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按四级要求写一篇短文，结构完整、语言准确。",
+    "stem": "Write a letter inquiring about a summer course you wish to take, asking about its schedule, requirements and application.",
+    "requirements": [
+      "咨询信格式；询问事项清楚，语气礼貌"
+    ]
+  },
+  "reference": {
+    "model": "A Letter Inquiring About a Summer Course\n\nDear Sir or Madam,\n\nI am a college student and I have learned about your summer English course through the school notice. I am writing to ask for further details before applying.\n\nCould you please tell me when the course starts and ends, and how many classes are held each week? I would also like to know the entry level required, whether there is a test to take, and what materials or textbooks are needed. Besides, could you explain the application process and the deadline for signing up, and whether a certificate will be given after completion? I hope to plan my summer in advance.\n\nThank you for your time and help. I would be grateful for a reply with these details. Looking forward to hearing from you soon.\n\nYours sincerely,\nA Student",
+    "notes": [
+      "inquiring letter 咨询信",
+      "ask about schedule, requirements, application",
+      "结尾礼貌等待回复"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

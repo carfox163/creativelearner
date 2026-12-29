@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "cet4",
+    "type": "writing",
+    "file": "cet4-writing-41.json",
+    "title": "四级写作 · 网课与面授课",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "四级",
+      "写作",
+      "网课",
+      "议论"
+    ],
+    "words_min": 120,
+    "words_max": 180,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按四级要求写一篇短文，结构完整、语言准确。",
+    "stem": "Online courses are an option alongside face-to-face classes. Write an essay comparing the two, and state which suits you better.",
+    "requirements": [
+      "开头比较两种上课方式，中间各说特点，结尾表明倾向"
+    ]
+  },
+  "reference": {
+    "model": "Online Classes and Classroom Classes\n\nNowadays, students can learn through online courses as well as sitting in a classroom. The two forms differ in pace, contact and self-discipline, and each suits different learners.\n\nOnline classes can be watched again and studied at one's own speed, and they save travel time. However, the screen offers less direct contact, and learners may be easily distracted by messages. Classroom classes, by contrast, give teachers and students real-time exchange: questions are answered at once, and group discussion keeps the lesson lively. Its limit is a fixed time and place.\n\nFor subjects that need discussion, I prefer classroom learning, where I can speak and share ideas. For revision or review lessons, online video works well. The best choice depends on the subject and the learner, and a sensible mix may serve students best.",
+    "notes": [
+      "face-to-face classes 面授课",
+      "online courses 网课",
+      "对比用 While / Both"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-cet4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
