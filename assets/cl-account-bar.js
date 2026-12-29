@@ -261,13 +261,14 @@
     var quick = cachedProfile();
     if (quick) paint(host, hostInfo, quick);
 
-    var session = null, profile = null;
+    // 不再单独 await getSession：getProfile 内部已先读本地 token 再拉档案，
+    // profile 为空即未登录；合并成一次往返，账号条更早出完整菜单。
+    var profile = null;
     if (window.CLAuth) {
-      try { session = await window.CLAuth.getSession(); } catch (e) { session = null; }
-      if (session) { try { profile = await window.CLAuth.getProfile(true); } catch (e) { profile = null; } }
+      try { profile = await window.CLAuth.getProfile(); } catch (e) { profile = null; }
     }
-    current = { session: session, profile: profile };
-    paint(host, hostInfo, (session && profile) ? profile : null);
+    current = { session: null, profile: profile };
+    paint(host, hostInfo, profile || null);
   }
 
   document.addEventListener("click", function () {
