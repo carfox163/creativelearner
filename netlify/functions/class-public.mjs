@@ -49,7 +49,7 @@ async function resolveUser(req) {
     if (!user || !user.id) return null;
     const pu = await fetch(
       SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
-        "&select=id,student_no,real_name,nickname,class_name,role,scope_classes,banned&limit=1",
+        "&select=id,student_no,real_name,nickname,class_name,class_names,role,scope_classes,banned&limit=1",
       { headers: sbHeaders() }
     );
     const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
@@ -61,16 +61,25 @@ async function resolveUser(req) {
   }
 }
 
-// 班级访问判定：owner 全部班级；teacher 任一管辖班级；student 严格本班
+// 本人所在班级集合（一个学生可加入多个班级）
+function myClassesOf(profile) {
+  const arr = (Array.isArray(profile.class_names) ? profile.class_names : [])
+    .map(function (s) { return clean(s, 40); }).filter(Boolean);
+  if (arr.length) return arr;
+  const one = clean(profile.class_name, 40);
+  return one ? [one] : [];
+}
+
+// 班级访问判定：owner 全部班级；teacher 任一管辖班级；student 任一所在班级
 function canAccessClass(profile, cls) {
   const role = profile.role || "student";
   const scope = (Array.isArray(profile.scope_classes) ? profile.scope_classes : [])
     .map(function (s) { return clean(s, 40); }).filter(Boolean);
-  let myClass = clean(profile.class_name, 40);
-  if (!myClass && scope.length) myClass = scope[0];
+  const mine = myClassesOf(profile);
+  const myClass = mine[0] || (scope.length ? scope[0] : "");
   if (role === "owner") return true;
   if (role === "teacher") return scope.indexOf("*") >= 0 || scope.indexOf(cls) >= 0 || (myClass && cls === myClass);
-  return cls === myClass;
+  return mine.indexOf(cls) >= 0;
 }
 
 // 显示名口径（与前端 assets/cl-ui.js 的 CLUI.nameOf 一致）
@@ -103,17 +112,20 @@ export default async (req) => {
     const auth = await resolveUser(req);
     if (!auth) return json(401, { error: "请先登录账号", needLogin: true });
     let cls = clean(url.searchParams.get("class"), 40);
+    let clsList = cls ? [cls] : [];
     if (!cls && url.searchParams.get("mine") === "1") {
-      cls = clean(auth.profile.class_name, 40);
-      // 教师账户通常没有 class_name，用管辖班级的第一个兜底，免得「没有班级」进不去
-      if (!cls && Array.isArray(auth.profile.scope_classes) && auth.profile.scope_classes.length) {
-        cls = clean(auth.profile.scope_classes[0], 40);
-      }
+      // 一个学生可加入多个班级：mine=1 一次读回全部所在班的通知/公告/讨论
+      clsList = myClassesOf(auth.profile);
+      const scopeArr = Array.isArray(auth.profile.scope_classes) ? auth.profile.scope_classes.map(function (x) { return clean(x, 40); }).filter(Boolean) : [];
+      if (!clsList.length && scopeArr.length) clsList = [scopeArr[0]];
+      cls = clsList[0] || "";
     }
-    if (!cls) return json(400, { error: "请指定班级，或登录后使用 mine=1 读取本班内容" });
-    if (!canAccessClass(auth.profile, cls)) return json(403, { error: "只能查看本班或管辖班级的内容" });
+    if (!clsList.length) return json(400, { error: "请指定班级，或登录后使用 mine=1 读取本班内容" });
+    for (let i = 0; i < clsList.length; i++) {
+      if (!canAccessClass(auth.profile, clsList[i])) return json(403, { error: "只能查看本班或管辖班级的内容" });
+    }
 
-    const u = SUPABASE_URL + "/rest/v1/class_posts?class_name=eq." + encodeURIComponent(cls) +
+    const u = SUPABASE_URL + "/rest/v1/class_posts?class_name=in.(" + clsList.map(encodeURIComponent).join(",") + ")" +
       "&select=id,class_name,kind,title,content,author_name,author_role,pinned,created_at,reply_count" +
       "&order=pinned.desc,created_at.desc&limit=200";
     const up = await fetch(u, { headers: sbHeaders() });
@@ -123,7 +135,7 @@ export default async (req) => {
     const posts = (Array.isArray(rows) ? rows : []).map(function (x) {
       return Object.assign({}, x, { author_name: shownName(x.author_role, x.author_name, viewerRole) });
     });
-    return json(200, { class_name: cls, posts: posts });
+    return json(200, { class_name: cls, class_names: clsList, posts: posts });
   }
 
   // ---------- 写：学生 / 教师在本班发起讨论 ----------

@@ -1122,6 +1122,7 @@ export default async (req) => {
         real_name: p.real_name || "",
         nickname: p.nickname || "",
         class_name: p.class_name || "",
+        class_names: (Array.isArray(p.class_names) && p.class_names.length) ? p.class_names : (p.class_name ? [p.class_name] : []),
         banned: !!p.banned,
         record_count: agg.count,
         avg_score: agg.avg,

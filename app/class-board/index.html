@@ -152,11 +152,16 @@
     function fillPicker(list, cur){
       box.classList.remove("hidden");
       sel.innerHTML = "";
-      list.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); });
+      list.forEach(function(c){
+        var o=document.createElement("option"); o.value=c;
+        o.textContent = (c === "__all__") ? "全部所在班（合并）" : c;
+        sel.appendChild(o);
+      });
       if(cur) sel.value = cur;
       sel.addEventListener("change", function(){
         myClass = sel.value;
-        document.getElementById("clsTitle").textContent = myClass + " · 通知与讨论";
+        document.getElementById("clsTitle").textContent =
+          (myClass === "__all__" ? ("全部所在班（" + (window.__myClasses || []).join("、") + "）") : myClass) + " · 通知与讨论";
         loadPosts();
       });
     }
@@ -172,11 +177,24 @@
       }
     } else if(scope.length > 1){
       fillPicker(scope, myClass);
+    } else if(!isStaff){
+      // 学生可能同时在多个班级：给一个下拉，默认「全部所在班（合并）」
+      var mine = (Array.isArray(profile.classes) && profile.classes.length) ? profile.classes
+        : (Array.isArray(profile.class_names) && profile.class_names.length ? profile.class_names
+        : (profile.class_name ? [profile.class_name] : []));
+      if(mine.length > 1){
+        window.__myClasses = mine;
+        var opts = ["__all__"].concat(mine);
+        fillPicker(opts, "__all__");
+        myClass = "__all__";
+      }
     }
 
     var title = document.getElementById("clsTitle");
     if(myClass){
-      title.textContent = myClass + " · 通知与讨论";
+      title.textContent = (myClass === "__all__"
+        ? ("全部所在班（" + (window.__myClasses || []).join("、") + "）")
+        : myClass) + " · 通知与讨论";
     } else {
       title.textContent = "你的账号还没有班级";
       document.getElementById("clsTip").textContent = isStaff
@@ -199,7 +217,8 @@
   async function loadPosts(){
     var list = document.getElementById("postList");
     list.innerHTML = '<div class="empty">加载中…</div>';
-    var res = await fetch("/api/class-public?class=" + encodeURIComponent(myClass), { headers: { Authorization: "Bearer " + token } });
+    var q = (myClass === "__all__") ? "mine=1" : ("class=" + encodeURIComponent(myClass));
+    var res = await fetch("/api/class-public?" + q, { headers: { Authorization: "Bearer " + token } });
     var data = await res.json().catch(function(){ return {}; });
     if(!res.ok){ list.innerHTML = '<div class="empty">' + esc(data.error || "读取失败") + '</div>'; return; }
     var posts = data.posts || [];
@@ -213,6 +232,12 @@
       var el = document.createElement("div"); el.className = "post";
       var head = document.createElement("div"); head.className = "post-head";
       var left = document.createElement("span");
+      if(myClass === "__all__" && p.class_name){
+        var cb = document.createElement("span");
+        cb.textContent = p.class_name;
+        cb.style.cssText = "display:inline-block;margin-right:6px;padding:1px 7px;border-radius:10px;background:#e6f6f4;color:#14746d;font-size:11px;vertical-align:middle";
+        left.appendChild(cb);
+      }
       left.innerHTML = (p.pinned ? "📌 " : "") + '<span class="tag">' + esc(KIND[p.kind] || p.kind) + '</span>' + esc(p.author_name || "老师");
       var right = document.createElement("span"); right.textContent = fmtTime(p.created_at);
       head.appendChild(left); head.appendChild(right);
@@ -226,6 +251,11 @@
   document.getElementById("pBtn").addEventListener("click", async function(){
     var msg = document.getElementById("pMsg");
     msg.className = "msg"; msg.textContent = "";
+    if(myClass === "__all__"){
+      msg.className = "msg err";
+      msg.textContent = "当前是「全部所在班」合并视图，请先在上方切到具体班级，再发起讨论。";
+      return;
+    }
     var content = document.getElementById("pContent").value.trim();
     if(!content){ msg.className = "msg err"; msg.textContent = "请填写发言内容"; return; }
     var btn = this; btn.disabled = true; btn.textContent = "发布中…";

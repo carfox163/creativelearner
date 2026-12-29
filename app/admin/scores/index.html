@@ -234,6 +234,22 @@
     return n.toFixed(1);
   }
   // 综合作业成绩：自主学习 / 作业 / 考试 按班级比例加权；未设置则三项平均（缺项按已有项平均）
+  // 学生所在班级集合（一个学生可加入多个班级）
+  function clsListOf(r){
+    if(Array.isArray(r.class_names) && r.class_names.length) return r.class_names;
+    return r.class_name ? [r.class_name] : [];
+  }
+  function clsTextOf(r){
+    var a=clsListOf(r);
+    if(!a.length) return "—";
+    return a.length>1 ? (a.join("、")+"（跨班）") : a[0];
+  }
+  // 该行的比例作用班：当前筛了某个班且学生在该班 → 用该班；否则用主班
+  function weightClassFor(r){
+    var sel=classFilter.value;
+    if(sel && clsListOf(r).indexOf(sel)>=0) return sel;
+    return r.class_name||"";
+  }
   function weightOf(cls){
     var w = weights[cls] || weights["_default"] || null;
     if(w && (Number(w.practice)+Number(w.homework)+Number(w.exam))>0) return w;
@@ -254,7 +270,7 @@
   function composite(r){
     // 三项都没有任何记录（新入班/还没参加任何练习与作业）：显示「—」，不能显示 0.0 误判不及格
     if(r.avg_score==null && Number(r.homework_count||0)===0 && Number(r.exam_count||0)===0) return null;
-    var w = weightOf(r.class_name||"");
+    var w = weightOf(weightClassFor(r));
     var parts=[], ws=[];
     function add(v,wt,on){ if(!on) return; parts.push(v==null?0:Number(v)); ws.push(Number(wt)); }
     add(r.avg_score, w.practice, dimOn.practice);
@@ -443,9 +459,9 @@
   function render(){
     var cls=classFilter.value, q=searchBox.value.trim().toLowerCase();
     rows=allRows.filter(function(r){
-      if(cls && r.class_name!==cls) return false;
+      if(cls && clsListOf(r).indexOf(cls)<0) return false;
       if(!q) return true;
-      return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
+      return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name,clsListOf(r).join(" ")].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
     });
     // 对比表用「全部班级」的统一口径算综合分，避免筛选某班后各班口径不一致
     computeDimOn(allRows);
@@ -468,7 +484,7 @@
       tr.innerHTML =
         "<td data-label='学号'>"+code+"</td><td data-label='账号'>"+esc(r.student_no)+"</td>"+
         "<td class='clu-main' data-label='姓名'><b>"+esc(r.real_name||r.nickname||"—")+"</b> <span class='clu-mobi'>· "+(r.student_code?esc(r.student_code):"待补学号")+"</span></td>"+
-        "<td data-label='班级'>"+esc(r.class_name||"—")+"</td>"+
+        "<td data-label='班级'>"+esc(clsTextOf(r))+"</td>"+
         '<td class="num" data-label="练习条数">'+r.record_count+'</td><td class="num" data-label="练习均分">'+n1(r.avg_score)+'</td>'+
         '<td class="num" data-label="作业次数">'+(r.homework_count||0)+'</td><td class="num" data-label="作业均分">'+n1(r.homework_avg)+'</td>'+
         '<td class="num" data-label="考试次数">'+(r.exam_count||0)+'</td><td class="num" data-label="考试均分">'+n1(r.exam_avg)+'</td>'+
@@ -491,7 +507,7 @@
     var recs=(d.records||[]).slice(0,200);
     var subs=(d.submissions||[]);
     var html='<div class="modal"><h3>'+esc(r.real_name||r.nickname||r.student_no)+' · 学习明细</h3>'+
-      '<p class="tip">学号 '+(r.student_code?esc(r.student_code):"未填")+' · 账号 '+esc(r.student_no)+' · 班级 '+esc(r.class_name||"—")+'</p>';
+      '<p class="tip">学号 '+(r.student_code?esc(r.student_code):"未填")+' · 账号 '+esc(r.student_no)+' · 班级 '+esc(clsTextOf(r))+'</p>';
     html+='<h2 style="font-size:14px;margin:14px 0 6px">作业/考试（'+subs.length+'）</h2>';
     if(subs.length){
       html+='<table><thead><tr><th>作业/考试</th><th>分数</th><th>迟交</th><th>提交时间</th></tr></thead><tbody>';
@@ -637,7 +653,7 @@
     allRows=d.students||[];
     restoreConv();                        // 恢复上一次「成绩换算」结果，刷新后不留空列
     classFilter.innerHTML='<option value="">全部班级</option>';
-    var cs={}; allRows.forEach(function(r){ if(r.class_name) cs[r.class_name]=1; });
+    var cs={}; allRows.forEach(function(r){ clsListOf(r).forEach(function(c){ if(c) cs[c]=1; }); });
     Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
     if(me && me.scope && me.scope.length===1){ classFilter.value=me.scope[0]; }
     try{ await loadWeights(); }catch(e){ console.warn("权重读取失败",e); }
@@ -662,7 +678,7 @@
     var wb=XLSX.utils.book_new();
     var info=list.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
-        "班级":r.class_name||"", "状态":r.banned?"停用":"正常" };
+        "班级":clsListOf(r).join("、"), "状态":r.banned?"停用":"正常" };
     });
     var sum=list.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"", "班级":r.class_name||"",

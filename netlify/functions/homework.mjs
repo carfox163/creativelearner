@@ -250,9 +250,17 @@ async function runRemindTick() {
   const classes = Array.from(new Set(hws.map(function (h) { return h.class_name; }).filter(Boolean)));
   if (!classes.length) return { ok: true, checked: hws.length, sent: 0, message: "到期作业没有绑定班级" };
 
-  const pr = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&banned=eq.false&class_name=in.(" +
-    classes.map(encodeURIComponent).join(",") + ")&select=id,class_name,real_name,nickname,student_no&limit=5000", { headers: sbHeaders() });
-  const studs = pr.ok ? await pr.json().catch(function () { return []; }) : [];
+  // 一个学生可加入多个班级：主班命中或附加班里含该班，都算这个班的学生
+  const pr = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&banned=eq.false&select=id,class_name,class_names,real_name,nickname,student_no&limit=5000", { headers: sbHeaders() });
+  const studsAll = pr.ok ? await pr.json().catch(function () { return []; }) : [];
+  const inCls = function (p, c) {
+    if (p.class_name === c) return true;
+    const a = Array.isArray(p.class_names) ? p.class_names : [];
+    return a.indexOf(c) >= 0;
+  };
+  const studs = (Array.isArray(studsAll) ? studsAll : []).filter(function (p) {
+    return classes.some(function (c) { return inCls(p, c); });
+  });
   const sr = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=in.(" + ids.map(encodeURIComponent).join(",") +
     ")&select=homework_id,student_id&limit=20000", { headers: sbHeaders() });
   const subs = sr.ok ? await sr.json().catch(function () { return []; }) : [];
@@ -267,7 +275,7 @@ async function runRemindTick() {
   const rows = [];
   hws.forEach(function (h) {
     (Array.isArray(studs) ? studs : []).forEach(function (p) {
-      if (p.class_name !== h.class_name) return;
+      if (!inCls(p, h.class_name)) return;
       const key = h.id + "|" + p.id;
       if (done[key] || sent[key]) return;
       const kindLabel = h.kind === "exam" ? "考试" : "作业";
@@ -625,9 +633,15 @@ export default async (req) => {
       "&select=id,student_id,student_no,student_name,score,auto_score,manual_score,manual_items,ai_score,ai_items,ai_comment,graded,late,duration_sec,submitted_at,answers&order=score.desc.nullslast", { headers: sbHeaders() });
     const subs = su.ok ? await su.json().catch(function () { return []; }) : [];
 
-    const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(hw.class_name) +
-      "&role=eq.student&select=id,student_no,student_code,real_name,nickname,banned&limit=1000", { headers: sbHeaders() });
-    const students = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+    const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&select=id,student_no,student_code,real_name,nickname,banned,class_name,class_names&limit=2000", { headers: sbHeaders() });
+    const puAll = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+    const students = (Array.isArray(puAll) ? puAll : []).filter(function (p) {
+      if (p.class_name === hw.class_name) return true;
+      const a = Array.isArray(p.class_names) ? p.class_names : [];
+      return a.indexOf(hw.class_name) >= 0;
+    }).map(function (p) {
+      return { id: p.id, student_no: p.student_no, student_code: p.student_code, real_name: p.real_name, nickname: p.nickname, banned: p.banned };
+    });
 
     const subsOut = (Array.isArray(subs) ? subs : []).map(function (r) {
       return Object.assign({}, r, { percent: pct(r.score, hw.total_score) });
@@ -652,9 +666,13 @@ export default async (req) => {
       const su = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=eq." + encodeURIComponent(h.id) +
         "&select=student_id,score,submitted_at&limit=2000", { headers: sbHeaders() });
       const subs = su.ok ? await su.json().catch(function () { return []; }) : [];
-      const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(h.class_name) +
-        "&role=eq.student&banned=eq.false&select=id&limit=2000", { headers: sbHeaders() });
-      const stu = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+      const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&banned=eq.false&select=id,class_name,class_names&limit=2000", { headers: sbHeaders() });
+      const puAll2 = pu.ok ? await pu.json().catch(function () { return []; }) : [];
+      const stu = (Array.isArray(puAll2) ? puAll2 : []).filter(function (p) {
+        if (p.class_name === h.class_name) return true;
+        const a = Array.isArray(p.class_names) ? p.class_names : [];
+        return a.indexOf(h.class_name) >= 0;
+      });
       const arr = Array.isArray(subs) ? subs : [];
       const done = new Set(arr.filter(function (x) { return x.score != null; }).map(function (x) { return x.student_id; }));
       let sum = 0, cnt = 0;
