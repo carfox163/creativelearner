@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-36.json",
+    "title": "HSK6 翻译 · 檐下的风铃",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "中译英",
+      "120-160字",
+      "HSK6 翻译"
+    ],
+    "words_min": 105,
+    "words_max": 140,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+    "stem": "老屋檐下挂着一串风铃，是母亲年轻时从庙会带回的。铜片磨得发亮，风一过就轻轻响，声音不脆，却长。下雨的日子响得慢，起风时又急又碎。我在外多年，住的楼房没有檐，也就听不到这样的声。每次回老家，进门先抬头看那串铃，听见响，心里才觉得落了地。一件小东西挂在那里，挂的是一家人的念想，风一吹，就替从前的日子应一声。",
+    "requirements": [
+      "风物—情感",
+      "旁白语气"
+    ]
+  },
+  "reference": {
+    "model": "Under the eaves of the old house hangs a string of wind chimes brought back by mother from a temple fair when she was young. The brass pieces are worn bright; whenever the wind passes they sound lightly, not sharp but lingering. On rainy days they ring slowly, and when the wind rises, quickly and in fragments. I have lived in buildings with no eaves for years away from home, so I no longer hear such a sound. Every time I return, I look up at the chimes first; only when they ring do I feel settled. A small object hung there carries a family's longing; when the wind blows, it answers for the old days.",
+    "notes": [
+      "「风铃」wind chimes",
+      "「铜片」brass pieces",
+      "结尾拟人"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

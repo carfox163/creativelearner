@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-54.json",
+    "title": "HSK6 翻译 · The Alley After Rain",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "The rain lasted all night and stopped only at dawn. The grey brick of the alley has soaked to a deep blue-green, and the weeds along the wall shine wet. Puddles drain along the stone channel, and sparrows shake their feathers under the eaves. The breakfast cart rolls in from the mouth, steam rising from the steamer. Adults leave for work, children run through the puddles with their bags, socks and shoes splashed regardless. The air smells of soil and locust flowers. The alley after rain keeps an unhurried pace, as if all yesterday's bustle were washed clean, leaving only plain daily life.",
+    "requirements": [
+      "画面层次",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "雨下了一整夜，天亮才停。胡同里的青砖湿成深青色，墙根野草绿得发亮。积水顺着石板沟往下淌，几只麻雀在檐下抖羽毛。卖早点的推车从巷口进来，蒸笼冒着白气。大人出门上班，孩子背着书包跑过水洼，鞋袜溅湿了也不管。空气里有泥土和槐花的味。雨后的胡同不急不慢，像把前一天的喧闹都洗净了，只留下平实的日常。",
+    "notes": [
+      "「grey brick」青砖",
+      "「puddle」水洼",
+      "结尾感受"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

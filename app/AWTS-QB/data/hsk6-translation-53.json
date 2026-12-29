@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-53.json",
+    "title": "HSK6 翻译 · Cloth Shoes",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "My grandmother could make cloth shoes, a pair taking half a month. The sole was pasted from layers of old cloth, then stitched tight with hemp thread, the stitches lined up neatly. The upper was black cloth, breathable on the feet and warm in winter. Her shoes were made only for family; when outsiders offered to buy, she would not make extra. I wore them until school began, then changed to sneakers. A pair of her small shoes still lies in the cupboard, too precious to wear. Machine-made shoes are fast, yet the labour in each stitch cannot be replaced by the quickest machine.",
+    "requirements": [
+      "工艺—评价",
+      "保留手作细节"
+    ]
+  },
+  "reference": {
+    "model": "祖母会做布鞋，一双要花半个月。鞋底用旧布一层层糊起来，再拿麻线密密纳过，针脚排得整齐。鞋面是黑布，脚上透气，冬天护脚。她做的鞋只合家里人穿，外人来买也不肯多做。我穿到上学才改穿球鞋。如今柜子里还压着一双她做的小鞋，舍不得穿。机器出的鞋快，可针脚里的工夫，再快的机器也替不了。",
+    "notes": [
+      "「hemp thread」麻线",
+      "「sneaker」球鞋",
+      "结尾对比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-47.json",
+    "title": "HSK6 翻译 · The Noodle Shop",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "At the alley mouth a noodle shop is run by an elderly master who kneads and pulls the dough himself. The broth has been simmered on bones overnight, and at dawn it is ladled into thick porcelain bowls. Regulars need not speak on entering; he knows how much and whether to add chilli. There is no shop sign, only a wooden board at the door. Most customers are local neighbours, eating on small stools, steam reddening their faces. Someone advised him to expand the front, but he shook his head: noodles, he said, lose their finesse when the place grows too large.",
+    "requirements": [
+      "工艺与人情",
+      "保留结尾语气"
+    ]
+  },
+  "reference": {
+    "model": "巷口有家面馆，由一位上了年纪的师傅经营，揉面、抻面都自己来。汤头用骨头熬了一整夜，天亮时舀进粗瓷碗里。熟客进门不必开口，他便知道要几两、加不加辣。店里没有招牌，只在门口挂一块木牌。客人多是附近街坊，坐在小凳上端着碗吃，热气熏得人脸发红。有人劝他把门面扩一扩，他却摇头说，面这东西，地方大了反倒做不细。",
+    "notes": [
+      "「pull the dough」抻面",
+      "「broth」汤头",
+      "「finesse」细"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

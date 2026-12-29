@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-31.json",
+    "title": "HSK6 翻译 · 一条老巷",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "中译英",
+      "120-160字",
+      "HSK6 翻译"
+    ],
+    "words_min": 105,
+    "words_max": 140,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+    "stem": "老城东边有条巷子，青石板被踩得发亮，两边是矮矮的砖房。巷子不长，从头走到尾不过几百步，却住着卖豆腐的、修钟表的和开小茶馆的。清晨挑水的担子从这里过，傍晚收摊的人蹲在门口吃饭。墙根长着青苔，屋檐下挂着去年的玉米。后来巷子改造，房子翻了新，可老街坊还习惯往这儿凑。一条巷子记着的不只是路，是几辈人过日子的声音和味道。",
+    "requirements": [
+      "保留风物细节",
+      "旁白语气"
+    ]
+  },
+  "reference": {
+    "model": "There is an alley on the east side of the old town, its bluestone slabs worn bright by years of walking, with low brick houses on both sides. It is not long, a few hundred steps from end to end, yet it holds a tofu seller, a clock repairer and a small teahouse. In the morning water poles pass through, and in the evening vendors squat at their doors eating. Moss grows along the wall base, and last year's corn hangs under the eaves. When the alley was renovated, the houses were renewed, but old neighbours still gather here. An alley records not merely a road but the sounds and flavours of several generations' daily life.",
+    "notes": [
+      "「青石板」bluestone",
+      "「青苔」moss",
+      "结尾抬到生活记忆"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

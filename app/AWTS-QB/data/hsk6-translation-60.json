@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-60.json",
+    "title": "HSK6 翻译 · Winter Pickles",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "Before winter sets in, mother always pickles a crock of cabbage. The vegetables are wilted in the sun, then layered into the crock with salt, pressed under a heavy stone and sealed tight. Half a month later, when the crock opens, the cabbage has turned yellow; cut into segments, tossed in chilli oil, it goes with porridge. The crock lasts through to spring. Fresh cabbage is available at the market all year now, yet mother still pickles this crock. She says she is used to the taste; without it the new year does not feel right. Pickled cabbage keeps not a momentary freshness but the old seasonal routine and the family's heart waiting for the festival.",
+    "requirements": [
+      "工艺—情感",
+      "保留民俗"
+    ]
+  },
+  "reference": {
+    "model": "入冬前，母亲总要腌一缸白菜。菜晒蔫了，一层盐一层码进缸里，压上大石头，封严实。半个月后开缸，菜色发黄，捞出来切段拌上辣子油，就着粥吃。一缸菜能吃到开春。如今菜市场一年四季都有新鲜白菜，可母亲还是要腌这一缸。她说惯了这个味，少了它不像过年。腌菜留的不是一时的鲜，是老一套的节令，和一家人等着过年的心。",
+    "notes": [
+      "「pickle」腌",
+      "「crock」缸",
+      "结尾点题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

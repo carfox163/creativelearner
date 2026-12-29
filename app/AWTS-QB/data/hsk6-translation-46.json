@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-46.json",
+    "title": "HSK6 翻译 · The Old Alley",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "On the east side of the old town lies an alley whose bluestone slabs have been worn bright by years of walking, flanked by low brick houses. It runs only a few hundred steps end to end, yet it holds a tofu seller, a clock repairer and a small teahouse. Water poles pass through in the morning, and vendors squat at their doors eating in the evening. Moss creeps along the wall base, and last year's corn hangs under the eaves. When the alley was renovated, the houses were renewed, but old neighbours still gather here. A place like this records not merely a road but the sounds and flavours of several generations going about their daily lives.",
+    "requirements": [
+      "保留风物细节",
+      "旁白语气"
+    ]
+  },
+  "reference": {
+    "model": "老城东边有条巷子，青石板被常年的脚步踩得发亮，两边是矮矮的砖房。巷子从头到尾不过几百步，却住着卖豆腐的、修钟表的和开小茶馆的。清晨挑水的担子从这里经过，傍晚收摊的人蹲在门口吃饭。墙根爬着青苔，屋檐下挂出去年的玉米。巷子改造后房子翻了新，可老街坊还习惯往这儿凑。这样一条巷子记下的不只是路，是几辈人忙忙碌碌过日子的声音和味道。",
+    "notes": [
+      "「bluestone」青石板",
+      "「renovate」翻新",
+      "结尾抬到记忆"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-50.json",
+    "title": "HSK6 翻译 · A Letter Home",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "My father wrote little, and family letters were always dictated by mother and written by me. That year I studied in another city; her letters said not to worry about home, that we had enough to eat and wear, only adding near the end that the cucumbers in the garden had fruited. Letters took three or four days to reach school, and my replies were slow, sometimes a week apart. Later, when the telephone became easy, the letters stopped. Turning up those few sheets today, the paper has grown brittle, but the care between the lines remains. A family letter is short, yet it writes the things one worries about most across a year.",
+    "requirements": [
+      "叙事—感受",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "父亲不大会写字，家里的信一向由母亲口授、我代笔。那年我在外地上学，信里她总说别惦记家里，吃得饱穿得暖，末了才提一句菜园的黄瓜结了。信寄到学校要三四天，我的回信也慢，有时隔一礼拜才回。后来电话方便了，信就停了。如今翻出那几张信纸，纸已发脆，可字里行间的叮嘱还在。家书不长，写下的却是一年里最让人挂心的事。",
+    "notes": [
+      "「dictate」口授",
+      "「brittle」发脆",
+      "结尾点题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

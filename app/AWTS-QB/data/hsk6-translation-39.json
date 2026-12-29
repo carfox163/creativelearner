@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-39.json",
+    "title": "HSK6 翻译 · 雨后的胡同",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "中译英",
+      "120-160字",
+      "HSK6 翻译"
+    ],
+    "words_min": 105,
+    "words_max": 140,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+    "stem": "雨下了一整夜，天亮才停。胡同里的青砖湿成深青色，墙根的野草绿得发亮。积水顺着石板沟往下淌，几只麻雀在屋檐下抖羽毛。卖早点的推车从巷口进来，蒸笼冒着白气。大人出门上班，孩子背着书包跑过水洼，鞋袜溅湿了也不管。空气里有泥土和槐花的味。雨后的胡同不急不慢，像把前一天的喧闹都洗净了，只留下平实的日常。",
+    "requirements": [
+      "画面层次",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "The rain lasted all night and stopped only at dawn. The grey brick of the alley has soaked to a deep blue-green, and the weeds along the wall shine wet. Puddles drain along the stone channel, and sparrows shake their feathers under the eaves. The breakfast cart rolls in from the mouth, steam rising from the steamer. Adults leave for work, children run through the puddles with their bags, socks and shoes splashed regardless. The air smells of soil and locust flowers. The alley after rain keeps an unhurried pace, as if all yesterday's bustle were washed clean, leaving only plain daily life.",
+    "notes": [
+      "「青砖」grey brick",
+      "「水洼」puddle",
+      "结尾感受"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

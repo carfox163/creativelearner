@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-37.json",
+    "title": "HSK6 翻译 · 老宅的门槛",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "中译英",
+      "120-160字",
+      "HSK6 翻译"
+    ],
+    "words_min": 105,
+    "words_max": 140,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+    "stem": "老宅进门有一道门槛，木头包着铁皮，被裤腿蹭出了亮光。小时候跨门槛要抬脚，母亲总在身后提醒别绊着。夏天门槛上坐满乘凉的人，摇着蒲扇说话。后来房子翻新，门槛拆了，门是宽宽的推拉门，进出方便。可我偶尔还会下意识抬一下脚，像跨过一道看不见的坎。旧物搬走时跟着走的，往往是些习惯，摸不着，却一直在身上。",
+    "requirements": [
+      "细节—感悟",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "The old house had a threshold at the door, wood wrapped in iron, polished bright by years of brushing trouser legs. As a child I had to lift my foot over it, and mother would warn from behind not to trip. In summer the threshold was crowded with people fanning themselves and chatting in the shade. Later the house was renewed, the threshold removed and replaced by a wide sliding door, easy to pass through. Yet I still lift my foot on impulse, as if crossing a hidden bar. What travels with us when old objects leave is often a habit, intangible, yet always carried on the body.",
+    "notes": [
+      "「门槛」threshold",
+      "「蒲扇」fan",
+      "结尾抽象"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

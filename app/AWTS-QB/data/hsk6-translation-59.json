@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-59.json",
+    "title": "HSK6 翻译 · The Toolbox",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "My father had an old toolbox of tin, its corners dented by knocks. Inside, screws, nails and wrenches sat in separate compartments, tossed in a jumble, yet every item could be found when needed. When a chair loosened or a door clasp gave way at home, he would open the box and tinker for a while, always fixing it. I used to find him slow, unwilling to call anyone even for small repairs. Now the box has passed to me, and opening it still carries that smell of machine oil. Some things need not be replaced at once; fixed and used on, what is saved is not only money but a patience for daily life.",
+    "requirements": [
+      "物品—感悟",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "父亲有个旧工具箱，铁皮做的，边角磕出了坑。里头螺丝、钉子、扳手分格子放着，胡乱扔一气，用的时候却样样找得到。家里桌椅散了、门扣松了，他打开箱子摆弄半天，总能修好。从前我嫌他慢，一点小修也不舍得请人。如今箱子传到我手上，打开仍是那股机油味。有些东西不急着换新，修一修接着用，省下来的不只是钱，也是一份过日子的耐心。",
+    "notes": [
+      "「wrench」扳手",
+      "「tinker」摆弄",
+      "结尾耐心"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

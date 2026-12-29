@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-49.json",
+    "title": "HSK6 翻译 · The Fair",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "On the fifth and tenth of each month, a fair fills the open ground by the city edge. Vendors claim spots before dawn; vegetables carry dew, and fish turn white bellies in wooden tubs. Sellers of thread, basket weavers and pothawkers each take a corner, their calls blending into one. Housewives with cloth bags compare prices, while old farmers squat beside their homegrown vegetables, saying little. As the sun rises, the fair disperses, leaving leaves and straw on the ground. Such fairs keep no schedule and seek no variety, only freshness and substance. Big supermarkets open one after another in town, yet the bustle of market days cannot be bought behind a counter.",
+    "requirements": [
+      "场面—评价",
+      "保留民俗"
+    ]
+  },
+  "reference": {
+    "model": "逢五逢十，城边的空场上就有集市。摊主天不亮占位置，青菜带着露水，鱼在木桶里翻着白肚。卖针线的、编筐的、补锅的各占一角，吆喝声混成一片。拎布袋的主妇来回比价，老农蹲在自种的菜旁，话不多。日头升高，集市散了，地上落下菜叶和稻草。这种集市不赶时间，也不挑花样，图的是新鲜和实在。城里大超市一家家开起来，可逢集的热闹，柜台后头买不到。",
+    "notes": [
+      "「fair」集市",
+      "「dew」露水",
+      "结尾对比"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

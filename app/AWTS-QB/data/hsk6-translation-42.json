@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-42.json",
+    "title": "HSK6 翻译 · 街坊的早餐摊",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "中译英",
+      "120-160字",
+      "HSK6 翻译"
+    ],
+    "words_min": 105,
+    "words_max": 140,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+    "stem": "楼下街角有个早餐摊，天不亮就支起来。摊主夫妇轮流揉面、舀粥，碗碟碰得叮当响。熟客坐下就知道要什么，豆浆甜咸自便。摊子不大，棚子下摆几条长凳，挤满赶时间的上班族和送孩子的老人。油烟混着白气，整条街都醒了。九点一过，摊子收了，地上留下几滴洒出的粥。这种小摊不讲排场，靠的是起早和实在，街坊一口一口吃出来的信任。",
+    "requirements": [
+      "场面—评价",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "There is a breakfast stall at the street corner downstairs, set up before dawn. The couple take turns kneading dough and ladling porridge, bowls and dishes clinking. Regulars know what they want on sitting down, their sweet or salty soy milk as they like. The stall is small, a few benches under a shelter crowded with rushing office workers and elders seeing off children. Cooking smoke mixes with white steam, and the whole street wakes up. Once past nine, the stall closes, leaving a few drops of spilled porridge on the ground. Such stalls make no show, relying on early rising and substance; their trust is built up bite by bite by neighbours.",
+    "notes": [
+      "「早餐摊」breakfast stall",
+      "「舀粥」ladle porridge",
+      "结尾信任"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

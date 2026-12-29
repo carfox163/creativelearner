@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-48.json",
+    "title": "HSK6 翻译 · The Bookstall",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "Beneath the overpass a secondhand bookstall has run for over twenty years, books stacked in piles on a plastic sheet. The seller, a thin old man, barely calls out to passers-by, only sits on a small stool turning an old magazine. Most books came from people clearing their homes; pages are yellowed, and some still hold old tickets or leaves between them. Buyers squat on the ground browsing for ages and offer their own price. I often find a few out-of-print booklets, wrap them in paper and take them home. Such a stall sells not only pages but a stretch of days someone left behind.",
+    "requirements": [
+      "细节—感受",
+      "旁白语气"
+    ]
+  },
+  "reference": {
+    "model": "天桥底下有个旧书摊，摆了二十多年，书一摞摞码在塑料布上。摊主是个瘦老头，很少招呼路人，只坐在小马扎上翻一本旧杂志。这些书多半是人家清房子清出来的，书页泛黄，有的还夹着从前的车票或树叶。买书的人蹲在地上翻半天，价钱随自己给。我常翻到几本绝版小册子，用纸包好带回家。这样的书摊卖的不只是纸页，还有别人留下的一段日子。",
+    "notes": [
+      "「secondhand」旧",
+      "「out-of-print」绝版",
+      "结尾比喻"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

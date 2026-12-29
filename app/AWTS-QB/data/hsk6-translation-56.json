@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-56.json",
+    "title": "HSK6 翻译 · The Old Calendar",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "英译中",
+      "95-130词",
+      "HSK6 翻译"
+    ],
+    "words_min": 95,
+    "words_max": 130,
+    "time_min": 25,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "An old calendar hangs on the wall back home, its pages curled at the edges, some dates circled to record market days, grain drying or someone's birthday. Mother could not read, yet she remembered which page held which day. At year's end the old one is torn off and a new one hung, and she slowly circles marks in the empty spaces. On a phone every day can be looked up, yet that calendar still stays where it was. As pages drop off one by one, the year passes with them. What is circled is not a number but the matters the family has to handle one after another.",
+    "requirements": [
+      "旧物—感悟",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "老家墙上挂着一本旧日历，纸页翻得卷了边，有些日期画着圈，记的是赶集、晒粮和谁的生日。母亲不识字，可她记得住哪一页是什么日子。年底撕去旧的换上新的，她又在空处慢慢圈上记号。手机上什么日子都查得到，可那本日历还挂在原处。纸一页页掉下来，日子也就跟着过了一年。圈起来的不是数字，是家里要一件件办的事。",
+    "notes": [
+      "「calendar」日历",
+      "「circle」圈",
+      "结尾点题"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

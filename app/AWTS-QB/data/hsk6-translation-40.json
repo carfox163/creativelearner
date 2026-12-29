@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk6",
+    "type": "translation",
+    "file": "hsk6-translation-40.json",
+    "title": "HSK6 翻译 · 外婆的菜园",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK6",
+      "翻译",
+      "中译英",
+      "120-160字",
+      "HSK6 翻译"
+    ],
+    "words_min": 105,
+    "words_max": 140,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的语气与文化信息。",
+    "stem": "外婆屋前有片菜园，比屋子还占地方。篱笆围一圈，里头种着豆角、黄瓜和一畦韭菜。浇水要趁早凉，松土得蹲在地里，背上晒得发烫。她不爱用化肥，菜长得慢，可炒出来有甜味。夏天摘一篮，自家吃不完，分给左右邻居。后来外婆年纪大了，园子荒了半边。我偶尔回去，还能看见架上几根老豆角，风里晃着，像在等人来摘。",
+    "requirements": [
+      "劳作—结尾",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "In front of grandmother's house lay a vegetable plot that took up more room than the house itself. Enclosed by a fence, it grew beans, cucumbers and a bed of chives. Watering was done while the morning was cool, and loosening soil meant squatting in the field, the back growing hot in the sun. She disliked chemical fertilizer, so the vegetables grew slowly, yet carried a sweet taste when stir-fried. In summer a basketful was picked; more than the family ate was shared with neighbours. When grandmother grew old, half the plot ran wild. On occasional returns I still see a few old beans on the frame, swaying in the wind as if waiting for someone to pick them.",
+    "notes": [
+      "「菜园」vegetable plot",
+      "「一畦韭菜」a bed of chives",
+      "结尾拟人"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk6",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
