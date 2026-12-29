@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-32.json",
+    "title": "考研翻译 · 技术与注意力",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Digital devices have made information instantly available, yet this convenience has not necessarily made us more attentive. We browse feeds that reward quick glances rather than sustained reading, and every interruption fragments the thread of thought. Attention, unlike a reflex, is a habit that is built over years and lost within weeks. When notifications arrive by the minute, the mind learns to expect a new stimulus before finishing the old one. This does not mean that technology is simply harmful, but that its design shapes how we concentrate. Writers and researchers still need long stretches of undisturbed time, while casual reading spreads itself across many screens. A society that measures productivity in clicks may find it hard to value the slower work of deep reflection. Even so, the remedy is not to abandon devices altogether, but to design routines that protect periods in which the phone is set aside and the mind can return to one thing until it is understood.",
+    "requirements": [
+      "学术议论文",
+      "长句处理",
+      "保留观点"
+    ]
+  },
+  "reference": {
+    "model": "数字设备让信息触手可及，但这种便利未必让我们更专注。我们浏览的内容奖励快速一瞥，而非持续阅读，每一次打断都会切断思绪的线索。注意力不像条件反射，它是多年养成的习惯，却可能在几周内流失。通知每分钟弹出，大脑便习惯了在旧刺激尚未结束时就期待新刺激。这并不是说技术全然有害，而是说它的设计塑造了我们集中注意的方式。写作者和研究者仍需要长时间不被打扰的状态，而碎片化阅读则分散在许多屏幕之间。一个以点击量衡量产出的社会，往往难以重视慢下来的深入思考。即便如此，补救之道也不是彻底抛弃设备，而是设计一套日常安排，留出把手机放在一旁、心神回到同一件事上直到弄懂为止的时间。",
+    "notes": [
+      "sustained reading 持续阅读",
+      "fragment 使碎片化",
+      "deep reflection 深入思考"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

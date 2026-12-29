@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-42.json",
+    "title": "考研翻译 · 教育与就业",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Education is often judged by how smoothly its graduates enter work, yet the skills demanded in employment change faster than curricula can be revised. A certificate signals that a person has completed a course, but it cannot by itself prove that the habits behind it remain current. Many young people discover that a degree alone does not answer a labour market in which roles are redefined by technology each year. This does not mean study should be narrowed to immediate job skills, for the abilities that last longest are judgement, communication and the willingness to learn again. What employers increasingly seek is not a finished knowledge but a capacity to absorb new tasks and admit what one does not know. Universities that prepare students only for a fixed entry post may leave them exposed when that post disappears. A realistic education therefore balances practical training with the broader habits of mind that allow a person to adapt as the nature of work shifts.",
+    "requirements": [
+      "学术议论文",
+      "保留让步与对比"
+    ]
+  },
+  "reference": {
+    "model": "教育常以毕业生能否顺利就业来评判，可就业所需技能的变化快于课程修订的速度。证书表明一个人修完了课程，却不能单凭自身证明背后的习惯仍然跟得上时代。许多年轻人发现，在一个岗位逐年被技术重新定义的劳动力市场里，单靠学位并不能作答。这并不是说学习应当被收窄为即时的岗位技能，因为最持久的能力是判断力、沟通力和重新学习的意愿。雇主越来越看重的不是已完成的知识，而是吸收新任务、承认自己有所不知的能力。只按某个固定入职岗位培养学生的大学，一旦该岗位消失，学生便可能陷入被动。因此，务实的教育要在实务训练与更开阔的思维习惯之间取得平衡，使个人能在工作性质变化时随之适应。",
+    "notes": [
+      "curriculum 课程",
+      "labour market 劳动力市场",
+      "expose 使暴露"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

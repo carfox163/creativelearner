@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-34.json",
+    "title": "考研翻译 · 阅读的价值",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Reading has long been praised as a way of broadening the mind, yet its value is easier to feel than to prove in a figure. A book gathers the judgement of an author over years, and the reader meets that judgement at the pace of his own attention. Unlike a lecture, a text can be paused and revisited; unlike a screen, it rarely demands an immediate reply. It is true that scattered short videos offer knowledge in small pieces, but they seldom train sustained thought. What reading develops is a habit of following an argument to its end, weighing its terms and noticing its gaps. Without this habit, even a large supply of facts leaves the reader unable to judge what matters. A serious reader also learns to sit with a difficult passage, returning to it after a night's sleep, rather than skipping past whatever resists easy understanding. In that patience, the mind is quietly strengthened, and the world grows rather than shrinks around it.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "阅读一直被称赞为开阔眼界的途径，但其价值感受得到，却难以用数字证明。一本书汇集了作者多年的判断，读者则按自己的注意节奏与这份判断相遇。与讲座不同，文字可以暂停、回看；与屏幕不同，它很少要求立刻回复。零散短视频确实以小片段提供知识，但很少训练持续思考。阅读培养的，是把一段论证跟到底、权衡其措辞并发现其漏洞的习惯。缺少这种习惯，即便掌握大量事实，读者也无法判断什么才重要。认真的读者还学会与一段难懂的文字共处，睡一觉之后再回头读，而不是略过一切不易理解的内容。正是在这份耐心里，心智被悄悄加固，周遭世界也随之变得更加开阔而非狭窄。",
+    "notes": [
+      "broaden the mind 开阔眼界",
+      "scattered 零散的",
+      "weigh 权衡"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

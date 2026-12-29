@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-58.json",
+    "title": "考研翻译 · 教育公平",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Equal opportunity in education is often stated as a principle, yet its results depend on resources children actually reach. A bright student born in a community with weak schools may never receive the teaching that his ability would have earned. Unequal starts do not only come from money; they follow the quality of local teachers, books and homes in which a child can study after dark. Fairness asks that ability, not family background, determine how far a person goes. This does not mean identical treatment for every child, since some need more support to reach the same starting line. Schools that lack qualified teachers cannot be repaired by advice alone; they need people, materials and time that a wealthy neighbourhood takes for granted. When opportunity is passed on through parents' connections, talent is wasted in the groups that were never admitted. An education system that opens its doors more evenly protects the society's future supply of ability, and it treats the student as an individual rather than as a continuation of his family's position.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "教育机会平等常被奉为原则，可结果取决于孩子实际能获得的资源。出身于学校薄弱社区的聪明学生，或许永远得不到其能力本应换来的教导。起点不平等不只来自金钱，还随当地师资、书本和孩子入夜后可学习的家庭条件而来。公平要求由能力而非家庭背景决定一个人能走多远。这并不是说对每个孩子一模一样，因为有些人需要更多支持才能到达同一条起跑线。缺合格教师的学校无法只靠建议修好，它们需要富足社区视为当然的人手、材料和时间。当机会靠父母人脉代代传递，天赋便在从未获准入场的群体里被浪费。更公平敞开大门的教育体系，保护着社会未来的能力储备，也把学生当作独立个体，而不是其家庭地位的延续。",
+    "notes": [
+      "opportunity 机会",
+      "qualified 合格的",
+      "talent 天赋"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

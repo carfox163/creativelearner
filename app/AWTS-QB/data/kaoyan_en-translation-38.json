@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-38.json",
+    "title": "考研翻译 · 科学与伦理",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Scientific progress has expanded what humans are able to do, and every new capacity arrives with a question about how it ought to be used. A technique that can modify genes, read minds or shift climates may serve genuine good, yet the same power can be turned toward ends its inventors did not foresee. Ethics is sometimes treated as a brake placed on research, but in practice it asks who bears the consequences of what a technology makes possible. The results of an experiment outlast the conditions under which it was first designed, and a tool once released into the world is hard to withdraw. Responsible science therefore does not stop at the discovery itself; it considers the distribution of benefits and the risks that fall on those who have no say. Whether a capacity is used wisely depends less on the data that produced it than on the habits of judgement surrounding its application.",
+    "requirements": [
+      "学术议论文",
+      "长句处理"
+    ]
+  },
+  "reference": {
+    "model": "科学进步拓展了人类所能做的事，而每一种新能力出现时，都伴随着一个问题：它应当被如何使用。一项能够改写基因、读取心智或改变气候的技术，或许能带来真正的善，然而同一种力量也可能被转向发明者未曾预见的用途。伦理有时被当作研究的刹车，可实际上它追问的是：技术所带来的后果由谁承担。实验成果的寿命长于它最初被设计时的条件，工具一旦放出便难以收回。负责任的科学因此不停留在发现本身；它还考虑益处如何分配，以及风险落到那些没有发言权的人身上的方式。一种能力是否被明智使用，与其说取决于产生它的数据，不如说取决于围绕其应用所形成的判断习惯。",
+    "notes": [
+      "modify 改变",
+      "ethics 伦理",
+      "distribution 分配"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

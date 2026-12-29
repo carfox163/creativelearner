@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-39.json",
+    "title": "考研翻译 · 历史与记忆",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "A society remembers its past through stories, monuments and records, and the version that survives is rarely a neutral one. What is preserved often reflects who held the power to choose, while experiences considered unimportant are left to fade. Memory is not the same as a full account; it selects, and those selections shape the identity of a group across generations. This does not mean the past is fixed once and rewritten at will, but that the present decides which fragments are kept in view. Confronting uncomfortable episodes honestly can be harder than celebrating an easy triumph, yet such honesty is part of a mature public life. Future generations will inherit not only the events we study, but the examples we choose to praise or to excuse. The record we leave, in the end, reveals as much about our own judgement as about the times we describe.",
+    "requirements": [
+      "学术议论文",
+      "保留让步与因果"
+    ]
+  },
+  "reference": {
+    "model": "一个社会通过故事、纪念碑和记录记住过去，而留存下来的版本很少是中立的。被保存下来的，往往反映谁掌握选择的权力，而被认为不重要的经历则任其褪色。记忆不等于完整记述；它有所选择，而这些选择塑造着一个群体跨越世代的身份认同。这并不是说过去一旦固定便可随意改写，而是说当下决定哪些片段被留在视野之中。诚实面对令人不安的段落，可能比颂扬轻易的胜利更难，然而这种诚实是成熟公共生活的一部分。后代继承的不仅是我们研究的事件，还有我们选择颂扬或宽宥的榜样。我们留下的记录，最终既反映我们所描述的时代，同样也反映我们自身的判断。",
+    "notes": [
+      "monument 纪念碑",
+      "identity 身份认同",
+      "episode 事件"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

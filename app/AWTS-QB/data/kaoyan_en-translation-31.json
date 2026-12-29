@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-31.json",
+    "title": "考研翻译 · 教育的目的",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "It is tempting to suppose that education is chiefly a matter of transferring information from teachers to students. Yet a university serves several ends at once, and some of these ends pull against one another. It prepares young people for employment, and employers reasonably take a degree as evidence of stamina and trainability. At the same time, it ought to form citizens who can follow an argument, distinguish reliable sources from doubtful ones, and hold disagreement without contempt. The trouble is that measurable outcomes, such as examination scores, tend to crowd out the less measurable ones, such as judgement and moral character. A student may leave with a certificate and little sense of how to judge the world around him. Education at its best also teaches people to keep learning long after the diploma is folded away, and to revise a held belief when the evidence turns against it. Whether an institution succeeds should therefore be judged not only by what it measures, but also by the habits of mind it leaves behind.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分合理",
+      "保留因果与转折"
+    ]
+  },
+  "reference": {
+    "model": "人们很容易以为，教育主要就是把信息从教师传递给学生。然而，大学同时服务于好几个目标，其中有些彼此冲突。它为年轻人就业做准备，雇主把学位当作耐力与可塑性的证据，这相当合理。与此同时，大学还应当培养公民：他们能跟住一段论证，分辨可靠与可疑的信息来源，在持不同意见时也不带着轻蔑。问题在于，可测量的结果（比如考试分数）往往把不易测量的东西挤到一边，比如判断力与品格。学生可能拿着证书毕业，却不太懂得如何判断周遭世界。最好的教育还教会人在文凭收好之后仍持续学习，并在证据转向反面时修正自己固有的看法。因此，判断一所机构是否成功，不仅要看它测量出了什么，也要看它留下了怎样的思维习惯。",
+    "notes": [
+      "pull against 相互拉扯",
+      "trainability 可塑性",
+      "crowd out 排挤、挤出"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

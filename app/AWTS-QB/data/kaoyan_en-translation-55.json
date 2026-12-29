@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-55.json",
+    "title": "考研翻译 · 阅读与批判",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Reading widely exposes a person to views that differ from his own, but exposure alone does not make him a better judge. A reader may take in many texts yet remain attached to the first impression each one arouses. Critical reading asks that a claim be separated from the emotion that surrounds it, and that its evidence be weighed before assent. This habit runs against the flow of fast media, which favours quick reaction and treats agreement as understanding. A reader who defers judgement long enough to follow an argument may still disagree, but his disagreement then rests on reasons rather than mood. Texts also show their limits when they are read against one another, and one source often corrects the blind spots of another. The ability to read critically is not finished once a person has learned the words; it is a practice of holding back, checking premises and noticing what a writer assumes without saying. In a flood of confident opinions, this patience is what lets a reader distinguish conviction from evidence.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留因果"
+    ]
+  },
+  "reference": {
+    "model": "广泛阅读让人接触到与己不同的观点，可接触本身并不使人更善于判断。读者或许读了许多文字，却仍停留在每篇最初唤起的印象上。批判式阅读要求把主张与围绕它的情绪分开，在赞同之前先权衡证据。这种习惯与追求快速反应、把同意当作理解的快节奏媒体相悖。读者若把判断推迟到跟住一段论证之后，仍可能不同意，但他的反对基于理由而非情绪。不同文本相互对读时，局限也会显现，一份来源往往纠正另一份的盲点。批判阅读的能力并非学会认字就告完成；它是一种克制的练习：核查前提、留意作者未明说的假设。在自信意见泛滥的洪流里，正是这份耐心让读者把信念与证据区分开来。",
+    "notes": [
+      "critical 批判的",
+      "assent 赞同",
+      "premise 前提"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

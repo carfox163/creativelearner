@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-49.json",
+    "title": "考研翻译 · 艺术与生活",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Art is sometimes set apart as a spare pursuit, something added after life's necessities are met, yet it attends to needs that practical tasks leave aside. A painting, a song or a story gives shape to feelings that are hard to name, allowing people to recognise their own experience in a shared form. In this sense, art is not a luxury only for the educated; it answers a common wish to make sense of what one lives through. A society that produces no music or images may still be productive, but its members are poorer in the means to give voice to grief, joy and memory. Appreciation is not fixed by birth; it develops through exposure, conversation and repeated contact with works of different periods. What a person brings to a piece matters as much as the piece itself, since attention completes what the artist began. The value of art, in the end, is measured less by what it sells for than by how it deepens the inner life of those who meet it.",
+    "requirements": [
+      "学术议论文",
+      "保留让步与比喻"
+    ]
+  },
+  "reference": {
+    "model": "艺术有时被当作多余的爱好，是生活必需品满足之后才添上的东西，可它回应的是实务任务搁置一旁的需求。一幅画、一首歌或一个故事给难以名状的感受以形状，让人在共享的形式里认出自己的经历。从这个意义上说，艺术不是只属于受过教育者的奢侈品；它回应了一种共同愿望：理解自己所经历的一切。一个不产生音乐和影像的社会或许仍有产出，但成员在表达悲伤、喜悦和记忆的手段上更为贫乏。鉴赏力并非生来固定，而是在接触、交谈和反复观摩不同时期作品的过程中养成。人带进一件作品的东西与作品本身同样重要，因为注意力完成了艺术家开启的事。归根结底，艺术的价值不在于它拍出多高价钱，而在于它如何深化与之相遇者的内心生活。",
+    "notes": [
+      "spare 多余的",
+      "luxury 奢侈品",
+      "exposure 接触"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

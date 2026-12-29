@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-50.json",
+    "title": "考研翻译 · 青年与责任",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Young people are often expected to carry the hopes of a generation, yet the future they inherit depends on decisions made before their voices were heard. Many enter work and adult life facing debts, crowded cities and a changing climate, problems that were not of their own choosing. This does not justify withdrawal, but it calls for responsibility that understands its own limits. A young person need not solve every inherited problem at once, but he can refuse to treat the present arrangement as final. Responsibility grows through doing: by keeping a commitment, learning a skill and speaking when others stay silent. Criticism without action, on the other hand, can leave a person fluent in complaint but unused to the slow work of repair. A generation that believes its own effort counts may still shape the conditions it meets, and the first sign of maturity is not the readiness to judge others but the willingness to take on what lies within reach.",
+    "requirements": [
+      "学术议论文",
+      "保留转折与因果"
+    ]
+  },
+  "reference": {
+    "model": "年轻人常被寄以一代人的期望，可他们继承的未来取决于在自己发声之前就已做出的决定。许多人步入工作和成年生活时，背负着债务、拥挤的城市和变化的气候，这些问题并非自己所选。这不能成为退缩的理由，却要求一种懂得自身限度的责任感。年轻人不必一下子解决所有遗留问题，但可以拒绝把现状当作最终定局。责任在行动中成长：守住承诺、习得技能、在别人沉默时开口。反过来，只有批评而无行动，可能让人抱怨流利，却不惯于缓慢的修复工作。相信自身努力有效的一代，仍能塑造其所面对的处境；成熟的首要标志不是急于评判他人，而是愿意承担力所能及之事。",
+    "notes": [
+      "inherit 继承",
+      "withdrawal 退缩",
+      "maturity 成熟"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

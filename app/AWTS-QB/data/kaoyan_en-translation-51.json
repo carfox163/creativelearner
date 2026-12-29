@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-51.json",
+    "title": "考研翻译 · 衰老与社会",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "A population ages slowly, and the costs of caring for older members are distributed across families, hospitals and the public budget. Retirement systems were often built around a smaller older group, and a rising share of seniors presses them toward limits that were not foreseen. Yet ageing is not only a burden to be managed; it carries experience, steadiness and memory that a restless younger society may overlook. The way a society treats its elders reveals what it owes to those who came before. Dignity in later life depends not on a single generous measure but on ordinary conditions: secure housing, access to care and the company of others. When the old are isolated, wisdom accumulates without being passed on, and the young lose the counsel of those who have lived through longer years. Planning for an older society is therefore a matter of fairness as much as of numbers, and it asks whether the gains of earlier generations should be shared with the people who helped build them.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "人口缓慢老化，照料年长者的成本由家庭、医院和公共预算共同分担。退休制度往往是在老年群体规模较小的背景下建立的，而老年人口比例上升，正把它们推向未曾预见的限度。然而，衰老不只是有待管理的负担；它带来经验、沉稳和记忆，浮躁的年轻社会或许会忽略这些。一个社会如何对待长者，表明它亏欠先来者什么。晚年尊严不靠某一项宽厚举措，而靠日常条件：安稳的住房、可及的照护和他人的陪伴。老人一旦孤立，智慧便积累下来却传不下去，年轻人也失去年长者的忠告。因此，为老龄化社会做规划，既是数字问题，也是公平问题，它追问的是：早先几代人的成果，是否应与参与建设的人共享。",
+    "notes": [
+      "retirement 退休",
+      "dignity 尊严",
+      "isolate 孤立"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-44.json",
+    "title": "考研翻译 · 技术与记忆",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Digital storage has made it cheap to keep nearly everything, and the ease of saving records has changed what people remember on their own. When facts are kept in a machine, the mind can offload the effort of retaining them, trusting that a search will bring them back. This frees attention for thinking, but it also weakens the hold that knowledge once had on memory. Notes, screenshots and saved articles accumulate faster than anyone can review, and a hoard of materials is not the same as an educated mind. The capacity to recall relevant ideas at a moment's need still depends on having internalised enough material to connect one thought to another. A person who relies on search alone may face a screen of fragments and be unable to judge which arrangement makes sense. Tools can hold records, but judgement about what matters, and why, cannot be stored for them. What survives in the end is the knowledge that has been used repeatedly and linked in the mind.",
+    "requirements": [
+      "学术议论文",
+      "保留转折与因果"
+    ]
+  },
+  "reference": {
+    "model": "数字存储几乎可以廉价保存一切，而保存记录的便利也改变了人们靠自身记住的内容。事实存在机器里时，心智可以卸下记忆的负担，相信一搜便能找回。这为思考腾出了注意力，却也削弱了知识曾经对记忆的牢牢掌握。笔记、截图和收藏的文章堆积得快过任何人能回看的速度，而囤积材料不等于受过教育的头脑。在需要时回忆起相关想法的能力，仍取决于内化了足够多、足以彼此关联的材料。只依赖搜索的人，面对一屏碎片可能无法判断哪一种排列才说得通。工具可以保存记录，但何为重要、为何重要的判断，无法替它们存储。真正留存下来的，仍是那些经过反复使用、在头脑中彼此联结的知识。",
+    "notes": [
+      "offload 卸载",
+      "internalise 内化",
+      "hoard 囤积"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

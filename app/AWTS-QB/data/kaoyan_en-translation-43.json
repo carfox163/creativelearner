@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-43.json",
+    "title": "考研翻译 · 自然与城市",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "The built environment surrounds people for most of the day, yet the natural world is rarely given the space it once held. Parks, riversides and trees are sometimes treated as additions to a city rather than as part of its working fabric. Their value is not only aesthetic; a green corridor offers shade, relieves heat and gives residents a place to step away from the noise of traffic. Studies have repeatedly linked accessible nature to calmer streets and better concentration, though such evidence is easily set aside when land is priced by its commercial return. A city designed only around movement and commerce may grow dense while its residents grow isolated. Restoring a neglected waterway or planting a tree line is not a decoration, but an investment in the shared conditions that make crowded life bearable. Whether a city keeps a place for nature may be read as a measure of how its residents are valued, beyond their economic role.",
+    "requirements": [
+      "学术议论文",
+      "长句处理",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "建成环境占据人们一天中的大部分时间，可自然世界得到的空间却远不如从前。公园、河畔和树木有时被当作城市的附加品，而非其运转结构的一部分。它们的价值不只在审美；绿色廊道提供阴凉、缓解暑热，也给居民一处远离车流噪音的地方。研究一再表明，触手可及的自然与更安静的街道、更好的专注度相关联，可这类证据在土地按商业回报定价时很容易被搁置。只围绕通行与商业设计的城市，可能越来越拥挤，居民却越来越孤立。整治一条被荒废的水道、栽起一排树木，不是装饰，而是为拥挤生活得以承受的共享条件所做的投入。城市是否为自然留出位置，或可视为衡量居民被重视程度的标尺，而不只看其经济角色。",
+    "notes": [
+      "aesthetic 审美",
+      "corridor 走廊",
+      "commercial return 商业回报"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

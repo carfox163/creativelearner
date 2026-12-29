@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-52.json",
+    "title": "考研翻译 · 闲暇与意义",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Idle time is often treated as the opposite of productive work, but how a person rests shapes what he can later produce. A mind kept under constant pressure settles for shortcuts, while room to breathe allows problems to be seen from another angle. Leisure is not wasted time when it is spent in a hobby, a walk or an undistracted conversation that refreshes the inner life. The danger lies in idle habits that fill the hours without restoring anything, leaving a person tired though no real effort was spent. Meaningful rest is active in its own way; it chooses something that absorbs attention and sets the mind apart from routine. Societies that glorify ceaseless labour may measure worth by output alone, yet they risk burning out the people on whom that output depends. A sustainable life requires time in which the mind does not perform, and this time is not a reward earned at the end but a condition of working well throughout.",
+    "requirements": [
+      "学术议论文",
+      "保留对比与因果"
+    ]
+  },
+  "reference": {
+    "model": "闲暇常被当作生产性工作的反面，可一个人如何休息，影响着日后能产出什么。持续承压的头脑容易满足于捷径，而留出呼吸空间，才能换个角度看问题。若闲暇花在爱好、散步或不被分心的交谈上，滋养了内心，便不算浪费时间。危险在于那些填满时辰却一无所复元的闲散习惯，让人明明没付出什么力气，却仍疲惫。有意义的休息自有其主动性：它选择能吸引注意力、让心神脱离日常的事。颂扬不停劳作的社会或许只按产出衡量价值，却可能耗竭支撑这些产出的人。可持续的生活需要一段心神不做表演的时间，而这段时间不是年终才领的奖励，而是始终做好工作的条件。",
+    "notes": [
+      "leisure 闲暇",
+      "shortcut 捷径",
+      "sustainable 可持续的"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

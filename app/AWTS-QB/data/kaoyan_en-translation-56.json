@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-56.json",
+    "title": "考研翻译 · 旅行与见识",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Travel exposes people to customs different from their own, yet the benefit depends less on distance than on the willingness to see without haste. A short visit to a far place can remain a sequence of snapshots, while a longer stay reveals the daily reasons behind what first looked strange. Meeting another way of life forces a question about one's own: what habits seem natural only because they are familiar? Travel, in this sense, loosens the hold of habit and shows that reasonable people may arrange life in different ways. It can also reveal how much a person's judgement rests on the conditions he grew up in. The traveller who returns unchanged has carried his own assumptions into every scene; the one who learns comes back able to view his own home with fresh eyes. Broadening the mind is then not a matter of visiting many places, but of letting other places question what one takes for granted.",
+    "requirements": [
+      "学术议论文",
+      "保留对比与因果"
+    ]
+  },
+  "reference": {
+    "model": "旅行让人接触到与己不同的习俗，可益处不在于距离远近，而在于是否愿意从容观察。到远方短暂一游，留下的可能只是一串快照；停留久一些，才会看清起初显得陌生之事背后的日常缘由。遇见另一种生活方式，会迫使自己反问：哪些习惯之所以自然，只是因为熟悉？从这个意义上说，旅行松开了习惯的束缚，让人看到理性的人也可能以不同方式安排生活。它还能揭示，一个人的判断在多大程度上依赖成长的环境。归来未变的旅行者，把自己的假设带进了每一处风景；有所得的人回来后，能用新的眼光看待自己的家乡。开阔心智因此不在于走过多少地方，而在于让别的地方质疑自己视为当然的一切。",
+    "notes": [
+      "custom 习俗",
+      "snapshot 快照",
+      "loosen 松开"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

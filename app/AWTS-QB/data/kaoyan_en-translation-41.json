@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-41.json",
+    "title": "考研翻译 · 社会信任",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Trust is the quiet ground on which ordinary cooperation rests, and it is often felt only when it begins to fail. In a neighbourhood or a workplace, people rely on promises being kept, on rules being applied evenly, and on strangers being treated without suspicion. When these expectations are repeatedly disappointed, each person becomes cautious, watching his own interests and assuming the worst of others. Such caution spreads quickly, because it is cheaper to doubt than to verify every claim. Institutions matter here, since a stable public life depends on rules that people believe will apply fairly. Trust, once worn thin, is slow to return; it cannot be commanded by an appeal alone but is rebuilt through small, repeated acts of reliability over time. A society in which everyone protects himself first may save a little effort in the short run, yet loses the shared confidence on which trade, neighbourhood and public discussion depend.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留因果"
+    ]
+  },
+  "reference": {
+    "model": "信任是日常合作赖以立足的沉默根基，往往只有在开始失效时才被人察觉。在社区或工作场所，人们依赖承诺被兑现、规则被一视同仁地执行，也依赖陌生人不遭猜忌。这些期待一再落空时，每个人都会变得谨慎，只顾自身利益，并把他人往最坏处想。这种谨慎传播得很快，因为怀疑比逐一核实每种说法更省力。制度在此很重要，因为稳定的公共生活有赖于人们相信规则会被公平适用。信任一旦变薄，便恢复缓慢；它无法靠一声呼吁建立，而要靠长期反复、细小可靠的行动慢慢重建。一个人人先自保的社会，短期或许省下一点力气，却失去了交往、邻里与公共讨论所依赖的共同信心。",
+    "notes": [
+      "cooperation 合作",
+      "suspicion 猜疑",
+      "reliability 可靠"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

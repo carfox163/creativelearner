@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-33.json",
+    "title": "考研翻译 · 城市与社区",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Cities offer employment and variety that rural places cannot easily match, and this pull has drawn people outward from the countryside for generations. Yet the very density that creates opportunity also produces pressure on housing, traffic and public services. As the built area expands outward, some residents move to the suburbs and commute back for work. A neighbourhood is more than a collection of buildings; it carries the informal ties that make daily life bearable. When those ties weaken, people live close together yet feel little belonging. Whether a city remains livable therefore depends not only on roads and markets, but on the shared spaces and informal contact that hold a community together. Parks, corner shops and benches where strangers briefly exchange a word are easy to overlook, yet they are the places in which trust is quietly accumulated. Planners who count only square metres of housing may miss that a neighbourhood is, above all, a network of relationships rather than a pile of concrete.",
+    "requirements": [
+      "学术议论文",
+      "保留比喻与衔接"
+    ]
+  },
+  "reference": {
+    "model": "城市提供了乡村难以匹敌的就业与多样选择，这种吸引力几代人以来把人们从乡村引出。然而，正是带来机会的高密度，也给住房、交通和公共服务带来压力。随着建成区向外扩展，部分居民搬到郊区，再通勤回来上班。社区不只是建筑的集合，它承载着让日常生活得以承受的非正式联系。这些联系一旦减弱，人们虽住得很近，却几乎没有归属感。因此，一座城市是否宜居，不仅取决于道路与市场，也取决于维系社区的共享空间与日常往来。公园、街角小店、陌生人能短暂搭句话的长椅，都容易被忽略，却正是信任悄悄积累的地方。只计算住房平米数的规划者或许会忽略：社区首先是一张关系之网，而不是一堆混凝土。",
+    "notes": [
+      "density 密度",
+      "informal ties 非正式联系",
+      "belonging 归属感"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

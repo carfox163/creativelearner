@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-46.json",
+    "title": "考研翻译 · 家庭与成长",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "A family is often the first place in which a child learns how other people feel, and the habits formed there carry into later life. Growing up in a stable home does not guarantee ease, but it gives a young person a baseline of care to return to when things go wrong. What children learn by watching is the way adults speak under stress, keep promises or yield when they are wrong. These patterns are absorbed before they are named, and they shape the expectations a person brings to friendships and work. A good family does not shield its members from every hardship, but it teaches them to face difficulty without losing the sense that they are not alone. Too much protection can delay growth, just as a shortage of care can leave a person unsure that he is worth supporting. Raising a child is therefore less about arranging a smooth path than about helping him form the resources he will need when the path turns rough.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "家庭往往是孩子学会体察他人感受的第一个地方，那里养成的习惯会延续到日后生活。在稳定的家中长大并不保证一帆风顺，但它给年轻人一份关心作为底线，遇事不顺时可以回到那里。孩子通过观察学到的，是成年人在压力下如何说话、如何守诺、认错时如何让步。这些模式在被说出来之前就已吸收，并塑造一个人对友谊和工作所抱的期待。好的家庭不会把成员与一切困苦隔开，而是教会他们面对困难时不失去「自己并非孤身一人」的感觉。过度保护会延缓成长，正如关爱不足会让人不确定自己是否值得被支持。因此，养育孩子与其说是安排一条平坦的路，不如说是帮助他在路变崎岖时具备所需的能力。",
+    "notes": [
+      "baseline 基线",
+      "yield 让步",
+      "protection 保护"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-53.json",
+    "title": "考研翻译 · 城市与文化",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Cities have always been places where different groups meet, exchange and sometimes conflict, and a city's culture is carried in the languages, foods and habits its residents bring together. A lively urban life does not require everyone to think alike; it benefits from contrasts that keep conversation open. When a neighbourhood loses its small shops and local talk, it may keep its buildings yet thin out the informal contact that made it a community. Public spaces are where this contact is preserved, for a street or square that anyone can use invites the stranger who would otherwise remain unseen. Culture, in a city, is not stored only in museums; it appears in how neighbours greet each other and how festivals are shared. A city that aims only at efficiency may erase the textures its residents remember. Whether a place feels like home often depends on whether its ordinary life has room for the customs and voices that give it a distinct identity.",
+    "requirements": [
+      "学术议论文",
+      "长句处理"
+    ]
+  },
+  "reference": {
+    "model": "城市一直是不同群体相遇、往来乃至冲突的地方，而城市文化由居民带来的语言、饮食和习惯共同承载。活跃的城市生活并不要求所有人想法一致；它受益于保持对话开放的种种差异。一个社区若失去小店和邻里交谈，建筑或许还在，维系它成为共同体的日常往来却变薄了。公共空间正是保存这种往来之处，因为一条任何人可使用的街道或广场，会招呼起原本无人留意的陌生人。城市里的文化不只存于博物馆；它体现在邻里如何打招呼、节日如何共度。只求效率的城市可能抹掉居民记忆中的肌理。一处地方是否让人有归属感，往往取决于它的日常生活是否容纳那些赋予其独特身份的习俗与声音。",
+    "notes": [
+      "urban 城市的",
+      "texture 肌理",
+      "identity 特色"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

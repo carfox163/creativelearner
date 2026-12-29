@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-35.json",
+    "title": "考研翻译 · 工作的意义",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "For most people, work occupies a large part of the waking day, and its effect on health should not be underestimated. Excessive hours eat into rest and family life, leaving little room for exercise or reflection. Flexible schedules and remote arrangements have eased some pressure, yet they also blur the line between duty and private time. Employers increasingly speak of efficiency rather than mere overtime, while workers seek a rhythm they can sustain. The point is not that effort should be avoided, but that reasonable boundaries protect long-term output. A worker who can rest, sleep and take an interest outside the job tends to perform better than one who measures worth solely by hours spent at the desk. Meaningful work is not measured by urgency alone; a task that appears ordinary may still give a person a sense of usefulness when it is done competently and shared with others. The exhaustion that follows a long week often says less about the work itself than about the absence of space to recover from it.",
+    "requirements": [
+      "学术议论文",
+      "保留因果"
+    ]
+  },
+  "reference": {
+    "model": "对多数人而言，工作占据清醒时间的大部分，其对健康的影响不容低估。过长的工时挤占了休息与家庭时间，几乎没有留给锻炼和思考的余地。弹性作息和远程办公缓解了部分压力，却也模糊了职责与私人时间的界限。企业越来越多谈论效率而非单纯加班，劳动者则追求可持续的节奏。问题不在于应当回避努力，而在于合理的边界能保护长期产出。能够休息、睡眠并在工作之外保有兴趣的人，往往比那些只以坐在桌前的时长衡量价值的人表现更好。有意义的工作并不只凭紧迫程度衡量；一件看似平常的事，做得妥当并与人分享，仍能让人感到自己有用。一周结束后的疲惫，往往与其说说明了工作本身，不如说说明缺少从中恢复的空间。",
+    "notes": [
+      "underestimated 低估",
+      "blur 使模糊",
+      "sustainable 可持续的"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

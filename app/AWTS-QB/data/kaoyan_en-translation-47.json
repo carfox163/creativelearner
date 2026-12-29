@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-47.json",
+    "title": "考研翻译 · 规则与自由",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Freedom is often pictured as the absence of limits, yet most people need some structure in which to choose well. Without rules, a shared space can turn into a contest of the strongest, and the weakest lose room to move. Law and custom are not only restraints; they also make trust possible, since one person can rely on another to hold a promised line. A life without boundaries may feel open at first, but it soon offers little support for decisions that require patience. The rules worth keeping are those that protect everyone's equal standing, not those that serve only the powerful. Freedom is then measured by how many people can act without fear, rather than by how few restrictions appear on paper. A society that loosens every rule at once may confuse licence with liberty, and discover that real choice shrinks when fair limits are gone. The task is not to choose between order and freedom, but to design rules that leave room for people to live as they reasonably wish.",
+    "requirements": [
+      "学术议论文",
+      "保留让步与因果"
+    ]
+  },
+  "reference": {
+    "model": "自由常被描绘成没有限制，可大多数人要在某种结构里才能做好选择。没有规则，共享空间可能沦为强者的较量，最弱的人便失去活动余地。法律与习俗不只是束缚；它们也使信任成为可能，因为一个人可以相信对方会守住承诺的界限。没有边界的生活起初看似开阔，却难以支撑需要耐心的决定。值得保留的规则，是那些保护人人平等地位的规则，而不是只服务强者的规则。于是，自由的衡量标准是有多少人能够无所畏惧地行动，而不是纸面上限制少了多少。一下子放宽所有规则的社会，可能把放纵当成自由，进而发现公平的界限一旦消失，真正的选择反而收缩。任务不在于在秩序与自由之间二选一，而在于设计规则，为人们按合理意愿生活留出空间。",
+    "notes": [
+      "restraint 约束",
+      "standing 地位",
+      "licence 放纵"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

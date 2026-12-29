@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-40.json",
+    "title": "考研翻译 · 饮食与健康",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "The food we eat affects mood, energy and long-term health, yet the choices most readily available in daily life are often the least nourishing. Convenience meals are engineered to taste strong and to be consumed quickly, while fresh ingredients require time and preparation that busy schedules rarely allow. Nutrition is sometimes reduced to counting calories, but health also depends on what a diet provides in fibre, vitamins and variety. A balanced eating habit is not achieved by strict rules alone; it is sustained when ordinary meals are simple enough to repeat without strain. Advice that sounds reasonable in isolation may fail in the real circumstances of a household, where money, storage and taste all constrain what can be cooked. Health policy that ignores these conditions tends to lecture people rather than change the choices laid before them. A realistic approach starts from the meals people actually eat, and works outward toward better ingredients rather than demanding an unattainable ideal.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "所吃的食物影响情绪、精力和长期健康，可日常生活中最容易获得的选择往往最缺乏营养。方便餐被设计得味道浓郁、便于快速吃下，而新鲜食材需要忙碌日程难得留出的时间和准备。营养有时被简化为计算热量，可健康还取决于饮食提供的纤维、维生素和种类。均衡的饮食习惯不靠严格规则单独建立；只有日常饭菜简单到能轻松重复，它才能持续下去。单听合理的建议，放到一个家庭的真实处境里可能行不通，因为金钱、储存和口味都限制了能做什么菜。忽视这些条件的健康政策，往往是在说教，而不是改变摆在人们面前的选择。务实的做法从人们实际吃的饭菜出发，向外逐步改善食材，而不是要求一个难以企及的理想。",
+    "notes": [
+      "nourishing 有营养的",
+      "fibre 纤维",
+      "constrain 约束"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-60.json",
+    "title": "考研翻译 · 伦理与责任",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Every action affects others at some remove, and responsibility asks that this wider effect be counted even when the link is indirect. A choice made for immediate gain may set a pattern that later harms people who had no hand in it. Ethics is not a set of restrictions laid on after the fact; it is the effort to see who bears the consequences of what one does. When outcomes are spread across time and strangers, it is tempting to treat them as negligible, but small harms multiplied over many people and years are not small. Responsibility grows clearer when one asks who stands to benefit and who stands to lose, and whether both sides could speak if invited. A person who only defends his own position may win the argument yet leave the shared ground worn. The mature course considers not what advantage can be taken now, but what arrangement remains acceptable to those affected once the facts are plain. In the end, being responsible means carrying the consequences of one's own choices rather than leaving them to whoever comes later.",
+    "requirements": [
+      "学术议论文",
+      "长句处理",
+      "保留因果"
+    ]
+  },
+  "reference": {
+    "model": "每个行动都会在某种程度上影响他人，责任要求即便联系间接，也要把这一更广泛的影响计入。为眼前收益所做的选择，可能形成一种模式，日后伤及并未参与其中的人。伦理不是事后强加的一套限制，而是努力看清自己的行为由谁承担后果。当结果分散到时间和陌生人身上，人们容易把它当作微不足道，可许多人和多年里累积的微小损害并不微小。只要追问谁可能受益、谁可能受损，以及双方若被邀请能否发言，责任便更加清晰。只为自己立场辩护的人或许赢得辩论，却磨损了共同立足的地面。成熟的做法考虑的不是当下能占到什么便宜，而是事实清楚之后，相关各方仍能接受怎样的安排。归根结底，负责任意味着承担自己选择的后果，而不是把它们留给后来的人。",
+    "notes": [
+      "indirect 间接的",
+      "negligible 微不足道的",
+      "arrangement 安排"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-37.json",
+    "title": "考研翻译 · 人口与城市",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Cities are growing not only in size but in the share of humanity they hold, and this shift changes the conditions under which ordinary life is organised. Housing, transport and public health must be planned for a population that arrives steadily rather than in a single settled figure. Yet much of urban growth has proceeded without a clear plan, leaving settlements on the edge of the city where services are thin. A crowded neighbourhood is not automatically a poor one, but overcrowding without shared space wears down trust and health. Policy often speaks of density as a problem, when the real problem may be the absence of parks, markets and routes that let people move without conflict. The adaptability of a city, rather than its present size, may determine whether its residents can live decently as numbers keep rising. How well those newcomers are welcomed decides whether the city grows together or splits into comfortable quarters and overcrowded outskirts.",
+    "requirements": [
+      "学术议论文",
+      "保留因果与转折"
+    ]
+  },
+  "reference": {
+    "model": "城市不仅在规模上增长，也在其所容纳的人口比例上增长，这一转变改变了日常生活得以组织的条件。住房、交通和公共卫生必须按持续迁入的人口来规划，而不是按一个一成不变的数字安排。然而，城市扩张大多缺乏清晰规划，在城市边缘留下服务薄弱的聚居地。拥挤的社区未必就是贫困社区，但缺少共享空间的过度拥挤会磨损信任、损害健康。政策常把密度当作问题谈论，可真正的问题或许是缺少公园、市场和让人顺畅通行的道路。决定居民能否在人口持续增长时体面生活的，或许不是城市当下的规模，而是它的适应能力。新来者受到怎样的接纳，决定了城市是一道成长，还是分裂为舒适街区与拥挤城郊。",
+    "notes": [
+      "density 密度",
+      "settlement 聚居地",
+      "adaptability 适应性"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

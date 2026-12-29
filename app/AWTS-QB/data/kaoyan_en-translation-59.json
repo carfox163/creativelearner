@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-59.json",
+    "title": "考研翻译 · 生态与发展",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Economic growth and the health of the natural world are often treated as rivals, yet a society that damages its land, water and air may spend its prosperity on repair. Development that consumes the living environment for a single year's output borrows from the conditions later generations will need. The two aims need not conflict absolutely: cleaner energy, durable goods and careful land use can raise standards without exhausting the resource base. A choice that appears cheap in the short term may carry heavy costs when the harm to soil or rivers becomes visible. Protecting the environment is sometimes presented as a luxury only rich societies can afford, but poor communities depend most directly on clean water, soil and stable weather. A model of progress that ignores ecological limits is likely to be short-lived. The real task is to measure development by what endures, rather than by what is consumed in a hurry, and to recognise that a healthy environment is not an expense but a foundation on which future gains rest.",
+    "requirements": [
+      "学术议论文",
+      "保留让步与因果"
+    ]
+  },
+  "reference": {
+    "model": "经济增长与自然世界的健康常被当作对手，可一个损害土地、水和空气的社会，可能要把繁荣花在修复上。为一年产出而消耗生存环境的发展，是在向后代所需的条件借债。这两个目标未必绝对冲突：更清洁的能源、耐用的商品和审慎的土地使用，能在不耗尽资源基础的前提下提高生活水平。短期看似便宜的选择，一旦土壤或河流的损害显现，可能背负沉重代价。保护环境有时被说成只有富裕社会才负担得起的奢侈品，可贫困社区恰恰最直接依赖干净的水、土壤和稳定的天气。忽视生态限度的进步模式往往难以持久。真正的任务是按能长久之物而非仓促消耗之物衡量发展，并认识到健康的环境不是支出，而是未来收益赖以立足的基础。",
+    "notes": [
+      "ecological 生态的",
+      "durable 耐用的",
+      "foundation 基础"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

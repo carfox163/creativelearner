@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-48.json",
+    "title": "考研翻译 · 科学普及",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Scientific knowledge grows in specialised communities, yet its results shape the daily life of everyone, whether they follow the research or not. A public that cannot follow an argument about energy, medicine or climate may still be asked to judge its consequences in votes and markets. Popular science therefore matters beyond interest: it carries findings from a narrow circle to the wider society that lives with them. Good explanation does not dumb down a result; it removes the jargon that stands between an idea and a reader, while keeping the uncertainty that belongs to honest inquiry. When discoveries are presented as settled truth, they may collapse when a detail changes, and public trust in science itself can wear thin. The public does not need to repeat every calculation, but it deserves an account that shows how evidence was weighed and where doubt remains. A society that keeps its understanding of science at second hand is easily misled by confident claims it cannot test.",
+    "requirements": [
+      "学术议论文",
+      "长句处理",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "科学知识在专业群体中增长，而其结果影响着每个人的日常生活，无论人们是否跟踪研究。公众即便看不懂关于能源、医学或气候的论证，仍可能要在投票和市场中判断其后果。因此，科普不止于兴趣：它把研究成果从狭窄圈子带给与之共处的更广泛社会。好的讲解不是把结论降智，而是移除挡在想法与读者之间的术语，同时保留诚实探究本应有的不确定性。发现若被说成已定的真理，一旦细节改变，便可能崩塌，公众对科学本身的信任也会变薄。公众不必重复每一步计算，却理应得到一份讲清证据如何权衡、疑虑尚存何处的说明。一个对科学的理解始终靠二手转手的社会，很容易被无法检验的自信说法误导。",
+    "notes": [
+      "specialised 专门的",
+      "jargon 术语",
+      "inquiry 探究"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

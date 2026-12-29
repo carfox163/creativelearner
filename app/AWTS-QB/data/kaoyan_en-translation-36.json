@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-36.json",
+    "title": "考研翻译 · 消费与环境",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Modern economies rest on a steady flow of goods that are bought, used and soon discarded, and the speed of this cycle has increased faster than most of us notice. Cheap clothing, disposable packaging and single-use appliances feed a habit in which possession is replaced by novelty. The environmental cost, however, does not disappear when an item leaves the shelf; it accumulates in landfills, rivers and the air that factories draw on. A greener economy cannot be built by urging individuals to be more careful alone, because the choices on offer are shaped by production and design. If goods were made to last, repaired and resold, consumption might decline without anyone feeling deprived. The deeper question is whether prosperity can be measured in satisfaction rather than in the number of objects a household accumulates. Even small shifts in what is bought each season can, multiplied across a large population, ease the pressure on resources that single gestures rarely relieve.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留对比"
+    ]
+  },
+  "reference": {
+    "model": "现代经济建立在商品持续流动之上：被买下、使用、很快丢弃，而这个循环的速度比多数人察觉的还要快。廉价衣物、一次性包装和单人使用的小家电养成一种习惯：拥有之物被新奇之物取代。然而，物品离开货架后，环境代价并未消失，而是在填埋场、河流和工厂所取的空气中积累。更绿色的经济不能只靠敦促个人更加谨慎来建成，因为可供选择的范围由生产与设计决定。如果商品被造得更耐用、可维修、可转售，消费或许会下降，而没有人感到被剥夺。更深层的问题是：繁荣能否用满足感来衡量，而不是用一户人家囤积的物件数量来衡量。即便每个季节买的东西只是小有改变，乘以庞大人口之后，也能缓解资源压力，这是零星个人举动难以做到的。",
+    "notes": [
+      "disposable 一次性的",
+      "landfill 填埋场",
+      "accumulate 积累"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-57.json",
+    "title": "考研翻译 · 技术与隐私",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Digital services collect details of ordinary life, often before a user notices the collection taking place. Search history, location and contacts are gathered to make products convenient, yet the same records can reveal a person's habits, relationships and weaknesses. Privacy is sometimes dismissed as a concern only for those with something to hide, but it protects conditions that everyone shares: the freedom to try an opinion without being watched, to move about without a permanent trace. A record kept once can be read by later hands under changed rules, and data collected for one purpose may be reused for another. Consent given in a hurried click rarely reflects what a person would accept if the future uses were explained. Policy has often lagged behind the speed of collection, leaving individuals to manage risks they cannot fully assess. The question is not whether data will be gathered, but who may read it, for what end, and how easily a person can correct or withdraw what has been taken.",
+    "requirements": [
+      "学术议论文",
+      "长句处理"
+    ]
+  },
+  "reference": {
+    "model": "数字服务收集日常生活细节，往往在用户察觉之前就已开始。搜索记录、位置和通讯录被汇集起来以便利产品，可同样的记录也能暴露一个人的习惯、关系和弱点。隐私有时被当成只有有所隐藏的人才关心的事，可它保护的是人人共有的条件：尝试一种观点而不被监视的自由，走动而不留永久痕迹的自由。一旦留存的记录，日后可能在规则变化后落入他人之手，为一个目的收集的数据也可能被另作他用。匆忙一点获得的同意，很少反映讲清未来用途后个人会接受什么。政策往往落后于收集速度，让个人去承担无法充分评估的风险。问题不在于数据是否会被收集，而在于谁能读到、出于什么目的、个人又能多容易地更正或撤回被取走的内容。",
+    "notes": [
+      "privacy 隐私",
+      "trace 痕迹",
+      "consent 同意"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

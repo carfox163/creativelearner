@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-45.json",
+    "title": "考研翻译 · 语言与思维",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "The language a person speaks shapes how the world is sorted, remembered and argued over, and no two languages divide experience in exactly the same way. Words do not merely label objects; they carry habitual ways of attending, and a speaker learns to notice what his tongue has terms for. A bilingual mind moves between systems that group colour, time and relationship differently, and this flexibility can widen the range of available thought. Yet language also constrains: an idea for which a community has no ready word may be hard to share, and shared understanding often begins with finding a phrase both sides can accept. Learning another language is therefore not only acquiring new words, but entering a different way of noticing the world. Translation, in this sense, is never a mechanical match between substitutes; it carries the burden of transporting a habit of seeing from one speaker to another. The limits of one's own language, then, are not the limits of the world, but only the limits of one familiar map.",
+    "requirements": [
+      "学术议论文",
+      "长句拆分",
+      "保留比喻"
+    ]
+  },
+  "reference": {
+    "model": "一个人所讲的语言影响世界如何被归类、记忆和争论，而没有两种语言以完全相同的方式划分经验。词语不只是给事物贴标签；它们携带着惯常的关注方式，说话者由此学会留意自己语言里有词可指的东西。双语的头脑在两套体系之间移动，这些体系对颜色、时间和关系的分组各不相同，这种灵活性能拓宽可及的思考范围。然而语言也有约束：群体没有现成词的想法或许难以分享，而共识往往始于找到双方都能接受的措辞。因此，学习另一门语言不只是习得新词，而是进入一种不同的观察世界的方式。从这个意义上说，翻译绝非在对应词之间做机械配对，它肩负着把一种观看习惯从一位说话者传递给另一位的担子。那么，个人语言的局限并非世界的局限，而只是一张熟悉地图的边界。",
+    "notes": [
+      "bilingual 双语的",
+      "constrain 约束",
+      "substitute 对应词"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

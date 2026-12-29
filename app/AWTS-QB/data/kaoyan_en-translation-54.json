@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "kaoyan_en",
+    "type": "translation",
+    "file": "kaoyan_en-translation-54.json",
+    "title": "考研翻译 · 竞争与合作",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "考研",
+      "翻译",
+      "英译汉",
+      "原文145-185词",
+      "考研真题风格"
+    ],
+    "words_min": 145,
+    "words_max": 185,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯与学术语域。",
+    "stem": "Competition drives people to improve, yet it rarely produces its best results alone. A contest can sharpen effort, but it also divides attention, and rivals who cooperate within a shared task may accomplish more than those who only contest. Most real work depends on a mixture: individuals are set against one another to raise the standard, while teams join to solve problems no single person could carry. Healthful competition keeps rules even and lets the weaker improve; it turns harmful when it rewards tricks over craft or leaves no room to learn from a rival. Cooperation, for its part, is not a soft alternative to striving, but a way of enlarging what one person can attempt. A society that praises winners alone forgets that most success rests on shared knowledge, tools and trust. The most capable people often understand that the ability to work with others protects their own effort from being wasted, and that competition and partnership are two conditions of the same common achievement.",
+    "requirements": [
+      "学术议论文",
+      "保留让步与对比"
+    ]
+  },
+  "reference": {
+    "model": "竞争促人进步，可它很少独自产生最好的结果。竞赛能磨砺努力，却也分散注意力，而在共同任务中彼此合作的对手，可能比只争胜负者走得更远。多数真实工作靠的是混合：个人相互较量以抬高标准，团队则联手解决单人无法承担的问题。健康的竞争守住公平规则，让弱者得以提高；一旦它奖励花招而非技艺、不留向对手学习的余地，就会变得有害。合作并非懈怠的替代，而是扩大个人所能尝试之事的方式。只颂扬胜者的社会忘了，多数成功都建立在共享的知识、工具和信任之上。最有能力的人往往懂得：与他人共事的能力能保护自己的努力不被浪费，竞争与合作是同一项共同成就的两个条件。",
+    "notes": [
+      "rival 对手",
+      "even 公平的",
+      "craft 技艺"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-kaoyan_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
