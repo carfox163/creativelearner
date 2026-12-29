@@ -581,7 +581,7 @@
   (function boot(){
     all=localRecords().map(function(r){ return {title:r.title,level:r.level,type:r.type,score:r.score,at:r.at,tags:r.tags||[],fixes:r.fixes||[]}; });
     try{
-      if(window.CLAuth&&window.CLAuth.getProfile){ window.CLAuth.getProfile().then(function(p){ if(p) $("who").textContent=(p.real_name||p.nickname||"")+(p.class_name?(" · "+p.class_name):""); }).catch(function(){}); }
+      if(window.CLAuth&&window.CLAuth.getProfile){ window.CLAuth.getProfile().then(function(p){ if(p){ var ca=(Array.isArray(p.classes)?p.classes:(Array.isArray(p.class_names)?p.class_names:[p.class_name].filter(Boolean))).filter(Boolean); $("who").textContent=(p.real_name||p.nickname||"")+(ca.length?(" · "+ca.join("、")):""); } }).catch(function(){}); }
     }catch(e){}
     render();
     renderDrill();

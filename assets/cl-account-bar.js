@@ -123,8 +123,12 @@
     // 头像只放角色图标：避免「李 李测试」这种姓氏与全名重复、读起来像两个名字
     var initial = role === "owner" ? "🛡" : (role === "teacher" ? "👤" : "🎓");
 
+    // 多班归属：主班 class_name + 附加班 class_names（profile.classes 已由 cl-auth 规整）
+    var clsArr = Array.isArray(profile.classes) ? profile.classes.filter(function (x) { return x && String(x).trim(); }) : [];
+    if (!clsArr.length && profile.class_name) clsArr = [profile.class_name];
+    var clsText = clsArr.join("、");
     var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText +
-      (profile.class_name ? " · " + esc(profile.class_name) : "") + "</div>"];
+      (clsText ? " · " + esc(clsText) : "") + "</div>"];
     if (role === "owner" || role === "teacher") {
       items.push('<a class="clab-mi" href="/app/admin/">🛠 管理控制台</a>');
       items.push('<a class="clab-mi" href="/app/admin/users">👥 用户与账号</a>');
