@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-55.json",
+    "title": "HSK5 翻译 · My Family",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "There are three of us at home: my parents and I. My father works in an office, and my mother manages the household and our meals. We eat dinner together every evening and talk about the day while clearing the table. I have one elder brother a few years older, but he lives in another city, so we call him on weekends. A warm family gives me strength for study and life, and I try to help with chores instead of leaving everything to my parents.",
+    "requirements": [
+      "家庭成员—相处—感受",
+      "避免逐字硬译"
+    ]
+  },
+  "reference": {
+    "model": "我家三口人：父母和我。爸爸在办公室工作，妈妈料理家务和一日三餐。我们每天晚饭一起吃，收拾桌子时聊聊当天的事。我有个大几岁的哥哥，不过住在另一座城市，我们周末给他打电话。温暖的家给我学习和生活的力量；我也尽量帮忙做家务，而不是把事都留给父母。",
+    "notes": [
+      "「manage the household」料理家务",
+      "「chores」家务",
+      "结尾并列"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

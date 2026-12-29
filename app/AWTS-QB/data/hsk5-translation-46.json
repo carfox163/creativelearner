@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-46.json",
+    "title": "HSK5 翻译 · A Busy Morning",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "I got up at seven and washed my face quickly. I took my bag, said goodbye to my parents and hurried to the bus stop. The bus was late, so I stood there checking my watch for ten minutes. On board I found a seat and read a few lines of a book, though the carriage was crowded. When I reached school, the bell had just rung. I sat down in the classroom, opened my notebook and prepared the morning lessons. It was a busy but ordinary morning, and by the time I sat down I felt ready for whatever the day brought.",
+    "requirements": [
+      "注意过去时",
+      "句子顺译"
+    ]
+  },
+  "reference": {
+    "model": "我七点起床，很快洗了脸。拿起书包跟父母道别，就往公交车站赶。车来晚了，我在那儿站了十分钟，不时看表。上车后我找到座位看了几行书，车厢虽然挤。到学校时铃声刚响过。我走进教室坐下，翻开笔记本，准备上午的课。这是一个忙碌却平常的早晨；坐下那一刻，我已经做好了迎接一天的准备。",
+    "notes": [
+      "「hurry to」往…赶",
+      "「carriage」车厢",
+      "结尾感受"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-32.json",
+    "title": "HSK5 翻译 · 湖边的短途旅行",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "HSK5 翻译"
+    ],
+    "words_min": 90,
+    "words_max": 120,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+    "stem": "上个月周末，我和家人去湖边走了一趟。星期六一早就出发，沿着安静的路开了两个小时。湖水很蓝，四周的山一片翠绿，空气也清爽。我们沿着岸边散步，在树下吃了顿简单的午饭，又喂了水里的鸭子。下午风大起来，云聚到一起，我们便收拾东西往回走。一路有些累，可大家都觉得放松。那次出行让我明白，偶尔离开日常节奏，对学习和心情都有好处。",
+    "requirements": [
+      "叙事顺序",
+      "过去时为主"
+    ]
+  },
+  "reference": {
+    "model": "Our family drove out to a lakeside spot one Sunday last month. We left early and covered two hours along quiet roads. The water was blue, the surrounding hills were green, and the air felt fresh. We walked along the shore, had a simple lunch under a tree, and fed the ducks on the water. In the afternoon the wind picked up and clouds gathered, so we packed up and drove back. We were somewhat tired on the way, but all of us felt relaxed. That trip showed me that stepping away from the daily routine once in a while benefits both study and mood.",
+    "notes": [
+      "「岸边」shore",
+      "「收拾」pack up",
+      "结尾感悟"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-38.json",
+    "title": "HSK5 翻译 · 四季分明",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "HSK5 翻译"
+    ],
+    "words_min": 90,
+    "words_max": 120,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+    "stem": "这座城市四季分明，春天回暖，夏天炎热，秋天凉爽，冬天不算太冷。春天花开，风里带着泥土气味；夏天中午街上人少，大家待在屋里吹风扇；秋天气候舒服，树叶慢慢变黄；冬天偶尔降温，穿一件厚外套就够。我最喜欢秋天，不冷不热，散步时心情也好。季节一年年轮转，日子因此有了节奏，回想起来也安稳。",
+    "requirements": [
+      "四季并列",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "The year here passes through four distinct seasons, each with its own weather. In spring flowers bloom and the wind carries the smell of soil; at noon in summer few people are on the street, and everyone stays indoors with the fan. Autumn is comfortable and leaves turn yellow; in winter the temperature drops now and then, and a thick coat suffices. I like autumn best, neither cold nor hot, and walking lifts my mood. As seasons rotate year after year, life gains a rhythm and looks back on steadily.",
+    "notes": [
+      "「分明」clear",
+      "「泥土」soil",
+      "「节奏」rhythm"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

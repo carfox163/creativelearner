@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-57.json",
+    "title": "HSK5 翻译 · A Letter to Friend",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "Dear Lin, I am writing to tell you about my new school and daily life. The classroom building is bright, and my classmates are friendly, though I sit by the window and take notes every day. Last week I joined a calligraphy group, and we practise every Wednesday afternoon. I still miss the old days with you and the snacks we shared after class. Write back soon and tell me what you have been doing, and whether you have made new friends. Yours, Xiaoyu.",
+    "requirements": [
+      "书信语气",
+      "避免逐字硬译"
+    ]
+  },
+  "reference": {
+    "model": "亲爱的林：我写信跟你说说新学校和日常。教学楼明亮，同学们友好；我坐在窗边，每天记笔记。上个星期我加入书法组，每周三下午练习。我还是想念和你在一起的旧时光，还有下课后分吃的零食。快点回信，说说你最近在做什么，有没有交到新朋友。你的朋友，小雨。",
+    "notes": [
+      "「join a group」加入小组",
+      "「old days」旧时光",
+      "结尾问候"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-48.json",
+    "title": "HSK5 翻译 · A Weekend Trip",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "Last weekend my family took a short trip to the lake. We left early Saturday and drove two hours along quiet roads. The water was blue, the hills green, and the air fresh. We walked along the shore, ate a simple lunch under a tree and fed the ducks by the water. In the afternoon the wind picked up and clouds gathered, so we packed up and headed home. We were tired after the ride, but all of us felt relaxed, and we agreed that short breaks like this are worth taking once in a while.",
+    "requirements": [
+      "叙事顺序",
+      "过去时转时间词"
+    ]
+  },
+  "reference": {
+    "model": "上个周末，我们一家人去湖边做了次短途旅行。星期六一早出发，沿安静的路开了两个小时。湖水蓝，山翠绿，空气清爽。我们沿岸散步，在树下吃了简单的午饭，又喂了水边的鸭子。下午风大起来，云聚到一起，我们便收拾东西往回走。坐车一路都累了，可大家都觉得放松，也都同意这样的小休息值得偶尔安排一趟。",
+    "notes": [
+      "「shore」岸边",
+      "「pack up」收拾",
+      "结尾评价"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

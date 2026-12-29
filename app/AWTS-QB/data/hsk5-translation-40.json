@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-40.json",
+    "title": "HSK5 翻译 · 拍照的爱好",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "HSK5 翻译"
+    ],
+    "words_min": 90,
+    "words_max": 120,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+    "stem": "课余我最喜欢拍照。天气好的时候带上相机出门，拍花、拍树，也拍路上的人。开始时照片常常拍歪，练了一段时间，构图慢慢稳下来。洗出一张满意的照片，我会贴在墙上看半天。拍照让我留意到身边细小而美好的东西，也给生活留下记录。以后我想换一台更好的相机，把去过的地方一一记下来。",
+    "requirements": [
+      "爱好—变化—愿望",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "In spare time I enjoy taking photos most. When the weather is good, I go out with the camera, shooting flowers, trees and people on the road. At first the pictures were often crooked, but after a period of practice the composition steadied. When a satisfying photo is developed, I stick it on the wall and study it for a while. Photography makes me notice small beautiful things around me and keeps a record of life. Later I want to change to a better camera and document each place I have been.",
+    "notes": [
+      "「构图」composition",
+      "「洗出」develop",
+      "「记录」document"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-50.json",
+    "title": "HSK5 翻译 · My Neighbour",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "My next-door neighbour is an elderly woman who is warm and easy to talk to. She always greets me in the hallway and keeps a little white cat that sits by her door. Last week I helped her carry a bag of vegetables upstairs, and in return she gave me a box of homemade cookies. We do not talk for long, but these small exchanges make the building feel like home. Living beside such a kind person has taught me to look out for the people nearby, not just those I already know well.",
+    "requirements": [
+      "人物—交往—感受",
+      "避免逐字硬译"
+    ]
+  },
+  "reference": {
+    "model": "我隔壁是一位老奶奶，人热情，也好说话。她总在楼道里打招呼，还养了一只常坐在门口的小白猫。上个星期我帮她把一袋蔬菜拎上楼，她回赠我一盒自己做的饼干。我们聊得不长，可这些小往来让整栋楼有了家的感觉。住在这样好心的人家旁边，也让我学会关照身边的人，而不只是那些已经很熟的朋友。",
+    "notes": [
+      "「next-door」隔壁",
+      "「in return」回赠",
+      "结尾感悟"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

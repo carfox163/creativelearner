@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-41.json",
+    "title": "HSK5 翻译 · 我喜欢的老师",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "HSK5 翻译"
+    ],
+    "words_min": 90,
+    "words_max": 120,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+    "stem": "我最喜欢的老师教汉语，姓王。她说话温和，遇到难懂的地方会再讲一遍，鼓励我们多开口，说错也没关系。平时批改作业很认真，评语写得仔细。我以前不敢说汉语，在她帮助下慢慢有了信心。她不只讲课本知识，也提醒我们怎么安排时间。能遇上这样一位老师，我觉得幸运，也想认真学习，不辜负她的期待。",
+    "requirements": [
+      "人物—帮助—感受",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "My Chinese teacher, Mrs. Chen, is the one I admire most. She speaks gently, explains a difficult point once more, and encourages us to speak more; making mistakes does not matter. In ordinary days she corrects homework seriously with careful comments. I used to be afraid to speak Chinese, but under her help I slowly gained confidence. She not only passes on textbook knowledge but reminds us how to arrange time. I feel fortunate to meet such a teacher and want to study seriously to live up to her expectations.",
+    "notes": [
+      "「温和」gently",
+      "「评语」comment",
+      "「不辜负」live up to"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

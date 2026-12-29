@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-52.json",
+    "title": "HSK5 翻译 · A Nice Gift",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "Last Friday was my birthday, and a few friends came round in the afternoon. We ate cake, talked about school and showed each other photos on our phones. Before they left, one friend gave me a card and a small notebook. I opened the card and read the warm words inside, which made me feel remembered. It was not an expensive gift, but I keep it on my desk where I see it daily. Small gestures like this matter more than costly presents, and they are what I remember years later.",
+    "requirements": [
+      "过去时",
+      "情感自然"
+    ]
+  },
+  "reference": {
+    "model": "上星期五是我生日，下午几个朋友过来。我们吃了蛋糕，聊学校的事，还互相翻看手机照片。临走前一位朋友送我一张卡片和一个小本子。我打开卡片，读着里面暖心的话，觉得被人惦记。礼物不贵，可我放在桌上，每天都能看见。这样的小心意比贵重礼物更重要，也是多年以后我还能记得的东西。",
+    "notes": [
+      "「warm words」暖心的话",
+      "「gesture」心意",
+      "结尾感悟"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

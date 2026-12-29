@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-31.json",
+    "title": "HSK5 翻译 · 这学期的功课",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "HSK5 翻译"
+    ],
+    "words_min": 90,
+    "words_max": 120,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+    "stem": "进入这学期，功课明显比上一年重，每天下课后还要留在教室自习。上午四节课、下午两节，课间和同学到走廊说说话。班里三十多人来自不同地方，性格和习惯都不一样。遇到不会的题，大家愿意凑在一起讨论，老师也常留下来讲解。时间安排得紧，可每天过得充实。对我来说，这学期最大的收获是学会自己排计划，而不是等着别人催。",
+    "requirements": [
+      "学业—交往—收获",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "Since this semester began, the coursework has grown noticeably heavier than last year, and I still study in the classroom after class. There are four lessons in the morning and two in the afternoon; during breaks I chat with classmates in the hallway. The class has over thirty students from different places, with varied personalities and habits. When a problem stumps us, we are willing to discuss it together, and the teacher often stays to explain. The schedule is tight, yet each day feels full. My biggest gain this term has been learning to plan my own work instead of waiting for others to urge me on.",
+    "notes": [
+      "「功课重」coursework heavy",
+      "「凑在一起」gather",
+      "结尾自主安排"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

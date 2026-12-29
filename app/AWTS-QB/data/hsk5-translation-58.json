@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-58.json",
+    "title": "HSK5 翻译 · Rainy Day",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "It is raining again today, and the drops strike the window while the sky outside is grey. I take an umbrella and step in the puddles on the way to school. Few passers-by are on the road, and footsteps are covered by the sound of rain. When I reach the classroom, the edges of my clothes are a little wet. A rainy day makes one want to slow down and read by the window, and the quiet patter helps me focus after a busy morning.",
+    "requirements": [
+      "雨天氛围",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "今天又下雨，雨点打在窗户上，外面天色灰蒙蒙的。我带上伞，踩着水洼去上学。路上行人不多，脚步声被雨声盖住。到教室时衣服边角有点湿。下雨天让人想慢下来，坐在窗边看书；上午忙过一阵，安静的雨声也帮我集中注意力。",
+    "notes": [
+      "「drop」雨点",
+      "「puddle」水洼",
+      "「patter」雨声"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

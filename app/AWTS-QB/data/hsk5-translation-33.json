@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-33.json",
+    "title": "HSK5 翻译 · 周末的安排",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "HSK5 翻译"
+    ],
+    "words_min": 90,
+    "words_max": 120,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意保留原文的层次与语气。",
+    "stem": "每到周末，我习惯先把功课集中做完，再留出时间休息。上午读一本课外书，下午约同学去公园散步，或者留在图书馆看书。星期天帮忙打扫屋子，给老家打个电话，问问爷爷奶奶身体。我不总往外跑，可也不让时间白白过去。把学习、休息和陪伴家人安排妥当，新的一周才更有精神。这样的节奏维持下来，我已经不再觉得周末过得匆忙。",
+    "requirements": [
+      "计划条目",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "Every weekend I usually finish my schoolwork first, then reserve time for rest. In the morning I read an extracurricular book; in the afternoon I meet classmates for a walk in the park, or stay in the library. On Sunday I help clean the flat and call my hometown to ask how my grandparents are. I do not always go out, but I do not let time slip away for nothing. When study, rest and family company are arranged properly, the new week begins with more energy. Having kept this rhythm for a while, I no longer feel the weekend rush.",
+    "notes": [
+      "「集中做完」finish first",
+      "「白白过去」slip away",
+      "结尾节奏"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

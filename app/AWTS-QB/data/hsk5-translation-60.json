@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-60.json",
+    "title": "HSK5 翻译 · Spring",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "The first warm days of spring draw people out of the house. Along the paths, willows unfold fresh buds and the lawn turns pale green. In the park flower beds open up, red and yellow in a stretch, and visitors leave their thick coats behind to walk or fly kites. Birds call among the branches, and the breeze carries the smell of rain-wet soil. Spring lifts my energy and makes me want to start new plans, whether for study or for the short outings I hope to take.",
+    "requirements": [
+      "春景层次",
+      "现在时"
+    ]
+  },
+  "reference": {
+    "model": "头几个暖和的春日把人们引出了家门。小路两旁，柳树展开新芽，草地泛出浅绿。公园里花坛开了，红黄连成一片；访客们脱下厚外套，散步、放风筝。鸟儿在枝头叫，微风带着雨后泥土的气味。春天让我提起精神，也想开始新的计划，不管是学习上的，还是希望成行的那些短途出行。",
+    "notes": [
+      "「bud」嫩芽",
+      "「pale green」浅绿",
+      "结尾愿望"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

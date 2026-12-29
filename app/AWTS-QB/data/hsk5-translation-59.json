@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk5",
+    "type": "translation",
+    "file": "hsk5-translation-59.json",
+    "title": "HSK5 翻译 · Cooking",
+    "task_kind": "ec_to_ce",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "HSK5",
+      "翻译",
+      "英译中",
+      "70-100词",
+      "HSK5 翻译"
+    ],
+    "words_min": 70,
+    "words_max": 100,
+    "time_min": 20,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的语序与表达习惯。",
+    "stem": "Last week I learned to make cucumber salad beside my mother in the kitchen. First I sliced the cucumber thin and sprinkled it with salt. Then I mixed soy sauce, vinegar and a little oil in a small bowl, and poured the sauce over the slices. The dish was light and fresh, and everyone ate it up with the meal. Cooking teaches me to be patient and plan ahead, and I enjoy watching everyone finish the food I helped prepare.",
+    "requirements": [
+      "步骤顺序",
+      "过去时"
+    ]
+  },
+  "reference": {
+    "model": "上个星期我在厨房跟着妈妈学做凉拌黄瓜。先把黄瓜切薄片，撒上盐。再在小碗里调好酱油、醋和一点油，淋到瓜片上。这盘菜清淡爽口，吃饭时被大家吃得精光。做饭让我学会耐心和提前准备；看着大家吃完我帮忙做的菜，我也高兴。",
+    "notes": [
+      "「beat eggs」打鸡蛋",
+      "「fry」炒",
+      "结尾好处"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk5",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
