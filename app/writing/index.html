@@ -19,7 +19,7 @@
   .who .pill{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 10px}
   .who a{color:#fff;font-weight:700}
   .navrow{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
-  .navrow a{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:13px}
+  .navrow a{display:inline-block;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 14px;text-decoration:none;font-weight:700;font-size:13px;min-height:40px;display:inline-flex;align-items:center}
   .navrow a.solid{background:#fff;color:var(--brand)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:16px}
   h2.sec{font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -38,6 +38,7 @@
   .task-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
   .chip{font-size:12px;background:#eef4f2;border:1px solid #d8e6e1;color:#0b5b55;border-radius:999px;padding:2px 9px}
   .chip.warn{background:#fdf1de;border-color:#f0dbb4;color:#8c6113}
+  .chip.src{background:#eef6ff;border-color:#cfe0f5;color:#1d4ed8}
   .stem{background:#f8fbfa;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
   .dir{font-size:13px;color:#7a6a3e;background:#fdf9ef;border:1px solid #f0e6cd;border-radius:10px;padding:10px 12px;margin-bottom:10px}
   .reqs{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--sub)}
@@ -389,7 +390,7 @@ async function drawOne(){
       direction:d.task.direction, stem:d.task.stem, requirements:d.task.requirements||[],
       model:d.reference.model, notes:d.reference.notes||[], rubric:d.rubric||[],
       wordsMin:d.meta.words_min, wordsMax:d.meta.words_max, timeMin:d.meta.time_min, total:d.meta.total,
-      ansLang:d.meta.ans_lang||''
+      ansLang:d.meta.ans_lang||'', textbook:d.meta.textbook||''
     });
     toast((poolMiss?(poolMiss+"，已改从题库抽题："):"已抽到一套（")+ (levels[d.meta.level]||d.meta.level) + (typeNames[d.meta.type]||"") + "）");
   }catch(e){ toast("抽题失败："+e.message); }
@@ -408,6 +409,7 @@ function useTask(t){
   $("taskNo").textContent=t.title||"";
   $("taskMeta").innerHTML=[
     t.level?'<span class="chip">'+(levels[t.level]||t.level)+'</span>':'',
+    t.textbook?'<span class="chip src" title="题目选段来源">'+(t.textbook==="部编版"?"📗 部编版教材":"✍ 自编题")+'</span>':'',
     '<span class="chip">'+(typeNames[t.type]||t.type)+'</span>',
     (t.taskKind&&t.type==="translation")?'<span class="chip">'+esc(KIND_NAME[t.taskKind]||t.taskKind)+'</span>':'',
     t.wordsMin?'<span class="chip">'+((t.ansZh&&t.type==="translation"&&t.taskKind!=="zh_trans")?'原文 ':'建议 ')+t.wordsMin+'–'+t.wordsMax+((t.ansZh&&t.type==="translation"&&t.taskKind!=="zh_trans")?' 词':' '+(t.ansZh?'字':'词'))+'</span>':'',

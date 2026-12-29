@@ -98,6 +98,19 @@
     .foot .foot-links a,.foot .foot-links button,.foot a,.foot button{display:inline-block;min-height:40px;line-height:40px;padding:0 10px}
   }
   .foot .foot-gap{display:inline-block;width:1.2em}
+  /* 手机端首屏：压缩头图区，让第一排入口卡片在首屏露头（原来首屏只有标题，要滑一屏才见到卡片） */
+  @media(max-width:600px){
+    .hero-inner{padding:16px 14px 14px}
+    img.logo{height:40px}
+    .brand-title{font-size:20px;letter-spacing:.2px}
+    .brand-sub{font-size:11.5px;line-height:1.45}
+    .hero-intro{font-size:13px;line-height:1.55;margin-top:9px}
+    .edge-note{margin-top:9px;font-size:11px;padding:6px 9px;line-height:1.45}
+    .stats{gap:8px;margin-top:11px}
+    .stat{flex:1 1 calc(50% - 8px);max-width:none;padding:8px 10px;gap:6px;border-radius:10px}
+    .stat .num{font-size:17px}
+    .stat .label{font-size:11px}
+  }
   .foot #curModelLabel{color:var(--sub)}
   .foot .jinbang-link{font-size:12px;color:var(--sub);text-decoration:underline}
   .foot .foot-github{color:inherit;text-decoration:none;cursor:inherit}
@@ -128,7 +141,7 @@
       </div>
       <div id="cl-account-slot"></div>
     </div>
-    <p class="hero-intro">CreativeLearner AI 数字化语言研学空间是一套面向中英文学习者的<strong>智能一体化练·测·评平台</strong>：把 iTest、批改网 等训练平台的<strong>练与测</strong>，与微助教、智慧树 等教学管理平台的<strong>教与管</strong>，合并进同一套账号、班级与名册体系，再由 AI 承担出题、组卷、批阅与学情分析，形成「练—测—教—管—评」闭环。教师可用它建班、组卷、布置作业与在线考试、批阅与统计成绩；学生可用它自主注册、刷题库、交作业、看成绩与成长记录，按个人水平和目标自主安排学习。</p>
+    <p class="hero-intro">面向中英文学习者的<strong>智能一体化「练·测·教·管·评」平台</strong>：同一套账号、班级与名册，串起<strong>题库练习与写作翻译自评</strong>、<strong>建班组卷与作业考试批阅</strong>、<strong>成绩统计与成长记录</strong>；AI 承担出题、组卷、批阅与学情分析。教师用它管班教学，学生用它自主刷题、交作业、看成绩。</p>
     <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器打开；发音由在线语音合成完成。</div>
     <div class="stats">
       <div class="stat"><div class="num">18</div><div class="label">已上线的功能模块</div></div>
@@ -391,7 +404,7 @@
 </div>
 
 <div class="foot">
-  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.35</span><br>
+  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.36</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>

@@ -24,10 +24,12 @@
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
   table{width:100%;border-collapse:collapse;font-size:14px}
+  #tableBox,#board,#listBox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:760px){table{min-width:680px}th,td{padding:8px 6px}}
   th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{color:var(--sub);font-size:12px}
   .tag{display:inline-block;background:#eef4f7;color:var(--brand-d);border-radius:8px;padding:1px 8px;font-size:12px}
-  .mini{border:0;background:var(--bg);border-radius:8px;padding:4px 8px;cursor:pointer;color:var(--brand-d)}
+  .mini{border:0;background:var(--bg);border-radius:8px;padding:6px 10px;min-height:32px;min-width:32px;cursor:pointer;color:var(--brand-d)}
   .modal-mask{position:fixed;inset:0;background:rgba(20,40,50,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
   .modal-mask.show{display:flex}
   .modal{background:#fff;border-radius:16px;padding:20px;max-width:560px;width:100%;box-shadow:var(--shadow)}
@@ -39,7 +41,7 @@
 <header class="top"><div class="top-inner">
   <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">多模态语料小库</div><div class="brand-sub">Corpus Library · Tag &amp; Search · By CreativeLearner</div></div></div>
   <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器；按主题、体裁、难度给课文、影视、听力、歌曲等语料打标签检索。条目仅保存在本机。</div>
-<div style="margin-top:10px"><a href="../../index.html" style="display:inline-block;background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 13px;text-decoration:none;font-weight:700;font-size:13px">← 返回主页</a></div>
+<div style="margin-top:10px"><a href="../../index.html" style="background:#fff;color:var(--brand);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 14px;text-decoration:none;font-weight:700;font-size:13px;min-height:40px;display:inline-flex;align-items:center">← 返回主页</a></div>
 </div>
 </header>
 
