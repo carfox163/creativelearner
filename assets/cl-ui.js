@@ -25,6 +25,35 @@
     });
   }
 
+  /* ---------------- 导航链接预取（空闲 / 悬停） ----------------
+     纯静态多页站点击仍整页跳转，这里在空闲时把导航内其他面板 HTML 预取进缓存，
+     悬停时立即补取，减少点击后的下载等待；不做页内切换、不改动路由。 */
+  var prefetched = {};
+  function prefetchHref(href) {
+    if (!href || prefetched[href]) return;
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin) return;
+    if (u.pathname === location.pathname) return;
+    if (/[#?]/.test(href) === false && /\.(pdf|docx?|xlsx?|zip|png|jpe?g|gif|webp|svg|css|js)(\?|$)/i.test(u.pathname)) return;
+    prefetched[href] = 1;
+    var link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "document";
+    link.type = "text/html";
+    link.href = u.pathname + (u.search || "");
+    document.head.appendChild(link);
+  }
+  function prefetchNav() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("nav.clu-nav a[href]"));
+    links.forEach(function (a) {
+      a.addEventListener("mouseenter", function () { prefetchHref(a.getAttribute("href")); });
+    });
+    var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 1800); };
+    var run = function () { links.forEach(function (a) { prefetchHref(a.getAttribute("href")); }); };
+    if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2500 }); else setTimeout(run, 1800);
+  }
+
   /* ---------------- 表格卡片化 ---------------- */
   function cellLabel(th) {
     if (!th) return "";
@@ -329,6 +358,7 @@
   function boot() {
     ensureSlot();
     navCurrent();
+    prefetchNav();
     tableCards(document);
     try {
       new MutationObserver(refresh).observe(document.body, { childList: true, subtree: true });
