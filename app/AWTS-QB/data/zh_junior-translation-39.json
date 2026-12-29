@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zh_junior",
+    "type": "translation",
+    "file": "zh_junior-translation-39.json",
+    "title": "初中语文翻译 · 谈笑有鸿儒",
+    "task_kind": "zh_trans",
+    "total": 15,
+    "source": "部编版教材选段",
+    "tags": [
+      "初中语文",
+      "翻译",
+      "部编版",
+      "文言今译",
+      "60-120字"
+    ],
+    "words_min": 60,
+    "words_max": 120,
+    "time_min": 20,
+    "textbook": "部编版"
+  },
+  "task": {
+    "direction": "把下面这段文言文翻译成现代汉语，重点字词要落到实处，句子要通顺，不要一句一句硬译。",
+    "stem": "原文：谈笑有鸿儒，往来无白丁。\n任务：把上面这段原文翻译成现代汉语，60—120 字。",
+    "requirements": [
+      "关键字词落实，注意古今异义与词类活用",
+      "句子通顺，避免逐字硬译",
+      "保留原文语气与层次"
+    ]
+  },
+  "reference": {
+    "model": "在这简陋狭小的屋子里谈笑往来的，都是学识渊博、谈吐不凡的读书人；来来往往的人中间，没有浅薄鄙陋、不通诗书、见识短浅的俗人。",
+    "notes": [
+      "“鸿儒”指博学之士；“白丁”指没有功名、缺少学识的人。",
+      "“鸿”是大、渊博；译文要译出与上句对举的往来之人。"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "words",
+      "name": "词句落实",
+      "max": 6,
+      "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+    },
+    {
+      "dim": "fluency",
+      "name": "通顺自然",
+      "max": 5,
+      "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+    },
+    {
+      "dim": "style",
+      "name": "文体语气",
+      "max": 4,
+      "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zh_junior",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

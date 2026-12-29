@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zh_junior",
+    "type": "translation",
+    "file": "zh_junior-translation-36.json",
+    "title": "初中语文翻译 · 王之蔽甚矣",
+    "task_kind": "zh_trans",
+    "total": 15,
+    "source": "部编版教材选段",
+    "tags": [
+      "初中语文",
+      "翻译",
+      "部编版",
+      "文言今译",
+      "60-120字"
+    ],
+    "words_min": 60,
+    "words_max": 120,
+    "time_min": 20,
+    "textbook": "部编版"
+  },
+  "task": {
+    "direction": "把下面这段文言文翻译成现代汉语，重点字词要落到实处，句子要通顺，不要一句一句硬译。",
+    "stem": "原文：由此观之，王之蔽甚矣。\n任务：把上面这段原文翻译成现代汉语，60—120 字。",
+    "requirements": [
+      "关键字词落实，注意古今异义与词类活用",
+      "句子通顺，避免逐字硬译",
+      "保留原文语气与层次"
+    ]
+  },
+  "reference": {
+    "model": "从这些身边人、事上的情形可以看出，大王您被左右近臣蒙蔽得已经很厉害了，朝政上真实的利弊和民间的实情，很难真正传到您的耳朵里。",
+    "notes": [
+      "“蔽”是受蒙蔽、被遮挡；“甚”是严重、很深。",
+      "“王之蔽”是大王所受的蒙蔽，译文要点出蒙蔽的来源是左右近臣。"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "words",
+      "name": "词句落实",
+      "max": 6,
+      "desc": "关键字词译出，不漏译、不错译，古今异义与活用处理正确"
+    },
+    {
+      "dim": "fluency",
+      "name": "通顺自然",
+      "max": 5,
+      "desc": "现代汉语通顺，符合表达习惯，不逐字硬译"
+    },
+    {
+      "dim": "style",
+      "name": "文体语气",
+      "max": 4,
+      "desc": "保留原文语气与文体特点（诗句凝练、议说有力、抒情含蓄）"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zh_junior",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
