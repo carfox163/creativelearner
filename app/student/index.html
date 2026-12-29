@@ -232,17 +232,24 @@
     if (!window.CLAuth) { gate("登录组件未加载，请刷新重试。"); return; }
     var sess = await CLAuth.getSession();
     if (!sess) { gate("登录后即可看到你的待完成作业、成绩与班级通知。"); return; }
-    // 先用本地缓存的档案秒进页面，取不到再强制刷新一次（省掉一次必发的网络往返）
-    me = await CLAuth.getProfile();
-    if (!me) me = await CLAuth.getProfile(true);
-    if (!me) { gate("读取账号信息失败，请重新登录。"); return; }
-    if (me.banned) { await CLAuth.signOut(); gate("该账号已被停用，请联系管理员。"); return; }
+    // 会话里的 user_metadata 已带姓名 / 角色 / 班级，直接秒进页面；
+    // 完整档案（含停用状态等）在后台取回后再校正，不阻塞首屏
+    var um = (sess.user && sess.user.user_metadata) || {};
+    me = {
+      id: (sess.user && sess.user.id) || "",
+      real_name: um.real_name || um.nickname || "",
+      nickname: um.nickname || "",
+      role: um.role || "student",
+      class_name: um.class_name || "",
+      student_no: um.student_no || um.student_code || "",
+      banned: false
+    };
     // 教师 / 管理员不属于学习台：直接送去管理控制台
     if (me.role === "owner" || me.role === "teacher") { location.replace("/app/admin/"); return; }
 
     hideBoot();
     $("main").classList.remove("hidden");
-    token = (await CLAuth.getAccessToken()) || "";
+    token = sess.access_token || (await CLAuth.getAccessToken()) || "";
     var name = me.real_name || me.nickname || me.student_no || "同学";
     $("hello").textContent = "你好，" + name;
     $("subLine").textContent = (me.class_name ? "班级：" + me.class_name + " · " : "尚未加入班级（可到「我的账号」用班级码入班） · ")
@@ -254,6 +261,19 @@
     api("/api/messages?action=unread").then(function (r) { return r.json(); }).then(function (x) {
       $("kDm").textContent = (x && typeof x.unread === "number") ? x.unread : "0";
     }).catch(function () { $("kDm").textContent = "0"; });
+
+    // 后台校正：停用状态 / 真实姓名 / 班级（登录后档案可能已变更）
+    CLAuth.getProfile(true).then(function (p) {
+      if (!p) return;
+      if (p.banned) { CLAuth.signOut().then(function () { gate("该账号已被停用，请联系管理员。"); }); return; }
+      if (p.role === "owner" || p.role === "teacher") { location.replace("/app/admin/"); return; }
+      var pn = p.real_name || p.nickname || p.student_no || "同学";
+      if (pn !== name) $("hello").textContent = "你好，" + pn;
+      if (p.class_name && p.class_name !== me.class_name) {
+        $("subLine").textContent = "班级：" + p.class_name + " · 账号：" + (p.student_no || me.student_no || "—");
+      }
+      me = p;
+    }).catch(function () {});
   }
 
   async function loadHomework() {

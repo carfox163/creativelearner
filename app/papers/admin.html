@@ -58,6 +58,12 @@
   .hidden{display:none}
   .form-card{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:16px 18px;background:#fbfcfd}
 </style>
+<script src="/assets/cl-ui.js"></script>
+<script>
+/* 统一轻提示：把原生阻塞式 alert 换成页内提示（confirm 保持原生，避免破坏同步判断） */
+(function(){ if(!window.CLUI||!CLUI.alert) return; var raw=window.alert;
+window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw.call(window,m); } }; })();
+</script>
 </head>
 <body>
 <div class="wrap">

@@ -132,6 +132,12 @@
   .qt-total{margin-top:6px}
   .qt-total b{color:var(--brand-d)}
 </style>
+<script src="/assets/cl-ui.js"></script>
+<script>
+/* 统一轻提示：把原生阻塞式 alert 换成页内提示（confirm 保持原生，避免破坏同步判断） */
+(function(){ if(!window.CLUI||!CLUI.alert) return; var raw=window.alert;
+window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw.call(window,m); } }; })();
+</script>
 </head>
 <body>
 <header class="top"><div class="top-inner">

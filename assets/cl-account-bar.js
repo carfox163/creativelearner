@@ -35,6 +35,8 @@
     ".clab-float-host{position:fixed;top:10px;right:12px;z-index:9000;margin-left:0}",
     ".clab-float-host .clab{background:rgba(255,255,255,.96);border:1px solid #e3ecef;border-radius:999px;padding:3px 6px;box-shadow:0 4px 14px rgba(20,60,70,.12)}",
     "@media(max-width:720px){.clab-float-host{top:6px;right:6px}.clab-float-host .clab-name{max-width:72px}}",
+    ".clab-float-host.clab-low{top:58px}",
+    "@media(max-width:720px){.clab-float-host.clab-low{top:52px}}",
     ".clab-role{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:#e6f1f3;color:#155866}",
     ".clab-dark .clab-role{background:rgba(255,255,255,.22);color:#fff}",
     ".clab-caret{font-size:9px;opacity:.8}",
@@ -212,6 +214,29 @@
 
   var lastPaintKey = "";
 
+  // 浮动账号条若压住页面右上角按钮，自动下移一档，避免挡住工具栏
+  function avoidOverlap(host) {
+    if (!host || host.className.indexOf("clab-float-host") < 0) return;
+    host.classList.remove("clab-low");
+    var bar = host.querySelector(".clab");
+    if (!bar) return;
+    var r = bar.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return;
+    var hit = false;
+    var nodes = document.querySelectorAll("a,button,[role=button],input[type=button]");
+    for (var i = 0; i < nodes.length && !hit; i++) {
+      var e = nodes[i];
+      if (bar.contains(e)) continue;
+      var q = e.getBoundingClientRect();
+      if (q.width < 2 || q.height < 2) continue;
+      if (q.bottom < 0 || q.top > window.innerHeight) continue;
+      var ox = Math.max(0, Math.min(r.right, q.right) - Math.max(r.left, q.left));
+      var oy = Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top));
+      if (ox * oy > 0.35 * Math.min(r.width * r.height, q.width * q.height)) hit = true;
+    }
+    if (hit) host.classList.add("clab-low");
+  }
+
   function paint(host, hostInfo, profile) {
     var key = (profile && (profile.id || profile.real_name) || "guest") + (hostInfo.dark ? "|d" : "|l");
     var existing = host.querySelector(":scope > .clab");
@@ -219,6 +244,7 @@
     lastPaintKey = key;
     var next = profile ? buildUser(host, hostInfo.dark, profile) : buildGuest(host, hostInfo.dark);
     if (existing) existing.replaceWith(next); else host.appendChild(next);
+    avoidOverlap(host);
   }
 
   async function render() {

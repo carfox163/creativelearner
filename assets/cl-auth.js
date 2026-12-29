@@ -41,29 +41,38 @@
     return sdkPromise;
   }
 
-  async function ensureClient() {
-    if (client) return client;
-    var ok = await loadSdk();
-    if (!ok || !window.supabase) return null;
-    try {
-      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: false
-        }
-      });
-      // 会话状态变更：同步缓存并通知订阅方
-      client.auth.onAuthStateChange(function (_event, session) {
-        profileCache = null;
-        listeners.forEach(function (cb) {
-          try { cb(session); } catch (e) { /* 忽略单个回调异常 */ }
+  // 单例化：并发调用时只创建一次 GoTrueClient
+  //（此前多个模块同时首次调用会各自 createClient，出现 Multiple GoTrueClient instances，
+  //  并偶发 getSession() 拿到 null 导致页面误判未登录）
+  var clientPromise = null;
+  function ensureClient() {
+    if (client) return Promise.resolve(client);
+    if (clientPromise) return clientPromise;
+    clientPromise = (async function () {
+      var ok = await loadSdk();
+      if (!ok || !window.supabase) { clientPromise = null; return null; }
+      try {
+        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: false
+          }
         });
-      });
-    } catch (e) {
-      client = null;
-    }
-    return client;
+        // 会话状态变更：同步缓存并通知订阅方
+        client.auth.onAuthStateChange(function (_event, session) {
+          profileCache = null;
+          listeners.forEach(function (cb) {
+            try { cb(session); } catch (e) { /* 忽略单个回调异常 */ }
+          });
+        });
+      } catch (e) {
+        client = null;
+        clientPromise = null;
+      }
+      return client;
+    })();
+    return clientPromise;
   }
 
   // 账号 → 内部伪邮箱 slug（早期后台建号使用的映射，保留用于兼容存量账号）
