@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-44.json",
+    "title": "MHK3 翻译 · 爬山",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "星期天，我约了朋友去爬山。山脚有一条石阶路，顺着山势往上。刚开始还有说有笑，爬到一半就喘得说不出话。腿发酸，汗顺着后背往下淌，可抬头看，峰顶还在云里。歇一歇，喝口水，接着往上走。到了山顶，风迎面吹来，满头的汗一下子凉了。低头看，房子变小，田地一块块铺开。站在高处才觉得，费劲爬到顶，看到的风景最值得。下山时腿发软，可心里高兴，总算没有半路折回去。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "On Sunday I invited a friend to climb the mountain. A stone stairway at the foot follows the slope upward. At first we laughed and talked, but halfway up we were too breathless to speak. The legs ached and sweat ran down the back, yet looking up the peak was still in the clouds. We rested a moment, drank water, and climbed on. At the summit wind struck the face, and the sweat on our heads cooled at once. Looking down, houses had grown small and fields spread out patch by patch. Only from a height does one feel that the view earned by hard climbing is the most worthwhile. Coming down the legs were weak, but the heart was glad we had not turned back halfway.",
+    "notes": [
+      "「石阶路」stone stairway",
+      "「峰顶」summit",
+      "「折回」turn back"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

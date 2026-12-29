@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-35.json",
+    "title": "MHK3 翻译 · 奶奶的菜园",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "奶奶在屋后开了一块小菜园，篱笆围着，分成一垄一垄。春天种番茄、黄瓜，夏天架上爬满豆角，秋天收萝卜和白菜。浇水、除草、捉虫，奶奶一早就在园里忙。园里的菜不打药，长得慢却有味。摘下来还带着露水，炒一盘刚够一顿。我放假回去，最爱蹲在园里帮她拔草，听她讲哪棵菜先冒了芽。如今奶奶年纪大了，可那片园子的样子，一直留在我心里。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Behind the house, Grandma opened a small vegetable garden, fenced in and divided into rows. Tomatoes and cucumbers go in spring; in summer the trellis is covered with beans; in autumn radishes and cabbage are harvested. Watering, weeding and catching insects keep her busy in the garden from early morning. No pesticides are used, so the vegetables grow slowly but taste rich. Picked while still bearing dew, one dish is just enough for a meal. On holiday I loved squatting beside her pulling weeds, listening to her say which plant had sprouted first. Now Grandma is old, yet the look of that garden has stayed in my heart.",
+    "notes": [
+      "「一垄一垄」in rows",
+      "「架」trellis",
+      "「打药」use pesticide"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-49.json",
+    "title": "MHK3 翻译 · 家乡变化",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "离家几年，再回县城，几乎认不出来。以前的土路变成了柏油路，路边立起路灯。矮平房拆了，盖起一栋栋新楼，河边修了步道和小花园。老巷子还剩几条，墙上的旧壁画已经斑驳。集市比从前整齐，超市一家挨着一家。变化里有让人高兴的新地方，也有找不回的老样子。站在街口，我一边看一边想：家乡往前走，我也跟着往前走，只是偶尔会回头看看那些旧时光。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "After years away, returning to the county town I hardly recognised it. The old dirt road became asphalt, with street lamps along the side. Low bungalows were pulled down and new blocks rose one after another, while a walkway and small gardens were built along the river. A few old lanes remained, their faded murals worn. The market is neater than before, supermarkets standing one by one. Some changes bring welcome new places, yet some old looks can no longer be found. Standing at the street corner I watch and think: hometown moves forward, and I move with it, only occasionally glancing back at the old days.",
+    "notes": [
+      "「柏油路」asphalt road",
+      "「步道」walkway",
+      "「斑驳」faded"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

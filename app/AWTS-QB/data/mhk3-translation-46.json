@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-46.json",
+    "title": "MHK3 翻译 · 火车站",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "过年回家，火车站里全是赶路的人。背着大包小包，排队等检票，站台上挤得满满当当。广播一遍遍报着车次，车厢门一开，人们找座位、放行李。火车缓缓开动，站台上的灯一盏盏往后退。有人靠窗看着外面，有人低头打盹。路再长，也挡不住回家的脚步。车站里来来往往，装着多少人的团圆和离别。我靠在窗边，想着马上就能见到家人，心里又暖又急。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Heading home for the New Year, the railway station is full of travellers. Carrying big bags and small parcels, they queue for ticket inspection, and the platform is packed tight. The announcer repeats the train numbers; once the carriage doors open, people find seats and stow luggage. The train pulls away slowly, the platform lamps drifting backward one by one. Some watch the countryside through the window, others nap with heads down. No matter how long the road, it cannot stop the steps homeward. The station, coming and going, holds how many reunions and partings. Leaning by the window, thinking I will soon see my family, I feel both warm and eager.",
+    "notes": [
+      "「检票」ticket inspection",
+      "「打盹」nap",
+      "「团圆」reunion"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

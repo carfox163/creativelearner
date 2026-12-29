@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-47.json",
+    "title": "MHK3 翻译 · 社区活动",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "小区周末办了一场邻里活动。院里摆开桌子，大家一起包饺子、写春联，老人教年轻人扎灯笼。孩子们围着看，也伸手帮忙。不多时，墙上贴满红纸条，桌上摆着做好的灯笼。隔壁住了多年，平时点头打招呼，这天坐下来才说上几句话。阳光照进院子，邻里说说笑笑，屋里屋外都热闹。活动结束，各家拎着自己包的饺子和灯笼回家。原来一个小区不只住着邻居，还能凑成一处有人情味的地方。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The neighbourhood held a community activity at the weekend. Tables were set in the yard, and everyone made dumplings and wrote spring couplets together, while the elders taught the young to make lanterns. Children gathered around watching and lent a hand. Before long red papers covered the wall and finished lanterns lay on the table. Neighbours next door had nodded for years, but only sitting down that day did they exchange a few words. Sunlight fell into the yard, and neighbours chatted and laughed, lively both indoors and out. When it ended, each household took home their dumplings and lanterns. A residential area holds more than neighbours; it can become a place with human warmth.",
+    "notes": [
+      "「邻里」neighbours",
+      "「扎灯笼」make lantern",
+      "「人情味」human warmth"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

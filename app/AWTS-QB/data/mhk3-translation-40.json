@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-40.json",
+    "title": "MHK3 翻译 · 家乡小吃",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "家乡最让人惦记的是一碗酸辣粉。粉条从大锅里捞起，加上肉汤、醋和辣子，撒一把花生米和葱花。端上来冒着热气，闻着就开胃。坐在小桌旁，一口粉一口汤，额头微微出汗。摊子不大，做粉的师傅手脚麻利，客人来了坐下就吃。出门上学以后，我也吃过别处的粉，可总觉得少了点味道。原来惦记的不只是那口酸辣，还有小时候坐在摊边、家里很近的感觉。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "What I miss most from home is a bowl of hot and sour noodles. Vermicelli is lifted from a large pot, topped with broth, vinegar and chili, and sprinkled with peanuts and spring onion. Served steaming hot, it opens the appetite just by smelling. Sitting at the small table, one takes noodles and soup in turn, a faint sweat on the forehead. The stall is small, the cook quick-handed, and guests sit down to eat as soon as they arrive. After leaving for school I have tasted noodles elsewhere, yet they always seem to lack something. What I really miss is not just the sour and spicy taste, but the feeling of childhood by the stall, with home close by.",
+    "notes": [
+      "「酸辣粉」hot and sour noodles",
+      "「开胃」open the appetite",
+      "「麻利」quick-handed"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

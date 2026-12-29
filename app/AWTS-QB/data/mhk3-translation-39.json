@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-39.json",
+    "title": "MHK3 翻译 · 做手工",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "周末我常在家做手工。剪纸、折纸、编绳，桌上摊满材料。一张红纸对折，剪几刀，展开就是一朵窗花。折纸更费心思，边对齐、压平，一步错就得重来。编绳要把几根线分开，按颜色交错着编。手忙脚乱时，线缠成一团，慢慢理开就好。做好的小物件挂在书包上，看见就高兴。做手工让我坐得住，也明白一件简单的小东西，也要耐心一步步做出来。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "At weekends I often do handicrafts at home. Paper-cutting, paper folding and cord braiding spread materials across the table. A red paper is folded in half, cut in a few places, and opened into a window flower. Paper folding takes more care; edges are aligned and pressed flat, and one wrong step means starting over. Braiding cord means separating several strands and weaving them by colour. When hands are hurried, the thread tangles into a ball, which is slowly untied. The finished small objects hang on the schoolbag, and seeing them gladdens me. Handicrafts teach me to sit still, and show that even a simple little thing must be made step by step with patience.",
+    "notes": [
+      "「窗花」window flower",
+      "「编绳」braid cord",
+      "「缠成一团」tangle"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

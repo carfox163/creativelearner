@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-53.json",
+    "title": "MHK3 翻译 · 老街",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "家乡还有一条老街，石板路被脚步磨得发亮。两边是木门木窗，店铺挨着店铺：铁匠铺、裁缝店、剃头铺。招牌旧了，字却还在。午后行人不多，店主坐在门口打盹，猫趴在门槛上。卖糖葫芦的推车走过，红彤彤一串。老街不热闹，可一步一步走进去，像翻开一本旧书。如今新楼盖了不少，可这条老街我总想多走两遍。它留着从前的样子，也留着我小时候的脚步声。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "My hometown still has an old street, its flagstones worn bright by footsteps. On both sides are wooden doors and windows, shops standing next to shops: blacksmith, tailor, barber. The signboards are old, yet the characters remain. In the afternoon few pass by; the shopkeeper naps at the doorway, a cat on the threshold. The candied-haw seller pushes past, a string of bright red. The street is not lively, yet walking into it step by step is like opening an old book. Many new blocks have gone up, yet I always want to walk this old street twice over. It keeps the former look, and the sound of my childhood steps.",
+    "notes": [
+      "「石板路」flagstone",
+      "「剃头铺」barber",
+      "「糖葫芦」candied haw"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

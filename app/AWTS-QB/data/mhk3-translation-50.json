@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-50.json",
+    "title": "MHK3 翻译 · 压岁钱",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "大年初一，孩子们最盼的是长辈给压岁钱。红包用红纸包着，递到手里，还要说几句吉利话。钱不多，孩子们却攥得紧紧的，舍不得花。有的交给爸妈存起来，有的买了文具和书。长辈说，压岁钱是压住年岁、保佑平安的意思。接过红包，孩子们笑得露出牙。长大后我才明白，那点钱本身不重，重的是长辈一年年记挂着孩子，把祝福塞进红纸里，替孩子压着一个安稳的新年。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "On the first day of the New Year, children most look forward to lucky money from elders. The red packet is handed over, wrapped in red paper, along with a few auspicious words. The sum is small, yet the children grip it tight and hate to spend it. Some hand it to parents to save; some buy stationery and books. Elders say the money presses down the year and blesses peace. Taking the packet, the children grin with teeth showing. Only growing up did I understand the sum itself weighs little; what weighs most is that elders remember the children year after year, tucking wishes into red paper and holding a safe New Year in store for them.",
+    "notes": [
+      "「压岁钱」lucky money",
+      "「吉利话」auspicious words",
+      "「攥紧」grip tight"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

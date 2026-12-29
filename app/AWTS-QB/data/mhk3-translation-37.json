@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-37.json",
+    "title": "MHK3 翻译 · 图书馆",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "学校的图书馆是我最爱待的地方。阅览室很安静，只听见翻书的声音。一排排书架上，文学、历史、科普摆得整整齐齐。找到想看的书，靠窗坐下，阳光落在书页上，整个人都静下来。遇到不懂的地方，就翻另一本对照。闭馆铃响，才恋恋不舍地把书放回架上。在这里，时间过得很慢，心里却很满。书本把我带到没去过的地方，也让我看见不一样的人和事。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The school library is the place I love best to stay in. The reading room is quiet, with only the sound of turning pages. Rows of shelves hold literature, history and science neatly arranged. When a wanted book is found, one sits by the window, sunlight falling on the page, and the whole person settles down. Where something is unclear, another book is turned to for comparison. Only when the closing bell rings does one reluctantly put the book back on the shelf. Time passes slowly here, yet the heart feels full. Books carry me to places I have not visited and let me see different people and matters.",
+    "notes": [
+      "「阅览室」reading room",
+      "「恋恋不舍」reluctantly",
+      "「满」full"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

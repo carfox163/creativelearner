@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-51.json",
+    "title": "MHK3 翻译 · 放风筝",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "春风起来，广场上就有了风筝。蝴蝶、燕子、长龙，一只接一只飞上蓝天。我攥着线轴往前跑，风筝越飞越高，线在手里轻轻一颤。风大的时候，得使劲拉住，不然它就要脱手而去。线放得太长，风筝变成天上一个小点，可只要手里还有线，就知道它还连着自己。我抬头看了很久，脖子都酸了。看着这些飞起的风筝，心里像也跟着松开，轻快起来。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "When the spring wind rises, kites appear on the square. Butterflies, swallows and a long dragon climb one after another into the blue sky. I grip the spool and run forward; the kite rises higher and higher, the line trembling lightly in my hand. In strong wind one must pull hard, or it will slip away. When the line runs long, the kite becomes a small dot in the sky, yet as long as the line remains in hand, one knows it still belongs to oneself. I looked up long until my neck ached. Watching these kites rise, the heart seemed to loosen too and grow light.",
+    "notes": [
+      "「线轴」spool",
+      "「脱手」slip away",
+      "「一颤」tremble"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

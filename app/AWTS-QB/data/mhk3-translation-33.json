@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-33.json",
+    "title": "MHK3 翻译 · 家乡的桥",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "我家门前有一条小河，河上横着一座老石桥。桥身不高，栏杆上刻着简单的花纹，石阶被行人踩得发亮。小时候，我常在桥上看船过水，数桥洞下的燕子。夏天傍晚，老人坐在桥头乘凉，孩子们追着跑。后来河水变清，岸边种了柳树，这座桥还是老样子。它不气派，却连着两岸的人家，也连着我从小到大的日子。离开家乡后，我最想念的就是这座桥。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In front of my home runs a small river, and an old stone bridge crosses it. The bridge is low, its railings carved with simple patterns, and its stone steps worn smooth by walkers. As a child I often watched boats pass under it and counted swallows under the arches. On summer evenings the old sat on the bridge to cool off, while children ran after one another. Later the river grew clearer and willows were planted along the bank, but the bridge still looks the same. It is not grand, yet it joins the families on both banks and the days of my growing up. After leaving my hometown, this bridge is what I miss most.",
+    "notes": [
+      "「石阶」stone steps",
+      "「桥洞」arch",
+      "「气派」grand"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-58.json",
+    "title": "MHK3 翻译 · 非遗集市",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "城里办了一场非遗集市，手艺人摆开摊子。剪纸、面人、竹编、年画，一样样看过去。老师傅当场给人捏面人，几下就做出个小猴。竹编师傅用细篾编出小篮和蚂蚱。围观的人递上钱，带走一件小玩意儿。这些手艺从前就在乡里乡间，如今摆到闹市，才让人看见。看久了才明白，每件小物件背后都有工夫。集市散了，可这些老手艺不该断在我们这一辈手里。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The city held an intangible-heritage fair, where craftsmen set up stalls. Paper-cutting, dough figurines, bamboo weaving and New Year pictures were studied one by one. The master shaped a dough figurine on the spot, making a little monkey in a few moves. The bamboo weaver used thin strips to make small baskets and locusts. Onlookers paid and carried away a small craft. These skills once lived in villages and towns; brought to the busy market, they are seen at last. Watching long, one realises effort lies behind every little object. The fair ended, yet these old crafts must not be broken on our generation's hands.",
+    "notes": [
+      "「非遗」intangible heritage",
+      "「面人」dough figurine",
+      "「竹编」bamboo weaving"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

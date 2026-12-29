@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-54.json",
+    "title": "MHK3 翻译 · 亲子周末",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "周末天气好，爸爸带我去公园放风筝、划船。他平时工作忙，话不多，可一到周末就尽量陪我。划船时他讲怎么握桨，怎么顺着水走。湖面上风平浪静，船慢慢划到对岸。我们在草坪上铺开毯子，吃带来的点心。太阳晒着后背，暖洋洋的。回家路上，我牵着他的手，觉得周末太短。一家人能待在一起、说说话，比买多少玩具都让人高兴。这样的周末不多，可每一次我都记在心里。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "On a fine weekend, Dad took me to the park to fly kites and row a boat. He is usually busy at work and quiet, yet he tries to spend weekends with me. In the boat he showed how to hold the oar and follow the water. The lake was calm, and the boat rowed slowly to the far bank. On the lawn we spread a blanket and ate the snacks we brought. The sun warmed our backs. On the way home I held his hand and felt the weekend was too short. The family being together and talking gladdens more than any number of toys. Such weekends are few, yet each one I keep in mind.",
+    "notes": [
+      "「握桨」hold oar",
+      "「草坪」lawn",
+      "「点心」snack"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

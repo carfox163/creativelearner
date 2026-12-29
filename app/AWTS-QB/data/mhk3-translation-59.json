@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-59.json",
+    "title": "MHK3 翻译 · 学校生活",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "学校的日子天天差不多，可也有它的热闹。早自习齐读，教室里书声一片。课间十分钟，走廊上满是追跑说笑的人。上课铃响，大家坐回座位，翻开课本。午休在食堂排队，和同学边吃边聊。傍晚操场有人打球，夕阳照在跑道上。我成绩不算最好，可朋友不少，日子过得踏实。毕业那天回头看，这一间间教室、一段段课间，都成了舍不得的旧时光。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "School days are much the same one by one, yet have their own bustle. In morning self-study the whole classroom reads aloud. The ten-minute break fills the corridor with running and laughter. When the bell rings, everyone sits down and opens the textbook. At lunch one queues in the canteen, eating and chatting with classmates. In the evening some play ball on the field, the sunset on the track. My grades are not the best, yet I have many friends and live steadily. Looking back on graduation day, these classrooms and breaks all became old days hard to let go of.",
+    "notes": [
+      "「早自习」morning self-study",
+      "「课间」break",
+      "「踏实」steadily"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

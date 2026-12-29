@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-36.json",
+    "title": "MHK3 翻译 · 校园运动会",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "秋天的校园开了运动会，操场上彩旗迎风。跳远、短跑、接力赛，一项接一项。跑道边站满同学，喊加油的声音一阵高过一阵。接力棒交到手里，攥紧了往前冲，跌倒了也爬起来接着跑。终点线前，大家互相拍肩打气。虽然最后只拿了名次牌，可全班都开心。风从操场吹过，带着汗水和笑声。这场运动会让我明白，跑得快慢不只是本事，肯坚持、肯配合，同样值得骄傲。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In autumn the school held a sports meet, and flags fluttered in the wind on the playground. Long jump, sprint and relay race came one after another. The track was lined with classmates, their cheers rising wave after wave. When the baton reached the hand, one gripped it tight and rushed forward; even after a fall one got up and kept running. Before the finishing line, everyone patted shoulders and encouraged one another. In the end the class only took a place medal, yet everyone was happy. The wind crossed the field, carrying sweat and laughter. This meet taught me that speed alone is not the whole ability; perseverance and teamwork are equally worth being proud of.",
+    "notes": [
+      "「接力棒」baton",
+      "「名次牌」place medal",
+      "「坚持」perseverance"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

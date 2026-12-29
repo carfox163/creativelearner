@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk3",
+    "type": "translation",
+    "file": "mhk3-translation-42.json",
+    "title": "MHK3 翻译 · 博物馆",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK3",
+      "翻译",
+      "中译英",
+      "110-150字",
+      "MHK3 翻译"
+    ],
+    "words_min": 110,
+    "words_max": 150,
+    "time_min": 40
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "周末我和同学去了博物馆。展厅宽敞，玻璃柜里摆着陶罐、青铜器和旧字画。说明牌写着年代和来历，一件件慢慢看。古人用的碗、穿的衣、点的灯，都摆在眼前，像把时间翻了回去。走到玉器和钱币那间，老师讲了许多背后的故事。隔着玻璃摸不到，可心里已经记下。走出博物馆，我觉得家乡这片土地藏着不少旧事。原来我们现在用的每样东西，从前都有它自己的样子。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "At weekends my classmate and I went to the museum. The hall was spacious, with pottery, bronze vessels and old calligraphy and painting in glass cases. Labels gave the dates and origins, and each piece was studied slowly. Bowls, clothes and lamps used by the ancients lay before the eyes, as if time had been turned back. In the room of jade and coins, the teacher told many stories behind them. Through the glass one cannot touch them, yet they are already kept in mind. Leaving the museum, I felt that the land of my hometown holds many old tales. Every thing we use now had its own appearance in the past.",
+    "notes": [
+      "「青铜器」bronze vessel",
+      "「说明牌」label",
+      "「玉器」jade"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
