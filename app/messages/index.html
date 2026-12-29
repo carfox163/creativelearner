@@ -46,6 +46,7 @@
   <nav class="clu-nav">
     <a class="is-home" id="navBack" href="../student/">← 学习台</a>
     <a id="navHome" href="../homework/">作业与考试</a>
+    <a id="navScores" class="hidden" href="../admin/scores/">成绩汇总</a>
     <a href="../class-board/">班级空间</a>
     <a href="./">站内私信</a>
     <a href="../account/">我的账号</a>
@@ -94,11 +95,14 @@
   "use strict";
   var token="",me=null,targets=[];
   function paintNav(){ try{ var r=(me&&me.role)||"student";
-    var a=document.getElementById("navHome"), b=document.getElementById("navBack");
-    if(r==="owner"||r==="teacher"){
+    var isStaff=r==="owner"||r==="teacher";
+    var a=document.getElementById("navHome"), b=document.getElementById("navBack"), s=document.getElementById("navScores");
+    if(isStaff){
       if(a){ a.href="../admin/"; a.textContent="管理控制台"; }
       if(b){ b.href="../admin/"; b.textContent="← 管理控制台"; }
-    } }catch(e){} }
+    }
+    if(s) s.classList.toggle("hidden",!isStaff);
+  }catch(e){} }
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
   function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
     function p(n){return(n<10?"0":"")+n;}return (d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}

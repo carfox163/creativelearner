@@ -121,6 +121,17 @@
     <p class="msg" id="msg"></p>
   </div>
 
+  <div id="practiceCard" class="card hidden">
+    <h2>我的自主练习记录
+      <span style="margin-left:auto;display:inline-flex;gap:8px;align-items:center">
+        <a class="btn btn-ghost btn-sm" href="../student/review/">复盘中心 →</a>
+        <button class="btn btn-ghost btn-sm" id="practiceRefresh" type="button">刷新</button>
+      </span>
+    </h2>
+    <p class="tip" id="practiceHint" style="font-size:12px">听力 / 阅读题库的历次自主练习成绩按时间倒序展示；点「再练一套」可回到题库继续练习，错题可到复盘中心集中补练。</p>
+    <div id="practiceBox"><p class="tip">加载中…</p></div>
+  </div>
+
   <div id="paperCard" class="card hidden">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h2 id="pTitle">作业</h2>
@@ -897,6 +908,57 @@
   document.getElementById("backBtn").addEventListener("click",function(){ try{ history.replaceState(null,"",location.pathname); }catch(e){} show("listCard");loadList();});
   document.getElementById("rBack").addEventListener("click",function(){ try{ history.replaceState(null,"",location.pathname); }catch(e){} show("listCard");loadList();});
 
+  // ── 自主练习历次记录（听力 / 阅读，按时间倒序，最多展示最近 30 次）──
+  var PRACT=["aalts","aarts"];
+  var TOOL_LABEL={aalts:"🎧 听力",aarts:"📖 阅读"};
+  var TOOL_LINK={aalts:"../AALTS-QB/",aarts:"../AARTS-QB/"};
+  async function loadPractice(){
+    var card=document.getElementById("practiceCard");
+    var box=document.getElementById("practiceBox");
+    if(!card||!box) return;
+    card.classList.remove("hidden");
+    var prof=null;
+    try{ prof=await CLAuth.getProfile(true); }catch(e){ prof=null; }
+    var uid=(prof&&prof.id)||"";
+    if(!uid){ box.innerHTML='<p class="tip">账号信息暂未读取到，刷新后再试。</p>'; return; }
+    var hp={"Content-Type":"application/json"}; if(token) hp["Authorization"]="Bearer "+token;
+    var rd=await fetch("/api/users-admin?action=student-detail&id="+encodeURIComponent(uid),{headers:hp})
+      .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+    if(!rd){ box.innerHTML='<p class="tip">自主练习记录暂时读取不到，稍后点「刷新」重试。</p>'; return; }
+    var recs=(rd.records||[]).filter(function(x){
+      return PRACT.indexOf(String(x.tool||""))>=0 && x.score!=null && isFinite(Number(x.score));
+    });
+    if(!recs.length){
+      box.innerHTML='<p class="tip">还没有自主练习记录。去听力或阅读题库练一套，成绩会记到这里。</p>'; return;
+    }
+    box.innerHTML="";
+    recs.slice(0,30).forEach(function(rec){
+      var p=rec.payload||{};
+      if(typeof p==="string"){ try{p=JSON.parse(p);}catch(e){p={};} }
+      var score=Number(rec.score);
+      var pct=isFinite(score)?Math.round(score)+"%" : "—";
+      var right=p.right!=null?Number(p.right):null, obj=p.objective!=null?Number(p.objective):null;
+      var level=p.level?(" · 档位 "+esc(String(p.level))):"";
+      var ans=(right!=null&&obj!=null)?(" · 答对 "+right+"/"+obj):"";
+      var min=rec.duration_sec?(" · "+Math.round(Number(rec.duration_sec)/60)+" 分钟"):"";
+      var div=document.createElement("div");div.className="hw";
+      div.innerHTML='<div style="flex:1;min-width:220px"><div class="t">'+(TOOL_LABEL[rec.tool]||"练习")+'　<span class="badge ok">'+pct+'</span></div>'+
+        '<div class="m">'+fmt(rec.created_at)+level+ans+min+'</div></div>';
+      var b=document.createElement("a");
+      b.className="btn btn-sm btn-ghost";
+      b.href=TOOL_LINK[rec.tool]||"../student/";
+      b.textContent="再练一套";
+      div.appendChild(b);box.appendChild(div);
+    });
+    if(recs.length>30){
+      var more=document.createElement("p");more.className="tip";more.style.marginTop="10px";
+      more.textContent="仅展示最近 30 次，共 "+recs.length+" 次；历史成绩可到复盘中心查看。";
+      box.appendChild(more);
+    }
+  }
+  var pr=document.getElementById("practiceRefresh");
+  if(pr) pr.addEventListener("click",function(){ loadPractice().catch(function(){}); });
+
   (async function boot(){
     var auth=await waitAuth(4000);
     if(!auth){show("gate");return;}
@@ -904,6 +966,7 @@
     if(!token){show("gate");return;}
     show("listCard");
     await loadList();
+    loadPractice().catch(function(){});
   })();
 })();
 </script>

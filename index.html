@@ -482,14 +482,21 @@
 <script src="/assets/tts-studio.js"></script>
 <script>
 (function(){
-  // 账号入口状态：已登录显示昵称，未登录显示登录/注册
+  // 账号入口状态：未登录→登录/注册页；已登录按角色直达学习台/管理控制台（不再经登录页二次跳转）
   var accEnter=document.getElementById("accountEnter");
+  var accCard=document.getElementById("accountCard");
   function refreshAcc(){
     if(!window.CLAuth||!accEnter) return;
     CLAuth.getSession().then(function(session){
-      if(!session){ accEnter.textContent="登录 / 注册"; return; }
+      if(!session){
+        if(accCard) accCard.href="app/00-账号登录/index.html";
+        accEnter.textContent="登录 / 注册"; return;
+      }
       CLAuth.getProfile().then(function(p){
-        accEnter.textContent=p&&p.nickname?("已登录 · "+p.nickname):"已登录";
+        var role=(p&&p.role)||"student";
+        var isStaff=role==="owner"||role==="teacher";
+        if(accCard) accCard.href=isStaff?"app/admin/":"app/student/";
+        accEnter.textContent=isStaff?("进入管理控制台 →"):("进入学习台 →");
       });
     });
   }
