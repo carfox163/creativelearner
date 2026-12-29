@@ -190,7 +190,8 @@
         '<a class="btn btn-ghost" href="../admin/">管理控制台</a></div></div>';
       return;
     }
-    if(!d.my_class){
+    var myCls = (Array.isArray(d.my_classes) && d.my_classes.length) ? d.my_classes : (d.my_class ? [d.my_class] : []);
+    if(!myCls.length){
       document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">还没有加入班级</div>'+
         '<div class="clu-empty-d">用老师发的 8 位班级码入班后，就能看到本班发布的作业与考试。</div>'+
         '<div class="clu-empty-a"><a class="btn btn-primary" href="../account/">用班级码入班</a>'+
@@ -199,11 +200,18 @@
     }
     var items=d.items||[],subs=d.submissions||{};
     if(!items.length){ document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">暂无作业</div>'+
-      '<div class="clu-empty-d">'+esc(d.my_class)+' 暂时没有发布的作业或考试，老师发布后会自动出现。</div>'+
+      '<div class="clu-empty-d">'+esc(myCls.join("、"))+' 暂时没有发布的作业或考试，老师发布后会自动出现。</div>'+
       '<div class="clu-empty-a"><a class="btn btn-primary" href="../AALTS-QB/">去听力题库自主学习/训练</a>'+
       '<a class="btn btn-ghost" href="../AARTS-QB/">去阅读题库自主学习/训练</a></div>'+
       '<div class="clu-empty-d" style="margin-top:8px">题库里的自主学习/训练过程与成果可按比例计入综合作业成绩（比例由任课教师设置）。</div></div>'; return; }
     var box=document.getElementById("listBox");box.innerHTML="";
+    // 多班提示：一个学生可在多个班级，作业按班分别列出
+    if(myCls.length>1){
+      var tip=document.createElement("div"); tip.className="clu-empty-d";
+      tip.style.cssText="margin:0 0 10px;padding:8px 12px;background:#f3faf9;border-left:4px solid #2ba39a;border-radius:6px";
+      tip.textContent="你同时在 "+myCls.length+" 个班级："+myCls.join("、")+"（下面按班级混排，每行标注所属班级）";
+      box.appendChild(tip);
+    }
     // —— 分栏：待完成（按截止时间升序，最急在上）/ 已提交（折叠）——
     var todo=[],done=[];
     items.forEach(function(x){ (subs[x.id]?done:todo).push(x); });

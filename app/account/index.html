@@ -75,8 +75,8 @@
     </div>
 
     <div class="card" id="joinCard" style="display:none">
-      <h2>凭班级码入班</h2>
-      <p class="tip">班级不能自行填写。请向任课老师索取 8 位班级码；入班后请补填学号。</p>
+      <h2>凭班级码入班 / 加入其他班级</h2>
+      <p class="tip">班级不能自行填写。请向任课老师索取 8 位班级码；<strong>一个账号可以同时加入多个班级</strong>——已入班后再填入另一个班的班级码即可追加，不影响原来所在的班。入班后请补填学号。</p>
       <label for="joinCode">班级码</label>
       <input id="joinCode" type="text" maxlength="20" placeholder="如 ABC23XYZ" autocapitalize="characters" spellcheck="false">
       <div class="msg" id="joinMsg"></div>
@@ -159,7 +159,12 @@
     $("roleBadge").textContent=window.CLAuth.roleLabel(me.role);
     $("vNo").textContent=me.student_no||"—";
     $("vReal").textContent=me.real_name||"—";
-    $("vClass").textContent=me.class_name||"未加入班级";
+    (function () {
+      var cls = (me.classes && me.classes.length) ? me.classes
+        : ((Array.isArray(me.class_names) && me.class_names.length) ? me.class_names
+        : (me.class_name ? [me.class_name] : []));
+      $("vClass").textContent = cls.length ? (cls.length > 1 ? cls.join("、") + "（" + cls.length + " 个班级）" : cls[0]) : "未加入班级";
+    })();
     $("vCode").textContent=me.student_code||"未填写";
     $("fReal").value=me.realName||me.real_name||"";
     $("fCode").value=me.student_code||"";
@@ -167,7 +172,7 @@
     $("fEmail").value=me.email||"";
     $("fQq").value=me.qq||"";
     var isStudent=(me.role==="student");
-    $("joinCard").style.display=(isStudent && !me.class_name)?"block":"none";
+    $("joinCard").style.display=isStudent?"block":"none";   // 已入班也显示：可再加入其他班级
     // 教师与管理员没有学号与班级归属：隐藏相关字段，避免语义错位
     $("rowClass").style.display = isStudent ? "flex" : "none";
     $("rowCode").style.display  = isStudent ? "flex" : "none";

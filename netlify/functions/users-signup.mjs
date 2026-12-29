@@ -150,7 +150,7 @@ export default async (req) => {
     await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(created.id), {
       method: "PATCH",
       headers: sbHeaders({ Prefer: "return=minimal" }),
-      body: JSON.stringify({ class_id: cls.id, class_name: cls.name })
+      body: JSON.stringify({ class_id: cls.id, class_name: cls.name, class_names: [cls.name] })
     }).catch(() => {});
   }
 
@@ -169,7 +169,7 @@ export default async (req) => {
       if (cRow && !cRow.disabled) {
         const up = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(created.id), {
           method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
-          body: JSON.stringify({ class_id: cRow.id, class_name: cRow.name })
+          body: JSON.stringify({ class_id: cRow.id, class_name: cRow.name, class_names: [cRow.name] })
         });
         if (up.ok) {
           rosterClass = cRow.name;

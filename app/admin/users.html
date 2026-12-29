@@ -535,6 +535,12 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       cc.addEventListener("click", function(){ editStudentClass(s); });
       ops.appendChild(cc);
 
+      // 一个学生可加入多个班级：这里追加「入班」（不动原班）
+      var ac = document.createElement("button"); ac.className="btn btn-ghost"; ac.type="button"; ac.textContent="＋入班";
+      ac.title = "让该学生再加入另一个班级（不影响原来所在的班）";
+      ac.addEventListener("click", function(){ addStudentToClass(s); });
+      ops.appendChild(ac);
+
       var rp = document.createElement("button"); rp.className="btn btn-ghost"; rp.type="button"; rp.textContent="重置密码";
       rp.addEventListener("click", function(){ resetPwd(s); });
       ops.appendChild(rp);
@@ -940,6 +946,19 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     var fails = (r.results||[]).filter(function(x){ return !x.ok; });
     await uiAlert((r.message||"已重置") + (fails.length ? ("\n失败 "+fails.length+" 个：\n"+fails.slice(0,10).map(function(f){return (f.account||f.id)+"："+f.error;}).join("\n")) : ""));
   });
+
+  // 再加入一个班级（保留原班）：填班级名称，或直接选下拉里的现有班级
+  async function addStudentToClass(s){
+    var name = s.real_name || s.nickname || s.student_no;
+    var cur = (s.class_names && s.class_names.length) ? s.class_names.join("、") : (s.class_name || "无");
+    var v = await uiPrompt("让 "+name+"（"+s.student_no+"）再加入一个班级。\n当前所在："+cur+"\n请输入要加入的班级名称（如 2026级五班）：", "");
+    if(v===null) return;
+    var target = v.trim();
+    if(!target){ await uiAlert("班级不能为空"); return; }
+    if(((s.class_names||[s.class_name]).indexOf(target) >= 0)){ await uiAlert("该生已在「"+target+"」里了"); return; }
+    var r = await postAction({ action:"update-student", id:s.id, add_class: target });
+    if(r){ await uiAlert((name+" 已加入「"+target+"」，现在在 "+(((s.class_names||[s.class_name]).concat([target])).length)+" 个班级")); loadStudents(); }
+  }
 
   async function editStudentClass(s){
     var name = s.real_name || s.nickname || s.student_no;

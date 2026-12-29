@@ -207,7 +207,7 @@ async function resolveActor(req, allowStudent) {
 
   const pu = await fetch(
     SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
-      "&select=id,student_no,real_name,nickname,class_name,student_code,phone,email,qq,role,scope_classes,banned,banned_reason&limit=1",
+      "&select=id,student_no,real_name,nickname,class_name,class_names,student_code,phone,email,qq,role,scope_classes,banned,banned_reason&limit=1",
     { headers: sbHeaders() }
   );
   if (!pu.ok) return { ok: false, status: 502, error: "读取账号档案失败" };
@@ -228,6 +228,12 @@ async function resolveActor(req, allowStudent) {
       name: p.real_name || p.nickname || p.student_no || "未命名",
       scope: Array.isArray(p.scope_classes) ? p.scope_classes : [],
       class_name: p.class_name || "",
+      // 一个学生可加入多个班级：class_names 为准（老账号回落主班）
+      classes: (function () {
+        const a = Array.isArray(p.class_names) ? p.class_names.filter(function (x) { return x && String(x).trim(); }) : [];
+        if (a.length) return a;
+        return p.class_name ? [p.class_name] : [];
+      })(),
       student_code: p.student_code || "",
       phone: p.phone || "",
       email: p.email || "",
@@ -278,15 +284,17 @@ async function fetchPaged(baseUrl, pageSize, maxPages) {
 }
 
 async function fetchAllProfiles(actor) {
-  let url = SUPABASE_URL + "/rest/v1/profiles?select=*&order=created_at.desc";
-  if (actor.role === "teacher") {
-    if (!actor.scope.length) return [];                 // 未指派班级 = 暂无管辖
-    if (actor.scope.indexOf("*") < 0) {
-      const inList = actor.scope.map(encodeURIComponent).join(",");
-      url += "&class_name=in.(" + inList + ")";
-    }
-  }
-  return await fetchPaged(url, 1000, 30);
+  // 一个学生可加入多个班级：class_names 为准，主班 class_name 兼顾；数量小，拉到内存里按交集过滤更稳
+  const all = await fetchPaged(SUPABASE_URL + "/rest/v1/profiles?select=*&order=created_at.desc", 1000, 30);
+  if (actor.role !== "teacher") return all;
+  if (!actor.scope.length) return [];                   // 未指派班级 = 暂无管辖
+  if (actor.scope.indexOf("*") >= 0) return all;
+  const scope = actor.scope;
+  return (Array.isArray(all) ? all : []).filter(function (p) {
+    if (p.class_name && scope.indexOf(p.class_name) >= 0) return true;
+    const cns = Array.isArray(p.class_names) ? p.class_names : [];
+    return cns.some(function (c) { return scope.indexOf(c) >= 0; });
+  });
 }
 
 // 一次性取近期记录，内存统计练习条数与汇总（避免 N+1）
@@ -545,19 +553,31 @@ export default async (req) => {
       if (meS.role !== "student") return json(403, { error: "只有学生账号可用班级码入班" });
       const code = clean(bodyS.code, 20).toUpperCase();
       if (!code) return json(400, { error: "请填写班级码" });
-      if (meS.class_name) return json(400, { error: "你已在「" + meS.class_name + "」，如需转班请联系任课老师" });
       const cr = await fetch(SUPABASE_URL + "/rest/v1/classes?code=eq." + encodeURIComponent(code) + "&disabled=eq.false&select=id,name&limit=1", { headers: sbHeaders() });
       const cRows = cr.ok ? await cr.json().catch(function () { return []; }) : [];
       const cls = Array.isArray(cRows) && cRows[0] ? cRows[0] : null;
       if (!cls) return json(400, { error: "班级码无效，请向任课老师确认" });
+      // 一个学生可以加入多个班级：用另一个班的班级码即可直接追加
+      const joined = (meS.classes && meS.classes.length) ? meS.classes.slice()
+        : (meS.class_name ? [meS.class_name] : []);
+      if (joined.indexOf(cls.name) >= 0) {
+        return json(200, { ok: true, already: true, class_name: cls.name, my_classes: joined,
+          message: "你已经在班级「" + cls.name + "」里了" });
+      }
+      const nextList = joined.concat([cls.name]);
+      const keepMain = meS.class_name || cls.name;
       const upJ = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(meS.id), {
         method: "PATCH", headers: sbHeaders({ Prefer: "return=minimal" }),
-        body: JSON.stringify({ class_id: cls.id, class_name: cls.name })
+        body: JSON.stringify({
+          class_id: cls.id, class_name: keepMain, class_names: nextList
+        })
       });
       if (!upJ.ok) { const dJ = await upJ.json().catch(function () { return {}; }); return json(502, { error: "入班失败", detail: dJ }); }
       await auditLog(req, meS, "class-join", { type: "class", id: cls.id, account: cls.name }, { code: code });
-      return json(200, { ok: true, class_name: cls.name, need_student_code: !meS.student_code,
-        message: "已加入班级「" + cls.name + "」" + (meS.student_code ? "" : "，请补填学号") });
+      return json(200, { ok: true, class_name: keepMain, my_classes: nextList, joined: cls.name,
+        need_student_code: !meS.student_code,
+        message: "已加入班级「" + cls.name + "」，你现在在 " + nextList.length + " 个班级（" + nextList.join("、") + "）" +
+          (meS.student_code ? "" : "，请补填学号") });
     }
   }
 
@@ -946,6 +966,7 @@ export default async (req) => {
           email: p.email || "",
           qq: p.qq || "",
           class_name: p.class_name || "",
+          class_names: (Array.isArray(p.class_names) && p.class_names.length) ? p.class_names : (p.class_name ? [p.class_name] : []),
           role: p.role || "student",
           banned: !!p.banned,
           banned_reason: p.banned_reason || "",
@@ -1645,7 +1666,7 @@ export default async (req) => {
       if (actor.role !== "teacher" && actor.role !== "owner") return json(403, { error: "仅教师账户或管理员可修改学生账号" });
       if (!id) return json(400, { error: "缺少学生 id" });
       const g = await fetch(
-        SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=id,role,class_name,real_name,nickname,student_code&limit=1",
+        SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=id,role,class_name,class_names,real_name,nickname,student_code&limit=1",
         { headers: sbHeaders() }
       );
       const gRows = g.ok ? await g.json().catch(function () { return []; }) : [];
@@ -1662,6 +1683,11 @@ export default async (req) => {
         const cls2 = await ensureClass(nc);
         patch.class_name = nc;
         patch.class_id = cls2 ? cls2.id : null;
+        // 同步多班列表：主班一定在列表里（旧班保留为附加班，不丢）
+        const keep = (Array.isArray(t0.class_names) ? t0.class_names.slice() : []);
+        if (t0.class_name && keep.indexOf(t0.class_name) < 0) keep.unshift(t0.class_name);
+        if (keep.indexOf(nc) < 0) keep.push(nc);
+        patch.class_names = keep.filter(function (x) { return x && String(x).trim(); });
       }
       if (body.student_code != null) {
         const sc = clean(body.student_code, 30);
@@ -1673,6 +1699,35 @@ export default async (req) => {
         const nn = clean(body.nickname, 30);
         if (nn) patch.nickname = nn;
       }
+      // 多班：追加 / 移出某个班级（不动主班，除非移出的正是主班）
+      const curList = (function () {
+        const a = Array.isArray(t0.class_names) ? t0.class_names.slice() : [];
+        if (t0.class_name && a.indexOf(t0.class_name) < 0) a.unshift(t0.class_name);
+        return a.filter(function (x) { return x && String(x).trim(); });
+      })();
+      let nextList = null;
+      if (body.add_class != null) {
+        const ac = clean(body.add_class, 30);
+        if (!ac) return json(400, { error: "要加入的班级不能为空" });
+        if (!classAllowed(actor, ac)) return json(403, { error: "目标班级不在你的管辖范围" });
+        await ensureClass(ac);
+        nextList = curList.slice();
+        if (nextList.indexOf(ac) < 0) nextList.push(ac);
+        if (!patch.class_name && !t0.class_name) { patch.class_name = ac; }
+      }
+      if (body.remove_class != null) {
+        const rc = clean(body.remove_class, 30);
+        if (!rc) return json(400, { error: "要移出的班级不能为空" });
+        nextList = (nextList || curList).filter(function (x) { return x !== rc; });
+        if ((patch.class_name || t0.class_name) === rc) patch.class_name = nextList[0] || "";
+      }
+      if (nextList) {
+        patch.class_names = nextList;
+        const main = patch.class_name != null ? patch.class_name : (t0.class_name || "");
+        if (main) { patch.class_name = main; const c3 = await ensureClass(main); patch.class_id = c3 ? c3.id : null; }
+        else { patch.class_id = null; }
+      }
+
       if (!Object.keys(patch).length) return json(400, { error: "没有需要修改的字段" });
       if (patch.real_name && !patch.nickname && !t0.nickname) patch.nickname = patch.real_name;
       const up1 = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id), {

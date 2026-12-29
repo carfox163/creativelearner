@@ -117,7 +117,7 @@
     try {
       var uid = session && session.user && session.user.id;
       if (!uid) return null;
-      var q = SUPABASE_URL + "/rest/v1/profiles?select=id,student_no,real_name,nickname,class_name,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at&id=eq." + encodeURIComponent(uid) + "&limit=1";
+      var q = SUPABASE_URL + "/rest/v1/profiles?select=id,student_no,real_name,nickname,class_name,class_names,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at&id=eq." + encodeURIComponent(uid) + "&limit=1";
       var r = await fetch(q, {
         headers: {
           apikey: SUPABASE_ANON_KEY,
@@ -126,7 +126,13 @@
       });
       if (!r.ok) return null;
       var rows = await r.json().catch(function () { return null; });
-      return (Array.isArray(rows) && rows[0]) ? rows[0] : null;
+      var row = (Array.isArray(rows) && rows[0]) ? rows[0] : null;
+      if (row) row.classes = (function () {
+        var a = Array.isArray(row.class_names) ? row.class_names.filter(function (x) { return x && String(x).trim(); }) : [];
+        if (a.length) return a;
+        return row.class_name ? [row.class_name] : [];
+      })();
+      return row;
     } catch (e) { return null; }
   }
 
@@ -141,8 +147,16 @@
     if (!c) return null;
     var s2 = await getSession();
     if (!s2) return null;
-    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at").eq("id", s2.user.id).single();
-    if (res && res.data) { profileCache = res.data; return profileCache; }
+    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,class_names,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at").eq("id", s2.user.id).single();
+    if (res && res.data) {
+      var d0 = res.data;
+      d0.classes = (function () {
+        var a = Array.isArray(d0.class_names) ? d0.class_names.filter(function (x) { return x && String(x).trim(); }) : [];
+        if (a.length) return a;
+        return d0.class_name ? [d0.class_name] : [];
+      })();
+      profileCache = d0; return profileCache;
+    }
     return null;
   }
 
@@ -187,6 +201,12 @@
     var signed = await signIn(account, pwd);
     if (signed && signed.ok) {
       signed.class_name = data.class_name || "";
+      // 一个学生可加入多个班级：class_names 为准（老账号回落主班）
+      signed.classes = (function () {
+        var arr = Array.isArray(data.class_names) ? data.class_names.filter(function (x) { return x && String(x).trim(); }) : [];
+        if (arr.length) return arr;
+        return data.class_name ? [data.class_name] : [];
+      })();
       signed.message = data.message || "";
     }
     return signed;

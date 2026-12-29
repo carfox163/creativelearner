@@ -147,7 +147,7 @@ async function resolveUser(req) {
 
   const pu = await fetch(
     SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
-      "&select=id,student_no,student_code,real_name,nickname,role,class_name,scope_classes,banned&limit=1",
+      "&select=id,student_no,student_code,real_name,nickname,role,class_name,class_names,scope_classes,banned&limit=1",
     { headers: sbHeaders() }
   );
   const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
@@ -165,6 +165,12 @@ async function resolveUser(req) {
       realName: p.real_name || "",
       role: p.role || "student",
       class_name: p.class_name || "",
+      // 一个学生可加入多个班级：class_names 为准（老账号回落主班 class_name）
+      classes: (function () {
+        const arr = Array.isArray(p.class_names) ? p.class_names.filter(function (x) { return x && String(x).trim(); }) : [];
+        if (arr.length) return arr;
+        return p.class_name ? [p.class_name] : [];
+      })(),
       scope: normScope(p.scope_classes)
     }
   };
@@ -413,8 +419,9 @@ export default async (req) => {
   if (req.method === "GET" && action === "list") {
     let filter = "";
     if (!isStaff) {
-      if (!actor.class_name) return json(200, { items: [], my_class: "" });
-      filter = "&class_name=eq." + encodeURIComponent(actor.class_name) + "&status=eq.published";
+      const myCls = (actor.classes && actor.classes.length) ? actor.classes : (actor.class_name ? [actor.class_name] : []);
+      if (!myCls.length) return json(200, { items: [], my_class: "", my_classes: [] });
+      filter = "&class_name=in.(" + myCls.map(encodeURIComponent).join(",") + ")&status=eq.published";
     } else if (actor.role === "teacher") {
       if (!actor.scope.length) return json(200, { items: [], my_class: "", role: actor.role, submissions: {},
         hint: "账号还没有被指派班级，请联系管理员设置管辖班级" });
@@ -506,6 +513,7 @@ export default async (req) => {
     return json(200, {
       items: Array.isArray(items) ? items : [],
       my_class: actor.class_name,
+      my_classes: (actor.classes && actor.classes.length) ? actor.classes : (actor.class_name ? [actor.class_name] : []),
       role: actor.role,
       submissions: mine,
       pending_total: pendingTotal,
@@ -522,7 +530,10 @@ export default async (req) => {
     const rows = up.ok ? await up.json().catch(function () { return []; }) : [];
     const hw = Array.isArray(rows) ? rows[0] : null;
     if (!hw) return json(404, { error: "作业不存在或已删除" });
-    if (!isStaff && hw.class_name !== actor.class_name) return json(403, { error: "这不是你所在班级的作业" });
+    if (!isStaff) {
+      const mine = (actor.classes && actor.classes.length) ? actor.classes : (actor.class_name ? [actor.class_name] : []);
+      if (mine.indexOf(hw.class_name) < 0) return json(403, { error: "这不是你所在班级的作业" });
+    }
     if (isStaff && !inScope(actor, hw.class_name)) return json(403, { error: "不在你的管辖班级范围" });
 
     let sub = null;

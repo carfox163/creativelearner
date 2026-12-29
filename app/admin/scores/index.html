@@ -252,6 +252,8 @@
     dimOn={practice:p,homework:h,exam:e};
   }
   function composite(r){
+    // 三项都没有任何记录（新入班/还没参加任何练习与作业）：显示「—」，不能显示 0.0 误判不及格
+    if(r.avg_score==null && Number(r.homework_count||0)===0 && Number(r.exam_count||0)===0) return null;
     var w = weightOf(r.class_name||"");
     var parts=[], ws=[];
     function add(v,wt,on){ if(!on) return; parts.push(v==null?0:Number(v)); ws.push(Number(wt)); }
@@ -299,6 +301,11 @@
     if(!pv&&!hv&&!ev){ msg.textContent="三项都留空＝按三项平均，无需保存"; return; }
     await freshToken();
     var hp={"Content-Type":"application/json"}; if(token) hp["Authorization"]="Bearer "+token;
+    var wsum=(Number(pv)||0)+(Number(hv)||0)+(Number(ev)||0);
+    if(wsum>0 && Math.abs(wsum-100)>0.01){
+      // 接口按比例归一化（Σv×w / Σw），不是必须等于 100；这里明确告诉老师实际口径，避免「合计 80%」引起误解
+      say("注意：三项合计 "+wsum+"%，系统按比例归一化计算（相当于 "+Math.round((Number(pv)||0)/wsum*100)+" / "+Math.round((Number(hv)||0)/wsum*100)+" / "+(100-Math.round((Number(pv)||0)/wsum*100)-Math.round((Number(hv)||0)/wsum*100))+"），如想按整数百分比请把三项改成合计 100。", false);
+    }
     var res=await fetch("/api/homework?action=set-grade-weights",{method:"POST",headers:hp,
       body:JSON.stringify({action:"set-grade-weights",class_name:(cls==="_default"?"":cls),
         practice:Number(pv||0),homework:Number(hv||0),exam:Number(ev||0)})});
