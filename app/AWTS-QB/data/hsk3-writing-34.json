@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "writing",
+    "file": "hsk3-writing-34.json",
+    "title": "HSK3 写作 · 我喜欢的一首歌",
+    "task_kind": "zh_essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "写作",
+      "中文写作",
+      "80-130字",
+      "HSK3 书写"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+    "stem": "请以「我喜欢的一首歌」为题写一段话，80-120 字。",
+    "requirements": [
+      "写清歌的名字和你喜欢的原因",
+      "用上「虽然……但是……」"
+    ]
+  },
+  "reference": {
+    "model": "我最喜欢的一首歌是《朋友》。它的调子很好听，歌词也很感人。每次我心情不好的时候，就会戴上耳机听一遍。听完以后，我觉得朋友对我很重要，也更珍惜和他们在一起的时间。我常常跟着一起唱，虽然唱得不太好。",
+    "notes": [
+      "先说喜欢的歌，再说喜欢的原因",
+      "句子短一些，说清楚即可"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构清楚",
+      "max": 4,
+      "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+    },
+    {
+      "dim": "language",
+      "name": "语言通顺",
+      "max": 4,
+      "desc": "句子通顺，用词准确，少病句，有细节描写"
+    },
+    {
+      "dim": "accuracy",
+      "name": "标点书写",
+      "max": 2,
+      "desc": "标点使用正确，格式规范，卷面整洁"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

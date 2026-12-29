@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "writing",
+    "file": "hsk3-writing-40.json",
+    "title": "HSK3 写作 · 给妈妈的一封信",
+    "task_kind": "zh_essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "写作",
+      "中文写作",
+      "80-130字",
+      "HSK3 书写"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 20
+  },
+  "task": {
+    "direction": "请按题目要求写一段中文，注意字数与语句完整。",
+    "stem": "请以「给妈妈的一封信」为题写一段话，80-120 字。",
+    "requirements": [
+      "写出对妈妈想说的话",
+      "用上「谢谢您」"
+    ]
+  },
+  "reference": {
+    "model": "妈妈：谢谢您每天给我做饭，陪我写作业。上次我生病，您一直守在我身边，一夜都没睡好。我以后会自己整理房间，也少让您操心。我会好好读书，长大以后好好照顾您。您的孩子。",
+    "notes": [
+      "书信开头称呼、结尾署名",
+      "语气真诚，不用太长"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "围绕题目写作，中心明确，材料具体，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构清楚",
+      "max": 4,
+      "desc": "分段合理，先写什么后写什么清楚，首尾照应"
+    },
+    {
+      "dim": "language",
+      "name": "语言通顺",
+      "max": 4,
+      "desc": "句子通顺，用词准确，少病句，有细节描写"
+    },
+    {
+      "dim": "accuracy",
+      "name": "标点书写",
+      "max": 2,
+      "desc": "标点使用正确，格式规范，卷面整洁"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
