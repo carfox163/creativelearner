@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-45.json",
+    "title": "HSK3 翻译 · 夏天",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "夏天很热，太阳从早到晚照着。中午街上人少，大家都待在屋里吹风扇。我最爱傍晚出门，风凉下来，街上热闹起来。冰西瓜放在冰箱里，切开后吃一口很舒服。暑假我打算多读书、少出门。虽然出汗多，可夏天的傍晚和水果，都让我舍不得这个季节。",
+    "requirements": [
+      "季节—活动—感受",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "Summer is very hot, and the sun shines from morning to evening. At noon there are few people on the street, and everyone stays indoors blowing the fan. I love going out in the evening; the wind cools down, and the street grows lively. Cold watermelon is kept in the fridge, and one bite after cutting it is comfortable. In the summer holiday I plan to read more books and go out less. Though I sweat more, the evenings and fruit of summer make me reluctant to leave this season.",
+    "notes": [
+      "「风扇」fan",
+      "「西瓜」watermelon",
+      "「舍不得」reluctant to leave"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

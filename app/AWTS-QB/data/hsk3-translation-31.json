@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-31.json",
+    "title": "HSK3 翻译 · 我的房间",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "我的房间不大，但是很干净。一张床在左边，书桌在窗户旁边。桌上有台灯、书和一杯水。墙上贴着一张地图。窗户外面有一棵树，早上可以看见阳光。我每天放学先回房间写作业，晚上十点睡觉。房间虽然小，我却很喜欢住在这里。",
+    "requirements": [
+      "地点—物品—日常顺序",
+      "短句为主"
+    ]
+  },
+  "reference": {
+    "model": "My room is not big, but it is very clean. A bed is on the left, and the desk is by the window. On the desk there is a lamp, some books and a glass of water. A map is on the wall. Outside the window there is a tree, and I can see the sunlight in the morning. Every day after school I go back to the room to do my homework first, and go to bed at ten at night. The room is small, but I like living here very much.",
+    "notes": [
+      "「左边」on the left",
+      "「一杯水」a glass of water",
+      "结尾转折保留"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

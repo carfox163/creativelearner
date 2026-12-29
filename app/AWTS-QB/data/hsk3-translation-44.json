@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-44.json",
+    "title": "HSK3 翻译 · 宿舍",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "我住宿舍，房间里有四张床，我和三位同学合住。每人一个书桌，放着课本和台灯。窗边摆了两盆绿植，屋子里显得有生气。晚上大家聊一会儿天，十点前关灯休息。宿舍不大，可收拾得整齐。和同学住在一起，我学会了互相照应，平时也不孤单。",
+    "requirements": [
+      "布局—作息—感受",
+      "短句为主"
+    ]
+  },
+  "reference": {
+    "model": "I live in the dormitory. There are four beds in the room, and I share it with three classmates. Each person has a desk with textbooks and a lamp. Two potted green plants stand by the window, making the room lively. In the evening we chat for a while and turn off the light before ten to rest. The dormitory is not big, but it is kept tidy. Living with classmates, I learned to look out for one another, and I am not lonely usually.",
+    "notes": [
+      "「合住」share",
+      "「绿植」green plant",
+      "「关灯」turn off the light"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

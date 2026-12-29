@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-41.json",
+    "title": "HSK3 翻译 · 周末计划",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "周末我打算先把作业做完，再帮家里做些家务。上午看一本课外书，下午约同学去公园散步。我还想给老家打个电话，问问爷爷奶奶身体怎么样。计划不能只写在纸上，要一天天做到。安排好这些，周末就不会浪费时间。休息、学习和陪伴家人，都放在这两天里。",
+    "requirements": [
+      "计划条目",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "At the weekend I plan to finish my homework first, then help with housework. In the morning I read an extracurricular book, and in the afternoon I ask classmates to walk in the park. I also want to call my hometown to ask how my grandparents are. A plan must not stay only on paper but be carried out day by day. With these arranged, the weekend will not be wasted. Rest, study and family company are all put into these two days.",
+    "notes": [
+      "「家务」housework",
+      "「课外书」extracurricular book",
+      "结尾总结"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

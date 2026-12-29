@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-48.json",
+    "title": "HSK3 翻译 · A Weekend Trip",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "英译中",
+      "80-150字",
+      "HSK3 翻译"
+    ],
+    "words_min": 50,
+    "words_max": 80,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+    "stem": "Last weekend my family took a short trip to the lake. We left early on Saturday morning and drove for two hours. The water was blue, and the hills around it were green. We walked along the shore, ate a simple lunch and fed the ducks. In the afternoon the wind picked up, so we packed up and drove home. We were tired, but all of us felt relaxed.",
+    "requirements": [
+      "叙事顺序",
+      "过去时转时间词"
+    ]
+  },
+  "reference": {
+    "model": "上个周末，我们一家人去湖边做了一次短途旅行。星期六早上很早就出发，开车走了两个小时。湖水很蓝，周围的山是绿的。我们沿着岸边散步，吃了简单的午饭，还喂了鸭子。下午风大了起来，我们收拾东西开车回家。大家虽然累，却都觉得很放松。",
+    "notes": [
+      "「shore」岸边",
+      "「pack up」收拾",
+      "结尾转折"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-34.json",
+    "title": "HSK3 翻译 · 雨天",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "今天下雨，天气有点凉。我早上出门带了伞，可是风很大，伞有些难撑。公交车上乘客不多，大家都安静地坐着。到了学校，鞋边有点湿。课间我望着窗外，看雨水打在地上。雨天让人想慢下来，在屋里看看书、听听音乐，也很舒服。",
+    "requirements": [
+      "天气—出行—感受",
+      "过去时与现在时区分"
+    ]
+  },
+  "reference": {
+    "model": "It rains today, and the weather is a little cool. I took an umbrella when I went out in the morning, but the wind is strong, and the umbrella is a little hard to hold. On the bus there are not many passengers, and everyone sits quietly. Reaching school, the edges of my shoes are a little wet. During the break I look out of the window at the rain falling on the ground. A rainy day makes one want to slow down, and reading books or listening to music indoors is also comfortable.",
+    "notes": [
+      "「撑伞」hold the umbrella",
+      "「乘客」passenger",
+      "结尾感受"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

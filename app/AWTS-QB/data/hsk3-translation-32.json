@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-32.json",
+    "title": "HSK3 翻译 · 一杯咖啡",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "早上我喜欢喝一杯咖啡。杯子放在桌子上，咖啡有点热，我先放一会儿。窗外下着小雨，路上行人不多。我坐在椅子上，慢慢喝完这杯咖啡。喝完以后，我看看时间，准备出门上班。这样的早晨让我心情很好，一天都有精神。",
+    "requirements": [
+      "动作先后清楚",
+      "一般现在时"
+    ]
+  },
+  "reference": {
+    "model": "In the morning I like to drink a cup of coffee. The cup is on the table, and the coffee is a little hot, so I let it sit for a while. Outside the window it is raining lightly, and there are not many people on the road. I sit on the chair and finish the cup slowly. After drinking, I look at the time and get ready to go to work. This kind of morning makes me feel good, and I have energy all day.",
+    "notes": [
+      "「有点热」a little hot",
+      "「放一会儿」let it sit",
+      "结尾心情译出"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

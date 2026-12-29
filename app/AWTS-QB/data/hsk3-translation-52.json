@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-52.json",
+    "title": "HSK3 翻译 · A Nice Gift",
+    "task_kind": "ec_to_ce",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "英译中",
+      "80-150字",
+      "HSK3 翻译"
+    ],
+    "words_min": 50,
+    "words_max": 80,
+    "time_min": 15,
+    "ans_lang": "zh"
+  },
+  "task": {
+    "direction": "将下面这段英文译成中文，注意汉语的表达习惯。",
+    "stem": "Last Friday was my birthday. A few friends came to my home in the afternoon. We ate cake and talked about school. Before they left, one friend gave me a card and a small notebook. I opened the card and read the warm words inside. It was not an expensive gift, but it made me feel remembered. I kept it on my desk.",
+    "requirements": [
+      "过去时",
+      "情感自然"
+    ]
+  },
+  "reference": {
+    "model": "上星期五是我生日。下午几个朋友来我家。我们吃了蛋糕，聊了学校里的事。临走前，一位朋友送我一张卡片和一个小本子。我打开卡片，读着里面暖心的话。礼物不贵，可它让我觉得被人惦记。我把它放在了书桌上。",
+    "notes": [
+      "「warm words」暖心的话",
+      "「remembered」被惦记",
+      "结尾动作"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

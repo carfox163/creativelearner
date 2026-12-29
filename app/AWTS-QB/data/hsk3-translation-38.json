@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-38.json",
+    "title": "HSK3 翻译 · 图书馆",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "图书馆在教学楼后面，房子不大却很安静。进门要先换借阅卡，再上楼找书。书架上摆着小说和历史书，靠窗有一排座位。我借了一本故事书，坐在角落慢慢看。馆里只听见翻书的声音。离开时我把书放回原处，明天课间再来。这里很适合安静地学习。",
+    "requirements": [
+      "入馆—找书—离开",
+      "短句为主"
+    ]
+  },
+  "reference": {
+    "model": "The library is behind the teaching building. It is not big but very quiet. Inside the door I first change the borrowing card, then go upstairs to find books. The shelves hold novels and history books, with a row of seats by the window. I borrow a storybook and read slowly in the corner. In the room only the sound of turning pages is heard. When I leave, I put the book back in place and will come again tomorrow during the break. This place is good for quiet study.",
+    "notes": [
+      "「借阅卡」borrowing card",
+      "「角落」corner",
+      "结尾评价"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "hsk3",
+    "type": "translation",
+    "file": "hsk3-translation-42.json",
+    "title": "HSK3 翻译 · 买衣服",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "HSK3",
+      "翻译",
+      "中译英",
+      "60-100字",
+      "HSK3 翻译"
+    ],
+    "words_min": 40,
+    "words_max": 75,
+    "time_min": 15
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，句子可以短一些，注意时间与数量。",
+    "stem": "周末我去商场买一件外套。店里颜色很多，我试了两件，一件深色，一件浅色。最后我选了浅色那件，价钱不贵。店员帮我包好，我提着袋子出门。天气转凉，这件外套正好穿上。买完衣服，我顺路买了杯热饮，心里很满足。下次换季，我还想再来看看。",
+    "requirements": [
+      "挑选—成交—心情",
+      "过去时为主"
+    ]
+  },
+  "reference": {
+    "model": "At the weekend I go to the mall to buy a coat. There are many colours in the shop, and I try on two: one dark and one light. In the end I choose the light one, and it is not expensive. The shop assistant wraps it for me, and I carry the bag out. The weather is turning cool, and this coat is just right to wear. After buying it, I buy a hot drink on the way and feel satisfied. Next season change, I want to come again.",
+    "notes": [
+      "「试穿」try on",
+      "「店员」shop assistant",
+      "「换季」season change"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-hsk3",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
