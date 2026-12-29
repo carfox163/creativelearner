@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-60.json",
+    "title": "雅思翻译 · 城市更新",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "城市更新",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "城市更新强调在保留历史风貌的基础上改善居住条件。老旧小区加装设施、整治环境，旧厂房改造为创意园区和公共空间。更新过程保留街巷肌理与代表性建筑，延续城市记忆。改造后生活更加便利，区域因文化与商业活动重新活跃。有机更新使城市在发展中守住自身的文化脉络。",
+    "requirements": [
+      "论述类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Urban renewal improves housing while preserving historic character. Old compounds get facilities and cleaner surroundings, and former factories become creative parks and public spaces. The process keeps the street fabric and representative buildings, carrying on city memory. After renovation, life is easier and the area revives through cultural and commercial activity. Organic renewal lets the city keep its cultural roots as it develops.",
+    "notes": [
+      "城市更新 urban renewal",
+      "肌理 urban fabric",
+      "有机更新 organic renewal"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

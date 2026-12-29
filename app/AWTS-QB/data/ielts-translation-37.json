@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-37.json",
+    "title": "雅思翻译 · 青年就业",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "青年就业",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "青年失业是许多经济体面临的结构性问题。毕业生缺乏工作经验，专业技能与岗位需求之间存在差距。职业培训、实习项目与校企合作有助于缩小这一差距。经济结构转型也在创造新的职业方向。政府与企业共同提供机会，帮助青年积累经验、平稳进入职场，是降低长期失业风险的关键。",
+    "requirements": [
+      "论述类",
+      "保留问题与对策"
+    ]
+  },
+  "reference": {
+    "model": "Youth unemployment is a structural issue in many economies. Graduates lack work experience, and their skills fall short of job requirements. Vocational training, internships and school-enterprise cooperation help narrow the gap. Economic transformation is also creating new career directions. It is the key to lowering long-term unemployment that governments and firms provide opportunities, helping young people gain experience and enter the workplace smoothly.",
+    "notes": [
+      "青年失业 youth unemployment",
+      "实习 internship",
+      "结构性问题 structural issue"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

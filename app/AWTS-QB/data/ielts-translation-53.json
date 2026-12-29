@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-53.json",
+    "title": "雅思翻译 · 公共健康",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "公共健康",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "公共健康关注人群整体的健康状况，通过预防、宣传和医疗保障降低疾病风险。疫苗接种、传染病防控和健康教育是常见手段。健康行为与环境、生活方式密切相关，个体选择受到家庭和社会影响。完善医疗体系、改善居住环境，有助于提升整体健康水平。公共政策应兼顾个体权利与群体利益。",
+    "requirements": [
+      "论述类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Public health concerns the health of populations, reducing disease risk through prevention, publicity and medical security. Vaccination, infectious disease control and health education are common measures. Healthy behaviour links to environment and lifestyle, and individual choices are shaped by family and society. Better medical systems and housing improve overall health. Public policy should balance individual rights and group interests.",
+    "notes": [
+      "公共健康 public health",
+      "疫苗接种 vaccination",
+      "传染病防控 infectious disease control"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

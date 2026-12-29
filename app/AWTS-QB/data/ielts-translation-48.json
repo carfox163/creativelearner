@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-48.json",
+    "title": "雅思翻译 · 水资源管理",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "水资源管理",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "水资源是农业、工业和生活的基础。人口增长与气候变化使部分地区供水紧张。提高灌溉效率、减少管网泄漏、推广节水设备，有助于缓解压力。水质保护与污染治理同样重要。合理定价、循环利用和公众意识共同作用，才能保障长期用水安全。水资源管理需要区域协作与长期规划。",
+    "requirements": [
+      "说明论述类",
+      "保留对策"
+    ]
+  },
+  "reference": {
+    "model": "Water is the basis of agriculture, industry and daily life. Population growth and climate change have strained water supply in some regions. Raising irrigation efficiency, cutting pipe leaks and promoting water-saving equipment ease pressure. Water quality protection and pollution control are equally important. Reasonable pricing, recycling and public awareness together ensure long-term water security. Water management needs regional cooperation and long-term planning.",
+    "notes": [
+      "水资源 water resources",
+      "灌溉 irrigation",
+      "节水设备 water-saving equipment"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

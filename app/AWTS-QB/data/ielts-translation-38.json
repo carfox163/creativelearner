@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-38.json",
+    "title": "雅思翻译 · 人口老龄化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "人口老龄化",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "人口老龄化对医疗、护理和社会保障提出更高要求。家庭规模缩小，传统居家照料难以独力承担，社会化养老逐渐成为补充。社区日间照料、机构护理与上门服务不断完善。延长劳动参与、完善保险体系和发展养老产业，是应对老龄化的主要方向。保障老年人口的生活质量，同时减轻家庭负担，需要多方长期协作。",
+    "requirements": [
+      "论述类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Population ageing raises higher demands for medical care, nursing and social security. As families shrink, home care alone cannot cope, and socialised elderly care has gradually become a complement. Community day-care, institutional nursing and home-visit services have improved. Extending labour participation, improving insurance and developing the care industry are the main responses. Ensuring seniors' quality of life while easing family burdens requires long-term cooperation among many parties.",
+    "notes": [
+      "老龄化 ageing",
+      "社会化养老 socialised elderly care",
+      "保险体系 insurance system"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

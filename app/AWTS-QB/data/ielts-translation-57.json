@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-57.json",
+    "title": "雅思翻译 · 社区服务",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "社区服务",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "社区是居民生活的基本单元。便民服务涵盖养老陪护、维修、文化活动与纠纷协调。志愿者和工作人员走访住户，了解老人与困难家庭的需求。数字平台让报修、咨询和通知更加便捷。完善的社区服务改善居住体验，也增强邻里联系与归属感。",
+    "requirements": [
+      "说明类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "The community is the basic unit of daily life. Convenient services cover elderly care, repairs, cultural activities and dispute mediation. Volunteers and workers visit homes to learn the needs of seniors and struggling families. Digital platforms make repairs, advice and notices easier. Sound community services improve living experience and strengthen neighbourly ties and belonging.",
+    "notes": [
+      "社区服务 community service",
+      "纠纷协调 mediation",
+      "归属感 sense of belonging"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

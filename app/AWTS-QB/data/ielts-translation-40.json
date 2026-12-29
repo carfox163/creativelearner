@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-40.json",
+    "title": "雅思翻译 · 技术与隐私",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "技术与隐私",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "数字服务收集大量个人数据，用于推荐与优化产品。用户对信息用途往往了解有限，授权时也难以逐项选择。数据泄露与滥用可能损害个人权益。平台须明确告知用途、加强加密与权限管理，个人应增强保护意识。技术发展不应以牺牲隐私为代价，安全与便利需要在制度层面取得平衡。",
+    "requirements": [
+      "论述类",
+      "保留问题与对策"
+    ]
+  },
+  "reference": {
+    "model": "Digital services collect large amounts of personal data to recommend and improve products. Users often know little about how data is used and cannot choose item by item when authorising. Leaks and misuse may harm individual rights. Platforms must state purposes clearly, strengthen encryption and access control, while individuals should raise awareness of protection. Technology should not develop at the cost of privacy, and security and convenience must be balanced through regulation.",
+    "notes": [
+      "隐私 privacy",
+      "授权 authorisation",
+      "权限管理 access control"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

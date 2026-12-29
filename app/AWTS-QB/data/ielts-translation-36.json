@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-36.json",
+    "title": "雅思翻译 · 环境保护",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "环境保护",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "环境问题跨越国界，需要各国协作应对。污染、资源消耗与生态退化相互关联，仅靠单一措施难以奏效。企业应改进生产工艺、减少排放，个人也可通过节约能源、分类垃圾降低影响。政策法规、技术投入与公众意识共同作用，才能在发展与保护之间取得平衡。可持续发展要求当代人在满足自身需求的同时，不损害后代的生存环境。",
+    "requirements": [
+      "论述类",
+      "保留因果与建议"
+    ]
+  },
+  "reference": {
+    "model": "Environmental issues cross borders and require international cooperation. Pollution, resource consumption and ecological degradation are linked, and single measures are rarely effective. Firms should improve production and cut emissions, while individuals can reduce their impact through energy saving and waste sorting. Regulation, technology and public awareness must work together to balance development and protection. Sustainable development means meeting present needs without harming the environment for future generations.",
+    "notes": [
+      "环境保护 environmental protection",
+      "生态退化 ecological degradation",
+      "可持续发展 sustainable development"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-45.json",
+    "title": "雅思翻译 · 城市绿地",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "城市绿地",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "绿地在城市环境中承担着多重功能。公园与行道树调节气温、净化空气，为居民提供休闲空间。高密度城区土地紧张，绿地往往被压缩。规划中预留公园、林带和屋顶绿化，有助于改善居住环境。绿地不仅美化市容，也缓解工作压力、促进邻里交往，是城市宜居性的重要组成部分。",
+    "requirements": [
+      "环境说明类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Green spaces serve multiple functions in the urban environment. Parks and street trees regulate temperature, purify air and provide leisure space. In dense districts, land is tight and green space is often reduced. Reserving parks, wood belts and rooftop greening in planning improves living conditions. Green spaces beautify the city, relieve work pressure and encourage neighbourly contact, forming an important part of urban livability.",
+    "notes": [
+      "绿地 green space",
+      "屋顶绿化 rooftop greening",
+      "宜居性 livability"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

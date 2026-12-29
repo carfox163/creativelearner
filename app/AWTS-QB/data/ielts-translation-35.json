@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-35.json",
+    "title": "雅思翻译 · 工作与生活平衡",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "工作与生活平衡",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "工作压力与个人生活的平衡，是现代劳动者普遍关注的问题。过长的工时会挤占休息与家庭时间，影响身心健康。弹性作息、远程办公和合理休假被视为缓解压力的方式。企业开始关注员工效率而非单纯加班时长，员工也追求更可持续的工作节奏。合理的边界管理，有助于提升满意度与长期产出。",
+    "requirements": [
+      "论述类",
+      "保留观点与建议"
+    ]
+  },
+  "reference": {
+    "model": "Balancing work and personal life concerns workers in the modern economy. Excessive working hours eat into rest and family time, harming physical and mental health. Flexible hours, remote work and reasonable leave are seen as ways to relieve pressure. Firms are paying attention to efficiency rather than mere overtime, while employees seek a more sustainable pace. Managing boundaries reasonably improves satisfaction and long-term output.",
+    "notes": [
+      "工作与生活平衡 work-life balance",
+      "弹性作息 flexible schedule",
+      "可持续 sustainable"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

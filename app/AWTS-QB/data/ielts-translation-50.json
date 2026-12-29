@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-50.json",
+    "title": "雅思翻译 · 绿色能源",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "绿色能源",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "化石能源消耗带来污染与碳排放，可再生能源成为替代方向。太阳能、风能和水电在部分地区已具备规模应用条件。电网建设、储能技术和成本控制是推广中的关键。能源结构转型需要长期投入，也应兼顾供电稳定。发展绿色能源，有助于减少排放、改善环境，是可持续发展的重要环节。",
+    "requirements": [
+      "科技论述类",
+      "保留因果"
+    ]
+  },
+  "reference": {
+    "model": "Fossil fuels cause pollution and carbon emissions, and renewables are an alternative. Solar, wind and hydro power are already scalable in some regions. Grid development, storage technology and cost control are key to adoption. Energy transition needs long-term investment while keeping supply stable. Developing green energy cuts emissions and improves the environment, forming an important part of sustainable development.",
+    "notes": [
+      "绿色能源 green energy",
+      "可再生能源 renewable energy",
+      "储能 energy storage"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

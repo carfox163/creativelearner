@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-33.json",
+    "title": "雅思翻译 · 电动汽车推广",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "电动汽车推广",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "电动汽车在多数市场的份额持续上升。与燃油车相比，电动车以电力驱动，尾气排放较低，使用成本相对节省。充电与换电网络逐步完善，缓解了车主对续航的顾虑。公共充电设施分布不均、车价偏高，仍是推广中的障碍。政策补贴、基础设施建设与技术改进共同决定了新能源汽车能否被更广泛接受。",
+    "requirements": [
+      "客观论述",
+      "保留数据与因果",
+      "语体正式"
+    ]
+  },
+  "reference": {
+    "model": "The market share of electric vehicles keeps rising in most markets. Compared with fuel cars, EVs run on electricity, produce lower tailpipe emissions and cost relatively less to operate. Charging and battery-swap networks have improved, easing concerns about cruising range. Uneven distribution of public chargers and high vehicle prices remain barriers to adoption. Subsidies, infrastructure and technical progress together determine whether new-energy vehicles are accepted more widely.",
+    "notes": [
+      "电动汽车 electric vehicles",
+      "续航 cruising range",
+      "补贴 subsidy"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

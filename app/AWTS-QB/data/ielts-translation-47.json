@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-47.json",
+    "title": "雅思翻译 · 跨文化交流",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "跨文化交流",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "国际交流通过留学、商务往来、展览与民间接触展开。不同文化在语言、习惯和价值观念上存在差异，理解需要时间。跨文化沟通应在尊重自身传统的同时，理解对方处境。影视、出版和互联网使普通人有机会接触异域文化。持续的对话与分享，有助于减少误解、增进相互信任。",
+    "requirements": [
+      "文化论述类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "International exchange takes place through study abroad, business, exhibitions and people-to-people contact. Cultures differ in language, habits and values, and understanding takes time. Cross-cultural communication should respect one's own tradition while understanding others' situations. Film, publishing and the internet let ordinary people reach foreign cultures. Ongoing dialogue and sharing help reduce misunderstanding and build mutual trust.",
+    "notes": [
+      "跨文化 cross-cultural",
+      "价值观念 values",
+      "相互信任 mutual trust"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

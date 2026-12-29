@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-41.json",
+    "title": "雅思翻译 · 文化遗产保护",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "文化遗产保护",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "文化遗产包括古建筑、遗址、典籍与传统技艺，是前人留下的共同财富。城市建设中，部分古迹面临损坏或搬迁压力。保护需要专业修缮技术，也需要法律与资金支持。合理利用与严格保护相结合，才能让遗产在当代继续发挥价值。开放参观、数字展示与教育传播，有助于公众理解遗产背后的历史。",
+    "requirements": [
+      "文化说明类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Cultural heritage, including ancient buildings, sites, classics and crafts, is a shared legacy from the past. In urban construction, some historic relics face damage or relocation pressure. Preservation needs professional restoration as well as legal and financial support. Combining reasonable utilisation with strict protection lets heritage keep its value today. Opening to visitors, digital display and education help the public understand the history behind it.",
+    "notes": [
+      "文化遗产 cultural heritage",
+      "修缮 restoration",
+      "合理利用 reasonable utilisation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

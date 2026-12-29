@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-39.json",
+    "title": "雅思翻译 · 公共交通",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "公共交通",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "公共交通是缓解城市拥堵的有效途径。地铁与公交线路网络完善后，居民更愿意放弃私人车辆。高效的公交系统缩短通勤时间，也降低了尾气排放。站点布局、换乘衔接和票价水平影响乘客选择。合理规划公共交通，配合步行与自行车设施，有助于城市在增长中保持通畅与宜居。",
+    "requirements": [
+      "说明论述类",
+      "保留因果"
+    ]
+  },
+  "reference": {
+    "model": "Public transport is an effective way to ease urban congestion. Once subway and bus networks are complete, residents are more willing to give up private cars. An efficient system shortens commutes and lowers exhaust emissions. Station layout, transfer links and fares affect travellers' choices. Sound public transport planning, combined with walking and cycling facilities, helps cities stay accessible and livable as they grow.",
+    "notes": [
+      "公共交通 public transport",
+      "通勤 commute",
+      "换乘 transfer"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

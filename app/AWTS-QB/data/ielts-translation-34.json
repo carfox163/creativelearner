@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-34.json",
+    "title": "雅思翻译 · 城市人口扩张",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "城市人口扩张",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "过去数十年，大量人口由乡村迁入城市。住房、交通与公共服务需求随之增长，城区不断向外扩展。城市在提供就业与机会的同时，也面临住房紧张、拥堵和环境压力。部分居民迁往郊区，借助通勤设施往返城区。如何平衡增长与宜居，是城市规划需要长期应对的课题。",
+    "requirements": [
+      "客观说明趋势与问题",
+      "语体正式"
+    ]
+  },
+  "reference": {
+    "model": "Over recent decades, large numbers of people have moved from rural areas to cities. Demand for housing, transport and public services has grown, and urban areas keep expanding outward. While cities offer jobs and opportunities, they also face housing pressure, congestion and environmental strain. Some residents move to the suburbs and commute to the city. Balancing growth with livability is a challenge urban planning must address over the long term.",
+    "notes": [
+      "人口扩张 population growth",
+      "郊区 suburbs",
+      "城市规划 urban planning"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

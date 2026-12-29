@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-51.json",
+    "title": "雅思翻译 · 博物馆数字化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "博物馆数字化",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "数字化使博物馆突破空间限制。高精度扫描让观众在线查看展品细节，虚拟展览汇集不同机构的藏品。数字资源便于研究与教学，也扩大了文化服务的覆盖范围。线下参观的现场氛围仍不可替代。线上与线下资源相互补充，使文化遗产以更灵活的方式被公众接触和理解。",
+    "requirements": [
+      "说明类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Digitalisation has freed museums from spatial limits. High-precision scanning lets viewers examine details online, and virtual exhibitions bring together pieces from different institutions. Digital resources aid research and teaching and widen cultural coverage. The on-site atmosphere of a physical visit remains irreplaceable. Online and offline resources complement each other, letting the public reach and understand heritage more flexibly.",
+    "notes": [
+      "数字化 digitalisation",
+      "虚拟展览 virtual exhibition",
+      "藏品 collection"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

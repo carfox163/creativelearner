@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-55.json",
+    "title": "雅思翻译 · 节约资源",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "节约资源",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "资源有限，节约使用是长期趋势。节约水电、减少包装和重复利用物品，都能降低消耗。生产端改进工艺、回收废料，消费端减少一次性用品和冲动购买。资源价格与回收机制影响节约行为。个人习惯、企业责任和政策引导共同作用，才能减轻环境压力，支撑可持续的经济增长。",
+    "requirements": [
+      "论述类",
+      "保留对策"
+    ]
+  },
+  "reference": {
+    "model": "Resources are limited, and conservation is a long-term trend. Saving water and electricity, cutting packaging and reusing goods reduce consumption. Producers improve processes and recycle waste; consumers reduce disposables and impulse buying. Resource prices and recycling systems affect conservation behaviour. Personal habits, corporate responsibility and policy guidance together ease environmental pressure and support sustainable growth.",
+    "notes": [
+      "节约资源 resource conservation",
+      "回收 recycling",
+      "一次性用品 disposable items"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

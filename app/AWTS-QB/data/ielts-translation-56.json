@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-56.json",
+    "title": "雅思翻译 · 人工智能与就业",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "人工智能与就业",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "人工智能正在改变岗位结构。规则明确、重复性高的工作较易被机器替代，需要判断、沟通和创造的岗位仍依赖人。技术淘汰部分传统职业，也催生新的方向。劳动者需要培训以掌握与 AI 协作的技能。如何帮助受影响者平稳转岗，是社会需要长期应对的问题。",
+    "requirements": [
+      "论述类",
+      "保留利弊"
+    ]
+  },
+  "reference": {
+    "model": "Artificial intelligence is changing the job structure. Rule-based, highly repetitive work is easier for machines to replace, while posts needing judgement, communication and creativity still rely on people. Technology eliminates some traditional occupations but creates new directions. Workers need training to collaborate with AI. Helping those affected change jobs smoothly is a long-term social challenge.",
+    "notes": [
+      "人工智能 artificial intelligence",
+      "重复性 repetitive",
+      "转岗 change jobs"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

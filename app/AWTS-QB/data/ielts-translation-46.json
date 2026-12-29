@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-46.json",
+    "title": "雅思翻译 · 远程工作",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "远程工作",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "远程办公借助网络完成工作，员工不必每日前往办公室。它省去了通勤时间，地点安排更加灵活，也为居住在郊区的人提供便利。远程工作削弱了面对面的团队协作，沟通更多依赖线上工具。自律与明确的进度管理是高效远程工作的前提。混合办公被视为兼顾灵活性与团队交流的折中方式。",
+    "requirements": [
+      "论述类",
+      "保留利弊"
+    ]
+  },
+  "reference": {
+    "model": "Remote work is completed through the internet, so employees need not commute to an office daily. It saves commuting time, allows flexible location and benefits those living in suburbs. Remote work weakens face-to-face teamwork, and communication relies more on online tools. Self-discipline and clear progress management are the basis of efficient remote work. Hybrid work is seen as a compromise balancing flexibility and team exchange.",
+    "notes": [
+      "远程工作 remote work",
+      "混合办公 hybrid work",
+      "进度管理 progress management"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

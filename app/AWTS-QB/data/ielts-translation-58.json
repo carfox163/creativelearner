@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-58.json",
+    "title": "雅思翻译 · 传统工艺创新",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "传统工艺创新",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "传统工艺在当代延续需要创新。设计师把古老纹样与材料技法结合现代审美，开发文具、饰品和家居产品。作坊与设计师合作，保留手工温度的同时改进实用性。新渠道使工艺产品接触更多消费者。传统与创新并非对立，重新设计的工艺能够进入现代生活并焕发活力。",
+    "requirements": [
+      "文化论述类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Traditional crafts need innovation to continue today. Designers combine ancient patterns and materials with modern aesthetics to develop stationery, accessories and home goods. Workshops cooperate with designers, keeping handcraft warmth while improving practicality. New channels expose crafts to more consumers. Tradition and innovation are not opposed: redesigned crafts can enter modern life and take on vitality.",
+    "notes": [
+      "传统工艺 traditional craft",
+      "纹样 patterns",
+      "实用性 practicality"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-43.json",
+    "title": "雅思翻译 · 消费主义",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "消费主义",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "商业广告不断刺激消费，商品更新换代速度加快。购买便利使人们倾向于即时满足，部分消费超出实际需要。过度消费带来资源浪费和环境压力，也可能加重经济负担。理性消费强调按需求选择、重视物品耐用与质量。认识广告影响、控制冲动购买，有助于形成更可持续的生活方式。",
+    "requirements": [
+      "论述类",
+      "保留观点"
+    ]
+  },
+  "reference": {
+    "model": "Advertising constantly stimulates consumption, and products are renewed at a faster pace. Easy buying encourages instant gratification, and some purchases go beyond real need. Over-consumption causes resource waste and environmental strain, while adding financial pressure. Rational consumption means choosing by need and valuing durability and quality. Recognising advertising influence and controlling impulse buying helps form a more sustainable lifestyle.",
+    "notes": [
+      "消费主义 consumerism",
+      "理性消费 rational consumption",
+      "冲动购买 impulse buying"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

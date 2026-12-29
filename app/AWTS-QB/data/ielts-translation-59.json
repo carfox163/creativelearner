@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-59.json",
+    "title": "雅思翻译 · 出行方式变迁",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "出行方式变迁",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "数十年来，出行方式发生了显著变化。步行、自行车之后，公交与私家车逐渐普及，地铁、高铁和网约车进一步缩短了行程。手机随时查询路线、预约车辆，交通效率大幅提高。出行选择增加的同时，拥堵与排放仍是城市面临的问题。公共交通与绿色出行配合，有助于保持交通通畅与环境质量。",
+    "requirements": [
+      "说明论述类",
+      "保留趋势"
+    ]
+  },
+  "reference": {
+    "model": "Over recent decades, travel modes have changed markedly. After walking and cycling, buses and private cars spread, and subways, high-speed rail and ride-hailing have shortened trips further. Routes are checked and cars booked on the phone, raising transport efficiency. While choices have grown, congestion and emissions remain urban problems. Public transport and green travel together help keep traffic flowing and protect the environment.",
+    "notes": [
+      "出行方式 travel modes",
+      "网约车 ride-hailing",
+      "绿色出行 green travel"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

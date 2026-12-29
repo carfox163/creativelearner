@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-42.json",
+    "title": "雅思翻译 · 教育公平",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "教育公平",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "教育资源在地区与群体之间分布不均。优质学校集中在城市，偏远地区在师资、设备和课程上存在差距。在线课程和远程教育为缩小差距提供了可能，但仍需网络与设备支撑。政策投入、教师流动和教材共享，有助于改善薄弱地区的办学条件。教育公平不仅关系个人发展，也影响社会流动与长期稳定。",
+    "requirements": [
+      "论述类",
+      "保留问题与对策"
+    ]
+  },
+  "reference": {
+    "model": "Educational resources are unevenly distributed across regions and groups. Quality schools concentrate in cities, while remote areas lag in teachers, equipment and courses. Online and distance learning offer a way to narrow the gap, but still need internet and devices. Policy investment, teacher mobility and textbook sharing help weaker areas. Educational equity affects not only individual development but also social mobility and long-term stability.",
+    "notes": [
+      "教育公平 educational equity",
+      "师资 teaching staff",
+      "社会流动 social mobility"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

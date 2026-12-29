@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-44.json",
+    "title": "雅思翻译 · 健康饮食",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "健康饮食",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "饮食习惯与长期健康密切相关。均衡摄入谷物、蔬菜、蛋白质和水果，减少高油高糖食物，有助于降低慢性病风险。现代快节奏生活中，加工食品和外卖较为常见，容易导致营养不均衡。规律用餐、控制份量和适量运动，是维护健康的基础。公共健康教育可以帮助公众形成合理的饮食观念。",
+    "requirements": [
+      "说明论述类",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Diet is closely linked to long-term health. A balanced intake of grains, vegetables, protein and fruit, with less fatty and sugary food, lowers the risk of chronic disease. In the fast-paced modern life, processed food and takeaway are common, often leading to unbalanced nutrition. Regular meals, portion control and exercise are the basis of good health. Public health education can help people form reasonable eating habits.",
+    "notes": [
+      "健康饮食 healthy diet",
+      "慢性病 chronic disease",
+      "营养不均衡 unbalanced nutrition"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

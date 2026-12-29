@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "ielts",
+    "type": "translation",
+    "file": "ielts-translation-32.json",
+    "title": "雅思翻译 · 远程教育",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "雅思",
+      "翻译",
+      "中译英",
+      "远程教育",
+      "140-180字",
+      "IELTS 学术语境"
+    ],
+    "words_min": 80,
+    "words_max": 135,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意数字、百分比与中文长句的处理。",
+    "stem": "在线课程使学习者能够跨越地域获取教育资源。学生可以按自己的节奏安排进度，反复观看讲解视频，查阅电子资料。偏远地区由此获得接触优质课程的机会。与此同时，线上学习也面临局限：缺少课堂互动，自律不足的学生容易分心，实践环节难以替代。学校通常将线上资源作为面授的补充，而非完全取代校园教学。",
+    "requirements": [
+      "客观论述利弊",
+      "语体正式",
+      "逻辑衔接"
+    ]
+  },
+  "reference": {
+    "model": "Online courses allow learners to access educational resources regardless of location. Students set their own pace, replay lecture videos and consult digital materials, which gives remote areas a chance to reach quality courses. Yet online study has its limits: classroom interaction is limited, students lacking self-discipline may be distracted, and practical work is hard to replace. Schools usually treat online resources as a complement to face-to-face teaching rather than a full substitute for campus education.",
+    "notes": [
+      "远程教育 distance learning",
+      "面授 face-to-face teaching",
+      "自律 self-discipline"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-ielts",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
