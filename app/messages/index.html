@@ -112,7 +112,10 @@
   // 按角色给不同的预设私信内容（写新私信时自动填充，可直接改）
   function applyPreset(){
     var role=(me&&me.role)||"student";
-    var cls=(me&&me.class_name)||"";
+    // 一个学生可在多个班级：预设文案里写全部班级
+    var clsArr=Array.isArray(me&&me.classes)?me.classes
+      :(Array.isArray(me&&me.class_names)?me.class_names:((me&&me.class_name)?[me.class_name]:[]));
+    var cls=clsArr.join("、");
     var who=(me&&(me.real_name||me.realName||me.name||me.nickname))||"";
     var acc=(me&&(me.student_no||me.account||me.login||me.email))||"";
     var box=document.getElementById("content");
@@ -126,7 +129,7 @@
     if(tip){
       if(role==="owner") tip.textContent="可直接在下方选择收件人发送处理结果；学生忘记密码也可由本班教师或管理员在后台一键重置（默认密码＝学号）。";
       else if(role==="teacher") tip.textContent="教师忘记密码只能由网站管理员重置（默认密码＝你的登录账号）；学生忘记密码可由你在后台一键重置（默认密码＝该生学号）。";
-      else tip.textContent="忘记密码？给老师发私信说明你的姓名、班级与账号，老师或管理员会在后台重置；默认密码＝你的学号，登录后请在「我的账号」里修改。";
+      else tip.textContent="忘记密码？给老师发私信说明你的姓名、班级与账号，老师或管理员会在后台重置；默认密码＝你的学号，登录后请在「我的账号」里修改。可发给「所在班级」的任意老师。";
     }
   }
 

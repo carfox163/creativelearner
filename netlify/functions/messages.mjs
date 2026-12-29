@@ -157,9 +157,10 @@ export default async (req) => {
       const tu = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=in.(teacher,owner)" +
         "&select=id,student_no,real_name,nickname,role,scope_classes,class_name,class_names&limit=200", { headers: sbHeaders() });
       const staff = tu.ok ? await tu.json().catch(function () { return []; }) : [];
+      let ownerDone = false;
       (Array.isArray(staff) ? staff : []).forEach(function (p) {
         if (p.id === actor.id) return;   // 不给本人出现在收件人里
-        if (p.role === "owner") { out.push({ id: p.id, name: "管理员", role: "owner" }); return; }
+        if (p.role === "owner") { if (ownerDone) return; ownerDone = true; out.push({ id: p.id, name: "管理员", role: "owner" }); return; }
         const sc = normScope(p.scope_classes);
         // 教师管辖范围与我的任一所在班有交集即可
         if (sc.indexOf("*") >= 0 || intersects(sc, actor.classes)) {
@@ -180,10 +181,8 @@ export default async (req) => {
       });
       const ou = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.owner&select=id,student_no,real_name,nickname&limit=20", { headers: sbHeaders() });
       const owners = ou.ok ? await ou.json().catch(function () { return []; }) : [];
-      (Array.isArray(owners) ? owners : []).forEach(function (p) {
-        if (p.id === actor.id) return;
-        out.push({ id: p.id, name: "管理员", role: "owner" });
-      });
+      const own = (Array.isArray(owners) ? owners : []).filter(function (p) { return p.id !== actor.id; })[0];
+      if (own) out.push({ id: own.id, name: "管理员", role: "owner" });
     }
     return json(200, { targets: out, me: actor });
   }

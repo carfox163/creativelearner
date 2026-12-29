@@ -1296,9 +1296,15 @@ export default async (req) => {
 
     let clsList = actor.role === "owner" ? [] : actor.scope.slice();
     if (actor.role === "owner") {
-      const cp = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=class_name&class_name=not.is.null&limit=5000", { headers: sbHeaders() });
+      // 班级清单一并收集附加班（class_names），避免只出现主班
+      const cp = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=class_name,class_names&limit=5000", { headers: sbHeaders() });
       const rows0 = cp.ok ? await cp.json().catch(function () { return []; }) : [];
-      clsList = Array.from(new Set((Array.isArray(rows0) ? rows0 : []).map(function (r) { return r.class_name; }).filter(Boolean))).sort();
+      const seen = {};
+      (Array.isArray(rows0) ? rows0 : []).forEach(function (r) {
+        if (r && r.class_name) seen[r.class_name] = 1;
+        (Array.isArray(r && r.class_names) ? r.class_names : []).forEach(function (c) { if (c) seen[c] = 1; });
+      });
+      clsList = Object.keys(seen).sort();
     }
     return json(200, { posts: Array.isArray(posts) ? posts : [], classes: clsList });
   }

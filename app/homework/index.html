@@ -199,12 +199,44 @@
       return;
     }
     var items=d.items||[],subs=d.submissions||{};
-    if(!items.length){ document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">暂无作业</div>'+
+    var box=document.getElementById("listBox"); box.innerHTML="";
+    // —— 班级筛选（学习台「我所在的班级」点班级进入即带 ?class=；多班时顶部给切换条）——
+    var clsWantRaw=(new URLSearchParams(location.search).get("class")||"").trim();
+    var clsWant=clsWantRaw;
+    if(clsWant && myCls.indexOf(clsWant)<0){
+      clsWant="";
+      var wb=document.createElement("div"); wb.className="clu-empty-d";
+      wb.style.cssText="margin:0 0 10px;padding:8px 12px;background:#fff6e5;border-left:4px solid #e0a03a;border-radius:6px";
+      wb.textContent="你已不在「"+clsWantRaw+"」这个班级了，已显示全部所在班的作业。";
+      box.appendChild(wb);
+    }
+    if(!items.length && !clsWant){ document.getElementById("listBox").innerHTML='<div class="clu-empty"><div class="clu-empty-t">暂无作业</div>'+
       '<div class="clu-empty-d">'+esc(myCls.join("、"))+' 暂时没有发布的作业或考试，老师发布后会自动出现。</div>'+
       '<div class="clu-empty-a"><a class="btn btn-primary" href="../AALTS-QB/">去听力题库自主学习/训练</a>'+
       '<a class="btn btn-ghost" href="../AARTS-QB/">去阅读题库自主学习/训练</a></div>'+
       '<div class="clu-empty-d" style="margin-top:8px">题库里的自主学习/训练过程与成果可按比例计入综合作业成绩（比例由任课教师设置）。</div></div>'; return; }
-    var box=document.getElementById("listBox");box.innerHTML="";
+    if(myCls.length>1||clsWant){
+      var bar=document.createElement("div");
+      bar.style.cssText="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center";
+      var mkBtn=function(label,cls,active){
+        var a=document.createElement("a");
+        a.className="btn btn-sm "+(active?"btn-primary":"btn-ghost");
+        a.href="../homework/"+ (cls?("?class="+encodeURIComponent(cls)):"");
+        a.textContent=label;
+        return a;
+      };
+      var cntOf=function(c){ return (d.items||[]).filter(function(x){ return c?x.class_name===c:true; }).length; };
+      bar.appendChild(mkBtn("全部所在班（"+cntOf("")+"）","",!clsWant));
+      myCls.forEach(function(c){ bar.appendChild(mkBtn(c+"（"+cntOf(c)+"）",c,clsWant===c)); });
+      box.appendChild(bar);
+    }
+    if(clsWant){
+      items=items.filter(function(x){ return x.class_name===clsWant; });
+      var fTip=document.createElement("div"); fTip.className="clu-empty-d";
+      fTip.style.cssText="margin:0 0 10px;padding:8px 12px;background:#f3faf9;border-left:4px solid #2ba39a;border-radius:6px";
+      fTip.textContent="当前只显示「"+clsWant+"」的作业与考试，共 "+items.length+" 份。";
+      box.appendChild(fTip);
+    }
     // 多班提示：一个学生可在多个班级，作业按班分别列出
     if(myCls.length>1){
       var tip=document.createElement("div"); tip.className="clu-empty-d";
@@ -226,7 +258,7 @@
       var st=sub?('<span class="badge ok">已提交'+(pv==null?"（待批）":"　"+pv+" 分（百分制）")+'</span>'):'<span class="badge warn">未提交</span>';
       var overdue=x.due_at&&Date.now()>new Date(x.due_at).getTime();
       div.innerHTML='<div style="flex:1;min-width:220px"><div class="t">'+esc(x.title)+' '+st+'</div>'+
-        '<div class="m">'+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 · 卷面 '+x.total_score+' 分 · '+(x.due_at?('截止 '+fmt(x.due_at)):'未设截止')+
+        '<div class="m">'+(myCls.length>1?('<b style="color:#14746d">'+esc(x.class_name||"未分班")+'</b> · '):"")+(x.kind==="exam"?"在线考试":"作业")+' · '+x.question_count+' 题 · 卷面 '+x.total_score+' 分 · '+(x.due_at?('截止 '+fmt(x.due_at)):'未设截止')+
         (overdue?(x.allow_late?"（可补交）":"（已过截止）"):"")+'</div>'+
         (x.instructions?('<div class="m">'+esc(x.instructions)+'</div>'):"")+'</div>';
       var b=document.createElement("button");
