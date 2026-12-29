@@ -301,6 +301,26 @@
     return (session && session.access_token) || "";
   }
 
+  // 同步取本地缓存的 access_token（不加载 SDK、不发网络）：用于首屏秒发请求，快过期时返回 null 交给 SDK 刷新
+  function peekToken() {
+    try {
+      var key = null;
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("sb-") === 0 && k.indexOf("-auth-token") > 0 && k.indexOf("-code-verifier") < 0) { key = k; break; }
+      }
+      if (!key) return null;
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o) return null;
+      var s = o.access_token ? o : (o.currentSession || o.session || null);
+      if (!s || !s.access_token) return null;
+      if (s.expires_at && (s.expires_at * 1000) < (Date.now() + 60000)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
   // 自助修改密码：先校验原密码，再用当前会话更新
   async function changePassword(oldPwd, newPwd) {
     var session = await getSession();
@@ -373,6 +393,7 @@
     uploadRecord: uploadRecord,
     fetchRecords: fetchRecords,
     getAccessToken: getAccessToken,
+    peekToken: peekToken,
     changePassword: changePassword,
     roleLabel: roleLabel,
     toolLabel: toolLabel,

@@ -204,9 +204,12 @@
   (async function boot(){
     var auth=await waitAuth(4000);
     if(!auth){gate("登录组件未加载，请刷新页面重试。");return;}
+    // 先同步取本地缓存令牌：命中就不必等 SDK 下载与刷新，首屏请求立刻发出
+    try{var pk=CLAuth.peekToken&&CLAuth.peekToken();if(pk&&pk.access_token)token=pk.access_token;}catch(e){}
     var tries=0;while(!token&&tries<6){await freshToken();if(!token)await new Promise(function(r){setTimeout(r,600);});tries++;}
     if(!token){gate("尚未登录。请用教师账户或管理员账号登录后再进入管理控制台。");return;}
 
+    kickData();   // token 一就绪就并发拉数据，不等 me 往返（me 只决定角色与门禁）
     var res=await api("/api/users-admin","me");
     var d=await res.json().catch(function(){return{};});
     if(!res.ok){gate(d.error||"登录已失效，请重新登录。");return;}
@@ -242,37 +245,42 @@
       }catch(e){ box.textContent="读取失败："+e.message; }
     }
 
-    await freshToken();
-    api("/api/users-admin","scores").then(function(r){return r.json();}).then(function(x){
-      if(!x||!x.students)return;
-      $("nStu").textContent=x.students.length;$("nStu").classList.remove("ld");
-      var cls={};x.students.forEach(function(s){if(s.class_name)cls[s.class_name]=1;});
-      $("nCls").textContent=Object.keys(cls).length;$("nCls").classList.remove("ld");
-    }).catch(function(){});
-    api("/api/homework","list").then(function(r){return r.json();}).then(function(x){
-      if(x&&Array.isArray(x.items)){$("nHw").textContent=x.items.length;$("nHw").classList.remove("ld");}
-    }).catch(function(){});
-    api("/api/messages","unread").then(function(r){return r.json();}).then(function(x){
-      if(x&&typeof x.unread==="number"){$("nDm").textContent=x.unread;$("nDm").classList.remove("ld");}
-    }).catch(function(){});
-    api("/api/users-admin","todo").then(function(r){return r.json();}).then(function(x){
-      if(!x) return;
-      var u=Number(x.unsubmitted)||0, g=Number(x.toGrade)||0, td=Number(x.dueToday)||0;
-      var up=(typeof x.unsubmittedPapers==="number")?x.unsubmittedPapers:null;
-      $("tUnsub").textContent=u; $("tGrade").textContent=g;["tUnsub","tGrade","tDue","tDm"].forEach(function(k){var e=$(k);if(e)e.classList.remove("ld");});
-      if($("tUnsubSub")) $("tUnsubSub").textContent=up==null?"":("（涉及 "+up+" 份作业/考试）");
-      if($("tDue")){ $("tDue").textContent=td;$("tDue").classList.remove("ld"); if(!td) $("tbDue").classList.add("zero"); }
-      if(u===0) $("tbUnsub").classList.add("zero");
-      if(g===0) $("tbGrade").classList.add("zero");
-      if(typeof x.unread==="number"){ $("tDm").textContent=x.unread; if(!x.unread)$("tbDm").classList.add("zero"); }
-      var top=(x.items||[]).filter(function(i){return i.missing>0;})[0];
-      // 「优先处理」要能直接点进去批，不能只是一行说明文字
-      $("todoHint").innerHTML = (u||g||td)
-        ? (top
-            ? ('优先处理：<a href="scores/?hw='+encodeURIComponent(top.id)+'">《'+esc(top.title)+'》还差 '+top.missing+' 人 ›</a>')
-            : ('<a href="scores/">主观题待批 '+g+' 份 ›</a>'))
-        : "本班暂无待办，干得漂亮";
-    }).catch(function(){});
+    // 数据请求全部在 token 就绪后立即并发发出，不等 me 往返；todo 只发一次，同时填统计与待办
+    function kickData(){
+      api("/api/users-admin","todo").then(function(r){return r.json();}).then(function(x){
+        if(!x) return;
+        if(typeof x.students==="number"){$("nStu").textContent=x.students;$("nStu").classList.remove("ld");}
+        if(typeof x.classes==="number"){$("nCls").textContent=x.classes;$("nCls").classList.remove("ld");}
+        var u=Number(x.unsubmitted)||0, g=Number(x.toGrade)||0, td=Number(x.dueToday)||0;
+        var up=(typeof x.unsubmittedPapers==="number")?x.unsubmittedPapers:null;
+        $("tUnsub").textContent=u; $("tGrade").textContent=g;["tUnsub","tGrade","tDue","tDm"].forEach(function(k){var e=$(k);if(e)e.classList.remove("ld");});
+        if($("tUnsubSub")) $("tUnsubSub").textContent=up==null?"":("（涉及 "+up+" 份作业/考试）");
+        if($("tDue")){ $("tDue").textContent=td;$("tDue").classList.remove("ld"); if(!td) $("tbDue").classList.add("zero"); }
+        if(u===0) $("tbUnsub").classList.add("zero");
+        if(g===0) $("tbGrade").classList.add("zero");
+        if(typeof x.unread==="number"){ $("tDm").textContent=x.unread; if(!x.unread)$("tbDm").classList.add("zero"); }
+        var top=(x.items||[]).filter(function(i){return i.missing>0;})[0];
+        // 「优先处理」要能直接点进去批，不能只是一行说明文字
+        $("todoHint").innerHTML = (u||g||td)
+          ? (top
+              ? ('优先处理：<a href="scores/?hw='+encodeURIComponent(top.id)+'">《'+esc(top.title)+'》还差 '+top.missing+' 人 ›</a>')
+              : ('<a href="scores/">主观题待批 '+g+' 份 ›</a>'))
+          : "本班暂无待办，干得漂亮";
+      }).catch(function(){});
+      // 重量级聚合（成绩口径）只用来校正，晚到不影响首屏
+      api("/api/users-admin","scores").then(function(r){return r.json();}).then(function(x){
+        if(!x||!x.students)return;
+        $("nStu").textContent=x.students.length;$("nStu").classList.remove("ld");
+        var cls={};x.students.forEach(function(s){if(s.class_name)cls[s.class_name]=1;});
+        $("nCls").textContent=Object.keys(cls).length;$("nCls").classList.remove("ld");
+      }).catch(function(){});
+      api("/api/homework","list").then(function(r){return r.json();}).then(function(x){
+        if(x&&Array.isArray(x.items)){$("nHw").textContent=x.items.length;$("nHw").classList.remove("ld");}
+      }).catch(function(){});
+      api("/api/messages","unread").then(function(r){return r.json();}).then(function(x){
+        if(x&&typeof x.unread==="number"){$("nDm").textContent=x.unread;$("nDm").classList.remove("ld");}
+      }).catch(function(){});
+    }
     if(window.CLUI) CLUI.navCurrent();
   })();
 })();

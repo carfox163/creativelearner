@@ -61,6 +61,18 @@
 </style>
 <script src="/assets/cl-auth.js"></script>
 <script src="/assets/cl-account-bar.js"></script>
+<script src="/assets/cl-ui.js"></script>
+<script>
+/* 统一提示：把原生 alert 换成页内轻提示，confirm 保持原生（避免打断判断逻辑） */
+(function(){
+  function ready(cb){ if(window.CLUI&&CLUI.toast) return cb(); var t=0;
+    var iv=setInterval(function(){ if(window.CLUI&&CLUI.toast){clearInterval(iv);cb();} else if(++t>40){clearInterval(iv);} },100); }
+  ready(function(){
+    var nat=window.alert;
+    window.alert=function(m){ try{ CLUI.toast(String(m||"")); }catch(e){ nat(m); } };
+  });
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
