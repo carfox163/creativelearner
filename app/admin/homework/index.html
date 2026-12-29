@@ -474,7 +474,10 @@ D"></textarea>
     if(!res.ok) return;
     var d=await res.json().catch(function(){return{};});
     var set={};
-    (d.students||[]).forEach(function(r){ if(r.class_name) set[r.class_name]=1; });
+    (d.students||[]).forEach(function(r){
+      var a=(Array.isArray(r.class_names)&&r.class_names.length)?r.class_names:(r.class_name?[r.class_name]:[]);
+      a.forEach(function(c){ if(c) set[c]=1; });
+    });
     classes=Object.keys(set).sort();
     var cf=document.getElementById("clsFilter");
     cf.innerHTML='<option value="">全部班级</option>';

@@ -976,14 +976,19 @@ export default async (req) => {
           avg_score: agg.avg
         };
       }).filter(function (r) {
-        if (classFilter && r.class_name !== classFilter) return false;
+        if (classFilter && (r.class_names || []).indexOf(classFilter) < 0) return false;
         if (!q) return true;
-        return [r.student_no, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name].some(function (f) {
+        return [r.student_no, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name, (r.class_names || []).join("、")].some(function (f) {
           return String(f || "").toLowerCase().includes(q);
         });
       });
 
-    const classes = Array.from(new Set(profiles.map(function (p) { return p.class_name || ""; }).filter(Boolean))).sort();
+    const classes = Array.from(new Set(profiles.flatMap(function (p) {
+      const main = (p.class_name || "").trim();
+      const arr = (Array.isArray(p.class_names) ? p.class_names : []).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+      if (main && arr.indexOf(main) < 0) arr.unshift(main);
+      return arr;
+    }))).sort();
     return json(200, {
       students: rows,
       classes: classes,
