@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-14.json",
+  "title": "六级翻译 · 全民健身",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "全民健身",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "越来越多的城市把体育设施建到居民身边。公园里铺设了塑胶跑道，社区安装了健身器材，闲置场地被改造成篮球场和羽毛球馆。许多场馆在特定时段免费或低价开放，方便上班族下班后锻炼。健身指导志愿者定期为居民讲解正确动作，以减少运动损伤。专家认为，让人们走出家门就能运动，比修建大型场馆更能提高全民健康水平。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "More and more cities are bringing sports facilities close to residents. Rubber running tracks have been laid in parks, fitness equipment installed in communities, and unused sites turned into basketball courts and badminton halls. Many venues open free or at low cost during certain hours, making it convenient for office workers to exercise after work. Volunteer instructors regularly explain correct movements to reduce injuries. Experts believe that enabling people to exercise just outside their doors raises public health more effectively than building large stadiums.",
+  "notes": [
+   "塑胶跑道 rubber running tracks",
+   "闲置场地 unused sites",
+   "运动损伤 injuries"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

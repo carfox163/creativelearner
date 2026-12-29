@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-09.json",
+  "title": "六级翻译 · 跨境电商",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "跨境电商",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "跨境电商让中小企业也能把产品卖到海外。企业通过平台直接接触国外消费者，无需在目标市场设立分支机构。海关简化了通关流程，海外仓的建设缩短了配送时间。服装、小家电和户外用品是最受欢迎的品类。与此同时，卖家需要熟悉不同国家的法规、税收和退货政策，这对缺乏国际经验的小企业构成了不小的挑战。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Cross-border e-commerce allows small and medium-sized enterprises to sell their products overseas. Through platforms, companies reach foreign consumers directly without setting up branches in target markets. Customs have simplified clearance procedures, and overseas warehouses have shortened delivery times. Clothing, small appliances and outdoor goods are the most popular categories. At the same time, sellers must understand regulations, taxes and return policies in different countries, which poses a considerable challenge to firms with little international experience.",
+  "notes": [
+   "跨境电商 cross-border e-commerce",
+   "海外仓 overseas warehouses",
+   "通关流程 clearance procedures"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-13.json",
+  "title": "六级翻译 · 快递进村",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "快递进村",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "快递服务正在向农村延伸。过去村民取包裹要走十几公里到镇上，如今村级服务站让包裹直接送到村口。这既方便了村民网购生活用品，也让农产品能够更快寄出。一些地方的快递与公交合作，利用班车运送包裹，降低了成本。专家指出，农村快递单量分散、距离远，要真正实现可持续发展，仍需在网点布局和人员培训上下功夫。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Courier services are extending into rural areas. Villagers used to travel more than ten kilometres to the town to collect a parcel; today village service points deliver packages to the entrance of the village. This makes it easier for residents to buy daily goods online and allows farm produce to be sent out faster. In some places couriers cooperate with bus services, using scheduled buses to carry parcels and thereby cutting costs. Experts note that rural deliveries are scattered and distant, so sustainable operation still requires better network planning and staff training.",
+  "notes": [
+   "村级服务站 village service points",
+   "单量分散 deliveries are scattered",
+   "网点布局 network planning"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

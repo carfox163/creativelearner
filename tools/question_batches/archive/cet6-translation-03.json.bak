@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-03.json",
+  "title": "六级翻译 · 夜经济",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "夜经济",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "夜间经济正在成为中国城市消费的新增长点。许多城市延长了地铁运营时间，开放夜市和步行街，鼓励书店、健身场馆在夜间营业。夜间消费不仅包括餐饮和购物，也涵盖演出、展览和体育赛事。它为年轻人提供了就业机会，也让城市在夜晚呈现出不同的面貌。不过，噪音和垃圾处理给附近居民带来困扰，管理部门需要在活力与秩序之间寻找平衡。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The night-time economy is becoming a new growth point for consumption in Chinese cities. Many cities have extended subway hours, opened night markets and pedestrian streets, and encouraged bookshops and gyms to stay open late. Night consumption covers not only food and shopping but also performances, exhibitions and sports events. It creates jobs for young people and gives cities a different face after dark. Noise and waste disposal, however, disturb nearby residents, so authorities must balance vitality with order.",
+  "notes": [
+   "夜间经济 the night-time economy",
+   "步行街 pedestrian streets",
+   "在活力与秩序之间寻找平衡 balance vitality with order"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

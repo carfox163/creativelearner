@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-06.json",
+  "title": "六级翻译 · 城市绿道",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "城市绿道",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "许多城市沿河流和废弃铁路修建了绿道，供市民步行和骑行。绿道不仅提供了休闲空间，也把公园、社区和商业区连接起来。在周末，人们沿着绿道慢跑、骑车或散步，沿途设有休息点和饮水设施。绿道的建设还改善了周边的生态环境，吸引了鸟类和小型野生动物。规划者认为，让居民在日常生活中接触自然，是提升城市生活质量的重要方式。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Many cities have built greenways along rivers and abandoned railways for walking and cycling. These paths not only provide space for leisure but also connect parks, neighbourhoods and commercial districts. At weekends people jog, cycle or stroll along them, and rest areas and drinking facilities are provided on the way. The greenways have also improved the surrounding environment and attracted birds and small wildlife. Planners believe that giving residents daily contact with nature is an important way to improve urban life.",
+  "notes": [
+   "绿道 greenways",
+   "废弃铁路 abandoned railways",
+   "沿途设有休息点 rest areas are provided on the way"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

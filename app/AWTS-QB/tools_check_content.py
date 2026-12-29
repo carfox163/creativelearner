@@ -64,7 +64,14 @@ def main():
             if lv in ZH_LEVELS:
                 if not ZH.search(model): probs["中文写作范文缺中文"].append(name)
             else:
-                if len(ZH.findall(model)) > 15: probs["英语写作范文混入中文"].append((name, len(ZH.findall(model))))
+                if len(ZH.findall(model)) > 0: probs["英语写作范文混入中文"].append((name, len(ZH.findall(model))))
+        # 4b 翻译方向与范文语种一致：ce_to_en 范文应为英文，ec_to_ce/zh_trans 范文应为中文
+        if ty == "translation":
+            tk = m.get("task_kind"); zh_model = bool(ZH.search(model))
+            if tk == "ce_to_en" and zh_model:
+                probs["中译英范文混入中文"].append((name, len(ZH.findall(model))))
+            elif tk in ("ec_to_ce", "zh_trans") and not zh_model:
+                probs["英译中/文言译文缺中文"].append(name)
         # 5 tags 覆盖档位与题型
         tags = [str(x) for x in (m.get("tags") or [])]
         if lv and not any(a in tags for a in LV_ALIAS.get(lv, [])): probs["tags缺档位"].append((name, lv))

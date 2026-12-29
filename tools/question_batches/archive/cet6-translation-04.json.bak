@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-04.json",
+  "title": "六级翻译 · 非物质文化遗产",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "非物质文化遗产",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "中国有许多非物质文化遗产，如刺绣、木雕和传统戏曲。随着老艺人年纪渐长，一些技艺面临失传的风险。近年来，政府设立专项资金支持传承人收徒授艺，学校也把非遗项目引入课堂。短视频平台让年轻观众第一次看到这些手艺的制作过程，一些传承人因此获得大量关注。如何让传统技艺在现代生活中找到用途，仍是最根本的问题。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "China has many forms of intangible cultural heritage, such as embroidery, wood carving and traditional opera. As veteran artisans grow older, some skills risk being lost. In recent years the government has set up special funds to support inheritors in taking apprentices, and schools have brought heritage projects into the classroom. Short-video platforms have let young audiences see for the first time how these crafts are made, and some inheritors have attracted wide attention. How to give traditional skills a use in modern life remains the fundamental question.",
+  "notes": [
+   "非物质文化遗产 intangible cultural heritage",
+   "收徒授艺 take apprentices and pass on skills",
+   "面临失传的风险 risk being lost"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

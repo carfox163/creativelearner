@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-16.json",
+  "title": "六级翻译 · 老旧小区改造",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "老旧小区改造",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "许多城市正在推进老旧小区改造。改造内容包括更换老化的水管电线、加装电梯、增加停车位和绿化面积。对住在高层的老人来说，加装电梯大大方便了出行。一些小区还引入了物业服务，改善了长期无人管理的状况。改造过程中也会遇到分歧，比如电梯费用如何分摊，需要居民反复协商才能达成一致。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "Many cities are pressing ahead with the renovation of old residential compounds. The work includes replacing ageing water pipes and wiring, installing elevators, and adding parking spaces and green areas. For elderly residents living on upper floors, new elevators make going out much easier. Some compounds have also brought in property management, improving conditions that had long gone unmanaged. Disagreements do arise during renovation, such as how to share elevator costs, and residents often need repeated discussion before reaching agreement.",
+  "notes": [
+   "老旧小区改造 renovation of old residential compounds",
+   "加装电梯 install elevators",
+   "分摊费用 share costs"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

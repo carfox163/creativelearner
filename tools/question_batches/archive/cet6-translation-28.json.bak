@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-28.json",
+  "title": "六级翻译 · 中秋佳节",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "中秋佳节",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "中秋节在农历八月十五，是中国人重要的传统节日之一。这一天月亮最圆，人们把它看作团圆的象征。家人围坐一起赏月、吃月饼，远方的游子会给父母打电话问好。各地月饼口味不同，北方偏爱甜味，南方则有咸蛋黄和鲜肉馅。近年来，一些新式口味受到年轻人欢迎，但传统五仁月饼依然有忠实爱好者。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Mid-Autumn Festival, which falls on the fifteenth day of the eighth lunar month, ranks among the most important traditional festivals celebrated by the Chinese. On this night the moon appears at its fullest, and it has long been regarded as a symbol of family reunion. Gathered at home, families admire the moon over mooncakes, whereas those who are far away call their parents to pass on good wishes. Mooncake fillings differ from region to region: the north leans towards sweet ones, while the south favours salted egg yolk and fresh pork. Although new flavours have won young people over in recent years, the traditional five-kernel mooncake still retains a loyal following.",
+  "notes": [
+   "农历 the lunar month",
+   "团圆的象征 a symbol of reunion",
+   "五仁月饼 five-kernel mooncakes"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}

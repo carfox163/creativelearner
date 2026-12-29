@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "bank": "AWTS",
+  "level": "cet6",
+  "type": "translation",
+  "file": "cet6-translation-21.json",
+  "title": "六级翻译 · 大运河",
+  "task_kind": "ce_to_en",
+  "total": 15,
+  "source": "自编原创",
+  "tags": [
+   "六级",
+   "翻译",
+   "中译英",
+   "大运河",
+   "90-130字"
+  ],
+  "time_min": 30
+ },
+ "task": {
+  "direction": "将下面这段中文译成英文，注意语域与长句的处理。",
+  "stem": "大运河是世界上最长的人工河道，沟通了南北多个省份。古代它承担着粮食运输的重任，沿线兴起了许多繁华的城市。如今大运河的主要功能已转向灌溉、供水与旅游。沿河城市修建了步道和公园，游客可以乘船游览古镇。近年来的保护工程清理了河道污染，也修复了一批古桥和码头，使这条古老的运河重新焕发活力。",
+  "requirements": [
+   "忠实原意，数字、专名与文化专有词准确",
+   "符合英语表达习惯，避免逐字直译"
+  ]
+ },
+ "reference": {
+  "model": "The Grand Canal is the longest artificial waterway in the world, linking several provinces in the north and south. In ancient times it carried grain and gave rise to many prosperous cities along its banks. Today its main functions have shifted to irrigation, water supply and tourism. Cities along the canal have built walkways and parks, and visitors can take boat trips to old towns. Recent conservation projects have cleaned up pollution and restored a number of ancient bridges and wharves, giving new life to this old waterway.",
+  "notes": [
+   "人工河道 artificial waterway",
+   "粮食运输 carry grain",
+   "码头 wharves"
+  ]
+ },
+ "rubric": [
+  {
+   "dim": "accuracy",
+   "name": "信息完整",
+   "max": 6,
+   "desc": "要点不漏译、不错译，数字与专名准确"
+  },
+  {
+   "dim": "language",
+   "name": "语言质量",
+   "max": 6,
+   "desc": "语法正确、用词地道、无中式表达"
+  },
+  {
+   "dim": "structure",
+   "name": "衔接流畅",
+   "max": 3,
+   "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+  }
+ ],
+ "ai": {
+  "promptKey": "awts-translation-cet6",
+  "schema": "total+dims+issues+rewrite"
+ }
+}
