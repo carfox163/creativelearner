@@ -842,6 +842,11 @@ function gradeQuiz(){
     localStorage.setItem(LS_QB,JSON.stringify(results));
     renderHistory();
   }catch(e){}
+  // 自主练习成绩上云：仅客观题计正确率；登录后写入 activity_records，供本人学习台与教师成绩汇总聚合
+  if(objective>0 && window.CLAuth && CLAuth.uploadRecord){
+    const lv=curLevel();
+    Promise.resolve(CLAuth.uploadRecord("aarts",{level:lv.name,lang:lv.lang,right,objective,score,maxScore,sec:elapsedSec,at:new Date().toLocaleString()},acc,elapsedSec)).catch(function(){});
+  }
   fetchReview();
   gradeSubjectives(subjIdx);
 }

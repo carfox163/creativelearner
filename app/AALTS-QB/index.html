@@ -318,10 +318,7 @@ const QTYPE_META={
   sdialog:{label:"短对话",en:"Short Conversation",kind:"objective",score:1},
   ldialog:{label:"长对话",en:"Long Conversation",kind:"objective",score:1},
   single:{label:"篇章听力",en:"Passage",kind:"objective",score:1},
-  passage:{label:"听力短文",en:"Passage",kind:"objective",score:1},
   lecture:{label:"听力讲座",en:"Lecture",kind:"objective",score:2},
-  news:{label:"听力新闻",en:"News Report",kind:"objective",score:1},
-  listening:{label:"听力综合",en:"Listening Set",kind:"objective",score:1},
   match:{label:"匹配题",en:"Matching",kind:"objective",score:1},
   tf:{label:"判断正误",en:"True / False",kind:"objective",score:1},
   dictation:{label:"听写",en:"Dictation",kind:"subjective",score:0},
@@ -334,8 +331,8 @@ const OBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="ob
 const SUBJECTIVE_TYPES=Object.keys(QTYPE_META).filter(t=>QTYPE_META[t].kind==="subjective");
 
 /* 篇目标题：按题型分组内序号，不显示材料原文标题；中文套题一律用中文标题 */
-const OBJ_HEADING={sdialog:"Short Conversation",ldialog:"Long Conversation",single:"Passage",passage:"Passage",lecture:"Lecture",news:"News Report",listening:"Listening"};
-const OBJ_HEADING_ZH={sdialog:"短对话",ldialog:"长对话",single:"篇章听力",passage:"听力短文",lecture:"听力讲座",news:"听力新闻",listening:"听力综合"};
+const OBJ_HEADING={sdialog:"Short Conversation",ldialog:"Long Conversation",single:"Passage",lecture:"Lecture"};
+const OBJ_HEADING_ZH={sdialog:"短对话",ldialog:"长对话",single:"篇章听力",lecture:"听力讲座"};
 function levelIsZh(){
   const l=(current&&current.meta&&current.meta.lang)||"en";
   return l==="zh";
@@ -455,8 +452,9 @@ const LEVEL_LIST=[
   ["zhongkao_en","中考英语"],["gaokao_en","高考英语"],["cet4","CET-4 四级"],["cet6","CET-6 六级"],
   ["kaoyan_en","考研英语 / 复试"],["tem4","TEM-4 专四"],["tem8","TEM-8 专八"],["ielts","雅思听力"],["toefl","托福听力"]
 ];
-/* 旧题库题型别名：matching→match、qa→short；阅读遗留代码的 banked/careful 也归到 single */
-const TYPE_ALIAS={matching:"match",qa:"short",banked:"single",careful:"single"};
+/* 旧题库题型别名：matching→match、qa→short；阅读遗留代码的 banked/careful 也归到 single；
+   听力旧名 passage/news/listening 统一归并到 single（篇章听力） */
+const TYPE_ALIAS={matching:"match",qa:"short",banked:"single",careful:"single",passage:"single",news:"single",listening:"single"};
 function normType(t){ return TYPE_ALIAS[t]||t; }
 function setBankStatus(msg,type){ const el=$("bankStatus"); if(!msg){ el.className="status"; el.textContent=""; return; } el.className="status "+(type||"info"); el.textContent=msg; }
 
@@ -500,8 +498,8 @@ function pickDefault(){
   Object.keys(typeCfg).forEach(t=>{ typeCfg[t].on=false; typeCfg[t].count=0; });
   const c=ensureCfg("sdialog"); c.on=true; c.count=1;
 }
-/* 一套卷可含单题型（type）或多题型（types[]），统一取出题型数组 */
-function itemTypes(it){ return (Array.isArray(it.types)&&it.types.length)?it.types:(it.type?[it.type]:[]); }
+/* 一套卷可含单题型（type）或多题型（types[]），统一取出题型数组并归一别名 */
+function itemTypes(it){ const raw=(Array.isArray(it.types)&&it.types.length)?it.types:(it.type?[it.type]:[]); return raw.map(normType); }
 function itemHasType(it,t){ return itemTypes(it).includes(t); }
 /* 某难度下各题型的库存套数（仅判断该难度有无该题型） */
 function typeStock(level){
@@ -863,6 +861,11 @@ function gradeQuiz(){
   const acc=objective?Math.round(right/objective*100):0;
   const score=Math.round(objScore*10)/10, maxScore=Math.round(objMax*10)/10;
   $("gradeResult").textContent=`答对 ${right}/${objective} 题（${acc}%） · 得分 ${score}/${maxScore} 分`;
+  // 自主练习成绩上云：仅客观题计正确率；登录后写入 activity_records，供本人学习台与教师成绩汇总聚合
+  if(objective>0 && window.CLAuth && CLAuth.uploadRecord){
+    const lv=curLevel();
+    Promise.resolve(CLAuth.uploadRecord("aalts",{level:lv.name,lang:lv.lang,right,objective,score,maxScore,at:new Date().toLocaleString()},acc,null)).catch(function(){});
+  }
   fetchReview();
   gradeSubjectives(subjIdx);
 }

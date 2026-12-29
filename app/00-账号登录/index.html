@@ -286,19 +286,17 @@
       $("loginErr").textContent="该账号已被停用，请联系管理员";
       return;
     }
+    // 已登录状态打开登录页：按角色直达学习台/控制台，不停留登录卡片
+    if(afterLogin(profile)) return;
     showMe(profile);
   }
 
   function afterLogin(profile){
     // 教师/管理员 → 管理控制台；学生 → 学习台；登录后不在登录页停留
-    if(profile && profile.role==="owner"){ location.replace("../admin/"); return true; }
-    if(profile && profile.role==="teacher"){ location.replace("../admin/"); return true; }
-    if(profile && profile.role==="student"){ location.replace("../student/"); return true; }
+    if(!profile) return false;
+    if(profile.role==="owner" || profile.role==="teacher"){ location.replace("../admin/"); return true; }
+    if(profile.role==="student"){ location.replace("../student/"); return true; }
     if(NEXT){ location.replace(NEXT); return true; }
-    if(profile && profile.role==="teacher"){ location.replace("../admin/"); return true; }
-    if(profile && profile.role==="student"){
-      location.replace("../student/"); return true;
-    }
     return false;
   }
 

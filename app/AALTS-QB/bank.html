@@ -479,8 +479,8 @@ const NA_TYPES={zh:[],en:[]};
 function lvOf(id){ return LEVELS.find(l=>l.id===id); }
 function isNA(lvId,code){ const l=lvOf(lvId); return !!l && NA_TYPES[l.g].includes(code); }
 function typesOf(lvId){ return TYPES.filter(t=>!isNA(lvId,t.code)); }
-/* 旧题库题型别名：matching→match、qa→short */
-const TYPE_ALIAS={matching:"match",qa:"short"};
+/* 旧题库题型别名：matching→match、qa→short；听力旧名 passage/news/listening→single */
+const TYPE_ALIAS={matching:"match",qa:"short",passage:"single",news:"single",listening:"single"};
 function normType(t){ return TYPE_ALIAS[t]||t; }
 function priority(lv){
   if(["cet4","cet6","kaoyan_en","hsk5"].includes(lv)) return "P0";

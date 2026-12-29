@@ -46,6 +46,7 @@
   <nav class="clu-nav">
     <a class="is-home" href="../../index.html">← 返回主页</a>
     <a id="navHome" href="../student/">学习台</a>
+    <a id="navScores" class="hidden" href="../admin/scores/">成绩汇总</a>
     <a href="../homework/">作业与考试</a>
     <a href="../messages/">站内私信</a>
     <a href="./">班级空间</a>
@@ -136,6 +137,8 @@
       : (role === "teacher" ? "教师账户：仅限本人管辖班级" : "");
     document.getElementById("navHome").setAttribute("href", isStaff ? "../admin/" : "../student/");
     document.getElementById("navHome").textContent = isStaff ? "管理控制台" : "学习台";
+    var navScores=document.getElementById("navScores");
+    if(navScores) navScores.classList.toggle("hidden", !isStaff);
     if(isStaff){
       document.getElementById("staffKindBox").classList.remove("hidden");
       document.getElementById("postHead").textContent = "发布通知 / 公告 / 讨论";

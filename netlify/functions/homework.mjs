@@ -70,7 +70,7 @@ function stdScore(type, bank) {
 // 判据按可靠性排序，标题不可信：线上存在「听力作业」里装阅读文章的旧卷。）
 // ---------------------------------------------------------------------------
 const LISTEN_TYPES = ["listening", "listen", "dictation", "retelling", "short_news", "long_conversation",
-  "passage", "lecture", "news", "conversation"];
+  "passage", "lecture", "news", "conversation", "single"];
 function looksLikeListenScript(text) {
   const head = String(text || "").slice(0, 240);
   // 听力稿特征：播音角色标记（N: / W: / M: / Q: / Man: / Woman: / Narrator:）
