@@ -51,6 +51,26 @@ function sbHeaders(extra) {
   };
 }
 function clean(s, max) { return String(s == null ? "" : s).trim().slice(0, max); }
+// 一个账号的班级集合：多班（class_names）优先，主班（class_name）回落，去重去空
+function classesOf(p) {
+  const out = [];
+  const push = function (v) { const t = String(v == null ? "" : v).trim(); if (t && out.indexOf(t) < 0) out.push(t); };
+  if (p && Array.isArray(p.class_names)) p.class_names.forEach(push);
+  else if (p && typeof p.class_names === "string" && p.class_names) p.class_names.split(/[,，、;；\n]/).forEach(push);
+  if (p && p.class_name) push(p.class_name);
+  return out;
+}
+function clsTextOf(p) {
+  const cs = classesOf(p);
+  if (!cs.length) return "未分班";
+  if (cs.length === 1) return cs[0];
+  return cs[0] + " 等 " + cs.length + " 班";
+}
+function intersects(a, b) {
+  if (!a.length || !b.length) return false;
+  for (let i = 0; i < a.length; i++) if (b.indexOf(a[i]) >= 0) return true;
+  return false;
+}
 function normScope(v) {
   if (Array.isArray(v)) return v.map(function (x) { return String(x || "").trim(); }).filter(Boolean).slice(0, 30);
   if (typeof v === "string") return v.split(/[,，、;；\n]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 30);
@@ -71,7 +91,7 @@ async function resolveUser(req) {
   if (!user || !user.id) return { ok: false, status: 401, error: "登录已过期，请重新登录", needLogin: true };
 
   const pu = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) +
-    "&select=id,student_no,student_code,real_name,nickname,role,class_name,scope_classes,banned&limit=1", { headers: sbHeaders() });
+    "&select=id,student_no,student_code,real_name,nickname,role,class_name,class_names,scope_classes,banned&limit=1", { headers: sbHeaders() });
   const rows = pu.ok ? await pu.json().catch(function () { return []; }) : [];
   const p = Array.isArray(rows) ? rows[0] : null;
   if (!p) return { ok: false, status: 403, error: "账号档案不存在" };
@@ -85,6 +105,7 @@ async function resolveUser(req) {
       realName: p.real_name || "",
       role: p.role || "student",
       class_name: p.class_name || "",
+      classes: classesOf(p),
       scope: normScope(p.scope_classes)
     }
   };
@@ -134,27 +155,28 @@ export default async (req) => {
     if (actor.role === "student") {
       // 本班教师 + 管理员
       const tu = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=in.(teacher,owner)" +
-        "&select=id,student_no,real_name,nickname,role,scope_classes,class_name&limit=200", { headers: sbHeaders() });
+        "&select=id,student_no,real_name,nickname,role,scope_classes,class_name,class_names&limit=200", { headers: sbHeaders() });
       const staff = tu.ok ? await tu.json().catch(function () { return []; }) : [];
       (Array.isArray(staff) ? staff : []).forEach(function (p) {
         if (p.id === actor.id) return;   // 不给本人出现在收件人里
         if (p.role === "owner") { out.push({ id: p.id, name: "管理员", role: "owner" }); return; }
         const sc = normScope(p.scope_classes);
-        if (sc.indexOf("*") >= 0 || (sc.length && sc.indexOf(actor.class_name) >= 0)) {
+        // 教师管辖范围与我的任一所在班有交集即可
+        if (sc.indexOf("*") >= 0 || intersects(sc, actor.classes)) {
           out.push({ id: p.id, name: shownName(p, "student"), role: "teacher" });
         }
       });
     } else {
-      let filter = "&role=eq.student";
-      if (actor.role === "teacher" && actor.scope.length && actor.scope.indexOf("*") < 0) {
-        filter += "&class_name=in.(" + actor.scope.map(encodeURIComponent).join(",") + ")";
-      }
-      const su = await fetch(SUPABASE_URL + "/rest/v1/profiles?select=id,student_no,student_code,real_name,nickname,class_name" + filter + "&limit=1000",
+      // 教师管辖范围（含附加班）：主班命中或 class_names 有交集都算本班学生
+      const allScope = actor.role !== "teacher" || !actor.scope.length || actor.scope.indexOf("*") >= 0;
+      const su = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student" +
+        "&select=id,student_no,student_code,real_name,nickname,class_name,class_names&limit=1000",
         { headers: sbHeaders() });
       const st = su.ok ? await su.json().catch(function () { return []; }) : [];
       (Array.isArray(st) ? st : []).forEach(function (p) {
         if (p.id === actor.id) return;
-        out.push({ id: p.id, name: (p.real_name || p.nickname || p.student_no) + "（" + (p.class_name || "未分班") + "）", role: "student" });
+        if (!allScope && !intersects(actor.scope, classesOf(p))) return;
+        out.push({ id: p.id, name: (p.real_name || p.nickname || p.student_no) + "（" + clsTextOf(p) + "）", role: "student" });
       });
       const ou = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.owner&select=id,student_no,real_name,nickname&limit=20", { headers: sbHeaders() });
       const owners = ou.ok ? await ou.json().catch(function () { return []; }) : [];
@@ -187,23 +209,22 @@ export default async (req) => {
 
     // 与 GET ?action=targets 一致的收发关系校验，防止通过接口绕过班级隔离
     const tScope = normScope(target.scope_classes);
-    const myClass = actor.class_name || "";
+    const tClasses = classesOf(target);
     let allowed = false;
     if (actor.role === "owner") allowed = true;
     else if (actor.role === "teacher") {
       allowed = target.role === "owner" || (
         target.role === "student" && actor.scope.length &&
-        (actor.scope.indexOf("*") >= 0 || actor.scope.indexOf(target.class_name || "") >= 0)
+        (actor.scope.indexOf("*") >= 0 || intersects(actor.scope, tClasses))
       );
     } else {
       allowed = target.role === "owner" || (
         target.role === "teacher" && (
-          (myClass && tScope.indexOf(myClass) >= 0) || tScope.indexOf("*") >= 0 ||
-          (target.class_name && target.class_name === myClass)
+          tScope.indexOf("*") >= 0 || intersects(tScope, actor.classes) || intersects(tClasses, actor.classes)
         )
       );
     }
-    if (!allowed) return json(403, { error: "只能给本班老师、本班学生或管理员发送私信" });
+    if (!allowed) return json(403, { error: "只能给本班/所在班的老师、学生或管理员发送私信" });
 
     const row = {
       from_id: actor.id,
@@ -213,7 +234,10 @@ export default async (req) => {
       to_id: toId,
       to_name: target.real_name || target.nickname || target.student_no,
       to_role: target.role,
-      class_name: actor.class_name || target.class_name || "",
+      class_name: (function () {
+        const common = actor.classes.filter(function (c) { return tClasses.indexOf(c) >= 0; });
+        return common[0] || actor.class_name || target.class_name || "";
+      })(),
       content: content,
       reply_to: body.reply_to ? clean(body.reply_to, 40) : null
     };
