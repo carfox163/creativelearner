@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-53.json",
+    "title": "高考写作 · 传统文化体验",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "文化"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Describe an experience of learning a traditional Chinese art or custom, and explain what you learned from it.",
+    "requirements": [
+      "记叙传统文化体验，写明收获与感受"
+    ]
+  },
+  "reference": {
+    "model": "Last month, I joined a paper-cutting workshop held by our school, and it gave me a hands-on experience of traditional Chinese art.\n\nThe teacher first showed us simple patterns of flowers and animals, then taught us how to fold the paper and cut along the lines. My first attempt was rough, and a corner tore easily. With her guidance, I slowed down and finished a small pattern of a rabbit. The red paper, once cut, looked lively and full of meaning.\n\nThrough this experience, I understood that traditional crafts require patience and careful hands. Behind each pattern are years of practice and the taste of our culture. I came to value these old arts more than before, and I hope to learn another traditional skill in the future. Keeping such traditions alive depends on young people who are willing to try them.",
+    "notes": [
+      "traditional culture experience 传统文化体验",
+      "experience and lesson",
+      "选剪纸/书法类展开"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

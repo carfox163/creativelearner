@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-39.json",
+    "title": "高考写作 · 我的榜样",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "榜样"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write about someone you admire as a role model, describing this person and the reasons you respect him or her.",
+    "requirements": [
+      "介绍人物与敬佩原因，有具体事例"
+    ]
+  },
+  "reference": {
+    "model": "The person I admire most is my father, whose patience and honesty have influenced me for years.\n\nHe works as an ordinary office worker, but he takes his duties seriously. Whenever he makes a promise, he keeps it, even when it costs him extra time. At home, he listens to my troubles and helps me think through problems instead of deciding for me. I once failed a maths exam and wanted to hide it; he sat with me to go through the mistakes and encouraged me to try again. His calm attitude made me less afraid of failure.\n\nWhat I respect most is that he remains steady and kind under pressure. He shows me what a responsible person looks like, and I try to follow his example in my own study and daily life.",
+    "notes": [
+      "role model 榜样",
+      "describe and explain reasons",
+      "以父亲/老师类人物展开"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

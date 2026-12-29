@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-35.json",
+    "title": "高考写作 · 我最喜欢的一门课",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "学习"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write about your favourite school subject, explaining why you like it and how it has helped you.",
+    "requirements": [
+      "写明课程与喜爱原因，联系自身收获"
+    ]
+  },
+  "reference": {
+    "model": "Among all my school subjects, English is the one I like most.\n\nI became interested in English because of my middle-school teacher, who always made lessons lively with songs and short stories. Unlike memorizing rules only, we watched clips, acted dialogues and shared opinions in simple English. Little by little, I found that a new language opens a door to foreign films, books and people. English also helps me when I read materials online, and I feel confident joining the school English corner.\n\nThis subject has brought me not only marks but also a wider view. It teaches me that learning a language is about communication, not just exams. I will keep practising and hope to use it well in the future.",
+    "notes": [
+      "favourite subject 最喜欢的课",
+      "why and how it helped",
+      "具体课堂事例支撑"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-44.json",
+    "title": "高考写作 · 挫折与成长",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "成长"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Describe a difficulty or failure you once met, and explain how it helped you grow.",
+    "requirements": [
+      "记叙挫折经历，写明转变与成长"
+    ]
+  },
+  "reference": {
+    "model": "In my second year of middle school, I failed to enter the school speech contest, and that disappointment taught me a lesson I still keep.\n\nI had prepared a short speech but was too nervous on stage and forgot part of my lines. I felt ashamed and wanted to speak in public no more. Later, my teacher pointed out that the failure came from lack of practice, not from inability. I then recorded my speeches, rehearsed before classmates, and joined smaller sharing activities. The next year, I did enter the contest again and finished among the top.\n\nThis experience taught me that setbacks are not a final judgment. What matters is facing the weakness behind them and trying again. Growing stronger often begins from a fall, and I now treat difficulties as chances to improve rather than reasons to give up.",
+    "notes": [
+      "difficulty or failure 挫折",
+      "how it helped you grow",
+      "经历—反思—成长"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

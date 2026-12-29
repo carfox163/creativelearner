@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-45.json",
+    "title": "高考写作 · 介绍我的家乡",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "家乡"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write an introduction to your hometown, covering its location, scenery and what visitors can enjoy there.",
+    "requirements": [
+      "介绍家乡位置、景色与特色，亲切自然"
+    ]
+  },
+  "reference": {
+    "model": "My hometown is a quiet town in the south of the province, crossed by a slow river and surrounded by green hills. It is not famous like a big city, but it holds a warm and simple life I love.\n\nThe town has an old street with shops selling local snacks and hand-made goods. Along the river, willow trees grow in spring, and people take walks after supper. Nearby hills offer easy paths with views of the fields and villages. The food here is simple but tasty, and the people are friendly to visitors.\n\nLiving in such a place, I have learned to enjoy a calm pace. If you ever visit, I would be glad to show you around the old street and the riverbank, and share the local food with you. My hometown always welcomes guests with a smile.",
+    "notes": [
+      "hometown introduction 家乡介绍",
+      "location, scenery, special features",
+      "邀请读者来访"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

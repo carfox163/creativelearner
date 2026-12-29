@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-32.json",
+    "title": "高考写作 · 一次难忘的志愿服务",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "志愿"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Describe an unforgettable volunteer experience you had, including what you did and how you felt.",
+    "requirements": [
+      "记叙一次志愿服务；写明经过与感受"
+    ]
+  },
+  "reference": {
+    "model": "Last summer vacation, I took part in a volunteer programme at a local old people's home, and it remains one of my most unforgettable experiences.\n\nTogether with several classmates, we arrived there on a Saturday morning. We cleaned the rooms, read newspapers to the elderly and listened to their stories about the past. An old grandma told me how she raised her family in hard years, and I felt deep respect for her. We also performed a short song and handed in small gifts we had prepared.\n\nSeeing their smiling faces made me warm and proud. I learned that care means more than money, and that giving brings as much as receiving. This experience taught me to value family and to help people around me whenever I can.",
+    "notes": [
+      "unforgettable volunteer experience",
+      "what you did and how you felt",
+      "经过按时间顺序叙述"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

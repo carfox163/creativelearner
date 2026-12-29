@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-51.json",
+    "title": "高考写作 · 我的暑假计划",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "计划"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write about your plan for the coming summer vacation, including study, rest and any activities you hope to join.",
+    "requirements": [
+      "说明暑假安排，涵盖学习、休息与活动"
+    ]
+  },
+  "reference": {
+    "model": "The summer vacation is coming, and I have made a plan that balances study, rest and practice.\n\nFor study, I plan to review the weak subjects from this term and read two English novels in simple language. I will keep a short reading note for each book and finish daily maths exercises instead of leaving everything to the last week. Apart from lessons, I want to join a volunteer programme at the community, where I can help younger children with their homework.\n\nRest and exercise are also part of the plan. I will run or cycle several times a week, and spend a few days travelling with my family to see the countryside. I hope this summer will leave me rested, better prepared for the next term, and wiser through real practice.",
+    "notes": [
+      "summer vacation plan 暑假计划",
+      "study, rest, activities",
+      "计划具体可行"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

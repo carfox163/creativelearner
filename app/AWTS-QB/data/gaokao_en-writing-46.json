@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-46.json",
+    "title": "高考写作 · 申请信：英语演讲比赛",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "书信",
+      "申请"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write an application letter to enter the school English speech contest, introducing yourself and explaining why you should be chosen.",
+    "requirements": [
+      "申请信格式；自我介绍与理由清楚，语气正式礼貌"
+    ]
+  },
+  "reference": {
+    "model": "Dear Sir or Madam,\n\nI am Li Hua, a Grade 11 student, and I am writing to apply for the school English speech contest.\n\nI have studied English for years and keep practising listening and speaking in my spare time. I once took part in the city English recitation contest and won third prize, which built my confidence in speaking before a crowd. I enjoy sharing ideas in English, and I believe a contest is a good chance to improve and meet classmates with the same interest. My topic would be about youth and responsibility, and I have already started preparing notes and practice drafts.\n\nI would be grateful if I could be given this chance. Thank you for your time and consideration. I look forward to your reply.\n\nYours sincerely,\nLi Hua",
+    "notes": [
+      "application letter 申请信",
+      "self-introduction and reasons",
+      "结尾期待回复"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

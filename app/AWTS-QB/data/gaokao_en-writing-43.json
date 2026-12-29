@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-43.json",
+    "title": "高考写作 · 校园读书节",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "活动"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Your school held a reading festival. Write a report on its activities and what students gained from it.",
+    "requirements": [
+      "记叙读书节活动与收获，条理清楚"
+    ]
+  },
+  "reference": {
+    "model": "Our school held a one-week reading festival last month, and it turned out to be a lively event that many of us enjoyed.\n\nDuring the festival, the library displayed books across different subjects. We joined a book-sharing session where classmates introduced their favourite reads, and a book review competition encouraged us to write down our thoughts. Several teachers also recommended useful books and read aloud short passages. There was a display of reading notes and posters made by students.\n\nThe festival made reading feel less like a chore. I discovered books I would never have chosen alone, and I met classmates who share the same interest. It reminded us that reading is a pleasure as well as a way to learn, and many students have kept reading since the event.",
+    "notes": [
+      "reading festival 读书节",
+      "activities and gains",
+      "活动按类别叙述"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

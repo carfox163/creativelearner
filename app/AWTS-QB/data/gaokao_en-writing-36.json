@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-36.json",
+    "title": "高考写作 · 一次小组合作",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "合作"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Describe a group project you worked on, including the task, how you cooperated and what you learned.",
+    "requirements": [
+      "记叙小组合作；写明分工、配合与收获"
+    ]
+  },
+  "reference": {
+    "model": "Last month, my class was asked to make a poster about environmental protection, and I worked on it with three classmates.\n\nWe first divided the work according to our strengths. One member collected facts, another drew the pictures, I wrote the short texts, and the fourth arranged the layout. We met after class to share ideas, and when one part was delayed, others helped out instead of blaming each other. At last, our poster was chosen for the class display.\n\nFrom this project, I learned that a good result depends on teamwork rather than one person alone. Listening to different ideas made our work richer than what I could have done by myself. Cooperation also taught me to communicate clearly and to respect my partners' opinions.",
+    "notes": [
+      "group project 小组项目",
+      "task, cooperation, lesson",
+      "分工与配合叙述清楚"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

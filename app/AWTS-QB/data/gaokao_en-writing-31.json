@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-31.json",
+    "title": "高考写作 · 给笔友介绍校园生活",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "书信",
+      "校园"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Your British pen pal Peter asks about your school life. Write a letter to him, describing your classes, activities and what you enjoy most.",
+    "requirements": [
+      "书信格式；内容涵盖课程与活动，语气友好"
+    ]
+  },
+  "reference": {
+    "model": "Dear Peter,\n\nThanks for your last letter. You asked about my school life, so let me tell you something about it.\n\nI study six subjects every day, such as Chinese, maths, English and physics. Classes begin at eight in the morning and finish at five in the afternoon. Between classes, we talk, walk around and play ball games on the playground. After school, I join the English club, where we read short stories and practise speaking together. My favourite part of school life is the lunch break, when classmates share meals and jokes.\n\nLife here is busy but colourful. I would love to hear about your school too. Please write back soon.\n\nYours,\nLi Hua",
+    "notes": [
+      "letter to a pen pal 笔友信",
+      "describe classes and activities",
+      "结尾期待回信"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

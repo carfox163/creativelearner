@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-59.json",
+    "title": "高考写作 · 邀请信：参加文化节",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "书信",
+      "邀请"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write an invitation letter to your foreign friend to join the school culture festival, describing its activities and why he or she should come.",
+    "requirements": [
+      "邀请信格式；活动与理由清楚，语气热情"
+    ]
+  },
+  "reference": {
+    "model": "Dear Tom,\n\nOur school will hold a culture festival next Friday, and I would love to invite you to join us.\n\nThe festival will display traditional Chinese arts, food and music. There will be paper-cutting and calligraphy shows, short performances of folk music and dance, and a street where local snacks are sold. You can try making a simple craft yourself, and talk with students about the customs behind each display. It is a lively chance to experience our campus life and taste Chinese culture in person.\n\nI know you are interested in Chinese festivals and traditional art, so I think you will enjoy it very much. I will show you around and introduce each booth to you. Please let me know if you can come. I am looking forward to your reply, and I hope to see you at the festival.\n\nYours,\nLi Hua",
+    "notes": [
+      "invitation letter 邀请信",
+      "activities and reasons to come",
+      "结尾期待对方到来"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

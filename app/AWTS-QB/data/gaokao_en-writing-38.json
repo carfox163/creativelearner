@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-38.json",
+    "title": "高考写作 · 给交换生介绍中国节日",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "书信",
+      "文化"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Your exchange student friend asks about a traditional Chinese festival. Write a letter to introduce it, including its time, customs and meaning.",
+    "requirements": [
+      "书信格式；节日时间、习俗、意义齐全"
+    ]
+  },
+  "reference": {
+    "model": "Dear friend,\n\nI'm glad you're interested in Chinese festivals. The one I'd like to introduce is the Spring Festival, our most important traditional holiday.\n\nIt falls on the first day of the lunar new year, usually in late January or February. Before the festival, families clean their homes and buy food and gifts. On New Year's Eve, relatives gather for a big dinner, watch the Spring Gala and set off fireworks in some places. Children receive red envelopes with money from elders. The festival carries the meaning of family reunion and a fresh start for the year.\n\nIf you come next year, you're welcome to spend it with my family. I hope you can experience the warmth of the Spring Festival yourself.\n\nYours,\nLi Hua",
+    "notes": [
+      "traditional Chinese festival 中国传统节日",
+      "time, customs, meaning",
+      "选春节展开介绍"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

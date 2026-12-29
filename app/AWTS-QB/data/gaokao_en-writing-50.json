@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-50.json",
+    "title": "高考写作 · 节约粮食",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "倡议",
+      "节约"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Food waste is seen in the school canteen. Write a proposal calling on students to save food, with reasons and suggestions.",
+    "requirements": [
+      "倡议格式；理由与建议清楚，语气诚恳"
+    ]
+  },
+  "reference": {
+    "model": "Dear classmates,\n\nIn our canteen, plates with unfinished rice and dishes are thrown away every day. Food is something we should value, and I would like to call on everyone to save meals.\n\nGrowing food takes hard work and water, and many people still do not have enough to eat. Wasting a plate is not only loss of money; it ignores the labour behind the meal. A little care from each of us can reduce this waste greatly.\n\nLet us choose the amount we can finish, take no more than we need, and clear our plates before leaving. If we cannot decide the size, ask for a smaller portion first. Sharing food we cannot finish is also better than throwing it away. Small habits, kept by the whole class, will make our canteen cleaner and our meals more respectful of others' work. Let us start with today's lunch.",
+    "notes": [
+      "save food 节约粮食",
+      "reasons and suggestions",
+      "光盘行动类呼吁"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

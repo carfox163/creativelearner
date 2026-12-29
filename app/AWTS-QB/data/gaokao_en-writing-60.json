@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-60.json",
+    "title": "高考写作 · 成长中的一次选择",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "成长"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Describe an important choice you once made, and explain why it mattered and what you learned.",
+    "requirements": [
+      "记叙成长中的选择，写明理由与收获"
+    ]
+  },
+  "reference": {
+    "model": "One choice that mattered in my growth was deciding to join the English club instead of the basketball team, after I failed both trials in Grade 10.\n\nAt first, I had wanted to play basketball with my friends, but I was not chosen. Meanwhile, my spoken English remained weak, and I needed a place to practise. I weighed the two and chose the English club, because it fit my real weakness better. It was not easy giving up a favourite hobby, but the club gave me speaking practice, friendly partners and confidence in class.\n\nThis choice taught me that deciding according to real need is wiser than following what others expect. A good choice rests on honest self-knowledge rather than pride or habit. It also showed me that a path closed by failure may lead to a better-suited direction. I now face choices by thinking over my goals and strengths, and I trust that my decisions can still be adjusted along the way.",
+    "notes": [
+      "important choice 重要选择",
+      "why it mattered, lesson learned",
+      "选择—理由—收获"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

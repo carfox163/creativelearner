@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-57.json",
+    "title": "高考写作 · 我敬佩的一位同学",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "记叙",
+      "榜样"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write about a classmate you admire, describing this person's qualities and the reasons you respect him or her.",
+    "requirements": [
+      "介绍同学与敬佩原因，有具体事例"
+    ]
+  },
+  "reference": {
+    "model": "The classmate I admire most is my deskmate, Zhang Wei, who sets a quiet example through diligence and kindness.\n\nHe studies steadily rather than in bursts. Every morning he reads aloud before class, and his notes are neat and easy to follow. When I fail to understand a point, he explains it patiently in plain words, even though it takes his own time. He never shows off his marks, and he is ready to help anyone in the group. Last term, a newcomer struggled to keep up, and he spent weeks sharing notes and explaining exercises after class.\n\nWhat I respect is that he combines ability with a warm heart. His diligence reminds me to keep my own study regular, and his kindness shows how classmates should treat one another. I try to follow his example in working hard and offering help to those around me.",
+    "notes": [
+      "admired classmate 敬佩的同学",
+      "qualities and reasons",
+      "具体事例支撑品格"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

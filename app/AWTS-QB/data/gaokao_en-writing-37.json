@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-37.json",
+    "title": "高考写作 · 关于课外阅读",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "议论",
+      "阅读"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Some students read only textbooks. Write an essay on the importance of reading widely after class.",
+    "requirements": [
+      "点明课外阅读价值，讲清益处，结尾倡导"
+    ]
+  },
+  "reference": {
+    "model": "Textbooks give the knowledge required by courses, but reading after class opens a wider world for students.\n\nWide reading improves vocabulary and writing, because we meet words and sentence patterns in real contexts instead of isolated lists. It also broadens our view: novels introduce different lives and times, popular science books explain how things work, and essays train us to think clearly. A reader becomes more patient and imaginative, which helps in every subject.\n\nSchool work leaves little time, yet even a few pages a day make a difference. Choosing books we enjoy and keeping a simple reading note can build the habit. I believe after-class reading is a valuable companion to study, and every student should keep a book within reach.",
+    "notes": [
+      "reading widely 广泛阅读",
+      "benefits: knowledge, language, imagination",
+      "建议日常坚持阅读"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

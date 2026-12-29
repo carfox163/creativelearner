@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "writing",
+    "file": "gaokao_en-writing-42.json",
+    "title": "高考写作 · 坚持锻炼",
+    "task_kind": "essay",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "写作",
+      "议论",
+      "健康"
+    ],
+    "words_min": 115,
+    "words_max": 175,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "写作要求：按高考要求写一篇短文或书信，内容切题、语言得体。",
+    "stem": "Write an essay on the importance of taking regular exercise for students.",
+    "requirements": [
+      "点明锻炼意义，讲清益处，给出做法"
+    ]
+  },
+  "reference": {
+    "model": "Study often keeps students at their desks for long hours, yet exercise should never be given up for extra reading time.\n\nRegular exercise strengthens the body and protects against tiredness and illness. A short run or ball game after class improves sleep and refreshes the mind, so attention in the next class becomes sharper. Exercise also lifts mood; after pressure and boredom, physical movement helps students relax and face work again. Students who keep fit generally feel more confident and steady.\n\nKeeping a habit does not require a gym. Running around the playground, cycling to the library or joining a sports club are all practical choices. A fixed session twice or three times a week works better than an occasional hard workout. With exercise as part of weekly life, study and health are both supported.",
+    "notes": [
+      "regular exercise 规律锻炼",
+      "benefits: body, energy, mood",
+      "practical ways to keep fit"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "content",
+      "name": "内容切题",
+      "max": 5,
+      "desc": "切题、要点完整、有细节支撑，不跑题"
+    },
+    {
+      "dim": "structure",
+      "name": "结构连贯",
+      "max": 4,
+      "desc": "分段合理、逻辑清楚、衔接自然"
+    },
+    {
+      "dim": "language",
+      "name": "语言表达",
+      "max": 4,
+      "desc": "句式多样、用词准确、语法错误少"
+    },
+    {
+      "dim": "accuracy",
+      "name": "准确得体",
+      "max": 2,
+      "desc": "语域与文体得体，格式（书信/通知等）正确"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-writing-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
