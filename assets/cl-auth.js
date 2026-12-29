@@ -26,6 +26,7 @@
   var profileCache = null;
   var sdkPromise = null;
   var listeners = [];
+  var tokenWarmed = false;
 
   function loadSdk() {
     if (window.supabase) return Promise.resolve(true);
@@ -111,13 +112,36 @@
   }
 
   // 读取本人档案（profiles），带缓存
+  // 直连 PostgREST 读档案：不依赖 supabase-js（省掉 SDK 下载），拿到就返回
+  async function fetchProfileRest(session) {
+    try {
+      var uid = session && session.user && session.user.id;
+      if (!uid) return null;
+      var q = SUPABASE_URL + "/rest/v1/profiles?select=id,student_no,real_name,nickname,class_name,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at&id=eq." + encodeURIComponent(uid) + "&limit=1";
+      var r = await fetch(q, {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + (session.access_token || SUPABASE_ANON_KEY)
+        }
+      });
+      if (!r.ok) return null;
+      var rows = await r.json().catch(function () { return null; });
+      return (Array.isArray(rows) && rows[0]) ? rows[0] : null;
+    } catch (e) { return null; }
+  }
+
   async function getProfile(force) {
+    if (profileCache && !force) return profileCache;
+    var session = await peekToken() || await getSession();
+    if (!session) return null;
+    var rest = await fetchProfileRest(session);
+    if (rest) { profileCache = rest; return profileCache; }
+    // 回落 supabase-js（RLS 或网络异常时）
     var c = await ensureClient();
     if (!c) return null;
-    if (profileCache && !force) return profileCache;
-    var session = await getSession();
-    if (!session) return null;
-    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at").eq("id", session.user.id).single();
+    var s2 = await getSession();
+    if (!s2) return null;
+    var res = await c.from("profiles").select("id,student_no,real_name,nickname,class_name,class_id,student_code,phone,email,qq,role,scope_classes,banned,banned_reason,created_at,last_login_at").eq("id", s2.user.id).single();
     if (res && res.data) { profileCache = res.data; return profileCache; }
     return null;
   }
@@ -296,7 +320,16 @@
   }
 
   // 后台接口用：取当前 access_token（短效 JWT，supabase-js 会自动刷新）
+  // 优先同步读本地缓存（不下载 SDK、不发网络），命中后空闲时再用 SDK 校正一次
   async function getAccessToken() {
+    var quick = peekToken();
+    if (quick && quick.access_token) {
+      if (!tokenWarmed) {
+        tokenWarmed = true;
+        setTimeout(function () { try { getSession().catch(function () {}); } catch (e) { /* 忽略 */ } }, 900);
+      }
+      return quick.access_token;
+    }
     var session = await getSession();
     return (session && session.access_token) || "";
   }
@@ -401,4 +434,35 @@
     hexAccount: hexAccount,
     toHalfText: toHalfText
   };
+
+  // 首帧门禁防误伤：本地有未过期令牌时，先把「需要登录」改成「正在校验登录状态…」，
+  // 3 秒后若门禁仍可见（说明确实没登录/令牌失效），再恢复原文案。
+  (function primeGate() {
+    function run() {
+      try {
+        var pk = peekToken();
+        if (!pk) return;
+        var gates = document.querySelectorAll("#gate");
+        if (!gates.length) return;
+        Array.prototype.forEach.call(gates, function (g) {
+          var h = g.querySelector("h2");
+          if (!h || h.getAttribute("data-ph")) return;
+          h.setAttribute("data-ph", h.textContent);
+          h.textContent = "正在校验登录状态…";
+        });
+        setTimeout(function () {
+          Array.prototype.forEach.call(document.querySelectorAll("#gate"), function (g) {
+            if (g.offsetParent === null) return;   // 已经切到正文了
+            var h = g.querySelector("h2");
+            if (h && h.getAttribute("data-ph")) {
+              h.textContent = h.getAttribute("data-ph");
+              h.removeAttribute("data-ph");
+            }
+          });
+        }, 3000);
+      } catch (e) { /* 忽略 */ }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    else run();
+  })();
 })();

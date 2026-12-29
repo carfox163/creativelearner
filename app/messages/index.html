@@ -232,11 +232,14 @@
     if(!auth){show("gate");return;}
     var tries=0;while(!token&&tries<6){await freshToken();if(!token)await new Promise(function(r){setTimeout(r,600);});tries++;}
     if(!token){show("gate");return;}
-    me=await CLAuth.getProfile(true).catch(function(){return null;});
-    paintNav();
     show("panel");
-    await loadTargets();
-    await loadInbox();
+    // 档案（含角色）走后台异步，不阻塞收件人与私信列表；列表接口本身也会带回 me
+    var pProf=CLAuth.getProfile(true).catch(function(){return null;});
+    try{ await Promise.all([loadTargets(), loadInbox()]); }catch(e){}
+    var prof=await pProf;
+    if(prof){ me=Object.assign(me||{}, prof); }
+    paintNav();
+    applyPreset();
   })();
 })();
 </script>
