@@ -49,6 +49,8 @@
     <textarea id="bulk" rows="5" placeholder="王志轩,82,听力&#10;李雨,75,词汇&#10;陈默,90,阅读"></textarea>
     <div class="toolbar">
       <button class="btn primary" onclick="addBulk()">＋ 导入记录</button>
+      <button class="btn" onclick="dlTpl()" title="下载 CSV 模板，Excel 可直接打开">⬇ 下载模板</button>
+      <button class="btn" onclick="fillDemo()">填入示例</button>
       <button class="btn" onclick="exportCSV()">⬇ 导出 CSV</button>
       <button class="btn" onclick="clearAll()">🗑 清空全部</button>
     </div>
@@ -78,16 +80,29 @@ const LS="cl_class_dashboard_v1";
 let records=[];
 function load(){try{records=JSON.parse(localStorage.getItem(LS))||[]}catch(e){records=[]}}
 function save(){localStorage.setItem(LS,JSON.stringify(records))}
+  function dlTpl(){
+    var rows=["姓名,得分,薄弱点","示例姓名一,82,听力","示例姓名二,75,词汇","示例姓名三,90,阅读"];
+    var blob=new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="班级成绩导入模板.csv"; a.click();
+  }
+  function fillDemo(){
+    document.getElementById("bulk").value="王志轩,82,听力\n李雨,75,词汇\n陈默,90,阅读";
+  }
+
 
 function addBulk(){
   const lines=$("bulk").value.split(/\n/).map(s=>s.trim()).filter(Boolean);
-  let n=0;
+  let n=0, skip=0;
   lines.forEach(line=>{
     const [name,score,weak]=line.split(/[,，]/).map(x=>x?x.trim():"");
-    if(!name||score==null)return;
-    records.push({name,score:+score||0,weak:weak||"未标注",at:new Date().toLocaleString()}); n++;
+    if(!name) return;
+    if(/^(姓名|name)$/i.test(name)) return;                 // 跳过表头行
+    if(!/^\d+(\.\d+)?$/.test(score||"")){ skip++; return; } // 得分必须是 0–100 数字
+    const sc=Math.max(0,Math.min(100,+score));
+    records.push({name,score:sc,weak:weak||"未标注",at:new Date().toLocaleString()}); n++;
   });
-  save(); $("bulk").value=""; render(); alert(`已导入 ${n} 条记录`);
+  save(); $("bulk").value=""; render();
+  alert(`已导入 ${n} 条记录` + (skip?`；另有 ${skip} 行得分不是数字，已跳过`:""));
 }
 function render(){
   $("stN").textContent=records.length;

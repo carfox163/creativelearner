@@ -9,7 +9,10 @@ const hooksDir = path.join(common, "hooks");
 fs.mkdirSync(hooksDir, { recursive: true });
 
 const preCommit = `#!/bin/sh
-# CreativeLearner · 提交前自检：接口登记完整性
+# CreativeLearner · 提交前自检（两道）
+#   ① 接口登记完整性：新增 /api/<name> 必须同时在 netlify.toml 与 workers/index.mjs 的 LOADERS 登记
+#   ② UI 冒烟：核心页 × 桌面/手机，查横向溢出、JS 报错、首页首屏是否有可点入口
+# 紧急绕过：git commit --no-verify；只想跳过 UI：SKIP_UI=1 git commit ...
 # 新增 /api/<name> 函数必须同时在 netlify.toml 与 workers/index.mjs 的 LOADERS 登记，
 # 否则线上 404（本地 devsrv 按文件名自动映射，看不到问题）。
 # 紧急绕过：git commit --no-verify
@@ -20,6 +23,17 @@ node tools/check-api-map.mjs || {
   echo "   确需跳过请用 git commit --no-verify。"
   exit 1
 }
+
+if [ "$SKIP_UI" = "1" ]; then
+  echo "（已按 SKIP_UI=1 跳过 UI 冒烟）"
+else
+  python3 tools/ui_smoke.py || {
+    echo ""
+    echo "❌ 提交中断：UI 冒烟未通过（见上面提示）。"
+    echo "   修好再提交；本次赶时间可用 SKIP_UI=1 git commit ... 或 git commit --no-verify。"
+    exit 1
+  }
+fi
 `;
 
 const file = path.join(hooksDir, "pre-commit");

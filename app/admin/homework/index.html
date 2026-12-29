@@ -214,6 +214,7 @@ D. ...
 D"></textarea>
         <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
           <button class="btn btn-primary" id="tplParse" type="button">解析模板</button>
+          <button class="btn btn-ghost" id="tplDl" type="button" title="下载 .txt 模板，改好再粘回或导入">⬇ 下载 TXT 模板</button>
           <span class="tip" id="tplInfo">尚未解析</span>
         </div>
       </div>
@@ -2128,6 +2129,45 @@ D"></textarea>
     });
   });
   document.getElementById("qbBank").addEventListener("change",async function(){await fillQbFiles();fillQbFilters();loadQbPassages();});
+  document.getElementById("tplDl").addEventListener("click", function(){
+    var t = [
+      "标题：期中阅读小测",
+      "【文章】",
+      "The biggest safety threat to air travel is not terrorism but the aging wiring inside aircraft. Many commercial planes still carry bundles of wire that have been in service for decades. Once these wires crack, they can produce sparks and start a fire in flight.",
+      "",
+      "【题目】",
+      "1. The passage is mainly about ___.",
+      "A. a new regulation on airports",
+      "B. the defects of security devices",
+      "C. a possible cause of aircraft crashes",
+      "D. safety measures for passengers",
+      "【答案】",
+      "C",
+      "【解析】",
+      "全文围绕老旧线路可能引发空中起火展开，C 项「飞机失事的一个可能原因」概括准确。",
+      "",
+      "【题目】",
+      "2. What can be inferred about the aging wiring?",
+      "A. It has been replaced on all planes.",
+      "B. It is rarely inspected in service.",
+      "C. It is the leading cause of delays.",
+      "D. It is cheap to maintain.",
+      "【答案】",
+      "B",
+      "",
+      "【题目】",
+      "3. 翻译：Once these wires crack, they can produce sparks.",
+      "【答案】",
+      "这些线路一旦开裂，就会产生火花。",
+      "",
+    ].join("\r\n");
+    var blob = new Blob([t], { type:"text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = window.URL.createObjectURL(blob);
+    a.download = "试卷TXT模板.txt";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
   document.getElementById("tplParse").addEventListener("click",function(){
     var per=2;   // 自建试题按每题 2 分记账，学生成绩按百分制换算，教师无需设置分值
     var r=parseTpl(document.getElementById("txtTpl").value);

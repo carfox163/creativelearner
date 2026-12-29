@@ -314,6 +314,7 @@
       <div class="toolbar" style="margin-top:10px">
         <button class="btn btn-primary" type="button" id="rosterFileBtn">导入名单文件</button>
         <button class="btn btn-ghost" type="button" id="rosterFileClear">清除已选文件</button>
+        <button class="btn btn-ghost" type="button" id="rosterTplDl" title="只要姓名+学号两列，班级可留空">⬇ 下载名单模板</button>
       </div>
       <textarea id="rosterText" spellcheck="false" style="margin-top:12px" placeholder="也可以直接粘贴，每行一条（姓名,学号）：
 张三,20260151242
@@ -358,6 +359,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         <div class="toolbar" style="margin-top:10px">
           <button class="btn btn-primary" type="button" id="impBtn">导入文本数据</button>
           <button class="btn btn-ghost" type="button" id="impTplBtn">填入表头模板</button>
+          <button class="btn btn-ghost" type="button" id="impTplDl" title="下载 Excel 模板，填好直接拖进上方方框">⬇ 下载模板（Excel）</button>
         </div>
         <div class="imp-res hidden" id="impRes"></div>
       </details>
@@ -1481,6 +1483,71 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     var btn = this; btn.disabled = true; btn.textContent = "导入中…";
     try{ await runImport(impRows); }
     finally{ btn.disabled=false; btn.textContent="导入文件数据"; }
+  });
+
+  // ---------- 导入模板下载（Excel，失败退回 CSV） ----------
+  async function downloadTpl(fileBase, sheets){
+    // sheets: [{ name, matrix }]，第一个为数据表，其余为说明表
+    var csvOf = function(m){
+      return "\ufeff" + m.map(function(r){
+        return r.map(function(c){ var v=String(c==null?"":c); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }).join(",");
+      }).join("\r\n");
+    };
+    try{
+      var XLSX = await loadXLSX();
+      var wb = XLSX.utils.book_new();
+      sheets.forEach(function(sheet, i){
+        var ws = XLSX.utils.aoa_to_sheet(sheet.matrix);
+        var w = (sheet.matrix[0]||[]).map(function(h){ return { wch: Math.min(30, Math.max(10, String(h).length*2+6)) }; });
+        ws["!cols"] = w;
+        XLSX.utils.book_append_sheet(wb, ws, (sheet.name||("模板"+(i+1))).slice(0,31));
+      });
+      XLSX.writeFile(wb, fileBase + ".xlsx");
+    }catch(e){
+      var a = document.createElement("a");
+      a.href = window.URL.createObjectURL(new Blob([csvOf(sheets[0].matrix)], { type:"text/csv;charset=utf-8" }));
+      a.download = fileBase + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+    }
+  }
+
+  document.getElementById("impTplDl").addEventListener("click", function(){
+    downloadTpl("账号导入模板", [
+      { name:"账号导入", matrix:[
+        ["账号","姓名","学号","班级","角色","初始密码"],
+        ["示例账号01","示例姓名一","20260151242","2026级1班","学生","abc12345"],
+        ["示例账号02","示例姓名二","20260151243","2026级1班","学生","abc12345"]
+      ]},
+      { name:"填写说明", matrix:[
+        ["项","说明"],
+        ["账号","必填，全站唯一（建议用学号或工号）；用户以此登录"],
+        ["姓名","必填，实名；学生端与成绩单都显示这个名字"],
+        ["学号","可留空；留空后可在「④ 班级名单」里补学号。填了学号，学生自己注册时会自动匹配入班"],
+        ["班级","可留空；留空则落在导入时页面上选定的班级。班级名要和管理端已有班级一致"],
+        ["角色","写 学生 或 教师（也可写 student / teacher）；管理员不能批量导入，请用「创建账号」单独建"],
+        ["初始密码","至少 6 位；留空则默认用学号做初始密码。学生首次登录后建议自行修改"],
+        ["上限","文件导入：管理员单次 5000 行、教师账户 500 行；文本粘贴：单次 500 行"],
+        ["提示","第 2、3 行是示例，正式导入前请删除或直接覆盖成真实数据"]
+      ]}
+    ]);
+  });
+
+  document.getElementById("rosterTplDl").addEventListener("click", function(){
+    downloadTpl("班级名单模板", [
+      { name:"班级名单", matrix:[
+        ["姓名","学号","班级"],
+        ["示例姓名一","20260151242","2026级1班"],
+        ["示例姓名二","20260151243","2026级1班"]
+      ]},
+      { name:"填写说明", matrix:[
+        ["项","说明"],
+        ["姓名","必填，实名，和学籍一致"],
+        ["学号","必填，全站唯一；学生注册时填同一学号即自动入班（只匹配、不覆盖）"],
+        ["班级","可留空＝导入到页面上选定的班级；也可在第三列点名具体班级"],
+        ["作用","导入的是「待入班名册」：已注册的标「已加入」，没来的标「未加入」，可一键复制未加入名单或私信通知"],
+        ["上限","教师账户单次 500 行，管理员 5000 行；Excel 也可以直接拖到方框"],
+        ["提示","第 2、3 行是示例，正式导入前请删除或直接覆盖成真实数据"]
+      ]}
+    ]);
   });
 
   document.getElementById("impTplBtn").addEventListener("click", function(){
