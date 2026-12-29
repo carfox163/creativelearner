@@ -148,15 +148,19 @@ def main():
 
     made, skipped = [], 0
     problems = collections.defaultdict(list)
+    seq_pool = {}  # (level,type) -> 下一个待分配序号，跨素材文件内存接续
     for f in files:
         base = os.path.basename(f)
         lv = base.split("_")[0]
         ty = base.split("_")[1].split("-")[0]
         rows = json.load(open(f, encoding="utf-8"))
         tpl = template_for(bags, lv, ty)
-        seq = next_seq(bags[(lv, ty)])
-        for i, row in enumerate(rows):
-            obj = build(lv, ty, seq + i, row, tpl, bags)
+        key = (lv, ty)
+        if key not in seq_pool:
+            seq_pool[key] = next_seq(bags[key])
+        for row in rows:
+            seq = seq_pool[key]
+            obj = build(lv, ty, seq, row, tpl, bags)
             dup, hard = validate(lv, ty, row, obj["reference"]["model"], stems, models, obj["meta"]["tags"])
             if dup:
                 skipped += 1
@@ -164,6 +168,7 @@ def main():
             if hard:
                 problems[base].append((row.get("title"), hard))
                 continue
+            seq_pool[key] = seq + 1
             made.append(obj)
             stems.add(obj["task"]["stem"].strip())
             models.add(obj["reference"]["model"][:60].strip())
