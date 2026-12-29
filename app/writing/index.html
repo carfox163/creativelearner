@@ -348,7 +348,7 @@ async function drawOne(){
             requirements:d.requirements||[],model:d.model,notes:d.notes||[],
             rubric:(d.rubric&&d.rubric.length)?d.rubric:(d.type==="translation"?RUBRIC_T:RUBRIC_W),
             wordsMin:d.words_min,wordsMax:d.words_max,timeMin:d.time_min,total:d.total||15});
-          toast("已从 AI 新题池抽到一套");
+          toast("已从 AI 新题池抽到一套（同档共 "+(j.pool||1)+" 套可选）");
           return;
         }
         poolMiss="AI 新题池暂无这一档的题";
@@ -396,6 +396,7 @@ function useTask(t){
     t.wordsMin?'<span class="chip">'+(t.ansZh&&t.type==="translation"?'原文 ':'建议 ')+t.wordsMin+'–'+t.wordsMax+(t.ansZh&&t.type==="translation"?' 词':' '+(t.ansZh?'字':'词'))+'</span>':'',
     t.timeMin?'<span class="chip warn">限时 '+t.timeMin+' 分钟</span>':'',
     '<span class="chip">满分 '+(t.total||15)+'</span>',
+    t.source==="pool"?'<span class="chip warn">AI 新题池</span>':'',
     t.source==="ai"?'<span class="chip warn">AI 即席命题</span>':'',
     t.source==="custom"?'<span class="chip warn">自拟题目</span>':''
   ].filter(Boolean).join("");

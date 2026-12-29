@@ -6,6 +6,7 @@
 //   GET  /api/awts-ai-bank?action=stat                          → 各档各型数量（只回数字）
 //   POST /api/awts-ai-bank  {action:"save", set:{...}}          → 登录后入库（去重）
 //   POST /api/awts-ai-bank  {action:"list", level, type}        → 教师/管理员查看池清单
+//   POST /api/awts-ai-bank  {action:"gen", level, type, n}      → 【管理员】调大模型批量出题并入库（n≤2，前端循环灌满）
 import crypto from "node:crypto";
 import { json, resolveActor, supabaseHeaders, supabaseConfigured } from "./_actor.mjs";
 
@@ -22,6 +23,24 @@ function normStem(s) {
 function fingerprint(level, type, stem) {
   return crypto.createHash("sha1").update(String(level) + "|" + String(type) + "|" + normStem(stem)).digest("hex");
 }
+// 批量出题用的级别参数表
+const LEVEL_CN = { cet4: "四级", cet6: "六级", kaoyan: "考研", zhongkao: "中考", gaokao: "高考", tem4: "专四", tem8: "专八", zh: "中文" };
+const WORDS = { cet4: [120, 180], cet6: [150, 200], kaoyan: [160, 200], zhongkao: [80, 120], gaokao: [80, 120], tem4: [200, 250], tem8: [300, 350] };
+const TWORD = { cet4: [55, 130], cet6: [80, 150], kaoyan: [80, 150], zhongkao: [60, 110], gaokao: [60, 110] };
+const TIME = { cet4: 30, cet6: 30, kaoyan: 25, zhongkao: 25, gaokao: 25 };
+const RUBRIC = {
+  writing: [
+    { dim: "content", name: "内容切题", max: 5, desc: "切题、要点完整、有细节支撑，不跑题" },
+    { dim: "structure", name: "结构连贯", max: 4, desc: "分段合理、逻辑清楚、衔接自然" },
+    { dim: "language", name: "语言表达", max: 4, desc: "句式多样、用词准确、语法错误少" },
+    { dim: "accuracy", name: "准确得体", max: 2, desc: "语域与文体得体，格式正确" }
+  ],
+  translation: [
+    { dim: "accuracy", name: "信息完整", max: 6, desc: "要点不漏译、不错译，数字与专名准确" },
+    { dim: "language", name: "语言质量", max: 6, desc: "语法正确、用词地道、无中式表达" },
+    { dim: "structure", name: "衔接流畅", max: 3, desc: "句间衔接自然、语篇连贯" }
+  ]
+};
 function slim(row) {
   return {
     id: row.id, hash: row.hash, level: row.level, type: row.type, title: row.title,
@@ -74,6 +93,93 @@ export default async function handler(req) {
     try { body = await req.json(); } catch (e) { body = {}; }
   }
   const act = body.action || action;
+
+  // ---- 【管理员】一键批量出题：调大模型原创命题 → 自动入库 ----
+  if (act === "gen") {
+    const who = await resolveActor(req, { roles: ["owner"], denyText: "AI 池批量出题仅限管理员" });
+    if (!who.ok) return json(who.status, { error: who.error, needLogin: who.needLogin });
+    const level = String(body.level || "cet4").slice(0, 20);
+    const type = String(body.type || "writing") === "translation" ? "translation" : "writing";
+    const n = Math.max(1, Math.min(2, Number(body.n) || 1));
+    const key = process.env.SILICONFLOW_API_KEY || "";
+    if (!key) return json(503, { error: "服务端尚未配置大模型密钥（SILICONFLOW_API_KEY）" });
+    const lvName = LEVEL_CN[level] || level;
+    // 取已有标题做避让，减少同质题
+    const haveRes = await fetch(SUPABASE_URL + TABLE + "?select=title&level=eq." + encodeURIComponent(level) + "&type=eq." + encodeURIComponent(type) + "&limit=200", { headers: supabaseHeaders() });
+    const haveRows = haveRes.ok ? await haveRes.json().catch(() => []) : [];
+    const haveTitles = (Array.isArray(haveRows) ? haveRows : []).map(function (x) { return String(x.title || "").replace(/^.*·\s*/, ""); }).filter(Boolean).slice(0, 60);
+    const plan = type === "writing"
+      ? "请原创 " + n + " 套" + lvName + "英语写作题。每套：direction 用该级别常见的英文指导语（如 For this part, you are allowed 30 minutes to write…），stem 是具体的英文题目/情景（2-3 句，点明话题与要求），model 是 " + (WORDS[level] || [120, 180])[0] + "–" + (WORDS[level] || [120, 180])[1] + " 词的英文范文（自然、有细节、含 2-3 个地道搭配），notes 给 3 条「英文搭配 — 中文释义」，tags 给 3 个中文标签。"
+      : "请原创 " + n + " 套" + lvName + "英语翻译题（中译英）。每套：direction 写「将下面这段中文译成英文…」类指导语，stem 是一段 120-160 字的中文段落（题材贴近中国文化、社会、校园、科技），model 是 100-140 词的英文参考译文（地道、非逐字直译），notes 给 3 条「英文表达 — 中文释义」，tags 给 3 个中文标签。";
+    const userMsg = plan + "\n要求：题材互不重复，也不要与这些已有题目重复：" + (haveTitles.length ? haveTitles.join("；") : "（暂无）") +
+      "\n严禁照抄四级/六级真题原文，必须原创。" +
+      '\n只输出 JSON：{"items":[{"title":"中文短标题，如 ' + lvName + (type === "writing" ? "写作 · 校园兼职" : "翻译 · 高铁") + '","direction":"...","stem":"...","model":"...","notes":["英文表达 — 中文释义"],"tags":["' + lvName + '","' + (type === "writing" ? "写作" : "翻译") + '","xx"]}]}';
+    let txt = "", lastErr = "";
+    for (let att = 0; att < 3; att++) {
+      try {
+        const r = await fetch("https://api.siliconflow.cn/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+          body: JSON.stringify({
+            model: process.env.AI_MODEL || "THUDM/GLM-4-9B-0414",
+            messages: [
+              { role: "system", content: "你是英语命题专家，负责原创命制写作与翻译题，题目具体可写、贴近真实考试风格。严格只输出 JSON，不要解释。" },
+              { role: "user", content: userMsg }
+            ],
+            temperature: 0.95, max_tokens: 2600
+          })
+        });
+        const d0 = await r.json().catch(function () { return {}; });
+        if (!r.ok) {
+          lastErr = (d0 && (d0.message || d0.error)) || ("HTTP " + r.status);
+          if (/429|RPM|rate|limit/i.test(String(lastErr)) && att < 2) { await new Promise(function (rs) { setTimeout(rs, 1500 * (att + 1)); }); continue; }
+          break;
+        }
+        txt = (d0 && d0.choices && d0.choices[0] && d0.choices[0].message && d0.choices[0].message.content) || "";
+        if (txt) break;
+      } catch (e) { lastErr = (e && e.message) || String(e); }
+      await new Promise(function (rs) { setTimeout(rs, 1000 * (att + 1)); });
+    }
+    if (!txt) return json(502, { error: "大模型没有返回内容" + (lastErr ? "：" + String(lastErr).slice(0, 140) : "") });
+    const m = txt.match(/\{[\s\S]*\}/);
+    let obj = null;
+    if (m) { try { obj = JSON.parse(m[0]); } catch (e) { obj = null; } }
+    if (!obj && Array.isArray(txt)) obj = { items: txt };
+    let items = obj && Array.isArray(obj.items) ? obj.items : (obj && obj.stem ? [obj] : []);
+    if (!items.length) return json(502, { error: "大模型返回格式无法解析", raw: String(txt).slice(0, 300) });
+    let made = 0, dup = 0, bad = 0;
+    const saved = [];
+    for (const it of items.slice(0, n)) {
+      const stem = String(it.stem || "").trim();
+      const model = String(it.model || "").trim();
+      if (!stem || !model) { bad++; continue; }
+      const row = {
+        hash: fingerprint(level, type, stem), level: level, type: type,
+        title: String(it.title || (lvName + (type === "writing" ? "写作" : "翻译"))).slice(0, 200),
+        direction: String(it.direction || "").slice(0, 1500),
+        stem: stem.slice(0, 4000), model: model.slice(0, 8000),
+        requirements: [], notes: Array.isArray(it.notes) ? it.notes.slice(0, 6).map(function (x) { return String(x).slice(0, 200); }) : [],
+        rubric: RUBRIC[type], tags: Array.isArray(it.tags) ? it.tags.slice(0, 8).map(function (x) { return String(x).slice(0, 20); }) : [lvName, type === "writing" ? "写作" : "翻译"],
+        words_min: type === "writing" ? (WORDS[level] || [120, 180])[0] : (TWORD[level] || [60, 140])[0],
+        words_max: type === "writing" ? (WORDS[level] || [120, 180])[1] : (TWORD[level] || [60, 140])[1],
+        time_min: TIME[level] || 30, total: 15,
+        source: "ai", creator_id: who.actor.id, creator_name: who.actor.name, status: "published"
+      };
+      const dupChk = await fetch(SUPABASE_URL + TABLE + "?select=id&hash=eq." + row.hash + "&limit=1", { headers: supabaseHeaders() });
+      const dupRows = dupChk.ok ? await dupChk.json().catch(() => []) : [];
+      if (Array.isArray(dupRows) && dupRows.length) { dup++; continue; }
+      const ins = await fetch(SUPABASE_URL + TABLE, {
+        method: "POST",
+        headers: supabaseHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify(row)
+      });
+      if (!ins.ok) { if (ins.status === 409) { dup++; } else { bad++; } continue; }
+      const out = await ins.json().catch(() => []);
+      made++;
+      saved.push({ id: out && out[0] && out[0].id, title: row.title });
+    }
+    return json(200, { ok: true, made: made, duplicate: dup, bad: bad, items: saved, level: level, type: type });
+  }
 
   if (act === "save") {
     const who = await resolveActor(req, { roles: ["owner", "teacher", "student"], denyText: "请先登录后再让 AI 出题入库" });

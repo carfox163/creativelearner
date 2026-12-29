@@ -157,12 +157,27 @@
           <div style="flex:1 1 320px"><label>选卷（按上面条件筛出）</label><select id="qbFile"></select></div>
           <div><label>每题分值（选填）</label><input id="qbPerScore" type="text" placeholder="留空＝按题库/题型" style="max-width:130px"></div>
           <div><label>按篇数一次添加</label><input id="qbCount" type="text" value="1" style="max-width:90px"></div>
-          <div style="display:flex;gap:8px;align-items:flex-end">
-            <button class="btn btn-primary" id="qbAddCount" type="button">按篇数添加</button>
-            <button class="btn btn-ghost" id="qbRandBtn" type="button" title="按上面的难度/题型条件随机抽，不指定具体套">🎲 随机抽 1 篇</button>
-            <button class="btn btn-ghost" id="qbRand5Btn" type="button" title="随机抽 5 篇，不重复">🎲 随机抽 5 篇</button>
+          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+            <button class="btn btn-primary" id="qbAddCount" type="button" style="white-space:nowrap">按篇数添加</button>
+            <button class="btn btn-ghost" id="qbRandBtn" type="button" style="white-space:nowrap" title="按上面的难度/题型条件随机抽，不指定具体套">🎲 随机抽 1 篇</button>
+            <button class="btn btn-ghost" id="qbRand5Btn" type="button" style="white-space:nowrap" title="随机抽 5 篇，不重复">🎲 随机抽 5 篇</button>
+            <button class="btn btn-ghost" id="aiPoolAddBtn" type="button" style="white-space:nowrap" title="从 AI 新题池按当前难度/题型随机加 1 篇（AI 原创题，带范文与评分细则）">🤖 从 AI 池加 1 篇</button>
           </div>
           <p class="tip" id="aiPoolHint" style="margin:6px 0 0">AI 新题池：读取中…</p>
+        </div>
+        <div class="row" id="aiGenRow" style="display:none">
+          <div><label>AI 出题 · 难度</label><select id="aiGenLevel">
+            <option value="cet4" selected>四级</option><option value="cet6">六级</option>
+            <option value="kaoyan">考研</option><option value="zhongkao">中考</option><option value="gaokao">高考</option>
+          </select></div>
+          <div><label>每批目标套数</label><select id="aiGenWant"><option value="10">10</option><option value="30" selected>30</option><option value="50">50</option></select></div>
+          <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
+            <button class="btn btn-primary" id="aiGenWBtn" type="button">🤖 批量出写作题</button>
+            <button class="btn btn-primary" id="aiGenTBtn" type="button">🤖 批量出翻译题</button>
+            <button class="btn btn-ghost" id="aiGenBoth" type="button" title="按上面难度，一次灌 30 套写作 + 30 套翻译">⚡ 一键灌满 30+30</button>
+            <button class="btn btn-ghost" id="aiGenStop" type="button" style="display:none">■ 停止</button>
+          </div>
+          <p class="tip" id="aiGenMsg" style="margin:6px 0 0">批量出题＝调用大模型原创命题，逐套自动入库并去重；每套约 8～15 秒，灌 30 套需几分钟：可随时点「停止」，<b>已入库的不受影响</b>。</p>
         </div>
 
         <div class="clu-passage-bar">
@@ -366,6 +381,8 @@ D"></textarea>
       document.getElementById("termTip").textContent="尚未配置学期结束日期；新建作业/考试未填截止时间时默认不过期。";
     }
     if(me&&me.role==="owner") document.getElementById("termCard").classList.remove("hidden");
+    // AI 池批量出题仅管理员可见（教师点了后端也会拒绝）
+    try{ if(me&&me.role==="owner"){ var _gr=document.getElementById("aiGenRow"); if(_gr) _gr.style.display=""; } }catch(e){}
   }
   async function saveTermEnd(val){
     await freshToken();
@@ -1551,6 +1568,18 @@ D"></textarea>
         explain:("满分 "+(m.total||15)+"："+rub+(r.notes&&r.notes.length?("；表达要点："+r.notes.join("；")):"")) }]
     };
   }
+  // AI 池（扁平结构）→ 试卷 passage
+  function aiToPassage(it){
+    var rub=(it.rubric||[]).map(function(x){ return (x.name||x.dim)+" 满分"+x.max; }).join("、");
+    var reqs=(it.requirements||[]);
+    return {
+      title:(it.title||"AI 题")+(it.words_min?("（建议 "+(it.words_min)+"–"+(it.words_max||it.words_min)+" 词）"):""),
+      type:it.type||"writing",
+      text:(it.direction?it.direction+"\n\n":"")+(reqs.length?("要求："+reqs.join(" · ")):""),
+      quiz:[{ q:(it.stem||"请完成本套任务"), ans:(it.model||""), score:Number(it.total||15),
+        explain:("满分 "+(it.total||15)+"："+rub+(it.notes&&it.notes.length?("；表达要点："+it.notes.join("；")):"")) }]
+    };
+  }
   function passageGid(bank, file, pi){ return bank+"|"+file+"|"+pi; }
   function hasPassage(gid){ return basket.some(function(x){ return x.gid===gid; }); }
   // 主观题型：ans 存参考答案文本，作答交 AI 给建议分 + 教师一键采纳
@@ -1640,7 +1669,7 @@ D"></textarea>
   }
 
   // ---------- 共享试卷库（他人公开分享的现成卷，一键布置） ----------
-  var BANKS_NAME={qb:"题库",custom:"自建",template:"模板",jinbang:"金榜",cet4:"四级",cet6:"六级",kaoyan:"考研"};
+  var BANKS_NAME={qb:"题库",custom:"自建",template:"模板",jinbang:"金榜",cet4:"四级",cet6:"六级",kaoyan:"考研","AWTS-AI":"AI 题池"};
   var TYPES_NAME={single:"单选",multiple:"多选",judge:"判断",fill:"填空",blank:"选词填空",short:"简答",translation:"翻译",writing:"写作",essay:"作文",reading:"阅读"};
   function bankName(b){ return BANKS_NAME[b]||b; }
   function typeName(t){ return TYPES_NAME[t]||t; }
@@ -2186,8 +2215,88 @@ D"></textarea>
       el.innerHTML="<b>AI 新题池</b>：写作 "+w+" 套 · 翻译 "+t+" 套（共 "+all+" 套）。池内题由 AI 生成、自动入库并带范文与评分细则，<b>无需审核即可抽用</b>；学生抽到后，练习明细与导出表会标「来源：AI」。";
     }catch(e){ el.textContent="AI 新题池：暂时读取不到（不影响从题库抽题）"; }
   })();
+  // ---------- AI 池一键批量出题（仅管理员） ----------
+  var aiGenBusy=false, aiGenStopFlag=false, aiGenRow=document.getElementById("aiGenRow"),
+      aiGenMsg=document.getElementById("aiGenMsg"), aiGenStopBtn=document.getElementById("aiGenStop");
+  function aiSleep(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+  async function aiGenBulk(level,type,want,label){
+    var made=0, dup=0, fail=0, rounds=0;
+    while(made<want && !aiGenStopFlag && rounds<want*3){
+      rounds++;
+      aiGenMsg.innerHTML="<b>"+label+"</b>：已入库 <b>"+made+"</b>/"+want+"（第 "+rounds+" 次调用大模型…）";
+      var ctrl=null, tid=null;
+      try{
+        ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+        if(ctrl) tid=setTimeout(function(){ try{ctrl.abort();}catch(e){} },28000);
+        var resp=await fetch("/api/awts-ai-bank",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+(token||"")},
+          body:JSON.stringify({action:"gen",level:level,type:type,n:1}), signal: ctrl?ctrl.signal:undefined});
+        if(tid) clearTimeout(tid);
+        var d=await resp.json().catch(function(){return{};});
+        if(!resp.ok){ fail++; if(fail>=1) aiGenMsg.innerHTML="<b>"+label+"</b>：接口报错 "+(d&&d.error||("HTTP "+resp.status))+"，重试中（"+fail+"/4）"; if(fail>=4) break; await aiSleep(2000*fail); continue; }
+        made+=(d&&d.made)||0; dup+=(d&&d.duplicate)||0; fail=0;
+      }catch(e){ if(tid) clearTimeout(tid); fail++; if(fail>=4) break; await aiSleep(2500); }
+    }
+    return {made:made,dup:dup,fail:fail,rounds:rounds,stopped:aiGenStopFlag};
+  }
+  function aiGenResult(label,r,want){
+    var tail=r.stopped?"（已按你的要求停止，已入库的题保留可用）":(r.made>=want?"（已达标）":"（重试 4 次仍失败，可稍后再点一次继续灌）");
+    aiGenMsg.innerHTML="<b>"+label+"</b>：本次新增 <b>"+r.made+"</b> 套"+(r.dup?("，重复跳过 "+r.dup+" 套"):"")+tail;
+    aiPoolStat();
+  }
+  async function aiGenRun(list){
+    if(aiGenBusy){ aiGenMsg.textContent="上一批还在跑，等它结束或先点「停止」"; return; }
+    aiGenBusy=true; aiGenStopFlag=false;
+    if(aiGenStopBtn) aiGenStopBtn.style.display="";
+    var lvl=document.getElementById("aiGenLevel").value;
+    var lvlTxt=document.getElementById("aiGenLevel").selectedOptions[0].textContent;
+    var want=Number(document.getElementById("aiGenWant").value)||30;
+    var agg={made:0,dup:0,fail:0,rounds:0,stopped:false};
+    try{
+      for(var i=0;i<list.length;i++){
+        if(aiGenStopFlag){ agg.stopped=true; break; }
+        var type=list[i], label=lvlTxt+(type==="writing"?"写作":"翻译");
+        aiGenMsg.innerHTML="<b>"+label+"</b>：准备开始…";
+        var r=await aiGenBulk(lvl,type,want,label);
+        agg.made+=r.made; agg.dup+=r.dup; agg.fail=r.fail; agg.rounds+=r.rounds;
+        if(r.stopped){ agg.stopped=true; break; }
+      }
+      var totalLabel=list.length===2?(lvlTxt+"写作 + "+lvlTxt+"翻译"):(lvlTxt+(list[0]==="writing"?"写作":"翻译"));
+      aiGenResult(totalLabel, agg, want*list.length);
+    }finally{
+      aiGenBusy=false;
+      if(aiGenStopBtn) aiGenStopBtn.style.display="none";
+    }
+  }
+  if(aiGenRow){
+    aiGenWBtn.addEventListener("click",function(){ aiGenRun(["writing"]); });
+    aiGenTBtn.addEventListener("click",function(){ aiGenRun(["translation"]); });
+    document.getElementById("aiGenBoth").addEventListener("click",function(){ aiGenRun(["writing","translation"]); });
+    if(aiGenStopBtn) aiGenStopBtn.addEventListener("click",function(){ aiGenStopFlag=true; aiGenMsg.innerHTML+=" ← 正在收尾，当前这套生成完就停"; });
+  }
   document.getElementById("qbRandBtn").addEventListener("click",function(){ randomAddPassages(1); });
   document.getElementById("qbRand5Btn").addEventListener("click",function(){ randomAddPassages(5); });
+  // 从 AI 新题池随机加入 1 篇（教师/管理员都能用）
+  var aiPoolAddBtn=document.getElementById("aiPoolAddBtn");
+  if(aiPoolAddBtn) aiPoolAddBtn.addEventListener("click", async function(){
+    if(aiPoolAddBtn.disabled) return;
+    var old=aiPoolAddBtn.textContent; aiPoolAddBtn.disabled=true; aiPoolAddBtn.textContent="抽取中…";
+    try{
+      var isAwts=(document.getElementById("qbBank").value==="AWTS-QB");
+      var lv=isAwts?document.getElementById("qbLevel").value:"";
+      var ty=isAwts?document.getElementById("qbType").value:"";
+      var qs="?action=draw"; if(lv) qs+="&level="+encodeURIComponent(lv); if(ty) qs+="&type="+encodeURIComponent(ty);
+      var r=await fetch("/api/awts-ai-bank"+qs,{cache:"no-store"});
+      var d=await r.json().catch(function(){return{};});
+      if(!r.ok){ say(edMsg,"AI 池读取失败："+((d&&d.error)||("HTTP "+r.status)),false); return; }
+      if(!d||!d.item){ say(edMsg,"AI 池暂时没有符合条件的新题——请管理员在上方「🤖 批量出写作/翻译题」里先灌一批，或把难度/题型改成「全部」再试",false); return; }
+      var it=d.item;
+      var n=addPassageSilent(aiToPassage(it),"AWTS-AI",0,it.level,it.type,"ai:"+it.id);
+      renderBasket();
+      if(!n) say(edMsg,"这一篇已经在试卷里了，再点一次换个随机题",false);
+      else say(edMsg,"已从 AI 池加入「"+(it.title||"AI 题")+"」（本篇来源：AI 原创，带范文与评分细则）",true);
+    }catch(e){ say(edMsg,"AI 池读取失败："+(e&&e.message||e),false); }
+    finally{ aiPoolAddBtn.disabled=false; aiPoolAddBtn.textContent=old; }
+  });
   document.getElementById("qbPerScore").addEventListener("change",loadQbPassages);
   document.getElementById("qbFile").addEventListener("change",loadQbPassages);
   var _op=document.getElementById("onlyPend");
