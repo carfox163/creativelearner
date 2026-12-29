@@ -186,6 +186,37 @@ function classAllowed(actor, cls) {
   return actor.scope.some(function (s) { return String(s).trim() === c; });
 }
 
+// 当前身份可见的班级名集合：学生归属反推 ∪ 本人管辖 scope ∪ classes 表正式建档班。
+// 避免“教师名下暂无学生、或尚未被学生归属反推到”的班级在下拉里缺失。
+async function visibleClassNames(actor, profiles) {
+  const set = new Set();
+  (Array.isArray(profiles) ? profiles : []).forEach(function (p) {
+    const main = (p.class_name || "").trim();
+    const arr = (Array.isArray(p.class_names) ? p.class_names : [])
+      .map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+    if (main && arr.indexOf(main) < 0) arr.unshift(main);
+    arr.forEach(function (c) { if (c) set.add(c); });
+  });
+  // 本人管辖范围（含暂无学生、尚未被学生归属反推到的班）
+  (Array.isArray(actor.scope) ? actor.scope : []).forEach(function (s) {
+    const c = String(s || "").trim();
+    if (c && c !== "*") set.add(c);
+  });
+  // classes 表正式建档班（禁用班不计入）
+  try {
+    const cr = await fetch(SUPABASE_URL + "/rest/v1/classes?select=name,disabled&limit=500", { headers: sbHeaders() });
+    if (cr.ok) {
+      const rows = (await cr.json().catch(function () { return []; })) || [];
+      rows.forEach(function (c) {
+        if (c.disabled) return;
+        const nm = String(c.name || "").trim();
+        if (nm && classAllowed(actor, nm)) set.add(nm);
+      });
+    }
+  } catch (e) { /* 班级表读取失败时回退到前两部分 */ }
+  return Array.from(set).sort();
+}
+
 // ---------- 身份解析：Bearer 令牌 → profiles ----------
 async function resolveActor(req, allowStudent) {
   const raw = String(req.headers.get("authorization") || "");
@@ -406,6 +437,8 @@ async function createAccount(fields) {
     const cls = await ensureClass(className);
     classId = cls ? cls.id : null;
   }
+  // 管辖范围里的每个班也一并建档，避免 scope 有班、班级主数据缺失导致下拉不可见
+  for (const sc of scope) { await ensureClass(sc); }
   const patch = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(uid), {
     method: "PATCH",
     headers: sbHeaders({ Prefer: "return=minimal" }),
@@ -983,12 +1016,7 @@ export default async (req) => {
         });
       });
 
-    const classes = Array.from(new Set(profiles.flatMap(function (p) {
-      const main = (p.class_name || "").trim();
-      const arr = (Array.isArray(p.class_names) ? p.class_names : []).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
-      if (main && arr.indexOf(main) < 0) arr.unshift(main);
-      return arr;
-    }))).sort();
+    const classes = await visibleClassNames(actor, profiles);
     return json(200, {
       students: rows,
       classes: classes,
@@ -1148,6 +1176,7 @@ export default async (req) => {
 
     return json(200, {
       students: rows,
+      classes: await visibleClassNames(actor, profiles),
       count: rows.length,
       missing_code: rows.filter(function (r) { return !r.student_code; }).length
     });
@@ -1940,6 +1969,9 @@ export default async (req) => {
       const patch = {};
       if (body.real_name != null) patch.real_name = clean(body.real_name, 30);
       if (Array.isArray(body.scope_classes) || typeof body.scope_classes === "string") patch.scope_classes = normScope(body.scope_classes);
+      if (Array.isArray(patch.scope_classes)) {
+        for (const sc of patch.scope_classes) { await ensureClass(sc); }
+      }
       if (body.role != null) {
         const role = String(body.role);
         if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });

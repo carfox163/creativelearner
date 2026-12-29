@@ -654,6 +654,7 @@
     restoreConv();                        // 恢复上一次「成绩换算」结果，刷新后不留空列
     classFilter.innerHTML='<option value="">全部班级</option>';
     var cs={}; allRows.forEach(function(r){ clsListOf(r).forEach(function(c){ if(c) cs[c]=1; }); });
+    (d.classes||[]).forEach(function(c){ if(c) cs[c]=1; });
     Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
     if(me && me.scope && me.scope.length===1){ classFilter.value=me.scope[0]; }
     try{ await loadWeights(); }catch(e){ console.warn("权重读取失败",e); }

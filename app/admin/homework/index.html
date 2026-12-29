@@ -478,6 +478,7 @@ D"></textarea>
       var a=(Array.isArray(r.class_names)&&r.class_names.length)?r.class_names:(r.class_name?[r.class_name]:[]);
       a.forEach(function(c){ if(c) set[c]=1; });
     });
+    (d.classes||[]).forEach(function(c){ if(c) set[c]=1; });
     classes=Object.keys(set).sort();
     var cf=document.getElementById("clsFilter");
     cf.innerHTML='<option value="">全部班级</option>';
