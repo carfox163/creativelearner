@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-57.json",
+    "title": "中考翻译 · 同班同学",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我在班里认识了三十多位同学。大家来自不同的小区，性格也各不相同。有的爱说话，有的安静；有的数学好，有的擅长语文。上课时我们一起听讲，下课后凑在一起聊天。遇到考试，大家互相借笔记、互相鼓励。同班几年，彼此慢慢熟悉，成了难得的朋友。毕业以后，我想我还会常常想起这些同学。",
+    "requirements": [
+      "人物群像",
+      "一般现在时",
+      "用词简单"
+    ]
+  },
+  "reference": {
+    "model": "I have met over thirty classmates in the class. We come from different neighbourhoods and have different personalities. Some are talkative, some quiet; some are good at maths, some at Chinese. In class we listen together, and after class we gather to chat. When exams come, we borrow notes and encourage one another. After being classmates for years, we slowly grew familiar and became rare friends. After graduation, I think I will often miss these classmates.",
+    "notes": [
+      "「小区」neighbourhood",
+      "「擅长」be good at",
+      "「毕业」graduation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

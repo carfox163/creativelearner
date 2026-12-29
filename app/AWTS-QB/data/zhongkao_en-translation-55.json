@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-55.json",
+    "title": "中考翻译 · 生日聚会",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周我过生日，家里办了个小聚会。几位好朋友来家里，带了礼物。妈妈买了蛋糕，插上蜡烛，大家一起唱生日歌。我许愿后吹灭蜡烛，分蛋糕给每个人。我们看照片、聊天，还玩了一会儿游戏。饭后朋友先走，我收拾桌子。生日让我感到被人惦记，也想在别人过生日时送上祝福。",
+    "requirements": [
+      "叙事顺序",
+      "过去时为主",
+      "衔接自然"
+    ]
+  },
+  "reference": {
+    "model": "Last week was my birthday, and the family held a small party. Several good friends came home and brought gifts. Mother bought a cake, lit the candles, and we sang the birthday song together. After making a wish, I blew out the candles and shared the cake with everyone. We looked at photos, chatted, and played games for a while. After the meal friends left first, and I cleared the table. Birthday makes me feel remembered, and I also want to send blessings to others on their birthdays.",
+    "notes": [
+      "「蜡烛」candle",
+      "「许愿」make a wish",
+      "「分蛋糕」share the cake"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

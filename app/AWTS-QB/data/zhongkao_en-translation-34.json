@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-34.json",
+    "title": "中考翻译 · 最喜欢的运动",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我最喜欢的运动是跑步。每天傍晚，我到操场跑几圈，跑完身上轻松，心情也好。跑步不需要同伴，也不用复杂的器材，一双运动鞋就够。坚持一段时间后，我体质变好，上课也更有精神。周末我常和同学一起去公园跑。运动让我身体健康，也让我学会坚持。无论学习多忙，我都不会放弃跑步。",
+    "requirements": [
+      "运动价值译出",
+      "一般现在时",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "My favourite sport is running. Every evening I run a few laps on the playground; after running I feel relaxed and in a good mood. Running needs no partner and no complex equipment, only a pair of sports shoes. After keeping it for a while, my body grew stronger and I am more energetic in class. At weekends I often run in the park with classmates. Exercise makes me healthy and teaches me to persist. However busy study is, I will not give up running.",
+    "notes": [
+      "「几圈」a few laps",
+      "「器材」equipment",
+      "「坚持」persist"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

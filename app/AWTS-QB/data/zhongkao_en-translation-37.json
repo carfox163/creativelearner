@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-37.json",
+    "title": "中考翻译 · 一次旅行",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "去年暑假，我和家人去海边旅行。坐了半天火车，傍晚到达海边。第二天我们在沙滩上散步，看海浪一层层涌上来。海水很蓝，风吹在脸上很舒服。我们还捡了贝壳，吃了新鲜的海鲜。那次旅行时间不长，可我一直记得。看见大海、吹着海风的感觉，让我放松了好久。回家以后，我还常翻起拍的照片。",
+    "requirements": [
+      "叙事顺序",
+      "过去时与现在时区分",
+      "句子连贯"
+    ]
+  },
+  "reference": {
+    "model": "Last summer holiday I travelled to the seaside with my family. After half a day by train we reached the coast in the evening. The next day we walked on the beach and watched waves rolling up layer by layer. The sea was blue, and the wind on the face felt comfortable. We also picked up shells and ate fresh seafood. The trip was short, yet I have remembered it ever since. The feeling of seeing the sea and the sea breeze relaxed me for a long while. After returning home, I still look through the photos I took.",
+    "notes": [
+      "「海边」seaside",
+      "「海浪」wave",
+      "「贝壳」shell"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

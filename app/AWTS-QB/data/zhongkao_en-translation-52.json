@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-52.json",
+    "title": "中考翻译 · 城市公园",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "城西边有一座公园，离我家不远。进门是一条长道，两旁种着梧桐。湖水在中间，有老人钓鱼，有孩子追跑。早晨空气好，锻炼的人很多。傍晚阳光斜下来，树下坐满乘凉的人。公园不收费，随时能进，是城里最热闹的去处之一。写完作业，我常绕着湖边走一圈，放松一下心情。",
+    "requirements": [
+      "场景层次",
+      "一般现在时",
+      "句子连贯"
+    ]
+  },
+  "reference": {
+    "model": "There is a park on the west side of the city, not far from my home. Inside the gate is a long path lined with plane trees on both sides. The lake lies in the middle; old men fish, and children run after one another. In the morning the air is fresh, and many people exercise. In the evening the sunlight slants down, and the shade under trees is full of people cooling off. The park is free to enter and can be visited any time, one of the liveliest places in town. After homework I often walk a lap around the lake to relax.",
+    "notes": [
+      "「梧桐」plane tree",
+      "「乘凉」cool off",
+      "「一圈」lap"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

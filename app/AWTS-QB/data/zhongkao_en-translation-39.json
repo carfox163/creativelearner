@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-39.json",
+    "title": "中考翻译 · 秋天",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我最喜欢秋天。天气不冷不热，风吹在身上很舒服。树叶慢慢变黄，风一吹就落下来。稻田一片金黄，果子挂满枝头。周末我常和同学去郊外爬山，站在高处看远处的田野。秋天不热闹，却让人心里安静。等再过些日子，叶子落尽，我还会想念这段天高云淡的时光。",
+    "requirements": [
+      "季节描写",
+      "一般现在时",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "I like autumn best. The weather is neither cold nor hot, and the wind feels comfortable on the body. Leaves turn yellow slowly and fall when the wind blows. The rice fields are golden, and fruit hangs on the branches. At weekends I often climb the hills outside town with classmates, looking down at the distant fields from a height. Autumn is not lively, yet it quiets the heart. When the leaves have all fallen later, I will still miss this stretch of high sky and light clouds.",
+    "notes": [
+      "「金黄」golden",
+      "「郊外」outside town",
+      "「天高云淡」high sky, light clouds"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

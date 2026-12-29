@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-38.json",
+    "title": "中考翻译 · 我的妈妈",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的妈妈是一位普通的上班族，话不多，却把家里照顾得很好。每天她早起做早饭，晚上收拾完家务才休息。我学习上遇到困难，她会鼓励我慢慢来。她做菜家常，却很下饭。妈妈很少讲大道理，可她的辛苦我都看在眼里。我希望自己长大以后，也能让她少操心、多休息。",
+    "requirements": [
+      "人物描写",
+      "一般现在时",
+      "情感自然"
+    ]
+  },
+  "reference": {
+    "model": "My mother is an ordinary office worker who speaks little, yet takes good care of the home. Every day she gets up early to make breakfast, and in the evening she rests only after finishing the housework. When I meet difficulties in study, she encourages me to go slowly. Her cooking is home-style, yet it goes well with rice. She rarely speaks big words, yet I see all her hard work. I hope that when I grow up, I can make her worry less and rest more.",
+    "notes": [
+      "「上班族」office worker",
+      "「下饭」go well with rice",
+      "「操心」worry"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

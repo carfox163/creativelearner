@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-54.json",
+    "title": "中考翻译 · 保护环境",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "保护环境是每个人的事。平时不乱扔垃圾，垃圾分类再丢进桶里。外出自带水杯和布袋，少用一次性塑料袋。多坐公交或骑车，减少尾气。看到地上废纸，顺手捡起来扔进垃圾箱。这些都是小事，可积少成多，身边的环境会慢慢变好。节约水电也是保护自然。我们这一代人，应当把环境看得更重一些。",
+    "requirements": [
+      "措施条目",
+      "一般现在时",
+      "句子通顺"
+    ]
+  },
+  "reference": {
+    "model": "Protecting the environment is everyone's business. In daily life do not litter; sort the waste before throwing it into the bin. Bring one's own cup and cloth bag when going out, and use fewer disposable plastic bags. Take the bus or ride a bike more to cut exhaust fumes. Seeing waste paper on the ground, pick it up and drop it in the bin. These are small things, yet accumulated little by little, the surroundings improve slowly. Saving water and electricity is also protecting nature. Our generation should care more about the environment.",
+    "notes": [
+      "「垃圾分类」sort the waste",
+      "「一次性」disposable",
+      "「尾气」exhaust fumes"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

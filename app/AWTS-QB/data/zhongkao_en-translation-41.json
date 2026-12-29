@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-41.json",
+    "title": "中考翻译 · 早餐",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "早餐是一天里很重要的一顿。我一般喝一杯牛奶，吃一个鸡蛋和几片面包，有时也吃碗热粥。吃了早饭，上午上课有精神，不容易犯困。妈妈常说，早饭不能省，再忙也要吃一口。学校附近也有早点摊，可我还是觉得家里做的最合口。养成好好吃早饭的习惯，身体和学习都跟着受益。",
+    "requirements": [
+      "饮食习惯译出",
+      "一般现在时",
+      "句子通顺"
+    ]
+  },
+  "reference": {
+    "model": "Breakfast is an important meal of the day. I usually drink a glass of milk, eat an egg and a few slices of bread, and sometimes a bowl of warm porridge. With breakfast eaten, I have energy in morning class and do not easily feel sleepy. Mother often says breakfast cannot be skipped, and one should eat a bite however busy. There are breakfast stalls near school, yet I still find home cooking the most to my taste. Forming the habit of a good breakfast benefits both body and study.",
+    "notes": [
+      "「热粥」warm porridge",
+      "「犯困」feel sleepy",
+      "「合口」to one's taste"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

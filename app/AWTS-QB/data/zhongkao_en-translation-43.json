@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-43.json",
+    "title": "中考翻译 · 宠物",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我家养了一只小猫，黄白相间，很温顺。每天放学回家，它总在门口等我，蹭我的腿。我给它喂猫粮、换水，周末给它梳毛。它喜欢蜷在窗边晒太阳，有时追着线团跑。养宠物要负责，不能只图好玩。有它陪着，一个人在家也不孤单。我把它当家里的一员，希望它一直健康长大。",
+    "requirements": [
+      "宠物描写",
+      "一般现在时",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "My family keeps a cat, yellow and white, very gentle. Every day when I return home, it waits at the door and rubs against my legs. I feed it cat food and change its water, and comb its fur at weekends. It likes curling up by the window in the sun, and sometimes chasing a ball of thread. Keeping a pet means responsibility, not only fun. With it around, I am not alone at home. I treat it as a member of the family and hope it grows up healthy all along.",
+    "notes": [
+      "「温顺」gentle",
+      "「蹭」rub",
+      "「蜷」curl up"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

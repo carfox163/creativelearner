@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-42.json",
+    "title": "中考翻译 · 班级活动",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "上周班级组织了一次大扫除。同学们分工明确：有人擦窗户，有人扫地，有人整理书架。我负责擦桌子，抹布洗干净，一张张擦过去。大家边干边说笑，没多久教室就亮堂起来。活动结束，看着整齐的桌椅，每个人都很高兴。集体活动不光把地方收拾干净，也让同学之间更亲近。这样的班级生活，我很珍惜。",
+    "requirements": [
+      "活动过程",
+      "过去时为主",
+      "衔接自然"
+    ]
+  },
+  "reference": {
+    "model": "Last week the class organised a thorough cleaning. Students divided the work clearly: some cleaned windows, some swept the floor, some tidied the bookshelf. I was responsible for wiping the desks; the cloth was washed clean, and I wiped them one by one. While working, we talked and laughed, and before long the classroom brightened up. After the activity, looking at the tidy desks and chairs, everyone was glad. Group activities not only clean the place but also bring classmates closer. I value this kind of class life.",
+    "notes": [
+      "「大扫除」thorough cleaning",
+      "「抹布」cloth",
+      "「亮堂」brighten up"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

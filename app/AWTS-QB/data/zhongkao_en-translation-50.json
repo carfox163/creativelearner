@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-50.json",
+    "title": "中考翻译 · 哥哥姐姐",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我有一个哥哥，比我大几岁。他上中学时，功课比我好，常帮我讲题。他话不多，可遇到难处会替我出头。我们偶尔也争吵，过一会儿又和好。长大后我才明白，有个哥哥是件幸运的事。他走过的弯路，会提醒我避开。希望他学习顺利，以后我们也一直互相照应。",
+    "requirements": [
+      "人物关系",
+      "一般现在时为主",
+      "情感自然"
+    ]
+  },
+  "reference": {
+    "model": "I have an elder brother a few years older than me. When he was in secondary school, his study was better than mine, and he often helped me explain problems. He speaks little, yet stands up for me when I am in trouble. We occasionally quarrel, but make up after a while. Growing up I understood that having an elder brother is fortunate. The detours he took remind me to avoid them. I hope his study goes smoothly, and that we keep looking out for each other.",
+    "notes": [
+      "「哥哥」elder brother",
+      "「出头」stand up for",
+      "「照应」look out for"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

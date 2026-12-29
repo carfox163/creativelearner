@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-56.json",
+    "title": "中考翻译 · 四季",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "一年有四个季节，各有各的样子。春天变暖，花开草长，适合出门散步。夏天炎热，树上蝉鸣，我们最爱待在空调房里吃西瓜。秋天凉爽，树叶变黄，田野一片金黄。冬天最冷，有时下雪，孩子们堆雪人、打雪仗。我最喜欢秋天，不冷不热，心情也舒服。四季轮转，日子就这样一年年过去。",
+    "requirements": [
+      "四季并列",
+      "一般现在时",
+      "句子连贯"
+    ]
+  },
+  "reference": {
+    "model": "There are four seasons in a year, each with its own look. Spring warms up, flowers bloom and grass grows, suitable for walking outside. Summer is hot with cicadas singing in the trees, and we love staying in the air-conditioned room eating watermelon. Autumn is cool, leaves turn yellow, and the fields are golden. Winter is the coldest; sometimes it snows, and children make snowmen and have snowball fights. I like autumn best, neither cold nor hot, and my mood is comfortable. The seasons rotate, and the years pass this way.",
+    "notes": [
+      "「蝉鸣」cicada",
+      "「西瓜」watermelon",
+      "「打雪仗」snowball fight"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

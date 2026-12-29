@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-51.json",
+    "title": "中考翻译 · 兴趣小组",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "学校开了不少兴趣小组，我报了书法组。每周三下午活动一次，在教室里铺开红纸练字。老师先讲笔画，再带着我们临帖。一开始我写得歪歪扭扭，练久了字慢慢端正。组里都是喜欢写字的同学，大家互相看作品、提建议。练字磨性子，也让我静下心来。以后我还打算接着练，把字写得更工整。",
+    "requirements": [
+      "活动过程",
+      "一般现在时",
+      "用词简单"
+    ]
+  },
+  "reference": {
+    "model": "The school runs many interest groups, and I signed up for the calligraphy group. We meet once every Wednesday afternoon, spreading red paper in the classroom to practise. The teacher first explains strokes, then guides us to copy the model. At first my characters were crooked, but after long practice they slowly straightened. In the group all of us like writing, and we look at one another's work and offer suggestions. Practising calligraphy polishes the temper and calms me down. In future I plan to keep practising and make my writing neater.",
+    "notes": [
+      "「书法」calligraphy",
+      "「临帖」copy the model",
+      "「磨性子」polish the temper"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

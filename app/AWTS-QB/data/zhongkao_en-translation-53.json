@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-53.json",
+    "title": "中考翻译 · 暑假计划",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "放暑假前，我给自己列了一份计划。先把暑假作业按天排好，每天写一部分，不堆到最后。再报一个游泳班，学会换气和游完整趟。还要读完两本课外书，做些读书笔记。周末安排回老家，陪陪爷爷奶奶。计划不能只写在纸上，要一天天做到。暑假过得有规律，开学后才不至于手忙脚乱。",
+    "requirements": [
+      "计划条目",
+      "一般现在时",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Before the summer holiday, I made a plan for myself. First I spread the holiday homework across days, doing part each day instead of piling it to the end. Then I signed up for a swimming class to learn breathing and swimming a whole length. I also want to read two extracurricular books and take some reading notes. At weekends I plan to go back to my hometown to keep my grandparents company. A plan must not stay only on paper but be carried out day by day. Spending the summer in order, I will not rush around when school starts.",
+    "notes": [
+      "「换气」breathing",
+      "「读书笔记」reading notes",
+      "「手忙脚乱」rush around"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

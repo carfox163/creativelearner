@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-35.json",
+    "title": "中考翻译 · 我的家乡",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的家乡在一座小城，背靠青山，门前有条小河。城里不大，街道干净，熟人见面常打招呼。春天河边开满花，秋天山上果子成熟。人们生活安静，日子过得实在。这些年家乡盖了不少新楼，可老地方我还一直记着。无论走到哪里，我都想念这里的山水和熟悉的人。",
+    "requirements": [
+      "家乡风貌",
+      "一般现在时为主",
+      "句子连贯"
+    ]
+  },
+  "reference": {
+    "model": "My hometown is a small town backed by green hills, with a small river in front of the door. The town is not large, its streets are clean, and acquaintances often greet one another. In spring flowers bloom along the river, and in autumn fruit ripens on the hills. People live quietly and lead a solid life. In recent years many new buildings have gone up, yet I still keep the old places in mind. Wherever I go, I miss the landscapes and familiar people here.",
+    "notes": [
+      "「背靠青山」backed by green hills",
+      "「实在」solid",
+      "「山水」landscapes"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

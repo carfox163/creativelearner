@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-59.json",
+    "title": "中考翻译 · 家乡小吃",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我的家乡有一样有名的小吃，叫米粉。清早街上小店就冒热气，客人一碗接一碗。米粉细滑，汤里放辣椒和葱花，配上一碟酸豆角。天冷时吃一碗，浑身暖和。出门在外，我最想念这口味道。小吃虽普通，却带着家乡的记忆。每次回老家，我头一件事就是先吃一碗。",
+    "requirements": [
+      "食物描写",
+      "一般现在时",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "My hometown has a famous snack called rice noodles. Early in the morning the small shops on the street steam up, and guests have bowl after bowl. The noodles are fine and smooth; the soup has chilli and spring onion, served with a dish of sour beans. Eating a bowl on a cold day warms the whole body. Away from home, this taste is what I miss most. Though the snack is ordinary, it carries the memory of hometown. Every time I go back, the first thing is to eat a bowl.",
+    "notes": [
+      "「米粉」rice noodles",
+      "「葱花」spring onion",
+      "「酸豆角」sour beans"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

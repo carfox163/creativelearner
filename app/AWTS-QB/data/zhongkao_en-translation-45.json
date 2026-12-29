@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "zhongkao_en",
+    "type": "translation",
+    "file": "zhongkao_en-translation-45.json",
+    "title": "中考翻译 · 我的老师",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "中考",
+      "翻译",
+      "中译英",
+      "90-110字",
+      "中考真题风格"
+    ],
+    "words_min": 70,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "我最喜欢的老师教语文，姓王。她讲课清楚，声音温和，遇到难懂的地方会反复讲。她鼓励我们多读书、多动笔。平时她批改作业很认真，评语写得仔细。我以前怕写作文，在她的指导下慢慢有了信心。老师不光传授知识，也教我们怎么做人。能遇上这样一位老师，我觉得很幸运。",
+    "requirements": [
+      "人物与情感",
+      "一般现在时",
+      "用词简单"
+    ]
+  },
+  "reference": {
+    "model": "My favourite teacher teaches Chinese and is surnamed Wang. She lectures clearly in a gentle voice, and explains a difficult point over and over. She encourages us to read more and write more. In ordinary days she corrects homework seriously, with careful comments. I used to fear writing compositions, but under her guidance I slowly gained confidence. A teacher not only passes on knowledge but teaches us how to be a person. I feel fortunate to have met such a teacher.",
+    "notes": [
+      "「讲课」lecture",
+      "「评语」comment",
+      "「幸运」fortunate"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-zhongkao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
