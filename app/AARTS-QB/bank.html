@@ -142,7 +142,7 @@
   <div class="qb-modal" role="dialog" aria-label="题库一览访问验证">
     <h3>题库一览 · 访问验证</h3>
     <div class="tip" id="qbGateTip">本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看：先确认登录身份，再输入独立口令。</div>
-    <input type="password" id="qbPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <input type="password" id="qbPwd" placeholder="口令（中英文输入法均可，全角半角都行）" autocomplete="off" spellcheck="false" lang="zh-CN">
     <div class="err" id="qbPwdErr"></div>
     <div class="actions"><button class="btn btn-primary" type="button" id="qbPwdOk">确认</button></div>
   </div>
@@ -812,7 +812,11 @@ startTimer();
     busy(false);
   }
   if(okBtn) okBtn.addEventListener("click",submit);
-  if(pwd) pwd.addEventListener("keydown",function(e){ if(e.key==="Enter") submit(); });
+  if(pwd) pwd.addEventListener("keydown",function(e){
+    // 中文输入法组词中按回车只是在选字，不能当成交卷
+    if(e.isComposing || e.keyCode===229) return;
+    if(e.key==="Enter"){ e.preventDefault(); submit(); }
+  });
 })();
 </script>
 </body>

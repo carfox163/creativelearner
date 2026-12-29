@@ -14,8 +14,14 @@ const SECRET =
 
 const BANK_DIR = { AALTS: "AALTS-QB", AARTS: "AARTS-QB", AWTS: "AWTS-QB" };
 
+// 全角→半角 + 去分隔符：中文输入法打出的全角字母（ｉｌｏｖｅ）、全角空格、中文标点都能通过
+function toHalf(s) {
+  return String(s == null ? "" : s)
+    .replace(/[\uFF01-\uFF5E]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0); })
+    .replace(/\u3000/g, " ");
+}
 function norm(s) {
-  return String(s || "").toLowerCase().replace(/[\s_\-·.,，。:：*]/g, "");
+  return toHalf(s).toLowerCase().replace(/[\s_\-·.,，。:：*、;；!！?？()（）\[\]【】"'“”‘’]/g, "");
 }
 // 与金考帮同一口令口径：同时含 ilove 与 creativelearner，不做明文比对
 function passLooksRight(s) {

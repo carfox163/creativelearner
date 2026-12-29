@@ -40,7 +40,7 @@
       <a href="../00-账号登录/" style="color:#1f7a8c;font-weight:700">账号登录</a> 页登录后再回来，并输入独立口令。
     </div>
     <div class="tip" id="jpPwdTip" style="display:none">请输入独立口令以查看金考系统使用帮助手册。</div>
-    <input type="text" id="jpPwd" placeholder="口令" autocomplete="off" spellcheck="false">
+    <input type="text" id="jpPwd" placeholder="口令（中英文输入法均可，全角半角都行）" autocomplete="off" spellcheck="false" lang="zh-CN">
     <div class="err" id="jpErr"></div>
     <div class="actions">
       <button class="btn btn-ghost" type="button" id="jpCancel">返回主页</button>
@@ -107,7 +107,13 @@
     }
   }
 
-  function normalize(s){return (s||'').toLowerCase().replace(/[^a-z]/g,'');}
+  // 全角→半角后再只留字母：中文输入法打出的全角字母（ｉｌｏｖｅ）也能识别
+  function toHalf(s){
+    return String(s==null?'':s)
+      .replace(/[\uFF01-\uFF5E]/g,function(ch){return String.fromCharCode(ch.charCodeAt(0)-0xFEE0);})
+      .replace(/\u3000/g,' ');
+  }
+  function normalize(s){return toHalf(s).toLowerCase().replace(/[^a-z]/g,'');}
   function passCheck(s){
     var n=normalize(s);
     return n.indexOf('ilove')>=0 && n.indexOf('creativelearner')>=0;
@@ -367,7 +373,11 @@
   // 导致口令校验被跳过、任何口令都能解锁手册。这里用无参包装函数。
   document.getElementById('jpOk').addEventListener('click',function(){enter();});
   document.getElementById('jpCancel').addEventListener('click',function(){location.href='../../index.html';});
-  pwd.addEventListener('keydown',function(e){if(e.key==='Enter'){enter();}});
+  pwd.addEventListener('keydown',function(e){
+    // 中文输入法组词中按回车只是在选字，不能当成交卷
+    if(e.isComposing || e.keyCode===229) return;
+    if(e.key==='Enter'){e.preventDefault();enter();}
+  });
   // 本次会话内已验证过：仍先校验身份，再解密渲染（不再重复要口令）
   var remembered=false;
   try{remembered=sessionStorage.getItem('jb-unlocked')==='1';}catch(e){}
