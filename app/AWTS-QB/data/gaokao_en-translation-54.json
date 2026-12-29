@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-54.json",
+    "title": "高考翻译 · 网络学习利弊",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "网络学习利弊",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "网络学习让学生随时可以查阅课程和资料，时间安排更加灵活。优质课程可以跨越地域，帮助薄弱地区的学生补足资源。但长时间面对屏幕也容易分心，缺少师生面对面的交流。网上内容质量不一，需要辨别和筛选。把网络学习作为课堂的补充，结合自律与练习，才能真正发挥线上资源的作用。",
+    "requirements": [
+      "利弊对比说明文",
+      "保留观点"
+    ]
+  },
+  "reference": {
+    "model": "Online learning lets students access courses and material at any time, with flexible scheduling. Quality courses cross regions and help students in weaker areas catch up. Yet long screen time distracts and lacks face-to-face teacher-student exchange. Online content varies in quality and needs to be distinguished and selected. Using online learning as a complement to class, together with self-discipline and practice, makes the most of digital resources.",
+    "notes": [
+      "网络学习 online learning",
+      "灵活 flexible",
+      "辨别筛选 distinguish and select"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

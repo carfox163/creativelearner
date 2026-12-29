@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-40.json",
+    "title": "高考翻译 · 校园社团",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "校园社团",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "学校社团为课余生活增添了色彩。喜欢运动的加入球类俱乐部，爱好文艺的参加合唱团或舞蹈队，对科技感兴趣的则加入机器人小组。社团活动由学生自己组织，老师给予指导。在社团里，同学们发展兴趣、结交朋友，也锻炼了组织和合作能力。丰富多彩的社团，让校园生活更加生动，也为成长留下了珍贵的经历。",
+    "requirements": [
+      "说明文，保留活动类型",
+      "结尾评价自然"
+    ]
+  },
+  "reference": {
+    "model": "School clubs add colour to after-class life. Sports lovers join ball-game clubs, art enthusiasts take part in the choir or dance team, and those interested in technology join the robotics group. Clubs are organised by students with teacher guidance. In clubs, students develop interests, make friends and train their organising and cooperative skills. Colourful clubs make campus life more vivid and leave precious experiences for growth.",
+    "notes": [
+      "社团 club / society",
+      "合唱团 choir",
+      "机器人小组 robotics group"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

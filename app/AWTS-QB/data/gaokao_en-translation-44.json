@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-44.json",
+    "title": "高考翻译 · 运动与健康",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "运动与健康",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "规律运动是保持健康的重要途径。跑步、游泳、球类和骑行都能增强体质，缓解学习压力。运动不必追求高强度，关键在于长期坚持。每天抽出一段时间活动身体，比久坐不动更有益。团队运动还能增进同学之间的配合与友谊。养成运动习惯，不仅让精力更加充沛，也让人以积极的心态面对学习与生活。",
+    "requirements": [
+      "建议类说明文",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Regular exercise is an important way to stay healthy. Running, swimming, ball sports and cycling all build up fitness and relieve study pressure. Exercise need not be intense; the key is to keep it up. Spending some time moving every day benefits health more than sitting still. Team sports also improve cooperation and friendship among classmates. Building an exercise habit not only makes one more energetic but also brings a positive attitude toward study and life.",
+    "notes": [
+      "规律运动 regular exercise",
+      "体质 physical fitness",
+      "久坐 sit for long hours"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-41.json",
+    "title": "高考翻译 · 科学家精神",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "科学家精神",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "科学家的成就背后，是长期的坚持与严谨的态度。他们专注研究，反复实验，从不满足于一时的结论。遇到失败，他们分析原因、调整方案，继续探索。许多科学家把精力投入到基础研究中，不计较个人得失。正是这种求真与奉献的精神，推动了科技进步。年轻人了解他们的故事，也能从中获得追求理想的力量。",
+    "requirements": [
+      "人物精神类说明文",
+      "保留逻辑与评价"
+    ]
+  },
+  "reference": {
+    "model": "Behind scientists' achievements lie long perseverance and a rigorous attitude. They focus on research, repeat experiments and are never satisfied with a single conclusion. When they fail, they analyse causes, adjust plans and keep exploring. Many devote their energy to basic research without caring about personal gain. It is this spirit of truth-seeking and dedication that drives technological progress. Young people who learn their stories also draw strength to pursue their ideals.",
+    "notes": [
+      "科学家 scientist",
+      "严谨 rigorous",
+      "奉献 dedication"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

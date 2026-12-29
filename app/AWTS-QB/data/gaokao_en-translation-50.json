@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-50.json",
+    "title": "高考翻译 · 走近人工智能",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "走近人工智能",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "人工智能逐渐走进校园生活。翻译软件帮助查阅资料，智能设备辅助课堂教学，机器人小组吸引了不少科技爱好者。学生在使用工具的同时，也了解人工智能的基本原理。技术可以提高效率，但不能代替独立思考。学会合理使用 AI 工具，把它当作学习助手，而不是依赖，才能在智能时代更好地成长。",
+    "requirements": [
+      "科技类说明文",
+      "保留观点与建议"
+    ]
+  },
+  "reference": {
+    "model": "Artificial intelligence has gradually entered campus life. Translation apps help look up material, smart devices assist teaching, and robotics groups attract many tech lovers. While using tools, students also learn the basic principles of AI. Technology raises efficiency but cannot replace independent thinking. Learning to use AI tools reasonably as an assistant rather than a crutch helps one grow better in the age of intelligence.",
+    "notes": [
+      "人工智能 artificial intelligence",
+      "独立思考 independent thinking",
+      "依赖 rely on"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

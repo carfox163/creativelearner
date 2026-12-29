@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-42.json",
+    "title": "高考翻译 · 敬老爱老",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "敬老爱老",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "尊敬老人是中华民族的传统美德。在家中，晚辈关心长辈的身体和心情，陪伴他们说话、散步。学校也组织学生走进社区，帮助老人打扫房间、学习使用手机。老人需要的不只是物质照顾，更需要陪伴与尊重。多一份耐心，多一次问候，家庭和社会就会更加温暖。敬老爱老的传统，应在日常相处中代代相传。",
+    "requirements": [
+      "美德类说明文",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Respecting the elderly is a traditional Chinese virtue. At home, the younger generation care about elders' health and mood, keeping them company in talk and walks. Schools also send students into communities to help seniors clean rooms and learn to use phones. What the elderly need is not only material care but also companionship and respect. A little more patience and a greeting make the family and society warmer. The tradition of honouring elders should be passed down in daily contact.",
+    "notes": [
+      "敬老 respect the elderly",
+      "传统美德 traditional virtue",
+      "陪伴 companionship"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

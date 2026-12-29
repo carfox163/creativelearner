@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-58.json",
+    "title": "高考翻译 · 非遗进校园",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "非遗进校园",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "非物质文化遗产走进校园，让学生有机会近距离接触传统技艺。剪纸、书法、戏曲和手工制作被请进课堂，传承人现场示范，学生动手体验。活动不仅丰富了课余生活，也让年轻一代了解家乡的文化。传统不再只存在于书本和博物馆，而变成可以参与的体验。非遗进校园，为技艺传承培养了潜在的年轻人。",
+    "requirements": [
+      "文化活动说明文",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Bringing intangible cultural heritage into school lets students experience traditional crafts up close. Paper-cutting, calligraphy, opera and handcrafts enter the classroom, with inheritors demonstrating and students trying themselves. The activities enrich after-class life and let young people learn local culture. Tradition no longer lives only in books and museums but becomes a hands-on experience. Heritage in school cultivates potential young successors for the crafts.",
+    "notes": [
+      "非物质文化遗产 intangible cultural heritage",
+      "传承人 inheritor",
+      "体验 hands-on experience"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

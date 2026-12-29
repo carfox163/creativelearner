@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-36.json",
+    "title": "高考翻译 · 校园读书节",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "校园读书节",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "读书节期间，学校组织了丰富的阅读活动。同学们交换图书、分享读后感，老师推荐经典作品。图书馆布置一新，墙角摆着各类新书，走廊里也能看到安静阅读的身影。读书节不只是热闹几天，更希望同学们养成长期阅读的习惯。一本好书可以开阔眼界、启发思考，与文字相伴的青春也会更加充实。",
+    "requirements": [
+      "记叙文，保留活动信息",
+      "结尾评价自然"
+    ]
+  },
+  "reference": {
+    "model": "During the reading festival, the school holds a rich variety of reading activities. Students exchange books and share reflections, while teachers recommend classic works. The library is freshly decorated with new books in every corner, and quiet readers can be seen in the corridors. The festival is not just a few lively days; it hopes to build a lasting reading habit. A good book broadens the horizons and inspires thinking, and youth spent with words becomes all the more fulfilling.",
+    "notes": [
+      "读书节 reading festival",
+      "读后感 reading reflection",
+      "开阔眼界 broaden the horizons"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

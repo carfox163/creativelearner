@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-45.json",
+    "title": "高考翻译 · 中外饮食差异",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "中外饮食差异",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "不同国家的饮食反映了各自的历史与生活习惯。中国人讲究荤素搭配、热食上桌，餐桌多用筷子；西方国家则常以面包、肉类和奶制品为主，用餐使用刀叉。饮食习惯没有绝对的优劣，而是不同文化的体现。随着交流增多，人们在餐桌上相互了解，也尝试对方的美食。尊重差异、乐于分享，正是饮食文化交流带来的收获。",
+    "requirements": [
+      "文化对比说明文",
+      "保留对比信息"
+    ]
+  },
+  "reference": {
+    "model": "Food in different countries reflects their own history and habits. Chinese meals balance meat and vegetables and are served hot, eaten with chopsticks, while Western diets often centre on bread, meat and dairy, eaten with knife and fork. Eating habits have no absolute superiority; they embody different cultures. As exchange grows, people understand one another at the table and taste each other's food. Respecting differences and sharing openly are what food culture exchange brings.",
+    "notes": [
+      "饮食 cuisine",
+      "荤素搭配 balance of meat and vegetables",
+      "刀叉 knife and fork"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

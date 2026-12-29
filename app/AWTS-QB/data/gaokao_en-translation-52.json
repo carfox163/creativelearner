@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-52.json",
+    "title": "高考翻译 · 城市绿化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "城市绿化",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "绿化让城市变得更加宜居。行道树、街边花坛和公园绿地调节气温、净化空气，也为居民提供散步休息的去处。城市在建设中注意保留水面和树林，避免道路两侧过于拥挤。春天花开、夏天树荫，绿化成为城市生活的一部分。一片精心维护的绿地，既美化了环境，也缓解了工作带来的疲惫，让市民感到舒适。",
+    "requirements": [
+      "环境说明文",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "Greening makes a city more livable. Street trees, flower beds and park green spaces regulate temperature, purify air and provide places to walk and rest. Cities preserve water and woods in construction, keeping roadsides from being overcrowded. Flowers in spring and shade in summer make greenery part of urban life. A well-kept green space beautifies the surroundings, relieves work fatigue and makes residents feel comfortable.",
+    "notes": [
+      "绿化 greening",
+      "行道树 street trees",
+      "宜居 livable"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

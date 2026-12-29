@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-51.json",
+    "title": "高考翻译 · 传统戏曲",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "传统戏曲",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "戏曲是中国传统舞台艺术，融合唱念做打、服装和脸谱。不同剧种有各自的唱腔和角色，演员在台上通过身段和表情讲述故事。过去，戏曲在乡村和城市广受欢迎；如今，年轻观众相对较少。为了传承，剧团走进校园表演，介绍乐器和身段。戏曲经过创新，也尝试结合现代舞台形式，争取更多年轻观众。",
+    "requirements": [
+      "文化说明文",
+      "保留艺术要素"
+    ]
+  },
+  "reference": {
+    "model": "Chinese opera is a traditional stage art combining singing, recitation, acting and acrobatics with costumes and facial makeup. Different genres have their own tunes and roles, and actors tell stories through movements and expressions. In the past, opera was widely loved in villages and cities; today, young audiences are relatively few. To pass it on, troupes perform in schools and introduce instruments and movements. Opera has innovated too, trying modern stage forms to win more young viewers.",
+    "notes": [
+      "戏曲 Chinese opera",
+      "脸谱 facial makeup",
+      "剧种 opera genre"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

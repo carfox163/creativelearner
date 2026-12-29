@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-46.json",
+    "title": "高考翻译 · 走进博物馆",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "走进博物馆",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "参观博物馆是了解历史的好方式。馆内陈列着文物、图片和模型，讲解员介绍每件展品背后的故事。学生一边观看，一边记下感兴趣的内容。博物馆把遥远的历史变成可以触摸的片段，也让年轻人更珍惜先辈留下的文化遗产。一次认真的参观，往往比书本上的文字更生动，给人留下深刻印象。",
+    "requirements": [
+      "记叙/说明结合",
+      "保留参观信息"
+    ]
+  },
+  "reference": {
+    "model": "Visiting a museum is a good way to learn history. On display are relics, pictures and models, and guides introduce the stories behind each exhibit. Students watch and note down what interests them. The museum turns distant history into touchable fragments and makes young people value the cultural heritage left by ancestors. A careful visit is often more vivid than words in a textbook and leaves a deep impression.",
+    "notes": [
+      "博物馆 museum",
+      "文物 cultural relic",
+      "文化遗产 cultural heritage"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-59.json",
+    "title": "高考翻译 · 社区公园",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "社区公园",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "社区公园是居民身边的绿色空间。清晨，老人在园中打太极、散步；傍晚，孩子在草坪上玩耍，家长在旁聊天。步道连接着花坛和树木，座椅方便人们随时休息。公园免费开放，离家不远，是日常放松的好去处。一片整洁的绿地，缓解了工作学习的紧张，也让邻里之间多了相遇交流的机会。",
+    "requirements": [
+      "环境记叙结合",
+      "保留场景"
+    ]
+  },
+  "reference": {
+    "model": "A community park is a green space close to residents. In early morning, the elderly do tai chi and walk there; in the evening, children play on the lawn while parents chat nearby. Walkways link flower beds and trees, and benches let people rest whenever they wish. The park is free and close to home, a good place for daily relaxation. A tidy green space relieves tension from work and study and gives neighbours chances to meet and talk.",
+    "notes": [
+      "社区公园 community park",
+      "步道 walking path",
+      "邻里 neighbours"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

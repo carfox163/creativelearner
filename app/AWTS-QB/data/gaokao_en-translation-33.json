@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-33.json",
+    "title": "高考翻译 · 共享单车",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "共享单车",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "共享单车出现在城市街头，方便了短距离出行。扫码开锁后即可骑行，到达目的地后停放在指定区域。车辆随用随取，解决了最后一段路程的难题，也减少了路面拥堵。不少市民骑车上下班，把它当作一种锻炼方式。与此同时，乱停乱放和车辆损坏的问题也需要管理。合理使用共享单车，既能便利生活，也有助于绿色出行。",
+    "requirements": [
+      "说明文，注意社会现象",
+      "保留数据与逻辑",
+      "衔接自然"
+    ]
+  },
+  "reference": {
+    "model": "Shared bicycles have appeared on city streets, making short trips convenient. One scans the code to unlock a bike, rides to the destination, and leaves it in a designated area. Bikes are available whenever needed, solving the last-mile problem and easing road congestion. Many residents cycle to work and take it as a form of exercise. Meanwhile, random parking and damaged bikes also need to be managed. Using shared bikes reasonably both eases daily life and supports green travel.",
+    "notes": [
+      "共享单车 shared bicycle",
+      "扫码开锁 scan the code to unlock",
+      "乱停乱放 random parking"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

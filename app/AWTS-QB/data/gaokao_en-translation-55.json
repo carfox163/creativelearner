@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-55.json",
+    "title": "高考翻译 · 民间手工艺",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "民间手工艺",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "民间手工艺寄托着普通百姓的生活情趣。剪纸、泥塑、编织和刺绣都靠一双手完成，纹样取材于花草、动物和节庆场景。手艺人代代相传，保留着地方特色。随着机器生产普及，纯手工制品不再常见，部分技艺需要年轻人接续学习。学校和展览为手工艺提供展示舞台，让传统技艺在当代生活中继续留存。",
+    "requirements": [
+      "文化说明文",
+      "保留工艺类型"
+    ]
+  },
+  "reference": {
+    "model": "Folk handicrafts carry the taste for life of ordinary people. Paper-cutting, clay sculpture, weaving and embroidery are all done by hand, with patterns drawn from flowers, animals and festive scenes. Craftsmen pass skills down, keeping local character. As machine production spreads, purely hand-made works are less common, and some crafts need young successors. Schools and exhibitions give handicrafts a stage, keeping traditional skills alive in modern life.",
+    "notes": [
+      "手工艺 handicraft",
+      "剪纸 paper-cutting",
+      "泥塑 clay sculpture"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

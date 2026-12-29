@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-43.json",
+    "title": "高考翻译 · 丝绸之路",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "丝绸之路",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "丝绸之路是古代连接东西方的贸易通道。商队沿着沙漠和绿洲往来，把丝绸、瓷器和茶叶运往西方，也带回了香料和艺术。这条道路不仅交换商品，也促进了文化与思想的交流。如今，丝绸之路成为中外友好交往的象征。了解这段历史，有助于我们认识不同文明之间相互学习、彼此尊重的意义。",
+    "requirements": [
+      "历史文化说明文",
+      "注意专名与地名"
+    ]
+  },
+  "reference": {
+    "model": "The Silk Road was an ancient trade route linking East and West. Caravans travelled along deserts and oases, carrying silk, porcelain and tea to the West and bringing back spices and art. The route exchanged goods but also promoted the exchange of culture and ideas. Today, it is a symbol of friendly exchange between China and the world. Understanding this history helps us grasp why different civilisations learn from and respect one another.",
+    "notes": [
+      "丝绸之路 the Silk Road",
+      "商队 caravan",
+      "文明 civilisation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

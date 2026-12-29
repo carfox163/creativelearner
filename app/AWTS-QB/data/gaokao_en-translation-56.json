@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-56.json",
+    "title": "高考翻译 · 高铁出行",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "高铁出行",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "高铁为人们的出行带来了快捷与舒适。城际之间的行程大幅缩短，旅客可以在车上办公、休息或欣赏沿途风景。班次密集，候车和换乘也更加便利。线路延伸到中小城市后，当地旅游和商业随之活跃。对学生和家庭而言，高铁让回家和出游变得更加方便，也拉近了城市之间的距离。",
+    "requirements": [
+      "交通说明文",
+      "保留要点"
+    ]
+  },
+  "reference": {
+    "model": "High-speed rail brings speed and comfort to travel. Trips between cities are cut sharply, and passengers can work, rest or enjoy the scenery along the way. Frequent schedules make waiting and transfers convenient. As lines reach smaller cities, local tourism and business have grown along with them. For students and families, rail makes going home and travelling easier and shortens the distance between cities.",
+    "notes": [
+      "高铁 high-speed rail",
+      "班次 schedule",
+      "换乘 transfer"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

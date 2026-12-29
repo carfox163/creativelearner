@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-37.json",
+    "title": "高考翻译 · 志愿服务",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "志愿服务",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "周末，许多学生参加志愿服务。他们到敬老院陪伴老人，在路口引导交通，也为社区活动帮忙。做志愿不求回报，却能在付出中收获满足。帮助他人的过程，也让志愿者学会耐心和合作。看到被帮助的人露出笑容，所有辛苦都值得。志愿服务不仅温暖了他人，也让年轻一代更加懂得责任与分享。",
+    "requirements": [
+      "记叙文，保留要点",
+      "情感与逻辑衔接"
+    ]
+  },
+  "reference": {
+    "model": "On weekends, many students take part in voluntary service. They keep the elderly company in nursing homes, guide traffic at crossings and help with community events. Volunteering asks for no reward, yet brings a sense of fulfilment from giving. In helping others, volunteers also learn patience and cooperation. Seeing those helped smile makes every effort worthwhile. Voluntary service warms others and teaches the younger generation more about responsibility and sharing.",
+    "notes": [
+      "志愿服务 voluntary service",
+      "敬老院 nursing home",
+      "不求回报 ask for no reward"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

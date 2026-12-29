@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-53.json",
+    "title": "高考翻译 · 亲子阅读",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "亲子阅读",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "亲子阅读是父母与孩子共同读书的时光。一家人围坐在一起，读故事、看图画，偶尔讨论书中的情节。阅读不仅增长知识，也增进了彼此的理解。孩子在陪伴中养成读书习惯，家长也重新体会阅读的乐趣。睡前一段安静的共读，成为家庭生活中温暖而难忘的时刻。长期坚持，阅读会成为一家人共同的爱好。",
+    "requirements": [
+      "记叙/说明结合",
+      "保留情感"
+    ]
+  },
+  "reference": {
+    "model": "Parent-child reading is time parents and children spend reading together. The family sits together, reads stories and pictures, and now and then discusses the plot. Reading not only grows knowledge but also deepens understanding between them. Children form a reading habit in companionship, while parents rediscover the pleasure of books. A quiet shared reading before bed becomes a warm, memorable family moment. Kept up over time, reading becomes a shared hobby for the family.",
+    "notes": [
+      "亲子阅读 parent-child reading",
+      "情节 plot",
+      "陪伴 companionship"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

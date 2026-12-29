@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-39.json",
+    "title": "高考翻译 · 绿色生活",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "绿色生活",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "绿色生活从日常小事做起。随手关灯、自带购物袋、减少一次性餐具，都是节约资源的举动。出行时优先选择步行、自行车或公共交通，能减少尾气排放。垃圾分类投放，让可回收物得到再利用。这些习惯看似细小，长期坚持却能保护环境。每个人多一份自觉，生活的城市就会多一分清新与美丽。",
+    "requirements": [
+      "建议类说明文",
+      "保留要点与逻辑"
+    ]
+  },
+  "reference": {
+    "model": "A green lifestyle begins with small everyday acts. Turning off lights, bringing one's own shopping bag and using fewer disposable tableware all save resources. Walking, cycling or taking public transport first cuts exhaust emissions. Waste is sorted so that recyclable materials can be reused. These habits seem small, but keeping them up over time protects the environment. With a little more awareness from everyone, the city we live in will be fresher and more beautiful.",
+    "notes": [
+      "绿色生活 green lifestyle",
+      "一次性餐具 disposable tableware",
+      "垃圾分类 waste sorting"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

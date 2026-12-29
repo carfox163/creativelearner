@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-32.json",
+    "title": "高考翻译 · 校园运动会",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "校园运动会",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "秋季运动会是学校每年的大事。操场上彩旗飘扬，跑道上选手奋力奔跑，看台上同学为班级加油。田赛和径赛项目一项接一项，裁判员认真记录成绩。运动员们不怕落后，坚持到终点；即使没有拿到名次，也收获了友谊和锻炼。运动会不仅增强了同学们的体质，也培养了集体荣誉感，成为校园生活中难忘的回忆。",
+    "requirements": [
+      "记叙文，注意场景描写",
+      "保留活动信息",
+      "结尾评价自然"
+    ]
+  },
+  "reference": {
+    "model": "The autumn sports meet is a major event at school every year. Coloured flags wave on the playground, runners dash along the track, and classmates cheer for their classes from the stands. Field and track events follow one another, with referees recording scores carefully. Athletes keep going to the finish instead of fearing defeat, and even without a prize they gain friendship and exercise. The meet not only builds up students' bodies but also fosters a sense of collective honour, becoming an unforgettable memory of school life.",
+    "notes": [
+      "运动会 sports meet",
+      "田赛/径赛 field and track events",
+      "集体荣誉感 sense of collective honour"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

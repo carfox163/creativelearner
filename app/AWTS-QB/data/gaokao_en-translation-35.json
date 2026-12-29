@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "gaokao_en",
+    "type": "translation",
+    "file": "gaokao_en-translation-35.json",
+    "title": "高考翻译 · 家乡变化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "高考",
+      "翻译",
+      "中译英",
+      "家乡变化",
+      "100-130字",
+      "高考真题风格"
+    ],
+    "words_min": 95,
+    "words_max": 150,
+    "time_min": 30
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意时态、语态与汉语特有表达的转换。",
+    "stem": "离开家乡多年，每次回去都能发现新的变化。过去狭窄的小路变成了平整的马路，低矮的平房换成了楼房，镇上也建起了公园和超市。家家户户用上了自来水和网络，年轻人通过手机了解外面的世界。环境比从前整洁，邻里之间依然热情。家乡的发展，让生活更加方便，也让在外的人多了一份牵挂。",
+    "requirements": [
+      "记叙文，今昔对比",
+      "保留细节",
+      "情感自然"
+    ]
+  },
+  "reference": {
+    "model": "Having left my hometown for years, I notice new changes every time I return. Narrow dirt paths have become smooth roads, low single-storey houses have given way to apartment buildings, and a park and supermarkets have appeared in town. Every family has running water and internet, and young people learn about the outside world through their phones. The surroundings are cleaner than before, and neighbours remain warm and hospitable. The development of my hometown makes life more convenient and adds a touch of longing for those who live away.",
+    "notes": [
+      "家乡 hometown",
+      "平房 single-storey house",
+      "牵挂 concern / longing"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-gaokao_en",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
