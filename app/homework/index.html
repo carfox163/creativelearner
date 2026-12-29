@@ -252,8 +252,32 @@
     }
   }
 
-  async function openPaper(x,sub){
-    var wantAgain=new URLSearchParams(location.search).get("again")==="1";
+  // 「查看已提交」应看结果而不是重进作答页：用 get 返回的完整提交渲染分数与逐题对错
+  function renderResultFromSubmission(hw,sub){
+    show("resultCard");
+    var graded=sub.graded===true;
+    document.getElementById("rScore").textContent = graded
+      ? ((sub.percent!=null?sub.percent:"—")+" 分（百分制）"+(sub.late?"　迟交":""))
+      : ("待批改（客观题 "+(sub.auto_score!=null?sub.auto_score:"—")+" 分）"+(sub.late?"　迟交":""));
+    document.getElementById("rMeta").textContent =
+      "《"+String(hw.title||"")+"》卷面 "+Number(sub.score||0)+" / "+Number(hw.total_score||0)+" 分 · 提交于 "+fmt(sub.submitted_at)+"　·　"+(graded?"已判卷":"等待教师批改");
+    var box=document.getElementById("rDetail"); box.innerHTML="";
+    var det=(sub.answers&&sub.answers.detail)||[];
+    if(!det.length){ box.innerHTML="<p class='tip'>本卷没有可展示的逐题记录（主观题以教师批改评语为准）。</p>"; }
+    det.forEach(function(x){
+      var div=document.createElement("div");div.className="q";
+      div.innerHTML='<div class="stem">第 '+x.no+' 题 '+(x.ok===true?'<span class="badge ok">正确</span>':(x.ok===false?'<span class="badge ban">错误</span>':'<span class="badge warn">待批</span>'))+'</div>'+
+        '<div class="tip">你的答案：'+esc(x.given||"（空）")+(x.correct?('　参考答案：'+esc(x.correct)):"")+'</div>';
+      box.appendChild(div);
+    });
+    var againBtn=document.createElement("button");againBtn.type="button";againBtn.className="btn btn-ghost";
+    againBtn.style.marginTop="14px";againBtn.textContent="再练一次";
+    againBtn.addEventListener("click",function(){ openPaper(hw,null,true); });
+    box.appendChild(againBtn);
+  }
+
+  async function openPaper(x,sub,forceAgain){
+    var wantAgain=(forceAgain===true)||(new URLSearchParams(location.search).get("again")==="1");
     await freshToken();
     var res=await api("get","id="+encodeURIComponent(x.id));
     var d=await res.json().catch(function(){return{};});
@@ -262,6 +286,8 @@
     // get 接口返回用户自己的完整提交（含 answers.detail）；列表里的 sub 只有摘要，
     // 不合并就会让「你的答案」全显示为空——这里以 get 的为准。
     if(d.submission) sub=d.submission;
+    // 已提交且不是「再练一次」：直接出结果（分数 + 逐题对错），不把人送进作答界面
+    if(sub && !wantAgain){ renderResultFromSubmission(cur, sub); return; }
     try{ history.replaceState(null,"","?hw="+encodeURIComponent(cur.id)+(wantAgain?"&again=1":"")); }catch(e){}
     show("paperCard");
     document.getElementById("pTitle").textContent=cur.title;
@@ -498,7 +524,7 @@
     };
     if(window.CLListen){ CLListen.stop(); CLListen.rate=1; }
     // 已提交：回显并锁定
-    var locked=!!sub;
+    var locked=!!sub && !wantAgain;   // 再练一次：解锁重做；正常查看已提交：锁定复盘
     if(locked){
       var ans=(sub.answers&&sub.answers.raw)||{};
       body.querySelectorAll("[name]").forEach(function(el){
@@ -689,8 +715,16 @@
         if(wantAgain) startRedo();
       }
     } else {
-      document.getElementById("submitBtn").classList.remove("hidden");
-      document.getElementById("pMsg").textContent="";
+      var pm=document.getElementById("pMsg");
+      if(wantAgain && sub){
+        document.getElementById("submitBtn").classList.add("hidden");
+        pm.className="msg";
+        pm.textContent="练习模式：你已提交过（"+(sub.percent!=null?(sub.percent+" 分（百分制）"):"待批")+"）。本次重做不记分、也不覆盖原成绩；如需重新计分请联系老师。";
+        document.getElementById("pTimer").textContent="练习模式";
+      } else {
+        document.getElementById("submitBtn").classList.remove("hidden");
+        pm.textContent="";
+      }
       startTs=Date.now();
       if(timerId)clearInterval(timerId);
       timerId=setInterval(function(){

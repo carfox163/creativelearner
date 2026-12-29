@@ -336,6 +336,8 @@ D"></textarea>
   var token="",me=null,items=[],classes=[],basket=[],loadedQuiz=[];
 
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+  function fmd(iso){ if(!iso) return "—"; var d=new Date(iso); if(isNaN(d.getTime())) return String(iso).slice(0,10);
+    function p2(n){return (n<10?"0":"")+n;} return (d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes()); }
   function fmt(iso){if(!iso)return "—";var d=new Date(iso);if(isNaN(d.getTime()))return iso;
     function p(n){return(n<10?"0":"")+n;}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
   function say(el,t,ok){el.className="msg "+(ok===false?"err":"ok");el.textContent=t||"";}
@@ -551,7 +553,7 @@ D"></textarea>
         : x.class_name;
       var tr=document.createElement("tr");
       var st={draft:'<span class="badge warn">草稿</span>',published:'<span class="badge ok">已发布</span>',closed:'<span class="badge ban">已关闭</span>'}[x.status]||x.status;
-      tr.innerHTML="<td class='clu-main' data-label='标题'><b>"+esc(x.title)+"</b> <span class='clu-mobi'>· "+(x.kind==="exam"?"考试":"作业")+" · "+esc(x.class_name)+mobileFlags(x)+"</span></td>"+
+      tr.innerHTML="<td class='clu-main' data-label='标题'><b>"+esc(x.title)+"</b> <span class='tip' style='font-size:12px;white-space:nowrap'>· 建 "+fmd(x.created_at)+"</span> <span class='clu-mobi'>· "+(x.kind==="exam"?"考试":"作业")+" · "+esc(x.class_name)+mobileFlags(x)+"</span></td>"+
         "<td data-label='类型'>"+(x.kind==="exam"?"考试":"作业")+"</td><td data-label='班级'>"+esc(clsLabel)+(groupRows.length>1?" <span class='badge ok'>共享</span>":"")+"</td>"+
         "<td data-label='题数/总分'>"+x.question_count+" 题 / "+x.total_score+" 分</td><td data-label='开始'>"+fmt(x.open_at)+"</td><td data-label='截止'>"+fmt(x.due_at)+dueBadge(x)+"</td>"+
         "<td data-label='补交'>"+(x.allow_late?"允许":"不允许")+"</td><td data-label='状态'>"+st+((x.pending|0)?' <span class="badge warn">待批 '+x.pending+(x.pending_min?' · 约 '+x.pending_min+' 分钟':'')+'</span>':'')+"</td><td data-label='发布人'>"+esc(x.author_name||"")+"</td>";
@@ -634,6 +636,16 @@ D"></textarea>
   }
 
   // ---------- 视角预览：学生（无答案解析） / 教师（含答案解析 + 材料全文） ----------
+  // 与真考页同口径判定听力：有 glisten 标记用它，旧卷用播音标记（N:/W:/M:/Q:/Man:/Woman:）判定
+  function looksLikeListenScript(t){
+    var head=String(t||"").slice(0,240);
+    return /^\s*(N|W|M|Q|Man|Woman|Narrator|Speaker|Announcer)\s*[:：]/im.test(head);
+  }
+  function isListenQ(q){
+    if(q.glisten===true) return true;
+    if(q.glisten===false) return false;
+    return looksLikeListenScript(q.passage);
+  }
   async function previewAs(x, mode){
     var asStudent = (mode !== "teacher");
     await freshToken();
@@ -644,13 +656,21 @@ D"></textarea>
     var qs=(hw.paper_json&&Array.isArray(hw.paper_json.questions))?hw.paper_json.questions:[];
     var mask=document.createElement("div");mask.className="modal-mask";
     var body=qs.map(function(q,i){
-      var pass=q.passage?("<details"+(asStudent?"":" open")+" style='margin-bottom:8px'><summary class='tip'>📄 材料（"+String(q.passage).length+" 字）</summary><div class='tip' style='white-space:pre-wrap;margin-top:6px;max-height:260px;overflow:auto'>"+esc(String(q.passage))+"</div></details>"):"";
+      var pass="";
+      if(q.passage){
+        if(asStudent && isListenQ(q)){
+          // 真考中听力不提供文字稿，学生视角必须同步，否则老师会误判学生看到的内容
+          pass="<div class='tip' style='background:#fdf3e0;border-left:3px solid #e8b96a;border-radius:6px;padding:8px 10px;margin-bottom:8px'>🎧 听力材料 · <b>真考不提供文字稿</b>（学生在 Edge 浏览器点播放，只听不看）</div>";
+        } else {
+          pass="<details"+(asStudent?"":" open")+" style='margin-bottom:8px'><summary class='tip'>📄 材料（"+String(q.passage).length+" 字）</summary><div class='tip' style='white-space:pre-wrap;margin-top:6px;max-height:260px;overflow:auto'>"+esc(String(q.passage))+"</div></details>";
+        }
+      }
       var head="<div style='font-weight:600;margin:12px 0 6px'>"+q.no+". "+esc(String(q.stem||""))+"</div>";
       var opts=(q.options||[]).map(function(o,k){
         var letter=String.fromCharCode(65+k);
         var raw=String(o).match(/^[A-H][.、]/)?String(o):(letter+". "+o);
         var mark=(!asStudent && String(q.answer||"").trim().toUpperCase()===letter)?" ✅":"";
-        return "<label style='display:block;margin:4px 0'><input type='radio' disabled name='pq"+q.no+"'> "+esc(raw)+mark+"</label>";
+        return "<label style='display:flex;align-items:flex-start;gap:9px;margin:6px 0;font-size:14.5px;line-height:1.55'><input type='radio' disabled name='pq"+q.no+"' style='flex:0 0 auto;margin:4px 0 0;width:15px;height:15px'><span>"+esc(raw)+mark+"</span></label>";
       }).join("");
       var input="";
       if(!opts) input=asStudent
@@ -666,7 +686,11 @@ D"></textarea>
         ? "这是学生在作业页看到的界面：只有材料、题干与选项，看不到答案与解析；主观题是空白作答框。"
         : "教师视角：材料全文、题干、选项（正确项标 ✅）、参考答案与解析齐全，可用于发布前自查。")+
       ' 共 '+qs.length+' 题，卷面 '+Number(hw.total_score||0)+' 分。</p>'+
+      (asStudent?('<div class="tip" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 14px">已答 0/'+qs.length+
+        qs.map(function(_,i){return '<span style="display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;border:1px solid #cfe0e7;border-radius:7px;font-size:12.5px">'+(i+1)+'</span>';}).join('')+
+        '<span style="margin-left:auto">剩余时间：不限时（真考按设置计时）</span></div>'):'')+
       '<div>'+body+'</div>'+
+      (asStudent?('<div class="tip" style="margin-top:10px;padding:8px 10px;background:#fbfdfe;border:1px dashed #cfe0e7;border-radius:8px">↑ 上方为题号导航示意；真考页底部还有固定的「提交 / 返回答题列表」动作条，作答后自动保存。</div>'):'')+
       '<div class="clu-group" style="margin-top:14px"><button class="btn btn-ghost" type="button" id="pvClose">关闭</button></div></div>';
     document.body.appendChild(mask);
     mask.addEventListener("click",function(e){
