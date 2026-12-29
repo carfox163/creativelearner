@@ -59,7 +59,7 @@
   .pmaterial{background:#f3f9fa;border:1px dashed #cfe3e7;border-radius:12px;padding:12px 14px;font-size:14.5px;
     line-height:1.95;margin-bottom:10px;max-height:56vh;overflow:auto}
   .pmaterial p{text-indent:2em;margin:0 0 9px}.pmaterial p:last-child{margin-bottom:0}
-  .pmaterial.listen{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#f6fbfc}
+  .pmaterial.listen{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:#f6fbfc}
   .qcard{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin-bottom:10px}
   .qcard .stem{font-weight:700;font-size:14.5px;margin-bottom:9px;line-height:1.7}
   .qcard .score{font-size:12px;font-weight:800;color:var(--sub);background:#f0f4f5;border-radius:999px;padding:1px 8px;margin-left:6px}
@@ -456,7 +456,7 @@
       // 手机换浏览器要重新输网址：给一个复制本页链接的小按钮
       if(!document.getElementById("copyLinkBtn")){
         var cp=document.createElement("button"); cp.type="button"; cp.id="copyLinkBtn"; cp.className="btn btn-ghost";
-        cp.textContent="📋 复制本页链接"; cp.style.marginLeft="6px";
+        cp.textContent="🔗 复制本页链接"; cp.style.marginLeft="6px";
         cp.addEventListener("click",function(){
           var u=location.href;
           if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(u).then(function(){ cp.textContent="✓ 已复制，去 Edge 粘贴打开"; },function(){ prompt("复制本页链接，到 Edge 里粘贴打开：",u); }); }

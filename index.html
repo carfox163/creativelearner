@@ -96,6 +96,11 @@
   .card.soon .icon{filter:grayscale(.5)}
   .card.soon h3{color:#3f5560}
   .card .soon-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--sub);background:#eef3f5;border:1px solid var(--line);border-radius:999px;padding:2px 10px;width:max-content}
+  /* 待接入卡：比在建更弱一档，但给一个明确的提交入口 */
+  .card.soon.pending{border-style:dotted;background:#fcfdfe}
+  .card.soon.pending .soon-tag{color:#7a6a1f;background:#fdf8e6;border-color:#eadfb4}
+  .card.soon.pending .pending-link{display:inline-block;margin-top:9px;font-size:12.5px;color:var(--brand);text-decoration:none;border-bottom:1px dashed var(--brand)}
+  .card.soon.pending .pending-link:hover{color:var(--brand-d)}
 
   .foot{margin-top:40px;text-align:center;color:var(--sub);font-size:12px;line-height:1.8}
   .foot .ver{opacity:.7;font-size:11px}
@@ -387,6 +392,13 @@
         <p>响应式栅格、触摸友好按钮与底部导航，附 PWA 安装自检清单与部署注释。</p>
         <span class="soon-tag">在建</span>
       </a>
+      <div class="card soon pending">
+        <div class="icon">✨</div>
+        <h3>其他更多 AI 辅助学 · 练 · 测项目 / 课程</h3>
+        <p>现有听力、阅读、口语、写作、翻译、词汇之外的新语种、新题型、新场景学练测项目与配套课程包，正在规划接入。</p>
+        <span class="soon-tag">待接入</span>
+        <a class="pending-link" href="app/08-需求选题看板/index.html">提交需求 →</a>
+      </div>
     </div>
   </section>
 
@@ -420,7 +432,7 @@
 </div>
 
 <div class="foot">
-  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.43</span><br>
+  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化语言研学空间</span> <span class="ver">v2.44</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
