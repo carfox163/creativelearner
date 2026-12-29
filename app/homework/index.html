@@ -264,10 +264,17 @@
     var box=document.getElementById("rDetail"); box.innerHTML="";
     var det=(sub.answers&&sub.answers.detail)||[];
     if(!det.length){ box.innerHTML="<p class='tip'>本卷没有可展示的逐题记录（主观题以教师批改评语为准）。</p>"; }
+    var manMap={};
+    (Array.isArray(sub.manual_items)?sub.manual_items:[]).forEach(function(it){ if(it&&it.no!=null) manMap[Number(it.no)]=it; });
     det.forEach(function(x){
       var div=document.createElement("div");div.className="q";
-      div.innerHTML='<div class="stem">第 '+x.no+' 题 '+(x.ok===true?'<span class="badge ok">正确</span>':(x.ok===false?'<span class="badge ban">错误</span>':'<span class="badge warn">待批</span>'))+'</div>'+
-        '<div class="tip">你的答案：'+esc(x.given||"（空）")+(x.correct?('　参考答案：'+esc(x.correct)):"")+'</div>';
+      var mi=manMap[Number(x.no)];
+      var badge = x.ok===true?'<span class="badge ok">正确</span>'
+                : x.ok===false?'<span class="badge ban">错误</span>'
+                : (mi?('<span class="badge ok">人工 '+mi.score+' 分'+(mi.max?' / '+mi.max:'')+'</span>'):'<span class="badge warn">待批</span>');
+      div.innerHTML='<div class="stem">第 '+x.no+' 题 '+badge+'</div>'+
+        '<div class="tip">你的答案：'+esc(x.given||"（空）")+(x.correct?('　参考答案：'+esc(x.correct)):"")+'</div>'+
+        (mi&&mi.comment?('<div class="tip" style="color:#2f7a52">老师评语：'+esc(mi.comment)+'</div>'):'');
       box.appendChild(div);
     });
     var againBtn=document.createElement("button");againBtn.type="button";againBtn.className="btn btn-ghost";
@@ -718,6 +725,24 @@
       var pm=document.getElementById("pMsg");
       if(wantAgain && sub){
         document.getElementById("submitBtn").classList.add("hidden");
+        // 练习模式也要能自查：给一个「显示参考答案」开关（只读 paper_json，不写服务器）
+        if(!document.getElementById("showAnsBtn")){
+          var sa=document.createElement("button");sa.type="button";sa.id="showAnsBtn";sa.className="btn btn-ghost btn-sm";
+          sa.style.marginLeft="8px";sa.textContent="显示参考答案";
+          sa.addEventListener("click",function(){
+            var qs2=(cur&&cur.paper_json&&cur.paper_json.questions)||[];
+            qs2.forEach(function(q){
+              var card=body.querySelector('[data-no="'+q.no+'"]'); if(!card) return;
+              if(card.querySelector(".refans")) return;
+              var d=document.createElement("div");d.className="refans";
+              d.style.cssText="margin-top:6px;padding:6px 9px;background:#f6fbfc;border-left:3px solid #7fb7c2;border-radius:6px;font-size:13.5px";
+              d.textContent="参考答案："+(q.answer||"（未提供）")+(q.explain?("　解析："+q.explain):"");
+              card.appendChild(d);
+            });
+            sa.disabled=true;sa.textContent="已显示参考答案";
+          });
+          pm.parentNode.insertBefore(sa, pm.nextSibling);
+        }
         pm.className="msg";
         pm.textContent="练习模式：你已提交过（"+(sub.percent!=null?(sub.percent+" 分（百分制）"):"待批")+"）。本次重做不记分、也不覆盖原成绩；如需重新计分请联系老师。";
         document.getElementById("pTimer").textContent="练习模式";

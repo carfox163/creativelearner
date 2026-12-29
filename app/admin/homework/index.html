@@ -221,7 +221,18 @@ D"></textarea>
 
       <div id="tab-manual" class="hidden">
         <div class="row">
-          <div><label>题型</label><select id="mType"><option value="single">单选</option><option value="multiple">多选</option><option value="judge">判断（T/F）</option><option value="fill">填空</option><option value="short">简答（教师批改）</option></select></div>
+          <div><label>题型</label><select id="mType">
+              <option value="single">单选</option><option value="multiple">多选</option><option value="judge">判断（T/F）</option><option value="fill">填空</option>
+              <option value="short">简答（教师批改）</option>
+              <optgroup label="主观题（AI 建议分 + 教师终评）">
+                <option value="writing">写作 / 作文</option>
+                <option value="translation">翻译（汉译英 / 英译汉）</option>
+                <option value="summary">概要写作</option>
+                <option value="retelling">复述</option>
+                <option value="dictation">听写</option>
+                <option value="conclude">结论推断（简答）</option>
+              </optgroup>
+            </select></div>
           <div><label>分值</label><input id="mScore" type="text" value="2"></div>
           <div><label>答案（多选写 ABC；填空可用 | 分隔多个可接受答案）</label><input id="mAns" type="text" placeholder="C"></div>
           <div><button class="btn btn-primary" id="mAdd" type="button">加入试卷</button></div>
@@ -700,6 +711,31 @@ D"></textarea>
   function previewAsStudent(x){ return previewAs(x,"student"); }
   function previewAsTeacher(x){ return previewAs(x,"teacher"); }
 
+  (function(){
+    // 手工加题选到主观题型时：给参考范文/译文的填写提示，并给一个常用的分值建议
+    var mt=document.getElementById("mType"), ms=document.getElementById("mScore"),
+        ma=document.getElementById("mAns"), mo=document.getElementById("mOpts"), mst=document.getElementById("mStem");
+    if(mt){
+      var SUBJ={writing:["writing","写作"],translation:["translation","翻译"],summary:["summary","概要写作"],
+        retelling:["retelling","复述"],dictation:["dictation","听写"],conclude:["conclude","结论推断"],short:["short","简答"]};
+      var SUGGEST={writing:15,translation:10,summary:10,retelling:10,dictation:10,conclude:5,short:5};
+      mt.addEventListener("change",function(){
+        var isS=!!SUBJ[mt.value];
+        if(ma){
+          ma.placeholder=isS?"参考答案（写作可填范文要点/评分要点；翻译填参考译文）":"C";
+        }
+        if(isS){
+          if(ms&&(!ms.value||!isNaN(Number(ms.value))&&Number(ms.value)<=2)) ms.value=String(SUGGEST[mt.value]||10);
+          if(mo) mo.placeholder="主观题无需选项，可留空";
+          if(mst) mst.placeholder="题干（如：Write an essay of about 120 words on …\nWrite your translation in the answer box.）";
+        }else{
+          if(ms&&!ms.value) ms.value="2";
+          if(mo) mo.placeholder="A 选项内容\nB 选项内容\nC 选项内容\nD 选项内容";
+          if(mst) mst.placeholder="题干文字";
+        }
+      });
+    }
+  })();
   (function(){
     var g=document.getElementById("pendGo"), h=document.getElementById("pendHide");
     if(g) g.addEventListener("click",function(){ startPendQueue(); });

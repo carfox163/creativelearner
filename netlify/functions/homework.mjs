@@ -15,6 +15,8 @@
 
 // 百分制换算：学生成绩一律按 实际得分 / 试卷总分 × 100 显示
 function pct(score, total) {
+  // 待批（score 为 null / 空）必须返回 null，不能当成 0 分，否则主观题未批改会显示「0 分」
+  if (score === null || score === undefined || score === "" || score === "null") return null;
   const t = Number(total || 0), v = Number(score);
   if (!isFinite(v) || !t) return null;
   return Math.round((v / t) * 1000) / 10;
