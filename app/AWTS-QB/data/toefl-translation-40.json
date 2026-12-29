@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-40.json",
+    "title": "托福翻译 · 粮食浪费",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "粮食浪费在消费端和生产端都相当严重。餐馆过量点餐、家庭储存不当，造成大量可食用食物被丢弃。另一方面，运输和保鲜环节的损耗也不容忽视。粮食生产占用土地、水和能源，浪费意味着资源的无效消耗。减少浪费的途径包括按需购买、合理储存、推广剩餐打包，并改善储运设施。节约粮食既是节约资源，也是对劳动的尊重。",
+    "requirements": [
+      "问题与对策",
+      "术语准确",
+      "逻辑清楚"
+    ]
+  },
+  "reference": {
+    "model": "Food waste is considerable at both the consumption and production ends. Excessive ordering in restaurants and improper household storage discard large amounts of edible food. On the other hand, losses in transport and preservation cannot be ignored. Food production occupies land, water and energy, so waste means an inefficient consumption of resources. Ways to reduce it include buying on demand, storing reasonably, promoting leftovers to go, and improving storage and transport facilities. Saving grain is both conserving resources and respecting labour.",
+    "notes": [
+      "「粮食浪费」food waste",
+      "「保鲜」preservation",
+      "「储运」storage and transport"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

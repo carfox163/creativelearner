@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-58.json",
+    "title": "托福翻译 · 数字鸿沟",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "数字鸿沟指不同群体在获取和使用信息技术上的差距。老年人、低收入地区和部分农村居民，难以平等享受在线服务和教育资源。设备不足、操作能力弱和缺少引导，是造成差距的主要原因。缩小鸿沟需要完善网络基础设施、提供数字技能培训，并保留线下服务渠道。让各类人群都能接入并使用数字资源，是信息社会公平的重要内容。",
+    "requirements": [
+      "概念与对策",
+      "术语准确",
+      "逻辑清楚"
+    ]
+  },
+  "reference": {
+    "model": "The digital gap refers to differences among groups in accessing and using information technology. The elderly, low-income regions and some rural residents cannot equally enjoy online services and educational resources. Insufficient equipment, weak operational skills and lack of guidance are the main causes. Narrowing the gap requires improving network infrastructure, providing digital-skills training and keeping offline service channels. Enabling all groups to access and use digital resources is an important part of fairness in the information society.",
+    "notes": [
+      "「数字鸿沟」digital gap",
+      "「基础设施」infrastructure",
+      "「线下服务」offline service"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

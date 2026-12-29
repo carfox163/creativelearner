@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-55.json",
+    "title": "托福翻译 · 心理健康",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "心理健康与身体健康同样重要，影响情绪、人际关系和工作学习表现。长期压力、焦虑和孤独若得不到调节，可能发展为心理问题。现代生活节奏快，竞争强，人们更容易忽视内心状态。保持规律作息、运动和社交，有助于维护心理平衡。出现持续困扰时，应主动寻求专业咨询。消除对心理问题的偏见，鼓励及早干预，是社会应当形成的共识。",
+    "requirements": [
+      "重要性与对策",
+      "正式语体",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Mental health matters as much as physical health, affecting mood, relationships and performance in work and study. Long-term stress, anxiety and loneliness, if unregulated, may develop into psychological problems. Modern life is fast-paced and competitive, and people easily neglect their inner state. Keeping regular routines, exercise and social contact helps maintain mental balance. When persistent distress appears, one should seek professional counselling actively. Removing prejudice against mental issues and encouraging early intervention is a consensus society should form.",
+    "notes": [
+      "「心理健康」mental health",
+      "「焦虑」anxiety",
+      "「心理咨询」counselling"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

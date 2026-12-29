@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-41.json",
+    "title": "托福翻译 · 噪声污染",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "城市噪声主要来自交通、施工和商业活动。长期暴露在噪声中，会影响睡眠、听力和情绪，并增加压力反应。研究表明，噪声还会干扰注意力，降低学习和工作效率。缓解措施包括设置隔音屏障、限制夜间施工、在道路两侧种植绿化。合理规划城市布局，也能从源头减少噪声对居民的影响。",
+    "requirements": [
+      "危害与措施",
+      "术语准确",
+      "避免口语"
+    ]
+  },
+  "reference": {
+    "model": "Urban noise comes mainly from traffic, construction and commercial activity. Long exposure to noise affects sleep, hearing and mood, and increases stress responses. Research shows noise also distracts attention and lowers study and work efficiency. Remedies include installing sound barriers, restricting night construction and planting greenery along roads. Rational city planning can also reduce noise's impact on residents at the source.",
+    "notes": [
+      "「噪声」noise",
+      "「隔音屏障」sound barrier",
+      "「暴露」exposure"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

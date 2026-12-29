@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-31.json",
+    "title": "托福翻译 · 城市内涝",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "强降雨时，许多城市容易出现内涝，道路积水、交通受阻。成因主要有三：地面硬化过多，雨水难以下渗；排水管网老化，设计标准偏低；绿地和洼地减少，雨水无处蓄存。研究表明，短时强降雨超过排水能力，积水便在低洼处汇集。缓解措施包括增加透水铺装、扩建管网、恢复天然洼地，并在降雨时加强预警和疏导。",
+    "requirements": [
+      "现象与成因",
+      "术语准确",
+      "避免口语"
+    ]
+  },
+  "reference": {
+    "model": "During heavy rainfall, many cities are prone to urban waterlogging, with road flooding and disrupted traffic. The main causes are threefold: over-hardened ground that prevents infiltration; ageing drainage networks with low design standards; and the loss of green spaces and depressions where rainwater can be stored. Research shows that when short intense downpours exceed drainage capacity, water collects in low-lying areas. Remedies include increasing permeable paving, expanding pipe networks, restoring natural depressions, and strengthening early warning and evacuation during rainfall.",
+    "notes": [
+      "「内涝」urban waterlogging",
+      "「下渗」infiltration",
+      "「透水铺装」permeable paving"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

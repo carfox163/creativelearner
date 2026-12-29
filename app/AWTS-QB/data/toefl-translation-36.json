@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-36.json",
+    "title": "托福翻译 · 注意力碎片化",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "数字设备使信息随时可得，却也导致注意力趋于碎片化。频繁的通知和多任务切换打断了深度思考，使人习惯短时间的刺激。研究表明，注意力持续时间缩短后，阅读理解和复杂问题解决能力都会下降。应对方式包括减少同时打开的任务、固定专注时段、关闭非必要提醒。培养长时间集中的习惯，有助于恢复深度工作的能力。",
+    "requirements": [
+      "现象成因",
+      "学术用词",
+      "措施并列"
+    ]
+  },
+  "reference": {
+    "model": "Digital devices make information available at any time, yet they also tend to fragment attention. Frequent notifications and multitasking interrupt deep thought, conditioning people to short bursts of stimulation. Research shows that once the attention span shortens, reading comprehension and complex problem-solving both decline. Responses include reducing open tasks at once, fixing focused periods and turning off non-essential alerts. Cultivating the habit of prolonged concentration helps restore the capacity for deep work.",
+    "notes": [
+      "「碎片化」fragment",
+      "「多任务」multitasking",
+      "「专注时段」focused period"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

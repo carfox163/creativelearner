@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-32.json",
+    "title": "托福翻译 · 远程办公",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "远程办公指员工通过网络在公司以外的地点完成工作。其优势在于省去通勤时间、灵活安排日程，并减少办公空间开支。但它也带来沟通不便、团队协作减弱和工作边界模糊等问题。研究发现，远程员工需较强的自律，否则效率容易下降。较为可行的方式是混合办公：部分时间到岗，部分时间居家，兼顾协作与灵活。",
+    "requirements": [
+      "利弊并列",
+      "用词正式",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "Remote work means employees completing tasks through the internet outside the workplace. Its advantages are saving commuting time, flexible scheduling and lower office-space costs. Yet it also brings weaker communication, reduced teamwork and blurred boundaries between work and private life. Studies find that remote employees need strong self-discipline, otherwise productivity tends to decline. A more feasible model is hybrid work: some days on site and some at home, balancing collaboration with flexibility.",
+    "notes": [
+      "「远程办公」remote work",
+      "「混合办公」hybrid work",
+      "「自律」self-discipline"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

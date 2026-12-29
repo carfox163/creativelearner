@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-43.json",
+    "title": "托福翻译 · 可再生能源",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "可再生能源包括太阳能、风能、水能和生物质能，其特点是可以自然更新，排放较低。传统化石燃料燃烧释放大量温室气体，是气候变化的重要原因。发展可再生能源有助于减少排放、保障能源供应。但其受天气和地域影响，发电存在间歇性，需要配套储能和电网改造。技术进步与政策支持，是扩大其应用的关键。",
+    "requirements": [
+      "能源说明",
+      "术语准确",
+      "利弊并列"
+    ]
+  },
+  "reference": {
+    "model": "Renewable energy includes solar, wind, hydro and biomass power, characterised by natural replenishment and low emissions. Burning conventional fossil fuels releases large amounts of greenhouse gases, a major cause of climate change. Developing renewables helps cut emissions and secure energy supply. Yet affected by weather and geography, generation is intermittent, requiring energy storage and grid upgrading. Technological progress and policy support are the key to expanding its use.",
+    "notes": [
+      "「可再生能源」renewable energy",
+      "「温室气体」greenhouse gas",
+      "「间歇性」intermittent"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

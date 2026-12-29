@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-60.json",
+    "title": "托福翻译 · 消费主义",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "消费主义鼓励通过购买商品获得满足感，广告和促销不断刺激需求。适度消费支撑经济，而过度消费导致浪费、债务和环境压力。许多购入物品并非实际所需，冲动购买后很快闲置。反思消费习惯，区分需要与欲望，有助于减少不必要的开支和资源消耗。理性消费不是节制生活，而是让购买回到真实需求之上，追求更可持续的生活方式。",
+    "requirements": [
+      "现象与反思",
+      "正式语体",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "Consumerism encourages gaining satisfaction through buying goods, and advertising and promotions constantly stimulate demand. Moderate consumption supports the economy, while overconsumption leads to waste, debt and environmental pressure. Many purchased items are not actually needed and lie idle soon after impulse buying. Reflecting on spending habits and distinguishing need from desire helps cut unnecessary cost and resource use. Rational consumption is not a life of restraint, but returning purchase to real needs and pursuing a more sustainable way of life.",
+    "notes": [
+      "「消费主义」consumerism",
+      "「冲动购买」impulse buying",
+      "「可持续」sustainable"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

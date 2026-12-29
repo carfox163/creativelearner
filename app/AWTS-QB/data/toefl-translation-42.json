@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-42.json",
+    "title": "托福翻译 · 青少年手机",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "智能手机在青少年中普及，带来便利的同时也引发担忧。长时间刷屏幕会挤占运动、睡眠和面对面交往的时间。过度使用还可能影响注意力和情绪稳定。研究指出，家庭引导和使用规则比单纯禁止更有效。合理安排屏幕时间、鼓励线下活动，有助于青少年健康成长。",
+    "requirements": [
+      "利弊并列",
+      "正式语体",
+      "措施清楚"
+    ]
+  },
+  "reference": {
+    "model": "Smartphones are widespread among teenagers, bringing convenience while raising concerns. Long screen time crowds out exercise, sleep and face-to-face interaction. Excessive use may also affect attention and emotional stability. Research suggests that family guidance and rules of use work better than outright bans. Scheduling screen time reasonably and encouraging offline activities help teenagers grow up healthily.",
+    "notes": [
+      "「青少年」teenager",
+      "「屏幕时间」screen time",
+      "「情绪稳定」emotional stability"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

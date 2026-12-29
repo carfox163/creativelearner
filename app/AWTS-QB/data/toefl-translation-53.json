@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-53.json",
+    "title": "托福翻译 · 社区养老",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "社区养老把居家与社区服务结合，使老人不必入住机构即可获得照料。白天可在日间中心就餐、活动和接受健康检查，需要时工作人员上门协助。这种方式熟悉原有邻里环境，成本也低于集中养老。其难点在于服务人员不足、专业水平参差和设施不完善。完善社区养老，需要充实人力、培训护理人员并补足活动空间，以分担家庭和社会的照护压力。",
+    "requirements": [
+      "模式与难点",
+      "术语准确",
+      "长句拆分"
+    ]
+  },
+  "reference": {
+    "model": "Community care combines home living with community services, so elders receive care without entering an institution. By day they can eat, socialise and have health checks at a day centre, with staff calling at home when needed. This approach keeps the familiar neighbourhood and costs less than concentrated care. Its difficulties are insufficient staff, uneven professional levels and imperfect facilities. Improving community care requires expanding manpower, training caregivers and adding activity space, so as to share the care pressure on families and society.",
+    "notes": [
+      "「社区养老」community care",
+      "「日间中心」day centre",
+      "「护理人员」caregiver"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

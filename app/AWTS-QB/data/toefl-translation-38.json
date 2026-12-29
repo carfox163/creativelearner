@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-38.json",
+    "title": "托福翻译 · 共享单车",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "共享单车解决了出行最后一段路程的问题，使用手机扫码即可骑行。它方便短途通勤，也减少了私家车使用。但车辆乱停乱放、损耗遗失和过度投放，占用了公共空间。研究指出，规范运营和合理调度是其可持续发展的前提。平台需完善停车区域和车辆维护，使用者也应遵守停放规则，才能让共享服务长期发挥作用。",
+    "requirements": [
+      "利弊并列",
+      "正式语体",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Shared bicycles solve the last leg of a trip and can be unlocked by scanning a phone code. They facilitate short commutes and reduce private-car use. Yet random parking, wear and loss, and over-supply occupy public space. Studies note that regulated operation and rational dispatch are prerequisites for sustainable development. Platforms must improve parking zones and vehicle maintenance, while users should follow parking rules, so that the shared service can work over the long term.",
+    "notes": [
+      "「共享单车」shared bicycle",
+      "「调度」dispatch",
+      "「可持续」sustainable"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

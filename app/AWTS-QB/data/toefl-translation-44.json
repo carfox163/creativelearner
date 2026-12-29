@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-44.json",
+    "title": "托福翻译 · 城市绿地",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "城市绿地包括公园、行道树和草坪，具有多种生态和社会功能。它能缓解热岛效应、吸收粉尘、调节雨水径流，也为居民提供休闲活动的空间。研究表明，接近绿地有助于减轻压力、改善情绪。高密度城市若缺少绿地，居民的身心健康会受到影响。增加并维护城市绿地，是提升宜居性的重要投入。",
+    "requirements": [
+      "功能与价值",
+      "学术用词",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Urban green spaces, including parks, street trees and lawns, serve multiple ecological and social functions. They ease the heat-island effect, absorb dust, regulate rainwater runoff and provide space for recreation. Research shows proximity to green spaces helps reduce stress and improve mood. In dense cities lacking green space, residents' physical and mental health suffer. Expanding and maintaining urban greenery is an important investment in livability.",
+    "notes": [
+      "「绿地」green space",
+      "「径流」runoff",
+      "「宜居性」livability"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

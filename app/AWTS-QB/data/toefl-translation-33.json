@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "toefl",
+    "type": "translation",
+    "file": "toefl-translation-33.json",
+    "title": "托福翻译 · 睡眠与记忆",
+    "task_kind": "ce_to_en",
+    "total": 15,
+    "source": "自编原创",
+    "tags": [
+      "托福",
+      "翻译",
+      "中译英",
+      "140-170字",
+      "TOEFL 学术语体"
+    ],
+    "words_min": 80,
+    "words_max": 130,
+    "time_min": 25
+  },
+  "task": {
+    "direction": "将下面这段文字译成英文，注意学术语体的准确与中文长句的拆分。",
+    "stem": "睡眠对记忆巩固起着关键作用。白天接收的信息，在睡眠中被整理、分类并转入长期存储。研究显示，睡眠不足会影响注意力、判断力和学习效率；长期熬夜还可能损害认知功能。相反，充足而规律的睡眠有助于巩固所学、恢复精力。因此，保证睡眠时长和质量，是维持学习与工作表现的基础条件。",
+    "requirements": [
+      "因果说明",
+      "学术用词",
+      "避免直译"
+    ]
+  },
+  "reference": {
+    "model": "Sleep plays a key role in consolidating memory. Information taken in during the day is organised, sorted and transferred to long-term storage during sleep. Research shows that sleep deprivation impairs attention, judgement and learning efficiency, while chronic late nights may also damage cognitive function. Conversely, adequate and regular sleep helps consolidate what is learned and restore energy. Ensuring sleep duration and quality is therefore a basic condition for maintaining study and work performance.",
+    "notes": [
+      "「记忆巩固」memory consolidation",
+      "「认知功能」cognitive function",
+      "「巩固」consolidate"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 6,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 6,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 3,
+      "desc": "句间衔接自然、语篇连贯，无逐句硬译"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-toefl",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
