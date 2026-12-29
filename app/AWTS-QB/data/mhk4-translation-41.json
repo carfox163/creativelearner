@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-41.json",
+    "title": "MHK4 翻译 · 移动支付",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "如今出门很少带现金，买早点、坐公交、交水电费，扫一下二维码就付了。手机里存着支付软件，账目一笔笔清楚。小摊贩也挂着收款码，不必担心找零。便利背后是安全问题：账号要设好密码，不点陌生链接，丢了手机及时挂失。移动支付改变了日常花钱的习惯，也让小买卖更顺当。现金不会一下子消失，但越来越多的人习惯了一部手机走天下。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Nowadays few people carry cash; buying breakfast, taking the bus, paying utilities, a single scan of the QR code settles the bill. The payment app sits in the phone, each transaction recorded clearly. Even small vendors hang up collection codes, no longer worrying about change. Behind the convenience lies security: the account needs a strong password, unknown links are left alone, and a lost phone is reported promptly. Mobile payment has changed daily spending habits and made small trade run smoothly. Cash will not disappear at once, yet more and more people have grown used to going out with a single phone.",
+    "notes": [
+      "「移动支付」mobile payment",
+      "「二维码」QR code",
+      "「挂失」report lost"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-42.json",
+    "title": "MHK4 翻译 · 全民健身",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "傍晚的广场和操场总有人活动：跑步的、打太极的、跳操的。社区添了健身器材，小区楼下就能锻炼。大家逐渐明白，身体不是等生病才管，平时就要动起来。一家人周末爬山、骑行，比坐着看电视更有精神。健身不只是专业运动员的事，普通上班族抽出半小时，也能换来轻松。运动出汗之后，睡眠和情绪都跟着变好。一座注重健康的城市，也更容易养出有活力的居民。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the evening the squares and playgrounds are always active: runners, tai chi practitioners and exercise dancers. The community has added fitness equipment, so people can train downstairs. People increasingly understand that the body is not cared for only after illness; it needs regular movement. A family climbing hills or cycling at weekends feels more energetic than sitting watching television. Fitness is not only for professional athletes; an ordinary office worker who sets aside half an hour also gains ease. After sweating through exercise, sleep and mood improve together. A city that values health more easily brings up energetic residents.",
+    "notes": [
+      "「全民健身」national fitness",
+      "「健身器材」fitness equipment",
+      "「情绪」mood"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

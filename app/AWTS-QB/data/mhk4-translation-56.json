@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-56.json",
+    "title": "MHK4 翻译 · 校园社团",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "课余时间，学生可以加入各种社团：辩论、合唱、摄影、球类。社团里认识不同年级的同学，一起排练、比赛、办展览。除了书本知识，待人接物、组织活动也在其中练出来。社团活动占用一点课余时间，却让人放松，也交到朋友。到了换届，谁来负责、怎样分工，大家一起商量。一个好的社团，不只兴趣相投，也让人学会合作和担当。这些经历走出校门后，仍然用得上。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In spare time students can join various clubs: debate, choir, photography, ball games. In a club one meets classmates of different grades, rehearsing, competing and holding exhibitions together. Beyond book knowledge, dealing with people and organising events are also practised there. Club activities take some spare time, yet they relax and bring friends. At handover, who takes charge and how work is divided are discussed together. A good club shares not only interests but also teaches cooperation and responsibility. Such experiences remain useful after leaving school.",
+    "notes": [
+      "「社团」club",
+      "「换届」handover",
+      "「担当」responsibility"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-33.json",
+    "title": "MHK4 翻译 · 乡村电商",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "过去山里的特产只能在附近集市卖，如今镇上的人开起网店，把核桃、蜂蜜和干货卖到全国。手机拍下采摘和打包的过程，订单从网上来，快递上门收货。村民学会了拍照、写介绍和跟顾客沟通。有人担心物流不便，可通了公路和网点之后，发包裹不再是难事。电商让农家的好东西走出大山，也让年轻人看见留在村里的路子。一根网线，把偏僻的乡村和更远的市场连在了一起。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In the past, mountain specialties could only be sold at nearby markets; now people in town run online shops, selling walnuts, honey and dried goods across the country. Phones record the picking and packing, orders arrive online, and couriers collect the parcels at the door. Villagers have learned to take photos, write descriptions and communicate with customers. Some worried about logistics, yet once roads and delivery points reached the area, posting parcels became easy. E-commerce carries good farm goods out of the mountains and shows young people a way to stay in the village. A single network cable connects the remote countryside to a wider market.",
+    "notes": [
+      "「电商」e-commerce",
+      "「物流」logistics",
+      "「网点」delivery point"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

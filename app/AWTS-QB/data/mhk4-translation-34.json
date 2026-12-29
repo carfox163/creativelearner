@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-34.json",
+    "title": "MHK4 翻译 · 老年大学",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "社区办起老年大学，报名的人不少。课程有书法、声乐、手机使用和健康讲座，教室里坐满了头发花白的老人。他们学得慢，却记得认真，下课还互相请教。学会用手机视频，就能和远方的孩子随时说话。退休不等于闲着，不少老人在这儿交到朋友，日子有了新的安排。有人说，年轻时忙着养家，如今终于轮到自己学点喜欢的事。晚年的生活，也能过得充实而有滋味。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "The community opened an old-age college, and enrolment is strong. Courses include calligraphy, vocal music, phone use and health talks, the classrooms full of grey-haired elders. They learn slowly but take notes seriously, and after class they ask one another. Once they master video calls on the phone, they can speak to their children far away at any time. Retirement does not mean idleness; many elders make friends here and arrange their days anew. Some say they were busy raising the family when young, and now it is finally their turn to learn what they enjoy. Later life can also be full and rewarding.",
+    "notes": [
+      "「老年大学」old-age college",
+      "「视频」video call",
+      "「充实」rewarding"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

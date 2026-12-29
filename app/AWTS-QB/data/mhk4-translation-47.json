@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-47.json",
+    "title": "MHK4 翻译 · 博物馆数字化",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "如今不少博物馆上了网，文物可以在手机上细看，连纹样和铭文都能放大。线上展厅按年代排开，搭配语音讲解，不必专程跑到馆里。展品背后的故事，做成图文和短视频传播给更多人。数字化没有取代实地参观，却让更多人先认识展品，再专程来看。偏远地区的孩子，也能通过屏幕看到远方的馆藏。技术为文物开了一扇窗，让历史不再只关在玻璃柜里，而是走进更多人的视野。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Many museums have gone online, and relics can be studied closely on the phone, even patterns and inscriptions enlarged. The online galleries are arranged by date with voice guides, so no special trip to the hall is needed. Stories behind the exhibits are spread to more people as articles, images and short videos. Digitisation has not replaced the on-site visit, but lets more people know the exhibits first and come in person afterward. Children in remote areas can also see far-off collections through the screen. Technology opens a window for relics, so history is no longer locked in glass cases but enters the view of more people.",
+    "notes": [
+      "「数字化」digitisation",
+      "「铭文」inscription",
+      "「馆藏」collection"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

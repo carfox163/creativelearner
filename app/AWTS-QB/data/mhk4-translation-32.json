@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-32.json",
+    "title": "MHK4 翻译 · 高铁出行",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "高铁把不少城市拉得更近。以前坐长途汽车走一天的路程，现在几个小时就到。车厢干净平稳，窗外田野和城镇接连后退。到站列车准点，出站换乘也方便。出差、探亲、旅游，人们愿意选高铁，节省下来的时间可以多陪家人。沿线小城也因此多了机会：外来游客来得快，特产也更容易运出去。交通一快，人和货流动起来，沿线的生活节奏也跟着变了。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "High-speed rail has brought many cities closer together. A journey that once took a whole day by long-distance bus now takes only a few hours. The carriages are clean and steady, fields and towns drifting past the window. Trains arrive on time, and transfers out of the station are convenient. On business trips, family visits and tours, people choose the high-speed train, and the time saved can be spent with family. Small towns along the line gain opportunities too: outside visitors arrive quickly, and local products are easier to ship out. Once transport speeds up, people and goods flow, and the rhythm of life along the line changes with it.",
+    "notes": [
+      "「高铁」high-speed rail",
+      "「准点」on time",
+      "「特产」local product"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

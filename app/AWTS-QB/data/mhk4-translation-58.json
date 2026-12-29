@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-58.json",
+    "title": "MHK4 翻译 · 城市更新",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "老城改造时，不能只图快把旧屋一拆到底。有些老街、老房子有年头，也藏着城市的记忆。更新可以修旧如旧，留住街巷格局，再完善水电和环境。历史街区住着人，生活便利和保住风貌要一起考虑。一味盖新楼，城市变成一个模样，反而丢了自己的特色。城市更新不是推倒重来，而是在保留底子上慢慢改善。一条还住着人的老巷，往往比崭新的商业街更有烟火气。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "In old-town renewal, one must not rush to pull every old house down. Some old streets and houses carry years and hold the city's memory. Renewal can keep the old look while improving water, power and surroundings. Where a historic quarter is still lived in, convenience and preserving the look must be considered together. Building only new blocks makes every city alike and loses its own character. Urban renewal is not tearing down and starting over, but improving gradually on the preserved foundation. An old lane still occupied often has more daily warmth than a brand-new commercial street.",
+    "notes": [
+      "「城市更新」urban renewal",
+      "「修旧如旧」keep the old look",
+      "「风貌」character"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-57.json",
+    "title": "MHK4 翻译 · 饮食习惯",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "各地饮食差别不小，南米北面，口味有咸有辣。出门在外，人总会惦记家乡那一口。随着往来增多，各地风味在城市里碰头：火锅、早茶、面食馆开在一起。点菜时尝尝别人的家乡菜，也是了解一方风俗。饮食不必强求统一，多样本身就是味道的一部分。在家里做饭，讲究荤素搭配、少油少盐；在外点餐，也尽量选清淡些的。吃好每一餐，身体才有精力应付一天的学习和工作。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Diets differ greatly by region: rice in the south, noodles in the north, tastes salty or spicy. Away from home, people always miss the food of their hometown. As contact grows, regional flavours meet in the city: hotpot, morning tea and noodle shops stand side by side. Trying another region's home cooking when ordering is also a way to learn its customs. Eating habits need not be unified; variety is itself part of the taste. Home cooking balances meat and vegetables, with less oil and salt; eating out, one still chooses lighter dishes. Eating well each meal gives the body energy for a day's study and work.",
+    "notes": [
+      "「饮食习惯」eating habit",
+      "「荤素搭配」balance meat and vegetable",
+      "「清淡」light"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

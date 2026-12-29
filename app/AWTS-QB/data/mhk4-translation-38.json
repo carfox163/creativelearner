@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-38.json",
+    "title": "MHK4 翻译 · 传统文化活化",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "一些老手艺快要被遗忘，可近年来重新走进年轻人的生活。戏曲配上新的舞台设计，皮影、年画出现在文创产品上；博物馆里的文物被做成书签和玩偶。老故事讲出新意，年轻人愿意了解，手艺才有传人。活化不是把旧东西原样搬进今天，而是让它们和当下的生活接上。传统一旦只供在博物馆里，就容易离人越来越远；回到日常用度之中，它才真正活下来。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Some old crafts were nearly forgotten, yet in recent years they have returned to young people's lives. Opera is paired with new stage design, shadow puppets and New Year pictures appear on cultural products; museum relics are made into bookmarks and dolls. When old stories speak with fresh appeal and young people want to learn, the crafts have successors. Revival does not mean carrying old things unchanged into today, but connecting them to present daily life. Once tradition is only kept in a museum, it drifts further from people; only by returning to everyday use does it truly survive.",
+    "notes": [
+      "「活化」revival",
+      "「文创产品」cultural product",
+      "「传人」successor"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

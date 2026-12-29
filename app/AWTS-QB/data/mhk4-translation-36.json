@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-36.json",
+    "title": "MHK4 翻译 · 社区养老",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "随着老人越来越多，社区建起了日间照料中心。白天老人到这里吃饭、量血压，和同伴下棋聊天；晚上回家住。有需要时，工作人员上门帮着打扫、买菜。医护定期巡访，提醒按时吃药。这样老人不必住进养老院，熟悉的邻里和街道都还在，子女也放心。养老不一定靠一家一户，社区把服务凑到身边，居家养老就多了一层依靠。一座城市对待老人的方式，正是它文明程度的一面镜子。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "As the number of elders grows, the community has set up day-care centres. By day elders eat and check their blood pressure here, playing chess and chatting with peers; in the evening they return home. When needed, staff call at the door to help with cleaning and shopping. Health workers make regular visits and remind them to take medicine on time. In this way elders need not enter a nursing home; familiar neighbours and streets remain, and their children are reassured. Care for the aged need not fall on one household alone; when community services are brought close, ageing at home gains an extra support. The way a city treats its elders is a mirror of its level of civilisation.",
+    "notes": [
+      "「日间照料」day-care",
+      "「巡访」visit",
+      "「文明程度」civilisation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

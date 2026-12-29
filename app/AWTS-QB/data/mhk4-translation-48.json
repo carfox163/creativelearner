@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-48.json",
+    "title": "MHK4 翻译 · 乡村旅游",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "城里人周末爱往乡下走，看田园风光，住农家小院，吃一口地道家常菜。村子收拾干净，修了步道和停车场，开起民宿和采摘园。游客来了，村民的鸡蛋、蔬菜和手工艺品有了销路。可发展旅游也要守住分寸：不能毁了山水，不能把老房子拆得精光。外来的热闹带动了收入，也让村里人重新看见家乡的好。乡村旅游要长久，就得在赚钱和保住本色之间留出平衡。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "At weekends city people love heading to the countryside: seeing farmland scenery, staying in a farmyard and tasting honest home cooking. Villages are tidied, walkways and parking lots built, and homestays and picking gardens opened. With visitors arriving, villagers' eggs, vegetables and crafts find buyers. Yet tourism also needs restraint: the water and hills must not be ruined, nor old houses torn down entirely. The outside bustle brings income and lets villagers see the worth of their own home anew. For rural tourism to last, a balance must be kept between earning and preserving the original character.",
+    "notes": [
+      "「乡村旅游」rural tourism",
+      "「民宿」homestay",
+      "「本色」original character"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

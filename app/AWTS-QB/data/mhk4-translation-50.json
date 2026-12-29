@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-50.json",
+    "title": "MHK4 翻译 · 环境保护",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "环境问题和每个人有关：空气、水、身边的绿地，都在影响日常。节约一度电、一滴水，少用一个塑料袋，小事积起来也是保护。工厂治理排放，城市增加绿化，个人改变习惯，几方面一起用力，环境才会慢慢好转。只靠某一方，很难见效。自然是所有人共用的家，谁都不能只享受便利而留下污染。今天少破坏一点，下一代呼吸到的空气就干净一分。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Environmental issues concern everyone: the air, water and nearby green spaces all affect daily life. Saving a unit of electricity, a drop of water, or one fewer plastic bag, small acts accumulate into protection. Factories control emissions, cities add greenery and individuals change habits; only when these sides work together does the environment slowly improve. Relying on one party alone hardly works. Nature is the shared home of all, and no one can take the convenience while leaving pollution behind. A little less damage today means a cleaner breath for the next generation.",
+    "notes": [
+      "「环境保护」environmental protection",
+      "「排放」emission",
+      "「绿地」green space"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

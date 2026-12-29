@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-46.json",
+    "title": "MHK4 翻译 · 远程办公",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "有了网络和会议软件，不少工作可以在家完成。白天打开电脑，收发邮件、参加线上会议，任务按时交。省下了通勤路上的时间，也避开早晚高峰。可在家也容易分心：家务打扰、作息松散，需要自己管住自己。远程不是偷懒，而是换一种安排，效率靠自律维持。长期来看，灵活办公让人和单位都多了选择，也给交通和城市压力减了负。能不能把事做好，最终还是看责任心和习惯。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "With the internet and meeting software, much work can be done at home. By day one opens the computer, answers mail, joins online meetings and hands in tasks on time. The commute is saved, and the morning and evening rush avoided. Yet home work is easily distracted: household chores interrupt, routines slip, and self-discipline is required. Remote work is not idleness but a different arrangement, with efficiency kept by self-control. In the long run, flexible office work gives both people and employers more choices, and eases the burden on traffic and the city. Whether the work is done well finally depends on responsibility and habit.",
+    "notes": [
+      "「远程办公」remote work",
+      "「通勤」commute",
+      "「自律」self-discipline"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

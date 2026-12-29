@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-54.json",
+    "title": "MHK4 翻译 · 中医药出海",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "针灸、推拿和中药材渐渐被更多国家认识。海外开起中医馆，不少外国人尝试艾灸、拔罐，反馈不错。中药方子讲究搭配和调理，要向当地讲清楚其中道理。文化有差异，推广不能急，得靠长期交流和实际效果。药材出口也要符合对方的标准和检验。老医药走出国门，既带来收入，也把中国的养生观念带出去。一种传统要被世界接受，需要时间、耐心和让人信服的疗效。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Acupuncture, massage and Chinese medicinal herbs are gradually known in more countries. Chinese clinics have opened overseas, and many foreigners try moxibustion and cupping with good feedback. Herbal formulas rely on combination and regulation, and their reasoning must be explained clearly locally. Cultures differ, so promotion cannot rush; it rests on long exchange and real results. Herb exports must also meet local standards and inspection. When traditional medicine goes abroad it brings income and carries Chinese ideas of wellness outward. For a tradition to be accepted worldwide, time, patience and convincing results are needed.",
+    "notes": [
+      "「中医药」traditional Chinese medicine",
+      "「艾灸/拔罐」moxibustion/cupping",
+      "「调理」regulation"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

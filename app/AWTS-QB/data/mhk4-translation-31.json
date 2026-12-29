@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-31.json",
+    "title": "MHK4 翻译 · 智慧农业",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "在山东一些蔬菜大棚里，种植户不必天天守在地里。棚内传感器测量温度、湿度和土壤水分，把数据传到手机上；该浇水时手机一响，农户点一下，滴灌管线就开始送水。温度过高，通风口自动打开。产量上去了，人力却省下不少。年轻人愿意回乡种地，是因为如今的农业不靠一身力气，而靠数据和技术。这片土地上的农活正在变样，祖辈熟悉的靠经验种菜，慢慢换成了靠屏幕决策。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "Across vegetable greenhouses in Shandong, many growers have stopped watching the fields day and night. Sensors inside measure temperature, humidity and soil moisture and send the data to a phone; when watering is due, the phone beeps, the grower taps once and the drip lines start; if it gets too warm, the vents open by themselves. Output has risen, while much labour has been saved. Young people are willing to return to the land, because farming today rests on data and technology rather than brute strength. The work on this land is changing; the experience-based growing their grandparents knew is gradually giving way to decisions made on a screen.",
+    "notes": [
+      "「滴灌」drip irrigation",
+      "「传感器」sensor",
+      "「决策」decision"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

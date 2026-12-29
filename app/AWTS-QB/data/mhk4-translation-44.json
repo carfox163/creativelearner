@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-44.json",
+    "title": "MHK4 翻译 · 绿色能源",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "为减少污染，越来越多的地方用上风能和太阳能。山坡上立起风力发电机，屋顶铺满光伏板，发电不再只靠烧煤。电存进电网，供家庭和工厂使用。清洁能源初期投入不小，可长期看，少排的废气、保住的蓝天算得过来账。不少农村也装上了太阳能，烧水、照明都方便。能源结构慢慢变绿，既是为了今天的空气，也是为了下一代留下更好的环境。发展不能以耗尽资源、损害健康为代价。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "To cut pollution, more places are using wind and solar power. Wind turbines stand on the hillsides, rooftops are covered with panels, and electricity no longer relies only on burning coal. The power feeds the grid for homes and factories. Clean energy costs a good deal at first, yet in the long run the avoided emissions and the blue sky kept are worth the account. Many villages have also installed solar power, making water heating and lighting easy. The energy mix is slowly turning greener, both for today's air and to leave a better environment for the next generation. Development must not come at the cost of exhausting resources and harming health.",
+    "notes": [
+      "「光伏板」solar panel",
+      "「清洁能源」clean energy",
+      "「能源结构」energy mix"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}

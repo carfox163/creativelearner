@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "bank": "AWTS",
+    "level": "mhk4",
+    "type": "translation",
+    "file": "mhk4-translation-55.json",
+    "title": "MHK4 翻译 · 社区志愿",
+    "task_kind": "ce_to_en",
+    "total": 30,
+    "source": "自编原创",
+    "tags": [
+      "MHK4",
+      "翻译",
+      "中译英",
+      "150-200字",
+      "MHK4 翻译"
+    ],
+    "words_min": 150,
+    "words_max": 200,
+    "time_min": 45
+  },
+  "task": {
+    "direction": "将下面这段中文译成英文，注意人名、地名和数字的准确性，不必逐字直译，句子要通顺。",
+    "stem": "社区里总有一群热心人，周末帮忙打扫、看望独居老人、组织公益活动。他们不计报酬，图的是邻里变好。志愿工作看着细碎，登记信息、指路、维持秩序，却一件都少不了。新来的住户在他们帮助下尽快熟悉环境。人与人熟了，矛盾也少了。做志愿不要求多大本事，愿意出力、有耐心就够。一个社区有了这些热心人，气氛就暖，大家住着也安心。",
+    "requirements": [
+      "信息完整，不漏译不错译",
+      "英文通顺，避免中式表达"
+    ]
+  },
+  "reference": {
+    "model": "A community always has a group of warm-hearted people who clean at weekends, visit elders living alone and organise charity activities. They take no pay, only wishing the neighbourhood well. Volunteer work seems piecemeal: registering information, giving directions, keeping order, yet none of it can be spared. New residents learn the surroundings quickly with their help. As people grow familiar, conflicts fall. Volunteering needs no great ability; willingness to help and patience suffice. A community with such warm-hearted people has a warm atmosphere, and residents live at ease.",
+    "notes": [
+      "「志愿」volunteer",
+      "「独居老人」elder living alone",
+      "「公益活动」charity activity"
+    ]
+  },
+  "rubric": [
+    {
+      "dim": "accuracy",
+      "name": "信息完整",
+      "max": 12,
+      "desc": "要点不漏译、不错译，数字与专名准确"
+    },
+    {
+      "dim": "language",
+      "name": "语言质量",
+      "max": 12,
+      "desc": "语法正确、用词地道、无中式表达"
+    },
+    {
+      "dim": "structure",
+      "name": "衔接流畅",
+      "max": 6,
+      "desc": "句间衔接自然、语篇连贯"
+    }
+  ],
+  "ai": {
+    "promptKey": "awts-translation-mhk4",
+    "schema": "total+dims+issues+rewrite"
+  }
+}
