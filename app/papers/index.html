@@ -106,6 +106,18 @@
   .reader-body hr{border:none;border-top:1px dashed rgba(15,23,42,.2);margin:20px 0}
   .reader-body a{color:var(--brand);word-break:break-all}
   .reader-tip{font-size:12px;color:var(--sub);padding:0 16px 10px}
+  /* 论文排版（纯文本结构化后的呈现） */
+  .reader-body.paper{font-size:15.5px;line-height:1.95;letter-spacing:.2px}
+  .reader-body.paper h1{font-size:22px;font-weight:900;text-align:center;margin:2px 0 18px;line-height:1.45}
+  .reader-body.paper h1 .sub{display:block;font-size:15.5px;font-weight:700;color:#3f5260;margin-top:8px;line-height:1.6}
+  .reader-body.paper h2{font-size:17px;font-weight:800;margin:24px 0 10px;color:#155866;border-left:4px solid var(--brand);padding-left:9px;text-indent:0}
+  .reader-body.paper h3{font-size:15.5px;font-weight:700;margin:18px 0 8px;color:#1f5a68;text-indent:0}
+  .reader-body.paper .pp-abs{background:rgba(31,122,140,.07);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 12px}
+  .reader-body.paper .pp-abs b{display:block;font-size:13px;color:var(--brand-d);letter-spacing:2px;margin-bottom:5px}
+  .reader-body.paper p{margin:0 0 10px;text-indent:2em;text-align:justify}
+  .reader-body.paper p.noind,.reader-body.paper .pp-abs p{text-indent:0}
+  .reader-body.paper .pp-meta{font-size:14px;color:#41535f;text-indent:0;margin:0 0 6px;text-align:left}
+  .reader-body.paper .pp-meta b{font-weight:700;color:#2c3f4b}
 </style>
 </head>
 <body>
@@ -265,10 +277,118 @@
     return out.join("\n").replace(/<p><\/p>/g,"");
   }
 
+  /* ---------------- 论文专用排版：纯文本 → 结构化（标题居中加粗、摘要块、各级标题加粗、逐行分段） ----------------
+     论文正文多为从网页/Word 粘贴的纯文本，没有 # 标记；mdToHtml 会把相邻行合并成一段，
+     导致"标题 + 副标题 + 摘要 + 关键词"粘成一坨。这里按行判断结构，逐行成段，绝不合并。 */
+  function paperToHtml(src){
+    var lines=String(src||"").replace(/\r\n/g,"\n").split("\n").map(function(l){
+      return l.replace(/[\s\u3000]+$/,"").replace(/^[\s\u3000]+/,"");
+    });
+    var out=[], i=0, inRef=false;
+    var reNumAr=/^(\d+(?:[.．]\d+)*)[.、．]\s*(.+)$/;
+    var reCn=/^([一二三四五六七八九十]+)[、.．]\s*(.+)$/;
+    var reParen=/^[（(]([一二三四五六七八九十]+)[）)]\s*(.+)$/;
+    var reAbs=/^(摘\s*要|内\s*容\s*摘\s*要|Abstract|ABSTRACT)\s*[:：]?\s*/;
+    var reKey=/^(关\s*键\s*[词字]|Key\s*words?|KEY\s*WORDS?)\s*[:：]\s*/i;
+    var reMeta=/^(中图分类号|文献标识码|文章编号|DOI|收稿日期|修回日期|基金项目|作者简介|作者单位|责任编辑)\s*[:：]?/i;
+
+    while(i<lines.length && !lines[i]) i++;
+    // 1) 主标题 + 副标题（副标题可能是下一行以破折号开头，也可能同行用破折号连接）
+    //    首行本身是「摘要／关键词」时说明这篇只有摘要没有正文，不做标题提取
+    if(i<lines.length && !reAbs.test(lines[i]) && !reKey.test(lines[i])){
+      var t=lines[i], sub="";
+      var mt=t.match(/^(.{2,80}?)\s*[—–]{2,}\s*(.{2,80})$/);
+      if(mt){ t=mt[1]; sub=mt[2]; i++; }
+      else{
+        i++;
+        while(i<lines.length && !lines[i]) i++;
+        if(i<lines.length && /^[—–-]{1,4}\s*\S/.test(lines[i]) && lines[i].length<=80){
+          sub=lines[i].replace(/^[—–-]+\s*/,""); i++;
+        }
+      }
+      out.push('<h1>'+escHtml(t)+(sub?('<span class="sub">'+escHtml(sub)+'</span>'):'')+'</h1>');
+    }
+
+    for(;i<lines.length;i++){
+      var line=lines[i];
+      if(!line){ continue; }
+      // 摘要（标签后可能紧跟正文，也可能单独成行、正文在后面若干行）
+      if(reAbs.test(line)){
+        var rest=line.replace(reAbs,"");
+        if(!rest){
+          var buf=[], j=i+1;
+          while(j<lines.length){
+            var nx=lines[j];
+            if(!nx){ if(buf.length) break; j++; continue; }
+            if(reKey.test(nx)||reNumAr.test(nx)||reCn.test(nx)||reParen.test(nx)) break;
+            buf.push(nx); j++;
+            if(buf.join("").length>600) break;
+          }
+          rest=buf.join(""); i=j-1;
+        }
+        out.push('<div class="pp-abs"><b>摘　要</b><p>'+inlineMd(escHtml(rest))+'</p></div>');
+        continue;
+      }
+      // 关键词
+      if(reKey.test(line)){
+        out.push('<p class="pp-meta"><b>关键词：</b>'+escHtml(line.replace(reKey,""))+'</p>');
+        continue;
+      }
+      // 中图分类号 / 文献标识码 等刊头信息
+      if(reMeta.test(line)){
+        out.push('<p class="pp-meta">'+escHtml(line)+'</p>');
+        continue;
+      }
+      // 参考文献区：本行及之后全部按段落处理，避免条目被误判成标题
+      if(/^(参考文献|注释|References|REFERENCES|Bibliography)\s*[:：]?$/.test(line)){
+        inRef=true;
+        out.push('<h2>'+escHtml(line)+'</h2>'); continue;
+      }
+      if(inRef){
+        out.push('<p class="pp-ref">'+inlineMd(escHtml(line))+'</p>'); continue;
+      }
+      // 文献条目（[M]/[J]/[EB-OL] 等）与 [1] 编号行，一律当段落
+      if(/^\[\d+\]|\[[MJCNSDRP]{1,2}\]|\[EB\/(OL|M)\]|\[Z\]/.test(line)){
+        out.push('<p class="pp-ref">'+inlineMd(escHtml(line))+'</p>'); continue;
+      }
+      var isParaEnd=/[。；;]$/.test(line);
+      // 标题候选行：太长的句子（含两个以上逗号或句点）不当标题
+      var looksSentence=(line.match(/[，,]/g)||[]).length>=2 || (line.match(/[.]/g)||[]).length>=3;
+      // 中文数字一级标题：一、引言
+      if(!looksSentence && reCn.test(line) && line.length<=40 && !isParaEnd){
+        out.push('<h2>'+escHtml(line)+'</h2>'); continue;
+      }
+      // 括号中文数字二级标题：（一）xxx
+      if(!looksSentence && reParen.test(line) && line.length<=40 && !isParaEnd){
+        out.push('<h3>'+escHtml(line)+'</h3>'); continue;
+      }
+      // 阿拉伯数字标题：1. 引言 / 2.1 实践样态 / 3、结论
+      var ma=line.match(reNumAr);
+      if(!looksSentence && ma && line.length<=45 && !isParaEnd){
+        var lv=(ma[1].indexOf(".")>=0||ma[1].indexOf("．")>=0)?3:2;
+        out.push('<h'+lv+'>'+escHtml(line)+'</h'+lv+'>'); continue;
+      }
+      // 全大写英文小标题（INTRODUCTION 之类）
+      if(/^[A-Z][A-Z\s&,'\-]{4,60}$/.test(line) && line.split(/\s+/).length<=8){
+        out.push('<h2>'+escHtml(line)+'</h2>'); continue;
+      }
+      out.push('<p>'+inlineMd(escHtml(line))+'</p>');
+    }
+    return out.join("\n");
+  }
+
+  // 正文若是 Markdown（带 # 标题），仍走 Markdown；否则按论文纯文本结构化
+  function paperBodyHtml(src){
+    var s=String(src||"");
+    if(/^#{1,4}\s+\S/m.test(s)) return mdToHtml(s);
+    return paperToHtml(s);
+  }
+
   /* ---------------- 通用阅读 / 预览器：右上角关闭、底色可选、自动排版 ---------------- */
   var READER_BG_KEY="cl_reader_bg";
   function readerBg(){ try{ return localStorage.getItem(READER_BG_KEY)||"bg-white"; }catch(e){ return "bg-white"; } }
-  function openReader(title, text, url){
+  function openReader(title, text, url, mode){
+    var isPaper = mode==="paper";
     var mask=document.createElement("div"); mask.className="reader-mask";
     var box=document.createElement("div"); box.className="reader";
     var bar=document.createElement("div"); bar.className="reader-bar";
@@ -283,7 +403,7 @@
       b.addEventListener("click",function(){
         box.querySelectorAll("[data-bg]").forEach(function(x){x.classList.remove("on");});
         b.classList.add("on");
-        body.className="reader-body "+t[0];
+        body.className="reader-body "+t[0]+(isPaper?" paper":"");
         try{ localStorage.setItem(READER_BG_KEY,t[0]); }catch(e){}
       });
       strip.appendChild(b);
@@ -291,8 +411,8 @@
     var x=document.createElement("button"); x.className="reader-x"; x.type="button"; x.textContent="✕";
     x.title="关闭（Esc）";
     bar.appendChild(h); bar.appendChild(strip); bar.appendChild(x);
-    var body=document.createElement("div"); body.className="reader-body "+readerBg();
-    body.innerHTML=mdToHtml(text||"（这篇稿件只有摘要，没有正文）");
+    var body=document.createElement("div"); body.className="reader-body "+readerBg()+(isPaper?" paper":"");
+    body.innerHTML = isPaper ? (paperBodyHtml(text)||"（这篇稿件只有摘要，没有正文）") : mdToHtml(text||"（这篇稿件只有摘要，没有正文）");
     if(url){
       var tip=document.createElement("div"); tip.className="reader-tip";
       var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent="打开原文 ↗";
@@ -420,13 +540,13 @@
       var hasBody=!!(p.content&&String(p.content).replace(/\s+/g,"").length>40);
       if(hasBody){
         link=document.createElement("button");link.className="btn btn-primary";link.type="button";link.textContent="站内阅读";
-        link.addEventListener("click",function(){ openReader(p.title,p.content,p.url); });
+        link.addEventListener("click",function(){ openReader(p.title,p.content,p.url,"paper"); });
       }else if(p.url){
         link=document.createElement("a");link.className="btn btn-primary";link.href=esc(p.url);
         link.target="_blank";link.rel="noopener noreferrer";link.textContent="阅读原文 ↗";
       }else{
         link=document.createElement("button");link.className="btn btn-primary";link.type="button";link.textContent="站内阅读";
-        link.addEventListener("click",function(){ openReader(p.title,p.summary||"",p.url); });
+        link.addEventListener("click",function(){ openReader(p.title,p.summary||"",p.url,"paper"); });
       }
       if(hasBody&&p.url){
         var src=document.createElement("a");src.className="btn btn-ghost";src.href=esc(p.url);
@@ -575,7 +695,7 @@
     if(!body){
       msg("err","正文为空：请粘贴正文，或先用上面的链接读取正文。");fContent.focus();return;
     }
-    openReader("预览 · "+t, body, fUrl.value.trim());
+    openReader("预览 · "+t, body, fUrl.value.trim(), "paper");
   });
 
   // 粘贴正文后自动补标题（含副标题）与摘要，已手填的不覆盖
