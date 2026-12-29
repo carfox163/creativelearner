@@ -151,8 +151,9 @@ def main():
     seq_pool = {}  # (level,type) -> 下一个待分配序号，跨素材文件内存接续
     for f in files:
         base = os.path.basename(f)
-        lv = base.split("_")[0]
-        ty = base.split("_")[1].split("-")[0]
+        parts = base[:-5].split("_")  # 去 .json
+        lv = "_".join(parts[:-2])      # level 可含下划线，如 zh_primary
+        ty = parts[-2]                 # writing / translation
         rows = json.load(open(f, encoding="utf-8"))
         tpl = template_for(bags, lv, ty)
         key = (lv, ty)
