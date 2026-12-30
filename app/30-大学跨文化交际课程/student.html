@@ -350,7 +350,7 @@ const weakDims = icct ? DATA.icctDims.map(d=>({d,v:+icct[d.key]||0})).sort((a,b)
 
 /* ---------- TTS 引擎 ---------- */
 const SPEAK_OK = 'speechSynthesis' in window;
-const TTS = {voices:[],enF:null,enM:null,zh:null,queue:[],i:0,playing:false,para:null,timer:null,repeat:1,seq:0};
+const TTS = {voices:[],enF:null,enM:null,zh:null,multi:null,queue:[],i:0,playing:false,para:null,timer:null,seq:0};
 function zhVoice(vs){
   // 仅保留普通话（zh-CN / zh-Hans-CN），排除粤语 zh-HK、澳门 zh-MO、台湾 zh-TW、繁体 zh-Hant
   const zh=vs.filter(v=>{
@@ -380,6 +380,9 @@ function initVoices(){
   const sorted = en.slice().sort((a,b)=>score(b)-score(a));
   TTS.enF = sorted.find(v=>/aria|jenny|sonia|emma|michelle|ava|female|zira/i.test(v.name)) || sorted[0];
   TTS.enM = sorted.find(v=>/guy|ryan|christopher|daniel|george|male|david/i.test(v.name)) || sorted[1] || sorted[0];
+  // 中英混合：优先 Ava Multilingual 等多语在线神经音
+  const multi = vs.filter(v=>/multilingual/i.test(v.name||''));
+  TTS.multi = multi.slice().sort((a,b)=>(/ava/i.test(b.name)?1:0)-(/ava/i.test(a.name)?1:0))[0] || multi[0] || null;
   TTS.zh  = zhVoice(vs);
   paintVoiceInfo();
 }
@@ -389,23 +392,32 @@ function paintVoiceInfo(){
   el.textContent = !SPEAK_OK ? '当前浏览器不支持语音朗读' :
     [TTS.enF,TTS.enM].filter(Boolean).map(v=>v.name.replace(/\s*-\s*English.*$/,'').replace(/\s*\(Natural\)/i,'')).join(' / ') || '系统默认英语语音';
 }
-function pickVoice(lang,who){
-  if(lang==='zh') return TTS.zh;
+function detectLang(t){
+  const hasZh=/[\u4e00-\u9fa5]/.test(t||'');
+  const hasEn=/[A-Za-z]/.test(t||'');
+  if(hasZh&&hasEn) return 'mix';
+  if(hasZh) return 'zh';
+  return 'en';
+}
+function pickVoice(lang,who,text){
+  const l=text?detectLang(text):lang;
+  if(l==='mix') return TTS.multi||TTS.zh||TTS.enF;
+  if(l==='zh') return TTS.zh;
   if(ui.voice==='f') return TTS.enF;
   if(ui.voice==='m') return TTS.enM;
-  return who==='B' ? (TTS.enM||TTS.enF) : (TTS.enF||TTS.enM);
+  return who==='B'?(TTS.enM||TTS.enF):(TTS.enF||TTS.enM);
 }
 function splitChunks(text,max){
-  const arr=[]; const parts=String(text||'').split(/(?<=[.!?。！？;；])\s+/);
+  const arr=[]; const parts=String(text||'').split(/(?<=[.!?。！？;；])\s+/).map(s=>s.trim()).filter(Boolean);
   let buf='';
   parts.forEach(p=>{ if((buf+' '+p).length>(max||190) && buf){arr.push(buf);buf=p} else buf=(buf?buf+' ':'')+p });
   if(buf) arr.push(buf);
-  return arr.length?arr:[String(text||'')];
+  return arr.length?arr:[String(text||'').trim()];
 }
 function haltSpeech(){
   TTS.seq++;
   if(TTS.timer) clearTimeout(TTS.timer); TTS.timer=null;
-  TTS.queue=[];TTS.i=0;TTS.playing=false;TTS.para=null;TTS.repeat=1;
+  TTS.queue=[];TTS.i=0;TTS.playing=false;TTS.para=null;
   if(SPEAK_OK) try{speechSynthesis.cancel()}catch(e){}
   $$('.para.speaking,.vw.speaking').forEach(x=>x.classList.remove('speaking'));
   syncPlayBtn();
@@ -426,25 +438,34 @@ function speakChunkQueue(chunks,lang,who,onDone,paraEl){
   function fire(){
     if(done||TTS.seq!==mySeq) return;
     if(TTS.i>=TTS.queue.length){ finish(); return; }
-    const u=new SpeechSynthesisUtterance(TTS.queue[TTS.i++]);
-    const v=pickVoice(lang,who);
-    if(v){ u.voice=v; u.lang=lang==='zh'?'zh-CN':v.lang; } else { u.lang=lang==='zh'?'zh-CN':'en-US'; }
-    u.rate=Math.max(.6,Math.min(1.5,+(ui.rate||1)*(lang==='zh'?1.02:1)));
-    const advance=()=>{ if(!done&&TTS.seq===mySeq) TTS.timer=setTimeout(fire,80); };
+    const text=TTS.queue[TTS.i++];
+    const u=new SpeechSynthesisUtterance(text);
+    const v=pickVoice(lang,who,text);
+    const l=detectLang(text);
+    if(v){ u.voice=v; u.lang = l==='zh'?'zh-CN':(v.lang||'en-US'); } else { u.lang = l==='zh'?'zh-CN':'en-US'; }
+    u.rate=Math.max(.6,Math.min(1.5,+(ui.rate||1)*(l==='zh'?1.02:1)));
+    let advanced=false, kick=null;
+    const advance=()=>{
+      if(advanced) return; advanced=true;
+      if(kick) clearTimeout(kick); if(TTS.timer) clearTimeout(TTS.timer);
+      if(!done&&TTS.seq===mySeq) TTS.timer=setTimeout(fire,100);
+    };
+    // 超时兜底：在线神经音 onend 偶发不触发，按文本长度估算时长，超时强制推进，防止整列卡死
+    const est=Math.max(1500, text.length*110);
     u.onend=advance;
     u.onerror=(e)=>{
       const err=(e&&e.error)||'';
       // 被打断/取消/暂停：停止推进，避免把后续句子硬灌进去
       if(err==='interrupted'||err==='canceled'||err==='pause'){ if(TTS.seq===mySeq) finish(); return; }
-      advance(); // 其余错误容错续读
+      advance();
     };
+    kick=setTimeout(advance, est+1800);
     const go=()=>{
       if(done||TTS.seq!==mySeq) return;
-      // 等引擎空闲再发首句；句间不主动 cancel，避免刚取消的新句被一并吞掉
-      if(SPEAK_OK && (speechSynthesis.speaking||speechSynthesis.pending)){ TTS.timer=setTimeout(go,80); return; }
-      try{ speechSynthesis.speak(u); }catch(e){ finish(); }
+      try{ if(SPEAK_OK){ speechSynthesis.resume(); speechSynthesis.speak(u); } }catch(e){ finish(); }
     };
-    go();
+    // 不阻塞等待空闲：cancel 后留 120ms 清旧队列，再直接入队
+    TTS.timer=setTimeout(go,120);
   }
   fire();
 }
@@ -454,7 +475,7 @@ function speakText(text,lang,who,btn){
   if(btn){ btn.classList.add('on'); setTimeout(()=>btn.classList.remove('on'),1400) }
   speakChunkQueue(splitChunks(text),lang||'en',who,()=>{});
 }
-function playPara(idx,repeat){
+function playPara(idx){
   if(!SPEAK_OK){ toast('当前浏览器不支持语音朗读'); return }
   const p=CH.texts.map(t=>t.paras).flat().find(x=>x.n===idx);
   if(!p) return;
@@ -464,17 +485,11 @@ function playPara(idx,repeat){
   const en = el? $('.para-en',el).innerText.replace(/\s+/g,' ').trim() : p.en;
   if(el) el.classList.add('speaking');
   TTS.para=idx;
-  setStatus(`🔊 朗读第 ${idx} 段${repeat>1?'（跟读 ×'+repeat+'）':''} · 按「停止」或空格暂停`);
-  let left=repeat||1;
-  function once(){
-    speakChunkQueue(splitChunks(en),'en',who,()=>{
-      if(!TTS.playing) return;
-      left--;
-      if(left>0){ TTS.timer=setTimeout(once,1200) }
-      else { TTS.playing=false; if(el)el.classList.remove('speaking'); syncPlayBtn(); setStatus('') }
-    },el);
-  }
-  once();
+  setStatus(`🔊 朗读第 ${idx} 段 · 按「停止」或空格暂停`);
+  speakChunkQueue(splitChunks(en),'en',who,()=>{
+    if(!TTS.playing) return;
+    TTS.playing=false; if(el)el.classList.remove('speaking'); syncPlayBtn(); setStatus('');
+  },el);
 }
 function playAll(){
   if(!SPEAK_OK){ toast('当前浏览器不支持语音朗读'); return }
@@ -746,7 +761,7 @@ function renderHome(){
       <p class="muted" style="margin-top:12px">依据严明主编《大学英语跨文化交际教程（第三版）》全 8 章教学结构教学化重构：每章含导读与目标、角色对话案例、Text A–D 精要有声语段、核心术语点读、案例分析、对齐教材的测评与自评；另有 6 个 AI 情境陪练与 ICCT 五维联动。</p>
     </div>
     <div class="card"><div class="kicker">使用提示</div><h2>✨ 本课件能做什么</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-      <div class="qblock" style="margin:0"><b>🔊 智能有声</b><div class="muted">双朗读者、逐段高亮、全文连播、跟读 ×2、点词发音与语速调节</div></div>
+      <div class="qblock" style="margin:0"><b>🔊 智能有声</b><div class="muted">双朗读者、逐段高亮、全文连播、点词发音与语速调节</div></div>
       <div class="qblock" style="margin:0"><b>🤖 AI 深度辅助</b><div class="muted">AI 讲段 / 讲题${MODE==='teacher'?' / 六类讲课台':''} / 情境对话陪练与得体性评分</div></div>
       <div class="qblock" style="margin:0"><b>📇 词汇与测评</b><div class="muted">每章 ${VOCAB.length} 条术语点读释义、教材对齐测评、自动判分与解析</div></div>
       <div class="qblock" style="margin:0"><b>${MODE==='teacher'?'🖥 大屏课堂工具':'⭐ 个人学习档案'}</b><div class="muted">${MODE==='teacher'?'投影计时、随机抽答、聚焦段落、大字投影':'生词本、闪卡自测、学习笔记与进度续学'}</div></div>
@@ -814,7 +829,7 @@ function renderText(t){
     <div class="texthead"><h2 class="txt-title">${esc(t.title_en)}</h2><span class="txt-zh">${esc(t.title_zh)}</span></div>
     <p class="muted">${esc(t.lead)}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><button class="btn primary" id="playAllBtn">🔊 全文连播</button><button class="btn" id="stopBtn">⏹ 停止</button><span class="chip">点绿色高亮词可查释义</span></div>
-    ${t.paras.map(p=>`<div class="para" data-p="${p.n}" data-who="A"><div class="para-hd"><span class="para-no">${p.n}</span><div class="para-actions"><button class="btn sm" data-play="${p.n}">🔊 朗读</button><button class="btn sm" data-follow="${p.n}">跟读 ×2</button><button class="btn sm" data-aip="${p.n}">🤖 AI 讲段</button>${MODE==='student'?`<button class="btn sm" data-note="${p.n}">📝 笔记</button>`:''}</div></div>
+    ${t.paras.map(p=>`<div class="para" data-p="${p.n}" data-who="A"><div class="para-hd"><span class="para-no">${p.n}</span><div class="para-actions"><button class="btn sm" data-play="${p.n}">🔊 朗读</button><button class="btn sm" data-aip="${p.n}">🤖 AI 讲段</button>${MODE==='student'?`<button class="btn sm" data-note="${p.n}">📝 笔记</button>`:''}</div></div>
       <div class="para-en">${highlightVocab(p.en)}</div><div class="para-zh">${esc(p.zh)}</div>${p.note?`<div class="para-note">💡 ${esc(p.note)}</div>`:''}</div>`).join('')}
     <h3>🧩 本节任务</h3>${renderTasks(t.tasks,t.id)}
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">${navNext(t.id)}</div></div>`;
@@ -895,10 +910,9 @@ function bindView(){
     if(key.startsWith('L')){
       const d=CH.leadCase.dialogue[+key.slice(1)];
       if(d) speakText(d.en,'en',(+key.slice(1))%2?'B':'A',b);
-    } else playPara(+key,1);
+    } else playPara(+key);
   });
-  $$('[data-play]').forEach(b=>b.onclick=()=>playPara(+b.dataset.play,1));
-  $$('[data-follow]').forEach(b=>b.onclick=()=>playPara(+b.dataset.follow,2));
+  $$('[data-play]').forEach(b=>b.onclick=()=>playPara(+b.dataset.play));
   $$('[data-aip]').forEach(b=>b.onclick=()=>aiExplainPara(+b.dataset.aip));
   $$('[data-aiq]').forEach(b=>b.onclick=()=>askAI([{role:'system',content:'你是跨文化交际课程助教，给出有条理、可操作的 analysis，中文为主，关键术语保留英文，不超过 300 字。'},{role:'user',content:b.dataset.aiq}],'AI 思路分析','smart'));
   $$('[data-aitext]').forEach(b=>b.onclick=()=>{
