@@ -162,8 +162,8 @@
     <p class="hero-intro">面向中英文学习者的<strong>智能一体化「练·测·教·管·评」平台</strong>：同一套账号、班级与名册，串起<strong>题库练习与写作翻译自评</strong>、<strong>建班组卷与作业考试批阅</strong>、<strong>成绩统计与成长记录</strong>；AI 承担出题、组卷、批阅与学情分析。教师用它管班教学，学生用它自主刷题、交作业、看成绩。</p>
     <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器打开；发音由在线语音合成完成。</div>
     <div class="stats">
-      <div class="stat"><div class="num">18</div><div class="label">已上线的功能模块</div></div>
-      <div class="stat"><div class="num">13</div><div class="label">在建功能模块</div></div>
+      <div class="stat"><div class="num" data-stat="product">18</div><div class="label">已上线的功能模块</div></div>
+      <div class="stat"><div class="num" data-stat="soon">13</div><div class="label">在建功能模块</div></div>
     </div>
   </div>
 </header>
@@ -241,6 +241,13 @@
         <h3>发展汉语 · 中级听力 II 听力训练</h3>
         <p>国际汉语教育中级听力网络课件：畅所欲言、学习词语、课文、理解练习与配套练习；点中/英文可朗读，点击空白处显示答案，支持调速与逐段播放。</p>
         <span class="enter">进入汉语听力课件</span>
+      </a>
+      <a class="card product" href="app/31-更多课程/index.html" target="_blank" rel="noopener noreferrer" style="--c:#0ea5e9">
+        <span class="badge">🆕 更多课程</span>
+        <div class="icon">📚</div>
+        <h3>更多课程 · 成套大学英语课件目录</h3>
+        <p>按教材分册接入的大学英语智慧网络课件：读写、视听说等分册陆续上线，格式对齐精读课件——逐段英汉对照、重点词汇点读、练习测评，学生自学版 / 教师课堂版一键切换。</p>
+        <span class="enter">进入更多课程目录</span>
       </a>
       <a class="card product" href="https://creativelearners.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#e8a33d">
         <span class="badge">🔥</span>
@@ -434,7 +441,7 @@
       <div class="kv"><span>无偿授权使用</span><span>本地化部署</span><span>AI 算力接入</span><span>技术维护指导</span><span>教学应用培训</span></div>
       <p class="en">We welcome academic and educational institutions worldwide that run Chinese / English language teaching programmes and own independent AI compute servers to use this platform free of charge. We are glad to assist with localization and on-premise deployment, AI compute integration, and technical maintenance guidance.</p>
       <p class="en">合作意向：可通过页脚「项目主页」（GitHub）留言，或登录后经站内私信与管理员联系。</p>
-      <p class="contact">📮 联系方式：QQ <b>172069151</b>　｜　邮箱 <a href="mailto:172069151@qq.com">172069151@qq.com</a><span class="en-c">　Contact: QQ 172069151 ｜ Email 172069151@qq.com</span></p>
+      <p class="contact">📮 联系方式(Contact)：QQ/Mail <a href="mailto:172069151@qq.com">172069151@qq.com</a></p>
     </div>
     <div class="about-logo"><img src="assets/creativelearner-farseer.png" alt="CreativeLearner &amp; FarSeer"></div>
   </section>
@@ -482,7 +489,7 @@
 </div>
 
 <script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261230b"></script>
+<script src="/assets/cl-account-bar.js?v=20261231"></script>
 <script src="/assets/tts-studio.js?v=20261229"></script>
 <script>
 (function(){
@@ -595,6 +602,12 @@
         n.setAttribute("aria-hidden","true");
         c.appendChild(n);
       });
+    });
+    // 顶部统计按实际卡片数动态更新，避免增删卡片后数字滞后
+    document.querySelectorAll(".stat .num[data-stat]").forEach(function(n){
+      var cls=n.getAttribute("data-stat");
+      var sel = cls==="soon" ? "section.group .card.soon:not(.pending)" : "section.group .card."+cls;
+      n.textContent=document.querySelectorAll(sel).length;
     });
     // 手机端滑动提示：按实际标签数与名称自动生成，避免手写数字与标签数不一致
     document.querySelectorAll(".tabs-hint").forEach(function(h){

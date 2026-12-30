@@ -44,6 +44,13 @@ button{cursor:pointer}
 .navlist a:hover{background:var(--brand-soft);color:var(--brand)}
 .navlist a.active{background:var(--brand);color:#fff;font-weight:700}
 .navlist .navsub{padding-left:26px;font-size:12px;color:var(--muted)}
+.nav-ch{margin:2px 0}
+.nav-ch-title{display:flex;align-items:center;gap:6px;width:100%;padding:7px 10px;border:none;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;border-radius:9px;text-align:left}
+.nav-ch-title:hover{background:var(--brand-soft);color:var(--brand)}
+.nav-ch.open>.nav-ch-title{color:var(--brand)}
+.nav-caret{margin-left:auto;font-size:10px;opacity:.7}
+.nav-ch>.navsub{display:none;list-style:none;margin:2px 0 2px 14px;padding:0}
+.nav-ch.open>.navsub{display:block}
 .progbox{margin-top:16px;padding:12px;border-radius:12px;background:var(--brand-soft);font-size:12px;color:var(--brand2)}
 .progbox b{font-size:14px}
 .progbar{height:7px;border-radius:99px;background:#d0e5db;overflow:hidden;margin:8px 0 6px}
@@ -236,7 +243,7 @@ body.focusmode .para.focus-on{display:block;font-size:1.1x}
 </style>
 <script src="/assets/cl-home-link.js?v=20261230" defer></script>
 <script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261230b"></script>
+<script src="/assets/cl-account-bar.js?v=20261231"></script>
 <script src="/assets/cl-listen.js?v=20261231"></script>
 </head>
 <body>
@@ -353,7 +360,7 @@ const weakDims = icct ? DATA.icctDims.map(d=>({d,v:+icct[d.key]||0})).sort((a,b)
 
 /* ---------- TTS 引擎 ---------- */
 const SPEAK_OK = 'speechSynthesis' in window;
-const TTS = {voices:[],enF:null,enM:null,zh:null,multi:null,queue:[],i:0,playing:false,para:null,timer:null,seq:0};
+const TTS = {voices:[],enF:null,enM:null,zh:null,multi:null,queue:[],i:0,playing:false,run:false,para:null,timer:null,seq:0};
 function zhVoice(vs){
   // 仅保留普通话（zh-CN / zh-Hans-CN），排除粤语 zh-HK、澳门 zh-MO、台湾 zh-TW、繁体 zh-Hant
   const zh=vs.filter(v=>{
@@ -420,7 +427,7 @@ function splitChunks(text,max){
 function haltSpeech(){
   TTS.seq++;
   if(TTS.timer) clearTimeout(TTS.timer); TTS.timer=null;
-  TTS.queue=[];TTS.i=0;TTS.playing=false;TTS.para=null;
+  TTS.queue=[];TTS.i=0;TTS.playing=false;TTS.run=false;TTS.para=null;
   if(SPEAK_OK) try{speechSynthesis.cancel()}catch(e){}
   $$('.para.speaking,.vw.speaking').forEach(x=>x.classList.remove('speaking'));
   syncPlayBtn();
@@ -500,16 +507,16 @@ function playAll(){
   const paras=$$('.para');
   if(!paras.length){ toast('请先进入一篇课文'); return }
   const list=paras.map(el=>({el,idx:+el.dataset.p,who:el.dataset.who||'A',text:$('.para-en',el).innerText.replace(/\s+/g,' ').trim()}));
-  let k=0; TTS.playing=true; syncPlayBtn();
+  let k=0; TTS.playing=true; TTS.run=true; syncPlayBtn();
   function one(){
-    if(!TTS.playing||k>=list.length){ TTS.playing=false; syncPlayBtn(); setStatus(''); return }
+    if(!TTS.run||k>=list.length){ TTS.playing=false; TTS.run=false; syncPlayBtn(); setStatus(''); return }
     const it=list[k++];
     $$('.para.speaking').forEach(x=>x.classList.remove('speaking'));
     it.el.classList.add('speaking');
     it.el.scrollIntoView({behavior:'smooth',block:'center'});
     setStatus(`🔊 全文连播 ${k}/${list.length} · 第 ${it.idx} 段`);
     TTS.para=it.idx;
-    speakChunkQueue(splitChunks(it.text),'en',it.who,()=>{ if(TTS.playing) TTS.timer=setTimeout(one,420) },it.el);
+    speakChunkQueue(splitChunks(it.text),'en',it.who,()=>{ if(TTS.run) TTS.timer=setTimeout(one,420) },it.el);
   }
   one();
 }
@@ -682,37 +689,57 @@ async function sendChat(){
 /* ---------- 导航与渲染 ---------- */
 let current='home';
 let SECTIONS=[];
-function buildSections(){
-  const t=CH.texts||[];
-  SECTIONS=[
+function sectionsFor(ch){
+  const t=ch.texts||[];
+  const arr=[
     {id:'guide',n:'📖 本章导读与学习目标'},
-    {id:'lead',n:'🎬 课前案例 · '+(CH.leadCase?.title_en||'Lead-in Case')},
+    {id:'lead',n:'🎬 课前案例 · '+(ch.leadCase?.title_en||'Lead-in Case')},
     ...t.map(x=>({id:x.id,n:'Text '+x.id+' · '+x.title_en})),
-    {id:'case',n:'🧩 案例分析 · '+(CH.caseAnalysis?.title_en||'Case Analysis')},
-    {id:'vocab',n:'🔠 核心术语表（'+VOCAB.length+' 条）'},
+    {id:'case',n:'🧩 案例分析 · '+(ch.caseAnalysis?.title_en||'Case Analysis')},
+    {id:'vocab',n:'🔠 核心术语表'},
     {id:'assessment',n:'✅ 本章测评与自评'},
     {id:'scenarios',n:'💬 AI 跨文化情境陪练'}
   ];
-  if(MODE==='student') SECTIONS.push({id:'student-tools',n:'⭐ 我的生词本 / 闪卡 / 笔记'});
+  if(MODE==='student') arr.push({id:'student-tools',n:'⭐ 我的生词本 / 闪卡 / 笔记'});
+  return arr;
 }
+function buildSections(){ SECTIONS=sectionsFor(CH); }
 function goChapter(id){
   if(id===CH.id && current==='home') return;
   selectChapter(id); buildSections(); show('home');
 }
 
 function navHTML(){
+  const items=DATA.chapters.map(c=>{
+    const active=c.id===CH.id;
+    const subs=sectionsFor(c);
+    const subHtml=subs.map(s=>`<li><a href="javascript:void(0)" data-sec="${esc(c.id)}|${esc(s.id)}" class="${active&&current===s.id?'active':''}">${esc(s.n)}</a></li>`).join('');
+    return `<li class="nav-ch${active?' open':''}">
+      <button class="nav-ch-title" type="button" data-ch="${esc(c.id)}">CHAPTER ${c.no} · ${esc(c.title_zh)}<span class="nav-caret">${active?'▾':'▸'}</span></button>
+      <ul class="navsub">${subHtml}</ul></li>`;
+  }).join('');
   return `<div class="navtitle">课程导航</div><ul class="navlist">
-    <li><a href="#home" data-go="home" class="${current==='home'?'active':''}">🏠 课程首页与学习路径</a></li>
-    ${SECTIONS.map(s=>{
-      const rec = weakDims.length && (CH.icctMap?.[weakDims[0].d.key]?.targets||[]).some(t=>t===s.id || t.toLowerCase()===s.id.toLowerCase());
-      return `<li><a href="#${s.id}" data-go="${s.id}" class="${current===s.id?'active':''}">${esc(s.n)} ${rec?'<span class="chip amber" style="margin-left:auto;font-size:9px">推荐</span>':''}</a></li>`;
-    }).join('')}
+    <li><a href="javascript:void(0)" data-go="home" class="${current==='home'?'active':''}">🏠 课程首页与学习路径</a></li>
+    ${items}
   </ul>`;
 }
 function renderNav(){
   $('#doclist').innerHTML=navHTML();
   $('#crumb').textContent= current==='home' ? `大学跨文化交际课程 · 第 ${CH.no} 章 · ${CH.title_zh}` : (SECTIONS.find(s=>s.id===current)||{n:'课程首页'}).n;
   $$('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go)});
+  $$('.nav-ch-title').forEach(btn=>btn.onclick=e=>{
+    e.preventDefault();
+    const li=btn.closest('.nav-ch'); const cid=btn.dataset.ch;
+    if(cid!==CH.id) goChapter(cid);
+    li.classList.toggle('open');
+    const caret=li.querySelector('.nav-caret'); if(caret) caret.textContent=li.classList.contains('open')?'▾':'▸';
+  });
+  $$('[data-sec]').forEach(a=>a.onclick=e=>{
+    e.preventDefault();
+    const parts=a.dataset.sec.split('|'); const cid=parts[0], sid=parts[1];
+    if(cid!==CH.id) goChapter(cid);
+    show(sid);
+  });
   paintProgress();
 }
 function sectionCount(ch){
@@ -842,6 +869,15 @@ function navNext(id){
   const next=i>=0&&i<order.length-1?order[i+1]:(id==='D'?'case':i>=0?'A':null);
   return next?`<button class="btn primary" data-go="${next}">下一节：${esc((SECTIONS.find(s=>s.id===next)||{n:next}).n)} →</button>`:'';
 }
+function nextChapterInfo(){
+  const idx=DATA.chapters.findIndex(x=>x.id===CH.id);
+  return (idx>=0&&idx<DATA.chapters.length-1)?DATA.chapters[idx+1]:null;
+}
+function nextChapterBtn(){
+  const nx=nextChapterInfo();
+  if(!nx) return '<div class="muted" style="margin-top:14px">🎉 全课程章节已学完，可返回课程首页复习其他章节。</div>';
+  return `<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn primary" data-ch="${esc(nx.id)}">下一章：第 ${nx.no} 章 ${esc(nx.title_zh)} →</button></div>`;
+}
 function renderTasks(tasks,ctx){
   return tasks.map((t,i)=>{
     if(t.type==='quiz') return `<div class="qblock"><div class="q">${i+1}. ${esc(t.q)}</div>${t.options.map((o,j)=>`<label class="opt"><input type="radio" name="q_${ctx}_${i}" value="${j}"> ${esc(o)}</label>`).join('')}
@@ -862,7 +898,8 @@ function renderVocab(){
   return `<div class="card"><div class="kicker">KEY TERMS · ${VOCAB.length} ENTRIES</div><h2>🔠 核心术语表</h2>
     <p class="muted">点击发音或收藏；正文中高亮的术语也可直接点读。${MODE==='student'?'收藏后自动进入「我的生词本」。':''}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="vSearch" type="text" placeholder="搜索术语 / 中文…" style="flex:1;min-width:180px;border:1px solid var(--line2);border-radius:9px;padding:7px 11px"><button class="btn" id="vPlayAll">🔊 顺序朗读术语</button></div>
-    <div class="vocab-grid" id="vGrid">${vocabCards(VOCAB)}</div></div>`;
+    <div class="vocab-grid" id="vGrid">${vocabCards(VOCAB)}</div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn primary" data-go="assessment">进入本章测评 →</button></div></div>`;
 }
 function vocabCards(list){
   return list.map(v=>`<div class="vcard"><div class="w">${esc(v.w)} <span class="pos">${esc(v.pos)}</span></div><div class="def">${esc(v.def)}</div><div class="zh">${esc(v.zh)}</div><div class="ex">${esc(v.ex)}</div>
@@ -894,7 +931,8 @@ function renderScenarios(){
     <p class="muted">选择一个场景，AI 将扮演对应文化背景的对话方；用英文回应后会得到 <b>得体性评分（0–100）+ 文化规则解释 + 更得体表达</b>，并可朗读对方台词。</p>
     <div class="scen-grid">${DATA.scenarios.map(s=>`<div class="scen ${chatState.scen&&chatState.scen.id===s.id?'active':''}" data-s="${s.id}"><b>${esc(s.title)}</b><small>${esc(s.culture)} · ${esc(s.zh)}</small></div>`).join('')}</div>
     <div class="chatbox hidden" id="chatWrap"><div class="chat-hd"><span class="chip">AI 对话中</span><b id="chatTitle"></b><button class="btn sm" id="chatVoice" style="margin-left:auto">🔊 朗读上一条</button></div>
-      <div class="chat-log" id="chatLog"></div><div class="chat-in"><input id="chatInput" type="text" placeholder="Type your response in English…"><button class="btn primary" id="chatSend">发送</button></div></div></div>`;
+      <div class="chat-log" id="chatLog"></div><div class="chat-in"><input id="chatInput" type="text" placeholder="Type your response in English…"><button class="btn primary" id="chatSend">发送</button></div></div>
+    ${nextChapterBtn()}</div>`;
 }
 function renderStudentTools(){
   const myFav=VOCAB.filter(v=>favs.indexOf(v.w)>=0);
@@ -902,12 +940,14 @@ function renderStudentTools(){
     <h3>生词本（${myFav.length} 词）</h3>${myFav.length?vocabCards(myFav):'<p class="muted">尚未收藏单词。可在术语表或正文点词后加入生词本。</p>'}
     <h3>🃏 闪卡自测</h3><div id="flashArea"><div class="qblock" id="flashCard" style="cursor:pointer;min-height:110px"><div class="muted">点击卡片显示释义</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="flashNext">下一张</button><button class="btn sm" id="flashKnow">✓ 认识</button><button class="btn sm" id="flashDoubt">✗ 再练</button></div></div>
     <h3>📝 我的学习笔记</h3><textarea id="noteArea" rows="5" placeholder="记录本章要点、疑问与跨文化观察…" style="width:100%;border:1px solid var(--line2);border-radius:9px;padding:10px"></textarea>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn primary sm" id="noteSave">保存笔记</button><button class="btn sm" id="noteExport">导出 Markdown</button><span class="muted" id="noteHint"></span></div></div>`;
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn primary sm" id="noteSave">保存笔记</button><button class="btn sm" id="noteExport">导出 Markdown</button><span class="muted" id="noteHint"></span></div>
+    ${nextChapterBtn()}</div>`;
 }
 
 /* ---------- 事件绑定 ---------- */
 function bindView(){
   $$('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();show(b.dataset.go)});
+  $$('[data-ch]').forEach(b=>b.onclick=e=>{e.preventDefault();goChapter(b.dataset.ch)});
   $$('[data-speak]').forEach(b=>b.onclick=()=>{
     const key=b.dataset.speak;
     if(key.startsWith('L')){
@@ -960,13 +1000,17 @@ function bindView(){
     $$('.obj-li').forEach(li=>li.addEventListener('click',()=>speakText(li.dataset.say||li.innerText,'en','A')));
     $('#gAi')?.addEventListener('click',()=>askAI([{role:'system',content:'你是跨文化交际课程教师，用中文为本章导读做 3 分钟教学化解读，提炼 3 个核心问题。'},{role:'user',content:CH.guide.zh+'\n'+CH.guide.en}],'AI 导读讲解','smart'));
   }
+  if(CH.texts.some(t=>t.id===current)){
+    $('#playAllBtn')?.addEventListener('click',playAll);
+    $('#stopBtn')?.addEventListener('click',haltSpeech);
+  }
   if(current==='lead'){
     $('#cPlayAll')?.addEventListener('click',()=>{
-      haltSpeech(); const mySeq=TTS.seq; const els=$$('.dialogue .para'); let k=0; TTS.playing=true;
-      function one(){ if(TTS.seq!==mySeq||!TTS.playing||k>=els.length){TTS.playing=false;syncPlayBtn();setStatus('');return}
+      haltSpeech(); const mySeq=TTS.seq; const els=$$('.dialogue .para'); let k=0; TTS.playing=true; TTS.run=true;
+      function one(){ if(TTS.seq!==mySeq||!TTS.run||k>=els.length){TTS.playing=false;TTS.run=false;syncPlayBtn();setStatus('');return}
         const el=els[k++]; $$('.dialogue .para.speaking').forEach(x=>x.classList.remove('speaking')); el.classList.add('speaking'); el.scrollIntoView({behavior:'smooth',block:'center'});
         const d=CH.leadCase.dialogue[k-1]; setStatus(`🔊 案例角色朗读 ${k}/${els.length} · ${d.who}`);
-        speakChunkQueue(splitChunks(d.en),'en',k%2?'B':'A',()=>{if(TTS.playing)TTS.timer=setTimeout(one,460)},el);
+        speakChunkQueue(splitChunks(d.en),'en',k%2?'B':'A',()=>{if(TTS.run)TTS.timer=setTimeout(one,460)},el);
       } one();
     });
     $('#cStop')?.addEventListener('click',haltSpeech);

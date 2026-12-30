@@ -30,7 +30,7 @@
     ".clab-user{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer;border:1px solid transparent;background:none;font:inherit}",
     ".clab-dark .clab-user{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.12)}",
     ".clab-light .clab-user{border-color:#d4e2e7;color:#1d2b34;background:#fff}",
-    ".clab-avatar{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;background:#1f7a8c;flex:none}",
+    ".clab-avatar{width:22px;height:22px;border-radius:0;display:inline-flex;align-items:center;justify-content:center;font-size:15px;background:none;flex:none}",
     ".clab-name{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".clab-float-host{position:fixed;top:8px;right:10px;z-index:60;margin-left:0}",
     ".clab-float-host .clab{background:rgba(255,255,255,.96);border:1px solid #e3ecef;border-radius:999px;padding:2px 5px;box-shadow:0 2px 8px rgba(20,60,70,.10)}",
@@ -47,7 +47,7 @@
     ".clab-menu .clab-mi.clab-danger{color:#c0392b}",
     ".clab-menu .clab-sep{height:1px;background:#eef3f5;margin:5px 4px}",
     ".clab-menu .clab-meta{padding:8px 12px 4px;font-size:11.5px;color:#5b707c;font-weight:600}",
-    ".clab-dot{display:inline-block;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#c0392b;color:#fff;font-size:10px;font-weight:900;line-height:16px;text-align:center;margin-left:auto}",
+    ".clab-dot{display:inline-block;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#c0392b;color:#fff;font-size:10px;font-weight:900;line-height:16px;text-align:center;margin-left:6px}",
     "@media(max-width:600px){.clab-name{max-width:72px}.clab-role{display:none}.clab-guest-label{display:none}}"
   ].join("");
 
@@ -88,11 +88,11 @@
     // 深色头图页：header.hero / header.top 里的 .brand-row（题库页用的是 header.top）
     var brand = document.querySelector("header.hero .brand-row, header.top .brand-row");
     if (brand) return { el: brand, dark: !!brand.closest("header.hero,.hero,.dark,header.top") };
-    // 管理控制台：账号条内联进导航条，随页面滚动在文档流里，不再钉在右上角悬浮
-    if (/\/app\/admin\//.test(location.pathname)) {
-      var nav = document.querySelector("nav.clu-nav");
-      if (nav) return { el: nav, dark: false, floating: false };
-    }
+    // 学习台 / 管理台 / 作业等导航条：账号条内联进 nav.clu-nav 或 .clu-top，随文档流排列，不悬浮
+    var nav = document.querySelector("nav.clu-nav");
+    if (nav) return { el: nav, dark: false, floating: false };
+    var cluTop = document.querySelector(".clu-top");
+    if (cluTop) return { el: cluTop, dark: false };
     var top = document.querySelector(".top");
     if (top) return { el: top, dark: false };
     var topbar = document.querySelector(".topbar");
@@ -213,6 +213,7 @@
         if (!uu) continue;
         var um = uu.user_metadata || {};
         return {
+          id: uu.id || "",
           real_name: um.real_name || um.nickname || String(uu.email || "").split("@")[0],
           role: um.role || "student",
           student_no: um.student_no || um.student_code || "",
@@ -249,12 +250,17 @@
   }
 
   function paint(host, hostInfo, profile) {
-    var key = (profile && (profile.id || profile.real_name) || "guest") + (hostInfo.dark ? "|d" : "|l");
+    // key 用稳定的身份字段（id 本地缓存帧可能缺失，故不把 id 作为主依据），
+    // 避免缓存帧与在线帧两次 key 不同导致整条账号条被重建、抹掉刚展开的菜单
+    var key = (profile && (profile.id || profile.real_name || profile.student_no) || "guest") + (hostInfo.dark ? "|d" : "|l");
     var existing = host.querySelector(":scope > .clab");
     if (existing && key === lastPaintKey) return;
     lastPaintKey = key;
+    // 重建前记下菜单是否处于展开态，重建后恢复，避免异步二次绘制把点开的菜单收回
+    var wasOpen = existing && existing.classList.contains("open");
     var next = profile ? buildUser(host, hostInfo.dark, profile) : buildGuest(host, hostInfo.dark);
     if (existing) existing.replaceWith(next); else host.appendChild(next);
+    if (wasOpen) next.classList.add("open");
     avoidOverlap(host);
   }
 
