@@ -353,16 +353,28 @@ const weakDims = icct ? DATA.icctDims.map(d=>({d,v:+icct[d.key]||0})).sort((a,b)
 const SPEAK_OK = 'speechSynthesis' in window;
 const TTS = {voices:[],enF:null,enM:null,zh:null,queue:[],i:0,playing:false,para:null,timer:null,repeat:1,seq:0};
 function zhVoice(vs){
-  const zh=vs.filter(v=>/^zh/i.test(v.lang||''));
+  // 仅保留普通话（zh-CN / zh-Hans-CN），排除粤语 zh-HK、澳门 zh-MO、台湾 zh-TW、繁体 zh-Hant
+  const zh=vs.filter(v=>{
+    const l=(v.lang||'').toLowerCase();
+    return /^zh/i.test(l) && !/zh-(hk|mo|tw|hant)/i.test(l) && !/zh-hant/i.test(l);
+  });
   if(!zh.length) return null;
-  // 中文优先微软在线神经音（Xiaoxiao/晓晓等），其次在线/神经，兜底任意中文本地音
-  const score=v=>(/xiaoxiao|xiaoyi|xiaohan|xiaomeng|xiaorui|xiaoshuang|xiaoxuan|xiaoyou|xiaobei|xiaochen|xiaoli|yunxia|yunyang|yunjian|yunye|yunfeng|huihui|kangkang|neural|natural|online|microsoft/i.test(v.name)?40:0)+(v.localService?0:8);
+  const isCN=v=>!/zh-(hk|mo|tw)/i.test(v.lang||'');
+  // 中文优先微软在线神经音（Xiaoxiao/晓晓等），其次在线/神经，兜底任意普通话本地音
+  const score=v=>{
+    let s=0;
+    if(isCN(v)) s+=20;
+    if(/xiaoxiao|xiaoyi|xiaohan|xiaomeng|xiaorui|xiaoshuang|xiaoxuan|xiaoyou|xiaobei|xiaochen|xiaoli|yunxia|yunyang|yunjian|yunye|yunfeng|huihui|kangkang|neural|natural|online|microsoft/i.test(v.name)) s+=40;
+    if(!v.localService) s+=8;
+    return s;
+  };
   return zh.slice().sort((a,b)=>score(b)-score(a))[0] || zh[0];
 }
 function initVoices(){
   if(!SPEAK_OK) return;
   const vs = speechSynthesis.getVoices()||[];
   if(!vs.length){ if(!initVoices._retry){initVoices._retry=1; setTimeout(initVoices,300);} return; }
+  initVoices._retry=0;
   TTS.voices = vs;
   const en = vs.filter(v=>/^en/i.test(v.lang||''));
   const score = v => (/natural|neural|online|enhanced|premium/i.test(v.name)?40:0)+(/aria|jenny|sonia|emma|michelle|ava|guy|ryan|christopher|daniel/i.test(v.name)?25:0)+(v.localService?0:8);
@@ -410,18 +422,30 @@ function speakChunkQueue(chunks,lang,who,onDone,paraEl){
   if(!chunks||!chunks.length){ if(onDone)onDone(); return; }
   const mySeq=TTS.seq;
   TTS.queue=chunks;TTS.i=0;TTS.playing=true;
+  let done=false;
+  function finish(){ if(done) return; done=true; TTS.playing=false; if(paraEl)paraEl.classList.remove('speaking'); syncPlayBtn(); if(onDone)onDone(); }
   function fire(){
-    if(TTS.seq!==mySeq) return;
-    if(TTS.i>=TTS.queue.length){ TTS.playing=false; if(paraEl)paraEl.classList.remove('speaking'); syncPlayBtn(); if(onDone)onDone(); return; }
+    if(done||TTS.seq!==mySeq) return;
+    if(TTS.i>=TTS.queue.length){ finish(); return; }
     const u=new SpeechSynthesisUtterance(TTS.queue[TTS.i++]);
     const v=pickVoice(lang,who);
-    if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=lang==='zh'?'zh-CN':'en-US'; }
+    if(v){ u.voice=v; u.lang=lang==='zh'?'zh-CN':v.lang; } else { u.lang=lang==='zh'?'zh-CN':'en-US'; }
     u.rate=Math.max(.6,Math.min(1.5,+(ui.rate||1)*(lang==='zh'?1.02:1)));
-    const step=()=>{ if(TTS.seq===mySeq) TTS.timer=setTimeout(fire,90); };
-    u.onend=step; u.onerror=step;
-    const go=()=>{ try{speechSynthesis.speak(u)}catch(e){ TTS.playing=false; if(paraEl)paraEl.classList.remove('speaking'); syncPlayBtn(); if(onDone)onDone(); } };
-    // 上段仍在读时先取消，延时再发新句，避免 Chrome 把紧随的新句一并取消
-    if(SPEAK_OK && (speechSynthesis.speaking||speechSynthesis.pending)){ try{speechSynthesis.cancel()}catch(e){} TTS.timer=setTimeout(go,60); } else go();
+    const advance=()=>{ if(!done&&TTS.seq===mySeq) TTS.timer=setTimeout(fire,80); };
+    u.onend=advance;
+    u.onerror=(e)=>{
+      const err=(e&&e.error)||'';
+      // 被打断/取消/暂停：停止推进，避免把后续句子硬灌进去
+      if(err==='interrupted'||err==='canceled'||err==='pause'){ if(TTS.seq===mySeq) finish(); return; }
+      advance(); // 其余错误容错续读
+    };
+    const go=()=>{
+      if(done||TTS.seq!==mySeq) return;
+      // 等引擎空闲再发首句；句间不主动 cancel，避免刚取消的新句被一并吞掉
+      if(SPEAK_OK && (speechSynthesis.speaking||speechSynthesis.pending)){ TTS.timer=setTimeout(go,80); return; }
+      try{ speechSynthesis.speak(u); }catch(e){ finish(); }
+    };
+    go();
   }
   fire();
 }
@@ -909,7 +933,14 @@ function bindView(){
     $('#gSpeak')?.addEventListener('click',()=>speakText(CH.guide.quote,'en','A'));
     $('#gZhSpeak')?.addEventListener('click',()=>speakText(CH.guide.zh,'zh','A'));
     $('#gEnSpeak')?.addEventListener('click',()=>speakText(CH.guide.en,'en','A'));
-    $('#objSpeak')?.addEventListener('click',()=>speakText(CH.objectives.join('. '),'en','A'));
+    $('#objSpeak')?.addEventListener('click',()=>{
+      if(!SPEAK_OK){ toast('当前浏览器不支持语音朗读'); return }
+      const en=(CH.objectives||[]).join('. ');
+      const zh=(CH.objectivesZh||[]).join('；');
+      haltSpeech();
+      // 先连读英文目标，再连读中文目标（中文走普通话音色）
+      speakChunkQueue(splitChunks(en),'en','A',()=>{ if(zh) speakChunkQueue(splitChunks(zh),'zh','A'); });
+    });
     $$('.obj-li').forEach(li=>li.addEventListener('click',()=>speakText(li.dataset.say||li.innerText,'en','A')));
     $('#gAi')?.addEventListener('click',()=>askAI([{role:'system',content:'你是跨文化交际课程教师，用中文为本章导读做 3 分钟教学化解读，提炼 3 个核心问题。'},{role:'user',content:CH.guide.zh+'\n'+CH.guide.en}],'AI 导读讲解','smart'));
   }
@@ -929,16 +960,10 @@ function bindView(){
     $('#vSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();$('#vGrid').innerHTML=vocabCards(VOCAB.filter(v=>(v.w+' '+v.zh+' '+v.def).toLowerCase().includes(q)));bindView()});
     $('#vPlayAll')?.addEventListener('click',()=>{
       if(!SPEAK_OK){ toast('当前浏览器不支持语音朗读'); return }
-      haltSpeech(); const mySeq=TTS.seq; let k=0; TTS.playing=true;
-      function one(){if(TTS.seq!==mySeq||!TTS.playing||k>=VOCAB.length){TTS.playing=false;syncPlayBtn();setStatus('');return}
-        const v=VOCAB[k++]; setStatus(`🔊 术语 ${k}/${VOCAB.length} · ${v.w}`);
-        const u=new SpeechSynthesisUtterance(v.w+(v.pos?` ${v.pos}`:'')+'. '+(v.def||'').trim());
-        const voice=pickVoice('en','A'); if(voice){u.voice=voice;u.lang=voice.lang}else{u.lang='en-US'}
-        u.rate=+(ui.rate||1);
-        u.onend=()=>{if(TTS.seq===mySeq)TTS.timer=setTimeout(one,260)};
-        u.onerror=()=>{if(TTS.seq===mySeq)TTS.timer=setTimeout(one,300)};
-        try{speechSynthesis.speak(u)}catch(e){TTS.playing=false;syncPlayBtn()}
-      } one();});
+      haltSpeech();
+      const lines=VOCAB.map(v=>v.w+(v.pos?` ${v.pos}`:'')+'. '+(v.def||'').trim());
+      speakChunkQueue(lines,'en','A');
+    });
   }
   if(current==='assessment') bindAssessment();
   if(current==='scenarios'){
