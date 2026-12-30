@@ -346,6 +346,7 @@
         <canvas id="certCanvas" width="1200" height="820"></canvas>
         <div class="actions" id="certActions" style="display:none">
           <button class="btn btn-ghost" id="dlCert">下载证书图片 · Download PNG</button>
+          <a class="btn btn-primary" href="../30-大学跨文化交际课程/student.html" target="_blank" rel="noopener noreferrer">📖 按我的画像进入智能有声课件 ↗</a>
         </div>
       </div>
     </div>
@@ -751,6 +752,16 @@
     err.style.display='none';
     const {pct,dpct,lv}=compute();
     const L=LEVELS[lv];
+    try{
+      const prof={};
+      DIMS.forEach((d,i)=>{
+        prof[d.key]=[i,i+5,i+10].reduce((acc,qi)=>{
+          const c=document.querySelector(`input[name="q${qi}"]:checked`);
+          return acc + (c ? Q[qi].opts[+c.value].s : 1);
+        },0)/3;
+      });
+      localStorage.setItem('ict_profile_v1',JSON.stringify(prof));
+    }catch(e){}
 
     document.getElementById('pctNum').textContent=pct;
     document.getElementById('levelZh').textContent=L.zh;
