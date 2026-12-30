@@ -165,6 +165,37 @@
   api.pick = pick;
   api.onstate = null;
 
+  /* 在指定容器顶部挂载浏览器/语音能力提示条（样式内联，不依赖页面 CSS）。
+   * 三态：①浏览器不支持语音合成 → 红条；②非 Edge 且无在线神经音色 → 橙条；③可正常播放 → 不显示。
+   * 在线音色可能延迟加载，voiceschanged 后自动重判。 */
+  api.mountBanner = function (sel, opts) {
+    opts = opts || {};
+    var host = typeof sel === "string" ? document.querySelector(sel) : sel;
+    if (!host) host = document.body;
+    var bar = document.createElement("div");
+    bar.setAttribute("role", "status");
+    bar.style.cssText = "display:none;width:100%;margin:0 0 14px;gap:9px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.6;";
+    host.prepend(bar);
+
+    function render() {
+      var msg;
+      if (!supported()) {
+        bar.style.background = "#f8e6e4"; bar.style.color = "#8c2f28"; bar.style.border = "1px solid #e8b4b1";
+        msg = "⚠ <b>当前浏览器不支持语音合成</b>：本页朗读需要 Web Speech 语音能力，请改用 <b>Microsoft Edge</b> 浏览器打开。";
+      } else if (!isEdge() && !hasNatural()) {
+        bar.style.background = "#fff4e5"; bar.style.color = "#8a5a00"; bar.style.border = "1px solid #f0d9b8";
+        msg = "⚠ <b>建议使用 Microsoft Edge</b>：本页朗读使用 Edge 内置的在线神经语音；当前浏览器非 Edge，可能声音不全或听不到朗读，换 Edge 并联网即可获得完整语音。";
+      } else {
+        bar.style.display = "none"; return;
+      }
+      bar.innerHTML = msg;
+      bar.style.display = "flex";
+    }
+    render();
+    if (supported()) { try { speechSynthesis.onvoiceschanged = render; } catch (e) {} }
+    return bar;
+  };
+
   if (supported()) {
     try { speechSynthesis.onvoiceschanged = function () {}; } catch (e) {}
   }
