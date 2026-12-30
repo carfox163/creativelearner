@@ -424,14 +424,18 @@
 
   // 自动加载全站右上角账号条（页面若已手动引入则不重复）
   (function () {
-    try {
-      if (document.querySelector('script[data-clab-loader]')) return;
-      var s = document.createElement("script");
-      s.src = "/assets/cl-account-bar.js";
-      s.async = true;
-      s.setAttribute("data-clab-loader", "1");
-      document.head.appendChild(s);
-    } catch (e) { /* 忽略 */ }
+    function loadBar() {
+      try {
+        if (document.querySelector('script[src*="cl-account-bar.js"]')) return;
+        var s = document.createElement("script");
+        s.src = "/assets/cl-account-bar.js?v=20261230b";
+        s.async = true;
+        s.setAttribute("data-clab-loader", "1");
+        document.head.appendChild(s);
+      } catch (e) { /* 忽略 */ }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadBar);
+    else loadBar();
   })();
 
   window.CLAuth = {

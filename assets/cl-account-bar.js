@@ -18,23 +18,23 @@
 
   var CSS = [
     "#cl-account-slot{margin-left:auto;display:flex;align-items:center;justify-content:flex-end}",
-    ".clab{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;line-height:1;position:relative;margin-left:auto}",
-    ".clab-guest-label{font-size:12px;font-weight:600;opacity:.85;padding:4px 9px;border-radius:999px;border:1px dashed currentColor;white-space:nowrap}",
-    ".clab-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}",
+    ".clab{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;line-height:1;position:relative;margin-left:auto}",
+    ".clab-guest-label{font-size:11.5px;font-weight:600;opacity:.85;padding:4px 8px;border-radius:999px;border:1px dashed currentColor;white-space:nowrap}",
+    ".clab-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap}",
     ".clab-dark .clab-btn{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.10)}",
     ".clab-dark .clab-btn:hover{background:rgba(255,255,255,.22)}",
     ".clab-dark .clab-btn.clab-primary{background:#fff;color:#155866;border-color:#fff}",
     ".clab-light .clab-btn{border-color:#d4e2e7;color:#155866;background:#fff}",
     ".clab-light .clab-btn:hover{background:#eef3f5}",
     ".clab-light .clab-btn.clab-primary{background:#1f7a8c;color:#fff;border-color:#1f7a8c}",
-    ".clab-user{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;border:1px solid transparent;background:none;font:inherit}",
+    ".clab-user{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer;border:1px solid transparent;background:none;font:inherit}",
     ".clab-dark .clab-user{border-color:rgba(255,255,255,.5);color:#fff;background:rgba(255,255,255,.12)}",
     ".clab-light .clab-user{border-color:#d4e2e7;color:#1d2b34;background:#fff}",
-    ".clab-avatar{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;background:#1f7a8c;flex:none}",
-    ".clab-name{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-    ".clab-float-host{position:fixed;top:10px;right:12px;z-index:9000;margin-left:0}",
-    ".clab-float-host .clab{background:rgba(255,255,255,.96);border:1px solid #e3ecef;border-radius:999px;padding:3px 6px;box-shadow:0 4px 14px rgba(20,60,70,.12)}",
-    "@media(max-width:720px){.clab-float-host{top:6px;right:6px}.clab-float-host .clab-name{max-width:72px}}",
+    ".clab-avatar{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;background:#1f7a8c;flex:none}",
+    ".clab-name{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".clab-float-host{position:fixed;top:8px;right:10px;z-index:60;margin-left:0}",
+    ".clab-float-host .clab{background:rgba(255,255,255,.96);border:1px solid #e3ecef;border-radius:999px;padding:2px 5px;box-shadow:0 2px 8px rgba(20,60,70,.10)}",
+    "@media(max-width:720px){.clab-float-host{top:6px;right:6px}.clab-float-host .clab-name{max-width:64px}}",
     ".clab-float-host.clab-low{top:58px}",
     "@media(max-width:720px){.clab-float-host.clab-low{top:52px}}",
     ".clab-role{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;background:#e6f1f3;color:#155866}",
@@ -95,6 +95,8 @@
     }
     var top = document.querySelector(".top");
     if (top) return { el: top, dark: false };
+    var topbar = document.querySelector(".topbar");
+    if (topbar) return { el: topbar, dark: false };
     // 兜底：无头部容器的页面（学习台 / 管理控制台 / 名册等 .wrap 结构）用右上角浮动容器，
     // 不插入任何页面结构，避免影响原有布局；小屏自动收窄，不遮挡主内容
     var host = document.getElementById("clab-float");
@@ -319,7 +321,7 @@
       setTimeout(function () {
         scheduled = false;
         if (document.getElementById("clab-float")) return;
-        var anySlot = document.querySelector("#cl-account-slot, header.hero .brand-row, header.top .brand-row, nav.clu-nav, .top");
+        var anySlot = document.querySelector("#cl-account-slot, header.hero .brand-row, header.top .brand-row, nav.clu-nav, .top, .topbar");
         if (anySlot && anySlot.querySelector(".clab")) return;
         render();
       }, 220);

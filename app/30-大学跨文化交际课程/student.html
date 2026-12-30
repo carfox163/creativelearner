@@ -125,8 +125,8 @@ body.no-zh .para .para-zh,body.no-zh .bi .zh,body.no-zh .dialogue .zh{display:no
 .para-en{font-family:var(--serif);font-size:calc(16.5px * var(--fs));line-height:1.85;color:var(--ink)}
 .para-zh{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink2);font-size:14px;line-height:1.8}
 .para-note{margin-top:9px;padding:7px 11px;background:var(--amber-soft);border-radius:8px;color:var(--amber);font-size:12px}
-.vw{cursor:pointer;border-radius:3px;transition:background .12s}
-.vw:hover{background:#fff1c9;box-shadow:0 0 0 2px #fff1c9}
+.vw{cursor:pointer;border-radius:3px;transition:background .12s;color:var(--brand2);font-weight:700;border-bottom:1px dashed rgba(31,122,92,.55);padding:0 1px;background:#eef7f2}
+.vw:hover{background:#e8f5ef;box-shadow:0 0 0 2px #e8f5ef}
 .vw.hit{background:var(--brand-soft);box-shadow:0 0 0 2px var(--brand-soft)}
 body.projector .wrap{max-width:100%;padding:22px 32px 100px}
 body.projector .para-en{font-size:calc(23px * var(--fs))}
@@ -235,8 +235,8 @@ body.focusmode .para.focus-on{display:block;font-size:1.1x}
 @media print{.sidebar,.topbar,.teachbar,.status,.para-actions,.pop,.overlay,.ai-drawer{display:none !important}.app{display:block}.wrap{max-width:100%;padding:0}.card{box-shadow:none;break-inside:avoid}}
 </style>
 <script src="/assets/cl-home-link.js?v=20261230" defer></script>
-<script src="/assets/cl-auth.js?v=20261230"></script>
-<script src="/assets/cl-account-bar.js?v=20261230"></script>
+<script src="/assets/cl-auth.js?v=20261230b"></script>
+<script src="/assets/cl-account-bar.js?v=20261230b"></script>
 </head>
 <body>
 <div class="app">
@@ -350,18 +350,25 @@ const weakDims = icct ? DATA.icctDims.map(d=>({d,v:+icct[d.key]||0})).sort((a,b)
 
 /* ---------- TTS 引擎 ---------- */
 const SPEAK_OK = 'speechSynthesis' in window;
-const TTS = {voices:[],enF:null,enM:null,zh:null,queue:[],i:0,playing:false,para:null,timer:null,repeat:1};
+const TTS = {voices:[],enF:null,enM:null,zh:null,queue:[],i:0,playing:false,para:null,timer:null,repeat:1,seq:0};
+function zhVoice(vs){
+  const zh=vs.filter(v=>/^zh/i.test(v.lang||''));
+  if(!zh.length) return null;
+  // 中文优先微软在线神经音（Xiaoxiao/晓晓等），其次在线/神经，兜底任意中文本地音
+  const score=v=>(/xiaoxiao|xiaoyi|xiaohan|xiaomeng|xiaorui|xiaoshuang|xiaoxuan|xiaoyou|xiaobei|xiaochen|xiaoli|yunxia|yunyang|yunjian|yunye|yunfeng|huihui|kangkang|neural|natural|online|microsoft/i.test(v.name)?40:0)+(v.localService?0:8);
+  return zh.slice().sort((a,b)=>score(b)-score(a))[0] || zh[0];
+}
 function initVoices(){
   if(!SPEAK_OK) return;
   const vs = speechSynthesis.getVoices()||[];
-  if(!vs.length) return;
+  if(!vs.length){ if(!initVoices._retry){initVoices._retry=1; setTimeout(initVoices,300);} return; }
   TTS.voices = vs;
   const en = vs.filter(v=>/^en/i.test(v.lang||''));
   const score = v => (/natural|neural|online|enhanced|premium/i.test(v.name)?40:0)+(/aria|jenny|sonia|emma|michelle|ava|guy|ryan|christopher|daniel/i.test(v.name)?25:0)+(v.localService?0:8);
   const sorted = en.slice().sort((a,b)=>score(b)-score(a));
   TTS.enF = sorted.find(v=>/aria|jenny|sonia|emma|michelle|ava|female|zira/i.test(v.name)) || sorted[0];
   TTS.enM = sorted.find(v=>/guy|ryan|christopher|daniel|george|male|david/i.test(v.name)) || sorted[1] || sorted[0];
-  TTS.zh  = vs.find(v=>/^zh/i.test(v.lang||'')) || null;
+  TTS.zh  = zhVoice(vs);
   paintVoiceInfo();
 }
 function paintVoiceInfo(){
@@ -384,26 +391,38 @@ function splitChunks(text,max){
   return arr.length?arr:[String(text||'')];
 }
 function haltSpeech(){
+  TTS.seq++;
   if(TTS.timer) clearTimeout(TTS.timer); TTS.timer=null;
   TTS.queue=[];TTS.i=0;TTS.playing=false;TTS.para=null;TTS.repeat=1;
   if(SPEAK_OK) try{speechSynthesis.cancel()}catch(e){}
   $$('.para.speaking,.vw.speaking').forEach(x=>x.classList.remove('speaking'));
+  syncPlayBtn();
   setStatus('');
+}
+function syncPlayBtn(){
+  const b=$('#playAllTop'); if(!b) return;
+  b.textContent=TTS.playing?'⏸':'▶';
+  b.title=TTS.playing?'暂停朗读':'全文连播 / 暂停';
 }
 function setStatus(t){ const s=$('#status'); if(!s)return; s.textContent=t||''; s.classList.toggle('hidden',!t); }
 function speakChunkQueue(chunks,lang,who,onDone,paraEl){
+  if(!chunks||!chunks.length){ if(onDone)onDone(); return; }
+  const mySeq=TTS.seq;
   TTS.queue=chunks;TTS.i=0;TTS.playing=true;
-  function next(){
-    if(!TTS.playing) return;
-    if(TTS.i>=TTS.queue.length){ TTS.playing=false; if(paraEl) paraEl.classList.remove('speaking'); if(onDone)onDone(); return; }
+  function fire(){
+    if(TTS.seq!==mySeq) return;
+    if(TTS.i>=TTS.queue.length){ TTS.playing=false; if(paraEl)paraEl.classList.remove('speaking'); syncPlayBtn(); if(onDone)onDone(); return; }
     const u=new SpeechSynthesisUtterance(TTS.queue[TTS.i++]);
-    const v=pickVoice(lang,who); if(v)u.voice=v;
-    u.lang=lang==='zh'?'zh-CN':'en-US'; u.rate=Math.max(.6,Math.min(1.5,+(ui.rate||1)*(lang==='zh'?1.02:1)));
-    u.onend=()=>{ if(TTS.playing) TTS.timer=setTimeout(next,90) };
-    u.onerror=()=>{ if(TTS.playing) TTS.timer=setTimeout(next,120) };
-    try{speechSynthesis.speak(u)}catch(e){ TTS.playing=false }
+    const v=pickVoice(lang,who);
+    if(v){ u.voice=v; u.lang=v.lang; } else { u.lang=lang==='zh'?'zh-CN':'en-US'; }
+    u.rate=Math.max(.6,Math.min(1.5,+(ui.rate||1)*(lang==='zh'?1.02:1)));
+    const step=()=>{ if(TTS.seq===mySeq) TTS.timer=setTimeout(fire,90); };
+    u.onend=step; u.onerror=step;
+    const go=()=>{ try{speechSynthesis.speak(u)}catch(e){ TTS.playing=false; if(paraEl)paraEl.classList.remove('speaking'); syncPlayBtn(); if(onDone)onDone(); } };
+    // 上段仍在读时先取消，延时再发新句，避免 Chrome 把紧随的新句一并取消
+    if(SPEAK_OK && (speechSynthesis.speaking||speechSynthesis.pending)){ try{speechSynthesis.cancel()}catch(e){} TTS.timer=setTimeout(go,60); } else go();
   }
-  next();
+  fire();
 }
 function speakText(text,lang,who,btn){
   if(!SPEAK_OK){ toast('当前浏览器不支持语音朗读'); return }
@@ -428,7 +447,7 @@ function playPara(idx,repeat){
       if(!TTS.playing) return;
       left--;
       if(left>0){ TTS.timer=setTimeout(once,1200) }
-      else { TTS.playing=false; if(el)el.classList.remove('speaking'); setStatus('') }
+      else { TTS.playing=false; if(el)el.classList.remove('speaking'); syncPlayBtn(); setStatus('') }
     },el);
   }
   once();
@@ -439,9 +458,9 @@ function playAll(){
   const paras=$$('.para');
   if(!paras.length){ toast('请先进入一篇课文'); return }
   const list=paras.map(el=>({el,idx:+el.dataset.p,who:el.dataset.who||'A',text:$('.para-en',el).innerText.replace(/\s+/g,' ').trim()}));
-  let k=0; TTS.playing=true;
+  let k=0; TTS.playing=true; syncPlayBtn();
   function one(){
-    if(!TTS.playing||k>=list.length){ TTS.playing=false; setStatus(''); return }
+    if(!TTS.playing||k>=list.length){ TTS.playing=false; syncPlayBtn(); setStatus(''); return }
     const it=list[k++];
     $$('.para.speaking').forEach(x=>x.classList.remove('speaking'));
     it.el.classList.add('speaking');
@@ -750,9 +769,9 @@ function teacherBar(){
 function renderGuide(){
   const g=CH.guide;
   return `<div class="card"><div class="kicker">CHAPTER ${CH.no} · GUIDE</div><h2>📖 ${esc(CH.title_zh)} <span class="muted" style="font-size:14px">${esc(CH.title_en)}</span></h2>
-    <p>${esc(g.zh)}</p><div class="bi"><div class="en">${esc(g.en)}</div></div>
+    <p>${esc(g.zh)} <button class="btn sm" id="gZhSpeak" title="朗读中文导读">🔊</button></p><div class="bi"><div class="en">${esc(g.en)} <button class="btn sm" id="gEnSpeak" title="朗读英文导读">🔊</button></div></div>
     <div class="qblock" style="background:var(--brand-soft);border-color:#cbe6da"><b> chapter quote</b><div class="en" style="font-family:var(--serif);font-style:italic;margin:6px 0">“${esc(g.quote)}”</div><div>${esc(g.quoteZh)}</div><div class="muted">— ${esc(g.quoteSrc)}</div><button class="btn sm" id="gSpeak" style="margin-top:8px">🔊 朗读英文引语</button></div>
-    <h3>🎯 Learning Objectives · 学习目标</h3><div class="bi"><div class="en"><ol style="margin:0;padding-left:20px">${CH.objectives.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><div class="zh"><ol style="margin:0;padding-left:20px">${CH.objectivesZh.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
+    <h3>🎯 Learning Objectives · 学习目标 <button class="btn sm" id="objSpeak" title="朗读全部英文目标">🔊 朗读目标</button></h3><div class="bi"><div class="en"><ol style="margin:0;padding-left:20px">${CH.objectives.map(x=>`<li class="obj-li" data-say="${esc(x)}">${esc(x)}</li>`).join('')}</ol></div><div class="zh"><ol style="margin:0;padding-left:20px">${CH.objectivesZh.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div></div>
     <h3>🗺 Chapter Outline · 章节脉络</h3><div class="chapter-grid">${CH.outline.map(o=>`<div class="chapter-tile"><b>${esc(o.title)}</b><span>${esc(o.zh)}</span></div>`).join('')}</div>
     <h3>🔗 与 ICCT 五维能力的对应</h3><div style="display:flex;gap:6px;flex-wrap:wrap">${CH.dims.map(k=>{const d=DATA.icctDims.find(x=>x.key===k);return `<span class="chip">${esc(d.zh)} · ${esc(d.en)}</span>`}).join('')}</div>
     <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn primary" data-go="lead">进入课前案例 →</button><button class="btn" id="gAi">🤖 AI 导读讲解</button></div></div>`;
@@ -794,7 +813,7 @@ function renderCase(){
   return `<div class="card"><div class="kicker">CASE ANALYSIS</div><h2>🧩 ${esc(c.title_zh)}</h2><p class="muted">${esc(c.title_en)}</p>
     <p>${esc(c.text)}</p><button class="btn sm" id="caseSpeak">🔊 朗读案例</button>
     <h3>分析任务</h3>${c.questions.map((q,i)=>`<div class="qblock"><div class="q">${i+1}. ${esc(q)}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-aiq="${esc(q)}">🤖 AI 分析思路</button></div></div>`).join('')}
-    <div class="qblock" style="background:var(--amber-soft)"><b>参考思路</b><div style="margin-top:6px">${esc(c.reference)}</div></div>
+    <div class="qblock" style="background:var(--amber-soft)"><b>参考思路 <button class="btn sm" id="refSpeak" title="朗读参考思路">🔊</button></b><div style="margin-top:6px">${esc(c.reference)}</div></div>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" data-go="vocab">进入术语表 →</button></div></div>`;
 }
 function renderVocab(){
@@ -887,12 +906,16 @@ function bindView(){
   if(MODE==='teacher') bindTeacher();
   if(current==='guide'){
     $('#gSpeak')?.addEventListener('click',()=>speakText(CH.guide.quote,'en','A'));
+    $('#gZhSpeak')?.addEventListener('click',()=>speakText(CH.guide.zh,'zh','A'));
+    $('#gEnSpeak')?.addEventListener('click',()=>speakText(CH.guide.en,'en','A'));
+    $('#objSpeak')?.addEventListener('click',()=>speakText(CH.objectives.join('. '),'en','A'));
+    $$('.obj-li').forEach(li=>li.addEventListener('click',()=>speakText(li.dataset.say||li.innerText,'en','A')));
     $('#gAi')?.addEventListener('click',()=>askAI([{role:'system',content:'你是跨文化交际课程教师，用中文为本章导读做 3 分钟教学化解读，提炼 3 个核心问题。'},{role:'user',content:CH.guide.zh+'\n'+CH.guide.en}],'AI 导读讲解','smart'));
   }
   if(current==='lead'){
     $('#cPlayAll')?.addEventListener('click',()=>{
-      haltSpeech(); const els=$$('.dialogue .para'); let k=0; TTS.playing=true;
-      function one(){ if(!TTS.playing||k>=els.length){TTS.playing=false;setStatus('');return}
+      haltSpeech(); const mySeq=TTS.seq; const els=$$('.dialogue .para'); let k=0; TTS.playing=true;
+      function one(){ if(TTS.seq!==mySeq||!TTS.playing||k>=els.length){TTS.playing=false;syncPlayBtn();setStatus('');return}
         const el=els[k++]; $$('.dialogue .para.speaking').forEach(x=>x.classList.remove('speaking')); el.classList.add('speaking'); el.scrollIntoView({behavior:'smooth',block:'center'});
         const d=CH.leadCase.dialogue[k-1]; setStatus(`🔊 案例角色朗读 ${k}/${els.length} · ${d.who}`);
         speakChunkQueue(splitChunks(d.en),'en',k%2?'B':'A',()=>{if(TTS.playing)TTS.timer=setTimeout(one,460)},el);
@@ -900,14 +923,20 @@ function bindView(){
     });
     $('#cStop')?.addEventListener('click',haltSpeech);
   }
-  if(current==='case') $('#caseSpeak')?.addEventListener('click',()=>speakText(CH.caseAnalysis.text,'zh','A'));
+  if(current==='case'){ $('#caseSpeak')?.addEventListener('click',()=>speakText(CH.caseAnalysis.text,'zh','A')); $('#refSpeak')?.addEventListener('click',()=>speakText(CH.caseAnalysis.reference,'zh','A')); }
   if(current==='vocab'){
     $('#vSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();$('#vGrid').innerHTML=vocabCards(VOCAB.filter(v=>(v.w+' '+v.zh+' '+v.def).toLowerCase().includes(q)));bindView()});
-    $('#vPlayAll')?.addEventListener('click',()=>{haltSpeech();let k=0;TTS.playing=true;
-      function one(){if(!TTS.playing||k>=VOCAB.length){TTS.playing=false;setStatus('');return}
+    $('#vPlayAll')?.addEventListener('click',()=>{
+      if(!SPEAK_OK){ toast('当前浏览器不支持语音朗读'); return }
+      haltSpeech(); const mySeq=TTS.seq; let k=0; TTS.playing=true;
+      function one(){if(TTS.seq!==mySeq||!TTS.playing||k>=VOCAB.length){TTS.playing=false;syncPlayBtn();setStatus('');return}
         const v=VOCAB[k++]; setStatus(`🔊 术语 ${k}/${VOCAB.length} · ${v.w}`);
-        const u=new SpeechSynthesisUtterance(v.w+'. '+v.ex); const voice=pickVoice('en','A'); if(voice)u.voice=voice; u.lang='en-US'; u.rate=+(ui.rate||1);
-        u.onend=()=>{if(TTS.playing)TTS.timer=setTimeout(one,260)}; try{speechSynthesis.speak(u)}catch(e){TTS.playing=false}
+        const u=new SpeechSynthesisUtterance(v.w+(v.pos?` ${v.pos}`:'')+'. '+(v.def||'').trim());
+        const voice=pickVoice('en','A'); if(voice){u.voice=voice;u.lang=voice.lang}else{u.lang='en-US'}
+        u.rate=+(ui.rate||1);
+        u.onend=()=>{if(TTS.seq===mySeq)TTS.timer=setTimeout(one,260)};
+        u.onerror=()=>{if(TTS.seq===mySeq)TTS.timer=setTimeout(one,300)};
+        try{speechSynthesis.speak(u)}catch(e){TTS.playing=false;syncPlayBtn()}
       } one();});
   }
   if(current==='assessment') bindAssessment();
