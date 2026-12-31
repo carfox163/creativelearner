@@ -167,9 +167,9 @@
         </div>
         <div class="row" id="aiGenRow" style="display:none">
           <div><label>AI 出题 · 难度</label><select id="aiGenLevel">
-            <option value="cet4" selected>四级</option><option value="cet6">六级</option>
-            <option value="kaoyan">考研</option><option value="zhongkao">中考</option><option value="gaokao">高考</option>
-            <option value="tem4">专四</option><option value="tem8">专八</option>
+            <option value="cet4" selected>英语四级</option><option value="cet6">英语六级</option>
+            <option value="kaoyan">考研英语</option><option value="zhongkao">中考英语</option><option value="gaokao">高考英语</option>
+            <option value="tem4">英语专业四级</option><option value="tem8">英语专业八级</option>
           </select></div>
           <div><label>每批目标套数</label><select id="aiGenWant"><option value="10">10</option><option value="30" selected>30</option><option value="50">50</option></select></div>
           <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
@@ -1432,7 +1432,7 @@ D"></textarea>
   }
 
   // 大类（客观题/主观题这种粗分类）不作为题型选项；必须定义在筛选函数之前
-  var BIG_TYPES={single:1,multiple:1,judge:1,fill:1,blank:1,objective:1,subjective:1};
+  var BIG_TYPES={multiple:1,judge:1,fill:1,blank:1,objective:1,subjective:1};
   // ---------- 题库载入 ----------
   var qbIndex={};
   async function loadQbIndex(bank){
@@ -1508,11 +1508,11 @@ D"></textarea>
       itemTypesOf(it).forEach(function(t){ if(!BIG_TYPES[t]) tpN[t]=(tpN[t]||0)+1; });
     });
     var lsel=document.getElementById("qbLevel"), tsel=document.getElementById("qbType");
-    var LV={cet4:"四级",cet6:"六级",kaoyan:"考研",kaoyan_en:"考研英语",gaokao:"高考",gaokao_en:"高考英语",gaokao_zh:"高考语文",
-      zhongkao:"中考",zhongkao_en:"中考英语",zhongkao_zh:"中考语文",hsk3:"HSK 三级",hsk4:"HSK 四级",hsk5:"HSK 五级",hsk6:"HSK 六级",hsk7_9:"HSK 七至九级",
+    var LV={cet4:"英语四级",cet6:"英语六级",kaoyan:"考研英语",kaoyan_en:"考研英语",gaokao:"高考英语",gaokao_en:"高考英语",gaokao_zh:"高考语文",
+      zhongkao:"中考英语",zhongkao_en:"中考英语",zhongkao_zh:"中考语文",hsk3:"HSK 三级",hsk4:"HSK 四级",hsk5:"HSK 五级",hsk6:"HSK 六级",hsk7_9:"HSK 七至九级",
       mhk3:"MHK 三级",mhk4:"MHK 四级",daxue_zh:"大学语文",xingce_zh:"行政职业能力测验",ielts:"雅思",toefl:"托福",tem4:"英语专业四级",tem8:"英语专业八级",other:"其他"};
     var TY={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",tf:"判断正误",short:"简答（主观）",summary:"概要写作（主观）",conclude:"结论推断（主观）",
-      sdialog:"短对话",ldialog:"长对话",passage:"听力短文",lecture:"听力讲座",news:"听力新闻",listening:"听力综合",
+      sdialog:"短对话",ldialog:"长对话",single:"篇章听力",passage:"篇章听力",lecture:"听力讲座",news:"听力新闻",listening:"听力综合",
       match:"信息匹配",dictation:"听写（主观）",translation:"翻译（主观）",retelling:"复述（主观）",writing:"写作（主观）",cloze:"完形",fast:"快速阅读"};
     var cn=function(map,k){ return map[k] || String(k).replace(/_/g,"·"); };
     var keepL=lsel.value, keepT=tsel.value;
@@ -1736,7 +1736,7 @@ D"></textarea>
   }
 
   // ---------- 共享试卷库（他人公开分享的现成卷，一键布置） ----------
-  var BANKS_NAME={qb:"题库",custom:"自建",template:"模板",jinbang:"金榜",cet4:"四级",cet6:"六级",kaoyan:"考研","AWTS-AI":"AI 题池"};
+  var BANKS_NAME={qb:"题库",custom:"自建",template:"模板",jinbang:"金榜",cet4:"英语四级",cet6:"英语六级",kaoyan:"考研英语","AWTS-AI":"AI 题池"};
   var TYPES_NAME={single:"单选",multiple:"多选",judge:"判断",fill:"填空",blank:"选词填空",short:"简答",translation:"翻译",writing:"写作",essay:"作文",reading:"阅读"};
   function bankName(b){ return BANKS_NAME[b]||b; }
   function typeName(t){ return TYPES_NAME[t]||t; }

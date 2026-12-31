@@ -96,12 +96,12 @@
   "use strict";
   var $=function(id){return document.getElementById(id);};
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
-  var LEVELS={cet4:"四级",cet6:"六级",kaoyan_en:"考研",tem4:"专四",tem8:"专八",ielts:"雅思",toefl:"托福",
-    gaokao_en:"高考",zhongkao_en:"中考",hsk3:"HSK3",hsk4:"HSK4",hsk5:"HSK5",hsk6:"HSK6",hsk7_9:"HSK7-9",
+  var LEVELS={cet4:"英语四级",cet6:"英语六级",kaoyan_en:"考研英语",tem4:"英语专业四级",tem8:"英语专业八级",ielts:"雅思",toefl:"托福",
+    gaokao_en:"高考英语",zhongkao_en:"中考英语",hsk3:"HSK3",hsk4:"HSK4",hsk5:"HSK5",hsk6:"HSK6",hsk7_9:"HSK7-9",
     mhk3:"民族汉考三级",mhk4:"民族汉考四级",zhongkao_zh:"中考语文",gaokao_zh:"高考语文",daxue_zh:"大学语文",
     xingce_zh:"行测语文",zh_primary:"小学语文",zh_junior:"初中语文",zh_senior:"高中语文",zh_university:"大学语文"};
   var TYPES={careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",tf:"判断正误",short:"简答",summary:"概要写作",
-    conclude:"结论推断",sdialog:"短对话",ldialog:"长对话",passage:"听力篇章",match:"信息匹配",dictation:"听写",
+    conclude:"结论推断",sdialog:"短对话",ldialog:"长对话",single:"篇章听力",passage:"篇章听力",match:"信息匹配",dictation:"听写",
     translation:"翻译",retelling:"复述",listening:"听力综合",news:"新闻听力",writing:"写作"};
   function lvName(x){ return LEVELS[x]||x; }
   function tyName(x){ return TYPES[x]||x; }

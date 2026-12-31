@@ -24,7 +24,7 @@ function fingerprint(level, type, stem) {
   return crypto.createHash("sha1").update(String(level) + "|" + String(type) + "|" + normStem(stem)).digest("hex");
 }
 // 批量出题用的级别参数表
-const LEVEL_CN = { cet4: "四级", cet6: "六级", kaoyan: "考研", zhongkao: "中考", gaokao: "高考", tem4: "专四", tem8: "专八", zh: "中文" };
+const LEVEL_CN = { cet4: "英语四级", cet6: "英语六级", kaoyan: "考研英语", kaoyan_en: "考研英语", zhongkao: "中考英语", zhongkao_en: "中考英语", gaokao: "高考英语", gaokao_en: "高考英语", tem4: "英语专业四级", tem8: "英语专业八级", zh: "中文" };
 const WORDS = { cet4: [120, 180], cet6: [150, 200], kaoyan: [160, 200], zhongkao: [80, 120], gaokao: [80, 120], tem4: [200, 250], tem8: [300, 350] };
 const TWORD = { cet4: [55, 130], cet6: [80, 150], kaoyan: [80, 150], zhongkao: [60, 110], gaokao: [60, 110] };
 const TIME = { cet4: 30, cet6: 30, kaoyan: 25, zhongkao: 25, gaokao: 25 };

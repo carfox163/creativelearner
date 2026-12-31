@@ -128,7 +128,7 @@
 (function(){
   var $=function(id){ return document.getElementById(id); };
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  var levels={hsk3:"HSK3",hsk4:"HSK4",hsk5:"HSK5",hsk6:"HSK6","hsk7-9":"HSK7-9",cet4:"四级",cet6:"六级",kaoyan:"考研",gaokao:"高考",zhongkao:"中考",toefl:"托福",ielts:"雅思"};
+  var levels={hsk3:"HSK3",hsk4:"HSK4",hsk5:"HSK5",hsk6:"HSK6","hsk7-9":"HSK7-9",cet4:"英语四级",cet6:"英语六级",kaoyan:"考研英语",kaoyan_en:"考研英语",gaokao:"高考英语",gaokao_en:"高考英语",zhongkao:"中考英语",zhongkao_en:"中考英语",toefl:"托福",ielts:"雅思"};
   var typeNames={writing:"写作",translation:"翻译"};
   function tsOf(r){ var t=Date.parse(String((r&&r.at)||"").replace(/-/g,"/")); return isNaN(t)?0:t; }
 
