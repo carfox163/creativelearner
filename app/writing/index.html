@@ -440,7 +440,9 @@ function useTask(t){
   t.rubric=rub;
   $("rubBody").innerHTML=rub.map(d=>'<tr><td><b>'+esc(d.name||d.dim)+'</b></td><td>'+d.max+'</td><td class="muted">'+esc(d.desc||"")+'</td></tr>').join("");
   $("rubTotal").textContent="满分 "+(rub.reduce((a,b)=>a+(b.max||0),0)||15);
-  $("rubCard").style.display="";
+  // 注意：CSS 里 #rubCard/#refCard 默认 display:none，这里必须显式 block，
+  // 赋空字符串会回落到样式表的 none，卡片永远不显示（参考范文点了没反应的根因）
+  $("rubCard").style.display="block";
   const key=t.file||("custom-"+Date.now());
   t.draftKey=key;
   let dv=""; try{ dv=localStorage.getItem(DRAFT_PREFIX+key)||""; }catch(e){}
@@ -458,15 +460,16 @@ function useTask(t){
 function lockRef(lock){
   $("refBody").classList.toggle("locked",!!lock);
   $("lockTip").style.display=lock?"":"none";
-  $("refCard").style.display="";
+  $("refCard").style.display="block";
 }
 function showRef(){
-  if(!task) return;
+  if(!task){ toast("请先抽题或出题，再查看参考范文"); return; }
   if(!doneSet().has(task.file||"")){
     if(!confirm("还没有提交本次作答。先看范文吗？（建议先提交）")) return;
   }
   lockRef(false);
-  $("refCard").scrollIntoView({behavior:"smooth",block:"top"});
+  $("refHint").textContent=doneSet().has(task.file||"")?"（已提交，可对照）":"（未提交，本次已手动解锁）";
+  $("refCard").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 /* ---------- AI 出题 ---------- */
