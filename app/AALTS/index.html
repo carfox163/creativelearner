@@ -178,8 +178,8 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
         <optgroup label="英语听力">
           <option value="zhongkao_en">中考英语</option>
           <option value="gaokao_en">高考英语</option>
-          <option value="cet4" selected>CET-4</option>
-          <option value="cet6">CET-6</option>
+          <option value="cet4" selected>英语四级</option>
+          <option value="cet6">英语六级</option>
           <option value="kaoyan_en">考研英语 / 复试</option>
           <option value="tem4">TEM-4 专四</option>
           <option value="tem8">TEM-8 专八</option>
@@ -245,7 +245,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
     </div>
 
     <div class="sec-row">
-      <h2 class="sec" id="quizTitle" style="margin-bottom:0">📝 听力理解训练（CET-4 难度）</h2>
+      <h2 class="sec" id="quizTitle" style="margin-bottom:0">📝 听力理解训练（英语四级 难度）</h2>
     </div>
     <div id="quizBox"></div>
 
@@ -367,7 +367,7 @@ const LEVELS={
       {key:"long",label:"长对话/独白",en:"Long Conversation / Passage",parts:4,count:15,score:1.5}
     ],
     brief:"高考听力真题板块：短对话 5 段各 1 题共 5 题、长对话/独白 4 段共 15 题（每题 1.5 分）；常规高考语速，以 3500 大纲词为核心，含少量基础从句，题型覆盖细节定位、主旨概括与简单推理。"},
-  cet4:{id:"cet4",lang:"en",qLang:"en",name:"CET-4",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,wpm:"120–140 词/分钟",duration:"约 25 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
+  cet4:{id:"cet4",lang:"en",qLang:"en",name:"英语四级",range:"250–400 词",min:250,max:400,unit:"词",pace:0.95,wpm:"120–140 词/分钟",duration:"约 25 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
       {key:"news",label:"短篇新闻",en:"News Report",parts:3,count:7,score:1},
       {key:"convo",label:"长对话",en:"Long Conversation",parts:2,count:8,score:1},
@@ -375,7 +375,7 @@ const LEVELS={
     ],
     practice:[{key:"news",parts:0,count:0},{key:"convo",parts:0,count:0},{key:"passage",parts:1,count:3}],
     brief:"四级听力真题板块：短篇新闻 3 篇共 7 题（每题 1 分）、长对话 2 篇共 8 题（每题 1 分）、听力篇章 3 篇共 10 题（每题 2 分）；录音只播放一遍，卷面给出题干与选项；语速 120–140 词/分钟，整套约 25 分钟。题型考察信息定位细节题、推理题与段落主旨归纳。"},
-  cet6:{id:"cet6",lang:"en",qLang:"en",name:"CET-6",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,wpm:"140–160 词/分钟",duration:"约 30 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
+  cet6:{id:"cet6",lang:"en",qLang:"en",name:"英语六级",range:"300–450 词",min:300,max:450,unit:"词",pace:1.0,wpm:"140–160 词/分钟",duration:"约 30 分钟",qTypes:["single"],defaults:{single:5,tf:0,match:0,dictation:0,summary:0,translation:0,retelling:0},
     sections:[
       {key:"convo",label:"长对话",en:"Long Conversation",parts:2,count:8,score:1},
       {key:"passage",label:"听力篇章",en:"Passage",parts:2,count:7,score:1},

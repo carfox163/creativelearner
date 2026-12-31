@@ -223,6 +223,20 @@ D"></textarea>
         <div class="row">
           <div><label>题型</label><select id="mType">
               <option value="single">单选</option><option value="multiple">多选</option><option value="judge">判断（T/F）</option><option value="fill">填空</option>
+              <optgroup label="听力题型（可粘听力材料原文）">
+                <option value="sdialog">短对话</option>
+                <option value="ldialog">长对话</option>
+                <option value="passage">篇章听力</option>
+                <option value="lecture">听力讲座</option>
+                <option value="news">听力新闻</option>
+              </optgroup>
+              <optgroup label="阅读题型">
+                <option value="careful">仔细阅读</option>
+                <option value="banked">选词填空</option>
+                <option value="matching">长篇匹配</option>
+                <option value="match">信息匹配</option>
+                <option value="tf">判断正误</option>
+              </optgroup>
               <option value="short">简答（教师批改）</option>
               <optgroup label="主观题（AI 建议分 + 教师终评）">
                 <option value="writing">写作 / 作文</option>
@@ -237,6 +251,8 @@ D"></textarea>
           <div><label>答案（多选写 ABC；填空可用 | 分隔多个可接受答案）</label><input id="mAns" type="text" placeholder="C"></div>
           <div><button class="btn btn-primary" id="mAdd" type="button">加入试卷</button></div>
         </div>
+        <label>材料原文（听力/阅读题型必填；听力题学生端只放音频、不显示此文本）</label>
+        <textarea id="mPassage" style="min-height:70px" placeholder="直接粘材料原文：听力题粘录音稿，阅读题粘文章正文；单选/填空等无材料题型可留空"></textarea>
         <label>题干</label>
         <textarea id="mStem" style="min-height:70px" placeholder="题干文字"></textarea>
         <label>选项（每行一个，填空/简答可空）</label>
@@ -795,7 +811,10 @@ D"></textarea>
   }
 
   /* ---------- 按题型得分率：全班每道客观题的实得 ÷ 该题满分，按题型汇总 ---------- */
-  var TYPE_NAME={single:"单选",multiple:"多选",judge:"判断",fill:"填空",blank:"选词/填空",short:"简答",translation:"翻译",writing:"写作",note:"便条"};
+  var TYPE_NAME={single:"单选／篇章听力",multiple:"多选",judge:"判断",fill:"填空",blank:"选词/填空",short:"简答",translation:"翻译",writing:"写作",note:"便条",
+    sdialog:"短对话",ldialog:"长对话",passage:"篇章听力",lecture:"听力讲座",news:"听力新闻",listening:"听力综合",
+    careful:"仔细阅读",banked:"选词填空",matching:"长篇匹配",match:"信息匹配",tf:"判断正误",
+    summary:"概要写作",retelling:"复述",dictation:"听写",conclude:"结论推断",cloze:"完形",fast:"快速阅读"};
   function typeStatHtml(hw, subs){
     var qs=(hw&&hw.paper_json&&Array.isArray(hw.paper_json.questions))?(hw.paper_json.questions):[];
     if(!qs.length) return "";
@@ -1962,7 +1981,7 @@ D"></textarea>
       card.appendChild(head);
       // 材料（文章）：教师视角直接展示全文；听力篇对学生只提示「播放音频」，不给文字稿
       var pass=(g.items[0]&&g.items[0].passage)||"";
-      var glisten=!!(g.items[0]&&g.items[0].glisten);
+      var glisten=!!(g.items[0]&&(g.items[0].glisten||isListenType(g.items[0].type)));
       if(pass){
         if(glisten && pvMode!=="teacher"){
           var lg=document.createElement("div");lg.className="tip";
@@ -1981,9 +2000,10 @@ D"></textarea>
       g.items.forEach(function(q,qi){
         var d=document.createElement("div");d.className="clu-psg-q";
         var subj=isSubjType(q.type);
-        var TN={single:"单选",multiple:"多选",judge:"判断",fill:"填空",short:"简答",summary:"概要写作",conclude:"结论推断",
-          banked:"选词填空",careful:"仔细阅读",matching:"长篇匹配",ldialog:"长对话",sdialog:"短对话",passage:"听力短文",
-          lecture:"听力讲座",news:"听力新闻",match:"信息匹配",translation:"翻译",retelling:"复述",writing:"写作",dictation:"听写"};
+        var TN={single:"单选／篇章听力",multiple:"多选",judge:"判断",fill:"填空",short:"简答",summary:"概要写作",conclude:"结论推断",
+          banked:"选词填空",careful:"仔细阅读",matching:"长篇匹配",ldialog:"长对话",sdialog:"短对话",passage:"篇章听力",
+          lecture:"听力讲座",news:"听力新闻",listening:"听力综合",match:"信息匹配",tf:"判断正误",translation:"翻译",
+          retelling:"复述",writing:"写作",dictation:"听写",cloze:"完形",fast:"快速阅读"};
         var head='<div class="stem">'+(qi+1)+'. ['+(TN[q.type]||q.type||"客观题")+(subj?" · 主观题":"")+'] '+esc(q.stem)+
           '<span class="tip">（'+Number(q.score||0)+' 分）</span></div>';
         var opts=(q.options&&q.options.length)?('<div class="opt">'+q.options.map(function(o,k){
@@ -2072,7 +2092,7 @@ D"></textarea>
     if(!basket.length){say(edMsg,"试卷还没有篇目，请先「添加本题」",false);return;}
     var title=document.getElementById("cTitle").value.trim();
     if(!title){ title=autoTitle(); document.getElementById("cTitle").value=title; }
-    var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0),glisten:!!q.glisten,glang:q.glang||"en"};});
+    var clean=basket.map(function(q){return {type:q.type,stem:q.stem,passage:q.passage||"",options:q.options||[],answer:q.answer||"",explain:q.explain||"",score:Number(q.score||0),glisten:(q.glisten===true||isListenType(q.type)),glang:q.glang||"en"};});
     var body={
       action:"create",title:title,class_name:cls,kind:document.getElementById("cKind").value,
       instructions:document.getElementById("cInstr").value,
@@ -2251,7 +2271,11 @@ D"></textarea>
     if(!stem){alert("请填写题干");return;}
     var opts=document.getElementById("mOpts").value.split("\n").map(function(s){return s.trim();}).filter(Boolean)
       .map(function(s,i){ return /^[A-H][.、)．]/.test(s)?s:("ABCDEFGH"[i]+". "+s); });
-    basket.push({type:type,stem:stem,passage:"",options:opts,answer:document.getElementById("mAns").value.toUpperCase(),
+    var passage=document.getElementById("mPassage").value.trim();
+    // 听力/阅读题型没有材料原文，学生端就是"没东西可听/可读"的空壳题，先拦一道
+    if(isListenType(type) && !passage && !confirm("这是听力题但没填「材料原文」，学生端将没有音频可听。确定仍要加入吗？")) return;
+    if(/^(careful|banked|matching|match|cloze|fast)$/.test(type) && !passage && !confirm("这是阅读题型但没填「材料原文」，学生端将没有文章可读。确定仍要加入吗？")) return;
+    basket.push({type:type,stem:stem,passage:passage,glisten:isListenType(type),options:opts,answer:document.getElementById("mAns").value.toUpperCase(),
       explain:document.getElementById("mExplain").value,score:Math.max(0,Number(document.getElementById("mScore").value||0))});
     document.getElementById("mStem").value="";document.getElementById("mOpts").value="";
     document.getElementById("mAns").value="";document.getElementById("mExplain").value="";
