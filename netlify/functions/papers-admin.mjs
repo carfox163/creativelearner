@@ -5,8 +5,9 @@
 //       不再使用 x-admin-pass 明文口令门。
 //   GET    : 列出全部论文（含待上架 / 已下架）+ 全部评论（含待审 / 已公开 / 已驳回）
 //   POST   : body { action, ... }
-//              条目：paper-create / paper-update / paper-delete
+//              条目：paper-create / paper-update / paper-delete / paper-pin / paper-unpin
 //              评论：comment-approve / comment-reject / comment-delete
+// 说明（2026-12-31）：审稿编辑时「网址」改为选填（可与正文二选一）；新增置顶 / 取消置顶。
 // 管理员口令不写进前端页面、不进入公开仓库；只配置在 Netlify 后台环境变量。
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -91,7 +92,7 @@ export default async (req) => {
       papersUp = await fetch(
         SUPABASE_URL +
           "/rest/v1/papers?status=neq.draft&select=*" +
-          "&order=sort.asc,id.asc",
+          "&order=pinned.desc,created_at.desc,id.desc",
         { headers: supabaseHeaders() }
       );
       commentsUp = await fetch(
@@ -191,14 +192,21 @@ export default async (req) => {
       const title = clean(body.title, 120);
       const url = clean(body.url, 500);
       const summary = clean(body.summary, 300);
+      const content = typeof body.content === "string" ? body.content.slice(0, 120000) : "";
       const category = CATEGORIES.includes(body.category) ? body.category : "论文";
       const sort = Number(body.sort) || 0;
+      const pinned = !!body.pinned;
       const status = PAPER_STATUS.includes(body.status) ? body.status : "approved";
 
       if (!title) return json(400, { error: "请填写文章标题" });
-      if (!url) return json(400, { error: "请填写文章链接" });
+      // 网址选填：但「网址 / 正文」不能都空，否则公开页是一张空卡
+      if (!url && !content.trim() && !summary) {
+        return json(400, { error: "请至少填写网址、正文或摘要中的一项" });
+      }
+      if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头（也可留空）" });
 
-      const record = { title, url, summary, category, sort, status };
+      const record = { title, url, summary, content, category, sort, pinned, status };
+      if (pinned) record.pinned_at = new Date().toISOString();
       const upstream = await fetch(SUPABASE_URL + "/rest/v1/papers", {
         method: "POST",
         headers: supabaseHeaders({ Prefer: "return=representation" }),
@@ -224,12 +232,14 @@ export default async (req) => {
       const status = PAPER_STATUS.includes(body.status) ? body.status : "approved";
 
       if (!title) return json(400, { error: "请填写文章标题" });
-      if (!url) return json(400, { error: "请填写文章链接" });
+      if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头（也可留空）" });
 
       const patch = {
         title, url, summary, category, sort, status,
         updated_at: new Date().toISOString()
       };
+      // 正文只在明确传入时才改，避免「上架 / 下架」这类局部操作把正文清空
+      if (typeof body.content === "string") patch.content = body.content.slice(0, 120000);
       const upstream = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id, {
         method: "PATCH",
         headers: supabaseHeaders({ Prefer: "return=representation" }),
@@ -241,6 +251,27 @@ export default async (req) => {
       }
       const row = await upstream.json().catch(() => ({}));
       return json(200, { ok: true, message: "条目已更新", row });
+    }
+
+    // ---- 条目：置顶 / 取消置顶（管理员专属，公开端置顶优先） ----
+    if (["paper-pin", "paper-unpin"].includes(action)) {
+      const id = Number(body.id);
+      if (!id) return json(400, { error: "缺少条目标识" });
+      const pin = action === "paper-pin";
+      const upstream = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id, {
+        method: "PATCH",
+        headers: supabaseHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify({
+          pinned: pin,
+          pinned_at: pin ? new Date().toISOString() : null,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!upstream.ok) {
+        const data = await upstream.json().catch(() => ({}));
+        return json(upstream.status, { error: pin ? "置顶失败" : "取消置顶失败", detail: data });
+      }
+      return json(200, { ok: true, message: pin ? "已置顶" : "已取消置顶" });
     }
 
     // ---- 条目：删除（连带其评论级联删除） ----

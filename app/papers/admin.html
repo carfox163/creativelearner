@@ -46,6 +46,7 @@
   .badge.approved{color:var(--good);background:#e7f4ee}
   .badge.rejected{color:var(--bad);background:#fbeae8}
   .tag{display:inline-flex;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px;background:#e6f2f4;color:var(--brand)}
+  .badge.pin{color:#fff;background:var(--warn)}
   .item-ops{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
   .post{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
   .post-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
@@ -103,12 +104,12 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
           </select>
         </div>
       </div>
-      <label for="fUrl">链接</label>
-      <input type="text" id="fUrl" maxlength="500" placeholder="https://…">
+      <label for="fUrl">链接（选填，可留空只用站内正文 / 摘要）</label>
+      <input type="text" id="fUrl" maxlength="500" placeholder="https://…（留空也可以）">
       <label for="fSummary">摘要（可选）</label>
       <textarea id="fSummary" maxlength="300" placeholder="一句话简介"></textarea>
       <div class="row">
-        <div><label for="fSort">排序（越小越靠前）</label><input type="number" id="fSort" value="0"></div>
+        <div><label for="fSort">历史编排序号（0 = 不参与旧编排；新条目按发布时间倒序）</label><input type="number" id="fSort" value="0"></div>
         <div><label for="fStatus">状态</label>
           <select id="fStatus">
             <option value="approved">公开</option><option value="pending">待上架</option><option value="rejected">下架</option>
@@ -225,7 +226,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
   });
 
   // ---------- 论文条目渲染 ----------
-  var AI_STATUS={reviewing:"AI 审核中",approved:"AI 初审通过",rejected:"AI 初审驳回"};
+  var AI_STATUS={reviewing:"AI 审核中",approved:"AI 初审通过",rejected:"AI 初审驳回",skipped:"AI 未出结论（转人工）"};
   function renderPapers(papers){
     paperList.innerHTML="";
     if(!papers.length){var e=document.createElement("div");e.className="empty";e.textContent="暂无论文条目。";paperList.appendChild(e);return;}
@@ -233,11 +234,12 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
       var item=document.createElement("div");item.className="item";
       var head=document.createElement("div");head.className="item-head";
       var title=document.createElement("span");title.className="item-title";title.textContent=esc(p.title);
+      if(p.pinned){var pb=document.createElement("span");pb.className="badge pin";pb.textContent="置顶";head.appendChild(pb);}
       var cat=document.createElement("span");cat.className="tag";cat.textContent=esc(p.category);
       var st=document.createElement("span");st.className="badge "+p.status;st.textContent=PAPER_STATUS[p.status]||p.status;
       head.appendChild(title);head.appendChild(cat);head.appendChild(st);
       item.appendChild(head);
-      var url=document.createElement("div");url.className="item-url";url.textContent=esc(p.url);
+      var url=document.createElement("div");url.className="item-url";url.textContent=p.url?esc(p.url):"（无外部链接，站内阅读）";
       item.appendChild(url);
       if(p.summary){var sm=document.createElement("div");sm.className="item-summary";sm.textContent=esc(p.summary);item.appendChild(sm);}
 
@@ -271,6 +273,12 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
       var del=document.createElement("button");del.className="btn btn-delete";del.type="button";del.textContent="删除";
       var toggle=document.createElement("button");toggle.className="btn btn-ghost";toggle.type="button";
       toggle.textContent=p.status==="approved"?"下架":"上架";
+      // 置顶：公开页置顶优先，其余按发布时间倒序
+      var pin=document.createElement("button");pin.className="btn btn-ghost";pin.type="button";
+      pin.textContent=p.pinned?"📌 取消置顶":"📌 置顶";
+      pin.addEventListener("click",function(){
+        mutate({action:p.pinned?"paper-unpin":"paper-pin",id:p.id}, p.pinned?"已取消置顶":"已置顶");
+      });
 
       // 人工复核：待复核条目显示 通过 / 驳回
       if(p.status==="pending"){
@@ -283,7 +291,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
           mutate({action:"paper-reject",id:p.id,feedback:reason||""},"已驳回");
         });
       }
-      ops.appendChild(edit);ops.appendChild(toggle);ops.appendChild(del);
+      ops.appendChild(pin);ops.appendChild(edit);ops.appendChild(toggle);ops.appendChild(del);
       item.appendChild(ops);
 
       edit.addEventListener("click",function(){openForm(p);});
@@ -379,12 +387,14 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
 
   document.getElementById("formSave").addEventListener("click",function(){
     formMsg.className="msg";formMsg.textContent="";
-    var title=fTitle.value.trim(),url=fUrl.value.trim();
+    var title=fTitle.value.trim(),url=fUrl.value.trim(),summary=fSummary.value.trim();
     if(!title){formMsg.className="msg err";formMsg.textContent="请填写标题。";return;}
-    if(!url){formMsg.className="msg err";formMsg.textContent="请填写链接。";return;}
+    // 网址选填：但网址 / 摘要不能都空，否则公开页是一张空卡
+    if(!url && !summary){formMsg.className="msg err";formMsg.textContent="网址可以不填，但摘要或正文至少要有一项。";return;}
+    if(url && !/^https?:\/\//i.test(url)){formMsg.className="msg err";formMsg.textContent="链接需以 http(s):// 开头，或直接留空。";return;}
     var payload={
       action:fId.value?"paper-update":"paper-create",
-      title:title,url:url,summary:fSummary.value.trim(),
+      title:title,url:url,summary:summary,
       category:fCategory.value,sort:Number(fSort.value)||0,status:fStatus.value
     };
     if(fId.value) payload.id=Number(fId.value);

@@ -1,6 +1,8 @@
 // 科研成果论文板块 · 公开端（serverless function）
 // 浏览器 → 本站 /api/papers-public → Supabase（service_role key 只存 Netlify 环境变量，不下发前端）
-//   GET  : 返回已公开（status=approved）的论文条目，按 sort、id 升序；并附带每篇已公开评论
+//   GET  : 返回已公开（status=approved）的论文条目，排序口径（2026-12-31 起）：
+//            置顶优先（pinned desc）→ 新发的在上（created_at desc）→ 旧条目保留历史编排（sort asc、id asc）
+//          并附带每篇已公开评论
 //   POST : 访客对某篇论文提交评论，强制写入 status = pending（先审核后公开）
 // 审核 / 删除、条目增删改由管理员端 papers-admin.mjs 持 service_role 处理。
 
@@ -42,8 +44,8 @@ export default async (req) => {
     try {
       papersUp = await fetch(
         SUPABASE_URL +
-          "/rest/v1/papers?status=eq.approved&select=id,title,url,summary,content,category,sort,created_at" +
-          "&order=sort.asc,id.asc",
+          "/rest/v1/papers?status=eq.approved&select=id,title,url,summary,content,category,sort,pinned,created_at" +
+          "&order=pinned.desc,created_at.desc,sort.asc,id.asc",
         { headers: supabaseHeaders() }
       );
       commentsUp = await fetch(

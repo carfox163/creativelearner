@@ -7,11 +7,19 @@
 //
 // 接口：
 //   GET  : 返回本人（author_id = 当前用户）投稿列表，含审核状态与 AI 反馈；不返回他人稿件。
-//   POST : 投稿 → 写库 status='pending'、ai_status='reviewing' → 服务端调 AI 初审：
-//            通过 → ai_status='approved'，status 仍 pending（待人工复核）；
-//            驳回 → ai_status='rejected'，status='rejected'，ai_feedback 记理由。
-//          AI 不可用时不自动驳回，留待人工复核。
+//   POST : 投稿 → 写库 → 立即返回（**不再在本请求里跑 AI 初审**，见下方「2026-12-31 修复」）
+//            管理员（owner / 审稿人）投稿 → status='approved' 免审直接公开；
+//            教师 / 学生投稿 → status='pending' 待人工复核，ai_status 先置空。
+//   POST { action:"ai-review", id } : 单独跑 AI 初审并回写结论（前端在投稿成功后再发一次）。
 // 人工复核由 papers-admin.mjs 持管理员口令处理（通过 → approved，驳回 → rejected）。
+//
+// 【2026-12-31 修复：投稿报「提交失败：Failed to fetch」】
+//   原实现把 AI 初审（15s 超时 + 失败重试一次 ≈ 最长 31s）放在同一个投稿请求里，
+//   Netlify / Cloudflare 的函数墙钟上限（10s / 30s）会被打穿，连接被平台直接掐断：
+//   浏览器侧 fetch 抛 TypeError（Failed to fetch），而库里那条记录其实已经插进去了
+//   （历史数据里 status=approved 但 ai_status 一直停在 reviewing 的条目就是这种情况）。
+//   现在投稿请求只做校验 + 写库，几百毫秒返回；AI 初审拆成独立的第二次请求，
+//   即使 AI 这一步超时或失败，也只是「AI 未出结论、转人工」，绝不会让投稿整体失败。
 // =============================================================
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -171,7 +179,9 @@ function pickAiText(content, summary, title) {
   return "标题：" + String(title || "") + "\n摘要：" + String(summary || "") + "\n正文（前 1600 字）：" + head;
 }
 
-async function aiReview({ title, url, summary, category, content }) {
+async function aiReview({ title, url, summary, category, content }, opts) {
+  const timeoutMs = (opts && opts.timeoutMs) || 8000;
+  const allowRetry = !!(opts && opts.retry);
   const name = process.env.AI_PROVIDER || "siliconflow";
   const prov = PROVIDERS[name] || PROVIDERS.siliconflow;
   const key = process.env[prov.envKey];
@@ -188,7 +198,7 @@ async function aiReview({ title, url, summary, category, content }) {
 
   async function once() {
     const ctl = new AbortController();
-    const timer = setTimeout(function () { ctl.abort(); }, 15000);
+    const timer = setTimeout(function () { ctl.abort(); }, timeoutMs);
     try {
       const up = await fetch(prov.url, {
         method: "POST",
@@ -223,7 +233,8 @@ async function aiReview({ title, url, summary, category, content }) {
   }
 
   let r = await once();
-  if (!r) { await new Promise(function (res) { setTimeout(res, 1200); }); r = await once(); }
+  // 只有调用方明确允许时才重试（独立 ai-review 请求默认不重试，保证整体在函数墙钟内结束）
+  if (!r && allowRetry) { await new Promise(function (res) { setTimeout(res, 1000); }); r = await once(); }
   return r;
 }
 
@@ -257,6 +268,51 @@ export default async (req) => {
 
   let body = {};
   try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
+
+  // 管理员（owner / 审稿人）：投稿免审、直接发布；查重与当日配额一并对管理员放开
+  const isOwner = !!(profile && profile.role === "owner");
+
+  // ---------- 独立 AI 初审：投稿成功后再发一次（短请求，超时也只影响这一步） ----------
+  if (body.action === "ai-review") {
+    const pid = Number(body.id) || 0;
+    if (!pid) return json(400, { error: "缺少稿件编号" });
+    const q = SUPABASE_URL + "/rest/v1/papers?id=eq." + pid +
+      "&select=id,title,url,summary,category,content,status,ai_status" +
+      (isOwner ? "" : ("&author_id=eq." + user.id));
+    const up = await fetch(q, { headers: sbHeaders() });
+    const rows = up.ok ? await up.json().catch(() => []) : [];
+    const paper = Array.isArray(rows) ? rows[0] : null;
+    if (!paper) return json(404, { error: "稿件不存在或无权查看" });
+    if (paper.status === "draft") return json(400, { error: "草稿不做初审" });
+
+    // 先置「审核中」，前端可在「我的投稿」里看到进度
+    await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + pid, {
+      method: "PATCH", headers: sbHeaders(),
+      body: JSON.stringify({ ai_status: "reviewing" })
+    });
+    const review = await aiReview(
+      { title: paper.title, url: paper.url, summary: paper.summary, category: paper.category, content: paper.content },
+      { timeoutMs: 7000 }
+    );
+    let patch;
+    if (review) {
+      patch = review.pass
+        ? { ai_status: "approved", ai_score: review.score, ai_feedback: review.reason || "" }
+        // AI 不通过也不自动驳回（一次误判不能永久卡死）：只记建议，仍交人工复核
+        : { ai_status: "rejected", ai_score: review.score, ai_feedback: review.reason || "" };
+    } else {
+      patch = { ai_status: "skipped", ai_feedback: "AI 初审未完成（超时或暂不可用），已转人工复核" };
+    }
+    const patched = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + pid, {
+      method: "PATCH", headers: sbHeaders(),
+      body: JSON.stringify(patch)
+    });
+    if (!patched.ok) {
+      const data = await patched.json().catch(() => ({}));
+      return json(patched.status, { error: "AI 初审结论回写失败", detail: data });
+    }
+    return json(200, { ok: true, message: review ? "AI 初审已完成" : "AI 初审未完成，已转人工", ai: patch });
+  }
 
   let title = clean(body.title, 120);
   let url = clean(body.url, 500);
@@ -333,19 +389,21 @@ export default async (req) => {
   if (!title) return json(400, { error: "请填写文章标题" });
   if (!url) url = "";
 
-  // 查重：同标题或同链接，且未被驳回
+  // 查重：同标题或同链接，且未被驳回（管理员免审发布，不做查重拦截）
   const norm = url ? normUrl(url) : "";
-  const dupUp = await fetch(
-    SUPABASE_URL + "/rest/v1/papers?select=id,title,url,status",
-    { headers: sbHeaders() }
-  );
-  if (dupUp.ok) {
-    const rows = await dupUp.json().catch(() => []);
-    const dup = (Array.isArray(rows) ? rows : []).find((p) =>
-      p.id !== draftIdIn && p.status !== "rejected" && p.status !== "draft" &&
-      ((norm && normUrl(p.url) === norm) || clean(p.title, 120).replace(/\s+/g, "") === title.replace(/\s+/g, ""))
+  if (!isOwner) {
+    const dupUp = await fetch(
+      SUPABASE_URL + "/rest/v1/papers?select=id,title,url,status",
+      { headers: sbHeaders() }
     );
-    if (dup) return json(409, { error: "该文章或链接已收录，请勿重复投稿" });
+    if (dupUp.ok) {
+      const rows = await dupUp.json().catch(() => []);
+      const dup = (Array.isArray(rows) ? rows : []).find((p) =>
+        p.id !== draftIdIn && p.status !== "rejected" && p.status !== "draft" &&
+        ((norm && normUrl(p.url) === norm) || clean(p.title, 120).replace(/\s+/g, "") === title.replace(/\s+/g, ""))
+      );
+      if (dup) return json(409, { error: "该文章或链接已收录，请勿重复投稿" });
+    }
   }
 
   // 风控：当日投稿上限（管理员不限 / 教师 5 / 学生 2，北京自然日）
@@ -364,16 +422,22 @@ export default async (req) => {
     }
   }
 
-  // 写库：待人工复核
+  // 写库：管理员免审直接公开；教师 / 学生写入待人工复核
+  const now = new Date().toISOString();
   const record = {
     title, url, summary, category, org, contact,
     content: fullText.slice(0, 120000),
     author_id: user.id,
     author_name: authorName,
-    status: "pending",
-    ai_status: "reviewing",
+    status: isOwner ? "approved" : "pending",
+    ai_status: isOwner ? "approved" : null,
     sort: 0
   };
+  if (isOwner) {
+    record.ai_feedback = "管理员（审稿人）投稿，免审直接发布";
+    record.reviewer = "owner";
+    record.reviewed_at = now;
+  }
   let row = null;
   if (draftIdIn) {
     // 发布草稿：改成正式投稿（内容以本次提交为准），不进新条目
@@ -407,30 +471,18 @@ export default async (req) => {
   }
   if (!row || !row.id) return json(500, { error: "投稿失败：未取得条目编号" });
 
-  // AI 初审（不可用则留待人工复核）
-  const review = await aiReview({ title, url, summary, category, content: fullText });
-  let patch;
-  if (review) {
-    if (review.pass) {
-      patch = { ai_status: "approved", ai_score: review.score, ai_feedback: review.reason, status: "pending" };
-    } else {
-      // AI 不通过不再直接驳回（一次误判就永久失效）：标记 AI 建议驳回，仍交人工复核
-      patch = { ai_status: "rejected", ai_score: review.score, ai_feedback: review.reason, status: "pending" };
-    }
-  } else {
-    patch = { ai_status: "reviewing", ai_feedback: "AI 初审暂不可用，转人工复核" };
-  }
-  await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + row.id, {
-    method: "PATCH",
-    headers: sbHeaders(),
-    body: JSON.stringify(patch)
-  });
-
+  // 注意：AI 初审不在这里跑（避免拖垮投稿请求），由前端紧接着发 action:"ai-review"
   return json(200, {
     ok: true,
-    message: review
-      ? (review.pass ? "AI 初审通过，已提交人工复核。" : "AI 初审未通过：" + review.reason)
-      : "已提交，转人工复核。",
-    paper: { id: row.id, status: patch.status, ai_status: patch.ai_status, ai_feedback: patch.ai_feedback }
+    message: isOwner
+      ? "已投稿并直接发布（管理员免审），公开页立即可见。"
+      : "已提交，等待人工复核。",
+    need_ai: !isOwner,
+    paper: {
+      id: row.id,
+      status: record.status,
+      ai_status: record.ai_status,
+      ai_feedback: record.ai_feedback || ""
+    }
   });
 };

@@ -33,6 +33,7 @@
   .tag.讲座{color:#7a5af8;background:#f0ecfb}
   .tag.讲义{color:#a16207;background:#fdf3e3}
   .tag.概念{color:#2b6a58;background:#e7f4ee}
+  .tag.pin{color:#fff;background:var(--accent)}
   .paper-title{font-size:16px;font-weight:800;color:var(--brand-d);flex:1;min-width:200px}
   .paper-url{font-size:12px;color:var(--sub);word-break:break-all;margin-top:4px}
   .paper-summary{font-size:14px;color:var(--ink);margin-top:10px;white-space:pre-wrap}
@@ -134,7 +135,7 @@
     <a href="../../index.html">← 返回主页</a>
     <h1>📄 科研成果论文</h1>
   </div>
-  <p class="intro">汇集 AI 赋能语言教育方向的科研文章、讲座讲话、讲义与学习心得。点击标题可在新窗口阅读；欢迎在每篇文章下留言交流，评论经管理员审核后公开显示。</p>
+  <p class="intro">汇集 AI 赋能语言教育方向的科研文章、讲座讲话、讲义与学习心得。点击标题可在新窗口阅读；欢迎在每篇文章下留言交流，评论经管理员审核后公开显示。列表按<b>发布时间倒序</b>排列（新发的在上），管理员可把重要文章<b>置顶</b>。</p>
 
   <div class="filters" id="filters">
     <button type="button" data-cat="全部" class="active">全部</button>
@@ -151,6 +152,7 @@
 
   <div class="form-card hidden" id="submitForm">
     <h3>投稿科研成果</h3>
+    <div class="msg ok hidden" id="ownerTip" style="margin:0 0 10px">当前是管理员（审稿人）账号：<b>投稿免审，提交后立即公开</b>，不进入人工复核队列。</div>
     <form id="paperForm">
       <label for="fUrl">方式一：贴文章链接，自动读取正文 <span style="font-weight:400;color:var(--sub)">（需登录的文档读不到时，可直接用链接发表，读者点开跳转原文）</span></label>
       <div style="display:flex;gap:8px;align-items:center">
@@ -560,6 +562,10 @@
       var card=document.createElement("div");card.className="card";
 
       var head=document.createElement("div");head.className="paper-head";
+      if(p.pinned){
+        var pinTag=document.createElement("span");pinTag.className="tag pin";pinTag.textContent="置顶";
+        head.appendChild(pinTag);
+      }
       var tag=document.createElement("span");tag.className="tag "+esc(p.category);tag.textContent=esc(p.category);
       var title=document.createElement("span");title.className="paper-title";title.textContent=esc(p.title);
       head.appendChild(tag);head.appendChild(title);
@@ -660,6 +666,7 @@
     if(p.status==="rejected") return {cls:"rejected",text:"已驳回"};
     if(p.ai_status==="reviewing") return {cls:"reviewing",text:"AI 审核中"};
     if(p.ai_status==="rejected") return {cls:"rejected",text:"AI 未通过"};
+    if(p.ai_status==="skipped") return {cls:"pending",text:"待人工复核"};
     return {cls:"pending",text:"待人工复核"};
   }
 
@@ -669,11 +676,36 @@
     return s;
   }
 
+  var ownerTip=document.getElementById("ownerTip");
+  function friendlyErr(err){
+    var m=String((err&&err.message)||err||"");
+    if(/Failed to fetch|NetworkError|Load failed|network|err_/i.test(m)){
+      return "网络中断或服务超时。稿件可能已经写入，请点「我的投稿」确认；若列表里已有这篇，就不要再重复提交。";
+    }
+    return m||"未知错误";
+  }
+  // 投稿成功后单独触发 AI 初审（失败不影响投稿本身）
+  function kickAiReview(id,token){
+    if(!id) return;
+    fetch("/api/papers-submit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+      body:JSON.stringify({action:"ai-review",id:id})
+    }).then(function(r){
+      return r.json().then(function(d){
+        if(r.ok && mineBox && !mineBox.classList.contains("hidden")) loadMine();
+        return d;
+      });
+    }).catch(function(){});
+  }
+
   submitBtn.addEventListener("click",async function(){
     var s=await requireSession(); if(!s) return;
-    if(!fAuthor.value.trim()){
-      var prof=await CLAuth.getProfile().catch(function(){return null;});
-      if(prof&&prof.nickname) fAuthor.value=prof.nickname;
+    if(ownerTip) ownerTip.classList.add("hidden");
+    var prof=await CLAuth.getProfile().catch(function(){return null;});
+    if(prof){
+      if(!fAuthor.value.trim() && (prof.real_name||prof.nickname)) fAuthor.value=prof.real_name||prof.nickname;
+      if(prof.role==="owner"&&ownerTip) ownerTip.classList.remove("hidden");
     }
     submitForm.classList.remove("hidden");
     mineBox.classList.add("hidden");
@@ -781,11 +813,23 @@
       var data=await res.json();
       if(!res.ok) throw new Error(data.error||"投稿失败");
       msg("ok",data.message||"投稿已提交。");
+      var newId=data.paper&&data.paper.id;
+      var needAi=data.need_ai;
       paperForm.reset();draftEditId=0;
       submitForm.classList.add("hidden");
-      loadMine();
       mineBox.classList.remove("hidden");
-    }catch(err){msg("err","提交失败："+err.message);}
+      loadMine();
+      load();                                  // 刷新公开列表（管理员免审时新稿立即出现在最上面）
+      if(needAi) kickAiReview(newId,s.access_token);
+    }catch(err){
+      msg("err","提交失败："+friendlyErr(err));
+      // 网络类失败时稿件可能已入库：顺手把「我的投稿」拉出来给用户自己核对
+      if(/Failed to fetch|NetworkError|Load failed/i.test(String(err&&err.message))){
+        submitForm.classList.add("hidden");
+        mineBox.classList.remove("hidden");
+        loadMine();
+      }
+    }
   });
 
   function renderMine(rows){
