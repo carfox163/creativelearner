@@ -421,6 +421,11 @@ body.show-exzh .qhint{display:block}
 body.show-exzh .qzh{display:block}
 .ansbox{display:none;margin-top:9px;padding:9px 13px;background:var(--amber-soft);border-radius:9px;
   border-left:3px solid #dcc08a;font-size:13.5px;color:#6a4f14;line-height:1.75}
+.qopen{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:20px;background:#eef3fb;
+   color:#3a63a8;font-size:11.5px;letter-spacing:.3px}
+body.show-exzh .qopen{display:inline-block}
+.ansbox.openbox{background:#eef3fb;border-left-color:#b8cfe9;color:#2c4a76}
+.ansbox.openbox .lab{color:#3a63a8}
 .ansbox .lab{font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:#a8761c;font-weight:700;
   display:block;margin-bottom:2px}
 .ansbox .en{font-family:var(--serif);color:#5c4310}
@@ -1248,7 +1253,8 @@ function exCard(u, set){
   } else {
     const isCN = set.dir === 'zh2en';
     body = `<ol class="items">${(set.items||[]).map((it, ii) => {
-      const answered = it.a ? `<div class="ansbox"><span class="lab">参考答案</span>${fmtA(it.a, set.type, it)}</div>` : '';
+      const answered = it.a ? `<div class="ansbox${it.open?' openbox':''}"><span class="lab">${it.open?'参考要点':'参考答案'}</span>${fmtA(it.a, set.type, it)}</div>` : '';
+      const openTag = it.open ? `<div class="qopen">开放题 · 无唯一答案${it.a?'（参考要点见下）':'（可在小组内讨论作答）'}</div>` : '';
       const tf = set.type==='tf' ? `<div class="tfrow" data-tf="${u.id}|${si}|${ii}">
           <button class="tfbtn" data-v="T">T</button><button class="tfbtn" data-v="F">F</button></div>` : '';
       const mc = set.type==='mc' && it.opts ? `<div class="tfrow mcrow" data-tf="${u.id}|${si}|${ii}">` +
@@ -1256,6 +1262,7 @@ function exCard(u, set){
             <span class="ot">${esc(o.en)}</span>${o.zh?`<span class="oz">${esc(o.zh)}</span>`:''}</button>`).join('') + `</div>` : '';
       return `<li><div class="q${isCN?' cn':''}">${fmtQ(it.q)}</div>
         ${it.zh && !isCN ? `<div class="qzh">${esc(it.zh)}</div>` : ''}
+        ${openTag}
         ${it.hint?`<div class="qhint">提示：${esc(it.hint)}</div>`:''}
         ${tf}${mc}${answered}</li>`;
     }).join('')}</ol>`;
