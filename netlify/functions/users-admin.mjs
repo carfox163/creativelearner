@@ -420,6 +420,9 @@ async function fetchClassStudents(actor, cls) {
   return out;
 }
 
+// 自主学习均分只认客观题训练（aalts/aarts 的正确率）
+const PRACTICE_TOOLS = ["aalts", "aarts"];
+
 // 练习记录汇总：传 userIds 时只查这些学生的记录（按班查成绩/名册用，不再全站拉）；
 // 不传时保持全站口径（仅导出等显式全量场景使用），并有上限保护。
 async function fetchRecordMap(userIds) {
