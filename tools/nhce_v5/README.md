@@ -11,6 +11,7 @@ AALTS-QB 模式的「逐题交互 + 即时判分 + 完形多空 + 学情中心 +
   - 答案统一（字母串 / 文本）、空壳块删除（ls1-u3-g7、ls2-u3-g7、ls2-u4-g7）
   - 规则解析：缺失解析的客观题按原文最相邻句自动生成「X 正确。依据：…」，打 `exAuto=1`（页面标注仅供参考）
 - `build.py [--apply]`：`head(册名替换)+course+listen(按册子集)+app.js+app_v5.js+tail` → `out/nhce*/student.html`；`--apply` 写回 `app/nhce*/student.html`。
+- `p2.py` + `p2_zh.json`：P2 内容补齐合并（题目译文 2471 题 → 解析末尾追加「题目译文：…」；24 篇 ls2 核心听力篇目的译文/词汇/长难句解析；ls1 24 篇解析由占位升级为真实意群拆解）。`p2.py` 幂等合并进 `data/listen.v5.json`。
 - `src/app.js`：v4 原引擎（原样保留，便于回退/对照）。
 - `src/app_v5.js`：v5 追加层（覆盖 `qbItems/qbScore/qbSubmit/qbRedo/qbInlineHtml/qbRedraw/qbQueue/qbExportPaper/renderUnit/renderSidebar`；新增学情中心抽屉、随机组卷、题库搜索、键盘无障碍、打印样式、hash 深链）。
 
@@ -19,9 +20,10 @@ AALTS-QB 模式的「逐题交互 + 即时判分 + 完形多空 + 学情中心 +
 git show 83b7876b:app/nhcerw1/student.html > /tmp/old_rw1.html
 python3 extract.py /tmp/old_rw1.html   # 需要四册旧页面时，把 old_root 指向含 app/nhce*/ 的目录
 python3 enhance.py
+python3 p2.py
 python3 build.py --apply
 ```
-数据快照（`data/`、`out/`）不入库，可由上面三步重建。
+数据快照（`data/`、`out/`）不入库，可由上面三步重建（`p2_zh.json` 为 P2 补齐数据，已入库）。
 
 ## v5 数据口径
 - 块 95（rw1/rw2 各 24、ls1 25、ls2 22）；篇 477；题 2903；自动判分 2702、自评 201。
