@@ -647,6 +647,17 @@ body.focus-mode .para.playing{opacity:1}
 <script src="/assets/cl-auth.js?v=20261230b"></script>
 <script src="/assets/cl-account-bar.js?v=20261231"></script>
 <script src="/assets/cl-listen.js?v=20261231"></script>
+<style id="qb-entry-css">
+.qbside{margin:8px 0 2px !important;text-decoration:none;background:#1f7a8c !important;border-color:#1f7a8c !important;color:#fff !important;font-weight:600}
+.qbside:hover{filter:brightness(1.08);color:#fff !important}
+.qbgo{margin-left:auto;font-size:12.5px;line-height:1.6;padding:2px 12px;border-radius:999px;border:1px solid #1f7a8c;color:#1f7a8c;text-decoration:none;white-space:nowrap;font-weight:600;transition:.15s}
+.qbgo:hover{background:#1f7a8c;color:#fff}
+.home-qbwrap{margin-top:18px;position:relative;z-index:1}
+.qbhome{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 20px;border-radius:14px;background:#1f7a8c;color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;box-shadow:0 6px 18px rgba(31,122,140,.28);transition:.15s}
+.qbhome span{font-weight:400;font-size:12.5px;opacity:.92}
+.qbhome:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@media(max-width:720px){.qbgo{font-size:12px;padding:1px 9px}}
+</style>
 </head>
 <body>
 <script>window.addEventListener('DOMContentLoaded',function(){if(window.CLListen)CLListen.mountBanner();});</script>
@@ -667,6 +678,7 @@ body.focus-mode .para.playing{opacity:1}
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6l6 5.2v7.6H9.4V9.8H6.6v4.6H2V6.8z"/></svg>
       目录首页
     </button>
+    <a class="homebtn qbside" href="qb.html" title="QB 精练模式：逐题作答 · 自动判分 · 复盘讲解 · 朗读原文">🎯 QB 精练模式</a>
     <div id="doclist"></div>
     <div class="divider"></div>
     <div class="navtitle">本单元目录</div>
@@ -785,6 +797,7 @@ function homeHTML(){
       ${stat(DATA.length, '个单元')}${stat(tot.passages, '篇课文')}
       ${stat(tot.vocab, '个重点词条')}${stat(tot.sets, '组练习')}${stat(tot.items, '道题目')}
     </div>
+    <div class="home-qbwrap"><a class="qbhome" href="qb.html"><b>🎯 进入 QB 精练模式</b><span>全册练习结构化题库 · 逐题作答 · 自动判分 · 复盘讲解 · 原文朗读</span></a></div>
   </section>
   ${sections}
   <section class="home-tips">
@@ -1296,7 +1309,7 @@ function vocabBlock(list, id, titleZh, titleEn, withSearch){
 /* ---------- 练习区 ---------- */
 function exSection(u, sets, key, lab){
   const sec = el('section','block'); sec.id = u.id+'-'+key+'-ex';
-  sec.innerHTML = `<div class="blockhead"><h3>${esc(lab[0])}<span>${esc(lab[1])}</span></h3></div>`;
+  sec.innerHTML = `<div class="blockhead"><h3>${esc(lab[0])}<span>${esc(lab[1])}</span></h3><a class="qbgo" href="qb.html#${u.id}-${key}" title="到 QB 精练模式做本板块练习">🎯 QB 精练</a></div>`;
   sets.forEach(s => sec.appendChild(exCard(u, s)));
   return sec;
 }
