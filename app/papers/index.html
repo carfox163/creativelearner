@@ -17,13 +17,18 @@
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
   .top a{color:var(--brand);text-decoration:none;font-size:14px;font-weight:700}
   .top h1{font-size:20px;font-weight:900;color:var(--brand-d)}
-  .intro{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .intro{font-size:13px;color:var(--sub);margin-bottom:14px}
+  /* 检索框 */
+  .search-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .search-row input{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-family:inherit;background:#fff}
+  .search-row input:focus{outline:2px solid rgba(31,122,140,.25);border-color:var(--brand)}
+  .count{font-size:12.5px;color:var(--sub);margin:0 0 12px 4px}
+  .count b{color:var(--brand-d)}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
   .filters button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
   .filters button.active{background:var(--brand);border-color:var(--brand);color:#fff}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
   .paper-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
-  /* 移动端：分类与操作按钮补足触摸高度，避免小于 28px 的手指目标 */
   @media(max-width:720px){
     .filters button{min-height:34px;padding:8px 14px}
     .paper-actions .btn{min-height:36px}
@@ -34,13 +39,16 @@
   .tag.讲义{color:#a16207;background:#fdf3e3}
   .tag.概念{color:#2b6a58;background:#e7f4ee}
   .tag.pin{color:#fff;background:var(--accent)}
-  .paper-title{font-size:16px;font-weight:800;color:var(--brand-d);flex:1;min-width:200px}
-  .paper-url{font-size:12px;color:var(--sub);word-break:break-all;margin-top:4px}
+  .paper-title{font-size:16px;font-weight:800;color:var(--brand-d);flex:1;min-width:200px;cursor:pointer}
+  .paper-meta{font-size:12.5px;color:var(--sub);margin-top:8px;display:flex;gap:4px 14px;flex-wrap:wrap}
+  .paper-meta b{color:#3d5563;font-weight:700}
   .paper-summary{font-size:14px;color:var(--ink);margin-top:10px;white-space:pre-wrap}
   .paper-actions{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .btn{border:none;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
   .btn-primary{background:var(--brand);color:#fff}
   .btn-ghost{background:#eef3f5;color:var(--ink)}
+  .btn.danger{background:#fbeae8;color:var(--bad)}
+  .btn:disabled{opacity:.6;cursor:default}
   .comment-toggle{background:none;border:none;color:var(--brand);font-size:13px;font-weight:700;cursor:pointer;padding:4px 0}
   .comments{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
   .comments h3{font-size:14px;font-weight:800;color:var(--brand-d);margin-bottom:10px}
@@ -50,27 +58,37 @@
   .post-time{font-size:12px;color:var(--sub)}
   .post-body{font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
   .empty{color:var(--sub);font-size:13px;padding:8px 0}
-  label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}
-  input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
-  textarea{min-height:84px;resize:vertical}
-  .form-actions{margin-top:12px;display:flex;gap:10px;justify-content:flex-end}
+  label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+  label .req{color:var(--bad);font-weight:800}
+  label .opt{font-weight:400;color:var(--sub);font-size:12px}
+  label .opt-b{font-weight:400;color:var(--brand);font-size:12px}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-family:inherit;background:#fff}
+  textarea{min-height:84px;resize:vertical;line-height:1.7}
+  #fContent{min-height:240px}
+  .form-actions{margin-top:14px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   .msg{margin-top:10px;font-size:13px;min-height:18px}
   .msg.ok{color:var(--good)}
   .msg.err{color:var(--bad)}
   .foot{margin-top:30px;text-align:center;color:var(--sub);font-size:12px}
-  .hidden{display:none}
+  .hidden{display:none !important}
   .submit-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
   .form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
-  .form-card label{margin-top:10px}
+  .form-card h3{font-size:17px;font-weight:900;color:var(--brand-d);margin-bottom:6px}
   .row{display:flex;gap:12px;flex-wrap:wrap}
   .row>div{flex:1;min-width:160px}
-  .form-actions{margin-top:14px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
   .decl{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.6}
+  .tool-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+  .tool-row .btn{padding:7px 12px;font-size:13px}
+  .field-hint{font-size:12px;color:var(--sub);margin:4px 0 0 2px}
+  .edit-banner{background:#fff8e6;border:1px solid #f3d9a4;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .edit-banner span{flex:1;min-width:200px}
   .mine-item{background:#f8fbfc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
   .mine-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
   .mine-title{font-weight:800;color:var(--brand-d);flex:1;min-width:180px}
   .mine-meta{font-size:12px;color:var(--sub)}
   .mine-feedback{font-size:13px;color:var(--ink);margin-top:6px;white-space:pre-wrap}
+  .rev-note{font-size:12.5px;color:#8a5a00;background:#fdf3e3;border-radius:8px;padding:6px 10px;margin-top:8px;line-height:1.6}
+  .rev-note.ok{color:#1f6b4a;background:#e7f4ee}
   .st{display:inline-flex;font-size:11px;font-weight:800;border-radius:999px;padding:2px 10px}
   .st.pending{color:var(--accent);background:#fdf3e3}
   .st.approved{color:var(--good);background:#e7f4ee}
@@ -79,55 +97,8 @@
   .st.draft{color:#6b7280;background:#eef1f4}
   .mine-ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .mine-ops .btn{padding:6px 12px;font-size:12.5px}
-  .mine-ops .btn.danger{background:#fbeae8;color:var(--bad)}
-  /* 阅读 / 预览器（右上角关闭、可切底色、自动排版） */
-  .reader-mask{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:18px}
-  .reader{background:#fff;border-radius:16px;max-width:880px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.35)}
-  .reader-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#fbfdfe}
-  .reader-bar h3{font-size:15px;font-weight:800;color:var(--brand-d);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .reader-x{border:none;background:#eef3f5;border-radius:10px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;flex:none;color:var(--ink)}
-  .reader-x:hover{background:#e2ecef}
-  .reader.full{max-width:100%;max-height:100vh;width:100%;height:100%;border-radius:0}
-  .reader-mask.fullpad{padding:0}
-  .reader-fs{display:inline-flex;align-items:center;gap:4px;flex:none}
-  .reader-fs button{border:none;background:#eef3f5;border-radius:9px;width:30px;height:30px;font-size:15px;font-weight:800;cursor:pointer;color:var(--ink)}
-  .reader-fs button:hover{background:#e2ecef}
-  .reader-fs .fs-val{font-size:12.5px;font-weight:700;color:var(--sub);min-width:42px;text-align:center}
-  .reader-full-btn{border:none;background:#eef3f5;border-radius:10px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;flex:none;color:var(--ink)}
-  .reader-full-btn:hover{background:#e2ecef}
-  .theme-strip{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--sub);flex:none}
-  .theme-strip button{border:1px solid var(--line);border-radius:999px;width:22px;height:22px;cursor:pointer;padding:0}
-  .theme-strip button.on{outline:2px solid var(--brand);outline-offset:1px}
-  .reader-body{overflow:auto;padding:24px 28px 44px;line-height:1.95;font-size:15.5px;white-space:normal}
-  .reader-body.bg-white{background:#fff;color:#1d2b34}
-  .reader-body.bg-warm{background:#fdf9ef;color:#3a3226}
-  .reader-body.bg-green{background:#eef6ef;color:#243027}
-  .reader-body h1{font-size:21px;font-weight:900;margin:0 0 14px;line-height:1.5}
-  .reader-body h2{font-size:17.5px;font-weight:800;margin:22px 0 8px;color:#155866}
-  .reader-body h3{font-size:15.5px;font-weight:800;margin:16px 0 6px}
-  .reader-body p{margin:0 0 12px;text-indent:2em}
-  .reader-body p.plain,.reader-body li,.reader-body blockquote p{text-indent:0}
-  .reader-body ul,.reader-body ol{padding-left:1.7em;margin:0 0 12px}
-  .reader-body blockquote{border-left:3px solid var(--brand);background:rgba(31,122,140,.07);margin:0 0 12px;padding:8px 14px;border-radius:0 8px 8px 0}
-  .reader-body code{background:rgba(15,23,42,.07);border-radius:4px;padding:1px 5px;font-size:.92em;font-family:ui-monospace,Menlo,Consolas,monospace}
-  .reader-body pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow:auto;margin:0 0 12px;font-size:13px;line-height:1.7}
-  .reader-body pre code{background:none;color:inherit;padding:0}
-  .reader-body hr{border:none;border-top:1px dashed rgba(15,23,42,.2);margin:20px 0}
-  .reader-body a{color:var(--brand);word-break:break-all}
-  .reader-tip{font-size:12px;color:var(--sub);padding:0 16px 10px}
-  /* 论文排版（纯文本结构化后的呈现） */
-  .reader-body.paper{font-size:15.5px;line-height:1.95;letter-spacing:.2px}
-  .reader-body.paper h1{font-size:22px;font-weight:900;text-align:center;margin:2px 0 18px;line-height:1.45}
-  .reader-body.paper h1 .sub{display:block;font-size:15.5px;font-weight:700;color:#3f5260;margin-top:8px;line-height:1.6}
-  .reader-body.paper h2{font-size:17px;font-weight:800;margin:24px 0 10px;color:#155866;border-left:4px solid var(--brand);padding-left:9px;text-indent:0}
-  .reader-body.paper h3{font-size:15.5px;font-weight:700;margin:18px 0 8px;color:#1f5a68;text-indent:0}
-  .reader-body.paper .pp-abs{background:rgba(31,122,140,.07);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 12px}
-  .reader-body.paper .pp-abs b{display:block;font-size:13px;color:var(--brand-d);letter-spacing:2px;margin-bottom:5px}
-  .reader-body.paper p{margin:0 0 10px;text-indent:2em;text-align:justify}
-  .reader-body.paper p.noind,.reader-body.paper .pp-abs p{text-indent:0}
-  .reader-body.paper .pp-meta{font-size:14px;color:#41535f;text-indent:0;margin:0 0 6px;text-align:left}
-  .reader-body.paper .pp-meta b{font-weight:700;color:#2c3f4b}
 </style>
+<link rel="stylesheet" href="papers-core.css?v=20270101">
 </head>
 <body>
 <div class="wrap">
@@ -135,7 +106,12 @@
     <a href="../../index.html">← 返回主页</a>
     <h1>📄 科研成果论文</h1>
   </div>
-  <p class="intro">汇集 AI 赋能语言教育方向的科研文章、讲座讲话、讲义与学习心得。点击标题可在新窗口阅读；欢迎在每篇文章下留言交流，评论经管理员审核后公开显示。列表按<b>发布时间倒序</b>排列（新发的在上），管理员可把重要文章<b>置顶</b>。</p>
+  <p class="intro">汇集 AI 赋能语言教育方向的科研文章、讲座讲话、讲义与学习心得。列表按<b>发布时间倒序</b>排列（新发的在上），管理员可把重要文章<b>置顶</b>；每篇显示<b>作者（投稿人）</b>与<b>发布时间</b>，可直接<b>检索</b>。点击标题或「站内阅读」打开排版后的全文，欢迎在每篇文章下留言交流（评论经管理员审核后公开显示）。</p>
+
+  <div class="search-row">
+    <input type="search" id="q" autocomplete="off" placeholder="🔍 检索：题目 / 作者 / 摘要 / 关键字 / 正文…">
+    <button type="button" class="btn btn-ghost" id="qClear">清空</button>
+  </div>
 
   <div class="filters" id="filters">
     <button type="button" data-cat="全部" class="active">全部</button>
@@ -144,6 +120,7 @@
     <button type="button" data-cat="讲义">讲义</button>
     <button type="button" data-cat="概念">概念</button>
   </div>
+  <div class="count" id="count"></div>
 
   <div class="submit-bar">
     <button type="button" class="btn btn-primary" id="submitBtn">✍️ 我要投稿</button>
@@ -151,21 +128,38 @@
   </div>
 
   <div class="form-card hidden" id="submitForm">
-    <h3>投稿科研成果</h3>
+    <h3 id="formTitle">投稿科研成果</h3>
+    <div class="edit-banner hidden" id="editBanner">
+      <span id="editBannerText"></span>
+      <button type="button" class="btn btn-ghost" id="editCancel">退出修改</button>
+    </div>
     <div class="msg ok hidden" id="ownerTip" style="margin:0 0 10px">当前是管理员（审稿人）账号：<b>投稿免审，提交后立即公开</b>，不进入人工复核队列。</div>
     <form id="paperForm">
-      <label for="fUrl">方式一：贴文章链接，自动读取正文 <span style="font-weight:400;color:var(--sub)">（需登录的文档读不到时，可直接用链接发表，读者点开跳转原文）</span></label>
+      <label for="fUrl">文章链接 <span class="opt">（选填：飞书文档 / 公众号 / 网页，用于读取正文或作为「原文」跳转）</span></label>
       <div style="display:flex;gap:8px;align-items:center">
-        <input type="text" id="fUrl" maxlength="500" placeholder="https://…（飞书文档 / 公众号 / 网页）" style="flex:1">
+        <input type="text" id="fUrl" maxlength="500" placeholder="https://…（可直接粘贴整段分享文案，自动识别其中链接）" style="flex:1">
         <button type="button" class="btn btn-ghost" id="fetchBtn" style="white-space:nowrap">读取正文</button>
       </div>
       <div class="msg" id="fetchMsg" style="min-height:0"></div>
-      <label for="fContent">方式二：整篇粘贴正文 <span style="font-weight:400;color:var(--muted)">（也可以先用上面的链接自动读取，再在这里修改）</span></label>
-      <textarea id="fContent" spellcheck="false" style="min-height:200px" placeholder="把文章全文粘到这里，一键投稿。正文（或链接）二者填一个即可。"></textarea>
-      <label for="fTitle">标题（选填，留空自动取正文第一行）</label>
+
+      <label>快捷录入 <span class="opt">（整篇粘贴或导入 txt，系统自动识别题目 / 摘要 / 关键字 / 正文 / 参考文献 / 项目说明 / 备注并自动排版）</span></label>
+      <div class="tool-row">
+        <button type="button" class="btn btn-ghost" id="btnPaste">📋 一键粘贴并自动排版</button>
+        <button type="button" class="btn btn-ghost" id="btnImport">📄 导入 txt 文档</button>
+        <button type="button" class="btn btn-ghost" id="btnFormat">✨ 自动排版</button>
+        <input type="file" id="txtFile" accept=".txt,.md,.text,text/plain" class="hidden">
+      </div>
+      <div class="msg" id="toolMsg" style="min-height:0"></div>
+
+      <label for="fTitle">题目 <span class="req">*</span> <span class="opt">（必填；副标题可写成「主标题——副标题」）</span></label>
       <input type="text" id="fTitle" maxlength="120" placeholder="文章标题">
-      <label for="fSummary">摘要（可选）</label>
-      <textarea id="fSummary" maxlength="300" placeholder="一句话简介"></textarea>
+
+      <label for="fSummary">摘要 <span class="req">*</span> <span class="opt">（必填，简介全文核心内容，最多 1000 字）</span></label>
+      <textarea id="fSummary" maxlength="1000" placeholder="摘要（必填）"></textarea>
+
+      <label for="fKeywords">关键字 <span class="opt">（可选，用分号或逗号分隔，如：生成式人工智能；大学英语；写作教学）</span></label>
+      <input type="text" id="fKeywords" maxlength="300" placeholder="关键字（选填）">
+
       <div class="row">
         <div>
           <label for="fCategory">分类</label>
@@ -174,11 +168,25 @@
             <option value="讲义">讲义</option><option value="概念">概念</option>
           </select>
         </div>
-        <div><label for="fAuthor">署名</label><input type="text" id="fAuthor" maxlength="30" placeholder="展示昵称"></div>
+        <div><label for="fAuthor">署名 <span class="opt">（作者 / 投稿人，对外展示）</span></label><input type="text" id="fAuthor" maxlength="30" placeholder="展示昵称"></div>
       </div>
+
+      <label for="fContent">正文 <span class="req">*</span> <span class="opt-b">（必填；可整篇粘贴，粘贴后会自动识别并排版）</span></label>
+      <textarea id="fContent" spellcheck="false" style="min-height:240px" placeholder="把文章全文粘到这里（Ctrl+V）。系统会自动识别标题行、一、二级小标题、摘要、关键词、参考文献…并自动排版；识别结果会分别填到上面的题目 / 摘要 / 关键字等框里，可再手工修改。"></textarea>
+      <div class="field-hint">小技巧：粘到「正文」框后约 1 秒自动排版；也可点上面的「✨ 自动排版」立即整理。</div>
+
+      <label for="fRefs">参考文献 <span class="opt">（可选，一行一条，如 [1] 作者. 题名[J]. 刊名, 年(期): 页码.）</span></label>
+      <textarea id="fRefs" spellcheck="false" style="min-height:96px" placeholder="参考文献（选填）"></textarea>
+
+      <label for="fProject">项目说明 <span class="opt">（可选，基金项目 / 课题来源 / 致谢资助说明等）</span></label>
+      <textarea id="fProject" maxlength="2000" style="min-height:64px" placeholder="项目说明（选填）"></textarea>
+
+      <label for="fRemarks">备注 <span class="opt">（可选，宣讲说明、作者说明等）</span></label>
+      <textarea id="fRemarks" maxlength="2000" style="min-height:64px" placeholder="备注（选填）"></textarea>
+
       <div class="row">
-        <div><label for="fOrg">单位（仅后台可见）</label><input type="text" id="fOrg" maxlength="60" placeholder="单位 / 学校（选填）"></div>
-        <div><label for="fContact">联系方式（邮箱 / 微信，仅后台可见）</label><input type="text" id="fContact" maxlength="60" placeholder="选填"></div>
+        <div><label for="fOrg">单位 <span class="opt">（仅后台可见）</span></label><input type="text" id="fOrg" maxlength="60" placeholder="单位 / 学校（选填）"></div>
+        <div><label for="fContact">联系方式 <span class="opt">（邮箱 / 微信，仅后台可见）</span></label><input type="text" id="fContact" maxlength="60" placeholder="选填"></div>
       </div>
       <div class="decl">投稿即表示你确认内容为原创或已取得转载授权；文章仅代表作者观点，AI 辅助审核，不代表平台立场。</div>
       <div class="form-actions">
@@ -193,6 +201,7 @@
 
   <div class="hidden" id="mineBox">
     <h3 style="font-size:15px;font-weight:800;color:var(--brand-d);margin-bottom:10px">我的投稿</h3>
+    <div class="msg" id="mineMsg" style="margin:0 0 10px"></div>
     <div id="mineList"><div class="empty">加载中…</div></div>
   </div>
 
@@ -205,405 +214,169 @@
 
 <script src="/assets/cl-auth.js?v=20270101"></script>
 <script src="/assets/cl-account-bar.js?v=20270101"></script>
+<script src="papers-core.js?v=20270101"></script>
 <script>
 (function(){
-  var list=document.getElementById("paperList");
-  var filters=document.getElementById("filters");
-  var ALL=[];
-  var currentCat="全部";
+  var P = window.CLPaper;
+  var escHtml = P.escHtml;
 
-  function fmtTime(iso){
-    if(!iso) return "";
-    var d=new Date(iso);
-    if(isNaN(d.getTime())) return iso;
-    function p(n){return (n<10?"0":"")+n;}
-    return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
-  }
-  function esc(s){return String(s==null?"":s);}
-  function escUrl(u){return esc(u).replace(/"/g,"&quot;");}
+  var list = document.getElementById("paperList");
+  var filters = document.getElementById("filters");
+  var countEl = document.getElementById("count");
+  var qInput = document.getElementById("q");
+  var ALL = [];
+  var currentCat = "全部";
+  var currentQ = "";
 
-  /* ---------------- Markdown 轻渲染（无依赖，够用即止） ---------------- */
-  function escHtml(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-  function inlineMd(t){
-    return t
-      .replace(/`([^`]+)`/g,function(_,c){return "<code>"+c+"</code>";})
-      .replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
-      .replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<i>$2</i>")
-      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,function(_,t,u){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';});
-  }
-  function mdToHtml(src){
-    var raw=String(src||"").replace(/\r\n/g,"\n").split("\n");
-    var out=[], inCode=false, inList=false, inQuote=false, para=[];
-    function flushPara(){
-      if(!para.length)return;
-      var txt=para.join(" ").trim();
-      if(txt) out.push("<p>"+inlineMd(escHtml(txt))+"</p>");
-      para=[];
-    }
-    function closeList(){ if(inList){ out.push(inList==="ol"?"</ol>":"</ul>"); inList=false; } }
-    function closeQuote(){ if(inQuote){ out.push("</blockquote>"); inQuote=false; } }
-    for(var i=0;i<raw.length;i++){
-      var line=raw[i];
-      if(/^```/.test(line.trim())){
-        if(inCode){ out.push("</pre>"); inCode=false; }
-        else{ flushPara();closeList();closeQuote(); out.push("<pre><code>"); inCode=true; }
-        continue;
-      }
-      if(inCode){ out.push(escHtml(line)); continue; }
-      if(!line.trim()){ flushPara();closeList();closeQuote(); continue; }
-      var m;
-      if((m=line.match(/^(#{1,4})\s+(.*)$/))){
-        flushPara();closeList();closeQuote();
-        var lv=Math.min(m[1].length,3);
-        out.push("<h"+lv+">"+inlineMd(escHtml(m[2].trim()))+"</h"+lv+">");
-        continue;
-      }
-      if(/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)||/^---+$/.test(line.trim())){
-        flushPara();closeList();closeQuote(); out.push("<hr>"); continue;
-      }
-      if(/^>\s?/.test(line)){
-        flushPara();closeList();
-        if(!inQuote){ out.push("<blockquote>"); inQuote=true; }
-        out.push("<p>"+inlineMd(escHtml(line.replace(/^>\s?/,"")))+"</p>");
-        continue;
-      }
-      if((m=line.match(/^\s*[-*+]\s+(.*)$/))){
-        flushPara();closeQuote();
-        if(inList!=="ul"){ closeList(); out.push("<ul>"); inList="ul"; }
-        out.push("<li>"+inlineMd(escHtml(m[1]))+"</li>");
-        continue;
-      }
-      if((m=line.match(/^\s*\d+[.、)]\s+(.*)$/))){
-        flushPara();closeQuote();
-        if(inList!=="ol"){ closeList(); out.push("<ol>"); inList="ol"; }
-        out.push("<li>"+inlineMd(escHtml(m[1]))+"</li>");
-        continue;
-      }
-      para.push(line.trim());
-    }
-    flushPara();closeList();closeQuote();
-    if(inCode) out.push("</pre>");
-    if(!out.length && String(src||"").trim()) out.push("<p>"+inlineMd(escHtml(String(src).trim()))+"</p>");
-    return out.join("\n").replace(/<p><\/p>/g,"");
-  }
-
-  /* ---------------- 论文专用排版：纯文本 → 结构化（标题居中加粗、摘要块、各级标题加粗、逐行分段） ----------------
-     论文正文多为从网页/Word 粘贴的纯文本，没有 # 标记；mdToHtml 会把相邻行合并成一段，
-     导致"标题 + 副标题 + 摘要 + 关键词"粘成一坨。这里按行判断结构，逐行成段，绝不合并。 */
-  function paperToHtml(src){
-    var lines=String(src||"").replace(/\r\n/g,"\n").split("\n").map(function(l){
-      return l.replace(/[\s\u3000]+$/,"").replace(/^[\s\u3000]+/,"");
-    });
-    var out=[], i=0, inRef=false;
-    var reNumAr=/^(\d+(?:[.．]\d+)*)[.、．]\s*(.+)$/;
-    var reCn=/^([一二三四五六七八九十]+)[、.．]\s*(.+)$/;
-    var reParen=/^[（(]([一二三四五六七八九十]+)[）)]\s*(.+)$/;
-    var reAbs=/^(摘\s*要|内\s*容\s*摘\s*要|Abstract|ABSTRACT)\s*[:：]?\s*/;
-    var reKey=/^(关\s*键\s*[词字]|Key\s*words?|KEY\s*WORDS?)\s*[:：]\s*/i;
-    var reMeta=/^(中图分类号|文献标识码|文章编号|DOI|收稿日期|修回日期|基金项目|作者简介|作者单位|责任编辑)\s*[:：]?/i;
-
-    while(i<lines.length && !lines[i]) i++;
-    // 1) 主标题 + 副标题（副标题可能是下一行以破折号开头，也可能同行用破折号连接）
-    //    首行本身是「摘要／关键词」时说明这篇只有摘要没有正文，不做标题提取
-    if(i<lines.length && !reAbs.test(lines[i]) && !reKey.test(lines[i])){
-      var t=lines[i], sub="";
-      var mt=t.match(/^(.{2,80}?)\s*[—–]{2,}\s*(.{2,80})$/);
-      if(mt){ t=mt[1]; sub=mt[2]; i++; }
-      else{
-        i++;
-        while(i<lines.length && !lines[i]) i++;
-        if(i<lines.length && /^[—–-]{1,4}\s*\S/.test(lines[i]) && lines[i].length<=80){
-          sub=lines[i].replace(/^[—–-]+\s*/,""); i++;
-        }
-      }
-      out.push('<h1>'+escHtml(t)+(sub?('<span class="sub">'+escHtml(sub)+'</span>'):'')+'</h1>');
-    }
-
-    for(;i<lines.length;i++){
-      var line=lines[i];
-      if(!line){ continue; }
-      // 摘要（标签后可能紧跟正文，也可能单独成行、正文在后面若干行）
-      if(reAbs.test(line)){
-        var rest=line.replace(reAbs,"");
-        if(!rest){
-          var buf=[], j=i+1;
-          while(j<lines.length){
-            var nx=lines[j];
-            if(!nx){ if(buf.length) break; j++; continue; }
-            if(reKey.test(nx)||reNumAr.test(nx)||reCn.test(nx)||reParen.test(nx)) break;
-            buf.push(nx); j++;
-            if(buf.join("").length>600) break;
-          }
-          rest=buf.join(""); i=j-1;
-        }
-        out.push('<div class="pp-abs"><b>摘　要</b><p>'+inlineMd(escHtml(rest))+'</p></div>');
-        continue;
-      }
-      // 关键词
-      if(reKey.test(line)){
-        out.push('<p class="pp-meta"><b>关键词：</b>'+escHtml(line.replace(reKey,""))+'</p>');
-        continue;
-      }
-      // 中图分类号 / 文献标识码 等刊头信息
-      if(reMeta.test(line)){
-        out.push('<p class="pp-meta">'+escHtml(line)+'</p>');
-        continue;
-      }
-      // 参考文献区：本行及之后全部按段落处理，避免条目被误判成标题
-      if(/^(参考文献|注释|References|REFERENCES|Bibliography)\s*[:：]?$/.test(line)){
-        inRef=true;
-        out.push('<h2>'+escHtml(line)+'</h2>'); continue;
-      }
-      if(inRef){
-        out.push('<p class="pp-ref">'+inlineMd(escHtml(line))+'</p>'); continue;
-      }
-      // 文献条目（[M]/[J]/[EB-OL] 等）与 [1] 编号行，一律当段落
-      if(/^\[\d+\]|\[[MJCNSDRP]{1,2}\]|\[EB\/(OL|M)\]|\[Z\]/.test(line)){
-        out.push('<p class="pp-ref">'+inlineMd(escHtml(line))+'</p>'); continue;
-      }
-      var isParaEnd=/[。；;]$/.test(line);
-      // 标题候选行：太长的句子（含两个以上逗号或句点）不当标题
-      var looksSentence=(line.match(/[，,]/g)||[]).length>=2 || (line.match(/[.]/g)||[]).length>=3;
-      // 中文数字一级标题：一、引言
-      if(!looksSentence && reCn.test(line) && line.length<=40 && !isParaEnd){
-        out.push('<h2>'+escHtml(line)+'</h2>'); continue;
-      }
-      // 括号中文数字二级标题：（一）xxx
-      if(!looksSentence && reParen.test(line) && line.length<=40 && !isParaEnd){
-        out.push('<h3>'+escHtml(line)+'</h3>'); continue;
-      }
-      // 阿拉伯数字标题：1. 引言 / 2.1 实践样态 / 3、结论
-      var ma=line.match(reNumAr);
-      if(!looksSentence && ma && line.length<=45 && !isParaEnd){
-        var lv=(ma[1].indexOf(".")>=0||ma[1].indexOf("．")>=0)?3:2;
-        out.push('<h'+lv+'>'+escHtml(line)+'</h'+lv+'>'); continue;
-      }
-      // 全大写英文小标题（INTRODUCTION 之类）
-      if(/^[A-Z][A-Z\s&,'\-]{4,60}$/.test(line) && line.split(/\s+/).length<=8){
-        out.push('<h2>'+escHtml(line)+'</h2>'); continue;
-      }
-      out.push('<p>'+inlineMd(escHtml(line))+'</p>');
-    }
-    return out.join("\n");
-  }
-
-  // 正文若是 Markdown（带 # 标题），仍走 Markdown；否则按论文纯文本结构化
-  function paperBodyHtml(src){
-    var s=String(src||"");
-    if(/^#{1,4}\s+\S/m.test(s)) return mdToHtml(s);
-    return paperToHtml(s);
-  }
-
-  /* ---------------- 通用阅读 / 预览器：右上角关闭、底色可选、自动排版 ---------------- */
-  var READER_BG_KEY="cl_reader_bg";
-  function readerBg(){ try{ return localStorage.getItem(READER_BG_KEY)||"bg-white"; }catch(e){ return "bg-white"; } }
-  var READER_FS_KEY="cl_reader_fs";
-  function readerFs(){ var k=parseFloat(localStorage.getItem(READER_FS_KEY)||"1"); return (isNaN(k)||k<0.85||k>1.4)?1:k; }
-  function openReader(title, text, url, mode){
-    var isPaper = mode==="paper";
-    var fsK = readerFs();
-    var body = document.createElement("div");
-    var mask=document.createElement("div"); mask.className="reader-mask";
-    var box=document.createElement("div"); box.className="reader";
-    var bar=document.createElement("div"); bar.className="reader-bar";
-    var h=document.createElement("h3"); h.textContent=title||"阅读";
-    var strip=document.createElement("div"); strip.className="theme-strip";
-    var label=document.createElement("span"); label.textContent="底色";
-    strip.appendChild(label);
-    [["bg-white","#ffffff","白"],["bg-warm","#fdf9ef","米"],["bg-green","#eef6ef","绿"]].forEach(function(t){
-      var b=document.createElement("button"); b.type="button"; b.title=t[2];
-      b.style.background=t[1]; b.setAttribute("data-bg",t[0]);
-      if(t[0]===readerBg()) b.classList.add("on");
-      b.addEventListener("click",function(){
-        box.querySelectorAll("[data-bg]").forEach(function(x){x.classList.remove("on");});
-        b.classList.add("on");
-        body.className="reader-body "+t[0]+(isPaper?" paper":"");
-        applyFs();
-        try{ localStorage.setItem(READER_BG_KEY,t[0]); }catch(e){}
-      });
-      strip.appendChild(b);
-    });
-    // 字号调节（记忆系数，正文随比例缩放）
-    var fsGroup=document.createElement("div"); fsGroup.className="reader-fs";
-    var fsMinus=document.createElement("button"); fsMinus.type="button"; fsMinus.textContent="A−"; fsMinus.title="缩小字号";
-    var fsVal=document.createElement("span"); fsVal.className="fs-val";
-    var fsPlus=document.createElement("button"); fsPlus.type="button"; fsPlus.textContent="A＋"; fsPlus.title="放大字号";
-    fsGroup.appendChild(fsMinus); fsGroup.appendChild(fsVal); fsGroup.appendChild(fsPlus);
-    function applyFs(){
-      body.style.fontSize=(15.5*fsK).toFixed(1)+"px";
-      fsVal.textContent=Math.round(fsK*100)+"%";
-    }
-    function stepFs(d){ fsK=Math.min(1.4,Math.max(0.85,Math.round((fsK+d)*20)/20)); applyFs(); try{localStorage.setItem(READER_FS_KEY,String(fsK));}catch(e){} }
-    fsMinus.addEventListener("click",function(){stepFs(-0.05);});
-    fsPlus.addEventListener("click",function(){stepFs(0.05);});
-    // 全屏 / 全宽切换
-    var fullBtn=document.createElement("button"); fullBtn.type="button"; fullBtn.className="reader-full-btn"; fullBtn.title="全屏阅读"; fullBtn.textContent="⛶";
-    fullBtn.addEventListener("click",function(){
-      var full=box.classList.toggle("full");
-      mask.classList.toggle("fullpad",full);
-      fullBtn.textContent=full?"✕":"⛶";
-      fullBtn.title=full?"退出全屏":"全屏阅读";
-    });
-    var x=document.createElement("button"); x.className="reader-x"; x.type="button"; x.textContent="✕";
-    x.title="关闭（Esc）";
-    bar.appendChild(h); bar.appendChild(strip); bar.appendChild(fsGroup); bar.appendChild(fullBtn); bar.appendChild(x);
-    body.className="reader-body "+readerBg()+(isPaper?" paper":"");
-    body.innerHTML = isPaper ? (paperBodyHtml(text)||"（这篇稿件只有摘要，没有正文）") : mdToHtml(text||"（这篇稿件只有摘要，没有正文）");
-    applyFs();
-    if(url){
-      var tip=document.createElement("div"); tip.className="reader-tip";
-      var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent="打开原文 ↗";
-      tip.appendChild(a);
-      box.appendChild(tip);
-    }
-    box.appendChild(bar); box.appendChild(body);
-    mask.appendChild(box);
-    function close(){ if(mask.parentNode) document.body.removeChild(mask); document.removeEventListener("keydown",onKey); }
-    function onKey(e){ if(e.key==="Escape") close(); }
-    x.addEventListener("click",close);
-    mask.addEventListener("click",function(e){ if(e.target===mask) close(); });
-    document.addEventListener("keydown",onKey);
-    document.body.appendChild(mask);
-    body.scrollTop=0;
-  }
-
-  /* ---------------- 自动读标题（含副标题）与摘要 ---------------- */
-  function autoTitle(text){
-    var lines=String(text||"").split(/\n/).map(function(x){return x.trim();}).filter(Boolean);
-    if(!lines.length) return "";
-    var first=lines[0].replace(/^#{1,6}\s*/,"").replace(/^【[^】]*】\s*/,"").trim();
-    if(first.length>60) first=first.slice(0,60).replace(/[，,。.;；:：]$/,"");
-    if(lines[1] && /^(——|—|--|－)/.test(lines[1]) && lines[1].length<=60){
-      var sub=lines[1].replace(/^(——|—|--|－)\s*/,"").trim();
-      if(sub) first=first+"——"+sub;
-    }
-    return first;
-  }
-  function autoSummary(text){
-    var src=String(text||"");
-    var m=src.match(/(?:【摘要】|摘要[:：]|Abstract[:：]?|abstract[:：])\s*([\s\S]{0,400})/);
-    if(m){
-      var cut=m[1].split(/\n\s*\n/)[0].replace(/\n/g," ").trim();
-      if(cut) return cut.slice(0,200);
-    }
-    var body=src.replace(/^#{1,6}\s*.*$/gm,"").replace(/\n{2,}/g,"\n").trim();
-    var flat=body.replace(/\s+/g," ").trim();
-    return flat.slice(0,150);
-  }
-
+  /* ---------------- 评论区 ---------------- */
   function commentForm(paperId, anchor){
-    var wrap=document.createElement("div");
-    wrap.className="comments";
-    var head=document.createElement("h3");
-    head.textContent="评论（"+anchor.comments.length+"）";
+    var wrap = document.createElement("div");
+    wrap.className = "comments";
+    var head = document.createElement("h3");
+    head.textContent = "评论（" + anchor.comments.length + "）";
     wrap.appendChild(head);
 
-    var listBox=document.createElement("div");
+    var listBox = document.createElement("div");
     anchor.comments.forEach(function(c){
-      var p=document.createElement("div");p.className="post";
-      var h=document.createElement("div");h.className="post-head";
-      var n=document.createElement("span");n.className="post-name";n.textContent=esc(c.guest_name);
-      var t=document.createElement("span");t.className="post-time";t.textContent=fmtTime(c.approved_at||c.created_at);
-      h.appendChild(n);h.appendChild(t);
-      var b=document.createElement("div");b.className="post-body";b.textContent=esc(c.content);
-      p.appendChild(h);p.appendChild(b);
+      var p = document.createElement("div"); p.className = "post";
+      var h = document.createElement("div"); h.className = "post-head";
+      var n = document.createElement("span"); n.className = "post-name"; n.textContent = String(c.guest_name || "");
+      var t = document.createElement("span"); t.className = "post-time"; t.textContent = P.fmtTime(c.approved_at || c.created_at);
+      h.appendChild(n); h.appendChild(t);
+      var b = document.createElement("div"); b.className = "post-body"; b.textContent = String(c.content || "");
+      p.appendChild(h); p.appendChild(b);
       listBox.appendChild(p);
     });
     if(!anchor.comments.length){
-      var e=document.createElement("div");e.className="empty";e.textContent="还没有评论，来写第一条吧。";
+      var e = document.createElement("div"); e.className = "empty"; e.textContent = "还没有评论，来写第一条吧。";
       listBox.appendChild(e);
     }
     wrap.appendChild(listBox);
 
-    var form=document.createElement("form");
-    var nl=document.createElement("label");nl.textContent="昵称";
-    var ni=document.createElement("input");ni.type="text";ni.maxLength=20;ni.placeholder="怎么称呼你";ni.autocomplete="off";
-    var cl=document.createElement("label");cl.textContent="评论内容";
-    var ta=document.createElement("textarea");ta.maxLength=500;ta.placeholder="谈谈你的看法…";
-    var acts=document.createElement("div");acts.className="form-actions";
-    var btn=document.createElement("button");btn.className="btn btn-primary";btn.type="submit";btn.textContent="提交评论";
+    var form = document.createElement("form");
+    var nl = document.createElement("label"); nl.textContent = "昵称";
+    var ni = document.createElement("input"); ni.type = "text"; ni.maxLength = 20; ni.placeholder = "怎么称呼你"; ni.autocomplete = "off";
+    var cl = document.createElement("label"); cl.textContent = "评论内容";
+    var ta = document.createElement("textarea"); ta.maxLength = 500; ta.placeholder = "谈谈你的看法…";
+    var acts = document.createElement("div"); acts.className = "form-actions";
+    var btn = document.createElement("button"); btn.className = "btn btn-primary"; btn.type = "submit"; btn.textContent = "提交评论";
     acts.appendChild(btn);
-    var msg=document.createElement("div");msg.className="msg";
-    form.appendChild(nl);form.appendChild(ni);form.appendChild(cl);form.appendChild(ta);form.appendChild(acts);form.appendChild(msg);
+    var msgEl = document.createElement("div"); msgEl.className = "msg";
+    form.appendChild(nl); form.appendChild(ni); form.appendChild(cl); form.appendChild(ta); form.appendChild(acts); form.appendChild(msgEl);
     wrap.appendChild(form);
 
-    form.addEventListener("submit",async function(ev){
+    form.addEventListener("submit", async function(ev){
       ev.preventDefault();
-      msg.className="msg";msg.textContent="";
-      var name=ni.value.trim(), txt=ta.value.trim();
-      if(!name){msg.className="msg err";msg.textContent="请填写昵称。";ni.focus();return;}
-      if(!txt){msg.className="msg err";msg.textContent="请填写评论内容。";ta.focus();return;}
-      btn.disabled=true;
+      msgEl.className = "msg"; msgEl.textContent = "";
+      var name = ni.value.trim(), txt = ta.value.trim();
+      if(!name){ msgEl.className = "msg err"; msgEl.textContent = "请填写昵称。"; ni.focus(); return; }
+      if(!txt){ msgEl.className = "msg err"; msgEl.textContent = "请填写评论内容。"; ta.focus(); return; }
+      btn.disabled = true;
       try{
-        var res=await fetch("/api/papers-public",{
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({paper_id:paperId,guest_name:name,content:txt})
+        var res = await fetch("/api/papers-public", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ paper_id: paperId, guest_name: name, content: txt })
         });
-        var data=await res.json();
-        if(!res.ok) throw new Error(data.error||"提交失败");
-        msg.className="msg ok";msg.textContent=data.message||"评论已提交。";
+        var data = await res.json();
+        if(!res.ok) throw new Error(data.error || "提交失败");
+        msgEl.className = "msg ok"; msgEl.textContent = data.message || "评论已提交。";
         form.reset();
       }catch(err){
-        msg.className="msg err";msg.textContent="提交失败："+err.message;
-      }finally{btn.disabled=false;}
+        msgEl.className = "msg err"; msgEl.textContent = "提交失败：" + err.message;
+      }finally{ btn.disabled = false; }
     });
-
     return wrap;
   }
 
+  /* ---------------- 检索 ---------------- */
+  function terms(){
+    return currentQ.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function matchQuery(p, ts){
+    if(!ts.length) return true;
+    var hay = [p.title, p.author_name, p.summary, p.keywords, p.category, p.content].map(function(x){ return String(x || ""); }).join("\n").toLowerCase();
+    for(var i = 0; i < ts.length; i++){ if(hay.indexOf(ts[i]) < 0) return false; }
+    return true;
+  }
+
+  /* ---------------- 列表渲染 ---------------- */
   function render(){
-    list.innerHTML="";
-    var rows=ALL.filter(function(p){return currentCat==="全部"||p.category===currentCat;});
+    list.innerHTML = "";
+    var ts = terms();
+    var inCat = ALL.filter(function(p){ return currentCat === "全部" || p.category === currentCat; });
+    var rows = inCat.filter(function(p){ return matchQuery(p, ts); });
+    if(countEl){
+      var txt = "共 <b>" + ALL.length + "</b> 篇";
+      if(currentCat !== "全部") txt += " · 分类「" + escHtml(currentCat) + "」<b>" + inCat.length + "</b> 篇";
+      txt += " · 当前显示 <b>" + rows.length + "</b> 篇";
+      if(ts.length) txt += "（检索词：" + ts.map(escHtml).join(" ") + "）";
+      countEl.innerHTML = txt;
+    }
     if(!rows.length){
-      var e=document.createElement("div");e.className="empty";e.textContent="该分类下暂无文章。";list.appendChild(e);return;
+      var e = document.createElement("div"); e.className = "empty";
+      e.textContent = ts.length ? "没有匹配「" + currentQ + "」的文章，换个关键词试试。" : (currentCat === "全部" ? "暂无收录文章。" : "该分类下暂无文章。");
+      list.appendChild(e); return;
     }
     rows.forEach(function(p){
-      var card=document.createElement("div");card.className="card";
+      var card = document.createElement("div"); card.className = "card";
 
-      var head=document.createElement("div");head.className="paper-head";
+      var head = document.createElement("div"); head.className = "paper-head";
       if(p.pinned){
-        var pinTag=document.createElement("span");pinTag.className="tag pin";pinTag.textContent="置顶";
+        var pinTag = document.createElement("span"); pinTag.className = "tag pin"; pinTag.textContent = "置顶";
         head.appendChild(pinTag);
       }
-      var tag=document.createElement("span");tag.className="tag "+esc(p.category);tag.textContent=esc(p.category);
-      var title=document.createElement("span");title.className="paper-title";title.textContent=esc(p.title);
-      head.appendChild(tag);head.appendChild(title);
+      var tag = document.createElement("span"); tag.className = "tag " + String(p.category || "论文"); tag.textContent = String(p.category || "论文");
+      var title = document.createElement("span"); title.className = "paper-title"; title.textContent = String(p.title || "（未命名）");
+      title.title = "点击阅读全文";
+      title.addEventListener("click", function(){ P.openReader(p); });
+      head.appendChild(tag); head.appendChild(title);
       card.appendChild(head);
 
+      // 作者（投稿人）· 发布时间
+      var meta = document.createElement("div"); meta.className = "paper-meta";
+      var a1 = document.createElement("span"); a1.innerHTML = "作者：<b>" + escHtml(p.author_name || "网站收录") + "</b>";
+      var a2 = document.createElement("span"); a2.innerHTML = "发布时间：<b>" + escHtml(P.fmtTime(p.published_at || p.created_at) || "—") + "</b>";
+      meta.appendChild(a1); meta.appendChild(a2);
+      if(p.updated_at && (p.published_at || p.created_at)){
+        var dU = new Date(p.updated_at).getTime() - new Date(p.published_at || p.created_at).getTime();
+        if(dU > 3600 * 1000){ var a3 = document.createElement("span"); a3.textContent = "更新于：" + P.fmtTime(p.updated_at); meta.appendChild(a3); }
+      }
+      card.appendChild(meta);
+
       if(p.summary){
-        var sm=document.createElement("div");sm.className="paper-summary";sm.textContent=esc(p.summary);
+        var sm = document.createElement("div"); sm.className = "paper-summary"; sm.textContent = String(p.summary);
         card.appendChild(sm);
       }
 
-      var acts=document.createElement("div");acts.className="paper-actions";
+      var acts = document.createElement("div"); acts.className = "paper-actions";
+      var hasBody = !!(p.content && String(p.content).replace(/\s+/g, "").length > 40);
       var link;
-      var hasBody=!!(p.content&&String(p.content).replace(/\s+/g,"").length>40);
-      if(hasBody){
-        link=document.createElement("button");link.className="btn btn-primary";link.type="button";link.textContent="站内阅读";
-        link.addEventListener("click",function(){ openReader(p.title,p.content,p.url,"paper"); });
+      if(hasBody || p.summary){
+        link = document.createElement("button"); link.className = "btn btn-primary"; link.type = "button"; link.textContent = "站内阅读";
+        link.addEventListener("click", function(){ P.openReader(p); });
       }else if(p.url){
-        link=document.createElement("a");link.className="btn btn-primary";link.href=esc(p.url);
-        link.target="_blank";link.rel="noopener noreferrer";link.textContent="阅读原文 ↗";
+        link = document.createElement("a"); link.className = "btn btn-primary"; link.href = escHtml(p.url);
+        link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "阅读原文 ↗";
       }else{
-        link=document.createElement("button");link.className="btn btn-primary";link.type="button";link.textContent="站内阅读";
-        link.addEventListener("click",function(){ openReader(p.title,p.summary||"",p.url,"paper"); });
+        link = document.createElement("button"); link.className = "btn btn-primary"; link.type = "button"; link.textContent = "站内阅读";
+        link.addEventListener("click", function(){ P.openReader(p); });
       }
-      if(hasBody&&p.url){
-        var src=document.createElement("a");src.className="btn btn-ghost";src.href=esc(p.url);
-        src.target="_blank";src.rel="noopener noreferrer";src.textContent="原文 ↗";
+      if(hasBody && p.url){
+        var src = document.createElement("a"); src.className = "btn btn-ghost"; src.href = escHtml(p.url);
+        src.target = "_blank"; src.rel = "noopener noreferrer"; src.textContent = "原文 ↗";
         acts.appendChild(src);
       }
-      var toggle=document.createElement("button");toggle.className="comment-toggle";toggle.type="button";
-      toggle.textContent="💬 评论（"+(p.comments?p.comments.length:0)+"）";
-      acts.appendChild(link);acts.appendChild(toggle);
+      var toggle = document.createElement("button"); toggle.className = "comment-toggle"; toggle.type = "button";
+      toggle.textContent = "💬 评论（" + (p.comments ? p.comments.length : 0) + "）";
+      acts.appendChild(link); acts.appendChild(toggle);
       card.appendChild(acts);
 
-      var cmt=commentForm(p.id,p);cmt.classList.add("hidden");
-      toggle.addEventListener("click",function(){
-        var open=!cmt.classList.contains("hidden");
-        cmt.classList.toggle("hidden",open);
-        toggle.textContent=(open?"💬 评论":"💬 评论（"+(p.comments?p.comments.length:0)+"）");
+      var cmt = commentForm(p.id, p); cmt.classList.add("hidden");
+      toggle.addEventListener("click", function(){
+        var open = !cmt.classList.contains("hidden");
+        cmt.classList.toggle("hidden", open);
+        toggle.textContent = open ? "💬 评论" : ("💬 评论（" + (p.comments ? p.comments.length : 0) + "）");
       });
       card.appendChild(cmt);
 
@@ -611,86 +384,164 @@
     });
   }
 
-  filters.addEventListener("click",function(e){
-    var b=e.target.closest("button");if(!b)return;
-    var btns=filters.querySelectorAll("button");
-    btns.forEach(function(x){x.classList.remove("active");});
+  filters.addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    filters.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
     b.classList.add("active");
-    currentCat=b.dataset.cat;
+    currentCat = b.dataset.cat;
     render();
   });
+  var qT = 0;
+  qInput.addEventListener("input", function(){
+    clearTimeout(qT);
+    qT = setTimeout(function(){ currentQ = qInput.value.trim(); render(); }, 120);
+  });
+  qInput.addEventListener("search", function(){ currentQ = qInput.value.trim(); render(); });
+  document.getElementById("qClear").addEventListener("click", function(){
+    qInput.value = ""; currentQ = ""; render(); qInput.focus();
+  });
 
-  // ---------- 在线投稿 / 我的投稿 ----------
-  var submitBtn=document.getElementById("submitBtn");
-  var mineBtn=document.getElementById("mineBtn");
-  var submitForm=document.getElementById("submitForm");
-  var paperForm=document.getElementById("paperForm");
-  var mineBox=document.getElementById("mineBox");
-  var mineList=document.getElementById("mineList");
-  var formMsg=document.getElementById("formMsg");
-  var fTitle=document.getElementById("fTitle"),fUrl=document.getElementById("fUrl"),
-      fSummary=document.getElementById("fSummary"),fCategory=document.getElementById("fCategory"),
-      fAuthor=document.getElementById("fAuthor"),fOrg=document.getElementById("fOrg"),fContact=document.getElementById("fContact");
+  /* ---------------- 在线投稿 / 我的投稿 ---------------- */
+  var submitBtn = document.getElementById("submitBtn");
+  var mineBtn = document.getElementById("mineBtn");
+  var submitForm = document.getElementById("submitForm");
+  var paperForm = document.getElementById("paperForm");
+  var mineBox = document.getElementById("mineBox");
+  var mineList = document.getElementById("mineList");
+  var formMsg = document.getElementById("formMsg");
+  var formTitle = document.getElementById("formTitle");
+  var formSave = document.getElementById("formSave");
+  var editBanner = document.getElementById("editBanner");
+  var editBannerText = document.getElementById("editBannerText");
+  var ownerTip = document.getElementById("ownerTip");
 
-  var draftEditId=0;      // 正在编辑的草稿 id（0 = 新建）
-  function msg(cls,text){formMsg.className="msg "+cls;formMsg.textContent=text;}
+  var fUrl = document.getElementById("fUrl"), fetchBtn = document.getElementById("fetchBtn"),
+      fetchMsg = document.getElementById("fetchMsg"),
+      fTitle = document.getElementById("fTitle"), fSummary = document.getElementById("fSummary"),
+      fKeywords = document.getElementById("fKeywords"), fCategory = document.getElementById("fCategory"),
+      fAuthor = document.getElementById("fAuthor"), fContent = document.getElementById("fContent"),
+      fRefs = document.getElementById("fRefs"), fProject = document.getElementById("fProject"),
+      fRemarks = document.getElementById("fRemarks"), fOrg = document.getElementById("fOrg"), fContact = document.getElementById("fContact"),
+      toolMsg = document.getElementById("toolMsg"), txtFile = document.getElementById("txtFile");
+
+  var formMode = "new";   // new | draft（编辑草稿） | revise（修改稿）
+  var editId = 0;         // 草稿 id 或 稿件 id
+  var reviseStatus = "";
+
+  function msg(cls, text){ formMsg.className = "msg " + cls; formMsg.textContent = text; }
+  function tmsg(cls, text){ if(!toolMsg) return; toolMsg.className = "msg " + cls; toolMsg.textContent = text; }
+
   function collect(){
     return {
-      title:fTitle.value.trim(),url:fUrl.value.trim(),content:document.getElementById("fContent").value.trim(),
-      summary:fSummary.value.trim(),category:fCategory.value,author_name:fAuthor.value.trim(),
-      org:fOrg.value.trim(),contact:fContact.value.trim()
+      title: fTitle.value.trim(), url: fUrl.value.trim(), content: fContent.value.trim(),
+      summary: fSummary.value.trim(), keywords: fKeywords.value.trim(),
+      refs: fRefs.value.trim(), project_desc: fProject.value.trim(), remarks: fRemarks.value.trim(),
+      category: fCategory.value, author_name: fAuthor.value.trim(),
+      org: fOrg.value.trim(), contact: fContact.value.trim()
     };
   }
-  function openFormForDraft(p){
-    draftEditId=p.id;
-    fTitle.value=p.title&&p.title.indexOf("（未命名草稿）")<0?p.title:"";
-    fUrl.value=p.url||"";
-    document.getElementById("fContent").value=p.content||"";
-    fSummary.value=p.summary||"";
-    if(p.category&&[].some.call(fCategory.options,function(o){return o.value===p.category;})) fCategory.value=p.category;
-    fAuthor.value=p.author_name||"";
-    fOrg.value=p.org||"";
-    fContact.value=p.contact||"";
+  function hasAnyContent(){
+    return !!(fTitle.value.trim() || fSummary.value.trim() || fContent.value.trim() || fUrl.value.trim() || fKeywords.value.trim());
+  }
+  function clearFields(){
+    ["fUrl","fTitle","fSummary","fKeywords","fRefs","fProject","fRemarks"].forEach(function(id){ document.getElementById(id).value = ""; });
+    fContent.value = "";
+    fetchMsg.className = "msg"; fetchMsg.textContent = "";
+    tmsg("", "");
+  }
+  function setMode(mode, id, status){
+    formMode = mode; editId = id || 0; reviseStatus = status || "";
+    if(mode === "revise"){
+      formTitle.textContent = "✎ 修改我的稿件";
+      formSave.textContent = "提交修改稿审稿";
+      editBanner.classList.remove("hidden");
+      editBannerText.innerHTML = status === "approved"
+        ? "正在修改已上线稿件：提交后进入<b>审稿队列</b>，管理员审核通过后<b>覆盖旧版上线</b>；审核期间旧版照常显示。"
+        : "正在修改尚未上线的稿件：提交后<b>重新进入审核队列</b>，通过后公开。";
+    }else if(mode === "draft"){
+      formTitle.textContent = "✎ 继续编辑草稿";
+      formSave.textContent = "提交投稿";
+      editBanner.classList.add("hidden");
+    }else{
+      formTitle.textContent = "投稿科研成果";
+      formSave.textContent = "提交投稿";
+      editBanner.classList.add("hidden");
+    }
+  }
+  function exitEdit(){
+    setMode("new", 0, "");
+    clearFields();
+    msg("", "");
+    if(ownerTip) ownerTip.classList.add("hidden");
+    submitForm.classList.add("hidden");
+  }
+
+  function setCategory(v){
+    if(v && [].some.call(fCategory.options, function(o){ return o.value === v; })) fCategory.value = v;
+  }
+  function fillForm(p){
+    fTitle.value = p.title && p.title.indexOf("（未命名草稿）") < 0 ? (p.title || "") : "";
+    fUrl.value = p.url || "";
+    fContent.value = p.content || "";
+    fSummary.value = p.summary || "";
+    fKeywords.value = p.keywords || "";
+    fRefs.value = p.refs || "";
+    fProject.value = p.project_desc || "";
+    fRemarks.value = p.remarks || "";
+    setCategory(p.category || "论文");
+    fAuthor.value = p.author_name || "";
+    fOrg.value = p.org || "";
+    fContact.value = p.contact || "";
+  }
+  function openForm(mode, p){
     submitForm.classList.remove("hidden");
     mineBox.classList.add("hidden");
-    msg("ok","已载入草稿 #"+p.id+"，改完可「存草稿」或直接「提交投稿」。");
-    submitForm.scrollIntoView({behavior:"smooth",block:"start"});
+    submitForm.scrollIntoView({ behavior: "smooth", block: "start" });
+    if(mode === "revise"){
+      setMode("revise", p.id, p.status);
+      fillForm(p);
+      msg("", p.status === "approved"
+        ? "已载入稿件原文，可直接改题目、摘要、正文、格式等；提交后进入审稿，通过后覆盖旧版。"
+        : "已载入稿件内容，改完点「提交修改稿审稿」。");
+    }else if(mode === "draft"){
+      setMode("draft", p.id, p.status);
+      fillForm(p);
+      msg("ok", "已载入草稿 #" + p.id + "，改完可「存草稿」或直接「提交投稿」。");
+    }
   }
+
   async function getSession(){
     if(!window.CLAuth) return null;
     return await CLAuth.getSession();
   }
-  function statusView(p){
-    if(p.status==="draft") return {cls:"draft",text:"草稿"};
-    if(p.status==="approved") return {cls:"approved",text:"已上线"};
-    if(p.status==="rejected") return {cls:"rejected",text:"已驳回"};
-    if(p.ai_status==="reviewing") return {cls:"reviewing",text:"AI 审核中"};
-    if(p.ai_status==="rejected") return {cls:"rejected",text:"AI 未通过"};
-    if(p.ai_status==="skipped") return {cls:"pending",text:"待人工复核"};
-    return {cls:"pending",text:"待人工复核"};
-  }
-
   async function requireSession(){
-    var s=await getSession();
-    if(!s){ location.href="../login/index.html"; return null; }
+    var s = await getSession();
+    if(!s){ location.href = "../login/index.html"; return null; }
     return s;
   }
-
-  var ownerTip=document.getElementById("ownerTip");
+  function statusView(p){
+    if(p.status === "draft") return { cls: "draft", text: "草稿" };
+    if(p.status === "approved") return { cls: "approved", text: "已上线" };
+    if(p.status === "rejected") return { cls: "rejected", text: "已驳回" };
+    if(p.ai_status === "reviewing") return { cls: "reviewing", text: "AI 审核中" };
+    if(p.ai_status === "rejected") return { cls: "rejected", text: "AI 未通过" };
+    if(p.ai_status === "skipped") return { cls: "pending", text: "待人工复核" };
+    return { cls: "pending", text: "待人工复核" };
+  }
   function friendlyErr(err){
-    var m=String((err&&err.message)||err||"");
+    var m = String((err && err.message) || err || "");
     if(/Failed to fetch|NetworkError|Load failed|network|err_/i.test(m)){
       return "网络中断或服务超时。稿件可能已经写入，请点「我的投稿」确认；若列表里已有这篇，就不要再重复提交。";
     }
-    return m||"未知错误";
+    return m || "未知错误";
   }
   // 投稿成功后单独触发 AI 初审（失败不影响投稿本身）
-  function kickAiReview(id,token){
+  function kickAiReview(id, token){
     if(!id) return;
-    fetch("/api/papers-submit",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
-      body:JSON.stringify({action:"ai-review",id:id})
+    fetch("/api/papers-submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ action: "ai-review", id: id })
     }).then(function(r){
       return r.json().then(function(d){
         if(r.ok && mineBox && !mineBox.classList.contains("hidden")) loadMine();
@@ -699,132 +550,259 @@
     }).catch(function(){});
   }
 
-  submitBtn.addEventListener("click",async function(){
-    var s=await requireSession(); if(!s) return;
+  submitBtn.addEventListener("click", async function(){
+    var s = await requireSession(); if(!s) return;
     if(ownerTip) ownerTip.classList.add("hidden");
-    var prof=await CLAuth.getProfile().catch(function(){return null;});
+    var prof = await CLAuth.getProfile().catch(function(){ return null; });
     if(prof){
-      if(!fAuthor.value.trim() && (prof.real_name||prof.nickname)) fAuthor.value=prof.real_name||prof.nickname;
-      if(prof.role==="owner"&&ownerTip) ownerTip.classList.remove("hidden");
+      if(!fAuthor.value.trim() && (prof.real_name || prof.nickname)) fAuthor.value = prof.real_name || prof.nickname;
+      if(prof.role === "owner" && ownerTip) ownerTip.classList.remove("hidden");
+    }
+    if(formMode === "revise"){
+      if(!confirm("当前正在修改稿件，是否放弃本次修改并新建投稿？")) return;
+      setMode("new", 0, ""); clearFields();
     }
     submitForm.classList.remove("hidden");
     mineBox.classList.add("hidden");
+    submitForm.scrollIntoView({ behavior: "smooth", block: "start" });
     fTitle.focus();
   });
-  document.getElementById("formCancel").addEventListener("click",function(){
-    submitForm.classList.add("hidden");msg("","");
+  document.getElementById("formCancel").addEventListener("click", function(){
+    submitForm.classList.add("hidden");
+    msg("", "");
+    if(formMode === "revise" || formMode === "draft"){ setMode("new", 0, ""); clearFields(); }
   });
+  document.getElementById("editCancel").addEventListener("click", exitEdit);
 
-  var fetchBtn=document.getElementById("fetchBtn");
-  if(fetchBtn) fetchBtn.addEventListener("click",async function(){
-    var u=document.getElementById("fUrl").value.trim();
-    var box=document.getElementById("fetchMsg");
-    if(!u){ box.className="msg err"; box.textContent="请先粘贴文章链接。"; return; }
-    box.className="msg"; box.textContent="正在读取正文…";
+  /* ---------------- 链接读取正文 ---------------- */
+  var fetching = false;
+  async function fetchFromUrl(u){
+    u = String(u || "").trim();
+    if(!u){ fetchMsg.className = "msg err"; fetchMsg.textContent = "请先粘贴文章链接。"; return; }
+    if(!P.extractUrl(u)){ fetchMsg.className = "msg err"; fetchMsg.textContent = "没识别到 http(s) 链接，请检查链接是否完整。"; return; }
+    if(fetching) return;
+    fetching = true; if(fetchBtn) fetchBtn.disabled = true;
+    fetchMsg.className = "msg"; fetchMsg.textContent = "正在读取正文…";
     try{
-      var r=await fetch("/api/papers-fetch?url="+encodeURIComponent(u));
-      var d=await r.json();
-      if(!r.ok||!d.ok){ box.className="msg err"; box.textContent=(d&&d.error)||"读取失败，请手动粘贴正文。"; return; }
-      document.getElementById("fContent").value=d.text||"";
-      if(!document.getElementById("fTitle").value.trim() && d.title) document.getElementById("fTitle").value=d.title;
-      box.className="msg ok"; box.textContent="已读取 "+(d.length||0)+" 字，可在下面正文框里修改后再提交。";
-      document.getElementById("fContent").scrollIntoView({behavior:"smooth",block:"center"});
-    }catch(e){ box.className="msg err"; box.textContent="读取失败："+e.message; }
-  });
-
-  // —— 存草稿：不查重、不计当日配额、不跑 AI 初审；可反复覆盖同一份草稿 ——
-  var draftBtn=document.getElementById("formDraft");
-  if(draftBtn) draftBtn.addEventListener("click",async function(){
-    var s=await requireSession(); if(!s) return;
-    var p=collect();
-    if(!p.content && !p.url && !p.title){ msg("err","草稿至少要有一点内容：正文、链接或标题。"); return; }
-    if(draftEditId) p.draft_id=draftEditId;
-    p.draft=true;
-    msg("","正在保存草稿…");
-    try{
-      var res=await fetch("/api/papers-submit",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token},
-        body:JSON.stringify(p)
-      });
-      var data=await res.json();
-      if(!res.ok) throw new Error(data.error||"保存失败");
-      if(data.paper&&data.paper.id) draftEditId=data.paper.id;
-      msg("ok",(data.message||"已存草稿")+(draftEditId?("（草稿 #"+draftEditId+"）"):""));
-    }catch(e){ msg("err","保存草稿失败："+e.message); }
-  });
-
-  // 预览：与阅读界面同一套渲染（右上角关闭、可切底色）
-  var previewBtn=document.getElementById("formPreview");
-  if(previewBtn) previewBtn.addEventListener("click",function(){
-    var t=fTitle.value.trim()||autoTitle(fContent.value)||"未命名稿件";
-    var body=fContent.value.trim();
-    if(!body){
-      msg("err","正文为空：请粘贴正文，或先用上面的链接读取正文。");fContent.focus();return;
-    }
-    openReader("预览 · "+t, body, fUrl.value.trim(), "paper");
-  });
-
-  // 粘贴正文后自动补标题（含副标题）与摘要，已手填的不覆盖
-  var autoT=0;
-  function fillAuto(){
-    var body=fContent.value;
-    if(!body.trim())return;
-    if(!fTitle.value.trim()){
-      var t=autoTitle(body); if(t) fTitle.value=t;
-    }
-    if(!fSummary.value.trim()){
-      var sm=autoSummary(body); if(sm) fSummary.value=sm;
+      var r = await fetch("/api/papers-fetch?url=" + encodeURIComponent(u));
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok || !d.ok){
+        fetchMsg.className = "msg err";
+        fetchMsg.textContent = "没能读取到正文：" + ((d && d.error) || "该链接可能需要登录") + "。可直接把正文粘贴到下面「正文」框（选填的链接仍会作为「原文」保留）。";
+        return;
+      }
+      var raw = String(d.text || "");
+      if(!raw.trim()){
+        fetchMsg.className = "msg err";
+        fetchMsg.textContent = "这个链接里没有读到可用正文（可能是登录可见文档）。请手动粘贴正文，链接仍保留为「原文」跳转。";
+        return;
+      }
+      var res = fillFromDoc(raw, false);
+      if(!fTitle.value.trim() && d.title) fTitle.value = String(d.title).slice(0, 120);
+      fetchMsg.className = "msg ok";
+      fetchMsg.textContent = "已读取 " + raw.replace(/\s+/g, "").length + " 字；自动识别并填入：" + (res.got.length ? res.got.join("、") : "（未识别到结构性字段，内容已放入正文框）") + "。请核对后再提交。";
+    }catch(e){
+      fetchMsg.className = "msg err";
+      fetchMsg.textContent = "读取失败：" + friendlyErr(e) + "。可直接把正文粘贴到下面「正文」框。";
+    }finally{
+      fetching = false; if(fetchBtn) fetchBtn.disabled = false;
     }
   }
-  fContent.addEventListener("input",function(){
-    clearTimeout(autoT);
-    autoT=setTimeout(fillAuto,600);
+  if(fetchBtn) fetchBtn.addEventListener("click", function(){
+    var u = P.extractUrl(fUrl.value) || fUrl.value.trim();
+    if(u && u !== fUrl.value.trim()) fUrl.value = u;
+    fetchFromUrl(u);
   });
-  fContent.addEventListener("paste",function(){ setTimeout(fillAuto,120); });
+  fUrl.addEventListener("paste", function(){
+    setTimeout(function(){
+      var u = P.extractUrl(fUrl.value);
+      if(u && u !== fUrl.value.trim()) fUrl.value = u;
+      if(u && !fContent.value.trim() && !fTitle.value.trim()) fetchFromUrl(u);
+    }, 60);
+  });
+  fUrl.addEventListener("blur", function(){
+    var u = P.extractUrl(fUrl.value);
+    if(u && u !== fUrl.value.trim()) fUrl.value = u;
+  });
 
-  paperForm.addEventListener("submit",async function(ev){
-    ev.preventDefault();
-    var s=await requireSession(); if(!s) return;
-    var title=fTitle.value.trim(),url=fUrl.value.trim(),body=fContent.value.trim();
-    if(!title && body){
-      var first=body.split("\n").map(function(x){return x.trim();}).filter(Boolean)[0]||"";
-      if(first) title=first.length<=60?first:first.slice(0,40)+"…";
+  /* ---------------- 自动识别 / 自动排版 ---------------- */
+  function fillFromDoc(raw, force){
+    var d = P.parse(raw);
+    var got = [];
+    function put(el, v, label){
+      if(!v) return;
+      if(force || !el.value.trim()){ el.value = v; got.push(label); }
     }
-    if(!title && url){
-      var res0=await fetch("/api/papers-fetch?url="+encodeURIComponent(url));
-      var d0=await res0.json().catch(function(){return{};});
-      if(d0 && d0.ok){ if(d0.title) title=d0.title; if(!body && d0.text){ body=d0.text; fContent.value=body; } }
+    put(fTitle, d.title, "题目");
+    put(fSummary, d.summary, "摘要");
+    put(fKeywords, d.keywords, "关键字");
+    put(fRefs, d.refs, "参考文献");
+    put(fProject, d.project_desc, "项目说明");
+    put(fRemarks, d.remarks, "备注");
+    if(force || !fContent.value.trim()){
+      if(d.content){ fContent.value = d.content; if(!force) got.push("正文"); }
     }
-    if(!title){ var t0=autoTitle(body)||autoTitle(fSummary.value); if(t0){ title=t0; fTitle.value=t0; } }
-    if(!title && url) title="链接投稿："+(url.replace(/^https?:\/\//,"").slice(0,60));
-    if(!title){msg("err","请填写标题，或粘贴正文（自动取第一行为标题）。");fTitle.focus();return;}
-    if(!body && !url){msg("err","请粘贴正文，或填写文章链接。");fContent.focus();return;}
-    msg("","提交中…");
+    return { d: d, got: got };
+  }
+  function loadRawText(raw, from){
+    raw = String(raw || "");
+    if(!raw.trim()){ tmsg("err", "没有可识别的内容。"); return; }
+    if(hasAnyContent() && !confirm("将用" + from + "的内容覆盖当前已填写的稿件内容，继续？")) return;
+    var res = fillFromDoc(raw, true);
+    tmsg("ok", "已从" + from + "读取 " + raw.replace(/\s+/g, "").length + " 字并自动排版：题目、摘要、关键字、正文、参考文献、项目说明、备注已分框填好（识别到 " +
+      [res.d.hasTitle ? "题目" : "", res.d.hasSummary ? "摘要" : "", res.d.hasKeywords ? "关键字" : "", res.d.hasRefs ? "参考文献" : "", res.d.hasProject ? "项目说明" : "", res.d.hasRemarks ? "备注" : ""].filter(Boolean).join(" / ") +
+      "）。请逐项核对后提交。");
+    formMsg.className = "msg"; formMsg.textContent = "";
+  }
+
+  document.getElementById("btnPaste").addEventListener("click", async function(){
+    if(!navigator.clipboard || !navigator.clipboard.readText){
+      tmsg("err", "当前浏览器不支持一键读取剪贴板：请点一下「正文」框后按 Ctrl+V 粘贴，停 1 秒会自动排版。");
+      fContent.focus();
+      return;
+    }
     try{
-      var payload=collect();
-      payload.title=title; payload.content=body;
-      if(draftEditId){ payload.draft_id=draftEditId; payload.publish=true; }
-      var res=await fetch("/api/papers-submit",{
-        method:"POST",
-        headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.access_token},
-        body:JSON.stringify(payload)
+      tmsg("", "正在读取剪贴板…");
+      var txt = await navigator.clipboard.readText();
+      if(!txt || !txt.trim()){ tmsg("err", "剪贴板是空的，请先复制文章全文。"); return; }
+      loadRawText(txt, "剪贴板");
+    }catch(e){
+      tmsg("err", "读取剪贴板被浏览器拒绝：请点一下「正文」框后按 Ctrl+V 粘贴（停 1 秒自动排版），或先点「允许读取剪贴板」。");
+      fContent.focus();
+    }
+  });
+  document.getElementById("btnImport").addEventListener("click", function(){ txtFile.click(); });
+  txtFile.addEventListener("change", async function(){
+    var f = txtFile.files && txtFile.files[0];
+    txtFile.value = "";
+    if(!f) return;
+    if(f.size > 2 * 1024 * 1024){ tmsg("err", "文件太大（超过 2MB），请改用粘贴正文。"); return; }
+    try{
+      tmsg("", "正在读取 " + f.name + " …");
+      var txt = await P.readTextFile(f);
+      loadRawText(txt, "文档「" + f.name + "」");
+    }catch(e){
+      tmsg("err", "读取文档失败：" + (e && e.message ? e.message : e));
+    }
+  });
+  document.getElementById("btnFormat").addEventListener("click", function(){
+    var raw = fContent.value;
+    if(!raw.trim()){ tmsg("err", "先在「正文」框粘贴或输入内容，再点「自动排版」。"); fContent.focus(); return; }
+    var res = fillFromDoc(raw, false);
+    fContent.value = res.d.content || P.formatBody(raw);
+    tmsg("ok", "已自动排版：" + (res.got.length ? "自动填入了 " + res.got.join("、") : "没有新增可识别的字段") + "。");
+  });
+
+  // 粘贴到正文框：① 整段就是一个链接 → 转去识别链接；② 文章纯文本 → 自动识别排版
+  function onBodyPaste(){
+    setTimeout(function(){
+      var v = fContent.value;
+      if(!v.trim()) return;
+      if(P.looksLikeUrlOnly(v)){
+        var u = P.extractUrl(v);
+        if(u){
+          fContent.value = "";
+          if(!fUrl.value.trim()) fUrl.value = u;
+          tmsg("", "检测到粘贴的是链接，已转到「文章链接」并开始读取正文…");
+          fetchFromUrl(u);
+          return;
+        }
+      }
+      if(!hasAnyContentExceptBody()) autoFromBody();
+    }, 120);
+  }
+  function hasAnyContentExceptBody(){
+    return !!(fTitle.value.trim() || fSummary.value.trim() || fKeywords.value.trim());
+  }
+  function autoFromBody(){
+    var v = fContent.value;
+    if(!v.trim()) return;
+    var res = fillFromDoc(v, false);
+    if(res.got.length){
+      fContent.value = res.d.content || v;
+      tmsg("ok", "已自动识别并排版，填入了 " + res.got.join("、") + "。");
+    }
+  }
+  fContent.addEventListener("paste", onBodyPaste);
+
+  /* ---------------- 预览 ---------------- */
+  document.getElementById("formPreview").addEventListener("click", function(){
+    var p = collect();
+    if(!p.title && !p.summary && !p.content){
+      msg("err", "还没有内容可预览：请先填写题目、摘要或正文。"); return;
+    }
+    p.title = p.title || P.autoTitle(p.content) || "未命名稿件";
+    p.published_at = new Date().toISOString();
+    p.author_name = p.author_name || "（署名）";
+    P.openReader(p);
+  });
+
+  /* ---------------- 存草稿 ---------------- */
+  document.getElementById("formDraft").addEventListener("click", async function(){
+    var s = await requireSession(); if(!s) return;
+    var p = collect();
+    if(!p.content && !p.url && !p.title && !p.summary){ msg("err", "草稿至少要有一点内容：题目、摘要、正文或链接。"); return; }
+    if(formMode === "revise"){ msg("err", "修改稿不能存草稿：改完请点「提交修改稿审稿」，或点「取消」放弃本次修改。"); return; }
+    if(formMode === "draft" && editId) p.draft_id = editId;
+    p.draft = true;
+    msg("", "正在保存草稿…");
+    try{
+      var res = await fetch("/api/papers-submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + s.access_token },
+        body: JSON.stringify(p)
       });
-      var data=await res.json();
-      if(!res.ok) throw new Error(data.error||"投稿失败");
-      msg("ok",data.message||"投稿已提交。");
-      var newId=data.paper&&data.paper.id;
-      var needAi=data.need_ai;
-      paperForm.reset();draftEditId=0;
+      var data = await res.json().catch(function(){ return {}; });
+      if(!res.ok) throw new Error(data.error || "保存失败");
+      if(data.paper && data.paper.id){ setMode("draft", data.paper.id, "draft"); }
+      msg("ok", (data.message || "已存草稿") + (editId ? ("（草稿 #" + editId + "）") : ""));
+    }catch(e){ msg("err", "保存草稿失败：" + friendlyErr(e)); }
+  });
+
+  /* ---------------- 提交（投稿 / 更新草稿 / 提交修改稿） ---------------- */
+  paperForm.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    var s = await requireSession(); if(!s) return;
+    var p = collect();
+    var mode = formMode, id = editId;
+
+    if(!p.title && p.content){ p.title = P.autoTitle(p.content); if(p.title) fTitle.value = p.title; }
+    if(!p.title){ msg("err", "请填写题目（必填）。"); fTitle.focus(); return; }
+    if(!p.summary){
+      // 摘要必填：正文/链接里没识别到就提示
+      msg("err", "请填写摘要（必填）。可点「✨ 自动排版」从正文自动提取，或手动补一句简介。");
+      fSummary.focus(); return;
+    }
+    if(!p.content){ msg("err", "请填写正文（必填）。可把文章全文粘到「正文」框，或用上面的链接「读取正文」后再提交。"); fContent.focus(); return; }
+    if(p.url && !/^https?:\/\//i.test(p.url)){ msg("err", "链接需以 http:// 或 https:// 开头（也可留空）。"); fUrl.focus(); return; }
+    msg("", mode === "revise" ? "正在提交修改稿…" : "提交中…");
+    try{
+      var payload = p, url = "/api/papers-submit";
+      if(mode === "revise"){
+        payload = Object.assign({ action: "revise", id: id }, p);
+      }else{
+        if(mode === "draft" && id){ payload.draft_id = id; payload.publish = true; }
+      }
+      var res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + s.access_token },
+        body: JSON.stringify(payload)
+      });
+      var data = await res.json().catch(function(){ return {}; });
+      if(!res.ok) throw new Error(data.error || (mode === "revise" ? "修改稿提交失败" : "投稿失败"));
+      var okText = data.message || (mode === "revise" ? "修改稿已提交。" : "投稿已提交。");
+      var newId = (data.paper && data.paper.id) || id;
+      var needAi = data.need_ai;
+      paperForm.reset(); setMode("new", 0, ""); clearFields();
       submitForm.classList.add("hidden");
       mineBox.classList.remove("hidden");
-      loadMine();
-      load();                                  // 刷新公开列表（管理员免审时新稿立即出现在最上面）
-      if(needAi) kickAiReview(newId,s.access_token);
+      var mm = document.getElementById("mineMsg");
+      if(mm){ mm.className = "msg ok"; mm.textContent = "✓ " + okText; }
+      loadMine(); load();
+      if(needAi) kickAiReview(newId, s.access_token);
     }catch(err){
-      msg("err","提交失败："+friendlyErr(err));
-      // 网络类失败时稿件可能已入库：顺手把「我的投稿」拉出来给用户自己核对
-      if(/Failed to fetch|NetworkError|Load failed/i.test(String(err&&err.message))){
+      msg("err", (mode === "revise" ? "提交失败：" : "提交失败：") + friendlyErr(err));
+      if(/Failed to fetch|NetworkError|Load failed/i.test(String(err && err.message))){
         submitForm.classList.add("hidden");
         mineBox.classList.remove("hidden");
         loadMine();
@@ -832,71 +810,112 @@
     }
   });
 
+  /* ---------------- 我的投稿 ---------------- */
   function renderMine(rows){
-    mineList.innerHTML="";
-    if(!rows.length){var e=document.createElement("div");e.className="empty";e.textContent="还没有投稿记录。";mineList.appendChild(e);return;}
+    mineList.innerHTML = "";
+    if(!rows.length){ var e = document.createElement("div"); e.className = "empty"; e.textContent = "还没有投稿记录。"; mineList.appendChild(e); return; }
     rows.forEach(function(p){
-      var item=document.createElement("div");item.className="mine-item";
-      var head=document.createElement("div");head.className="mine-head";
-      var t=document.createElement("span");t.className="mine-title";t.textContent=esc(p.title);
-      var st=statusView(p);
-      var badge=document.createElement("span");badge.className="st "+st.cls;badge.textContent=st.text;
-      head.appendChild(t);head.appendChild(badge);item.appendChild(head);
-      var meta=document.createElement("div");meta.className="mine-meta";
-      meta.textContent=esc(p.category)+" · 投稿于 "+fmtTime(p.created_at);
-      if(p.ai_score!=null) meta.textContent+=" · AI 评分 "+p.ai_score;
+      var item = document.createElement("div"); item.className = "mine-item";
+      var head = document.createElement("div"); head.className = "mine-head";
+      var t = document.createElement("span"); t.className = "mine-title"; t.textContent = String(p.title || "（未命名）");
+      var st = statusView(p);
+      var badge = document.createElement("span"); badge.className = "st " + st.cls; badge.textContent = st.text;
+      head.appendChild(t); head.appendChild(badge); item.appendChild(head);
+
+      var meta = document.createElement("div"); meta.className = "mine-meta";
+      meta.textContent = String(p.category || "论文") + " · 投稿于 " + P.fmtTime(p.created_at);
+      if(p.status === "approved" && (p.published_at || p.created_at)) meta.textContent += " · 发布于 " + P.fmtTime(p.published_at || p.created_at);
+      if(p.ai_score != null) meta.textContent += " · AI 评分 " + p.ai_score;
       item.appendChild(meta);
-      if(p.ai_feedback){var fb=document.createElement("div");fb.className="mine-feedback";fb.textContent="审核意见："+esc(p.ai_feedback);item.appendChild(fb);}
-      if(p.status==="draft"){
-        var ops=document.createElement("div");ops.className="mine-ops";
-        var edit=document.createElement("button");edit.type="button";edit.className="btn btn-ghost";edit.textContent="✎ 继续编辑";
-        edit.addEventListener("click",function(){ openFormForDraft(p); });
-        var send=document.createElement("button");send.type="button";send.className="btn btn-primary";send.textContent="提交投稿";
-        send.addEventListener("click",function(){ openFormForDraft(p); msg("","确认无误后点「提交投稿」即可送审。"); });
-        var del=document.createElement("button");del.type="button";del.className="btn danger";del.textContent="删除草稿";
-        del.addEventListener("click",async function(){
-          if(!confirm("删除这份草稿？删除后不可恢复。")) return;
-          var ss=await getSession(); if(!ss) return;
-          del.disabled=true;
-          try{
-            var rr=await fetch("/api/papers-submit",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+ss.access_token},body:JSON.stringify({action:"delete-draft",id:p.id})});
-            var dd=await rr.json().catch(function(){return{};});
-            if(!rr.ok) throw new Error(dd.error||"删除失败");
-            loadMine();
-          }catch(e){ alert("删除失败："+e.message); del.disabled=false; }
-        });
-        ops.appendChild(edit);ops.appendChild(send);ops.appendChild(del);item.appendChild(ops);
+
+      if(p.ai_feedback){ var fb = document.createElement("div"); fb.className = "mine-feedback"; fb.textContent = "审核意见：" + String(p.ai_feedback); item.appendChild(fb); }
+
+      // 修改稿状态
+      if(p.pending_revision){
+        var rn = document.createElement("div"); rn.className = "rev-note";
+        rn.textContent = "✎ 修改稿待审（提交于 " + P.fmtTime(p.pending_revision.created_at) + "）：管理员审核通过后覆盖旧版上线；审核期间旧版照常显示。可再次点「修改稿件」更新这份修改稿。";
+        item.appendChild(rn);
+      }else if(p.latest_revision && p.latest_revision.status === "rejected"){
+        var rr = document.createElement("div"); rr.className = "rev-note";
+        rr.textContent = "✎ 最近一份修改稿被驳回（" + P.fmtTime(p.latest_revision.reviewed_at || p.latest_revision.created_at) + "）：" + String(p.latest_revision.feedback || "未填写理由") + "。可点「修改稿件」修改后重新提交。";
+        item.appendChild(rr);
+      }else if(p.latest_revision && p.latest_revision.status === "approved"){
+        var ra = document.createElement("div"); ra.className = "rev-note ok";
+        ra.textContent = "✎ 最近一次修改稿已于 " + P.fmtTime(p.latest_revision.reviewed_at || p.latest_revision.created_at) + " 审核通过并覆盖上线。";
+        item.appendChild(ra);
       }
+
+      var ops = document.createElement("div"); ops.className = "mine-ops";
+      if(p.status === "draft"){
+        var edit = document.createElement("button"); edit.type = "button"; edit.className = "btn btn-ghost"; edit.textContent = "✎ 继续编辑";
+        edit.addEventListener("click", function(){ openForm("draft", p); });
+        var send = document.createElement("button"); send.type = "button"; send.className = "btn btn-primary"; send.textContent = "提交投稿";
+        send.addEventListener("click", function(){ openForm("draft", p); msg("", "确认无误后点「提交投稿」即可送审。"); });
+        var del = document.createElement("button"); del.type = "button"; del.className = "btn danger"; del.textContent = "删除草稿";
+        del.addEventListener("click", async function(){
+          if(!confirm("删除这份草稿？删除后不可恢复。")) return;
+          var ss = await getSession(); if(!ss) return;
+          del.disabled = true;
+          try{
+            var rr2 = await fetch("/api/papers-submit", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ss.access_token }, body: JSON.stringify({ action: "delete-draft", id: p.id }) });
+            var dd = await rr2.json().catch(function(){ return {}; });
+            if(!rr2.ok) throw new Error(dd.error || "删除失败");
+            loadMine();
+          }catch(e){ alert("删除失败：" + e.message); del.disabled = false; }
+        });
+        ops.appendChild(edit); ops.appendChild(send); ops.appendChild(del);
+      }else{
+        var rev = document.createElement("button"); rev.type = "button"; rev.className = "btn btn-ghost"; rev.textContent = "✎ 修改稿件";
+        rev.addEventListener("click", async function(){
+          var ss = await requireSession(); if(!ss) return;
+          var src = p.pending_revision || p.latest_revision || null;
+          var merged = Object.assign({}, p);
+          if(src){
+            ["title","url","summary","keywords","content","refs","remarks","project_desc","category","author_name"].forEach(function(k){
+              if(src[k] !== undefined && src[k] !== null) merged[k] = src[k];
+            });
+          }
+          merged.org = p.org; merged.contact = p.contact;
+          openForm("revise", merged);
+          submitForm.classList.remove("hidden");
+        });
+        ops.appendChild(rev);
+      }
+      if(ops.childNodes.length) item.appendChild(ops);
       mineList.appendChild(item);
     });
   }
 
   async function loadMine(){
-    var s=await getSession();
-    if(!s){mineList.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="请先登录后查看我的投稿。";mineList.appendChild(e);return;}
+    var s = await getSession();
+    if(!s){ mineList.innerHTML = ""; var e = document.createElement("div"); e.className = "empty"; e.textContent = "请先登录后查看我的投稿。"; mineList.appendChild(e); return; }
     try{
-      var res=await fetch("/api/papers-submit",{headers:{Authorization:"Bearer "+s.access_token}});
-      var data=await res.json();
-      if(!res.ok) throw new Error(data.error||"加载失败");
-      renderMine(data.papers||[]);
-    }catch(err){mineList.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="加载失败："+err.message;mineList.appendChild(e);}
+      var res = await fetch("/api/papers-submit", { headers: { Authorization: "Bearer " + s.access_token } });
+      var data = await res.json().catch(function(){ return {}; });
+      if(!res.ok) throw new Error(data.error || "加载失败");
+      renderMine(data.papers || []);
+    }catch(err){
+      mineList.innerHTML = "";
+      var e2 = document.createElement("div"); e2.className = "empty"; e2.textContent = "加载失败：" + err.message; mineList.appendChild(e2);
+    }
   }
-  mineBtn.addEventListener("click",function(){
+  mineBtn.addEventListener("click", function(){
     submitForm.classList.add("hidden");
     mineBox.classList.remove("hidden");
+    var mm0 = document.getElementById("mineMsg"); if(mm0){ mm0.className = "msg"; mm0.textContent = ""; }
     loadMine();
   });
 
   async function load(){
     try{
-      var res=await fetch("/api/papers-public",{method:"GET"});
-      var data=await res.json();
-      if(!res.ok) throw new Error(data.error||"加载失败");
-      ALL=data.papers||[];
+      var res = await fetch("/api/papers-public", { method: "GET" });
+      var data = await res.json().catch(function(){ return {}; });
+      if(!res.ok) throw new Error(data.error || "加载失败");
+      ALL = data.papers || [];
       render();
-      if(!ALL.length){list.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="暂无收录文章。";list.appendChild(e);}
     }catch(err){
-      list.innerHTML="";var e=document.createElement("div");e.className="empty";e.textContent="文章加载失败："+err.message;list.appendChild(e);
+      list.innerHTML = "";
+      var e = document.createElement("div"); e.className = "empty"; e.textContent = "文章加载失败：" + err.message; list.appendChild(e);
     }
   }
 

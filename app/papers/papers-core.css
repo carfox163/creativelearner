@@ -1,0 +1,67 @@
+/* =============================================================
+ * 科研论文板块 · 共享样式（2027-01-01）
+ * 阅读 / 预览器 + 结构化论文排版 + 作者栏
+ * 同时被 app/papers/index.html 与 app/papers/admin.html 引用
+ * ============================================================= */
+
+/* 阅读 / 预览器（右上角关闭、可切底色、字号、全屏、自动排版） */
+.reader-mask{position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.reader{background:#fff;border-radius:16px;max-width:880px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+.reader-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line,#e3ecef);background:#fbfdfe;flex-wrap:wrap}
+.reader-bar h3{font-size:15px;font-weight:800;color:var(--brand-d,#155866);flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-x{border:none;background:#eef3f5;border-radius:10px;width:34px;height:34px;font-size:18px;line-height:1;cursor:pointer;flex:none;color:var(--ink,#1d2b34)}
+.reader-x:hover{background:#e2ecef}
+.reader.full{max-width:100%;max-height:100vh;width:100%;height:100%;border-radius:0}
+.reader-mask.fullpad{padding:0}
+.reader-fs{display:inline-flex;align-items:center;gap:4px;flex:none}
+.reader-fs button{border:none;background:#eef3f5;border-radius:9px;width:30px;height:30px;font-size:15px;font-weight:800;cursor:pointer;color:var(--ink,#1d2b34)}
+.reader-fs button:hover{background:#e2ecef}
+.reader-fs .fs-val{font-size:12.5px;font-weight:700;color:var(--sub,#5b707c);min-width:42px;text-align:center}
+.reader-full-btn{border:none;background:#eef3f5;border-radius:10px;width:34px;height:34px;font-size:16px;line-height:1;cursor:pointer;flex:none;color:var(--ink,#1d2b34)}
+.reader-full-btn:hover{background:#e2ecef}
+.theme-strip{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--sub,#5b707c);flex:none}
+.theme-strip button{border:1px solid var(--line,#e3ecef);border-radius:999px;width:22px;height:22px;cursor:pointer;padding:0}
+.theme-strip button.on{outline:2px solid var(--brand,#1f7a8c);outline-offset:1px}
+.reader-body{overflow:auto;padding:24px 28px 44px;line-height:1.95;font-size:15.5px;white-space:normal;-webkit-overflow-scrolling:touch}
+.reader-body.bg-white{background:#fff;color:#1d2b34}
+.reader-body.bg-warm{background:#fdf9ef;color:#3a3226}
+.reader-body.bg-green{background:#eef6ef;color:#243027}
+.reader-body h1{font-size:21px;font-weight:900;margin:0 0 14px;line-height:1.5}
+.reader-body h2{font-size:17.5px;font-weight:800;margin:22px 0 8px;color:#155866}
+.reader-body h3{font-size:15.5px;font-weight:800;margin:16px 0 6px}
+.reader-body p{margin:0 0 12px;text-indent:2em}
+.reader-body p.plain,.reader-body li,.reader-body blockquote p{text-indent:0}
+.reader-body ul,.reader-body ol{padding-left:1.7em;margin:0 0 12px}
+.reader-body blockquote{border-left:3px solid var(--brand,#1f7a8c);background:rgba(31,122,140,.07);margin:0 0 12px;padding:8px 14px;border-radius:0 8px 8px 0}
+.reader-body code{background:rgba(15,23,42,.07);border-radius:4px;padding:1px 5px;font-size:.92em;font-family:ui-monospace,Menlo,Consolas,monospace}
+.reader-body pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;overflow:auto;margin:0 0 12px;font-size:13px;line-height:1.7}
+.reader-body pre code{background:none;color:inherit;padding:0}
+.reader-body hr{border:none;border-top:1px dashed rgba(15,23,42,.2);margin:20px 0}
+.reader-body a{color:var(--brand,#1f7a8c);word-break:break-all}
+.reader-tip{font-size:12px;color:var(--sub,#5b707c);padding:8px 16px 10px;border-top:1px dashed var(--line,#e3ecef);text-align:right;flex:none}
+.reader-tip a{color:var(--brand,#1f7a8c);text-decoration:none;font-weight:700}
+
+/* 论文排版（纯文本结构化后的呈现 / 结构化字段渲染） */
+.reader-body.paper{font-size:15.5px;line-height:1.95;letter-spacing:.2px}
+.reader-body.paper h1{font-size:22px;font-weight:900;text-align:center;margin:2px 0 12px;line-height:1.45}
+.reader-body.paper h1 .sub{display:block;font-size:15.5px;font-weight:700;color:#3f5260;margin-top:8px;line-height:1.6}
+.reader-body.paper .pp-byline{text-align:center;font-size:13px;color:#4b606c;margin:0 0 16px;text-indent:0;line-height:1.8}
+.reader-body.paper .pp-byline .dot{margin:0 8px;color:#9ab0bb}
+.reader-body.paper h2{font-size:17px;font-weight:800;margin:24px 0 10px;color:#155866;border-left:4px solid var(--brand,#1f7a8c);padding-left:9px;text-indent:0}
+.reader-body.paper h3{font-size:15.5px;font-weight:700;margin:18px 0 8px;color:#1f5a68;text-indent:0}
+.reader-body.paper .pp-abs{background:rgba(31,122,140,.07);border-left:3px solid var(--brand,#1f7a8c);border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 12px}
+.reader-body.paper .pp-abs b{display:block;font-size:13px;color:var(--brand-d,#155866);letter-spacing:2px;margin-bottom:5px}
+.reader-body.paper p{margin:0 0 10px;text-indent:2em;text-align:justify}
+.reader-body.paper p.noind,.reader-body.paper .pp-abs p,.reader-body.paper .pp-ref{text-indent:0}
+.reader-body.paper .pp-meta{font-size:14px;color:#41535f;text-indent:0;margin:0 0 6px;text-align:left}
+.reader-body.paper .pp-meta b{font-weight:700;color:#2c3f4b}
+.reader-body.paper .pp-ref{font-size:13.5px;line-height:1.75;color:#3a4c58;margin:0 0 6px;padding-left:1.8em;text-indent:-1.8em;word-break:break-word}
+.reader-body.paper h2:first-child{margin-top:0}
+
+@media(max-width:640px){
+  .reader-mask{padding:0}
+  .reader{max-height:100vh;height:100%;border-radius:0}
+  .reader-body{padding:18px 16px 40px}
+  .reader-bar{padding:10px 12px;gap:8px}
+  .theme-strip span{display:none}
+}

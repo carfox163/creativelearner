@@ -1,25 +1,30 @@
+
 // =============================================================
-// 科研成果论文板块 · 在线投稿（serverless function）
-// 浏览器 → 本站 /api/papers-submit → Supabase（service_role key 只存 Netlify 环境变量）
+// 科研成果论文板块 · 在线投稿 / 我的投稿 / 作者修改稿（serverless function）
+// 浏览器 → 本站 /api/papers-submit → Supabase（service_role key 只存 Netlify/Worker 环境变量）
 //
 // 鉴权：请求头 Authorization: Bearer <Supabase access_token>，服务端调 /auth/v1/user 验签；
 //   未登录 / 令牌失效一律 401。投稿人身份取自登录态，昵称兜底取 profiles。
 //
 // 接口：
-//   GET  : 返回本人（author_id = 当前用户）投稿列表，含审核状态与 AI 反馈；不返回他人稿件。
-//   POST : 投稿 → 写库 → 立即返回（**不再在本请求里跑 AI 初审**，见下方「2026-12-31 修复」）
-//            管理员（owner / 审稿人）投稿 → status='approved' 免审直接公开；
-//            教师 / 学生投稿 → status='pending' 待人工复核，ai_status 先置空。
-//   POST { action:"ai-review", id } : 单独跑 AI 初审并回写结论（前端在投稿成功后再发一次）。
-// 人工复核由 papers-admin.mjs 持管理员口令处理（通过 → approved，驳回 → rejected）。
+//   GET  : 返回本人（author_id = 当前用户）投稿列表（含审核状态、AI 反馈、最新修改稿状态）；
+//          不返回他人稿件。
+//   POST : body { action?, ... }
+//     默认            : 投稿 → 写库 → 立即返回（不内联跑 AI 初审）
+//                       管理员（owner）投稿 → status='approved' 免审直接公开，published_at=now
+//                       教师 / 学生投稿   → status='pending' 待人工复核，ai_status 先置空
+//     draft:true      : 存 / 改草稿（不查重、不计配额、不跑 AI）
+//     action:"delete-draft" : 删除自己的草稿
+//     action:"revise" : 修改自己的稿件（2027-01-01 新增）
+//                       管理员（owner）→ 直接改原条目并保持公开（免审）
+//                       待审 / 已驳回 → 直接改原条目并重新排队（status=pending）
+//                       已上线       → 写入 paper_revisions（status=pending）待审；
+//                                      审核期间旧版照常公开，管理员通过后覆盖旧版上线
+//     action:"ai-review" : 独立 AI 初审（前端在投稿成功后再发一次）
 //
-// 【2026-12-31 修复：投稿报「提交失败：Failed to fetch」】
-//   原实现把 AI 初审（15s 超时 + 失败重试一次 ≈ 最长 31s）放在同一个投稿请求里，
-//   Netlify / Cloudflare 的函数墙钟上限（10s / 30s）会被打穿，连接被平台直接掐断：
-//   浏览器侧 fetch 抛 TypeError（Failed to fetch），而库里那条记录其实已经插进去了
-//   （历史数据里 status=approved 但 ai_status 一直停在 reviewing 的条目就是这种情况）。
-//   现在投稿请求只做校验 + 写库，几百毫秒返回；AI 初审拆成独立的第二次请求，
-//   即使 AI 这一步超时或失败，也只是「AI 未出结论、转人工」，绝不会让投稿整体失败。
+// 结构化字段（2027-01-01 起）：题目 title、摘要 summary、关键字 keywords、正文 content、
+//   参考文献 refs、备注 remarks、项目说明 project_desc；链接 url 仍为选填。
+//   投稿（非草稿）必填：题目、摘要、正文。
 // =============================================================
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -80,6 +85,10 @@ function sbHeaders(extra) {
 }
 function clean(s, max) {
   return String(s == null ? "" : s).trim().slice(0, max);
+}
+// 多行字段：保留换行，统一 CRLF → LF
+function txt(s, max) {
+  return String(s == null ? "" : s).replace(/\r\n?/g, "\n").trim().slice(0, max);
 }
 
 // ---------- 正文抓取 / 标题推断 ----------
@@ -153,7 +162,7 @@ async function authenticate(req) {
   const user = await authUp.json().catch(() => ({}));
   if (!user || !user.id) return { ok: false, status: 401, error: "登录状态已失效，请重新登录" };
 
-  // 取档案（昵称 / 封禁状态）
+  // 取档案（昵称 / 禁止状态）
   let profile = null;
   const profUp = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + user.id +
     "&select=nickname,real_name,role,banned,banned_reason", { headers: sbHeaders() });
@@ -172,14 +181,15 @@ async function authenticate(req) {
 // 一律驳回，用户看到的就是「AI 审稿总是失效」。现在改为：
 //   ① 把正文片段（前 1600 字）一起送去判；
 //   ② 策略放宽——只有明确的广告/违规/跑题才驳回，内容偏少或读不到正文时给「通过 + 低分 + 建议」；
-//   ③ 15 秒超时、失败重试 1 次、兼容 ```json 代码块包裹。
-function pickAiText(content, summary, title) {
+//   ③ 8 秒超时、失败重试 1 次、兼容 ```json 代码块包裹。
+function pickAiText(content, summary, title, keywords) {
   const body = String(content || "").replace(/\s+/g, " ").trim();
   const head = body.slice(0, 1600);
-  return "标题：" + String(title || "") + "\n摘要：" + String(summary || "") + "\n正文（前 1600 字）：" + head;
+  return "标题：" + String(title || "") + "\n摘要：" + String(summary || "") +
+    (keywords ? ("\n关键词：" + String(keywords)) : "") + "\n正文（前 1600 字）：" + head;
 }
 
-async function aiReview({ title, url, summary, category, content }, opts) {
+async function aiReview({ title, url, summary, category, content, keywords }, opts) {
   const timeoutMs = (opts && opts.timeoutMs) || 8000;
   const allowRetry = !!(opts && opts.retry);
   const name = process.env.AI_PROVIDER || "siliconflow";
@@ -194,7 +204,7 @@ async function aiReview({ title, url, summary, category, content }, opts) {
     "严格只输出 JSON：{\"pass\": true 或 false, \"score\": 0到100的整数, \"reason\": \"不超过60字的中文理由\"}。不要输出任何其他文字。"
   ].join("");
 
-  const userMsg = pickAiText(content, summary, title) + "\n分类：" + category + (url ? ("\n链接：" + url) : "");
+  const userMsg = pickAiText(content, summary, title, keywords) + "\n分类：" + category + (url ? ("\n链接：" + url) : "");
 
   async function once() {
     const ctl = new AbortController();
@@ -215,10 +225,10 @@ async function aiReview({ title, url, summary, category, content }, opts) {
       const data = await up.json().catch(function () { return {}; });
       const content2 = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";
       if (!content2) return null;
-      const txt = String(content2).replace(/^```(?:json)?/i, "").replace(/```$/,'').trim();
-      const brace = txt.indexOf("{");
-      const last = txt.lastIndexOf("}");
-      const body = brace >= 0 && last > brace ? txt.slice(brace, last + 1) : txt;
+      const txt2 = String(content2).replace(/^```(?:json)?/i, "").replace(/```$/,'').trim();
+      const brace = txt2.indexOf("{");
+      const last = txt2.lastIndexOf("}");
+      const body = brace >= 0 && last > brace ? txt2.slice(brace, last + 1) : txt2;
       const j = JSON.parse(body);
       return {
         pass: j.pass === undefined ? true : !!j.pass,
@@ -238,6 +248,26 @@ async function aiReview({ title, url, summary, category, content }, opts) {
   return r;
 }
 
+// ---------- 结构化字段统一清洗 ----------
+function parseFields(body, profile) {
+  return {
+    title: clean(body.title, 120),
+    url: clean(body.url, 500),
+    summary: clean(body.summary, 1000),
+    keywords: clean(body.keywords, 300),
+    category: CATEGORIES.includes(body.category) ? body.category : "论文",
+    org: clean(body.org, 60),
+    contact: clean(body.contact, 60),
+    authorName: clean(body.author_name, 30) || (profile && (profile.real_name || profile.nickname)) || "匿名作者",
+    content: txt(body.content, 120000),
+    refs: txt(body.refs, 20000),
+    remarks: txt(body.remarks, 2000),
+    project_desc: txt(body.project_desc, 2000)
+  };
+}
+
+const REVISION_COLS = "id,paper_id,title,summary,keywords,content,refs,remarks,project_desc,category,url,author_name,status,feedback,created_at,reviewed_at";
+
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
@@ -247,7 +277,7 @@ export default async (req) => {
   if (!auth.ok) return json(auth.status, { error: auth.error });
   const { user, profile } = auth;
 
-  // ---------- GET：本人投稿列表 ----------
+  // ---------- GET：本人投稿列表（附带各自的修改稿记录，最新在前） ----------
   if (req.method === "GET") {
     const up = await fetch(
       SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id +
@@ -260,16 +290,40 @@ export default async (req) => {
       return json(up.status, { error: "读取投稿失败", detail: data });
     }
     const papers = await up.json().catch(() => []);
-    return json(200, { papers, me: { id: user.id, nickname: (profile && (profile.real_name || profile.nickname)) || "" } });
+    let revisions = [];
+    const ids = (Array.isArray(papers) ? papers : []).map((p) => p.id).filter((x) => x != null);
+    if (ids.length) {
+      const rvUp = await fetch(
+        SUPABASE_URL + "/rest/v1/paper_revisions?paper_id=in.(" + ids.join(",") + ")" +
+        "&select=" + REVISION_COLS + "&order=created_at.desc",
+        { headers: sbHeaders() }
+      );
+      if (rvUp.ok) {
+        const rv = await rvUp.json().catch(() => []);
+        if (Array.isArray(rv)) revisions = rv;
+      }
+    }
+    const byPaper = {};
+    revisions.forEach((r) => {
+      if (!byPaper[r.paper_id]) byPaper[r.paper_id] = [];
+      byPaper[r.paper_id].push(r);
+    });
+    const withRev = (Array.isArray(papers) ? papers : []).map((p) => {
+      const list = byPaper[p.id] || [];
+      const pending = list.find((r) => r.status === "pending") || null;
+      const latest = list[0] || null;
+      return { ...p, latest_revision: latest, pending_revision: pending };
+    });
+    return json(200, { papers: withRev, me: { id: user.id, nickname: (profile && (profile.real_name || profile.nickname)) || "" } });
   }
 
-  // ---------- POST：投稿 ----------
+  // ---------- POST ----------
   if (req.method !== "POST") return json(405, { error: "仅支持 GET / POST 请求" });
 
   let body = {};
   try { body = await req.json(); } catch (e) { return json(400, { error: "请求体不是合法 JSON" }); }
 
-  // 管理员（owner / 审稿人）：投稿免审、直接发布；查重与当日配额一并对管理员放开
+  // 管理员（owner）：投稿免审、直接发布；查重与当日配额一并对管理员放开
   const isOwner = !!(profile && profile.role === "owner");
 
   // ---------- 独立 AI 初审：投稿成功后再发一次（短请求，超时也只影响这一步） ----------
@@ -277,7 +331,7 @@ export default async (req) => {
     const pid = Number(body.id) || 0;
     if (!pid) return json(400, { error: "缺少稿件编号" });
     const q = SUPABASE_URL + "/rest/v1/papers?id=eq." + pid +
-      "&select=id,title,url,summary,category,content,status,ai_status" +
+      "&select=id,title,url,summary,category,content,keywords,status,ai_status" +
       (isOwner ? "" : ("&author_id=eq." + user.id));
     const up = await fetch(q, { headers: sbHeaders() });
     const rows = up.ok ? await up.json().catch(() => []) : [];
@@ -291,7 +345,7 @@ export default async (req) => {
       body: JSON.stringify({ ai_status: "reviewing" })
     });
     const review = await aiReview(
-      { title: paper.title, url: paper.url, summary: paper.summary, category: paper.category, content: paper.content },
+      { title: paper.title, url: paper.url, summary: paper.summary, category: paper.category, content: paper.content, keywords: paper.keywords },
       { timeoutMs: 7000 }
     );
     let patch;
@@ -314,19 +368,16 @@ export default async (req) => {
     return json(200, { ok: true, message: review ? "AI 初审已完成" : "AI 初审未完成，已转人工", ai: patch });
   }
 
-  let title = clean(body.title, 120);
-  let url = clean(body.url, 500);
-  const content = typeof body.content === "string" ? body.content.slice(0, 120000) : "";
-  let fullText = content.trim();
-  const summary = clean(body.summary, 300);
-  const category = CATEGORIES.includes(body.category) ? body.category : "论文";
-  const org = clean(body.org, 60);
-  const contact = clean(body.contact, 60);
-  const authorName = clean(body.author_name, 30) || (profile && (profile.real_name || profile.nickname)) || "匿名作者";
+  const F = parseFields(body, profile);
+  let title = F.title, url = F.url;
+  const summary = F.summary, category = F.category, org = F.org, contact = F.contact;
+  const authorName = F.authorName, keywords = F.keywords, refs = F.refs, remarks = F.remarks, project_desc = F.project_desc;
+  let fullText = F.content;
 
-  // ---------- 草稿：保存 / 更新 / 删除（不查重、不计当日配额、不跑 AI 初审） ----------
   const draftIdIn = Number(body.draft_id) || 0;
   const wantDraft = !!body.draft && !body.publish;
+
+  // ---------- 草稿：删除 ----------
   if (body.action === "delete-draft") {
     const did = Number(body.id) || 0;
     if (!did) return json(400, { error: "缺少草稿编号" });
@@ -339,12 +390,14 @@ export default async (req) => {
     if (!Array.isArray(dd) || !dd.length) return json(404, { error: "草稿不存在或已不是草稿" });
     return json(200, { ok: true, message: "草稿已删除" });
   }
+
+  // ---------- 草稿：保存 / 更新（不查重、不计配额、不跑 AI 初审） ----------
   if (wantDraft) {
     if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头" });
     if (!fullText && !url) return json(400, { error: "草稿至少要有正文或链接" });
     const dTitle = title || inferTitle(fullText) || (url ? ("链接草稿：" + url.replace(/^https?:\/\//, "").slice(0, 50)) : "（未命名草稿）");
     const rec = {
-      title: dTitle, url: url, summary: summary, category: category, org: org, contact: contact,
+      title: dTitle, url, summary, category, org, contact, keywords, refs, remarks, project_desc,
       content: fullText.slice(0, 120000), author_id: user.id, author_name: authorName,
       status: "draft", ai_status: null, sort: 0
     };
@@ -375,7 +428,82 @@ export default async (req) => {
     return json(200, { ok: true, paper: { id: irow.id, status: "draft" }, message: "已存草稿，可在「我的投稿」里继续编辑后提交" });
   }
 
-  // 允许两种投稿方式：整篇粘贴正文（不需要链接）或只给链接
+  // ---------- 作者修改自己的稿件（action: revise） ----------
+  if (body.action === "revise") {
+    const id = Number(body.id) || 0;
+    if (!id) return json(400, { error: "缺少稿件编号" });
+    const own = await fetch(
+      SUPABASE_URL + "/rest/v1/papers?id=eq." + id + "&author_id=eq." + user.id + "&select=id,status",
+      { headers: sbHeaders() }
+    );
+    const ownRows = own.ok ? await own.json().catch(() => []) : [];
+    const cur = Array.isArray(ownRows) ? ownRows[0] : null;
+    if (!cur) return json(404, { error: "稿件不存在或不属于当前账号" });
+    if (cur.status === "draft") return json(400, { error: "草稿请用「继续编辑」保存，不走修改稿" });
+    if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头（也可留空）" });
+    if (!title) return json(400, { error: "请填写题目" });
+    if (!summary) return json(400, { error: "请填写摘要" });
+    if (!fullText) return json(400, { error: "请填写正文" });
+
+    const now = new Date().toISOString();
+    const fields = { title, url, category, summary, keywords, content: fullText.slice(0, 120000), refs, remarks, project_desc, author_name: authorName };
+
+    // 管理员（owner）：直接改原条目，免审
+    if (isOwner) {
+      const upd = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id, {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify({ ...fields, updated_at: now })
+      });
+      if (!upd.ok) {
+        const data = await upd.json().catch(() => ({}));
+        return json(upd.status, { error: "保存修改失败", detail: data });
+      }
+      return json(200, { ok: true, direct: true, message: "已保存并直接上线（管理员免审）。", paper: { id, status: cur.status } });
+    }
+
+    // 尚未上线过（待审 / 已驳回）：直接改原条目并重新排队
+    if (cur.status !== "approved") {
+      const upd = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id, {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }),
+        body: JSON.stringify({ ...fields, status: "pending", ai_status: null, ai_feedback: "", reviewer: null, reviewed_at: null, updated_at: now })
+      });
+      if (!upd.ok) {
+        const data = await upd.json().catch(() => ({}));
+        return json(upd.status, { error: "保存修改失败", detail: data });
+      }
+      return json(200, { ok: true, need_ai: true, message: "已更新并重新提交审核，审核通过后公开。", paper: { id, status: "pending" } });
+    }
+
+    // 已上线：写入修改稿审核队列（旧版继续公开，管理员通过后覆盖上线）
+    const revRec = { paper_id: id, ...fields, status: "pending", feedback: "", reviewer: null, reviewed_at: null, created_at: now };
+    const exUp = await fetch(
+      SUPABASE_URL + "/rest/v1/paper_revisions?paper_id=eq." + id + "&status=eq.pending&select=id&order=created_at.desc",
+      { headers: sbHeaders() }
+    );
+    const exRows = exUp.ok ? await exUp.json().catch(() => []) : [];
+    let saved;
+    if (Array.isArray(exRows) && exRows.length) {
+      // 已有一份待审修改稿：直接用本次提交覆盖它（保持「同一稿件同时只有一份待审修改稿」）
+      saved = await fetch(SUPABASE_URL + "/rest/v1/paper_revisions?id=eq." + exRows[0].id, {
+        method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(revRec)
+      });
+    } else {
+      saved = await fetch(SUPABASE_URL + "/rest/v1/paper_revisions", {
+        method: "POST", headers: sbHeaders({ Prefer: "return=representation" }), body: JSON.stringify(revRec)
+      });
+    }
+    if (!saved.ok) {
+      const data = await saved.json().catch(() => ({}));
+      return json(saved.status, { error: "修改稿提交失败", detail: data });
+    }
+    return json(200, {
+      ok: true, revision: true,
+      message: "修改稿已提交审稿；管理员审核通过后覆盖旧版上线（审核期间旧版照常显示）。",
+      paper: { id, status: "approved" }
+    });
+  }
+
+  // ---------- 新投稿 ----------
   if (url && !/^https?:\/\//i.test(url)) return json(400, { error: "链接需以 http(s):// 开头" });
   if (url) {
     try { if (!new URL(url).hostname) throw new Error("bad"); } catch (e) { return json(400, { error: "链接格式不正确" }); }
@@ -384,9 +512,10 @@ export default async (req) => {
     const grabbed = await grabArticle(url);
     if (grabbed && grabbed.text) { fullText = grabbed.text; if (!title && grabbed.title) title = grabbed.title; }
   }
-  if (!fullText && !url) return json(400, { error: "请粘贴文章正文，或填写文章链接" });
+  if (!fullText) return json(400, { error: "请填写正文：可整篇粘贴 / 导入 txt，或填链接后点「读取正文」" });
   if (!title) title = inferTitle(fullText);
-  if (!title) return json(400, { error: "请填写文章标题" });
+  if (!title) return json(400, { error: "请填写题目" });
+  if (!summary) return json(400, { error: "请填写摘要" });
   if (!url) url = "";
 
   // 查重：同标题或同链接，且未被驳回（管理员免审发布，不做查重拦截）
@@ -422,16 +551,17 @@ export default async (req) => {
     }
   }
 
-  // 写库：管理员免审直接公开；教师 / 学生写入待人工复核
+  // 写库：管理员免审直接公开（带发布时间）；教师 / 学生写入待人工复核
   const now = new Date().toISOString();
   const record = {
-    title, url, summary, category, org, contact,
+    title, url, summary, category, org, contact, keywords, refs, remarks, project_desc,
     content: fullText.slice(0, 120000),
     author_id: user.id,
     author_name: authorName,
     status: isOwner ? "approved" : "pending",
     ai_status: isOwner ? "approved" : null,
-    sort: 0
+    sort: 0,
+    published_at: isOwner ? now : null
   };
   if (isOwner) {
     record.ai_feedback = "管理员（审稿人）投稿，免审直接发布";
