@@ -136,7 +136,7 @@
     } catch (e) { return null; }
   }
 
-  async function getProfile(force) {
+  async function getBaseProfile(force) {
     if (profileCache && !force) return profileCache;
     var session = await peekToken() || await getSession();
     if (!session) return null;
@@ -159,6 +159,26 @@
     }
     return null;
   }
+
+  // 2027-01-01 第四十二轮：管理员「切换视角」= 本人账号的本地视角切换（账户名不变、不登录测试账号）。
+  // 真实 role 仍为 owner（后端鉴权按令牌里的真实角色），仅在页面层把 role 呈现为 teacher / student。
+  function getProfile(force) {
+    return getBaseProfile(force).then(function (row) { return applyView(row); });
+  }
+  function applyView(row) {
+    if (!row) return row;
+    if (row.role !== "owner") return row;
+    var v = rawViewRole();
+    if (!v) return row;
+    var out = Object.assign({}, row);
+    out.real_role = "owner";
+    out.owner_role = "owner";
+    out.view_role = v;
+    out.role = v;
+    return out;
+  }
+  // 供各管理页把后端返回的 actor（真实角色 owner）按本地视角覆盖后再渲染界面
+  function applyViewToActor(actor) { return applyView(actor); }
 
   // 注册：账号 + 实名(必填) + 手机(必填) + 邮箱(必填) + 昵称/QQ/学号(选填) + 班级码(选填) + 密码。
   // 班级不能自填：只能凭老师发放的班级码入班，查重与建档由服务端 /api/users-signup 完成。
@@ -267,8 +287,9 @@
       };
     }
     profileCache = null;
+    try { localStorage.removeItem(VIEW_KEY); } catch (e) {}   // 新登录：清掉上一位管理员留下的视角
     // 禁用账号拦截：拉取档案，若已被禁用则立即登出并提示
-    var profile = await getProfile(true);
+    var profile = await getBaseProfile(true);
     if (profile && profile.banned) {
       await c.auth.signOut();
       profileCache = null;
@@ -289,7 +310,7 @@
   }
 
   async function signOut() {
-    clearSwitchStash();   // 退出登录时一并清掉「切回管理员」的暂存会话
+    clearSwitchStash();   // 退出登录时一并清掉管理员切换的本地视角
     var c = await ensureClient();
     if (!c) return;
     await c.auth.signOut();
@@ -304,62 +325,44 @@
     };
   }
 
-  /* ---------------- 管理员「体验身份」切换（2027-01-01 第四十一轮） ----------------
-   * 管理员登录后可一键切到测试账号 teachertest（教师）/ studenttest（学生）：真实登录，权限与真实角色一致；
-   * 切换前把管理员会话（access/refresh token）暂存 localStorage，站内任意页面均可一键「切回管理员」。 */
-  var SWITCH_KEY = "cl_owner_switch_v1";
-  var SWITCH_ACCOUNTS = {
-    teacher: { account: "teachertest", password: "teachertest", label: "教师（teachertest）", short: "教师 teachertest", home: "/app/admin/" },
-    student: { account: "studenttest", password: "studenttest", label: "学生（studenttest）", short: "学生 studenttest", home: "/app/student/" }
-  };
-  function switchInfo() {
-    try { var raw = localStorage.getItem(SWITCH_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  /* ---------------- 管理员「切换视角」（2027-01-01 第四十二轮：本人账号本地视角，不换账号） ----------------
+   * 管理员登录后可把页面视角切到「教师」或「学生」，方便查看对应界面；账户名/令牌都仍是管理员本人（不再登录 teachertest / studenttest）。
+   * teachertest / studenttest 是独立的普通测试账号，登录后不能切回管理员。 */
+  var VIEW_KEY = "cl_view_role_v1";
+  var OLD_SWITCH_KEY = "cl_owner_switch_v1";
+  var SWITCH_ACCOUNTS = {};
+  var VIEW_HOME = { teacher: "/app/admin/", student: "/app/student/" };
+  try { localStorage.removeItem(OLD_SWITCH_KEY); } catch (e) {}   // 清理第四十一轮的暂存会话残留
+  function rawViewRole() {
+    try { var v = localStorage.getItem(VIEW_KEY); return (v === "teacher" || v === "student") ? v : ""; } catch (e) { return ""; }
   }
-  function clearSwitchStash() { try { localStorage.removeItem(SWITCH_KEY); } catch (e) {} }
+  function viewInfo() {
+    var v = rawViewRole();
+    return v ? { target: v, local: true } : null;
+  }
   async function switchIdentity(role) {
-    var target = SWITCH_ACCOUNTS[role];
-    if (!target) return { ok: false, error: "未知的切换目标" };
-    var me = null;
-    try { me = await getProfile(true); } catch (e) {}
-    if (!me || me.role !== "owner") return { ok: false, error: "只有管理员账号可以切换体验身份" };
-    var c = await ensureClient();
-    if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
-    var ses = await c.auth.getSession().catch(function () { return null; });
-    var cur = ses && ses.data && ses.data.session;
-    if (!cur || !cur.refresh_token) return { ok: false, error: "当前管理员会话读取失败，请重新登录后再试" };
-    try {
-      localStorage.setItem(SWITCH_KEY, JSON.stringify({
-        access_token: cur.access_token, refresh_token: cur.refresh_token,
-        owner: me.student_no || me.real_name || "owner", target: role, at: Date.now()
-      }));
-    } catch (e) {}
-    var r = await signIn(target.account, target.password);
-    if (!r.ok) { clearSwitchStash(); return { ok: false, error: r.error || "切换失败" }; }
-    return { ok: true, role: role, home: target.home };
+    if (role !== "teacher" && role !== "student") return { ok: false, error: "未知的切换目标" };
+    var base = null;
+    try { base = await getBaseProfile(true); } catch (e) {}
+    if (!base || base.role !== "owner") return { ok: false, error: "只有管理员账号可以切换视角" };
+    try { localStorage.setItem(VIEW_KEY, role); } catch (e) { return { ok: false, error: "浏览器本地存储不可用，无法切换视角" }; }
+    profileCache = null;
+    return { ok: true, role: role, local: true, account: base.student_no || "", home: VIEW_HOME[role] };
   }
   async function restoreOwner() {
-    var info = switchInfo();
-    if (!info || !info.refresh_token) return { ok: false, error: "没有可恢复的管理员会话" };
-    var c = await ensureClient();
-    if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
-    var ok = false;
-    try {
-      var r = await c.auth.setSession({ access_token: info.access_token, refresh_token: info.refresh_token });
-      ok = !(r && r.error);
-    } catch (e) { ok = false; }
-    if (!ok) {
-      try {
-        var r2 = await c.auth.refreshSession({ refresh_token: info.refresh_token });
-        ok = !(r2 && r2.error);
-      } catch (e2) { ok = false; }
-    }
-    if (!ok) return { ok: false, error: "管理员会话已过期，请到登录页重新登录管理员账号" };
-    profileCache = null;
-    var me = null;
-    try { me = await getProfile(true); } catch (e3) {}
-    if (!me || me.role !== "owner") return { ok: false, error: "恢复后的账号不是管理员，请重新登录" };
-    clearSwitchStash();
+    setViewRole("");
     return { ok: true, home: "/app/admin/" };
+  }
+  function setViewRole(role) {
+    try {
+      if (role === "teacher" || role === "student") localStorage.setItem(VIEW_KEY, role);
+      else localStorage.removeItem(VIEW_KEY);
+    } catch (e) {}
+    profileCache = null;
+  }
+  function clearSwitchStash() {
+    try { localStorage.removeItem(VIEW_KEY); localStorage.removeItem(OLD_SWITCH_KEY); } catch (e) {}
+    profileCache = null;
   }
 
   /* ---------------- 学习记录上云 / 取回 ---------------- */
@@ -487,7 +490,7 @@
       try {
         if (document.querySelector('script[src*="cl-account-bar.js"]')) return;
         var s = document.createElement("script");
-        s.src = "/assets/cl-account-bar.js?v=20270104";
+        s.src = "/assets/cl-account-bar.js?v=20270106";
         s.async = true;
         s.setAttribute("data-clab-loader", "1");
         document.head.appendChild(s);
@@ -514,8 +517,10 @@
     roleLabel: roleLabel,
     switchIdentity: switchIdentity,
     restoreOwner: restoreOwner,
-    switchInfo: switchInfo,
+    switchInfo: viewInfo,
     clearSwitchStash: clearSwitchStash,
+    viewRole: rawViewRole,
+    applyViewToActor: applyViewToActor,
     switchAccounts: SWITCH_ACCOUNTS,
     toolLabel: toolLabel,
     slugAccount: slugAccount,

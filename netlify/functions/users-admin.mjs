@@ -95,6 +95,12 @@ async function auditLog(req, actor, action, target, detail) {
 
 const ROLES = ["owner", "teacher", "student"];
 const ROLE_LABEL = { owner: "管理员", teacher: "教师账户", student: "学生" };
+// 2027-01-01 第四十二轮：受保护的主管理员账号（任何管理员都不可删除 / 停用 / 降级）
+const PROTECTED_ACCOUNTS = ["creativelearner"];
+function isProtectedAccount(p) {
+  return !!(p && PROTECTED_ACCOUNTS.indexOf(String(p.student_no || "").trim().toLowerCase()) >= 0);
+}
+const STU_COLS = "id,student_no,student_code,real_name,nickname,phone,email,qq,class_name,class_names,role,banned,banned_reason,created_at,last_login_at";
 const RE_ACCOUNT = /^[A-Za-z0-9._-]{3,30}$/;
 const MAX_IMPORT = 5000;
 
@@ -328,12 +334,112 @@ async function fetchAllProfiles(actor) {
   });
 }
 
-// 一次性取近期记录，内存统计练习条数与汇总（避免 N+1）
-const PRACTICE_TOOLS = ["aalts", "aarts"];
+// 2027-01-01 第四十二轮：数据量防爆——按班、按 ids 取数，不再全站拉 profiles/activity_records
+async function fetchClassPairs() {
+  // 只要班级两列（每个学生一行），用于班级清单/人数，数据量远小于 select=*
+  const rows = await fetchPaged(SUPABASE_URL + "/rest/v1/profiles?select=id,class_name,class_names&role=eq.student&order=created_at.desc", 1000, 30)
+    .catch(function () { return []; });
+  return Array.isArray(rows) ? rows : [];
+}
+function classListsOf(p) {
+  const main = String((p && p.class_name) || "").trim();
+  const arr = (Array.isArray(p && p.class_names) ? p.class_names : []).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+  if (main && arr.indexOf(main) < 0) arr.unshift(main);
+  return arr;
+}
+// 轻量班级清单（classes 表 ∪ 本人管辖 scope ∪ 学生班级字段，不读整行档案）
+async function visibleClassNamesLight(actor) {
+  const set = new Set();
+  const pairs = await fetchClassPairs();
+  pairs.forEach(function (p) {
+    if (actor.role === "teacher" && actor.scope.indexOf("*") < 0) {
+      const mine = (actor.scope || []).map(function (x) { return String(x || "").trim(); });
+      classListsOf(p).forEach(function (c) { if (c && mine.indexOf(c) >= 0) set.add(c); });
+    } else {
+      classListsOf(p).forEach(function (c) { if (c) set.add(c); });
+    }
+  });
+  (Array.isArray(actor.scope) ? actor.scope : []).forEach(function (s) {
+    const c = String(s || "").trim();
+    if (c && c !== "*") set.add(c);
+  });
+  try {
+    const cr = await fetch(SUPABASE_URL + "/rest/v1/classes?select=name,disabled&limit=500", { headers: sbHeaders() });
+    if (cr.ok) {
+      const rows = (await cr.json().catch(function () { return []; })) || [];
+      rows.forEach(function (c) {
+        if (c.disabled) return;
+        const nm = String(c.name || "").trim();
+        if (nm && classAllowed(actor, nm)) set.add(nm);
+      });
+    }
+  } catch (e) {}
+  return Array.from(set).sort();
+}
+async function countStudentsExact() {
+  try {
+    const r = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&select=id",
+      { headers: sbHeaders({ Prefer: "count=exact", Range: "0-0" }) });
+    const m = (r.headers.get("content-range") || "").match(/\/(\d+)/);
+    if (m) return Number(m[1]);
+    const rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+    return Array.isArray(rows) ? rows.length : 0;
+  } catch (e) { return 0; }
+}
+async function getProfileById(id) {
+  if (!id) return null;
+  const r = await fetch(SUPABASE_URL + "/rest/v1/profiles?id=eq." + encodeURIComponent(id) + "&select=*&limit=1", { headers: sbHeaders() });
+  const rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+  return Array.isArray(rows) && rows[0] ? rows[0] : null;
+}
+// 服务端按班取学生：主班 class_name=班级 或 附加班 class_names 数组包含该班；合并去重。
+// 不回退全站扫描为默认路径；只有 PostgREST 不支持 cs 语法（400）时才用轻量两列回退。
+async function fetchClassStudents(actor, cls) {
+  const c = String(cls || "").trim();
+  if (!c) return [];
+  const base = SUPABASE_URL + "/rest/v1/profiles?role=eq.student&select=" + STU_COLS + "&order=created_at.desc";
+  const out = [];
+  const seen = {};
+  const add = function (rows) {
+    (Array.isArray(rows) ? rows : []).forEach(function (p) {
+      if (p && p.id && !seen[p.id]) { seen[p.id] = 1; out.push(p); }
+    });
+  };
+  try { add(await fetchPaged(base + "&class_name=eq." + encodeURIComponent(c), 1000, 20)); } catch (e) {}
+  let csOk = true;
+  try {
+    const csVal = encodeURIComponent('{"' + c.replace(/"/g, '\\"') + '"}');
+    add(await fetchPaged(base + "&class_names=cs." + csVal, 1000, 20));
+  } catch (e) { csOk = false; }
+  if (!csOk) {
+    try {
+      const lite = await fetchPaged(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&select=" + STU_COLS + "&order=created_at.desc", 1000, 20);
+      add((lite || []).filter(function (p) { return classListsOf(p).indexOf(c) >= 0; }));
+    } catch (e) {}
+  }
+  return out;
+}
 
-async function fetchRecordMap() {
-  const url = SUPABASE_URL + "/rest/v1/activity_records?select=user_id,tool,score,duration_sec,created_at&order=created_at.desc";
-  const rows = await fetchPaged(url, 1000, 20).catch(function () { return []; });
+// 练习记录汇总：传 userIds 时只查这些学生的记录（按班查成绩/名册用，不再全站拉）；
+// 不传时保持全站口径（仅导出等显式全量场景使用），并有上限保护。
+async function fetchRecordMap(userIds) {
+  const cols = "user_id,tool,score,duration_sec,created_at";
+  let rows = [];
+  if (Array.isArray(userIds)) {
+    const ids = userIds.filter(Boolean);
+    if (!ids.length) return new Map();
+    for (let i = 0; i < ids.length && rows.length < 60000; i += 60) {
+      const chunk = ids.slice(i, i + 60);
+      try {
+        const r = await fetchPaged(SUPABASE_URL + "/rest/v1/activity_records?select=" + cols +
+          "&user_id=in.(" + chunk.map(encodeURIComponent).join(",") + ")&order=created_at.desc", 1000, 8);
+        rows = rows.concat(Array.isArray(r) ? r : []);
+      } catch (e) {}
+    }
+  } else {
+    const url = SUPABASE_URL + "/rest/v1/activity_records?select=" + cols + "&order=created_at.desc";
+    rows = await fetchPaged(url, 1000, 20).catch(function () { return []; });
+  }
   const map = new Map();
   (Array.isArray(rows) ? rows : []).forEach(function (r) {
     if (!r.user_id) return;
@@ -353,7 +459,6 @@ async function fetchRecordMap() {
   });
   map.forEach(function (agg) {
     if (agg.scores.length) agg.avg = Math.round(agg.scores.reduce(function (a, b) { return a + b; }, 0) / agg.scores.length * 10) / 10;
-    // 分模块（aalts/aarts）均分：同一模块内的正确率才可比，跨模块不混算
     agg.toolAvg = {};
     Object.keys(agg.toolCount || {}).forEach(function (k) {
       if (agg.toolCount[k]) agg.toolAvg[k] = Math.round(agg.toolSum[k] / agg.toolCount[k] * 10) / 10;
@@ -908,41 +1013,42 @@ export default async (req) => {
     return json(200, { logs: list, total: list.length, read: read });
   }
 
-  // ---------- 学生端「本周 15 分钟计划」完成度（教师看本班，管理员看全站）----------
+  // ---------- 学生端「本周 15 分钟计划」完成度（教师看本班，管理员按所选班级看）----------
+  // 2027-01-01 第四十二轮：改为按班查询（class=），不再全站拼所有班级的学生数组
   if (req.method === "GET" && action === "week-plan") {
-    const profiles = await fetchAllProfiles(actor);
-    const stu = profiles.filter(function (p) { return (p.role || "student") === "student"; });
-
-    // 本周一（按北京时间算，与学生端 localStorage 的 mon 对齐）
+    const cls = clean(url.searchParams.get("class") || "", 40);
     const bjNow = new Date(Date.now() + 8 * 3600000);
     const dow = (bjNow.getUTCDay() + 6) % 7;
     const monUTC = Date.UTC(bjNow.getUTCFullYear(), bjNow.getUTCMonth(), bjNow.getUTCDate() - dow);
     const monStr = new Date(monUTC).toISOString().slice(0, 10);
     const since = new Date(monUTC - 8 * 3600000).toISOString();   // 北京周一 00:00 → UTC
-
-    let recs = [];
-    try {
-      const rr = await fetch(SUPABASE_URL + "/rest/v1/activity_records?tool=eq.review_week&created_at=gte." +
-        encodeURIComponent(since) + "&select=user_id,payload,created_at&order=created_at.desc&limit=5000",
-        { headers: sbHeaders() });
-      const rows = rr.ok ? await rr.json().catch(function () { return []; }) : [];
-      recs = Array.isArray(rows) ? rows : [];
-    } catch (e) { recs = []; }
-
-    const byUser = {};                                            // 每人只认本周最新一条
-    recs.forEach(function (r) {
-      if (!r.user_id || byUser[r.user_id]) return;
-      const p = r.payload || {};
-      if (p.mon !== monStr) return;
-      const done = Array.isArray(p.done) ? p.done.map(Number).filter(function (d) { return d >= 0 && d < 7; }) : [];
-      byUser[r.user_id] = done;
-    });
-
-    const clsMap = {};
+    const scopeOut = actor.role === "owner" ? "all" : (actor.scope || []);
+    if (!cls) {
+      return json(200, { week_mon: monStr, scope: scopeOut, needClass: true,
+        summary: { total: 0, started: 0, rate: 0, avg_days: 0 }, classes: [] });
+    }
+    if (!classAllowed(actor, cls)) return json(403, { error: "无权查看该班级的本周计划" });
+    const stu = await fetchClassStudents(actor, cls);
+    const ids = stu.map(function (p) { return p.id; });
+    const byUser = {};
+    for (let i = 0; i < ids.length; i += 60) {
+      const chunk = ids.slice(i, i + 60);
+      try {
+        const rr = await fetch(SUPABASE_URL + "/rest/v1/activity_records?tool=eq.review_week&created_at=gte." +
+          encodeURIComponent(since) + "&user_id=in.(" + chunk.map(encodeURIComponent).join(",") +
+          ")&select=user_id,payload,created_at&order=created_at.desc&limit=1000", { headers: sbHeaders() });
+        const rows = rr.ok ? await rr.json().catch(function () { return []; }) : [];
+        (Array.isArray(rows) ? rows : []).forEach(function (r) {
+          if (!r.user_id || byUser[r.user_id] !== undefined) return;
+          const p = r.payload || {};
+          if (p.mon !== monStr) return;
+          const done = Array.isArray(p.done) ? p.done.map(Number).filter(function (d) { return d >= 0 && d < 7; }) : [];
+          byUser[r.user_id] = done;
+        });
+      } catch (e) {}
+    }
+    const g = { class_name: cls, total: 0, started: 0, days_sum: 0, students: [] };
     stu.forEach(function (p) {
-      const c = String(p.class_name || "").trim() || "（未填班级）";
-      if (!clsMap[c]) clsMap[c] = { class_name: c, total: 0, started: 0, days_sum: 0, students: [] };
-      const g = clsMap[c];
       g.total++;
       const done = byUser[p.id] || [];
       if (done.length) { g.started++; g.days_sum += done.length; }
@@ -951,122 +1057,155 @@ export default async (req) => {
         student_no: p.student_no || p.student_code || "", days: done.length, done: done
       });
     });
-
-    const classes = Object.keys(clsMap).map(function (k) {
-      const g = clsMap[k];
-      g.avg_days = g.total ? Math.round(g.days_sum / g.total * 10) / 10 : 0;
-      g.rate = g.total ? Math.round(g.started / g.total * 100) : 0;
-      g.students.sort(function (a, b) { return b.days - a.days || String(a.name).localeCompare(String(b.name)); });
-      return g;
-    }).sort(function (a, b) {
-      if (a.class_name === "（未填班级）") return 1;
-      if (b.class_name === "（未填班级）") return -1;
-      return b.total - a.total;
-    });
-
-    const total = classes.reduce(function (a, g) { return a + g.total; }, 0);
-    const started = classes.reduce(function (a, g) { return a + g.started; }, 0);
-    const daysSum = classes.reduce(function (a, g) { return a + g.days_sum; }, 0);
+    g.avg_days = g.total ? Math.round(g.days_sum / g.total * 10) / 10 : 0;
+    g.rate = g.total ? Math.round(g.started / g.total * 100) : 0;
+    g.students.sort(function (a, b) { return b.days - a.days || String(a.name).localeCompare(String(b.name)); });
     return json(200, {
       week_mon: monStr,
-      scope: actor.role === "owner" ? "all" : (actor.scope || []),
+      scope: scopeOut,
+      class: cls,
       summary: {
-        total: total, started: started,
-        rate: total ? Math.round(started / total * 100) : 0,
-        avg_days: total ? Math.round(daysSum / total * 10) / 10 : 0
+        total: g.total, started: g.started,
+        rate: g.total ? Math.round(g.started / g.total * 100) : 0,
+        avg_days: g.total ? Math.round(g.days_sum / g.total * 10) / 10 : 0
       },
-      classes: classes
+      classes: [g]
     });
   }
 
   // ---------- 学生列表（teacher 按班级过滤）----------
+  // 2027-01-01 第四十二轮：数据量防爆——服务端按班查询，不再全站拉 profiles/activity_records
   if (req.method === "GET" && action === "list") {
-    const profiles = await fetchAllProfiles(actor);
-    const classes = await visibleClassNames(actor, profiles);
     const actorOut = { role: actor.role, role_label: ROLE_LABEL[actor.role], name: actor.name, account: actor.account, scope: actor.scope };
-    // 2027-01-01 第四十一轮：管理端改为「先选班级/教师，再按班查看」，默认不展开全部学生。
-    // meta=1 只回班级清单与总人数（轻量），学生明细按 class= / q= 再取，最多回 limit 条。
-    if (String(url.searchParams.get("meta") || "") === "1") {
-      const stuN = profiles.filter(function (p) { return (p.role || "student") === "student"; }).length;
-      return json(200, { meta: 1, students: [], classes: classes, total_students: stuN, total_classes: classes.length, actor: actorOut });
+    const metaMode = String(url.searchParams.get("meta") || "") === "1";
+    if (metaMode) {
+      const classes = await visibleClassNamesLight(actor);
+      const totalAll = await countStudentsExact();
+      let totalStu = totalAll;
+      if (actor.role === "teacher" && actor.scope.indexOf("*") < 0) {
+        const pairs = await fetchClassPairs();
+        const mine = (actor.scope || []);
+        totalStu = mine.length ? pairs.filter(function (p) { return classListsOf(p).some(function (c) { return mine.indexOf(c) >= 0; }); }).length : 0;
+      }
+      return json(200, { meta: 1, students: [], classes: classes, total_students: totalStu, total_classes: classes.length, actor: actorOut });
     }
-    const recordMap = await fetchRecordMap();
-    const q = String(url.searchParams.get("q") || "").trim().toLowerCase();
-    const classFilter = String(url.searchParams.get("class") || "").trim();
-
-    const rows = profiles.filter(function (p) { return (p.role || "student") === "student"; })
-      .map(function (p) {
-        const agg = recordMap.get(p.id) || { count: 0, tools: {}, avg: null };
-        return {
-          id: p.id,
-          student_no: p.student_no,
-          student_code: p.student_code || "",
-          real_name: p.real_name || "",
-          nickname: p.nickname,
-          phone: p.phone || "",
-          email: p.email || "",
-          qq: p.qq || "",
-          class_name: p.class_name || "",
-          class_names: (Array.isArray(p.class_names) && p.class_names.length) ? p.class_names : (p.class_name ? [p.class_name] : []),
-          role: p.role || "student",
-          banned: !!p.banned,
-          banned_reason: p.banned_reason || "",
-          created_at: p.created_at,
-          last_login_at: p.last_login_at,
-          record_count: agg.count,
-          avg_score: agg.avg
-        };
-      }).filter(function (r) {
-        if (classFilter && (r.class_names || []).indexOf(classFilter) < 0) return false;
-        if (!q) return true;
-        return [r.student_no, r.student_code, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name, (r.class_names || []).join("、")].some(function (f) {
-          return String(f || "").toLowerCase().includes(q);
-        });
-      });
-
-    const total = rows.length;
+    const qRaw = String(url.searchParams.get("q") || "").trim();
+    const q = qRaw.toLowerCase();
+    const classFilter = clean(url.searchParams.get("class") || "", 40);
     const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 500), 1), 2000);
-    const out = rows.slice(0, limit);
-    return json(200, {
-      students: out,
-      total: total,
-      truncated: total > out.length,
-      classes: classes,
-      actor: actorOut
-    });
+    function mapStudent(p, recordMap) {
+      const agg = recordMap.get(p.id) || { count: 0, tools: {}, avg: null };
+      return {
+        id: p.id, student_no: p.student_no, student_code: p.student_code || "",
+        real_name: p.real_name || "", nickname: p.nickname, phone: p.phone || "", email: p.email || "", qq: p.qq || "",
+        class_name: p.class_name || "",
+        class_names: (Array.isArray(p.class_names) && p.class_names.length) ? p.class_names : (p.class_name ? [p.class_name] : []),
+        role: p.role || "student", banned: !!p.banned, banned_reason: p.banned_reason || "",
+        created_at: p.created_at, last_login_at: p.last_login_at,
+        record_count: agg.count, avg_score: agg.avg
+      };
+    }
+    function kwHit(p) {
+      if (!q) return true;
+      return [p.student_no, p.student_code, p.real_name, p.nickname, p.phone, p.email, p.qq, p.class_name].some(function (f) {
+        return String(f || "").toLowerCase().includes(q);
+      });
+    }
+    let classesCache = null;
+    async function classesOf() { if (!classesCache) classesCache = await visibleClassNamesLight(actor); return classesCache; }
+
+    if (classFilter) {
+      if (!classAllowed(actor, classFilter)) return json(403, { error: "无权查看该班级的学生" });
+      const all = await fetchClassStudents(actor, classFilter);
+      const matched = q ? all.filter(kwHit) : all;
+      const total = matched.length;
+      const page = matched.slice(0, limit);
+      const recordMap = await fetchRecordMap(page.map(function (p) { return p.id; }));
+      const out = page.map(function (p) { return mapStudent(p, recordMap); });
+      return json(200, { students: out, total: total, truncated: total > out.length, classes: await classesOf(), class: classFilter, actor: actorOut });
+    }
+    if (q) {
+      // 未选班级时的全站搜索：服务端 ilike 限定，最多 200 条，不再扫全表
+      const kw = qRaw.replace(/[,()*]/g, " ").trim();
+      if (!kw) return json(200, { students: [], total: 0, truncated: false, classes: await classesOf(), actor: actorOut });
+      const or = ["student_no", "student_code", "real_name", "nickname"].map(function (f) {
+        return f + ".ilike.*" + encodeURIComponent(kw) + "*";
+      }).join(",");
+      let rows = [];
+      try {
+        const r = await fetch(SUPABASE_URL + "/rest/v1/profiles?role=eq.student&or=(" + or + ")&select=" + STU_COLS + "&order=created_at.desc&limit=200", { headers: sbHeaders() });
+        rows = r.ok ? await r.json().catch(function () { return []; }) : [];
+      } catch (e) { rows = []; }
+      rows = Array.isArray(rows) ? rows : [];
+      if (actor.role === "teacher" && actor.scope.indexOf("*") < 0) {
+        const mine = actor.scope || [];
+        rows = rows.filter(function (p) { return classListsOf(p).some(function (c) { return mine.indexOf(c) >= 0; }); });
+      }
+      const recordMap = await fetchRecordMap(rows.map(function (p) { return p.id; }));
+      const out = rows.map(function (p) { return mapStudent(p, recordMap); });
+      return json(200, { students: out, total: out.length, truncated: false, classes: await classesOf(), actor: actorOut });
+    }
+    // 没选班级也没关键词：不回学生（防全量展开）
+    return json(200, { students: [], total: 0, truncated: false, classes: await classesOf(), actor: actorOut, needClass: true });
   }
 
-  // ---------- 管理员/老师账号列表（仅 owner）----------
+  // ---------- 管理员/老师账号列表（仅 owner；分页 + 搜索，防账号增多卡死）----------
   if (req.method === "GET" && action === "accounts") {
     if (actor.role !== "owner") return json(403, { error: "仅管理员可查看并管理管理员与老师账号" });
-    const up = await fetch(
-      SUPABASE_URL + "/rest/v1/profiles?role=in.(owner,teacher)&select=id,student_no,real_name,nickname,class_name,role,scope_classes,banned,created_at,last_login_at&order=role.asc,created_at.desc",
-      { headers: sbHeaders() }
-    );
+    const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 200), 1), 500);
+    const offset = Math.max(Number(url.searchParams.get("offset") || 0), 0);
+    const roleF = String(url.searchParams.get("role") || "").trim();
+    const kw = String(url.searchParams.get("q") || "").replace(/[,()*]/g, " ").trim();
+    const sel = "id,student_no,real_name,nickname,class_name,role,scope_classes,banned,created_at,last_login_at";
+    let u = SUPABASE_URL + "/rest/v1/profiles?select=" + sel + "&order=role.asc,created_at.desc&role=" +
+      ((roleF === "owner" || roleF === "teacher") ? ("eq." + roleF) : "in.(owner,teacher)");
+    if (kw) {
+      u += "&or=(" + ["student_no", "real_name", "nickname"].map(function (f) { return f + ".ilike.*" + encodeURIComponent(kw) + "*"; }).join(",") + ")";
+    }
+    const up = await fetch(u, { headers: sbHeaders({ Prefer: "count=exact", Range: offset + "-" + (offset + limit - 1) }) });
     if (!up.ok) throw new Error("读取管理员/老师列表失败");
-    const rows = await up.json();
-    return json(200, { accounts: Array.isArray(rows) ? rows : [] });
+    const rows = await up.json().catch(function () { return []; });
+    let total = null;
+    const m = (up.headers.get("content-range") || "").match(/\/(\d+)/);
+    if (m) total = Number(m[1]);
+    const accounts = Array.isArray(rows) ? rows : [];
+    return json(200, { accounts: accounts, total: total == null ? accounts.length : total, offset: offset, limit: limit,
+      truncated: total != null ? (offset + accounts.length < total) : false });
   }
 
   // ---------- 本班成绩汇总（按人聚合：练习 + 作业/考试）----------
   // ---------- 首屏待办：未交人数 / 待批主观题 ----------
+  // 2027-01-01 第四十二轮：不再全量拉 profiles（select=*）；只用「id+班级」两列轻量统计，按班聚合人数，防数据量剧增卡死。
   if (req.method === "GET" && action === "todo") {
-    const profiles = await fetchAllProfiles(actor);
-    const students = profiles.filter(function (p) { return (p.role || "student") === "student"; });
-    const clsSet = {};
-    students.forEach(function (p) { if (p.class_name) clsSet[p.class_name] = 1; });
-    const classes = Object.keys(clsSet);
+    const pairsAll = await fetchClassPairs();
+    let pairs = pairsAll;
+    if (actor.role === "teacher" && actor.scope.indexOf("*") < 0) {
+      const mine = (actor.scope || []);
+      pairs = mine.length ? pairsAll.filter(function (p) { return classListsOf(p).some(function (c) { return mine.indexOf(c) >= 0; }); }) : [];
+    }
+    const stuN = pairs.length;
+    const clsCount = {};
+    pairs.forEach(function (p) {
+      const c = String(p.class_name || "").trim();
+      if (c) clsCount[c] = (clsCount[c] || 0) + 1;
+    });
+    const classes = Object.keys(clsCount);
     let hws = [];
     if (classes.length || actor.role === "owner") {
-      let q = SUPABASE_URL + "/rest/v1/homework?select=id,title,kind,class_name,status,due_at,question_count&status=eq.published&limit=200&order=created_at.desc";
-      if (classes.length) q += "&class_name=in.(" + classes.map(encodeURIComponent).join(",") + ")";
-      const r = await fetch(q, { headers: sbHeaders() });
+      let qh = SUPABASE_URL + "/rest/v1/homework?select=id,title,kind,class_name,status,due_at,question_count&status=eq.published&limit=200&order=created_at.desc";
+      if (actor.role === "teacher") {
+        if (classes.length) qh += "&class_name=in.(" + classes.map(encodeURIComponent).join(",") + ")";
+        else qh += "&class_name=eq.__none__";
+      }
+      const r = await fetch(qh, { headers: sbHeaders() });
       const rr = r.ok ? await r.json().catch(function () { return []; }) : [];
       hws = Array.isArray(rr) ? rr : [];
     }
+    const stuIdSet = {};
+    pairs.forEach(function (p) { if (p.id) stuIdSet[p.id] = 1; });
     const hwIds = hws.map(function (x) { return x.id; });
     let subs = [];
-    if (hwIds.length && students.length) {
+    if (hwIds.length && stuN) {
       for (let i = 0; i < hwIds.length; i += 80) {
         const c = hwIds.slice(i, i + 80).map(encodeURIComponent).join(",");
         const up = await fetch(SUPABASE_URL + "/rest/v1/homework_submissions?homework_id=in.(" + c +
@@ -1077,29 +1216,30 @@ export default async (req) => {
         }
       }
     }
-    const stuIds = {}; students.forEach(function (p) { stuIds[p.id] = 1; });
     const perHw = {};
     let toGrade = 0;
+    const seenSub = {};
     subs.forEach(function (s) {
-      if (!stuIds[s.student_id]) return;
-      perHw[s.homework_id] = (perHw[s.homework_id] || 0) + 1;
+      if (!stuIdSet[s.student_id]) return;
+      const k = s.homework_id + "|" + s.student_id;
+      if (!seenSub[k]) { seenSub[k] = 1; perHw[s.homework_id] = (perHw[s.homework_id] || 0) + 1; }
       if (s.graded === false) toGrade += 1;
     });
     let unsubmitted = 0;
-    let unsubmittedPapers = 0;      // 有人未交的作业/考试份数（与上面的"人次"区分口径）
+    let unsubmittedPapers = 0;
     const items = [];
     hws.forEach(function (h) {
-      const clsCount = students.filter(function (p) { return (p.class_name || "") === (h.class_name || ""); }).length;
-      if (!clsCount) return;
+      const clsCountN = clsCount[h.class_name || ""] || 0;
+      if (!clsCountN) return;
       const done = perHw[h.id] || 0;
-      const miss = Math.max(0, clsCount - done);
+      const miss = Math.max(0, clsCountN - done);
       unsubmitted += miss;
       if (miss > 0) unsubmittedPapers += 1;
       items.push({ id: h.id, title: h.title, kind: h.kind, class_name: h.class_name, due_at: h.due_at,
-        total: clsCount, done: done, missing: miss });
+        total: clsCountN, done: done, missing: miss });
     });
     items.sort(function (a, b) { return (b.missing - a.missing) || String(a.due_at || "").localeCompare(String(b.due_at || "")); });
-    // 未读私信条数（首屏待办里显示，省一次点击）
+    // 未读私信条数
     let unread = 0;
     try {
       const urg = await fetch(SUPABASE_URL + "/rest/v1/messages_dm?to_id=eq." + encodeURIComponent(actor.id) +
@@ -1109,7 +1249,6 @@ export default async (req) => {
       if (m0) unread = Number(m0[1]) || 0;
       else { const rows0 = urg.ok ? await urg.json().catch(function () { return []; }) : []; unread = Array.isArray(rows0) ? rows0.length : 0; }
     } catch (e) { unread = 0; }
-    // 今日到期（北京时间当天），用于首屏「今日到期」格
     function cnDay(iso) {
       if (!iso) return "";
       const t = new Date(iso).getTime();
@@ -1118,22 +1257,44 @@ export default async (req) => {
     }
     const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
     const dueToday = items.filter(function (x) { return x.missing > 0 && cnDay(x.due_at) === today; }).length;
-    return json(200, { students: students.length, classes: classes.length, homework: hws.length,
+    return json(200, { students: stuN, classes: classes.length, homework: hws.length,
       unsubmitted: unsubmitted, unsubmittedPapers: unsubmittedPapers, toGrade: toGrade, unread: unread,
       dueToday: dueToday, items: items.slice(0, 6) });
   }
 
+  // 2027-01-01 第四十二轮：成绩汇总改为「先选班级」，服务端按班查（不再全站聚合）
   if (req.method === "GET" && action === "scores") {
-    const profiles = await fetchAllProfiles(actor);
-    const recordMap = await fetchRecordMap();
-    const students = profiles.filter(function (p) { return (p.role || "student") === "student"; });
+    const metaMode = String(url.searchParams.get("meta") || "") === "1";
+    const cls = clean(url.searchParams.get("class") || url.searchParams.get("class_name") || "", 40);
+    let pairs = await fetchClassPairs();
+    let visClasses;
+    let counts = {};
+    if (actor.role === "teacher" && actor.scope.indexOf("*") < 0) {
+      const mine = (actor.scope || []);
+      pairs = pairs.filter(function (p) { return classListsOf(p).some(function (c) { return mine.indexOf(c) >= 0; }); });
+    }
+    visClasses = await visibleClassNamesLight(actor);
+    pairs.forEach(function (p) {
+      classListsOf(p).forEach(function (c) { if (c) counts[c] = (counts[c] || 0) + 1; });
+    });
+    let totalStu = pairs.length;
+    if (metaMode) {
+      return json(200, { meta: 1, classes: visClasses, counts: counts, total_students: totalStu,
+        total_classes: visClasses.length, needClass: true });
+    }
+    if (!cls) {
+      return json(200, { students: [], classes: visClasses, counts: counts, count: 0, missing_code: 0,
+        needClass: true, message: "请先选择班级" });
+    }
+    if (!classAllowed(actor, cls)) return json(403, { error: "无权查看该班级的成绩" });
+    const students = await fetchClassStudents(actor, cls);
     const ids = students.map(function (p) { return p.id; });
+    const recordMap = await fetchRecordMap(ids);
 
     let subs = [];
     if (ids.length) {
-      const chunks = [];
-      for (let i = 0; i < ids.length; i += 80) chunks.push(ids.slice(i, i + 80));
-      for (const c of chunks) {
+      for (let i = 0; i < ids.length; i += 80) {
+        const c = ids.slice(i, i + 80);
         const u = SUPABASE_URL + "/rest/v1/homework_submissions?student_id=in.(" + c.map(encodeURIComponent).join(",") +
           ")&select=student_id,homework_id,score,late,graded,submitted_at";
         const up = await fetch(u, { headers: sbHeaders() });
@@ -1157,7 +1318,8 @@ export default async (req) => {
       if (r.submitted_at && r.submitted_at > a.last) a.last = r.submitted_at;
     });
 
-    const rows = students.map(function (p) {
+    const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 1000), 1), 2000);
+    const allRows = students.map(function (p) {
       const agg = recordMap.get(p.id) || { count: 0, avg: null, tools: {}, toolAvg: {} };
       const hw = subMap.get(p.id) || { done: 0, late: 0, scores: [], hw: [], exam: [], last: "" };
       return {
@@ -1185,12 +1347,17 @@ export default async (req) => {
         created_at: p.created_at || ""
       };
     });
+    const rows = allRows.slice(0, limit);
 
     return json(200, {
       students: rows,
-      classes: await visibleClassNames(actor, profiles),
+      classes: visClasses,
+      counts: counts,
+      class: cls,
+      total: allRows.length,
+      truncated: allRows.length > rows.length,
       count: rows.length,
-      missing_code: rows.filter(function (r) { return !r.student_code; }).length
+      missing_code: allRows.filter(function (r) { return !r.student_code; }).length
     });
   }
 
@@ -1251,10 +1418,25 @@ export default async (req) => {
   }
 
   // ---------- 本班作业/考试提交明细（导出用）----------
+  // 2027-01-01 第四十二轮：按所选班级取（class=），不再全站拉全部学生
   if (req.method === "GET" && action === "hw-records") {
-    const profiles = await fetchAllProfiles(actor);
-    const ids = profiles.filter(function (p) { return (p.role || "student") === "student"; }).map(function (p) { return p.id; });
-    if (!ids.length) return json(200, { records: [], homework: [] });
+    const clsF = clean(url.searchParams.get("class") || "", 40);
+    let stuList = [];
+    if (clsF) {
+      if (!classAllowed(actor, clsF)) return json(403, { error: "无权查看该班级的作业记录" });
+      stuList = await fetchClassStudents(actor, clsF);
+    } else if (actor.role === "teacher") {
+      const sc = (actor.scope || []).filter(function (x) { return x && x !== "*"; });
+      for (const c1 of sc) {
+        const part = await fetchClassStudents(actor, c1);
+        stuList = stuList.concat(part);
+      }
+      const seenT = {}; stuList = stuList.filter(function (p) { if (seenT[p.id]) return false; seenT[p.id] = 1; return true; });
+    } else {
+      return json(400, { error: "请先选择班级", needClass: true });
+    }
+    const ids = stuList.map(function (p) { return p.id; });
+    if (!ids.length) return json(200, { records: [], homework: [], class: clsF });
     let recs = [];
     for (let i = 0; i < ids.length; i += 80) {
       const c = ids.slice(i, i + 80);
@@ -1267,15 +1449,14 @@ export default async (req) => {
       }
     }
     recs = await attachPercent(recs);
-    return json(200, { records: recs });
+    return json(200, { records: recs, class: clsF });
   }
 
   // ---------- 某生全量明细（练习 + 作业/考试）----------
   if (req.method === "GET" && action === "student-detail") {
     const id = String(url.searchParams.get("id") || "");
     if (!id) return json(400, { error: "缺少学生 id" });
-    const profiles = await fetchAllProfiles(actor);
-    const me2 = profiles.find(function (p) { return p.id === id; });
+    const me2 = await getProfileById(id);
     // 学生本人可查自己的明细（用于学习台「我的成绩」看板），教师/管理员按管辖范围
     const self = actor && actor.id && actor.id === id;
     if (!me2 || (!inScope(actor, me2) && !self)) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
@@ -1308,8 +1489,7 @@ export default async (req) => {
   if (req.method === "GET" && action === "records") {
     const id = String(url.searchParams.get("id") || "");
     if (!id) return json(400, { error: "缺少学生 id" });
-    const profiles = await fetchAllProfiles(actor);
-    const me = profiles.find(function (p) { return p.id === id; });
+    const me = await getProfileById(id);
     if (!me || !inScope(actor, me)) return json(403, { error: "无权查看该学生，或该生不在你的管辖范围" });
 
     const recUrl = SUPABASE_URL + "/rest/v1/activity_records?user_id=eq." + encodeURIComponent(id) +
@@ -1555,10 +1735,8 @@ export default async (req) => {
       const monStr2 = new Date(monUTC2).toISOString().slice(0, 10);
       const since2 = new Date(monUTC2 - 8 * 3600000).toISOString();
 
-      const pr = await fetch(SUPABASE_URL + "/rest/v1/profiles?class_name=eq." + encodeURIComponent(clsName) +
-        "&role=eq.student&select=id,real_name,nickname,student_no&limit=500", { headers: sbHeaders() });
-      const prows = pr.ok ? await pr.json().catch(function () { return []; }) : [];
-      const stu = Array.isArray(prows) ? prows : [];
+      const stuRaw = await fetchClassStudents(actor, clsName);
+      const stu = stuRaw.map(function (p) { return { id: p.id, real_name: p.real_name, nickname: p.nickname, student_no: p.student_no }; });
       if (!stu.length) return json(200, { ok: true, sent: 0, skipped: 0, message: "该班没有学生账号" });
 
       let recs2 = [];
@@ -1700,6 +1878,9 @@ export default async (req) => {
       const role = String(body.role || "teacher");
       if (role === "student") return json(400, { error: "学生账号请走学生自主注册或批量导入" });
       if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });
+      if (PROTECTED_ACCOUNTS.indexOf(String(body.account || "").trim().toLowerCase()) >= 0) {
+        return json(409, { error: "该账号名为系统保留账号，不可创建" });
+      }
       const r = await createAccount({
         account: body.account, real_name: body.real_name, password: body.password,
         role: role, scope_classes: body.scope_classes, class_name: body.class_name
@@ -1988,6 +2169,10 @@ export default async (req) => {
         const role = String(body.role);
         if (role !== "owner" && role !== "teacher") return json(400, { error: "角色只能是 owner 或 teacher" });
         if (id === actor.id && role !== "owner") return json(400, { error: "不能降级当前登录的管理员账号" });
+        if (role !== "owner") {
+          const tgt = await getProfileById(id);
+          if (isProtectedAccount(tgt)) return json(403, { error: "该账号为系统主管理员账号，受保护不可降级" });
+        }
         patch.role = role;
       }
       if (!Object.keys(patch).length) return json(400, { error: "没有需要修改的字段" });
@@ -2059,8 +2244,7 @@ export default async (req) => {
 
     if (!id) return json(400, { error: "缺少账号 id" });
 
-    const profiles = await fetchAllProfiles(actor);
-    const target = profiles.find(function (p) { return p.id === id; });
+    const target = await getProfileById(id);
     const isPrivilegedTarget = !!(target && (target.role === "owner" || target.role === "teacher"));
 
     if (isPrivilegedTarget && actor.role !== "owner") {
@@ -2072,6 +2256,7 @@ export default async (req) => {
     }
 
     if (action2 === "ban") {
+      if (isProtectedAccount(target)) return json(403, { error: "该账号为系统主管理员账号，受保护不可停用" });
       const reason = String(body.reason || "").trim();
       await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + encodeURIComponent(id), {
         method: "PUT", headers: sbHeaders(), body: JSON.stringify({ ban_duration: "876000h" })
@@ -2100,6 +2285,7 @@ export default async (req) => {
 
     if (action2 === "delete") {
       if (id === actor.id) return json(400, { error: "不能删除当前登录的账号" });
+      if (isProtectedAccount(target)) return json(403, { error: "该账号为系统主管理员账号，受保护不可删除" });
       if (isPrivilegedTarget) {
         const owners = await countOwners();
         if (owners <= 1 && target.role === "owner") return json(400, { error: "至少要保留一个管理员账号" });

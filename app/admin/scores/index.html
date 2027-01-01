@@ -86,7 +86,7 @@
   .exp-item{text-align:left;border:0;background:transparent;padding:9px 12px;border-radius:8px;font-size:13px;cursor:pointer;color:#0f172a}
   .exp-item:hover{background:#f1f5f9}
   </style>
-  <div class="clu-sub">按人聚合练习条数与平均分、作业/考试完成情况与最近登录 · 支持一键导出 Excel</div>
+  <div class="clu-sub">先选班级，再查看该班的练习/作业/考试成绩、模块强弱与本周计划 · 按人聚合、支持一键导出 Excel（不再一次性全站汇总）</div>
 
   <div id="gate" class="card hidden">
     <h2>需要登录</h2>
@@ -98,17 +98,22 @@
 
   <div id="panel" class="hidden">
     <div class="card">
-      <div class="stats" id="statBox"></div>
+      <div class="clu-group">
+        <b style="font-size:15px">① 先选班级</b>
+        <select id="classFilter" style="max-width:300px"><option value="">请选择班级…</option></select>
+        <span class="tip" id="classHint">先选一个班级，再查看该班的统计与成绩明细</span>
+      </div>
+      <div id="classListBox" style="margin-top:10px"></div>
     </div>
 
+    <div id="pickHint" class="card">
+      <p class="tip" style="font-size:13.5px">请先在上方选择（或点击班级一览里的「查看」）一个班级。选定后才会加载该班学生的练习、作业与考试成绩；不会一次性汇总全站数据，学生规模再大页面也不会卡。</p>
+    </div>
+
+    <div id="classBody" class="hidden">
     <div class="card">
-      <div class="clu-group">
-        <b style="font-size:15px">多班对比</b>
-        <span class="tip" id="cmpHint">带多个班时，先看哪个班落后</span>
-        <span class="spacer"></span>
-        <button class="btn btn-ghost" id="cmpToggle" type="button">展开</button>
-      </div>
-      <div id="cmpBox" class="table-scroll hidden"></div>
+      <div class="clu-sub" style="margin:0 0 8px">本班概览（练习 / 作业 / 考试 / 迟到 / 缺交）</div>
+      <div class="stats" id="statBox"></div>
     </div>
 
     <div class="card">
@@ -131,9 +136,9 @@
 
     <div class="card">
       <div class="clu-group">
-        <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
-        <input id="searchBox" type="text" placeholder="搜索学号 / 账号 / 姓名" style="max-width:240px">
-        <button class="btn btn-ghost" id="reloadBtn" type="button">刷新</button>
+        <b style="font-size:14px" id="curClassLabel">当前班级：—</b>
+        <input id="searchBox" type="text" placeholder="在本班搜索学号 / 账号 / 姓名" style="max-width:260px">
+        <button class="btn btn-ghost" id="reloadBtn" type="button">刷新本班</button>
       </div>
       <div class="clu-group">
         <span class="clu-group-label">综合作业成绩</span>
@@ -176,12 +181,13 @@
       <p class="msg" id="msg"></p>
       <p class="tip">说明：自主学习均分＝<strong>听力/阅读客观题训练</strong>的平均正确率（写作/翻译自评的 AI 分不混入，分模块强弱见上方「模块强弱」卡，逐条明细见导出的「练习明细」）；作业均分、考试均分＝已判分记录按<strong>实际得分 ÷ 试卷总分 × 100</strong> 换算后的百分制平均分；<strong>综合作业成绩</strong>＝自主学习、作业、考试按你设置的比例加权（未设置则三项平均；<strong>缺交记 0 分</strong>；某项全班都还没有记录时不参与）；<strong>换算后</strong>列由「成绩换算」按钮按百分制成绩转换器的预设（默认均分 85 / 标准差 15）一键生成。导出的 Excel 含「学生信息」「练习汇总」「作业成绩明细」「练习明细」四个工作表。</p>
     </div>
+    </div><!-- /classBody -->
   </div>
 </div>
 
 <script src="/assets/cl-ui.js?v=20261230"></script>
-<script src="/assets/cl-auth.js?v=20270103"></script>
-<script src="/assets/cl-account-bar.js?v=20270104"></script>
+<script src="/assets/cl-auth.js?v=20270105"></script>
+<script src="/assets/cl-account-bar.js?v=20270106"></script>
 <script src="/assets/vendor/xlsx.full.min.js?v=20261229"></script>
 <script src="/assets/cl-grade-convert.js?v=20261229"></script>
 <script>
@@ -192,6 +198,8 @@
       body=document.getElementById("body"), msg=document.getElementById("msg"),
       classFilter=document.getElementById("classFilter"), searchBox=document.getElementById("searchBox");
   var token="", me=null, rows=[], allRows=[], hwRecs=[], weights={}, convMap={};
+  // 2027-01-01 第四十二轮：先选班级——未选班级不加载任何学生明细
+  var classCounts={}, classList=[], curClass="", classSeq=0, classLoading=false;
   var CONV_KEY="cl_conv_cache_v1";
   function restoreConv(){
     try{
@@ -373,43 +381,6 @@
       '<div class="stat"><b style="color:'+(codes?"#c0392b":"#2e9e6b")+'">'+codes+'</b><span>缺学号（待补填）</span></div>';
   }
 
-  /* ---------- 多班对比：同一套口径下，各班人数/练习/作业/综合分/迟交并列 ---------- */
-  function renderCompare(all){
-    var box=document.getElementById("cmpBox");
-    if(!box) return;
-    var gp={}, order=[];
-    (all||[]).forEach(function(r){
-      var k=r.class_name||"（未分班）";
-      if(!gp[k]){ gp[k]={name:k,n:0,withP:0,pSum:0,pCnt:0,hSum:0,hCnt:0,eSum:0,eCnt:0,cmpSum:0,cmpCnt:0,late:0,zero:0}; order.push(k); }
-      var g=gp[k]; g.n++;
-      if(Number(r.record_count||0)>0){ g.withP++; } else { g.zero++; }
-      if(r.avg_score!=null&&isFinite(Number(r.avg_score))){ g.pSum+=Number(r.avg_score); g.pCnt++; }
-      if(r.homework_avg!=null&&isFinite(Number(r.homework_avg))){ g.hSum+=Number(r.homework_avg); g.hCnt++; }
-      if(r.exam_avg!=null&&isFinite(Number(r.exam_avg))){ g.eSum+=Number(r.exam_avg); g.eCnt++; }
-      var c=composite(r); if(c!=null&&isFinite(Number(c))){ g.cmpSum+=Number(c); g.cmpCnt++; }
-      if(Number(r.hw_late||0)>0) g.late++;
-    });
-    function avg(sum,cnt){ return cnt?Math.round(sum/cnt*10)/10:null; }
-    var list=order.map(function(k){ var g=gp[k]; return {name:k,n:g.n,withP:g.withP,zero:g.zero,
-      p:avg(g.pSum,g.pCnt),h:avg(g.hSum,g.hCnt),e:avg(g.eSum,g.eCnt),c:avg(g.cmpSum,g.cmpCnt),late:g.late}; });
-    list.sort(function(a,b){ return (b.c==null?-1:b.c)-(a.c==null?-1:a.c); });
-    var hint=document.getElementById("cmpHint");
-    if(hint) hint.textContent = list.length>1
-      ? (list.length+" 个班；按综合均分从高到低，综合分口径与下表一致（受各班比例设置影响）")
-      : "只有 1 个班；带多个班时会在这里并列对比";
-    if(list.length<2){ box.innerHTML='<p class="tip" style="margin:8px 0 0">当前账号只管辖 1 个班，暂无对比对象。</p>'; return; }
-    var rowsHtml=list.map(function(g,i){
-      var tag=i===0?' <span class="badge ok">综合最高</span>':(i===list.length-1?' <span class="badge warn">综合最低</span>':'');
-      var zeroRate=g.n?Math.round(g.zero/g.n*100):0;
-      return '<tr><td class="clu-main"><b>'+esc(g.name)+'</b>'+tag+'</td>'+
-        '<td>'+(g.n||0)+'</td><td>'+(g.withP||0)+'</td>'+
-        '<td>'+(g.p==null?"—":g.p)+'</td><td>'+(g.h==null?"—":g.h)+'</td><td>'+(g.e==null?"—":g.e)+'</td>'+
-        '<td><b>'+(g.c==null?"—":g.c)+'</b></td><td>'+(g.late||0)+'</td><td>'+g.zero+'（'+zeroRate+'%）</td></tr>';
-    }).join("");
-    box.innerHTML='<table><thead><tr><th>班级</th><th>人数</th><th>有练习</th><th>练习均分</th><th>作业均分</th><th>考试均分</th><th>综合均分</th><th>迟交人数</th><th>零练习</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+
-      '<p class="tip" style="margin:8px 0 0">练习/作业/考试均分<b>只算已有记录的学生</b>；综合均分按你设置的班级比例加权，<b>缺交记 0 分</b>，所以「练习均分高但综合低」通常是有学生没交或缺练——看最后的「零练习」列即可定位。</p>';
-  }
-
   /* ---------- 模块强弱：听力/阅读正确率可比，写作翻译只看量 ---------- */
   function renderModules(list){
     var box=document.getElementById("modBox");
@@ -457,15 +428,12 @@
   }
 
   function render(){
-    var cls=classFilter.value, q=searchBox.value.trim().toLowerCase();
+    var q=searchBox.value.trim().toLowerCase();
     rows=allRows.filter(function(r){
-      if(cls && clsListOf(r).indexOf(cls)<0) return false;
       if(!q) return true;
       return [r.student_code,r.student_no,r.real_name,r.nickname,r.class_name,clsListOf(r).join(" ")].some(function(f){ return String(f||"").toLowerCase().indexOf(q)>=0; });
     });
-    // 对比表用「全部班级」的统一口径算综合分，避免筛选某班后各班口径不一致
     computeDimOn(allRows);
-    try{ renderCompare(allRows); }catch(e){}
     computeDimOn(rows);
     renderStats(rows);
     try{ renderModules(rows); }catch(e){}
@@ -532,9 +500,11 @@
     document.body.appendChild(mask);
   }
 
-  async function loadHwRecs(){
+  async function loadHwRecs(cls){
+    cls = cls || curClass;
+    if(!cls){ hwRecs=[]; return; }
     await freshToken();
-    var res=await api("hw-records");
+    var res=await api("hw-records","class="+encodeURIComponent(cls));
     if(!res.ok){ hwRecs=[]; return; }
     var d=await res.json().catch(function(){return{};});
     hwRecs=d.records||[];
@@ -542,17 +512,20 @@
 
   /* ---------- 本周计划完成度：读学生端打勾进度（同一 activity_records 通道） ---------- */
   var wkData={classes:[],summary:{}};
-  async function loadWeekPlan(){
+  async function loadWeekPlan(cls){
+    cls = cls || curClass;
+    if(!cls){ wkData={classes:[],summary:{}}; return; }
     try{
       await freshToken();
-      var res=await api("week-plan");
+      var res=await api("week-plan","class="+encodeURIComponent(cls));
       if(res && res.ok){ wkData=(await res.json().catch(function(){return{};}))||{}; }
-    }catch(e){ console.warn("本周计划读取失败",e); }
+      else wkData={classes:[],summary:{}};
+    }catch(e){ console.warn("本周计划读取失败",e); wkData={classes:[],summary:{}}; }
   }
   // 一键站内提醒：只发给本周 0 天的学生，24 小时内不重复，需先选中一个班
   async function notifyWeek(){
     var cls=document.getElementById("classFilter").value;
-    if(!cls){ await CLUI.alert("请先在下方的「全部班级」筛选里选一个班级，再点提醒——避免一次性发给全站学生。"); return; }
+    if(!cls){ await CLUI.alert("请先在上方的班级下拉框里选择一个班级，再点提醒——避免一次性发给全站学生。"); return; }
     var text=await CLUI.prompt({ title:"提醒「"+cls+"」还没开始的学生",
       text:"会给本周 0 天的学生各发一条站内私信（24 小时内已提醒过的不重复发）。留空则用默认文案：\n本周 15 分钟计划还没开始～到学习台「复盘中心」里的「本周 15 分钟计划」，每天只排一件事（约 10–15 分钟），按顺序练完点个打勾就行。",
       placeholder:"想自定义一句提醒（可留空）", confirmText:"发送", cancelText:"取消" });
@@ -643,24 +616,87 @@
 
   function needLogin(){ showGate("登录已失效或尚未登录：请从管理控制台重新进入，或重新登录一次。"); }
 
+  /* ---------- 2027-01-01 第四十二轮：先选班级，不再全量汇总 ---------- */
+  function fmtCount(n){ return (n==null||isNaN(Number(n))) ? "—" : String(Number(n)); }
+  function renderClassPicker(){
+    var sel=classFilter, cur=curClass;
+    var list=classList||[];
+    var html='<option value="">'+(list.length?'请选择班级…':'（暂无可选班级）')+'</option>';
+    list.forEach(function(c){
+      var n=classCounts[c];
+      html+='<option value="'+esc(c)+'">'+esc(c)+(n!=null?('（'+n+' 人）'):'')+'</option>';
+    });
+    sel.innerHTML=html;
+    if(cur && list.indexOf(cur)>=0) sel.value=cur;
+    var box=document.getElementById("classListBox");
+    if(!box) return;
+    if(!list.length){ box.innerHTML='<p class="tip">暂无可查看的班级：请联系管理员为你指派管辖班级。</p>'; return; }
+    var rowsHtml=list.map(function(c){
+      var n=classCounts[c];
+      var on=cur===c;
+      return '<tr'+(on?' style="background:#f0f9fb"':'')+'><td class="clu-main"><b>'+esc(c)+'</b>'+(on?' <span class="badge ok">当前</span>':'')+'</td>'+
+        '<td>'+(n==null?'—':(n+' 人'))+'</td>'+
+        '<td><button class="btn '+(on?'btn-ghost':'btn-primary')+' btn-sm" type="button" data-pick="'+esc(c)+'">'+(on?'已选':'查看')+'</button></td></tr>';
+    }).join("");
+    box.innerHTML='<div class="table-scroll"><table style="min-width:520px"><thead><tr><th>班级</th><th>人数</th><th>操作</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'+
+      '<p class="tip" style="margin:6px 0 0">共 <b>'+list.length+'</b> 个班级。点击「查看」或在上方下拉框选择班级后，才加载该班成绩明细（先选班、再加载，学生再多也不会卡）。</p>';
+    Array.prototype.forEach.call(box.querySelectorAll("[data-pick]"), function(b){
+      b.addEventListener("click", function(){ classFilter.value=b.getAttribute("data-pick"); selectClass(b.getAttribute("data-pick")); });
+    });
+    var hint=document.getElementById("classHint");
+    if(hint) hint.textContent = cur ? ('当前班级：'+cur+'（'+(classCounts[cur]!=null?(classCounts[cur]+' 人'):'人数未知')+'）') : '先选一个班级，再查看该班的统计与成绩明细';
+  }
+
+  function resetClassView(){
+    curClass=""; allRows=[]; rows=[]; hwRecs=[]; wkData={classes:[],summary:{}};
+    document.getElementById("classBody").classList.add("hidden");
+    document.getElementById("pickHint").classList.remove("hidden");
+    var lbl=document.getElementById("curClassLabel"); if(lbl) lbl.textContent="当前班级：—";
+    renderClassPicker();
+  }
+
+  async function selectClass(cls){
+    cls=String(cls||"").trim();
+    if(!cls){ resetClassView(); say(""); return; }
+    curClass=cls;
+    renderClassPicker();
+    document.getElementById("classBody").classList.remove("hidden");
+    document.getElementById("pickHint").classList.add("hidden");
+    var lbl=document.getElementById("curClassLabel"); if(lbl) lbl.textContent="当前班级："+cls;
+    body.innerHTML='<tr><td colspan="17" class="empty">正在加载「'+esc(cls)+'」的学生成绩…</td></tr>';
+    say("加载中…");
+    var seq=++classSeq;
+    await freshToken();
+    var res=await api("scores","class="+encodeURIComponent(cls));
+    if(seq!==classSeq) return;
+    var d=await res.json().catch(function(){return{};});
+    if(res.status===401){ needLogin(); return; }
+    if(!res.ok){ say(d.error||"加载失败",false); allRows=[]; rows=[]; body.innerHTML='<tr><td colspan="17" class="empty">加载失败：'+esc(d.error||("HTTP "+res.status))+'</td></tr>'; return; }
+    allRows=d.students||[];
+    if(d.counts && typeof d.counts==="object"){ classCounts=d.counts; renderClassPicker(); }
+    restoreConv();
+    searchBox.value="";
+    try{ await loadWeights(); }catch(e){ console.warn("权重读取失败",e); }
+    try{ await loadWeekPlan(cls); }catch(e){}
+    if(seq!==classSeq) return;
+    render();
+    var trunc = d.truncated ? ("（仅显示前 "+allRows.length+" 人，共 "+d.total+" 人）") : "";
+    say("已加载「"+cls+"」"+allRows.length+" 名学生"+trunc+(d.missing_code?("，其中 "+d.missing_code+" 人缺学号需补填"):""));
+  }
+
   async function load(){
     say("加载中…");
     await freshToken();
-    var res=await api("scores");
+    var res=await api("scores","meta=1");
     var d=await res.json().catch(function(){return{};});
     if(res.status===401){ needLogin(); return; }
     if(!res.ok){ say(d.error||"加载失败",false); return; }
-    allRows=d.students||[];
-    restoreConv();                        // 恢复上一次「成绩换算」结果，刷新后不留空列
-    classFilter.innerHTML='<option value="">全部班级</option>';
-    var cs={}; allRows.forEach(function(r){ clsListOf(r).forEach(function(c){ if(c) cs[c]=1; }); });
-    (d.classes||[]).forEach(function(c){ if(c) cs[c]=1; });
-    Object.keys(cs).sort().forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; classFilter.appendChild(o); });
-    if(me && me.scope && me.scope.length===1){ classFilter.value=me.scope[0]; }
-    try{ await loadWeights(); }catch(e){ console.warn("权重读取失败",e); }
-    try{ await loadWeekPlan(); }catch(e){} 
-    render();
-    say("已加载 "+allRows.length+" 名学生"+(d.missing_code?("，其中 "+d.missing_code+" 人缺学号需补填"):""));
+    classList=d.classes||[];
+    classCounts=d.counts||{};
+    // 教师只管辖 1 个班：直接帮选中该班；其他情况（管理员/多班教师）等用户先选班
+    var auto = (me && me.scope && me.scope.length===1 && me.scope[0]!=="*" && classList.indexOf(me.scope[0])>=0) ? me.scope[0] : "";
+    if(auto){ classFilter.value=auto; await selectClass(auto); }
+    else { resetClassView(); say("请先在上方选择班级（共 "+classList.length+" 个班）"); }
   }
 
   function download(wb,name){
@@ -671,11 +707,12 @@
     say("正在生成 Excel…");
     await freshToken();
     if(!token){ needLogin(); return; }
-    render();                                   // 先按当前筛选（班级 / 搜索）确定导出范围
-    var list=(rows&&rows.length)?rows.slice():allRows.slice();
-    if(!list.length){ say("当前筛选下没有学生可导出，请放宽班级或搜索条件",false); return; }
+    if(!curClass){ say("请先在上方选择一个班级，再导出该班成绩",false); return; }
+    render();                                   // 先按当前筛选（本班 / 搜索）确定导出范围
+    var list=rows.slice();
+    if(!list.length){ say("当前筛选下没有学生可导出，请清空搜索词或更换班级",false); return; }
     var idSet={}; list.forEach(function(r){ idSet[r.id]=1; });
-    await loadHwRecs();
+    await loadHwRecs(curClass);
     var wb=XLSX.utils.book_new();
     var info=list.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
@@ -730,16 +767,18 @@
     XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(detail.length?detail:[{"学号":""}]),"练习明细");
     var stamp=new Date().toISOString().slice(0,10);
     download(wb,"CreativeLearner成绩汇总-"+stamp+".xlsx");
-    say("已导出 Excel（范围：当前筛选 "+list.length+" 人；作业记录 "+hw.length+" 条，练习明细 "+detail.length+" 条）"+
-      (list.length<allRows.length?("；全库共 "+allRows.length+" 人，需要全班请在「班级」选“全部班级”"):""));
+    say("已导出 Excel（范围：「"+curClass+"」当前筛选 "+list.length+" 人；作业记录 "+hw.length+" 条，练习明细 "+detail.length+" 条）"+
+      (list.length<allRows.length?("；本班共 "+allRows.length+" 人，需要全班请清空搜索框"):""));
   }
 
   async function exportInfo(){
+    if(!curClass){ say("请先在上方选择一个班级，再导出该班名单",false); return; }
     await freshToken();
     if(!token){ needLogin(); return; }
-    await loadHwRecs();
+    await loadHwRecs(curClass);
+    render();
     var wb=XLSX.utils.book_new();
-    var data=allRows.map(function(r){
+    var data=rows.map(function(r){
       return { "学号":r.student_code||"", "账号":r.student_no, "姓名":r.real_name||r.nickname||"",
         "班级":clsListOf(r).join("、"), "状态":r.banned?"停用":"正常", "练习条数":r.record_count,
         "练习均分":r.avg_score==null?"":r.avg_score, "作业/考试次数":r.hw_done, "最近登录":fmt(r.last_login_at) };
@@ -750,9 +789,10 @@
   }
 
   async function exportHw(){
+    if(!curClass){ say("请先在上方选择一个班级，再导出该班作业成绩",false); return; }
     await freshToken();
     if(!token){ needLogin(); return; }
-    await loadHwRecs();
+    await loadHwRecs(curClass);
     var wb=XLSX.utils.book_new();
     var data=hwRecs.map(function(x){
       var h=x.homework||{};
@@ -766,15 +806,10 @@
     say("已导出作业/考试记录 "+data.length+" 条");
   }
 
-  classFilter.addEventListener("change",function(){ paintWeights(); render(); });   // 换算结果按学生 id 存，切换班级不必清空
+  classFilter.addEventListener("change",function(){ var v=classFilter.value; if(v) selectClass(v); else resetClassView(); });
   searchBox.addEventListener("input",render);
-  var _cmpBtn=document.getElementById("cmpToggle");
-  if(_cmpBtn) _cmpBtn.addEventListener("click",function(){
-    var box=document.getElementById("cmpBox");
-    var open=box.classList.contains("hidden");
-    box.classList.toggle("hidden",!open);
-    _cmpBtn.textContent=open?"收起":"展开";
-  });
+  var _reloadBtn=document.getElementById("reloadBtn");
+  if(_reloadBtn) _reloadBtn.addEventListener("click", function(){ if(curClass) selectClass(curClass); else say("请先选择班级", false); });
   document.getElementById("saveWeightsBtn").addEventListener("click",saveWeights);
   document.getElementById("convertBtn").addEventListener("click",doConvert);
   document.getElementById("expAllBtn").addEventListener("click",function(){ closeExpMenu(); exportAll(); });
@@ -797,6 +832,8 @@
     if(!res.ok){ showGate(d.error||"登录已失效，请重新登录"); return; }
     if(!d.actor){ showGate("当前是学生账号，无权限访问"); return; }
     me=d.actor;
+    if(window.CLAuth&&CLAuth.applyViewToActor) me=CLAuth.applyViewToActor(me);
+    if(me.view_role==="student"){ showGate("当前是学生视角，请点左下角「切回管理员」后查看成绩。"); return; }
     whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
       : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));
     panel.classList.remove("hidden");

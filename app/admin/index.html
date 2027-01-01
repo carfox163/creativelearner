@@ -142,11 +142,11 @@
       <div class="grid">
         <div class="mod" id="modImpersonate">
           <div class="ic">🧪</div>
-          <h2>切换身份（测试用）</h2>
-          <p>管理员可一键切换到测试账号 <b>teachertest（教师）</b> 或 <b>studenttest（学生）</b>，以对应角色的真实权限浏览管理台 / 学习台，检查不同角色看到的页面与功能。切换后站内任意页面左下角都有「切回管理员」按钮；账号条下拉菜单里也能随时切换。</p>
+          <h2>切换视角（本人账号，账户名不变）</h2>
+          <p>管理员可一键把页面视角切到 <b>教师</b> 或 <b>学生</b>，查看对应角色的界面与入口；切换后仍是<b>本人管理员账号</b>（账户名不变，不登录其他账号）。本站任意页面左下角都有「切回管理员」按钮，账号条下拉菜单里也能随时切换。<br><span class="tip" style="font-size:12px">如需测试真实的教师 / 学生权限，请退出后用独立测试账号 teachertest / studenttest 单独登录（它们不能切回管理员）。</span></p>
           <div class="go">
-            <button class="btn btn-ghost" type="button" id="btnAsTeacher">👩‍🏫 切为教师（teachertest）</button>
-            <button class="btn btn-ghost" type="button" id="btnAsStudent">🎓 切为学生（studenttest）</button>
+            <button class="btn btn-ghost" type="button" id="btnAsTeacher">👩‍🏫 切为教师视角（本人账号）</button>
+            <button class="btn btn-ghost" type="button" id="btnAsStudent">🎓 切为学生视角（本人账号）</button>
           </div>
         </div>
         <div class="mod">
@@ -193,8 +193,8 @@
 </div>
 
 <script src="/assets/cl-ui.js?v=20261230"></script>
-<script src="/assets/cl-auth.js?v=20270103"></script>
-<script src="/assets/cl-account-bar.js?v=20270104"></script>
+<script src="/assets/cl-auth.js?v=20270105"></script>
+<script src="/assets/cl-account-bar.js?v=20270106"></script>
 <script>
 (function(){
   "use strict";
@@ -229,6 +229,9 @@
     }
 
     var a=d.actor;
+    // 第四十二轮：管理员可把页面视角切到教师/学生（本地视角，账户名不变）
+    if(window.CLAuth&&CLAuth.applyViewToActor) a=CLAuth.applyViewToActor(a);
+    if(a.view_role==="student"){ location.replace("/app/student/"); return; }
     $("main").classList.remove("hidden");
     var sc=a.scope||[];
     $("scopeLine").textContent = a.role==="owner" ? "管辖：全部班级" :
@@ -240,19 +243,19 @@
       $("ownerSect").classList.remove("hidden");
       var ms=$("modStud"); if(ms) ms.classList.add("hidden");   // 管理员用「全站班级与账号」，不重复摆本班入口
       loadAiStat();
-      // 2027-01-01 第四十一轮：管理员一键切换体验身份（真实登录测试账号 teachertest / studenttest）
-      var bindAs=function(id,role,label,acc){
+      // 2027-01-01 第四十二轮：管理员切换视角 = 本人账号本地视角（账户名不变、不登录 teachertest/studenttest）
+      var bindAs=function(id,role,label){
         var b=$(id); if(!b) return;
         b.addEventListener("click", async function(){
-          if(!window.confirm("将切换为"+label+"身份（测试账号 "+acc+"），用于检查不同角色看到的页面与权限。\n当前管理员会话会被暂存，站内任意页面左下角都可一键「切回管理员」。继续？")) return;
+          if(!window.confirm("将把页面视角切为「"+label+"」：仍使用当前管理员账号（"+(a.student_no||"")+"，账户名不变），只改变看到的界面与入口；站内任意页面左下角都可一键「切回管理员」。继续？")) return;
           b.disabled=true; var old=b.textContent; b.textContent="正在切换…";
           var r=await CLAuth.switchIdentity(role);
           if(!r||!r.ok){ alert((r&&r.error)||"切换失败"); b.disabled=false; b.textContent=old; return; }
           location.href=r.home||"/app/admin/";
         });
       };
-      bindAs("btnAsTeacher","teacher","教师","teachertest");
-      bindAs("btnAsStudent","student","学生","studenttest");
+      bindAs("btnAsTeacher","teacher","教师");
+      bindAs("btnAsStudent","student","学生");
     }
     async function loadAiStat(){
       var box=$("aiStat"); if(!box) return;

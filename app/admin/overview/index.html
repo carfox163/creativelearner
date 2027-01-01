@@ -133,8 +133,8 @@
   </div>
 </div>
 
-<script src="/assets/cl-auth.js?v=20270103"></script>
-<script src="/assets/cl-account-bar.js?v=20270104"></script>
+<script src="/assets/cl-auth.js?v=20270105"></script>
+<script src="/assets/cl-account-bar.js?v=20270106"></script>
 <script src="/assets/cl-ui.js?v=20261230"></script>
 <script>
 (function(){
@@ -289,6 +289,7 @@
       var d=await r.json().catch(function(){ return {}; });
       if(r.status===401){ showGate("登录状态已失效，请重新登录。"); return; }
       me=(d&&d.actor)||null;
+      if(me&&window.CLAuth&&CLAuth.applyViewToActor) me=CLAuth.applyViewToActor(me);
       if(!me||me.role!=="owner"){
         showGate("当前账号角色为「"+((me&&me.role_label)||(me&&me.role)||"未登录")+"」，全站概况只对管理员开放。");
         return;

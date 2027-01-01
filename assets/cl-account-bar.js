@@ -131,6 +131,7 @@
   function buildUser(host, dark, profile) {
     var role = profile.role === "owner" ? "owner" : (profile.role === "teacher" ? "teacher" : "student");
     var roleText = role === "owner" ? "管理员" : (role === "teacher" ? "老师" : "学生");
+    if (profile.real_role === "owner" && profile.view_role) roleText += "视角";
     var name = profile.real_name || profile.nickname || profile.student_no || "我的账号";
     // 头像只放角色图标：避免「李 李测试」这种姓氏与全名重复、读起来像两个名字
     var initial = role === "owner" ? "🛡" : (role === "teacher" ? "👤" : "🎓");
@@ -141,11 +142,12 @@
     var clsText = clsArr.join("、");
     var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText +
       (clsText ? " · " + esc(clsText) : "") + "</div>"];
-    // 2027-01-01 第四十一轮：管理员「体验身份」切换 —— 当前是被切换出来的测试角色时，最上方给「切回管理员」
+    // 2027-01-01 第四十二轮：管理员「切换视角」= 本人账号本地视角（账户名不变、不换测试账号）
+    // 当前处于教师/学生视角时，最上方给「切回管理员」
     var swInfo = (window.CLAuth && window.CLAuth.switchInfo) ? window.CLAuth.switchInfo() : null;
-    var asStashed = (role !== "owner" && swInfo && swInfo.refresh_token) ? swInfo : null;
-    if (asStashed) {
-      items.push('<button class="clab-mi" type="button" data-clab-restore>🛡 切回管理员（' + esc(asStashed.owner || "管理员") + '）</button>');
+    var asView = (role !== "owner" && profile.real_role === "owner" && swInfo && swInfo.local) ? swInfo : null;
+    if (asView) {
+      items.push('<button class="clab-mi" type="button" data-clab-restore>🛡 切回管理员（' + esc(profile.student_no || "本人账号") + '）</button>');
       items.push('<div class="clab-sep"></div>');
     }
     if (role === "owner" || role === "teacher") {
@@ -163,9 +165,9 @@
     if (role === "owner") {
       items.push('<a class="clab-mi" href="/app/papers/admin.html">📄 论文审核后台</a>');
       items.push('<div class="clab-sep"></div>');
-      items.push('<div class="clab-meta">🧪 切换身份（用测试账号体验不同角色权限）</div>');
-      items.push('<button class="clab-mi" type="button" data-clab-as="teacher">👩‍🏫 切为教师身份（teachertest）</button>');
-      items.push('<button class="clab-mi" type="button" data-clab-as="student">🎓 切为学生身份（studenttest）</button>');
+      items.push('<div class="clab-meta">🧪 切换视角（本人账号，账户名不变；仅切换看到的界面）</div>');
+      items.push('<button class="clab-mi" type="button" data-clab-as="teacher">👩‍🏫 切为教师视角（本人账号）</button>');
+      items.push('<button class="clab-mi" type="button" data-clab-as="student">🎓 切为学生视角（本人账号）</button>');
     }
     items.push('<a class="clab-mi" href="/app/papers/index.html">✍️ 科研成果论文</a>');
     // 2027-01-01 第三十六轮：审核结果站内通知入口（红点 = 未读审核通知数，由 fillPaperUnread 填充）
@@ -201,10 +203,8 @@
     box.querySelectorAll("[data-clab-as]").forEach(function (b) {
       b.addEventListener("click", async function () {
         var target = b.getAttribute("data-clab-as");
-        var acc = window.CLAuth && window.CLAuth.switchAccounts && window.CLAuth.switchAccounts[target];
         var label = target === "teacher" ? "教师" : "学生";
-        var accName = acc ? acc.account : (target === "teacher" ? "teachertest" : "studenttest");
-        if (!window.confirm("将切换为" + label + "身份（测试账号 " + accName + "），用于检查不同角色看到的页面与权限。\n当前管理员会话会被暂存，站内任意页面左下角都可一键「切回管理员」。继续？")) return;
+        if (!window.confirm("将把页面视角切为「" + label + "」：仍使用当前管理员账号 " + (profile.student_no || "") + "（账户名不变），只是看到对应角色的界面与入口；站内任意页面左下角都可一键「切回管理员」。\n（如需测试真实的教师/学生权限，请退出后用 teachertest / studenttest 单独登录。）继续？")) return;
         if (!window.CLAuth || !window.CLAuth.switchIdentity) return;
         b.disabled = true; b.textContent = "正在切换…";
         var r = await window.CLAuth.switchIdentity(target);
@@ -266,13 +266,17 @@
         var uu = v && (v.user || (v.currentSession && v.currentSession.user));
         if (!uu) continue;
         var um = uu.user_metadata || {};
-        return {
+        var cRole = um.role || "student";
+        var cObj = {
           id: uu.id || "",
           real_name: um.real_name || um.nickname || String(uu.email || "").split("@")[0],
-          role: um.role || "student",
+          role: cRole,
           student_no: um.student_no || um.student_code || "",
           _cached: true
         };
+        var cView = (cRole === "owner" && window.CLAuth && window.CLAuth.viewRole) ? window.CLAuth.viewRole() : "";
+        if (cView) { cObj.real_role = "owner"; cObj.view_role = cView; cObj.role = cView; }
+        return cObj;
       }
     } catch (e) {}
     return null;
@@ -303,14 +307,14 @@
     if (hit) host.classList.add("clab-low");
   }
 
-  // 2027-01-01 第四十一轮：从体验身份切回管理员（恢复暂存的管理员会话）
+  // 2027-01-01 第四十二轮：从教师/学生视角切回管理员（清掉本地视角即可，账号始终是管理员本人）
   async function doRestoreOwner(btn) {
     if (!window.CLAuth || !window.CLAuth.restoreOwner) return;
     var old = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = "正在切回…"; }
     var r = await window.CLAuth.restoreOwner();
     if (r && r.ok) { location.href = r.home || "/app/admin/"; return; }
-    alert((r && r.error) || "切回管理员失败，请到登录页重新登录管理员账号");
+    alert((r && r.error) || "切回管理员失败，请刷新页面重试");
     if (btn) { btn.disabled = false; btn.textContent = old; }
   }
 
@@ -318,13 +322,15 @@
   // 非管理员角色且存在暂存的管理员会话 → 左下角常驻提示条（任意页面可见、一键切回）
   function syncSwitchBar(profile) {
     var info = (window.CLAuth && window.CLAuth.switchInfo) ? window.CLAuth.switchInfo() : null;
-    var active = !!(info && info.refresh_token && profile && profile.role !== "owner");
+    var active = !!(info && info.local && profile && profile.role !== "owner" && profile.real_role === "owner");
     if (!active) { if (asBar) { asBar.remove(); asBar = null; } return; }
-    if (asBar && asBar.isConnected) return;
+    if (asBar && asBar.isConnected && asBar.getAttribute("data-view") === info.target) return;
+    if (asBar) { asBar.remove(); asBar = null; }
     injectCss();
     asBar = document.createElement("div");
     asBar.id = "clab-asbar";
-    asBar.innerHTML = '<span>🧪 当前体验身份：<b>' + (info.target === "student" ? "学生 studenttest" : "教师 teachertest") + '</b></span><button type="button" id="clab-asback">切回管理员</button>';
+    asBar.setAttribute("data-view", info.target);
+    asBar.innerHTML = '<span>🧪 当前视角：<b>' + (info.target === "student" ? "学生" : "教师") + '（' + esc((profile && profile.student_no) || "本人账号") + '）</b></span><button type="button" id="clab-asback">切回管理员</button>';
     (document.body || document.documentElement).appendChild(asBar);
     asBar.querySelector("#clab-asback").addEventListener("click", function () { doRestoreOwner(this); });
   }
@@ -332,7 +338,7 @@
   function paint(host, hostInfo, profile) {
     // key 用稳定的身份字段（id 本地缓存帧可能缺失，故不把 id 作为主依据），
     // 避免缓存帧与在线帧两次 key 不同导致整条账号条被重建、抹掉刚展开的菜单
-    var key = (profile && (profile.id || profile.real_name || profile.student_no) || "guest") + (hostInfo.dark ? "|d" : "|l");
+    var key = (profile && (profile.id || profile.real_name || profile.student_no) || "guest") + "|" + (profile && profile.role ? profile.role : "") + (hostInfo.dark ? "|d" : "|l");
     var existing = host.querySelector(":scope > .clab");
     if (existing && key === lastPaintKey) return;
     lastPaintKey = key;

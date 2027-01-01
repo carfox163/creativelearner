@@ -417,12 +417,19 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
 
 
 
-      <div class="table-scroll" style="margin-top:18px">
+      <div class="clu-group" style="margin-top:18px">
+        <input type="text" id="accSearch" placeholder="搜索账号 / 姓名（管理员与教师）" style="max-width:260px">
+        <button class="btn btn-ghost" type="button" id="accSearchBtn">搜索</button>
+        <span class="clu-group-label" id="accCount"></span>
+        <span class="tip">教师/管理员数量多时按页加载，每页 100 位</span>
+      </div>
+      <div class="table-scroll">
         <table>
           <thead><tr><th>账号</th><th>姓名</th><th>角色</th><th>管辖班级</th><th>状态</th><th>最近登录</th><th>操作</th></tr></thead>
           <tbody id="adminBody"><tr><td colspan="7" class="empty">加载中…</td></tr></tbody>
         </table>
       </div>
+      <div class="clu-group" id="accPager" style="margin-top:8px"></div>
     </div>
   </section>
 </div>
@@ -439,8 +446,8 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
 </div>
 
 <script src="/assets/cl-ui.js?v=20261230"></script>
-<script src="/assets/cl-auth.js?v=20270103"></script>
-<script src="/assets/cl-account-bar.js?v=20270104"></script>
+<script src="/assets/cl-auth.js?v=20270105"></script>
+<script src="/assets/cl-account-bar.js?v=20270106"></script>
 <script>
 (function(){
   "use strict";
@@ -720,10 +727,12 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       if(!q) return true;
       return [a.real_name, a.nickname, a.student_no, a.role].concat(sc).some(function(f){ return String(f||"").toLowerCase().indexOf(q) >= 0; });
     });
-    var cnt = document.getElementById("teacherCount"); if(cnt) cnt.textContent = "共 " + list.length + " 位（点击选择）";
+    var cnt = document.getElementById("teacherCount");
+    if(cnt) cnt.textContent = "共 " + (accPickTotal == null ? list.length : accPickTotal) + " 位" +
+      (accPickTotal != null && accPickTotal > accountsCache.length ? ("（已加载 " + accountsCache.length + " 位）") : "") + "（点击选择）";
     if(!list.length){ box.innerHTML = '<div style="color:#5b707c;font-size:12.5px">没有匹配的教师账号。</div>'; return; }
     box.innerHTML = "";
-    list.slice(0, 200).forEach(function(a){
+    list.slice(0, 120).forEach(function(a){
       var sc = Array.isArray(a.scope_classes) ? a.scope_classes : [];
       var on = teacherSel && teacherSel.account === a.student_no;
       var b = document.createElement("button");
@@ -736,17 +745,46 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       b.addEventListener("click", function(){ pickTeacher(a); });
       box.appendChild(b);
     });
+    if(accPickTotal != null && accountsCache.length < accPickTotal){
+      var more = document.createElement("button");
+      more.type = "button"; more.className = "btn btn-ghost"; more.style.cssText = "max-width:290px";
+      more.textContent = "加载更多教师（还有 " + (accPickTotal - accountsCache.length) + " 位）";
+      more.addEventListener("click", function(){ more.disabled = true; more.textContent = "加载中…"; loadAccountsForPick(true); });
+      box.appendChild(more);
+    }
+  }
+  // 2027-01-01 第四十二轮：教师列表分页加载 + 服务端搜索（教师账号很多时不一次性全拉）
+  var accPickTotal = null, accPickLoading = false, accPickTimer = null;
+  async function loadAccountsForPick(more, kw){
+    if(accPickLoading) return;
+    accPickLoading = true;
+    try{
+      await freshToken();
+      var q = (kw != null ? kw : ((document.getElementById("teacherSearch")||{}).value || "")).trim();
+      var base = "limit=100" + (q ? ("&q=" + encodeURIComponent(q)) : "");
+      if(more){ base += "&offset=" + accountsCache.length; }
+      var r = await api("accounts", { query: base });
+      var d = await r.json().catch(function(){ return {}; });
+      if(r.ok && Array.isArray(d.accounts)){
+        accountsCache = more ? accountsCache.concat(d.accounts) : d.accounts;
+        accPickTotal = (d.total == null) ? accountsCache.length : d.total;
+      }
+    }catch(e){}
+    accPickLoading = false;
+    paintTeacherList();
   }
   async function ensureAccountsForPick(){
     if(accountsCache && accountsCache.length){ paintTeacherList(); return; }
-    try{
-      await freshToken();
-      var r = await api("accounts");
-      var d = await r.json().catch(function(){ return {}; });
-      if(r.ok && Array.isArray(d.accounts)) accountsCache = d.accounts;
-    }catch(e){}
-    paintTeacherList();
+    await loadAccountsForPick(false, "");
   }
+  (function bindTeacherSearch(){
+    var ts = document.getElementById("teacherSearch");
+    if(!ts) return;
+    ts.addEventListener("input", function(){
+      if(accPickTimer) clearTimeout(accPickTimer);
+      accPickTimer = setTimeout(function(){ accountsCache = []; accPickTotal = null; loadAccountsForPick(false, ts.value); }, 320);
+    });
+  })();
   function pickTeacher(a){
     teacherSel = { account: a.student_no, name: a.real_name || a.nickname || a.student_no, scope: Array.isArray(a.scope_classes) ? a.scope_classes.slice() : [] };
     var cf = document.getElementById("classFilter"); if(cf) cf.disabled = false;
@@ -1318,17 +1356,27 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   // 角色可见性（审计等仅管理员可见）
   function syncRole(){ if(window.CLUI&&CLUI.applyRole&&me) CLUI.applyRole(me.role); }
 
-  async function loadAccounts(){
+  // 2027-01-01 第四十二轮：管理员/教师账号分页加载（每页 100）+ 服务端搜索，账号多了也不卡
+  var accPage = 0, accTotal = 0, accKw = "", ACC_PAGE = 100;
+  async function loadAccounts(page){
     if(!me || me.role!=="owner"){ document.getElementById("cardAcc").classList.add("hidden"); return; }
     document.getElementById("cardAcc").classList.remove("hidden");
+    if(page != null) accPage = page;
     await freshToken();
-    var res = await api("accounts");
+    var q = "limit=" + ACC_PAGE + "&offset=" + (accPage * ACC_PAGE) + (accKw ? ("&q=" + encodeURIComponent(accKw)) : "");
+    var res = await api("accounts", { query: q });
     var data = await res.json().catch(function(){return{}});
     if(!res.ok) return;
     var body = document.getElementById("adminBody");
     var accounts = data.accounts||[];
+    accTotal = (data.total == null) ? (accPage * ACC_PAGE + accounts.length) : data.total;
+    var cntEl = document.getElementById("accCount");
+    if(cntEl) cntEl.textContent = "共 " + accTotal + " 位" + (accKw ? (" · 搜索「" + accKw + "」") : "");
     body.innerHTML = "";
-    if(!accounts.length){ body.innerHTML = '<tr><td colspan="7" class="empty">暂无管理员或老师账号</td></tr>'; return; }
+    if(!accounts.length){
+      body.innerHTML = '<tr><td colspan="7" class="empty">' + (accKw ? "没有匹配的账号" : "暂无管理员或老师账号") + '</td></tr>';
+      renderAccPager(); return;
+    }
     accounts.forEach(function(a){
       var tr = document.createElement("tr");
       var sc0 = (a.scope_classes||[]).filter(function(x){return x && x.trim();});
@@ -1374,8 +1422,27 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       tr.appendChild(opsTd2);
       body.appendChild(tr);
     });
+    renderAccPager();
     if(window.CLUI) CLUI.refresh();
   }
+  function renderAccPager(){
+    var el = document.getElementById("accPager"); if(!el) return;
+    var pages = Math.max(1, Math.ceil(accTotal / ACC_PAGE));
+    var from = accTotal ? (accPage * ACC_PAGE + 1) : 0;
+    var to = Math.min(accTotal, (accPage + 1) * ACC_PAGE);
+    el.innerHTML = '<span class="clu-group-label">第 ' + from + '–' + to + ' 位 / 共 ' + accTotal + ' 位 · 第 ' + (accPage + 1) + ' / ' + pages + ' 页</span>' +
+      '<button class="btn btn-ghost" type="button" id="accPrev"' + (accPage <= 0 ? ' disabled' : '') + '>上一页</button>' +
+      '<button class="btn btn-ghost" type="button" id="accNext"' + (accPage + 1 >= pages ? ' disabled' : '') + '>下一页</button>';
+    var pv = document.getElementById("accPrev"), nx = document.getElementById("accNext");
+    if(pv) pv.addEventListener("click", function(){ if(accPage > 0) loadAccounts(accPage - 1); });
+    if(nx) nx.addEventListener("click", function(){ if(accPage + 1 < pages) loadAccounts(accPage + 1); });
+  }
+  (function bindAccSearch(){
+    var inp = document.getElementById("accSearch"), btn = document.getElementById("accSearchBtn");
+    function go(){ accKw = (inp && inp.value || "").trim(); accPage = 0; loadAccounts(0); }
+    if(btn) btn.addEventListener("click", go);
+    if(inp) inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); go(); } });
+  })();
 
   async function editScope(a){
     var cur = (a.scope_classes||[]).join(",");
@@ -1853,6 +1920,8 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       return;
     }
     me = data.actor;
+    if(window.CLAuth&&CLAuth.applyViewToActor) me = CLAuth.applyViewToActor(me);
+    if(me.view_role==="student"){ location.replace("/app/student/"); return; }
     // 账号与角色由右上角账号条展示，这里只补一句管辖口径，避免重复
     whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
       : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));
