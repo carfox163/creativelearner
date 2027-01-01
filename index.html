@@ -78,6 +78,9 @@
   .tab.active{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15)}
   a.tab{display:flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(20,60,70,.15);border:1px solid rgba(20,60,70,.08)}
   a.tab:hover,a.tab:focus-visible{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(20,60,70,.28);text-decoration:none}
+  /* 在建课程的二级选项卡：弱化底色 + 虚线边框，标注「在建」 */
+  a.tab.tab-soon{background:#f4f7f8;color:#6b7f88;border:1px dashed #c2d2d9;box-shadow:none;font-weight:700}
+  a.tab.tab-soon:hover,a.tab.tab-soon:focus-visible{background:#e8eef0;color:#3f5560;border:1px dashed #9fb4be;box-shadow:none}
   /* 三枚标签尽量挤在一行：缩小间距与字号；实在放不下时最后一枚按内容宽度，不拉满整行 */
   .tabs[data-n="3"]{gap:6px}
   .tabs[data-n="3"] .tab{font-size:12px;padding:8px 8px}
@@ -242,13 +245,19 @@
         <p>国际汉语教育中级听力网络课件：畅所欲言、学习词语、课文、理解练习与配套练习；点中/英文可朗读，点击空白处显示答案，支持调速与逐段播放。</p>
         <span class="enter">进入汉语听力课件</span>
       </a>
-      <a class="card product" href="app/more-courses/index.html" target="_blank" rel="noopener noreferrer" style="--c:#0ea5e9">
+      <div class="card product" style="--c:#0ea5e9">
         <span class="badge">🚀 平台扩容</span>
         <div class="icon">📚</div>
         <h3>更多课程 · 平台扩容入口（不限于大学英语）</h3>
-        <p><b>为平台后续功能扩容、增量添加更多其他课程预留的入口</b>：理论上可添加所有可线上学习的 AI 辅助课程，<b>不限于大学英语类</b>。目前已接入新视野大学英语（第四版）读写 / 视听说四册智慧网络课件（英汉对照、重点词汇点读、练习测评、学生自学版 / 教师课堂版）及精读、汉语听力等成套课件，后续持续上架更多学科与课程。</p>
-        <span class="enter">进入更多课程目录</span>
-      </a>
+        <p><b>为平台后续功能扩容、增量添加更多其他课程预留的入口</b>：理论上可添加所有可线上学习的 AI 辅助课程，<b>不限于大学英语类</b>。目前已接入新视野大学英语（第四版）读写 / 视听说四册智慧网络课件（英汉对照、重点词汇点读、练习测评、学生自学版 / 教师课堂版），并规划接入报刊阅读、商务英语、丝路英语等大学英语拓展课程，后续持续上架更多学科与课程。</p>
+        <div class="tabs" data-n="2" aria-label="更多课程二级入口">
+          <a class="tab" href="app/more-courses/index.html#nhce" target="_blank" rel="noopener noreferrer">📘 新视野大学英语 ↗</a>
+          <a class="tab tab-soon" href="app/more-courses/index.html#news" target="_blank" rel="noopener noreferrer">📰 报刊阅读 · 在建</a>
+          <a class="tab tab-soon" href="app/more-courses/index.html#biz" target="_blank" rel="noopener noreferrer">💼 商务英语 · 在建</a>
+          <a class="tab tab-soon" href="app/more-courses/index.html#silk" target="_blank" rel="noopener noreferrer">🛣️ 丝路英语 · 在建</a>
+        </div>
+        <a class="enter" href="app/more-courses/index.html" target="_blank" rel="noopener noreferrer">进入更多课程目录</a>
+      </div>
       <a class="card product" href="https://creativelearners.netlify.app" target="_blank" rel="noopener noreferrer" style="--c:#e8a33d">
         <span class="badge">🔥</span>
         <div class="icon">🔤</div>
@@ -452,7 +461,7 @@
 </div>
 
 <div class="foot">
-  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化学习平台</span> <span class="ver">v2.51</span><br>
+  <span data-nolink>CreativeLearner A</span><a class="foot-github" href="https://github.com/carfox163/creativelearner" target="_blank" rel="noopener noreferrer" aria-label="项目主页">I</a><span data-nolink>数字化学习平台</span> <span class="ver">v2.52</span><br>
   <button class="ai-setup" id="aiSetupBtn" type="button">⚙ AI 模型管理</button>
   <span class="foot-gap"></span>
   <span id="curModelLabel">当前大模型：硅基GLM</span>
