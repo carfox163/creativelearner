@@ -13,6 +13,8 @@
 // 说明（2026-12-31）：审稿编辑时「网址」改为选填（可与正文二选一）；新增置顶 / 取消置顶。
 // 说明（2027-01-01）：管理员编辑全部结构化字段（题目/摘要/关键字/正文/参考文献/备注/项目说明），
 //   保存即上线（status=approved，首次上线写入 published_at=now）；作者修改稿通过后覆盖原条目。
+// 说明（2027-01-01 第三十六轮）：审核结果（paper-approve / paper-reject / revision-approve / revision-reject）
+//   自动写入 paper_notifications，作者在「我的投稿」与账号条看到未读红点；修改稿可带 ai_status/ai_score/ai_feedback（AI 预审建议）。
 // 管理员口令不写进前端页面、不进入公开仓库；只配置在 Netlify 后台环境变量。
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -57,6 +59,25 @@ function clean(s, max) {
 // 多行字段：保留换行，统一 CRLF → LF
 function txt(s, max) {
   return String(s == null ? "" : s).replace(/\r\n?/g, "\n").trim().slice(0, max);
+}
+
+// 审核结果站内通知（写入 paper_notifications；失败不影响主流程）
+async function pushNotification(n) {
+  try {
+    const rec = {
+      user_id: n.user_id,
+      paper_id: n.paper_id == null ? null : Number(n.paper_id),
+      revision_id: n.revision_id == null ? null : Number(n.revision_id),
+      kind: clean(n.kind, 30) || "info",
+      title: clean(n.title, 120),
+      body: clean(n.body, 500)
+    };
+    if (!rec.user_id) return false;
+    const up = await fetch(SUPABASE_URL + "/rest/v1/paper_notifications", {
+      method: "POST", headers: supabaseHeaders(), body: JSON.stringify(rec)
+    });
+    return !!up.ok;
+  } catch (e) { return false; }
 }
 
 export default async (req) => {
@@ -196,11 +217,12 @@ export default async (req) => {
         updated_at: nowIso
       };
       if (feedback) patch.ai_feedback = feedback;
+      // 先取当前状态 / 作者 / 标题：既用于判断发布时间，也用于给作者发审核结果站内通知
+      const curUp = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id + "&select=id,status,published_at,author_id,title", { headers: supabaseHeaders() });
+      const curRows = curUp.ok ? await curUp.json().catch(() => []) : [];
+      const cur = Array.isArray(curRows) ? curRows[0] : null;
       if (approved) {
         // 首次上线 / 下架后重新上架 → 发布时间记为现在；已在公开状态则保留原发布时间（不打乱排序）
-        const curUp = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + id + "&select=id,status,published_at", { headers: supabaseHeaders() });
-        const curRows = curUp.ok ? await curUp.json().catch(() => []) : [];
-        const cur = Array.isArray(curRows) ? curRows[0] : null;
         patch.published_at = (cur && cur.status === "approved" && cur.published_at) ? cur.published_at : nowIso;
         if (cur && cur.status !== "approved") { patch.ai_status = "approved"; patch.ai_feedback = feedback || "管理员复核通过，已上线"; }
       }
@@ -213,7 +235,25 @@ export default async (req) => {
         const data = await upstream.json().catch(() => ({}));
         return json(upstream.status, { error: "复核失败", detail: data });
       }
-      return json(200, { ok: true, message: approved ? "已通过并公开" : "已驳回" });
+      // 审核结果站内通知（作者端「我的投稿」+ 账号条红点）
+      let notified = false;
+      if (cur && cur.author_id && (approved ? cur.status !== "approved" : cur.status !== "rejected")) {
+        const ptitle = clean(cur.title, 40);
+        if (approved) {
+          notified = await pushNotification({
+            user_id: cur.author_id, paper_id: id, kind: "paper_approved",
+            title: "您的稿件已通过审核并上线",
+            body: "《" + ptitle + "》已发布到论文板块公开页。" + (feedback ? ("审核意见：" + feedback) : "可到论文板块查看。")
+          });
+        } else {
+          notified = await pushNotification({
+            user_id: cur.author_id, paper_id: id, kind: "paper_rejected",
+            title: "您的稿件未通过审核",
+            body: "《" + ptitle + "》未通过审核：" + (feedback || "未填写理由") + "。可在「我的投稿」里修改后重新提交。"
+          });
+        }
+      }
+      return json(200, { ok: true, message: approved ? "已通过并公开" : "已驳回", notified });
     }
 
     // ---- 作者修改稿：管理员先在后台微调修改稿内容（仍留在待审队列，随后再点「通过并覆盖上线」） ----
@@ -269,7 +309,19 @@ export default async (req) => {
           const data = await rj.json().catch(() => ({}));
           return json(rj.status, { error: "驳回修改稿失败", detail: data });
         }
-        return json(200, { ok: true, message: "修改稿已驳回，原条目保持原样" });
+        // 站内通知：作者端红点
+        let notified = false;
+        const prUp = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + rev.paper_id + "&select=author_id,title", { headers: supabaseHeaders() });
+        const prRows = prUp.ok ? await prUp.json().catch(() => []) : [];
+        const paperR = Array.isArray(prRows) ? prRows[0] : null;
+        if (paperR && paperR.author_id) {
+          notified = await pushNotification({
+            user_id: paperR.author_id, paper_id: rev.paper_id, revision_id: rid, kind: "revision_rejected",
+            title: "您的修改稿未通过审核",
+            body: "《" + clean(paperR.title, 40) + "》的修改稿被驳回：" + (feedback || "管理员未通过本次修改，请修改后重新提交") + "。原条目保持原样，可修改后重新提交。"
+          });
+        }
+        return json(200, { ok: true, message: "修改稿已驳回，原条目保持原样", notified });
       }
 
       // 通过：把修改稿内容覆盖到原条目（旧版被覆盖），重新上线 → published_at=now
@@ -311,7 +363,19 @@ export default async (req) => {
         const data = await mk.json().catch(() => ({}));
         return json(mk.status, { error: "原条目已更新，但修改稿状态回写失败", detail: data });
       }
-      return json(200, { ok: true, message: "修改稿已通过，已覆盖旧版并上线" });
+      // 站内通知：作者端红点
+      let notified = false;
+      const prUp2 = await fetch(SUPABASE_URL + "/rest/v1/papers?id=eq." + rev.paper_id + "&select=author_id,title", { headers: supabaseHeaders() });
+      const prRows2 = prUp2.ok ? await prUp2.json().catch(() => []) : [];
+      const paperA = Array.isArray(prRows2) ? prRows2[0] : null;
+      if (paperA && paperA.author_id) {
+        notified = await pushNotification({
+          user_id: paperA.author_id, paper_id: rev.paper_id, revision_id: rid, kind: "revision_approved",
+          title: "您的修改稿已通过审核并上线",
+          body: "《" + clean(paperA.title, 40) + "》的修改稿已通过审核，并已覆盖旧版上线（发布时间更新为审核通过时间）。"
+        });
+      }
+      return json(200, { ok: true, message: "修改稿已通过，已覆盖旧版并上线", notified });
     }
 
     // ---- 条目：新增（管理员保存即上线） ----

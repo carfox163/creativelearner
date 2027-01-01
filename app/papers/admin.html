@@ -69,6 +69,11 @@
   .tool-row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
   .tool-row .btn{padding:7px 12px;font-size:12.5px}
   .rev-chg{font-size:12px;color:#8a5a00;background:#fdf3e3;border-radius:8px;padding:4px 10px;margin-top:6px;display:inline-block}
+  .rev-ai{font-size:12.5px;line-height:1.6;border-radius:8px;padding:6px 10px;margin-top:6px;background:#f3f4f8;color:#4b5563;border:1px solid #e5e7ef}
+  .rev-ai.approved{background:#eaf7ee;color:#166534;border-color:#bfe6cb}
+  .rev-ai.rejected{background:#fdecec;color:#991b1b;border-color:#f3c2c2}
+  .rev-ai.reviewing{background:#eef4ff;color:#1e40af;border-color:#c7d7fb}
+  .rev-ai.skipped{background:#fff7e6;color:#92400e;border-color:#f5d9a8}
   .field-hint{font-size:12px;color:var(--sub);margin:4px 0 0 2px}
 </style>
 <link rel="stylesheet" href="papers-core.css?v=20270101">
@@ -180,7 +185,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
 </div>
 
 <script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270102"></script>
 <script src="papers-core.js?v=20270101"></script>
 <script>
 (function(){
@@ -215,6 +220,8 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
   var STATUS_LABEL = { pending: "待审核", approved: "已公开", rejected: "已驳回" };
   var PAPER_STATUS = { pending: "待上架", approved: "公开", rejected: "下架" };
   var AI_STATUS = { reviewing: "AI 审核中", approved: "AI 初审通过", rejected: "AI 初审驳回", skipped: "AI 未出结论（转人工）" };
+  // 作者修改稿的 AI 预审结论（2027-01-01 第三十六轮）：只是给管理员的编辑建议，不代替人工审核
+  var AI_REV = { reviewing: "AI 预审中…", approved: "AI 预审：建议通过", rejected: "AI 预审：建议先按意见修改再通过", skipped: "AI 未出结论（请人工审读）" };
 
   var TOKEN = "";
   async function freshToken(){
@@ -412,9 +419,31 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
       chgEl.textContent = chg.length ? ("相对当前线上版改动：" + chg.join("、")) : "与当前线上版内容文字一致（可能仅调整了排版）";
       item.appendChild(chgEl);
 
+      // AI 预审结论（作者提交修改稿后自动触发；也可管理员手动重跑）
+      var aiRow = document.createElement("div");
+      aiRow.className = "rev-ai" + (r.ai_status ? (" " + r.ai_status) : "");
+      if(r.ai_status){
+        aiRow.textContent = "🤖 " + (AI_REV[r.ai_status] || r.ai_status) +
+          (r.ai_score != null ? ("（" + r.ai_score + " 分）") : "") +
+          (r.ai_feedback ? ("：" + String(r.ai_feedback)) : "");
+      }else{
+        aiRow.textContent = "🤖 AI 预审尚未进行（作者提交时自动触发；也可点下方「AI 预审」手动跑一次）";
+      }
+      item.appendChild(aiRow);
+
       if(r.summary){ var sm = document.createElement("div"); sm.className = "item-summary"; sm.textContent = String(r.summary); item.appendChild(sm); }
 
       var ops = document.createElement("div"); ops.className = "item-ops";
+      var aiBtn = document.createElement("button"); aiBtn.className = "btn btn-ghost"; aiBtn.type = "button"; aiBtn.textContent = "🤖 AI 预审";
+      aiBtn.addEventListener("click", async function(){
+        aiBtn.disabled = true; aiBtn.textContent = "🤖 预审中…";
+        try{
+          var res = await api("/api/papers-submit", { method: "POST", body: JSON.stringify({ action: "revision-ai-review", revision_id: r.id }) });
+          var d = await res.json().catch(function(){ return {}; });
+          if(!res.ok) throw new Error(d.error || "AI 预审失败");
+          load();
+        }catch(e){ alert("AI 预审失败：" + e.message); aiBtn.disabled = false; aiBtn.textContent = "🤖 AI 预审"; }
+      });
       var pv = document.createElement("button"); pv.className = "btn btn-ghost"; pv.type = "button"; pv.textContent = "👁 预览修改稿";
       pv.addEventListener("click", function(){ P.openReader(revisionAsPaper(r, paper)); });
       var ed = document.createElement("button"); ed.className = "btn btn-ghost"; ed.type = "button"; ed.textContent = "✎ 编辑修改稿并上线";
@@ -430,7 +459,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
         if(reason === null) return;
         mutate({ action: "revision-reject", id: r.id, feedback: reason || "" }, "修改稿已驳回，原条目保持原样");
       });
-      ops.appendChild(pv); ops.appendChild(ed); ops.appendChild(ok); ops.appendChild(no);
+      ops.appendChild(aiBtn); ops.appendChild(pv); ops.appendChild(ed); ops.appendChild(ok); ops.appendChild(no);
       item.appendChild(ops);
       revList.appendChild(item);
     });

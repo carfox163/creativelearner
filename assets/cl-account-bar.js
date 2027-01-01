@@ -152,6 +152,8 @@
       items.push('<a class="clab-mi" href="/app/papers/admin.html">📄 论文审核后台</a>');
     }
     items.push('<a class="clab-mi" href="/app/papers/index.html">✍️ 科研成果论文</a>');
+    // 2027-01-01 第三十六轮：审核结果站内通知入口（红点 = 未读审核通知数，由 fillPaperUnread 填充）
+    items.push('<a class="clab-mi" href="/app/papers/index.html#mine">📋 我的投稿与通知<span class="clab-dot" data-clab-paperdot hidden></span></a>');
     items.push('<div class="clab-sep"></div>');
     items.push('<a class="clab-mi" href="/index.html">🏠 返回主页</a>');
     items.push('<button class="clab-mi clab-danger" type="button" data-clab-logout>退出登录</button>');
@@ -183,10 +185,30 @@
     return box;
   }
 
+  // 论文板块审核通知红点（2027-01-01 第三十六轮）：只拉一个未读数，轻量
+  function setPaperDots(n) {
+    var dots = document.querySelectorAll("[data-clab-paperdot]");
+    for (var i = 0; i < dots.length; i++) {
+      var dot = dots[i];
+      if (n > 0) { dot.textContent = n > 99 ? "99+" : String(n); dot.hidden = false; }
+      else dot.hidden = true;
+    }
+  }
+  window.CLUpdatePaperDot = setPaperDots;
+  async function fillPaperUnread(tk) {
+    try {
+      var r = await fetch("/api/papers-submit?action=notif-unread", { headers: { Authorization: "Bearer " + tk } });
+      if (!r.ok) return;
+      var d = await r.json().catch(function () { return {}; });
+      setPaperDots(Number(d && d.unread) || 0);
+    } catch (e) {}
+  }
+
   async function fillUnread(box) {
     try {
       var tk = await window.CLAuth.getAccessToken();
       if (!tk) return;
+      fillPaperUnread(tk);
       var r = await fetch("/api/messages?action=unread", { headers: { Authorization: "Bearer " + tk } });
       if (!r.ok) return;
       var d = await r.json().catch(function () { return {}; });

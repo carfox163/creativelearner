@@ -98,6 +98,20 @@
   .mine-ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .mine-ops .btn{padding:6px 12px;font-size:12.5px}
 </style>
+<style>
+  /* 2027-01-01 第三十六轮：审核通知 + 我的投稿红点 */
+  #mineBtn{position:relative}
+  .mine-dot{display:inline-block;min-width:16px;height:16px;line-height:16px;padding:0 4px;border-radius:8px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;text-align:center;margin-left:6px;vertical-align:1px}
+  .notif-box{border:1px solid #e6e8ef;border-radius:10px;padding:10px 12px;margin-bottom:12px;background:#fbfcff}
+  .notif-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:#1f4d8f;margin-bottom:4px}
+  .notif-item{padding:8px 0;border-top:1px dashed #e3e6ee;font-size:13px;cursor:pointer}
+  .notif-item:first-child{border-top:0}
+  .notif-item .nt{font-weight:700;color:#1f2937}
+  .notif-item.unread .nt::before{content:"● ";color:#e5484d}
+  .notif-item .nb{color:#4b5563;margin-top:2px;line-height:1.55;white-space:pre-wrap}
+  .notif-item .nm{color:#8a93a3;font-size:12px;margin-top:2px}
+  .notif-item:hover{background:#f3f6fc}
+</style>
 <link rel="stylesheet" href="papers-core.css?v=20270101">
 </head>
 <body>
@@ -124,7 +138,7 @@
 
   <div class="submit-bar">
     <button type="button" class="btn btn-primary" id="submitBtn">✍️ 我要投稿</button>
-    <button type="button" class="btn btn-ghost" id="mineBtn">📋 我的投稿</button>
+    <button type="button" class="btn btn-ghost" id="mineBtn">📋 我的投稿<span class="mine-dot" id="mineDot" hidden>0</span></button>
   </div>
 
   <div class="form-card hidden" id="submitForm">
@@ -201,6 +215,10 @@
 
   <div class="hidden" id="mineBox">
     <h3 style="font-size:15px;font-weight:800;color:var(--brand-d);margin-bottom:10px">我的投稿</h3>
+    <div class="notif-box hidden" id="notifBox">
+      <div class="notif-head"><span>🔔 审核通知</span><button type="button" class="btn btn-ghost" id="notifReadAll" style="padding:2px 10px;font-size:12px">全部标为已读</button></div>
+      <div id="notifList"></div>
+    </div>
     <div class="msg" id="mineMsg" style="margin:0 0 10px"></div>
     <div id="mineList"><div class="empty">加载中…</div></div>
   </div>
@@ -213,7 +231,7 @@
 </div>
 
 <script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270102"></script>
 <script src="papers-core.js?v=20270101"></script>
 <script>
 (function(){
@@ -227,6 +245,12 @@
   var ALL = [];
   var currentCat = "全部";
   var currentQ = "";
+  // 2027-01-01 第三十六轮：检索改走服务端 /api/papers-public?q=&cat=（Postgres papers_search）
+  // LIST_MODE: none=无检索全量  server=服务端已筛选  fallback=服务端未支持，本地兜底过滤
+  var LIST_MODE = "none";
+  var searchSeq = 0;
+  var searchTimer = 0;
+  var NOTIFS = [];
 
   /* ---------------- 评论区 ---------------- */
   function commentForm(paperId, anchor){
@@ -301,16 +325,24 @@
   }
 
   /* ---------------- 列表渲染 ---------------- */
-  function render(){
+  // localFilter=true：前端本地过滤（无检索 / 服务端降级兜底）；false：信任服务端已筛选结果
+  function render(localFilter){
     list.innerHTML = "";
     var ts = terms();
     var inCat = ALL.filter(function(p){ return currentCat === "全部" || p.category === currentCat; });
-    var rows = inCat.filter(function(p){ return matchQuery(p, ts); });
+    var rows = (localFilter === false) ? ALL : inCat.filter(function(p){ return matchQuery(p, ts); });
     if(countEl){
-      var txt = "共 <b>" + ALL.length + "</b> 篇";
-      if(currentCat !== "全部") txt += " · 分类「" + escHtml(currentCat) + "」<b>" + inCat.length + "</b> 篇";
-      txt += " · 当前显示 <b>" + rows.length + "</b> 篇";
-      if(ts.length) txt += "（检索词：" + ts.map(escHtml).join(" ") + "）";
+      var txt;
+      if(LIST_MODE === "server"){
+        txt = "当前显示 <b>" + rows.length + "</b> 篇 · 服务端全文检索";
+        if(currentCat !== "全部") txt += " · 分类「" + escHtml(currentCat) + "」";
+        if(ts.length) txt += " · 检索词：" + ts.map(escHtml).join(" ");
+      }else{
+        txt = "共 <b>" + ALL.length + "</b> 篇";
+        if(currentCat !== "全部") txt += " · 分类「" + escHtml(currentCat) + "」<b>" + inCat.length + "</b> 篇";
+        txt += " · 当前显示 <b>" + rows.length + "</b> 篇";
+        if(ts.length) txt += "（检索词：" + ts.map(escHtml).join(" ") + (LIST_MODE === "fallback" ? " · 本地兜底检索" : "") + "）";
+      }
       countEl.innerHTML = txt;
     }
     if(!rows.length){
@@ -384,21 +416,51 @@
     });
   }
 
+  // 服务端检索请求（带序号防竞态：快速输入时只认最后一次响应）
+  async function runSearch(){
+    var seq = ++searchSeq;
+    var q = currentQ, cat = currentCat;
+    var params = [];
+    if(q) params.push("q=" + encodeURIComponent(q));
+    if(cat && cat !== "全部") params.push("cat=" + encodeURIComponent(cat));
+    var u = "/api/papers-public" + (params.length ? ("?" + params.join("&")) : "");
+    try{
+      var res = await fetch(u, { method: "GET" });
+      var data = await res.json().catch(function(){ return {}; });
+      if(seq !== searchSeq) return;   // 旧响应丢弃
+      if(!res.ok) throw new Error(data.error || "加载失败");
+      LIST_MODE = (data.search && data.search.mode) || "none";
+      ALL = data.papers || [];
+      render(LIST_MODE === "none" || LIST_MODE === "fallback");
+    }catch(err){
+      if(seq !== searchSeq) return;
+      if(ALL.length && (q || cat !== "全部")){
+        // 已有列表时检索失败：保留旧列表，降级本地过滤提示
+        LIST_MODE = "fallback";
+        render(true);
+        if(countEl) countEl.innerHTML += " · <span style=\"color:#b45309\">检索服务暂不可用，已改用本地检索</span>";
+        return;
+      }
+      list.innerHTML = "";
+      var e = document.createElement("div"); e.className = "empty"; e.textContent = "文章加载失败：" + err.message; list.appendChild(e);
+    }
+  }
+  function scheduleSearch(delay){ clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, delay); }
+
   filters.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     filters.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
     b.classList.add("active");
     currentCat = b.dataset.cat;
-    render();
+    scheduleSearch(0);
   });
-  var qT = 0;
   qInput.addEventListener("input", function(){
-    clearTimeout(qT);
-    qT = setTimeout(function(){ currentQ = qInput.value.trim(); render(); }, 120);
+    currentQ = qInput.value.trim();
+    scheduleSearch(200);
   });
-  qInput.addEventListener("search", function(){ currentQ = qInput.value.trim(); render(); });
+  qInput.addEventListener("search", function(){ currentQ = qInput.value.trim(); scheduleSearch(0); });
   document.getElementById("qClear").addEventListener("click", function(){
-    qInput.value = ""; currentQ = ""; render(); qInput.focus();
+    qInput.value = ""; currentQ = ""; scheduleSearch(0); qInput.focus();
   });
 
   /* ---------------- 在线投稿 / 我的投稿 ---------------- */
@@ -545,6 +607,25 @@
     }).then(function(r){
       return r.json().then(function(d){
         if(r.ok && mineBox && !mineBox.classList.contains("hidden")) loadMine();
+        return d;
+      });
+    }).catch(function(){});
+  }
+
+  // 作者修改稿提交后触发 AI 预审（只给管理员出「建议通过/建议先改」，不影响审核流程；失败静默）
+  function kickRevisionAiReview(revisionId, token){
+    if(!revisionId) return;
+    fetch("/api/papers-submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ action: "revision-ai-review", revision_id: revisionId })
+    }).then(function(r){
+      return r.json().then(function(d){
+        if(r.ok && d.ok && mineBox && !mineBox.classList.contains("hidden")){
+          var mm = document.getElementById("mineMsg");
+          if(mm) { mm.className = "msg ok"; mm.textContent = "✓ 修改稿已提交；AI 预审" + (d.recommend === "pass" ? "建议通过" : (d.recommend === "revise" ? "建议先按意见修改" : "未出结论，已转人工")) + "，最终以管理员审核为准。"; }
+          loadMine();
+        }
         return d;
       });
     }).catch(function(){});
@@ -798,8 +879,9 @@
       mineBox.classList.remove("hidden");
       var mm = document.getElementById("mineMsg");
       if(mm){ mm.className = "msg ok"; mm.textContent = "✓ " + okText; }
-      loadMine(); load();
+      loadMine(); runSearch();
       if(needAi) kickAiReview(newId, s.access_token);
+      if(data.need_revision_ai && data.revision_id) kickRevisionAiReview(data.revision_id, s.access_token);
     }catch(err){
       msg("err", (mode === "revise" ? "提交失败：" : "提交失败：") + friendlyErr(err));
       if(/Failed to fetch|NetworkError|Load failed/i.test(String(err && err.message))){
@@ -886,40 +968,100 @@
     });
   }
 
+  /* ---- 审核结果站内通知（2027-01-01 第三十六轮） ---- */
+  var notifBox = document.getElementById("notifBox");
+  var notifList = document.getElementById("notifList");
+  var mineDot = document.getElementById("mineDot");
+  function setMineDot(n){
+    NOTIFS.unread = n;
+    if(mineDot){
+      if(n > 0){ mineDot.hidden = false; mineDot.textContent = n > 99 ? "99+" : String(n); }
+      else { mineDot.hidden = true; mineDot.textContent = "0"; }
+    }
+    // 同步账号条上的「我的投稿与通知」红点
+    try{ if(typeof window.CLUpdatePaperDot === "function") window.CLUpdatePaperDot(n); }catch(e){}
+  }
+  function renderNotif(rows){
+    if(!notifBox || !notifList) return;
+    notifList.innerHTML = "";
+    if(!rows || !rows.length){ notifBox.classList.add("hidden"); return; }
+    notifBox.classList.remove("hidden");
+    rows.forEach(function(n){
+      var it = document.createElement("div");
+      it.className = "notif-item" + (n.read_at ? "" : " unread");
+      var nt = document.createElement("div"); nt.className = "nt"; nt.textContent = String(n.title || "审核通知");
+      var nb = document.createElement("div"); nb.className = "nb"; nb.textContent = String(n.body || "");
+      var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = P.fmtTime(n.created_at) + (n.read_at ? " · 已读" : " · 未读（点击标为已读）");
+      it.appendChild(nt); it.appendChild(nb); it.appendChild(nm);
+      it.addEventListener("click", async function(){
+        if(n.read_at) return;
+        var ss = await getSession(); if(!ss) return;
+        try{
+          var r = await fetch("/api/papers-submit", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ss.access_token }, body: JSON.stringify({ action: "notif-read", id: n.id }) });
+          if(r.ok){ n.read_at = new Date().toISOString(); loadMine(); }
+        }catch(e){}
+      });
+      notifList.appendChild(it);
+    });
+  }
+  var notifReadAllBtn = document.getElementById("notifReadAll");
+  if(notifReadAllBtn) notifReadAllBtn.addEventListener("click", async function(){
+    var ss = await getSession(); if(!ss) return;
+    notifReadAllBtn.disabled = true;
+    try{
+      var r = await fetch("/api/papers-submit", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + ss.access_token }, body: JSON.stringify({ action: "notif-read", all: true }) });
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok) throw new Error(d.error || "操作失败");
+      loadMine();
+    }catch(e){ alert("标记已读失败：" + e.message); }
+    finally{ notifReadAllBtn.disabled = false; }
+  });
+
   async function loadMine(){
     var s = await getSession();
-    if(!s){ mineList.innerHTML = ""; var e = document.createElement("div"); e.className = "empty"; e.textContent = "请先登录后查看我的投稿。"; mineList.appendChild(e); return; }
+    if(!s){
+      mineList.innerHTML = ""; var e = document.createElement("div"); e.className = "empty"; e.textContent = "请先登录后查看我的投稿。"; mineList.appendChild(e);
+      if(notifBox) notifBox.classList.add("hidden");
+      return;
+    }
     try{
       var res = await fetch("/api/papers-submit", { headers: { Authorization: "Bearer " + s.access_token } });
       var data = await res.json().catch(function(){ return {}; });
       if(!res.ok) throw new Error(data.error || "加载失败");
       renderMine(data.papers || []);
+      renderNotif(data.notifications || []);
+      setMineDot(Number(data.unread_notifications) || 0);
     }catch(err){
       mineList.innerHTML = "";
       var e2 = document.createElement("div"); e2.className = "empty"; e2.textContent = "加载失败：" + err.message; mineList.appendChild(e2);
     }
   }
-  mineBtn.addEventListener("click", function(){
+  function openMine(resetMsg){
     submitForm.classList.add("hidden");
     mineBox.classList.remove("hidden");
-    var mm0 = document.getElementById("mineMsg"); if(mm0){ mm0.className = "msg"; mm0.textContent = ""; }
+    var mm0 = document.getElementById("mineMsg"); if(resetMsg !== false && mm0){ mm0.className = "msg"; mm0.textContent = ""; }
     loadMine();
-  });
+  }
+  mineBtn.addEventListener("click", function(){ openMine(); });
 
-  async function load(){
+  // 进页面就静默拉一次未读数（红点），无需打开「我的投稿」
+  async function loadUnread(){
+    var s = await getSession().catch(function(){ return null; });
+    if(!s || !s.access_token) return;
     try{
-      var res = await fetch("/api/papers-public", { method: "GET" });
+      var res = await fetch("/api/papers-submit?action=notif-unread", { headers: { Authorization: "Bearer " + s.access_token } });
       var data = await res.json().catch(function(){ return {}; });
-      if(!res.ok) throw new Error(data.error || "加载失败");
-      ALL = data.papers || [];
-      render();
-    }catch(err){
-      list.innerHTML = "";
-      var e = document.createElement("div"); e.className = "empty"; e.textContent = "文章加载失败：" + err.message; list.appendChild(e);
-    }
+      if(res.ok && data && data.unread !== undefined) setMineDot(Number(data.unread) || 0);
+    }catch(e){}
   }
 
+  // 初始加载 / 服务端检索
+  function load(){ runSearch(); }
   load();
+  loadUnread();
+  // 账号条「我的投稿与通知」跳转 /app/papers/index.html#mine → 自动展开我的投稿
+  if(location.hash === "#mine"){ openMine(false); }
+  window.addEventListener("hashchange", function(){ if(location.hash === "#mine") openMine(false); });
 })();
 </script>
 </body>

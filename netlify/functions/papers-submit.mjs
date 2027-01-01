@@ -7,8 +7,9 @@
 //   未登录 / 令牌失效一律 401。投稿人身份取自登录态，昵称兜底取 profiles。
 //
 // 接口：
-//   GET  : 返回本人（author_id = 当前用户）投稿列表（含审核状态、AI 反馈、最新修改稿状态）；
-//          不返回他人稿件。
+//   GET  : 返回本人（author_id = 当前用户）投稿列表（含审核状态、AI 反馈、最新修改稿状态）
+//          + 审核结果站内通知 notifications / unread_notifications（最近 50 条）；不返回他人稿件。
+//          GET ?action=notif-unread → { unread } 轻量未读数（账号条红点用）
 //   POST : body { action?, ... }
 //     默认            : 投稿 → 写库 → 立即返回（不内联跑 AI 初审）
 //                       管理员（owner）投稿 → status='approved' 免审直接公开，published_at=now
@@ -21,6 +22,8 @@
 //                       已上线       → 写入 paper_revisions（status=pending）待审；
 //                                      审核期间旧版照常公开，管理员通过后覆盖旧版上线
 //     action:"ai-review" : 独立 AI 初审（前端在投稿成功后再发一次）
+//     action:"revision-ai-review" : 修改稿 AI 预审（2027-01-01 第三十六轮；只给管理员出建议，不代替审核）
+//     action:"notif-read"          : 通知标为已读（body.id 单条；body.all=true 全部）
 //
 // 结构化字段（2027-01-01 起）：题目 title、摘要 summary、关键字 keywords、正文 content、
 //   参考文献 refs、备注 remarks、项目说明 project_desc；链接 url 仍为选填。
@@ -189,22 +192,20 @@ function pickAiText(content, summary, title, keywords) {
     (keywords ? ("\n关键词：" + String(keywords)) : "") + "\n正文（前 1600 字）：" + head;
 }
 
-async function aiReview({ title, url, summary, category, content, keywords }, opts) {
+// 当前 AI 厂商的 key（未配置 → 返回空，调用方转人工）
+function aiKey() {
+  const prov = PROVIDERS[process.env.AI_PROVIDER || "siliconflow"] || PROVIDERS.siliconflow;
+  return process.env[prov.envKey] || "";
+}
+
+// 通用：调模型并按 { pass, score, reason } 解析（返回 null = 不可用 / 超时 / 格式坏）
+async function chatJson(system, userMsg, opts) {
   const timeoutMs = (opts && opts.timeoutMs) || 8000;
   const allowRetry = !!(opts && opts.retry);
   const name = process.env.AI_PROVIDER || "siliconflow";
   const prov = PROVIDERS[name] || PROVIDERS.siliconflow;
   const key = process.env[prov.envKey];
   if (!key) return null;
-
-  const system = [
-    "你是外语教育网站的稿件收录编辑。判断投稿是否适合收录到「AI 赋能语言教育 / 外语教学 / 学习方法 / 讲座讲义 / 学习心得」栏目。",
-    "只有三种情况才判 pass=false：①明显广告或引流（卖课、卖资料、拉群）；②违法违规或人身攻击；③与外语教育完全无关（如纯产品说明书、娱乐八卦）。",
-    "正文偏短、只有链接、只有摘要、表述一般都不算不合格：这类一律 pass=true，给 60-75 分，并在 reason 里写一句改进建议。",
-    "严格只输出 JSON：{\"pass\": true 或 false, \"score\": 0到100的整数, \"reason\": \"不超过60字的中文理由\"}。不要输出任何其他文字。"
-  ].join("");
-
-  const userMsg = pickAiText(content, summary, title, keywords) + "\n分类：" + category + (url ? ("\n链接：" + url) : "");
 
   async function once() {
     const ctl = new AbortController();
@@ -248,6 +249,51 @@ async function aiReview({ title, url, summary, category, content, keywords }, op
   return r;
 }
 
+async function aiReview({ title, url, summary, category, content, keywords }, opts) {
+  if (!aiKey()) return null;
+  const system = [
+    "你是外语教育网站的稿件收录编辑。判断投稿是否适合收录到「AI 赋能语言教育 / 外语教学 / 学习方法 / 讲座讲义 / 学习心得」栏目。",
+    "只有三种情况才判 pass=false：①明显广告或引流（卖课、卖资料、拉群）；②违法违规或人身攻击；③与外语教育完全无关（如纯产品说明书、娱乐八卦）。",
+    "正文偏短、只有链接、只有摘要、表述一般都不算不合格：这类一律 pass=true，给 60-75 分，并在 reason 里写一句改进建议。",
+    "严格只输出 JSON：{\"pass\": true 或 false, \"score\": 0到100的整数, \"reason\": \"不超过60字的中文理由\"}。不要输出任何其他文字。"
+  ].join("");
+  const userMsg = pickAiText(content, summary, title, keywords) + "\n分类：" + category + (url ? ("\n链接：" + url) : "");
+  return chatJson(system, userMsg, opts);
+}
+
+// 【2027-01-01 第三十六轮】作者修改稿 AI 预审（遗留事项 1）
+// 只给管理员看的「编辑建议」，不自动通过、不自动驳回；pass=false 表示「建议先修改再通过」。
+async function aiRevisionReview({ title, url, summary, category, content, keywords }, opts) {
+  if (!aiKey()) return null;
+  const system = [
+    "你是外语教育网站的论文编辑。作者对一篇已上线稿件提交了修改稿，请从编辑角度给出「是否建议通过并覆盖上线」的预审意见。",
+    "只有三种情况才判 pass=false：①明显广告或引流（卖课、卖资料、拉群）；②违法违规或人身攻击；③与外语教育 / 语言学习 / 讲座讲义 / 学习心得栏目完全无关。",
+    "其余（表述可再润色、格式需微调、篇幅偏短等）一律 pass=true，给 60-90 分，并在 reason 里写一句可直接执行的修改建议（不超过80字）。",
+    "严格只输出 JSON：{\"pass\": true 或 false, \"score\": 0到100的整数, \"reason\": \"不超过80字的中文编辑意见\"}。不要输出任何其他文字。"
+  ].join("");
+  const userMsg = "【修改稿】" + pickAiText(content, summary, title, keywords) + "\n分类：" + category + (url ? ("\n链接：" + url) : "");
+  return chatJson(system, userMsg, opts);
+}
+
+// 站内通知写入（审核结果 → 作者红点）；失败不影响主流程
+async function pushNotification(n) {
+  try {
+    const rec = {
+      user_id: n.user_id,
+      paper_id: n.paper_id == null ? null : Number(n.paper_id),
+      revision_id: n.revision_id == null ? null : Number(n.revision_id),
+      kind: clean(n.kind, 30) || "info",
+      title: clean(n.title, 120),
+      body: clean(n.body, 500)
+    };
+    if (!rec.user_id) return false;
+    const up = await fetch(SUPABASE_URL + "/rest/v1/paper_notifications", {
+      method: "POST", headers: sbHeaders(), body: JSON.stringify(rec)
+    });
+    return !!up.ok;
+  } catch (e) { return false; }
+}
+
 // ---------- 结构化字段统一清洗 ----------
 function parseFields(body, profile) {
   return {
@@ -277,8 +323,18 @@ export default async (req) => {
   if (!auth.ok) return json(auth.status, { error: auth.error });
   const { user, profile } = auth;
 
-  // ---------- GET：本人投稿列表（附带各自的修改稿记录，最新在前） ----------
+  // ---------- GET：本人投稿列表（附带各自的修改稿记录，最新在前）+ 审核结果站内通知 ----------
   if (req.method === "GET") {
+    const reqUrl = new URL(req.url, "http://localhost");
+    // 轻量接口：只取未读通知条数（账号条红点用，不拉整张投稿列表）
+    if (reqUrl.searchParams.get("action") === "notif-unread") {
+      const nUp = await fetch(
+        SUPABASE_URL + "/rest/v1/paper_notifications?user_id=eq." + user.id + "&read_at=is.null&select=id",
+        { headers: sbHeaders() }
+      );
+      const nRows = nUp.ok ? await nUp.json().catch(() => []) : [];
+      return json(200, { ok: true, unread: Array.isArray(nRows) ? nRows.length : 0 });
+    }
     const up = await fetch(
       SUPABASE_URL + "/rest/v1/papers?author_id=eq." + user.id +
       "&select=*" +
@@ -314,7 +370,22 @@ export default async (req) => {
       const latest = list[0] || null;
       return { ...p, latest_revision: latest, pending_revision: pending };
     });
-    return json(200, { papers: withRev, me: { id: user.id, nickname: (profile && (profile.real_name || profile.nickname)) || "" } });
+    // 审核结果站内通知（最近 50 条；未读数按这 50 条里未读的计）
+    let notifications = [];
+    const notifUp = await fetch(
+      SUPABASE_URL + "/rest/v1/paper_notifications?user_id=eq." + user.id +
+      "&select=id,paper_id,revision_id,kind,title,body,read_at,created_at&order=created_at.desc&limit=50",
+      { headers: sbHeaders() }
+    );
+    if (notifUp.ok) {
+      const nr = await notifUp.json().catch(() => []);
+      if (Array.isArray(nr)) notifications = nr;
+    }
+    const unread = notifications.filter((n) => !n.read_at).length;
+    return json(200, {
+      papers: withRev, notifications: notifications, unread_notifications: unread,
+      me: { id: user.id, nickname: (profile && (profile.real_name || profile.nickname)) || "" }
+    });
   }
 
   // ---------- POST ----------
@@ -366,6 +437,79 @@ export default async (req) => {
       return json(patched.status, { error: "AI 初审结论回写失败", detail: data });
     }
     return json(200, { ok: true, message: review ? "AI 初审已完成" : "AI 初审未完成，已转人工", ai: patch });
+  }
+
+  // ---------- 作者修改稿 AI 预审（2027-01-01 第三十六轮）：只给管理员出「建议通过 / 建议先改」 ----------
+  if (body.action === "revision-ai-review") {
+    const rvid = Number(body.revision_id || body.id) || 0;
+    if (!rvid) return json(400, { error: "缺少修改稿标识" });
+    const rvUp = await fetch(
+      SUPABASE_URL + "/rest/v1/paper_revisions?id=eq." + rvid +
+      "&select=id,paper_id,title,url,summary,category,content,keywords,status,ai_status,ai_score,ai_feedback",
+      { headers: sbHeaders() }
+    );
+    const rvRows = rvUp.ok ? await rvUp.json().catch(() => []) : [];
+    const rev = Array.isArray(rvRows) ? rvRows[0] : null;
+    if (!rev) return json(404, { error: "修改稿不存在" });
+    // 归属校验：修改稿所属稿件必须是当前用户自己的（管理员也放行）
+    if (!isOwner) {
+      const ownUp = await fetch(
+        SUPABASE_URL + "/rest/v1/papers?id=eq." + rev.paper_id + "&author_id=eq." + user.id + "&select=id",
+        { headers: sbHeaders() }
+      );
+      const ownRows = ownUp.ok ? await ownUp.json().catch(() => []) : [];
+      if (!Array.isArray(ownRows) || !ownRows.length) return json(404, { error: "修改稿不存在或不属于当前账号" });
+    }
+    if (rev.status !== "pending") return json(400, { error: "该修改稿已审核处理，无需预审" });
+
+    await fetch(SUPABASE_URL + "/rest/v1/paper_revisions?id=eq." + rvid, {
+      method: "PATCH", headers: sbHeaders(),
+      body: JSON.stringify({ ai_status: "reviewing" })
+    });
+    const review = await aiRevisionReview(
+      { title: rev.title, url: rev.url, summary: rev.summary, category: rev.category, content: rev.content, keywords: rev.keywords },
+      { timeoutMs: 7000 }
+    );
+    let patch;
+    if (review) {
+      patch = review.pass
+        ? { ai_status: "approved", ai_score: review.score, ai_feedback: review.reason || "" }
+        : { ai_status: "rejected", ai_score: review.score, ai_feedback: review.reason || "" };
+    } else {
+      patch = { ai_status: "skipped", ai_feedback: "AI 预审未完成（超时或暂不可用），请管理员人工审读" };
+    }
+    const patched = await fetch(SUPABASE_URL + "/rest/v1/paper_revisions?id=eq." + rvid, {
+      method: "PATCH", headers: sbHeaders(), body: JSON.stringify(patch)
+    });
+    if (!patched.ok) {
+      const data = await patched.json().catch(() => ({}));
+      return json(patched.status, { error: "AI 预审结论回写失败", detail: data });
+    }
+    return json(200, {
+      ok: true, message: review ? "AI 预审已完成" : "AI 预审未完成，已转人工", ai: patch,
+      recommend: review ? (review.pass ? "pass" : "revise") : "manual"
+    });
+  }
+
+  // ---------- 站内通知：标记已读（单条 / 全部） ----------
+  if (body.action === "notif-read") {
+    const nid = Number(body.id) || 0;
+    const nowIso = new Date().toISOString();
+    let q = SUPABASE_URL + "/rest/v1/paper_notifications?user_id=eq." + user.id + "&read_at=is.null";
+    if (!body.all) {
+      if (!nid) return json(400, { error: "缺少通知标识" });
+      q += "&id=eq." + nid;
+    }
+    const up = await fetch(q, {
+      method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }),
+      body: JSON.stringify({ read_at: nowIso })
+    });
+    if (!up.ok) {
+      const data = await up.json().catch(() => ({}));
+      return json(up.status, { error: "标记已读失败", detail: data });
+    }
+    const rows = await up.json().catch(() => []);
+    return json(200, { ok: true, updated: Array.isArray(rows) ? rows.length : 0, message: body.all ? "已全部标为已读" : "已标为已读" });
   }
 
   const F = parseFields(body, profile);
@@ -475,7 +619,7 @@ export default async (req) => {
     }
 
     // 已上线：写入修改稿审核队列（旧版继续公开，管理员通过后覆盖上线）
-    const revRec = { paper_id: id, ...fields, status: "pending", feedback: "", reviewer: null, reviewed_at: null, created_at: now };
+    const revRec = { paper_id: id, ...fields, status: "pending", feedback: "", reviewer: null, reviewed_at: null, created_at: now, ai_status: null, ai_score: null, ai_feedback: "" };
     const exUp = await fetch(
       SUPABASE_URL + "/rest/v1/paper_revisions?paper_id=eq." + id + "&status=eq.pending&select=id&order=created_at.desc",
       { headers: sbHeaders() }
@@ -496,9 +640,12 @@ export default async (req) => {
       const data = await saved.json().catch(() => ({}));
       return json(saved.status, { error: "修改稿提交失败", detail: data });
     }
+    const sdata = await saved.json().catch(() => []);
+    const srow = Array.isArray(sdata) ? sdata[0] : sdata;
+    const revisionId = (srow && srow.id) || (Array.isArray(exRows) && exRows[0] && exRows[0].id) || 0;
     return json(200, {
-      ok: true, revision: true,
-      message: "修改稿已提交审稿；管理员审核通过后覆盖旧版上线（审核期间旧版照常显示）。",
+      ok: true, revision: true, revision_id: revisionId, need_revision_ai: !!revisionId,
+      message: "修改稿已提交审稿；管理员审核通过后覆盖旧版上线（审核期间旧版照常显示）。AI 预审正在给出编辑建议。",
       paper: { id, status: "approved" }
     });
   }

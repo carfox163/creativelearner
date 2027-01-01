@@ -1,6 +1,6 @@
 // 论文板块本地 e2e 回归（Playwright，全部 API 用桩数据，不连线上库）
 // 用法：node tools/e2e_papers_local.mjs   （脚本自动起 python3 http.server 在 8137 端口）
-// 覆盖：公开页渲染/检索/阅读器/评论、投稿表单自动识别（粘贴/导入txt/剪贴板）/预览/提交、我的投稿-修改稿、管理后台全字段编辑与修改稿审核、移动端 390px
+// 覆盖：公开页渲染/检索(服务端+本地兜底)/阅读器/评论、投稿表单自动识别（粘贴/导入txt/剪贴板）/预览/提交、我的投稿-修改稿/审核通知红点、管理后台全字段编辑/修改稿审核/AI 预审、移动端 390px
 import { createRequire } from 'node:module';
 const require2 = createRequire('/opt/vm/preinstall/npm-global/lib/node_modules/');
 const { chromium } = require2('playwright');
@@ -39,7 +39,8 @@ const adminPapers = sample.map(p => ({ ...p, status: p.id === 504 ? 'pending' : 
 const adminRevs = [{
   id: 91, paper_id: 501, title: '生成式人工智能赋能大学英语写作教学的实践探索（修订版）', summary: '修订后的摘要', keywords: '生成式人工智能；写作教学',
   content: '一、引言\n修订后的正文内容。', refs: '[1] 新文献.', remarks: '', project_desc: '', category: '论文', url: '', author_name: '张老师',
-  status: 'pending', feedback: '', created_at: '2027-01-01T05:00:00.000Z', paper_title: '生成式人工智能赋能大学英语写作教学的实践探索——基于某应用型高校的实证研究'
+  status: 'pending', feedback: '', created_at: '2027-01-01T05:00:00.000Z', paper_title: '生成式人工智能赋能大学英语写作教学的实践探索——基于某应用型高校的实证研究',
+  ai_status: 'approved', ai_score: 88, ai_feedback: '结构完整，建议通过'
 }];
 
 let postLog = [];
@@ -59,16 +60,30 @@ await ctx.route('**/assets/cl-auth.js*', r => r.fulfill({ contentType: 'applicat
   };` }));
 await ctx.route('**/assets/cl-account-bar.js*', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
 await ctx.route('**/assets/cl-ui.js*', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
-await ctx.route('**/api/papers-public', async r => {
+// 公开接口桩：带 q / cat 时模拟服务端 papers_search 过滤并回 mode=server；不带则全量 mode=none
+await ctx.route('**/api/papers-public**', async r => {
   const req = r.request();
   if (req.method() === 'POST') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, message: '评论已提交，等待审核。' }) });
-  return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: sample }) });
+  const u = new URL(req.url());
+  const q = (u.searchParams.get('q') || '').trim();
+  const cat = (u.searchParams.get('cat') || '').trim();
+  if (!q && !cat) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: sample, search: { q: '', cat: '全部', mode: 'none' } }) });
+  const toks = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+  const out = sample
+    .filter(p => !cat || cat === '全部' || p.category === cat)
+    .filter(p => toks.every(t => [p.title, p.author_name, p.summary, p.keywords, p.category, p.content].join('\n').toLowerCase().includes(t)));
+  return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: out, search: { q, cat: cat || '全部', mode: 'server' } }) });
 });
-await ctx.route('**/api/papers-submit', async r => {
-  if (r.request().method() !== 'POST') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: [] }) });
+await ctx.route('**/api/papers-submit**', async r => {
+  if (r.request().method() !== 'POST') {
+    if (r.request().url().includes('action=notif-unread')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, unread: 2 }) });
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: [] }) });
+  }
   const body = r.request().postDataJSON();
   postLog.push(body);
-  if (body.action === 'revise') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, revision: true, message: '修改稿已提交审稿；管理员审核通过后覆盖旧版上线。', paper: { id: 501, status: 'approved' } }) });
+  if (body.action === 'revision-ai-review') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, recommend: 'pass', message: 'AI 预审已完成' }) });
+  if (body.action === 'notif-read') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, updated: 1 }) });
+  if (body.action === 'revise') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, revision: true, revision_id: 91, need_revision_ai: true, message: '修改稿已提交审稿；管理员审核通过后覆盖旧版上线。', paper: { id: 501, status: 'approved' } }) });
   if (body.draft) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, paper: { id: 777, status: 'draft' }, message: '已存草稿' }) });
   return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, message: '投稿已提交，等待审核', paper: { id: 888, status: 'pending' }, need_ai: false }) });
 });
@@ -94,12 +109,19 @@ const firstMeta = await page.locator('#paperList .card').first().locator('.paper
 ok(/作者：张老师/.test(firstMeta) && /发布时间：2027-01-01/.test(firstMeta), '卡片显示 作者（投稿人）+ 发布时间', firstMeta);
 const cnt = await page.locator('#count').innerText();
 ok(/共 5 篇/.test(cnt) && /当前显示 5 篇/.test(cnt), '计数条正确', cnt);
+// 2027-01-01 第三十六轮：进页面即拉未读审核通知，我的投稿按钮出红点
+const dotTxt = await page.locator('#mineDot').innerText();
+ok((await page.locator('#mineDot').isVisible()) && dotTxt === '2', '我的投稿按钮显示未读通知红点 2', dotTxt);
 
-// 检索
+// 检索（服务端 papers_search：带 q 请求，返回 mode=server）
+let lastPubSearch = '';
+await page.route('**/api/papers-public**', async route => { lastPubSearch = route.request().url(); await route.fallback(); });
 await page.fill('#q', '张老师');
-await page.waitForTimeout(300);
+await page.waitForTimeout(500);
 cards = await page.locator('#paperList .card').count();
 ok(cards === 1, '按作者检索命中 1 篇', cards);
+ok(/q=/.test(lastPubSearch) && (await page.locator('#count').innerText()).includes('服务端全文检索'), '检索走服务端接口并显示「服务端全文检索」', [lastPubSearch, await page.locator('#count').innerText()]);
+await page.unroute('**/api/papers-public**');
 await page.fill('#q', '写作教学 实证');
 await page.waitForTimeout(300);
 cards = await page.locator('#paperList .card').count();
@@ -217,18 +239,27 @@ ok(lastPost && lastPost.title === '待提交稿件' && lastPost.summary === '补
 ok((await page.locator('#mineMsg').innerText()).includes('投稿已提交'), '提交成功在「我的投稿」顶部提示', await page.locator('#mineMsg').innerText());
 
 // 我的投稿（返回 GET papers 列表）
-await ctx.unroute('**/api/papers-submit');
+await ctx.unroute('**/api/papers-submit**');
 const mine = [
   { id: 501, author_id: 'u', title: sample[0].title, summary: sample[0].summary, content: sample[0].content, keywords: sample[0].keywords, refs: sample[0].refs, remarks: '', project_desc: '', category: '论文', url: '', author_name: '张老师', status: 'approved', ai_status: 'approved', created_at: '2026-12-31T00:00:00.000Z', published_at: '2027-01-01T02:00:00.000Z', updated_at: '2027-01-01T02:00:00.000Z', org: '成都工业学院', contact: 't@example.com',
     latest_revision: adminRevs[0], pending_revision: adminRevs[0] },
   { id: 660, title: '待审稿件', summary: 's', content: 'c', category: '论文', status: 'pending', ai_status: 'skipped', created_at: '2026-12-30T00:00:00.000Z', latest_revision: null, pending_revision: null },
   { id: 777, title: '草稿标题', summary: '', content: '草稿内容', category: '论文', status: 'draft', created_at: '2027-01-01T00:00:00.000Z', latest_revision: null, pending_revision: null },
 ];
-await ctx.route('**/api/papers-submit', r => {
-  if (r.request().method() === 'GET') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: mine }) });
+const mineNotifs = [
+  { id: 301, paper_id: 501, revision_id: 91, kind: 'revision_rejected', title: '您的修改稿未通过审核', body: '《测试》的修改稿被驳回：请补充参考文献。原条目保持原样。', read_at: null, created_at: '2027-01-01T06:00:00.000Z' },
+  { id: 302, paper_id: 501, revision_id: null, kind: 'paper_approved', title: '您的稿件已通过审核并上线', body: '《测试》已发布到论文板块公开页。', read_at: null, created_at: '2027-01-01T01:00:00.000Z' }
+];
+await ctx.route('**/api/papers-submit**', r => {
+  if (r.request().method() === 'GET') {
+    if (r.request().url().includes('action=notif-unread')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, unread: 2 }) });
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ papers: mine, notifications: mineNotifs, unread_notifications: 2 }) });
+  }
   const b = r.request().postDataJSON();
   postLog.push(b);
-  if (b.action === 'revise') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, revision: true, message: '修改稿已提交审稿；管理员审核通过后覆盖旧版上线。', paper: { id: 501, status: 'approved' } }) });
+  if (b.action === 'revision-ai-review') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, recommend: 'pass', message: 'AI 预审已完成' }) });
+  if (b.action === 'notif-read') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, updated: 1 }) });
+  if (b.action === 'revise') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, revision: true, revision_id: 91, need_revision_ai: true, message: '修改稿已提交审稿；管理员审核通过后覆盖旧版上线。', paper: { id: 501, status: 'approved' } }) });
   return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, message: '投稿已提交', paper: { id: 501, status: 'approved' } }) });
 });
 await page.click('#mineBtn');
@@ -236,6 +267,21 @@ await page.waitForTimeout(500);
 const mineText = await page.locator('#mineList').innerText();
 ok(mineText.includes('修改稿待审') && mineText.includes('覆盖旧版上线'), '我的投稿显示修改稿待审说明', mineText.slice(0, 200));
 ok(mineText.includes('✎ 修改稿件') && mineText.includes('✎ 继续编辑'), '我的投稿提供 修改稿件 / 继续编辑 入口');
+// 2027-01-01 第三十六轮：审核通知面板
+ok(await page.locator('#notifBox').isVisible(), '我的投稿顶部显示审核通知面板');
+const notifText = await page.locator('#notifList').innerText();
+ok(notifText.includes('您的修改稿未通过审核') && notifText.includes('您的稿件已通过审核并上线'), '通知面板列出两条审核结果', notifText.slice(0, 120));
+ok((await page.locator('#notifList .notif-item.unread').count()) === 2, '未读通知带 unread 标记');
+await page.locator('#notifList .notif-item').first().click();
+await page.waitForTimeout(300);
+ok(postLog.some(x => x.action === 'notif-read' && x.id === 301), '点击单条通知 → 调 notif-read 单条标已读', postLog.slice(-1));
+await page.click('#notifReadAll');
+await page.waitForTimeout(300);
+ok(postLog.some(x => x.action === 'notif-read' && x.all === true), '点「全部标为已读」→ 调 notif-read all', postLog.slice(-1));
+// #mine 锚点自动展开
+await page.evaluate(() => { document.getElementById('mineBox').classList.add('hidden'); location.hash = '#mine'; });
+await page.waitForTimeout(400);
+ok(await page.locator('#mineBox').isVisible(), 'hash 变为 #mine 自动展开我的投稿');
 
 // 作者修改已上线稿件
 const revBtn = page.locator('.mine-item').first().locator('button', { hasText: '修改稿件' });
@@ -249,9 +295,13 @@ await page.fill('#fTitle', '作者再改一版');
 await page.fill('#fSummary', '作者再改摘要');
 await page.click('#formSave');
 await page.waitForTimeout(600);
-const rp = postLog[postLog.length - 1];
-ok(rp.action === 'revise' && rp.id === 501 && rp.title === '作者再改一版' && rp.summary === '作者再改摘要' && rp.content, '修改稿提交走 action=revise 并带全字段', rp);
-ok((await page.locator('#mineMsg').innerText()).includes('修改稿已提交审稿'), '修改稿提交成功提示', await page.locator('#mineMsg').innerText());
+const rp = postLog.filter(x => x.action === 'revise').pop();
+ok(rp && rp.id === 501 && rp.title === '作者再改一版' && rp.summary === '作者再改摘要' && rp.content, '修改稿提交走 action=revise 并带全字段', rp);
+const mineMsgAfter = await page.locator('#mineMsg').innerText();
+ok(/修改稿已提交/.test(mineMsgAfter), '修改稿提交成功提示', mineMsgAfter);
+await page.waitForTimeout(500);
+ok(postLog.some(x => x.action === 'revision-ai-review' && x.revision_id === 91), '修改稿提交后自动触发 revision-ai-review', postLog.slice(-2));
+ok(/AI 预审建议通过/.test(await page.locator('#mineMsg').innerText()), 'AI 预审回执提示「AI 预审建议通过」', await page.locator('#mineMsg').innerText());
 
 ok(errors.length === 0, '公开页全程无 JS 报错', errors);
 await page.screenshot({ path: '/tmp/shot_index.png', fullPage: false });
@@ -273,6 +323,13 @@ const revItems = await page2.locator('#revList .item').count();
 ok(revItems === 1, '待审修改稿 1 份', revItems);
 const revText = await page2.locator('#revList .item').first().innerText();
 ok(revText.includes('修改稿待审') && revText.includes('相对当前线上版改动'), '修改稿卡片显示改动字段', revText.slice(0, 200));
+ok(revText.includes('AI 预审：建议通过') && revText.includes('88') && revText.includes('结构完整，建议通过'), '修改稿卡片显示 AI 预审结论/评分/意见', revText.slice(0, 300));
+const aiRowCls = await page2.locator('#revList .item .rev-ai').first().getAttribute('class');
+ok(/\bapproved\b/.test(aiRowCls || ''), 'AI 预审行按结论着色（approved）', aiRowCls);
+// 手动点「AI 预审」
+await page2.locator('#revList .item button', { hasText: 'AI 预审' }).click();
+await page2.waitForTimeout(400);
+ok(postLog.some(x => x.action === 'revision-ai-review' && x.revision_id === 91), '管理员手动「AI 预审」按钮触发 revision-ai-review', postLog.slice(-1));
 // 预览修改稿
 await page2.locator('#revList .item button', { hasText: '预览修改稿' }).click();
 await page2.waitForSelector('.reader');

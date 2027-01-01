@@ -6,6 +6,10 @@
 //          返回字段含：作者（author_name）、发布时间 published_at / 更新时间 updated_at、
 //          摘要 summary、关键字 keywords、正文 content、参考文献 refs、项目说明 project_desc、备注 remarks
 //          （org / contact / ai_* 等仅后台可见字段绝不下发）
+//          【2027-01-01 第三十六轮】支持服务端全文检索：
+//            GET /api/papers-public?q=关键词1 关键词2&cat=论文
+//            → 走 Postgres 函数 papers_search(p_q, p_cat)（pg_trgm + ILIKE 跨 题目/摘要/关键字/正文/作者/分类，多词 AND）
+//            → 返回 search:{ q, cat, mode:"server" }；RPC 不可用时自动降级为整表查询（mode:"fallback"），前端据 mode 决定是否本地过滤
 //   POST : 访客对某篇论文提交评论，强制写入 status = pending（先审核后公开）
 // 审核 / 删除、条目增删改由管理员端 papers-admin.mjs 持 service_role 处理。
 
@@ -16,6 +20,13 @@ const SUPABASE_KEY =
   process.env.SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SERVICE_KEY;
+
+const CATEGORIES = ["论文", "讲座", "讲义", "概念"];
+// 对外白名单字段：RPC（papers_search 返回整行 papers）时必须按此过滤，绝不能把 org/contact/ai_* 带出去
+const PUBLIC_COLS = [
+  "id", "title", "url", "summary", "keywords", "content", "refs", "remarks", "project_desc",
+  "category", "sort", "pinned", "pinned_at", "published_at", "created_at", "updated_at", "author_name"
+];
 
 function json(status, obj) {
   return new Response(JSON.stringify(obj), {
@@ -35,23 +46,48 @@ function supabaseHeaders() {
 function clean(s, max) {
   return String(s == null ? "" : s).trim().slice(0, max);
 }
+function pickPublic(p) {
+  const o = {};
+  for (const k of PUBLIC_COLS) if (p && p[k] !== undefined) o[k] = p[k];
+  return o;
+}
 
 export default async (req) => {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return json(500, { error: "服务端尚未配置 Supabase 环境变量" });
   }
 
-  // ---------- 读取已公开论文 + 已公开评论 ----------
+  // ---------- 读取已公开论文 + 已公开评论（带服务端检索） ----------
   if (req.method === "GET") {
-    let papersUp, commentsUp;
+    const reqUrl = new URL(req.url, "http://localhost");
+    const q = clean(reqUrl.searchParams.get("q"), 80);
+    const catIn = clean(reqUrl.searchParams.get("cat"), 10);
+    const cat = CATEGORIES.includes(catIn) ? catIn : "";
+    const needSearch = !!(q || cat);
+
+    let papersUp = null, commentsUp = null, mode = "none", papers = null;
     try {
-      papersUp = await fetch(
-        SUPABASE_URL +
-          "/rest/v1/papers?status=eq.approved&select=id,title,url,summary,keywords,content,refs,remarks,project_desc," +
-          "category,sort,pinned,pinned_at,published_at,created_at,updated_at,author_name" +
-          "&order=pinned.desc,published_at.desc.nullslast,created_at.desc,sort.asc,id.asc",
-        { headers: supabaseHeaders() }
-      );
+      if (needSearch) {
+        // 服务端全文检索：Postgres 函数 papers_search（pg_trgm 索引 + 跨列 ILIKE + 多词 AND）
+        const rpcUp = await fetch(SUPABASE_URL + "/rest/v1/rpc/papers_search", {
+          method: "POST",
+          headers: supabaseHeaders(),
+          body: JSON.stringify({ p_q: q, p_cat: cat })
+        });
+        if (rpcUp.ok) {
+          const rows = await rpcUp.json().catch(() => null);
+          if (Array.isArray(rows)) { papers = rows.map(pickPublic); mode = "server"; }
+        }
+      }
+      if (!papers) {
+        papersUp = await fetch(
+          SUPABASE_URL +
+            "/rest/v1/papers?status=eq.approved&select=" + PUBLIC_COLS.join(",") +
+            "&order=pinned.desc,published_at.desc.nullslast,created_at.desc,sort.asc,id.asc",
+          { headers: supabaseHeaders() }
+        );
+        mode = needSearch ? "fallback" : "none";
+      }
       commentsUp = await fetch(
         SUPABASE_URL +
           "/rest/v1/paper_comments?status=eq.approved" +
@@ -63,12 +99,14 @@ export default async (req) => {
       return json(502, { error: "读取论文失败：" + e.message });
     }
 
-    if (!papersUp.ok) {
-      const data = await papersUp.json().catch(() => ({}));
-      return json(papersUp.status, { error: "读取论文失败", detail: data });
+    if (!papers) {
+      if (!papersUp.ok) {
+        const data = await papersUp.json().catch(() => ({}));
+        return json(papersUp.status, { error: "读取论文失败", detail: data });
+      }
+      papers = await papersUp.json();
     }
-    const papers = await papersUp.json();
-    const comments = commentsUp.ok ? await commentsUp.json().catch(() => []) : [];
+    const comments = commentsUp && commentsUp.ok ? await commentsUp.json().catch(() => []) : [];
 
     const byPaper = {};
     (Array.isArray(comments) ? comments : []).forEach((c) => {
@@ -81,7 +119,7 @@ export default async (req) => {
       comments: byPaper[p.id] || []
     }));
 
-    return json(200, { papers: list });
+    return json(200, { papers: list, search: { q: q, cat: cat || "全部", mode: mode } });
   }
 
   // ---------- 提交新评论（待审） ----------
