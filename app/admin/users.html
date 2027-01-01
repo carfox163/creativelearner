@@ -160,7 +160,7 @@
   <!-- 主面板 -->
   <section id="panel" class="hidden">
     <div class="sec-nav">
-      <a href="#cardStud">① 本班名册</a>
+      <a href="#cardStud">① 学生名册</a>
       <a href="#cardCls">② 班级与班级码</a>
       <a href="#cardNotice">③ 通知与讨论板</a>
       <details class="nav-more">
@@ -173,10 +173,23 @@
       </details>
     </div>
     <div class="card" id="cardStud">
-      <h2>① 本班名册（含已录入但未注册的学生）</h2>
-      <div class="clu-group">
-        <input type="text" id="searchBox" placeholder="搜账号 / 实名 / 学号 / 手机 / 邮箱 / QQ / 班级" style="max-width:260px">
-        <select id="classFilter" style="max-width:190px"><option value="">全部班级</option></select>
+      <h2>① 学生名册（先选班级 / 教师，再查看学生，不默认展开全部）</h2>
+      <div class="clu-group" id="viewBar">
+        <span class="clu-group-label">查看方式</span>
+        <select id="viewMode" style="width:auto" title="按班级或按教师下钻查看">
+          <option value="class">📚 按班级查看</option>
+          <option value="teacher" id="optByTeacher" hidden disabled>👩‍🏫 按教师查看（管理员）</option>
+        </select>
+        <select id="classFilter" style="max-width:240px" aria-label="选择班级"><option value="">请先选择班级…</option></select>
+        <input type="text" id="searchBox" placeholder="在所选班级内搜索：账号 / 实名 / 学号 / 手机…" style="max-width:300px">
+      </div>
+      <div id="viewHint" style="font-size:12.5px;color:#5b707c;margin:2px 0 10px;line-height:1.7">正在加载班级信息…</div>
+      <div id="teacherPick" class="hidden" style="margin:2px 0 10px">
+        <div class="clu-group" style="margin-bottom:6px">
+          <input type="text" id="teacherSearch" placeholder="筛选教师：姓名 / 账号 / 管辖班级" style="max-width:280px">
+          <span class="clu-group-label" id="teacherCount"></span>
+        </div>
+        <div id="teacherList" style="display:flex;flex-wrap:wrap;gap:8px"></div>
       </div>
       <div class="clu-group">
         <span class="clu-group-label">批量</span>
@@ -426,8 +439,8 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
 </div>
 
 <script src="/assets/cl-ui.js?v=20261230"></script>
-<script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270102"></script>
+<script src="/assets/cl-auth.js?v=20270103"></script>
+<script src="/assets/cl-account-bar.js?v=20270104"></script>
 <script>
 (function(){
   "use strict";
@@ -439,6 +452,15 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
   var classes = [];
   var me = null;
   var token = "";
+  // 2027-01-01 第四十一轮：名册浏览状态（默认不展开全部学生）
+  var viewMode = "class";        // class | teacher
+  var teacherSel = null;         // { account, name, scope: [] }
+  var accountsCache = [];        // 教师/管理员账号（来自 api("accounts")）
+  var metaInfo = { total_students: 0, total_classes: 0, loaded: false };
+  var lastTotal = 0, lastTruncated = false;
+  var EMPTY_MSG = "";
+  var loadSeq = 0;
+  var searchTimer = null;
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
   function fmtTime(iso){
@@ -507,7 +529,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     var body = document.getElementById("studentBody");
     var list = rows || students;
     body.innerHTML = "";
-    if(!list.length) { body.innerHTML = '<tr><td colspan="15" class="empty">暂无学生。</td></tr>'; return; }
+    if(!list.length) { body.innerHTML = '<tr><td colspan="15" class="empty">' + (EMPTY_MSG || "暂无学生。") + '</td></tr>'; return; }
     list.forEach(function(s){
       var tr = document.createElement("tr");
       var banBadge = s.banned ? '<span class="badge ban">停用</span>' : '<span class="badge ok">正常</span>';
@@ -639,45 +661,191 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     else { await uiAlert(d.error||"私信发送失败"); }
   }
 
-  function renderClasses(){
+  // ===== 2027-01-01 第四十一轮：名册浏览重构 =====
+  // 管理员 / 教师名下可能有成百上千学生：默认不展开任何人；先选「班级」或（管理员）先选「教师」→ 再选班，
+  // 学生明细由服务端按 class= / q= 过滤后按班返回（最多 500 条，超出提示缩小范围）。
+  function renderClassOptions(){
     var sel = document.getElementById("classFilter");
     var cur = sel.value;
-    sel.innerHTML = '<option value="">全部班级</option>';
-    classes.forEach(function(c){
-      var o = document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o);
+    var list = classes || [];
+    if(viewMode === "teacher" && teacherSel){
+      var sc = (teacherSel.scope || []).filter(function(x){ return x && x !== "*"; });
+      list = classes.filter(function(c){ return sc.indexOf(c) >= 0; });
+    }
+    var html = '<option value="">' + (list.length ? '请选择班级…' : '（暂无可选班级）') + '</option>';
+    list.forEach(function(c){ html += '<option value="'+esc(c)+'">'+esc(c)+'</option>'; });
+    sel.innerHTML = html;
+    if(cur && list.indexOf(cur) >= 0) sel.value = cur;
+  }
+
+  function paintViewHint(){
+    var el = document.getElementById("viewHint"); if(!el) return;
+    var cls = document.getElementById("classFilter").value;
+    var q = (document.getElementById("searchBox").value || "").trim();
+    var total = metaInfo.loaded ? ("全站现有 <b>" + metaInfo.total_classes + "</b> 个班级 · <b>" + metaInfo.total_students + "</b> 名学生") : "正在统计…";
+    if(viewMode === "teacher" && !teacherSel){
+      el.innerHTML = "按教师查看：" + total + "。请先在下方选择一位教师，再从下拉框选他/她管辖的班级查看学生。";
+      return;
+    }
+    if(viewMode === "teacher" && teacherSel){
+      var sc = (teacherSel.scope || []);
+      el.innerHTML = "教师：<b>" + esc(teacherSel.name || teacherSel.account) + "</b>（" + esc(teacherSel.account) + "）· " +
+        (sc.indexOf("*") >= 0 ? "管辖全部班级" : ("管辖 <b>" + sc.length + "</b> 个班：" + esc(sc.join("、") || "无"))) +
+        "。在班级下拉框里选一个班查看学生（不一次性展开全部）。";
+      return;
+    }
+    if(cls){
+      var t = lastTotal || students.length;
+      el.innerHTML = "当前班级：<b>" + esc(cls) + "</b> · " + (q ? ("搜索「" + esc(q) + "」命中 <b>" + t + "</b> 人") : ("学生 <b>" + t + "</b> 人")) +
+        (lastTruncated ? "（仅显示前 " + students.length + " 条，请用搜索缩小范围）" : "") +
+        (stuRoster && stuRoster.length ? " · 名册 <b>" + stuRoster.length + "</b> 人" : "");
+      return;
+    }
+    if(q){
+      el.innerHTML = "全站搜索「" + esc(q) + "」：命中 <b>" + (lastTotal || students.length) + "</b> 人" +
+        (lastTruncated ? "（仅显示前 " + students.length + " 条，建议先在班级下拉框选班级再搜）" : "") + "。" + total + "。";
+      return;
+    }
+    el.innerHTML = (me && me.role === "owner"
+      ? ("按班级查看：" + total + "。请先在上方选择一个班级（或切到「按教师查看」先选教师），再显示该班学生。")
+      : ("你管辖 <b>" + (classes || []).length + "</b> 个班级。请先在「班级」下拉框选择一个班级，再查看该班学生。")) +
+      "　需要跨班找人可在搜索框输入关键词后按回车（全站搜索）。";
+  }
+
+  function paintTeacherList(){
+    var box = document.getElementById("teacherList"); if(!box) return;
+    var q = (document.getElementById("teacherSearch").value || "").trim().toLowerCase();
+    var list = (accountsCache || []).filter(function(a){
+      var sc = Array.isArray(a.scope_classes) ? a.scope_classes : [];
+      if(!q) return true;
+      return [a.real_name, a.nickname, a.student_no, a.role].concat(sc).some(function(f){ return String(f||"").toLowerCase().indexOf(q) >= 0; });
     });
-    sel.value = cur;
+    var cnt = document.getElementById("teacherCount"); if(cnt) cnt.textContent = "共 " + list.length + " 位（点击选择）";
+    if(!list.length){ box.innerHTML = '<div style="color:#5b707c;font-size:12.5px">没有匹配的教师账号。</div>'; return; }
+    box.innerHTML = "";
+    list.slice(0, 200).forEach(function(a){
+      var sc = Array.isArray(a.scope_classes) ? a.scope_classes : [];
+      var on = teacherSel && teacherSel.account === a.student_no;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.style.cssText = "text-align:left;border:1px solid " + (on ? "#1f7a8c" : "#d4e2e7") +
+        ";background:" + (on ? "#e6f4f6" : "#fff") + ";border-radius:10px;padding:7px 11px;cursor:pointer;font:inherit;font-size:12.5px;line-height:1.5;max-width:290px";
+      b.innerHTML = "<b>" + esc(a.real_name || a.nickname || a.student_no) + "</b> <span style='color:#5b707c'>" + esc(a.student_no) + "</span>" +
+        (a.role === "owner" ? " <span style='color:#8a6d1f'>管理员</span>" : "") +
+        "<br><span style='color:#5b707c'>" + (sc.indexOf("*") >= 0 ? "管辖：全部班级" : ("管辖 " + sc.length + " 班" + (sc.length ? "：" + esc(sc.slice(0,3).join("、")) + (sc.length>3?"…":"") : ""))) + "</span>";
+      b.addEventListener("click", function(){ pickTeacher(a); });
+      box.appendChild(b);
+    });
+  }
+  async function ensureAccountsForPick(){
+    if(accountsCache && accountsCache.length){ paintTeacherList(); return; }
+    try{
+      await freshToken();
+      var r = await api("accounts");
+      var d = await r.json().catch(function(){ return {}; });
+      if(r.ok && Array.isArray(d.accounts)) accountsCache = d.accounts;
+    }catch(e){}
+    paintTeacherList();
+  }
+  function pickTeacher(a){
+    teacherSel = { account: a.student_no, name: a.real_name || a.nickname || a.student_no, scope: Array.isArray(a.scope_classes) ? a.scope_classes.slice() : [] };
+    var cf = document.getElementById("classFilter"); if(cf) cf.disabled = false;
+    paintTeacherList();
+    renderClassOptions();
+    if(cf) cf.value = "";
+    students = []; lastTotal = 0; lastTruncated = false; stuRoster = []; stuRosterClass = ""; stuRosterErr = "";
+    EMPTY_MSG = "已选教师「" + esc(teacherSel.name) + "」。请在班级下拉框选择一个班级查看学生。";
+    renderStudents([]);
+    paintStuRosterLine(); paintViewHint();
   }
 
   async function loadStudents(){
     await freshToken();
-    var res = await api("list");
+    var res = await api("list", { query: "meta=1" });
     if(res.status===401||res.status===403){
       var d0 = await res.json().catch(function(){return{}});
       showGate(d0.error||"登录已失效，请重新登录");
       return;
     }
-    var data = await res.json();
+    var data = await res.json().catch(function(){return{}});
     if(!res.ok) throw new Error(data.error||"加载失败");
-    students = data.students||[];
-    classes = data.classes||[];
-    renderStudents(); renderClasses(); renderCpClasses();
+    classes = data.classes || [];
+    metaInfo = { total_students: data.total_students || 0, total_classes: data.total_classes || classes.length, loaded: true };
+    if(!(me && me.role === "owner")){ viewMode = "class"; var vm0 = document.getElementById("viewMode"); if(vm0) vm0.value = "class"; }
+    if(viewMode === "teacher" && !teacherSel){
+      // 仍停留在「按教师」但尚未选人：只画教师列表，不展开学生
+      document.getElementById("classFilter").innerHTML = '<option value="">请先选择教师…</option>';
+      document.getElementById("classFilter").disabled = true;
+      ensureAccountsForPick();
+      EMPTY_MSG = "";
+      renderStudents([]); paintStuRosterLine(); paintViewHint();
+    }else{
+      renderClassOptions();
+      await refreshClassStudents(false);
+    }
+    renderCpClasses();
     await loadClassMaster();
-    await syncRosterForList();
+    rosterClassList();
   }
 
-  // ---------- 本班名册（含未注册）：与「学生名单」合一屏 ----------
+  // 按当前选择（班级 + 搜索词）取学生；未选班级时只有显式搜索（回车/停止输入）才走全站搜索
+  async function refreshClassStudents(useSearch){
+    var clsSel = document.getElementById("classFilter");
+    var cls = (clsSel && !clsSel.disabled) ? (clsSel.value || "") : "";
+    var q = useSearch ? ((document.getElementById("searchBox").value || "").trim()) : "";
+    var seq = ++loadSeq;
+    if(cls){
+      stuRoster = []; stuRosterClass = cls; stuRosterErr = "";
+      await freshToken();
+      var query = "class=" + encodeURIComponent(cls) + (q ? ("&q=" + encodeURIComponent(q)) : "");
+      var r = await api("list", { query: query });
+      if(seq !== loadSeq) return;
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok){
+        EMPTY_MSG = "学生名单加载失败：" + (d.error || ("HTTP " + r.status));
+        students = []; lastTotal = 0; lastTruncated = false;
+        renderStudents([]); paintViewHint(); return;
+      }
+      students = d.students || [];
+      lastTotal = (d.total == null) ? students.length : d.total;
+      lastTruncated = !!d.truncated;
+      EMPTY_MSG = q ? ("该班没有匹配「" + esc(q) + "」的学生。") : "该班暂无学生账号。可在下方「＋ 添加学生账号」或「④ 导入名单」录入。";
+      if(!q) await syncRosterForList(cls);
+      if(seq !== loadSeq) return;
+      renderStudents(students);
+    }else if(q){
+      await freshToken();
+      var r2 = await api("list", { query: "q=" + encodeURIComponent(q) + "&limit=200" });
+      if(seq !== loadSeq) return;
+      var d2 = await r2.json().catch(function(){ return {}; });
+      if(!r2.ok){
+        EMPTY_MSG = "搜索失败：" + (d2.error || ("HTTP " + r2.status));
+        students = []; lastTotal = 0; lastTruncated = false;
+        renderStudents([]); paintViewHint(); return;
+      }
+      students = d2.students || [];
+      lastTotal = (d2.total == null) ? students.length : d2.total;
+      lastTruncated = !!d2.truncated;
+      EMPTY_MSG = "没有匹配「" + esc(q) + "」的学生。";
+      stuRoster = []; stuRosterClass = "";
+      renderStudents(students);
+    }else{
+      students = []; lastTotal = 0; lastTruncated = false;
+      EMPTY_MSG = (viewMode === "teacher" && !teacherSel)
+        ? "请先在下方选择一位教师，再选班级查看学生。"
+        : "请先在上方的「班级」下拉框选择一个班级，再查看该班学生（默认不展开全部学生）。";
+      stuRoster = []; stuRosterClass = ""; stuRosterErr = "";
+      renderStudents([]);
+    }
+    paintViewHint();
+  }
+
+  // ---------- 本班名册（含未注册）：只针对当前选中班级 ----------
   var stuRoster = [];
   var stuRosterClass = "";
   var stuRosterErr = "";
-  async function syncRosterForList(){
-    var cls = classFilter.value || "";
-    if(!cls){
-      var sc = (me && me.scope) ? me.scope.filter(function(x){ return x && x!=="*"; }) : [];
-      if(sc.length) cls = sc[0];
-      else if(classes && classes.length) cls = classes[0];
-      else if(classMaster && classMaster.length) cls = classMaster[0].name;
-    }
+  async function syncRosterForList(cls){
+    cls = cls || (document.getElementById("classFilter")||{}).value || "";
     stuRosterClass = cls;
     stuRoster = [];
     stuRosterErr = "";
@@ -691,7 +859,6 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
       }catch(e){ stuRosterErr = "名单接口不可用"; }
     }
     paintStuRosterLine();
-    renderStudents();
   }
   function paintStuRosterLine(){
     var el = document.getElementById("stuRosterLine"); if(!el) return;
@@ -700,7 +867,7 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
         ? ("本班名册：<b>读取失败</b>（" + esc(stuRosterErr) + "）　<a href=\"javascript:void(0)\" id=\"stuRosterRetry\">点此重试</a>")
         : "本班名册：还没有导入名单。可在下方 <b>④ 班级名单</b> 导入「姓名 + 学号」，学生注册后会按学号自动入班。";
       var rt = document.getElementById("stuRosterRetry");
-      if (rt) rt.addEventListener("click", function(){ rt.textContent = "重试中…"; syncRosterForList(); });
+      if (rt) rt.addEventListener("click", function(){ rt.textContent = "重试中…"; refreshClassStudents(false); });
       return;
     }
     var pend = stuRoster.filter(function(x){ return x.state!=="joined"; });
@@ -1690,6 +1857,14 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     whoAmI.textContent = (me.role==="owner") ? "管辖：全部班级"
       : ("管辖："+((me.scope&&me.scope.length)?(me.scope.indexOf("*")>=0?"全部班级":me.scope.join("、")):"暂无（联系管理员指派）"));
     document.getElementById("secAccLink").classList.toggle("hidden", me.role!=="owner");
+    // 按教师查看仅管理员可用（教师本身只看自己管辖班级）
+    (function initViewMode(){
+      var opt = document.getElementById("optByTeacher");
+      var v = document.getElementById("viewMode");
+      if(!opt || !v) return;
+      if(me.role === "owner"){ opt.disabled = false; opt.hidden = false; }
+      else { opt.disabled = true; opt.hidden = true; v.value = "class"; viewMode = "class"; }
+    })();
     if(window.CLUI&&CLUI.applyRole) CLUI.applyRole(me.role);
     showPanel();
     // 学生列表先加载（提供班级与人数基础），其余三块并行：串行会把整页拖到十几秒
@@ -1757,21 +1932,46 @@ li_laoshi,李老师,,老师,Teach2026,"'></textarea>
     });
   })();
 
+  // 2027-01-01 第四十一轮：搜索改为「服务端按所选班级过滤」；未选班级时按回车＝全站搜索
   document.getElementById("searchBox").addEventListener("input", function(){
-    var q = this.value.trim().toLowerCase();
-    var cls = document.getElementById("classFilter").value;
-    var rows = students.filter(function(s){
-      var cns = (Array.isArray(s.class_names) && s.class_names.length) ? s.class_names : (s.class_name ? [s.class_name] : []);
-      if(cls && cns.indexOf(cls)<0) return false;
-      if(!q) return true;
-      return [s.student_no,s.real_name,s.nickname,s.phone,s.email,s.qq,s.class_name,cns.join("、")].some(function(f){ return String(f||"").toLowerCase().includes(q); });
-    });
-    renderStudents(rows);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){ refreshClassStudents(true); }, 380);
+  });
+  document.getElementById("searchBox").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); clearTimeout(searchTimer); refreshClassStudents(true); }
   });
 
   document.getElementById("classFilter").addEventListener("change", function(){
-    document.getElementById("searchBox").dispatchEvent(new Event("input"));
+    document.getElementById("searchBox").value = "";
+    refreshClassStudents(false);
   });
+
+  (function bindViewMode(){
+    var v = document.getElementById("viewMode");
+    if(!v) return;
+    v.addEventListener("change", function(){
+      viewMode = (v.value === "teacher") ? "teacher" : "class";
+      var tp = document.getElementById("teacherPick");
+      var cf = document.getElementById("classFilter");
+      var sb = document.getElementById("searchBox");
+      teacherSel = null;
+      students = []; lastTotal = 0; lastTruncated = false; stuRoster = []; stuRosterClass = "";
+      if(viewMode === "teacher"){
+        if(tp) tp.classList.remove("hidden");
+        ensureAccountsForPick();
+        if(cf){ cf.innerHTML = '<option value="">请先选择教师…</option>'; cf.disabled = true; }
+        if(sb){ sb.value = ""; sb.placeholder = "请先选教师与班级后再搜索"; }
+      }else{
+        if(tp) tp.classList.add("hidden");
+        if(cf) cf.disabled = false;
+        if(sb) sb.placeholder = "在所选班级内搜索：账号 / 实名 / 学号 / 手机…";
+        renderClassOptions();
+      }
+      refreshClassStudents(false);
+    });
+    var ts = document.getElementById("teacherSearch");
+    if(ts) ts.addEventListener("input", paintTeacherList);
+  })();
 
   document.getElementById("exportListBtn").addEventListener("click", function(){ exportCsv("list"); });
 

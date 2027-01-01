@@ -93,10 +93,15 @@ export default async (req, ctx) => {
     if (!SECRET) return json(500, { error: "服务端尚未配置令牌密钥" });
     const who = await resolveActor(req, { roles: ["owner", "teacher"], denyText: "题库一览仅限 管理员 与 教师账户 查看" });
     if (!who.ok) return json(who.status, { error: who.error, needLogin: !!who.needLogin });
+    // 2027-01-01 第四十一轮：管理员（owner）凭登录态免二次口令直接换令牌；教师仍需独立口令
+    const isOwner = who.actor.role === "owner";
     const pass = url.searchParams.get("pass") || "";
-    if (!pass) return json(400, { error: "请输入独立口令" });
-    if (!passLooksRight(pass)) return json(401, { error: "口令不正确，请重试" });
+    if (!isOwner) {
+      if (!pass) return json(400, { error: "请输入独立口令" });
+      if (!passLooksRight(pass)) return json(401, { error: "口令不正确，请重试" });
+    }
     return json(200, { ok: true, token: issueToken(), expires_in: 1800,
+      by: isOwner ? "owner" : "pass",
       actor: { name: who.actor.name, role: who.actor.role } });
   }
 

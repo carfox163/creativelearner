@@ -140,6 +140,15 @@
     <div id="ownerSect" class="hidden">
       <div class="sect">管理员专属（最高权限）</div>
       <div class="grid">
+        <div class="mod" id="modImpersonate">
+          <div class="ic">🧪</div>
+          <h2>切换身份（测试用）</h2>
+          <p>管理员可一键切换到测试账号 <b>teachertest（教师）</b> 或 <b>studenttest（学生）</b>，以对应角色的真实权限浏览管理台 / 学习台，检查不同角色看到的页面与功能。切换后站内任意页面左下角都有「切回管理员」按钮；账号条下拉菜单里也能随时切换。</p>
+          <div class="go">
+            <button class="btn btn-ghost" type="button" id="btnAsTeacher">👩‍🏫 切为教师（teachertest）</button>
+            <button class="btn btn-ghost" type="button" id="btnAsStudent">🎓 切为学生（studenttest）</button>
+          </div>
+        </div>
         <div class="mod">
           <div class="ic">🔐</div>
           <h2>创建管理员 / 教师账号</h2>
@@ -184,8 +193,8 @@
 </div>
 
 <script src="/assets/cl-ui.js?v=20261230"></script>
-<script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270102"></script>
+<script src="/assets/cl-auth.js?v=20270103"></script>
+<script src="/assets/cl-account-bar.js?v=20270104"></script>
 <script>
 (function(){
   "use strict";
@@ -231,6 +240,19 @@
       $("ownerSect").classList.remove("hidden");
       var ms=$("modStud"); if(ms) ms.classList.add("hidden");   // 管理员用「全站班级与账号」，不重复摆本班入口
       loadAiStat();
+      // 2027-01-01 第四十一轮：管理员一键切换体验身份（真实登录测试账号 teachertest / studenttest）
+      var bindAs=function(id,role,label,acc){
+        var b=$(id); if(!b) return;
+        b.addEventListener("click", async function(){
+          if(!window.confirm("将切换为"+label+"身份（测试账号 "+acc+"），用于检查不同角色看到的页面与权限。\n当前管理员会话会被暂存，站内任意页面左下角都可一键「切回管理员」。继续？")) return;
+          b.disabled=true; var old=b.textContent; b.textContent="正在切换…";
+          var r=await CLAuth.switchIdentity(role);
+          if(!r||!r.ok){ alert((r&&r.error)||"切换失败"); b.disabled=false; b.textContent=old; return; }
+          location.href=r.home||"/app/admin/";
+        });
+      };
+      bindAs("btnAsTeacher","teacher","教师","teachertest");
+      bindAs("btnAsStudent","student","学生","studenttest");
     }
     async function loadAiStat(){
       var box=$("aiStat"); if(!box) return;
@@ -267,13 +289,8 @@
               : ('<a href="scores/">主观题待批 '+g+' 份 ›</a>'))
           : "本班暂无待办，干得漂亮";
       }).catch(function(){});
-      // 重量级聚合（成绩口径）只用来校正，晚到不影响首屏
-      api("/api/users-admin","scores").then(function(r){return r.json();}).then(function(x){
-        if(!x||!x.students)return;
-        $("nStu").textContent=x.students.length;$("nStu").classList.remove("ld");
-        var cls={};x.students.forEach(function(s){if(s.class_name)cls[s.class_name]=1;});
-        $("nCls").textContent=Object.keys(cls).length;$("nCls").classList.remove("ld");
-      }).catch(function(){});
+      // 2027-01-01 第四十一轮：不再为了校正两个数字去拉「全站学生成绩聚合」——
+      // 学生数 / 班级数已由 todo 返回（按管辖范围直接 count），账号上千后首屏也不会被拖慢。
       api("/api/homework","list").then(function(r){return r.json();}).then(function(x){
         if(x&&Array.isArray(x.items)){$("nHw").textContent=x.items.length;$("nHw").classList.remove("ld");}
       }).catch(function(){});

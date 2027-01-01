@@ -982,6 +982,14 @@ export default async (req) => {
   // ---------- 学生列表（teacher 按班级过滤）----------
   if (req.method === "GET" && action === "list") {
     const profiles = await fetchAllProfiles(actor);
+    const classes = await visibleClassNames(actor, profiles);
+    const actorOut = { role: actor.role, role_label: ROLE_LABEL[actor.role], name: actor.name, account: actor.account, scope: actor.scope };
+    // 2027-01-01 第四十一轮：管理端改为「先选班级/教师，再按班查看」，默认不展开全部学生。
+    // meta=1 只回班级清单与总人数（轻量），学生明细按 class= / q= 再取，最多回 limit 条。
+    if (String(url.searchParams.get("meta") || "") === "1") {
+      const stuN = profiles.filter(function (p) { return (p.role || "student") === "student"; }).length;
+      return json(200, { meta: 1, students: [], classes: classes, total_students: stuN, total_classes: classes.length, actor: actorOut });
+    }
     const recordMap = await fetchRecordMap();
     const q = String(url.searchParams.get("q") || "").trim().toLowerCase();
     const classFilter = String(url.searchParams.get("class") || "").trim();
@@ -1011,16 +1019,20 @@ export default async (req) => {
       }).filter(function (r) {
         if (classFilter && (r.class_names || []).indexOf(classFilter) < 0) return false;
         if (!q) return true;
-        return [r.student_no, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name, (r.class_names || []).join("、")].some(function (f) {
+        return [r.student_no, r.student_code, r.real_name, r.nickname, r.phone, r.email, r.qq, r.class_name, (r.class_names || []).join("、")].some(function (f) {
           return String(f || "").toLowerCase().includes(q);
         });
       });
 
-    const classes = await visibleClassNames(actor, profiles);
+    const total = rows.length;
+    const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 500), 1), 2000);
+    const out = rows.slice(0, limit);
     return json(200, {
-      students: rows,
+      students: out,
+      total: total,
+      truncated: total > out.length,
       classes: classes,
-      actor: { role: actor.role, role_label: ROLE_LABEL[actor.role], name: actor.name, account: actor.account, scope: actor.scope }
+      actor: actorOut
     });
   }
 

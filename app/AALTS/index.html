@@ -155,14 +155,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
 <div class="wrap">
   <!-- ① 载入材料 -->
   <div class="card">
-    <h2 class="sec">① 载入听力材料</h2>
-    <textarea id="article" rows="6" placeholder=""></textarea>
-    <div class="toolbar">
-      <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
-    </div>
-    <div class="toolbar">
-      <span class="muted">📄 支持把 .txt 文件直接拖入加载；留空则由 AI 按所选难度原创生成听力稿。</span>
-    </div>
+    <h2 class="sec">① 训练设置与听力材料</h2>
     <div class="toolbar">
       <label class="muted">难度</label>
       <select id="level" style="width:auto" onchange="onLevelChange()">
@@ -194,6 +187,15 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
     <div class="toolbar">
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="allowReplay" onchange="updateReplayHint()"> 精听模式（材料可听两遍）</label>
       <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="playDirections" checked onchange="updateReplayHint()"> 开头朗读 Directions</label>
+    </div>
+    <div class="toolbar" id="matSwitchBar">
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;flex-wrap:wrap"><input type="checkbox" id="useMaterial" onchange="toggleMatBox()"> 📎 载入自定义听力素材<span style="opacity:.78">（默认关闭；勾选后可粘贴素材主题内容或拖入 .txt 文件）</span></label>
+    </div>
+    <div id="matBox" style="display:none">
+      <textarea id="article" rows="6" placeholder=""></textarea>
+      <div class="toolbar">
+        <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
+      </div>
     </div>
     <div class="toolbar">
       <button class="btn primary" id="btnStartListen" onclick="startListening()">▶ 开始听力训练</button>
@@ -321,8 +323,8 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
 
 <div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · AI-Assisted Listening Training System（AALTS）· v1.97</div>
 
-<script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270102"></script>
+<script src="/assets/cl-auth.js?v=20270103"></script>
+<script src="/assets/cl-account-bar.js?v=20270104"></script>
 <script src="/assets/cl-listen.js?v=20261231"></script>
 <script src="/assets/tts-studio.js?v=20261229"></script>
 <script>
@@ -648,9 +650,18 @@ function shuffle(arr){
   return a;
 }
 function onLevelChange(){ fullSet=false; initTypeConfig(curLevel()); updateLevelTitle(); renderSections(); renderQTypes(); }
+/* 2027-01-01 第四十一轮：① 载入材料框改为勾选触发（默认关闭）；未勾选时视为留空 → AI 按难度与题型随机生成 */
+function materialEnabled(){ const c=$("useMaterial"); return !!(c&&c.checked); }
+function materialSource(){ return materialEnabled() ? $("article").value.trim() : ""; }
+function toggleMatBox(){
+  const box=$("matBox"); if(!box) return;
+  const on=materialEnabled();
+  box.style.display=on?"":"none";
+  if(on){ updateLevelTitle(); const t=$("article"); if(t) setTimeout(()=>{ try{ t.focus(); }catch(e){} },60); }
+}
 
 /* ================= 状态与历史记录 ================= */
-const INTRO_NOTE="　　在此粘贴听力素材原文，或将 .txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。\n　　AI 辅助听力训练系统 AI-Assisted Listening Training System（AALTS）是面向全球跨文化听力学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型生成贴合水平的听力材料与题目，先盲听作答，提交后再对照听力稿、译文与解析复盘，帮助循序渐进提升听力理解能力。";
+const INTRO_NOTE="若需定制个性化试题内容，在此粘贴听力素材主题内容，或将 txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。留空则由 AI 按您设定的难度及题型要求随机生成主题素材。";
 const LS="cl_listening_results_v2";
 const LS_FAV="cl_listening_favorites_v1";
 const LS_WRONG="cl_listening_wrong_v1";
@@ -819,7 +830,7 @@ async function startListening(){
 /* 生成听力稿分段（segments）与题目（quiz），大模型只出文本，音频由浏览器 TTS 朗读 */
 async function generateMaterial(){
   const lv=curLevel();
-  const source=$("article").value.trim();
+  const source=materialSource();
   const raw=splitPassages(source);
   const secs=sectionDist();
   const active=sectionActiveList();
@@ -1843,6 +1854,7 @@ function resetAll(){
   $("exportPaperBtn").disabled=true;
   $("exportScriptBtn").disabled=true;
   $("article").value="";
+  const _um=$("useMaterial"); if(_um) _um.checked=false; toggleMatBox();
   $("timer").textContent="材料 0s · 答题 0s";
   $("gradeResult").textContent="";
   $("quizBox").innerHTML="";
@@ -2869,6 +2881,7 @@ function loadDocFile(f){
 })();
 
 $("article").placeholder=INTRO_NOTE;
+toggleMatBox();
 updateLevelTitle();
 renderSections();
 renderQTypes();

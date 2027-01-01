@@ -27,8 +27,8 @@
   .topbar .spacer{flex:1}
   iframe{display:none;width:100%;height:calc(100vh - 42px);border:0}
 </style>
-<script src="../../assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270102"></script>
+<script src="../../assets/cl-auth.js?v=20270103"></script>
+<script src="/assets/cl-account-bar.js?v=20270104"></script>
 </head>
 <body>
 
@@ -94,8 +94,15 @@
       var role = d && d.actor && d.actor.role;
       if(role==='teacher' || role==='owner'){
         jbRole = role;
-        who.textContent = (role==='owner' ? '已确认：管理员' : '已确认：教师账户') + '，再输入独立口令即可进入。';
-        pwdTip.style.display='block';
+        if(role==='owner'){
+          // 2027-01-01 第四十一轮：管理员登录态免二次口令，直接进入
+          who.textContent = '已确认：管理员（免二次口令，正在进入…）';
+          pwdTip.style.display='none';
+          pwdEl.style.display='none'; okBtn.style.display='none';
+        }else{
+          who.textContent = '已确认：教师账户，再输入独立口令即可进入。';
+          pwdTip.style.display='block';
+        }
         return true;
       }
       who.style.display='none'; need.style.display='block';
@@ -249,10 +256,25 @@
     return (location.protocol.indexOf('http')===0)?location.origin:'https://creativelearner.dpdns.org';
   }
 
-  // 用口令换一枚 30 分钟有效的令牌
+  // 2027-01-01 第四十一轮：管理员（owner）请求令牌/检索时带上登录态 Bearer，服务端据此免二次口令
+  async function jbAuthHeaders(extra){
+    var h = Object.assign({}, extra||{});
+    if(jbRole==='owner' && window.CLAuth){
+      try{ var ses=await CLAuth.getSession(); if(ses&&ses.access_token) h['Authorization']='Bearer '+ses.access_token; }catch(e){}
+    }
+    return h;
+  }
+  function jbTokenUrl(){
+    var u=jbBase()+'/api/qq-sync?action=token';
+    if(jbRole!=='owner' || jbPass) u+='&pass='+encodeURIComponent(jbPass||'');
+    return u;
+  }
+  // 用口令（管理员用登录态）换一枚 30 分钟有效的令牌
   function jbGetToken(){
     if(jbToken) return Promise.resolve(jbToken);
-    return fetch(jbBase()+'/api/qq-sync?action=token&pass='+encodeURIComponent(jbPass||''),{cache:'no-store'})
+    return jbAuthHeaders().then(function(h){
+      return fetch(jbTokenUrl(),{cache:'no-store',headers:h});
+    })
       .then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ jbToken=(j&&j.token)||''; return jbToken; })
       .catch(function(){ return ''; });
@@ -297,10 +319,12 @@
       res.innerHTML = '<div style="color:#7a8b8e;font-size:12px">搜索中…</div>';
       jbGetToken().then(function(tok){
         if(!tok) return [];
-        return fetch(jbBase()+'/api/qq-sync?action=search&q='+encodeURIComponent(q),
-          {headers:{'x-jb-token':tok},cache:'no-store'})
-          .then(function(r){ return r.ok?r.json():null; })
-          .then(function(j){ return (j&&j.items)||[]; });
+        return jbAuthHeaders({'x-jb-token':tok}).then(function(h){
+          return fetch(jbBase()+'/api/qq-sync?action=search&q='+encodeURIComponent(q),
+            {headers:h,cache:'no-store'})
+            .then(function(r){ return r.ok?r.json():null; })
+            .then(function(j){ return (j&&j.items)||[]; });
+        });
       }).then(function(items){
         if(!items.length){
           res.innerHTML = '<div style="color:#7a8b8e;font-size:12px;line-height:1.6">群里没有匹配「'+jbEscape(q)+'」的消息。<br>这很可能是个新问题——记下来，下次消化时补进手册。</div>';
@@ -323,12 +347,14 @@
   // 换取令牌 → 拉增量 → 注入
   async function jbLoadIncrements(pass){
     try{
-      var tRes=await fetch(jbBase()+'/api/qq-sync?action=token&pass='+encodeURIComponent(pass||''),{cache:'no-store'});
+      var hT=await jbAuthHeaders();
+      var tRes=await fetch(jbBase()+'/api/qq-sync?action=token'+(pass?('&pass='+encodeURIComponent(pass)):''),{cache:'no-store',headers:hT});
       if(!tRes.ok) return;
       var tJson=await tRes.json();
       if(!tJson||!tJson.token) return;
       jbToken = tJson.token;
-      var pRes=await fetch(jbBase()+'/api/qq-sync?action=published',{headers:{'x-jb-token':jbToken},cache:'no-store'});
+      var hP=await jbAuthHeaders({'x-jb-token':jbToken});
+      var pRes=await fetch(jbBase()+'/api/qq-sync?action=published',{headers:hP,cache:'no-store'});
       if(!pRes.ok) return;
       var pJson=await pRes.json();
       var doc=frame.contentDocument;
@@ -384,6 +410,11 @@
   try{remembered=sessionStorage.getItem('jb-unlocked')==='1';}catch(e){}
   (async function(){
     var okRole = await checkIdentity();
+    if(okRole && jbRole==='owner'){
+      // 管理员：免二次口令，直接解密进入
+      enter(true);
+      return;
+    }
     if(okRole && remembered){
       try{jbPass=sessionStorage.getItem('jb-pass')||'';}catch(e){}
       enter(true);

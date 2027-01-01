@@ -48,7 +48,12 @@
     ".clab-menu .clab-sep{height:1px;background:#eef3f5;margin:5px 4px}",
     ".clab-menu .clab-meta{padding:8px 12px 4px;font-size:11.5px;color:#5b707c;font-weight:600}",
     ".clab-dot{display:inline-block;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#c0392b;color:#fff;font-size:10px;font-weight:900;line-height:16px;text-align:center;margin-left:6px}",
-    "@media(max-width:600px){.clab-name{max-width:72px}.clab-role{display:none}.clab-guest-label{display:none}}"
+    "@media(max-width:600px){.clab-name{max-width:72px}.clab-role{display:none}.clab-guest-label{display:none}}",
+    /* 2027-01-01 第四十一轮：体验身份（教师/学生测试账号）提示条 */
+    "#clab-asbar{position:fixed;left:12px;bottom:12px;z-index:99999;display:flex;align-items:center;gap:10px;background:#fff7e6;border:1px solid #e9c46a;color:#7a4b00;border-radius:999px;padding:7px 10px 7px 14px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(120,80,0,.18);max-width:92vw}",
+    "#clab-asbar button{border:none;background:#1f7a8c;color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}",
+    "#clab-asbar button:hover{background:#155866}",
+    "@media(max-width:600px){#clab-asbar{font-size:11.5px;padding:6px 8px 6px 11px;gap:6px}}"
   ].join("");
 
   function injectCss() {
@@ -136,6 +141,13 @@
     var clsText = clsArr.join("、");
     var items = ['<div class="clab-meta">' + esc(profile.student_no || "") + " · " + roleText +
       (clsText ? " · " + esc(clsText) : "") + "</div>"];
+    // 2027-01-01 第四十一轮：管理员「体验身份」切换 —— 当前是被切换出来的测试角色时，最上方给「切回管理员」
+    var swInfo = (window.CLAuth && window.CLAuth.switchInfo) ? window.CLAuth.switchInfo() : null;
+    var asStashed = (role !== "owner" && swInfo && swInfo.refresh_token) ? swInfo : null;
+    if (asStashed) {
+      items.push('<button class="clab-mi" type="button" data-clab-restore>🛡 切回管理员（' + esc(asStashed.owner || "管理员") + '）</button>');
+      items.push('<div class="clab-sep"></div>');
+    }
     if (role === "owner" || role === "teacher") {
       items.push('<a class="clab-mi" href="/app/admin/">🛠 管理控制台</a>');
       items.push('<a class="clab-mi" href="/app/admin/users">👥 用户与账号</a>');
@@ -150,6 +162,10 @@
     items.push('<a class="clab-mi" href="/app/messages/">✉️ 站内私信<span class="clab-dot" data-clab-unread hidden></span></a>');
     if (role === "owner") {
       items.push('<a class="clab-mi" href="/app/papers/admin.html">📄 论文审核后台</a>');
+      items.push('<div class="clab-sep"></div>');
+      items.push('<div class="clab-meta">🧪 切换身份（用测试账号体验不同角色权限）</div>');
+      items.push('<button class="clab-mi" type="button" data-clab-as="teacher">👩‍🏫 切为教师身份（teachertest）</button>');
+      items.push('<button class="clab-mi" type="button" data-clab-as="student">🎓 切为学生身份（studenttest）</button>');
     }
     items.push('<a class="clab-mi" href="/app/papers/index.html">✍️ 科研成果论文</a>');
     // 2027-01-01 第三十六轮：审核结果站内通知入口（红点 = 未读审核通知数，由 fillPaperUnread 填充）
@@ -179,6 +195,22 @@
     box.querySelector("[data-clab-logout]").addEventListener("click", async function () {
       if (window.CLAuth) await window.CLAuth.signOut();
       location.reload();
+    });
+    var restoreBtn = box.querySelector("[data-clab-restore]");
+    if (restoreBtn) restoreBtn.addEventListener("click", function () { doRestoreOwner(restoreBtn); });
+    box.querySelectorAll("[data-clab-as]").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var target = b.getAttribute("data-clab-as");
+        var acc = window.CLAuth && window.CLAuth.switchAccounts && window.CLAuth.switchAccounts[target];
+        var label = target === "teacher" ? "教师" : "学生";
+        var accName = acc ? acc.account : (target === "teacher" ? "teachertest" : "studenttest");
+        if (!window.confirm("将切换为" + label + "身份（测试账号 " + accName + "），用于检查不同角色看到的页面与权限。\n当前管理员会话会被暂存，站内任意页面左下角都可一键「切回管理员」。继续？")) return;
+        if (!window.CLAuth || !window.CLAuth.switchIdentity) return;
+        b.disabled = true; b.textContent = "正在切换…";
+        var r = await window.CLAuth.switchIdentity(target);
+        if (!r || !r.ok) { alert((r && r.error) || "切换失败"); b.disabled = false; render(); return; }
+        location.href = r.home || "/app/admin/";
+      });
     });
     menus.push(box);
     fillUnread(box);
@@ -271,6 +303,32 @@
     if (hit) host.classList.add("clab-low");
   }
 
+  // 2027-01-01 第四十一轮：从体验身份切回管理员（恢复暂存的管理员会话）
+  async function doRestoreOwner(btn) {
+    if (!window.CLAuth || !window.CLAuth.restoreOwner) return;
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "正在切回…"; }
+    var r = await window.CLAuth.restoreOwner();
+    if (r && r.ok) { location.href = r.home || "/app/admin/"; return; }
+    alert((r && r.error) || "切回管理员失败，请到登录页重新登录管理员账号");
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+
+  var asBar = null;
+  // 非管理员角色且存在暂存的管理员会话 → 左下角常驻提示条（任意页面可见、一键切回）
+  function syncSwitchBar(profile) {
+    var info = (window.CLAuth && window.CLAuth.switchInfo) ? window.CLAuth.switchInfo() : null;
+    var active = !!(info && info.refresh_token && profile && profile.role !== "owner");
+    if (!active) { if (asBar) { asBar.remove(); asBar = null; } return; }
+    if (asBar && asBar.isConnected) return;
+    injectCss();
+    asBar = document.createElement("div");
+    asBar.id = "clab-asbar";
+    asBar.innerHTML = '<span>🧪 当前体验身份：<b>' + (info.target === "student" ? "学生 studenttest" : "教师 teachertest") + '</b></span><button type="button" id="clab-asback">切回管理员</button>';
+    (document.body || document.documentElement).appendChild(asBar);
+    asBar.querySelector("#clab-asback").addEventListener("click", function () { doRestoreOwner(this); });
+  }
+
   function paint(host, hostInfo, profile) {
     // key 用稳定的身份字段（id 本地缓存帧可能缺失，故不把 id 作为主依据），
     // 避免缓存帧与在线帧两次 key 不同导致整条账号条被重建、抹掉刚展开的菜单
@@ -304,6 +362,7 @@
     }
     current = { session: null, profile: profile };
     paint(host, hostInfo, profile || null);
+    try { syncSwitchBar(profile || null); } catch (e) {}
   }
 
   document.addEventListener("click", function () {

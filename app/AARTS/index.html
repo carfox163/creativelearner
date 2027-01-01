@@ -141,14 +141,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
 <div class="wrap">
   <!-- ① 载入文章 -->
   <div class="card">
-    <h2 class="sec">① 载入文章</h2>
-    <textarea id="article" rows="6" placeholder=""></textarea>
-    <div class="toolbar">
-      <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
-    </div>
-    <div class="toolbar">
-      <span class="muted">📄 支持把 .txt 文件直接拖入加载。</span>
-    </div>
+    <h2 class="sec">① 训练设置与阅读材料</h2>
     <div class="toolbar">
       <label class="muted">难度</label>
       <select id="level" style="width:auto" onchange="onLevelChange()">
@@ -177,6 +170,15 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
       </select>
     </div>
     <div class="toolbar" id="qTypeBar" style="gap:10px;flex-wrap:wrap"></div>
+    <div class="toolbar" id="matSwitchBar">
+      <label class="muted" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;flex-wrap:wrap"><input type="checkbox" id="useMaterial" onchange="toggleMatBox()"> 📎 载入自定义阅读素材<span style="opacity:.78">（默认关闭；勾选后可粘贴素材主题内容或拖入 .txt 文件）</span></label>
+    </div>
+    <div id="matBox" style="display:none">
+      <textarea id="article" rows="6" placeholder=""></textarea>
+      <div class="toolbar">
+        <span class="muted" id="wordCount">本文字数：0（建议 320–400 词）</span>
+      </div>
+    </div>
     <div class="toolbar">
       <button class="btn primary" id="btnStartRead" onclick="startReading()">▶ 开始阅读并计时</button>
       <button class="btn" onclick="resetAll()">🔄 重置</button>
@@ -258,8 +260,8 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
 
 <div class="foot"><a href="http://2006b.ys168.com" target="_blank" rel="noopener noreferrer">CreativeLearner 外语研学空间</a> · AI-Assisted Reading Training System（AARTS）· v2.96</div>
 
-<script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270102"></script>
+<script src="/assets/cl-auth.js?v=20270103"></script>
+<script src="/assets/cl-account-bar.js?v=20270104"></script>
 <script src="/assets/cl-listen.js?v=20261231"></script>
 <script src="/assets/tts-studio.js?v=20261229"></script>
 <script>
@@ -512,7 +514,7 @@ function pickTopics(n){
 }
 
 /* ================= 状态与历史记录 ================= */
-const INTRO_NOTE="　　在此粘贴文章，或将 .txt 文件拖入此框；所选难度决定文章语言、字数与题型。留空时 AI 将按所选难度与设定篇数原创阅读材料（1–5 篇）。\n　　AI 辅助阅读训练系统 AI-Assisted Reading Training System（AARTS）是面向全球跨文化阅读学习者的工具，由 CreativeLearner 团队开发。它借助 AI 大模型的文本处理能力，给学习者提供阅读方面的智能辅助训练：比如适配水平推送阅读材料、实时生词解释、阅读理解提问、批改答题、分析阅读薄弱点，帮助循序渐进提升阅读能力，区别于单纯的阅读器，核心重点在交互式训练、反馈、个性化学习。";
+const INTRO_NOTE="若需定制个性化试题内容，在此粘贴阅读素材主题内容，或将 txt 文件拖入此框；所选难度决定材料语言、篇幅与题型。留空则由 AI 按您设定的难度及题型要求随机生成主题素材。";
 const LS="cl_reading_results_v2";
 let startTime=null, timerInt=null, elapsedSec=0, results=[];
 let readyCount=0;          // 已就位的篇数（全部就位后才开放提交）
@@ -670,6 +672,15 @@ function setSettingsLocked(lock){
   const bar=$("qTypeBar");
   if(bar) bar.querySelectorAll("input,select").forEach(el=>{ el.disabled=lock; });
 }
+/* 2027-01-01 第四十一轮：① 载入材料框改为勾选触发（默认关闭）；未勾选时视为留空 → AI 按难度与题型随机生成 */
+function materialEnabled(){ const c=$("useMaterial"); return !!(c&&c.checked); }
+function materialSource(){ return materialEnabled() ? $("article").value.trim() : ""; }
+function toggleMatBox(){
+  const box=$("matBox"); if(!box) return;
+  const on=materialEnabled();
+  box.style.display=on?"":"none";
+  if(on){ updateLevelTitle(); const t=$("article"); if(t) setTimeout(()=>{ try{ t.focus(); }catch(e){} },60); }
+}
 async function startReading(){
   if(genBusy) return;              // 生成中连点直接忽略，避免多波请求互相覆盖
   genBusy=true;
@@ -677,7 +688,7 @@ async function startReading(){
   if(_btn){ _btn.disabled=true; _btn.textContent="⏳ 正在生成…"; }
   try{
     const lv=curLevel();
-    const article=$("article").value.trim();
+    const article=materialSource();
     submitted=false; aiQuiz=[]; aiAnswers=[]; paragraphsData=[]; analysisData=[]; vocabData=[];
     quizFailReason=null;
     readyCount=0; warn35=false; warn40=false;
@@ -793,7 +804,7 @@ async function genPassage(lv,pl,i){
 
 /* 粘贴单篇预处理：语言不符 / 过短过长 / 中英夹杂时按需改写（扩写、压缩、净化） */
 async function normalizeTypedSingle(lv){
-  let article=normalizedArticle||$("article").value.trim();
+  let article=normalizedArticle||materialSource();
   if(!article) return;
   const len=wordCount(article);
   const needRewriteLang=detectLang(article)!==lv.lang;
@@ -1153,7 +1164,7 @@ function finalizeQuiz(failed){
 /* 提交判分后再懒加载复盘：词汇 / 长难句 / 对照三项并发请求，各自容错、互不阻塞 */
 async function fetchReview(){
   const lv=curLevel();
-  const article=normalizedArticle||$("article").value.trim()||passages.map(p=>p&&p.text||"").join("\n\n");
+  const article=normalizedArticle||materialSource()||passages.map(p=>p&&p.text||"").join("\n\n");
   if(!article) return;
   let reviewErr=false;
   const t0=performance.now();
@@ -1523,7 +1534,7 @@ function gradeQuiz(){
   fetchReview();
   // 记录历史（主观均分待批阅回填）
   const lv=curLevel();
-  const article=normalizedArticle||$("article").value.trim();
+  const article=normalizedArticle||materialSource();
   const words=wordCount(article);
   const mins=Math.max(sec/60,0.01);
   const spd=Math.round(words/mins);
@@ -1550,7 +1561,7 @@ async function gradeSubjective(lv,article,q,answer){
 }
 async function gradeSubjectives(idxs){
   const lv=curLevel();
-  const article=normalizedArticle||$("article").value.trim();
+  const article=normalizedArticle||materialSource();
   const scores=[];
   for(const qi of idxs){
     const q=aiQuiz[qi];
@@ -1774,6 +1785,7 @@ function resetAll(){
   $("exportBtn").disabled=true;
   $("submitBtn").disabled=true;
   $("article").value="";
+  const _um=$("useMaterial"); if(_um) _um.checked=false; toggleMatBox();
   $("timer").textContent="用时 0 秒";
   $("gradeResult").textContent="";
   $("readingBody").innerHTML="";
@@ -2409,8 +2421,9 @@ function loadDocFile(f){
 })();
 
 $("article").placeholder=INTRO_NOTE;
+toggleMatBox();
 $("passageTts").onclick=()=>{
-  const text=(normalizedArticle||$("article").value).trim();
+  const text=(normalizedArticle||materialSource()).trim();
   if(!text) return;
   if((speaking||paused) && activeKey==="t:"+text){ toggleSpeech(); return; } // 全文且在播放/暂停：暂停 / 继续
   speakText(text,curLevel().lang); // 其他段或空闲：打断并播放全文

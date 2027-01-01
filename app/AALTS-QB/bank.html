@@ -122,8 +122,8 @@
     body{background:#fff}.card{box-shadow:none}
   }
 </style>
-<script src="/assets/cl-auth.js?v=20270101"></script>
-<script src="/assets/cl-account-bar.js?v=20270102"></script>
+<script src="/assets/cl-auth.js?v=20270103"></script>
+<script src="/assets/cl-account-bar.js?v=20270104"></script>
 </head>
 <body>
 <style>
@@ -811,6 +811,19 @@ startTimer();
       return;
     }
     if(tip) tip.textContent="已确认身份："+(prof.role==="owner"?"管理员":"教师账户")+"，再输入独立口令即可进入。";
+    // 2027-01-01 第四十一轮：管理员（owner）免二次口令，直接用登录态换令牌进入
+    if(prof.role==="owner"){
+      if(tip) tip.textContent="已确认身份：管理员，免二次口令，正在进入…";
+      if(pwd) pwd.style.display="none"; if(okBtn) okBtn.style.display="none";
+      try{
+        var at0=(await CLAuth.getAccessToken())||"";
+        var r0=await fetch("/api/qb-admin?action=token",{headers:{Authorization:"Bearer "+at0}});
+        var d0=await r0.json().catch(function(){return{};});
+        if(r0.ok && d0.token){ try{ sessionStorage.setItem(TOK_KEY,d0.token); }catch(e){} unlock(); if(typeof loadBank==="function") loadBank(); return; }
+      }catch(e){}
+      if(tip) tip.textContent="管理员自动进入失败，请刷新页面重试，或直接输入口令。";
+      if(pwd) pwd.style.display=""; if(okBtn) okBtn.style.display="";
+    }
     if(tok()){ unlock(); if(typeof loadBank==="function") loadBank(); return; }
     setTimeout(function(){ try{ pwd.focus(); }catch(e){} },50);
   })();

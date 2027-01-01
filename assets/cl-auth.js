@@ -289,6 +289,7 @@
   }
 
   async function signOut() {
+    clearSwitchStash();   // 退出登录时一并清掉「切回管理员」的暂存会话
     var c = await ensureClient();
     if (!c) return;
     await c.auth.signOut();
@@ -301,6 +302,64 @@
       var i = listeners.indexOf(cb);
       if (i >= 0) listeners.splice(i, 1);
     };
+  }
+
+  /* ---------------- 管理员「体验身份」切换（2027-01-01 第四十一轮） ----------------
+   * 管理员登录后可一键切到测试账号 teachertest（教师）/ studenttest（学生）：真实登录，权限与真实角色一致；
+   * 切换前把管理员会话（access/refresh token）暂存 localStorage，站内任意页面均可一键「切回管理员」。 */
+  var SWITCH_KEY = "cl_owner_switch_v1";
+  var SWITCH_ACCOUNTS = {
+    teacher: { account: "teachertest", password: "teachertest", label: "教师（teachertest）", short: "教师 teachertest", home: "/app/admin/" },
+    student: { account: "studenttest", password: "studenttest", label: "学生（studenttest）", short: "学生 studenttest", home: "/app/student/" }
+  };
+  function switchInfo() {
+    try { var raw = localStorage.getItem(SWITCH_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function clearSwitchStash() { try { localStorage.removeItem(SWITCH_KEY); } catch (e) {} }
+  async function switchIdentity(role) {
+    var target = SWITCH_ACCOUNTS[role];
+    if (!target) return { ok: false, error: "未知的切换目标" };
+    var me = null;
+    try { me = await getProfile(true); } catch (e) {}
+    if (!me || me.role !== "owner") return { ok: false, error: "只有管理员账号可以切换体验身份" };
+    var c = await ensureClient();
+    if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
+    var ses = await c.auth.getSession().catch(function () { return null; });
+    var cur = ses && ses.data && ses.data.session;
+    if (!cur || !cur.refresh_token) return { ok: false, error: "当前管理员会话读取失败，请重新登录后再试" };
+    try {
+      localStorage.setItem(SWITCH_KEY, JSON.stringify({
+        access_token: cur.access_token, refresh_token: cur.refresh_token,
+        owner: me.student_no || me.real_name || "owner", target: role, at: Date.now()
+      }));
+    } catch (e) {}
+    var r = await signIn(target.account, target.password);
+    if (!r.ok) { clearSwitchStash(); return { ok: false, error: r.error || "切换失败" }; }
+    return { ok: true, role: role, home: target.home };
+  }
+  async function restoreOwner() {
+    var info = switchInfo();
+    if (!info || !info.refresh_token) return { ok: false, error: "没有可恢复的管理员会话" };
+    var c = await ensureClient();
+    if (!c) return { ok: false, error: "登录服务暂不可用，请检查网络后重试" };
+    var ok = false;
+    try {
+      var r = await c.auth.setSession({ access_token: info.access_token, refresh_token: info.refresh_token });
+      ok = !(r && r.error);
+    } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        var r2 = await c.auth.refreshSession({ refresh_token: info.refresh_token });
+        ok = !(r2 && r2.error);
+      } catch (e2) { ok = false; }
+    }
+    if (!ok) return { ok: false, error: "管理员会话已过期，请到登录页重新登录管理员账号" };
+    profileCache = null;
+    var me = null;
+    try { me = await getProfile(true); } catch (e3) {}
+    if (!me || me.role !== "owner") return { ok: false, error: "恢复后的账号不是管理员，请重新登录" };
+    clearSwitchStash();
+    return { ok: true, home: "/app/admin/" };
   }
 
   /* ---------------- 学习记录上云 / 取回 ---------------- */
@@ -428,7 +487,7 @@
       try {
         if (document.querySelector('script[src*="cl-account-bar.js"]')) return;
         var s = document.createElement("script");
-        s.src = "/assets/cl-account-bar.js?v=20270101";
+        s.src = "/assets/cl-account-bar.js?v=20270104";
         s.async = true;
         s.setAttribute("data-clab-loader", "1");
         document.head.appendChild(s);
@@ -453,6 +512,11 @@
     peekToken: peekToken,
     changePassword: changePassword,
     roleLabel: roleLabel,
+    switchIdentity: switchIdentity,
+    restoreOwner: restoreOwner,
+    switchInfo: switchInfo,
+    clearSwitchStash: clearSwitchStash,
+    switchAccounts: SWITCH_ACCOUNTS,
     toolLabel: toolLabel,
     slugAccount: slugAccount,
     hexAccount: hexAccount,

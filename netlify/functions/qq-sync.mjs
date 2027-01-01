@@ -742,9 +742,14 @@ export default async (req, context) => {
       const secret = JB_SECRET;
       const given = url.searchParams.get("pass") || "";
       if (!secret) return json(500, { error: "服务端未配置令牌密钥" });
-      if (!given) return json(401, { error: "口令未提供" });
-      if (!passLooksRight(given)) return json(401, { error: "口令不正确" });
-      return json(200, { ok: true, token: issueToken(), expires_in: 1800 });
+      // 2027-01-01 第四十一轮：管理员（owner）凭登录态免二次口令直接换令牌；教师仍需独立口令
+      let byOk = "";
+      try { if (await isOwner(req)) byOk = "owner"; } catch (e) { byOk = ""; }
+      if (!byOk) {
+        if (!given) return json(401, { error: "口令未提供" });
+        if (!passLooksRight(given)) return json(401, { error: "口令不正确" });
+      }
+      return json(200, { ok: true, token: issueToken(), expires_in: 1800, by: byOk || "pass" });
     }
 
     // ── 公开读取：已采纳的增量（手册运行时注入用，令牌保护）
