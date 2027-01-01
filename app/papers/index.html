@@ -203,8 +203,8 @@
   </div>
 </div>
 
-<script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261231"></script>
+<script src="/assets/cl-auth.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270101"></script>
 <script>
 (function(){
   var list=document.getElementById("paperList");
@@ -672,7 +672,7 @@
 
   async function requireSession(){
     var s=await getSession();
-    if(!s){ location.href="../00-账号登录/index.html"; return null; }
+    if(!s){ location.href="../login/index.html"; return null; }
     return s;
   }
 

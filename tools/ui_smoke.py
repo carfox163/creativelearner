@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     "index.html",
     "app/writing/index.html",
-    "app/00-账号登录/index.html",
+    "app/login/index.html",
     "app/homework/index.html",
     "app/messages/index.html",
     "app/papers/index.html",

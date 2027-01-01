@@ -3,7 +3,7 @@
 --   migration-20261213-classroom.sql、cl_* 表已创建的环境执行）
 --   1) 撤销 anon 对 6 张互动表的 SELECT，改为 authenticated + 本班判定
 --   2) cl_checkin_sessions.sign_salt 列隔离，防伪造动态签到码
---   3) 前端 Realtime 订阅需携带登录用户 JWT（见 app/23-AI助教/index.html）
+--   3) 前端 Realtime 订阅需携带登录用户 JWT（见 app/ai-tutor/index.html）
 -- =============================================================
 
 -- ---------- 1) 班级可读性辅助函数 ----------

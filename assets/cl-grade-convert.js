@@ -1,5 +1,5 @@
 /* CreativeLearner 百分制成绩转换 · 公共算法模块
-   与 app/28-百分制成绩转换器 完全同口径（线性标准化 + 端点平滑压缩 + 二维反解校准 + 保序取整，STDEV.S 口径）
+   与 app/grade-converter 完全同口径（线性标准化 + 端点平滑压缩 + 二维反解校准 + 保序取整，STDEV.S 口径）
    暴露：window.CLGrade.convert(flat, tm, ts, dec) / .defaultParams() / .paramsKey          */
 (function () {
   "use strict";

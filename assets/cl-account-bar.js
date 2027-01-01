@@ -67,14 +67,14 @@
 
   function nextParam() {
     var here = location.pathname + location.search;
-    if (/\/app\/00-/.test(here)) return "";
+    if (/\/app\/login(\/|$|\?)/.test(here)) return "";
     return "?next=" + encodeURIComponent(here);
   }
 
   function loginHref(tab) {
     var n = nextParam();
-    if (!n) return "/app/00-账号登录/?tab=" + tab;
-    return "/app/00-账号登录/" + n + "&tab=" + tab;
+    if (!n) return "/app/login/?tab=" + tab;
+    return "/app/login/" + n + "&tab=" + tab;
   }
 
   function findHost() {
@@ -337,7 +337,7 @@
 
   function boot() {
     // 账号登录页自带「登录 / 注册」与返回主页入口，不再挂载账号条，避免重复
-    if (/\/app\/00-/.test(location.pathname)) return;
+    if (/\/app\/login(\/|$|\?)/.test(location.pathname)) return;
     render();
     keepAlive();
     showPwdFixNote();

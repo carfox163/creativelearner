@@ -74,7 +74,7 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
     <div class="meta">本页面仅<strong>管理员</strong>账号可进入，鉴权使用账号登录后的短效令牌，不再使用独立口令。</div>
     <div class="msg" id="gateMsg"></div>
     <div class="actions">
-      <a class="btn btn-ghost" href="/app/00-账号登录/?next=%2Fapp%2Fboard%2Fadmin.html">去账号登录页登录</a>
+      <a class="btn btn-ghost" href="/app/login/?next=%2Fapp%2Fboard%2Fadmin.html">去账号登录页登录</a>
       <button class="btn btn-primary" type="button" id="loginBtn">已登录，重试</button>
     </div>
   </section>
@@ -86,8 +86,8 @@ window.alert=function(m){ try{ CLUI.alert(String(m==null?"":m)); } catch(e){ raw
   </section>
 </div>
 
-<script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261231"></script>
+<script src="/assets/cl-auth.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270101"></script>
 <script>
 (function(){
   var gate=document.getElementById("gate");

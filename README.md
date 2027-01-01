@@ -112,7 +112,7 @@ AALTS 导出的录音稿可直接送入配音坊，选择音色、角色与停�
 
 | 模块 | 入口 | 说明 |
 |------|------|------|
-| 我的账号 · 云端同步 | `app/00-账号登录/` | 注册登录后练习记录上云，未登录可本机使用 |
+| 我的账号 · 云端同步 | `app/login/` | 注册登录后练习记录上云，未登录可本机使用 |
 | AALTS 听力训练 | `app/AALTS/` | 分级听力 + 盲听 + AI 批阅 |
 | AARTS 阅读训练 | `app/AARTS/` | 分级阅读 + AI 批阅 + 对照复盘 |
 | TTS 配音工坊 | 外链 | 录音稿转 MP3，见上节 |
@@ -122,8 +122,8 @@ AALTS 导出的录音稿可直接送入配音坊，选择音色、角色与停�
 | 学习风格自测 | 外链 | 视觉/听觉/动觉倾向识别 |
 | 研学资源目录 | 外链 | 飞书文档资源索引 |
 | 留言板 | `app/board/` | 访客留言，管理员后台审核 |
-| 音标·语音互动 | `app/06-音标语音练习/` | 音标学习 |
-| 词汇关系图谱 | `app/22-词汇关系图谱/` | 词汇联想可视化 |
+| 音标·语音互动 | `app/phonetics/` | 音标学习 |
+| 词汇关系图谱 | `app/vocab-graph/` | 词汇联想可视化 |
 | 在建模板 | `app/` 下各编号目录 | 备课、看板、打卡、语料、成长档案等 |
 
 ## 技术架构
@@ -150,12 +150,12 @@ creativelearner/
 │   ├── tts-studio.js              # TTS 配音坊跳转公共层
 │   └── jinbang-help.enc
 ├── app/
-│   ├── 00-账号登录/  AALTS/  AARTS/
+│   ├── login/  AALTS/  AARTS/
 │   ├── board/  admin/  jinbang/   # 留言板、管理后台、榜单
-│   ├── 02-测评闭环/  04-精读互动课件/  06-音标语音练习/
-│   ├── 07-链接备份台账/  08-需求选题看板/  09-移动端PWA样板/
-│   ├── 10-写作翻译自评/  11-口语情景陪练/  12-阅读速度训练/
-│   └── 13-AI备课助手/ … 22-词汇关系图谱/   # 在建模板
+│   ├── assessment-loop/  intensive-reading/  phonetics/
+│   ├── link-ledger/  topic-board/  pwa-demo/
+│   ├── writing-selfcheck/  speaking-roleplay/  reading-speed/
+│   └── ai-lesson-prep/ … vocab-graph/   # 在建模板
 ├── netlify/functions/             # AI 代理、留言板、用户管理
 ├── supabase/                      # 数据库 schema 与迁移
 └── docs/                          # AALTS 规划、账号体系方案

@@ -61,7 +61,7 @@
   <div class="card" id="needLogin" style="display:none">
     <h2>请先登录</h2>
     <p class="tip">登录后可以在这里维护自己的资料、用班级码入班、修改密码。</p>
-    <a class="btn btn-primary" href="../00-账号登录/">去登录</a>
+    <a class="btn btn-primary" href="../login/">去登录</a>
   </div>
 
   <div id="main" class="hidden">
@@ -135,8 +135,8 @@
 </div>
 
 <script src="/assets/cl-ui.js?v=20261230"></script>
-<script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261231"></script>
+<script src="/assets/cl-auth.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270101"></script>
 <script>
 (function(){
   var $=function(id){ return document.getElementById(id); };
@@ -231,7 +231,7 @@
 
   $("logoutBtn").addEventListener("click",async function(){
     await window.CLAuth.signOut();
-    location.href="../00-账号登录/";
+    location.href="../login/";
   });
 
   boot();

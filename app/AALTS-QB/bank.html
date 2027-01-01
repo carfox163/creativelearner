@@ -122,8 +122,8 @@
     body{background:#fff}.card{box-shadow:none}
   }
 </style>
-<script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261231"></script>
+<script src="/assets/cl-auth.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270101"></script>
 </head>
 <body>
 <style>
@@ -801,7 +801,7 @@ startTimer();
     var prof=null;
     try{ prof=await CLAuth.getProfile(true); }catch(e){}
     if(!prof){
-      if(tip) tip.innerHTML='本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看。请先到 <a href="/app/00-账号登录/" style="font-weight:700">账号登录</a> 页登录后再回来。';
+      if(tip) tip.innerHTML='本题库一览仅限 <b>管理员</b> 与 <b>教师账户</b> 查看。请先到 <a href="/app/login/" style="font-weight:700">账号登录</a> 页登录后再回来。';
       if(okBtn) okBtn.disabled=true; if(pwd) pwd.disabled=true;
       return;
     }

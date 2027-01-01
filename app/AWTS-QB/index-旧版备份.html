@@ -92,7 +92,7 @@
   <div class="brand-row"><div class="logo">CL</div><div><div class="brand-title">写作 · 翻译题库（AWTS-QB）</div><div class="brand-sub">Writing &amp; Translation Bank · 按难度档抽套练习 · AI 辅助评阅</div></div></div>
   <div class="edge-note">💡 建议使用 Microsoft Edge 浏览器。每档每型 30 套，请先自己写、再提交看范文，AI 评分仅供参考，以教师批改为准。</div>
   <div class="who" id="whoBox"><span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.86">登录后作答记录自动上云，教师可在本班学习明细中查看。</span></div>
-  <div class="navrow"><a class="solid" href="../../index.html">← 返回主页</a><a href="../student/">学习台</a><a href="bank.html">题库一览</a><a href="../10-写作翻译自评/">自由自评台</a></div>
+  <div class="navrow"><a class="solid" href="../../index.html">← 返回主页</a><a href="../student/">学习台</a><a href="bank.html">题库一览</a><a href="../writing-selfcheck/">自由自评台</a></div>
 </div></header>
 
 <div class="wrap">
@@ -177,7 +177,7 @@
 <div class="foot">CreativeLearner 外语研学空间 · AWTS-QB 写作/翻译题库 · 自编原创，仅限校内教学使用</div>
 <div class="toast" id="toast"></div>
 
-<script src="/assets/cl-auth.js?v=20261230b"></script>
+<script src="/assets/cl-auth.js?v=20270101"></script>
 <script>
 const BANK="AWTS", DIR="AWTS-QB", TOOL="awts";
 const DRAFT_PREFIX="awts_draft_", DONE_PREFIX="awts_done_", LS_REC="awts_records_v1";
@@ -202,7 +202,7 @@ function markDone(file){const s=doneSet();s.add(file);try{localStorage.setItem(D
     $("whoBox").innerHTML='<span class="pill">已登录：'+esc(myName)+'（'+roleName+'）</span><span class="muted" style="color:#fff;opacity:.86">作答可云端保存，教师在本班学习明细可见。</span>';
     loadCloudRecords();
   }else{
-    $("whoBox").innerHTML='<span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.9"><a href="/app/00-账号登录/">登录</a> 后记录可跨设备同步，并计入自主学习明细。</span>';
+    $("whoBox").innerHTML='<span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.9"><a href="/app/login/">登录</a> 后记录可跨设备同步，并计入自主学习明细。</span>';
   }
   loadRecords();
 })();
@@ -436,7 +436,7 @@ function extractJson(t){
 async function aiReview(){
   const text=$("draft").value.trim();
   if(!text){ toast("请先写下你的作答"); return; }
-  if(!profile){ if(confirm("AI 评阅需登录（结果与你账号关联）。去登录？")) location.href="/app/00-账号登录/"; return; }
+  if(!profile){ if(confirm("AI 评阅需登录（结果与你账号关联）。去登录？")) location.href="/app/login/"; return; }
   const btn=$("aiBtn"); btn.disabled=true;
   let round=0, ok=false;
   while(round<2 && !ok){

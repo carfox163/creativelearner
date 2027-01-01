@@ -238,8 +238,8 @@
 <div class="foot">CreativeLearner 外语研学空间 · 写作 / 翻译工作台（题库 + AI 出题 + 自拟）</div>
 <div class="toast" id="toast"></div>
 
-<script src="/assets/cl-auth.js?v=20261230b"></script>
-<script src="/assets/cl-account-bar.js?v=20261231"></script>
+<script src="/assets/cl-auth.js?v=20270101"></script>
+<script src="/assets/cl-account-bar.js?v=20270101"></script>
 <script>
 const DIR="AWTS-QB", TOOL="awts", LS_REC="awts_records_v1", DRAFT_PREFIX="awts_draft_";
 let levels={}, typeNames={writing:"写作",translation:"翻译"};
@@ -275,7 +275,7 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");c
     $("whoBox").innerHTML='<span class="pill">已登录：'+esc(myName)+'（'+roleName+'）</span><span class="muted" style="color:#fff;opacity:.86">作答可云端保存，教师在本班学习明细可见。</span>';
     loadCloudRecords();
   }else{
-    $("whoBox").innerHTML='<span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.9"><a href="/app/00-账号登录/">登录</a> 后可云端保存、教师可见。</span>';
+    $("whoBox").innerHTML='<span class="pill">未登录</span><span class="muted" style="color:#fff;opacity:.9"><a href="/app/login/">登录</a> 后可云端保存、教师可见。</span>';
   }
   loadRecords();
 })();
@@ -507,7 +507,7 @@ function extractJson(t){
   throw new Error("AI 返回格式异常，请重试");
 }
 async function aiMakeTask(){
-  if(!profile){ if(confirm("AI 出题需登录（题目会与练习记录关联）。去登录？")) location.href="/app/00-账号登录/"; return; }
+  if(!profile){ if(confirm("AI 出题需登录（题目会与练习记录关联）。去登录？")) location.href="/app/login/"; return; }
   const lv=$("aiLevel").value, ty=$("aiType").value, topic=$("aiTopic").value.trim();
   const btn=$("aiTaskBtn"); btn.disabled=true; btn.textContent="🤖 出题中…";
   try{

@@ -428,7 +428,7 @@
       try {
         if (document.querySelector('script[src*="cl-account-bar.js"]')) return;
         var s = document.createElement("script");
-        s.src = "/assets/cl-account-bar.js?v=20261230b";
+        s.src = "/assets/cl-account-bar.js?v=20270101";
         s.async = true;
         s.setAttribute("data-clab-loader", "1");
         document.head.appendChild(s);
